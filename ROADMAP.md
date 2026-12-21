@@ -28,7 +28,15 @@ controller fixed when comparing these mechanisms. Preserve the original safety r
 
 ## Immediate decision
 
-Resolve the measured binding discontinuity and static error before extending trajectory length.
-Qualify a physically actuated gripper in a separately versioned local scene. Preserve the
-[Expert audit](docs/research/EXPERT_REUSE_AUDIT.md) distinction between borrowing a motion
-mechanism and reproducing a frozen historical stack. Keep hardware outside the simulation path.
+Follow the [native Sys0 and Harness execution plan](docs/plans/NATIVE_SYS0_HARNESS.md) from the latest local
+research worktrees. This branch distributes instructions only. It adds no experimental results.
+
+1. Qualify a fixed-station Go2-X5 grasp, lift, sustained hold, placement and withdrawal under
+   whole-body control. Track prerequisites per skill. Work on the independent physical gripper
+   and receiver while checking the required motion and stop paths. Keep existing E003/E004
+   gates. Reopen a reference-binding diagnostic only if the next required motion depends on it.
+2. Establish repeatability without active base translation. Freeze skill implementations,
+   reference generation and controller versions before comparing Harness decisions. Qualify
+   directional base motion and loaded transport separately before claiming mobile manipulation.
+3. Use the simplified E005-R1 ablation to separate verification from recovery in parallel.
+   It cannot qualify native skills. Defer broader fault sweeps and the full RR study.
