@@ -4,6 +4,7 @@ import argparse
 from pathlib import Path
 
 from rua.evaluation.experiment import Experiment, run_experiment
+from rua.evaluation.replay import verify_run
 
 
 def main():
@@ -13,6 +14,7 @@ def main():
     folder, summary = run_experiment(Experiment.load(args.config), Path("outputs"))
     for method, group in summary.items():
         print("E0 mock", method, group["totals"])
+    print(f"Verified {verify_run(folder)} mock episodes.")
     print(folder)
 
 

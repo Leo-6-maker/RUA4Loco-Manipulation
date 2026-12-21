@@ -84,6 +84,10 @@ class BackendCapabilities:
     reach_m: float
     base_limit_m: float
 
+    def __post_init__(self):
+        if not all(isfinite(x) and x > 0 for x in (self.dt, self.reach_m, self.base_limit_m)):
+            raise ValueError("Backend timing and workspace bounds must be finite and positive")
+
 
 @dataclass(frozen=True)
 class SkillRequest:
