@@ -1,5 +1,7 @@
 # 当前状态
 
+> **本轮 Codex 入口**　[原生技能基线与 Harness 执行计划](plans/NATIVE_SYS0_HARNESS.md)。请在本地最新研究工作树执行。先建立 Go2-X5 固定工位闭环，再冻结技能和控制器做配对对照。E005-R1 是独立的简化模型消融，完整 RR 专项暂停。下方为公开基线记录，本计划未新增实验结果。
+
 **主线为原生 Go2-X5 非 VLA 参数化运动技能。** [路线图](../ROADMAP.md) · [架构](ARCHITECTURE.md) · [复现步骤](START_HERE.md) · [CI](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/actions/workflows/ci.yml)
 
 - [Expert 复用审计](research/EXPERT_REUSE_AUDIT.md)核对两份历史提交。原专家原生抓持、抬升、保持 8/8，综合移动成功 7/8。历史执行版本与本机原生三件套摘要不同。未复现历史 Teacher。
