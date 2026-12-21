@@ -89,7 +89,20 @@ def execute(folder, ws, binary, old):
                 proc.wait(timeout=25)
 
 
-def run(ws, spec, binary, condition, stage, slot, mode, old=False, group=None):
+def run(
+    ws,
+    spec,
+    binary,
+    condition,
+    stage,
+    slot,
+    mode,
+    old=False,
+    group=None,
+    *,
+    executor=execute,
+    count=None,
+):
     model = NativeModel(ws / SCENE)
     folder = run_dir(OUT / spec["experiment_id"], "runs")
     print(stage, slot, condition, group, folder.name, flush=True)
@@ -100,7 +113,7 @@ def run(ws, spec, binary, condition, stage, slot, mode, old=False, group=None):
         group=group,
         runner_mode=mode,
         index=slot,
-        count=15 if stage == "confirm" else 5 if stage == "pilot" else 1,
+        count=count or (15 if stage == "confirm" else 5 if stage == "pilot" else 1),
         started=time.time(),
         mono=time.monotonic(),
     )
@@ -119,7 +132,7 @@ def run(ws, spec, binary, condition, stage, slot, mode, old=False, group=None):
     last = None
     reason = ""
     try:
-        rc = execute(folder, ws, binary, old)
+        rc = executor(folder, ws, binary, old)
         write_json(
             folder / "exit.json", dict(returncode=rc, mono=time.monotonic(), unix=time.time())
         )

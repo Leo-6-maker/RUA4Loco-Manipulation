@@ -1,0 +1,13 @@
+{
+  "schema": "e003-r3.1",
+  "plan": "30ca1fb5c990a931e665d6220f1524b847a58497",
+  "plan_sha256": "472deed43bcaa197ecfad9ab349021ef5407970b48c20d24489d85cf586fe9ed",
+  "build_sha256": "04952c04ed3410d05029348f208f81f3c6ccb26926ca2a135c6fc9b07e845071",
+  "pilot": ["fixed","legacy"],
+  "order_seed": 30517,
+  "order": [["legacy","fixed"],["legacy","fixed"],["fixed","legacy"],["legacy","fixed"],["fixed","legacy"]],
+  "mode": "batch", "boot": ["0","1","3","5"], "hold_timeout": 2,
+  "max_confirm": 10, "condition": "H0", "wait_s": 1.5,
+  "limits_sha256": "c5c46bdc4ae21f08d1f9f2ccb16a5400f2025d5be4b386bdcdb0350fc6134f9b",
+  "s2": {"record":"9a020f01","speed":1,"seconds":8,"runs":3,"size":[960,600],"camera":"home","warmup_frames":1}
+}

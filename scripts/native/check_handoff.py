@@ -43,6 +43,9 @@ if __name__ == "__main__":
     print(out.name, flush=True)
     test = ROOT / "tests/native"
     source = fixture(args.ws) + (test / "handoff.cpp").read_text()
+    source = source.replace(
+        '#include "mailbox.hpp"', (ROOT / "scripts/native/mailbox.hpp").read_text()
+    )
     info = dict(
         **revision(),
         tsan=args.tsan,
