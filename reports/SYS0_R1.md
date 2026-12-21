@@ -209,7 +209,7 @@ Windows 项目目录双击 `SYS0-R1/Replay.cmd`。默认 `177f88d6`，从事件�
 1. T0 首次读到单点目标时间时错误要求它包住求值点，触发 policy mismatch。保留 `offline/*b97705ad` 与 t0 日志。050801c 把目标时间与实选策略窗分开。资格表初版 `*690d5f82` 保留，af129fb 恢复旧程序先取桥接里程碑再找物理帧的规则。
 2. 首次构建检查 `build/*fe33cda0` 遇 Studio 占用而拒绝。分开离线重链接和在线互斥，用户关闭后再通过独占复核。未强制关窗或跳过互斥。
 3. 辅助审计已写完校验与四张表后，打印停止原因时列表不可哈希，进程报 TypeError。保留 `pairs.log`。随后只对已写表分组核对，dbe35d4 修正打印，未重跑原审计。首轮 Windows 回放因 UNC 跨树符号链接失败，保留 `review-error.txt`，0299a5b 显式指定已验证台架目录后通过。
-4. 回归版本 af129fb。Ruff 检查、格式通过，pytest **162 通过**。`tests/integration/test_sys0_r1.py` 覆盖固定参考仍漂移和 B 锚点错位、传输相同但跟踪失败、未来或越窗策略、变维缺字段、时间缺口。Python 3.11.18 无显示 MuJoCo 20,000 步，mock 故障示例完成，E001 90 回合校验通过，E002 10/10，R3 历史 11 条均完成复读，保留 10 条世界位置失败和 1 条超时。未新增 E005 确认回合。
+4. 回归版本 af129fb。Ruff 检查、格式通过，pytest **162 通过**。未设置 RUA_SIM_ROOT 时原生模型坐标测试按默认规则跳过，161 通过、1 跳过。完整回归显式指定原生根目录。`tests/integration/test_sys0_r1.py` 覆盖固定参考仍漂移和 B 锚点错位、传输相同但跟踪失败、未来或越窗策略、变维缺字段、时间缺口。Python 3.11.18 无显示 MuJoCo 20,000 步，mock 故障示例完成，E001 90 回合校验通过，E002 10/10，R3 历史 11 条均完成复读，保留 10 条世界位置失败和 1 条超时。未新增 E005 确认回合。
 
 下列为本轮实际使用的入口，按阶段列出。需要既有本地依赖、相邻历史工作树及封存版本。首次构建与采集只适用于相应冻结提交和未使用槽位。当前已消耗唯一预检，运行器会拒绝重复采集。审计及反事实均已有结果，查表即可复核。
 
@@ -234,6 +234,7 @@ MPLBACKEND=Agg uv run --locked --with matplotlib==3.10.8 python scripts/handoff_
 ```bash
 uv run --locked ruff check .
 uv run --locked ruff format --check .
+export RUA_SIM_ROOT="$(realpath ../wbc_mujoco_minimal)"
 uv run --locked pytest -q
 uv run --locked python scripts/check_mujoco.py
 uv run --locked python scripts/run_demo.py --backend mock --task mobile_pick --seed 42 --fault first_grasp_failure
