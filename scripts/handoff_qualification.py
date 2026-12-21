@@ -20,11 +20,14 @@ def qualify(out):
     for root, item in roles:
         x = Trace(root, item)
         comparisons.append(read(x.folder / "metrics.json"))
-        for name, clock in [("previous_first_after", x.h[:, 0]), ("nearest_capture", x.wall)]:
+        for name, clock in [
+            ("previous_bridge_then_nearest", x.h[:, 0]),
+            ("nearest_capture", x.wall),
+        ]:
             t = x.b[0, 1]
             stamps = np.array([t, t + 0.5])
             indices = (
-                np.searchsorted(clock, stamps)
+                [np.argmin(abs(clock - x.b[np.searchsorted(x.b[:, 1], u), 1])) for u in stamps]
                 if name.startswith("previous")
                 else [x.near(s) for s in stamps]
             )
