@@ -1,3 +1,73 @@
 # RUA for Loco-Manipulation
 
-Reproducible execution and fault recovery for Robot-Use Agents.
+[![CPU checks](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/actions/workflows/ci.yml)
+[Start here](docs/START_HERE.md) · [Architecture](docs/ARCHITECTURE.md) · [Results](reports/E001.md) · [Roadmap](ROADMAP.md)
+
+**What should a Robot-Use Agent do when the gripper closes but the object stays on the table?**
+RUA separates command completion from observed effects. A scripted agent requests a skill,
+an execution harness checks the result, and an independent scorer evaluates the final task.
+
+The first release runs on a CPU. It includes a discrete fault-injection backend and a separate
+MuJoCo box-drop check. Robot control, learned policies and physical grasping remain future work.
+
+## Try a failed grasp
+
+Use Python 3.11 and [uv](https://docs.astral.sh/uv/getting-started/installation/).
+Run these commands in a Linux or WSL2 shell.
+
+```bash
+git clone https://github.com/Leo-6-maker/RUA4Loco-Manipulation.git rua-loco-mani
+cd rua-loco-mani
+uv sync --locked
+uv run python scripts/doctor.py
+uv run python scripts/run_demo.py --backend mock --task mobile_pick --fault first_grasp_failure --seed 42
+```
+
+The first grasp completes without holding the cube. The harness detects the miss, reaches
+again and retries the grasp. Switch to `--method baseline` with the same seed to see
+why a completed plan can still fail the final check.
+
+| Task | Goal in the mock environment |
+| --- | --- |
+| `reach` | Bring the end effector within 15 mm of the cube |
+| `pick` | Hold the cube at least 80 mm above its initial height |
+| `mobile_pick` | Approach an initially distant cube and lift it |
+| `pick_place` | Release the cube within 15 mm of its destination |
+
+## Run the checks
+
+```bash
+uv run ruff check .
+uv run ruff format --check .
+uv run pytest -q
+uv run python scripts/run_eval.py --config configs/experiments/E001.yaml
+uv run python scripts/check_mujoco.py
+```
+
+The evaluation records each episode under `outputs/E001/` and immediately replays it to
+check the event stream and aggregate metrics. Run `uv run python scripts/replay.py <run-directory>`
+to check a saved run again. For a separate optional graphics probe on a working display,
+use `uv run python scripts/check_mujoco.py --render`.
+
+## Evidence so far
+
+| Check | Observed result | Interpretation |
+| --- | --- | --- |
+| [E001 mock](reports/E001.md) | Baseline 5/45, harness 20/45. False success reports fell from 20 to 0. | Checks logic on nine deliberately selected scenarios with five seeds each. |
+| [MuJoCo smoke test](reports/P2A.md) | A falling box came to rest on the ground. | Tests gravity, contact and headless stepping only. |
+| [Go2 + ARX5 audit](docs/research/LEGACY_SYSTEM_AUDIT.md) | Located historical execution code and documented the external control boundary. | No legacy code, policies or robot assets are bundled. |
+
+The scenario mix is synthetic. These numbers cannot estimate a robot's field success rate.
+
+## Where to work
+
+| Location | Responsibility |
+| --- | --- |
+| [Core](src/rua/core/types.py) · [Backend protocol](src/rua/backends/base.py) | State, capabilities, commands and outcomes |
+| [Agents](src/rua/agents/) · [Tasks](src/rua/tasks/) | Scripted plans and task definitions |
+| [Skills](src/rua/skills/) · [Harness](src/rua/harness/) | Setpoints, validation, monitoring, verification and recovery |
+| [Backends](src/rua/backends/) · [Assets](assets/mujoco/) | Discrete mock and isolated physics probe |
+| [Evaluation](src/rua/evaluation/) · [Experiments](experiments/) | Independent scoring, records and replay |
+| [Current status](docs/CURRENT_STATUS.md) · [Environment](docs/ENVIRONMENT.md) | Chinese handoff notes and reproduction details |
+
+No project license has been selected. Third-party code and model weights stay in their original projects.
