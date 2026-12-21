@@ -1,0 +1,14 @@
+{
+ "base":"9275f99447626cb88a17f9c49afa6992d0e2cf55",
+ "plan":"aa58f3426b0da4d511641f8378b3466a9bf98d44",
+ "plan_sha":"97baa8c789ebf0a305beddbec4f8c52957fd443b40fa988c27705385ab66383c",
+ "bench":"20261221T121836.539464Z_696f35ec",
+ "build":"20261221T121955.178684Z_066dd02b",
+ "baseline_index":"d0980fa76cd17149fd9fcc2de391548969df7b7d7bebfde6c08b7e11aaccfb4d",
+ "secondary":"0a64485",
+ "preflight":1,"conditional_confirm":2,"extra_without_fix":0,
+ "mode":"batch","domain":72,
+ "max_pair_ms":6,"tcp_mm":2,"q_rad":0.005,"dq_rad_s":0.05,"tau_Nm":0.1,
+ "sustain_ms":20,"max_gap_ms":12,"snapshots_ms":[0,50,100,250,500],
+ "max_reconstruction_mm":0.001,"max_feedback_residual":0.00001
+}
