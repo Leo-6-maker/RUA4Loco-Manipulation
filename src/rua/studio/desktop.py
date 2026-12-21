@@ -13,6 +13,7 @@ from PyQt5.QtNetwork import QLocalServer, QLocalSocket
 from PyQt5.QtWidgets import QApplication, QComboBox, QHBoxLayout, QScrollArea, QVBoxLayout, QWidget
 
 from rua.studio.panels import Card, Inspector, Manual, ReplayBar, Trace, button, combo, label, row
+from rua.studio.review import Review
 from rua.studio.theme import FAULT_NAMES, SKILL_NAMES, STYLE, TASK_NAMES
 from rua.studio.viewport import Viewport
 
@@ -63,10 +64,17 @@ class Window(QWidget):
         for btn in self.nav:
             btn.setCheckable(True)
         top = row(label("RUA  Studio     ", "brand"), *self.nav, None)
+        self.openers = []
+        self.pending = ""
+        self.active = {}
+        self.last_pipe = time.monotonic()
+        self.managed = False
         if legacy:
             for title, path in legacy.items():
                 opener = button(title, partial(os.startfile, str(path)))
-                opener.setToolTip("在独立窗口打开原 Go2-X5 仿真")
+                opener.setToolTip("独立旧入口，禁止与受管实验并行启动")
+                opener.setDisabled(True)
+                self.openers.append(opener)
                 top.addWidget(opener)
         main.addLayout(top)
         self.alert = label("")
@@ -120,6 +128,18 @@ class Window(QWidget):
         self.preview.setCheckable(True)
         self.preview.setVisible(bool(os.getenv("RUA_GO2_SCENE")))
         live.box.addWidget(self.preview)
+        self.follow = QComboBox()
+        self.follow.addItem("自动跟随", "")
+        self.follow.currentIndexChanged.connect(
+            lambda: self.send("follow", run=self.follow.currentData())
+        )
+        self.finish = button("进入本次回放", self.open_current)
+        self.finish.setEnabled(False)
+        self.demo = button("演示一次  DEMO", self.once)
+        live.box.addWidget(self.follow)
+        live.box.addLayout(row(self.demo, self.finish))
+        if legacy:
+            live.box.addWidget(label("旧入口独立启动，实验期间禁用", "muted"))
         rec = Card()
         rec.box.addLayout(
             row(label("本地记录", "title"), None, button("刷新", lambda: self.send("catalogue")))
@@ -129,11 +149,14 @@ class Window(QWidget):
         self.category = combo(
             {
                 "all": "全部物理记录",
+                "E003-R2": "E003-R2  ·  执行诊断",
+                "E003-S1": "E003-S1  ·  观察开销",
+                "E003-R1": "E003-R1  ·  原生对照",
                 "E003": "E003  ·  Go2-X5 原生仿真",
                 "E002": "E002  ·  移动触达",
                 "skills": "后台技能实验",
-                "playground": "独立测试",
-                "mock": "E001  ·  Mock",
+                "playground": "PLAYGROUND",
+                "mock": "REPLAY · E001  ·  Mock",
             }
         )
         self.category.currentIndexChanged.connect(self.list_runs)
@@ -152,6 +175,8 @@ class Window(QWidget):
         rec.box.addWidget(self.trace)
         self.jump_button = button("跳到首次异常", self.jump)
         rec.box.addWidget(self.jump_button)
+        self.review = Review(self)
+        rec.box.addWidget(self.review)
         self.manual = Manual(self.send)
         self.panels = [live, rec, self.manual]
         for card in self.panels:
@@ -196,7 +221,7 @@ class Window(QWidget):
         if not self.closing:
             self.warn("WSL 进程已退出，请关闭工作台后重新打开。 " + self.errlog)
             self.manual.setDisabled(True)
-            self.link.setText("连接断开")
+            self.link.setText("DISCONNECTED")
 
     def send(self, op, **args):
         self.proc.write((json.dumps({"op": op, **args}) + "\n").encode())
@@ -217,8 +242,65 @@ class Window(QWidget):
             self.send("preview")
         self.view.dirty = True
 
+    def once(self):
+        self.follow.setCurrentIndex(0)
+        self.preview.setChecked(False)
+        self.latest[0] = None
+        self.send("demo")
+
+    def open_current(self):
+        if self.active:
+            self.pending = "outputs/" + self.active["result"]
+            self.category.blockSignals(True)
+            self.category.setCurrentIndex(0)
+            self.category.blockSignals(False)
+            self.select(1)
+
+    def heartbeat(self, info, ids, managed):
+        self.last_pipe = time.monotonic()
+        self.managed = managed
+        for w in [*self.openers, self.demo, self.manual]:
+            w.setDisabled(managed)
+        if getattr(self, "choices", None) != ids:
+            selection = self.follow.currentData()
+            self.follow.blockSignals(True)
+            self.follow.clear()
+            self.follow.addItem("自动跟随", "")
+            for key in ids:
+                self.follow.addItem("固定   " + key[-8:], key)
+            self.follow.setCurrentIndex(max(0, self.follow.findData(selection)))
+            self.follow.blockSignals(False)
+            self.choices = ids
+        run = (info or {}).get("run_id")
+        if self.active.get("run_id") != run:
+            if (self.latest[0] or {}).get("run") != run:
+                self.latest[0] = None
+            if run:
+                self.preview.setChecked(False)
+        self.active = info or {}
+        self.finish.setEnabled(bool(info and info["connection"] == "FINISHED"))
+        if info:
+            s = info
+            age = s.get("frame_age", s["age"])
+            self.link.setText(f"{s['lifecycle']} · {s['controller_mode']} · {s['connection']}")
+            self.description.setText(
+                f"{s['experiment_id']}   {run[-8:]}   {s['condition']}   {s['trial_index']}/{s['trial_count']}\n{s['runner_mode']} · {s['phase']} · sim {s['sim_time']:.2f} s\n数据年龄 {max(0, age):.2f} s   {s['reason']}"
+            )
+        elif not self.latest[0]:
+            self.link.setText("IDLE")
+            self.description.setText("等待后台实验，可查看静态模型或选择回放。")
+        elif self.latest[0].get("state") != "running":
+            self.link.setText("IDLE · 终帧")
+
     def receive(self, topic, data):
-        if topic == "preview":
+        if topic == "status":
+            self.heartbeat(*data)
+        elif topic == "review":
+            self.review.receive(*data)
+        elif topic == "note":
+            self.review.text.clear()
+            self.meta.setText("已保存本地观察 · " + data["run_id"][-8:])
+        elif topic == "preview":
             self.preview_frame = data
         elif topic == "live":
             if data["source"] == "native" and self.preview.isChecked():
@@ -244,6 +326,7 @@ class Window(QWidget):
             if key != self.key:
                 return
             self.frames = frames
+            self.review.load(key, frames and frames[0]["source"] == "native")
             if frames and frames[0]["source"] == "mock":
                 for frame in frames:
                     frame["seed"] = self.catalogue[key][4]
@@ -280,10 +363,18 @@ class Window(QWidget):
             title = TASK_NAMES.get(name, SKILL_NAMES.get(name, name))
             prefix = {"mock": "E001", "playground": "测试", "skills": "技能"}.get(kind, kind)
             text = f"{'✓' if ok else '×'}  {prefix}  {title}  {FAULT_NAMES.get(fault, fault)}  #{seed}  {stamp[9:]}"
-            if kind == "E003":
-                text = f"{'✓' if ok else '×'}  E003   {name}   {stamp[9:]}  ·  {key[-8:]}"
+            if kind.startswith("E003"):
+                text = f"{'✓' if ok else '×'}  {prefix}   {name}   {stamp[9:]}  ·  {key[-8:]}"
             self.records.addItem(text, key)
             self.records.setItemData(self.records.count() - 1, key, Qt.ToolTipRole)
+        if self.pending:
+            i = self.records.findData(self.pending)
+            if i >= 0:
+                self.records.setCurrentIndex(i)
+            else:
+                self.warn("本次没有可用回放")
+                self.records.setCurrentIndex(-1)
+            self.pending = ""
         self.records.blockSignals(False)
         if self.records.count():
             self.load()
@@ -329,6 +420,7 @@ class Window(QWidget):
         self.index = max(0, min(i, len(self.frames) - 1))
         f = self.frames[self.index]
         self.latest[1] = f
+        self.review.position(f)
         self.bar.slider.blockSignals(True)
         self.bar.slider.setValue(self.index)
         self.bar.slider.blockSignals(False)
@@ -365,8 +457,17 @@ class Window(QWidget):
                 self.stop_play()
         if self.isMinimized():
             return
-        if self.mode == 0 and self.last_live and now - self.last_live > 2:
-            self.link.setText("数据已中断，画面停留在最后一帧")
+        if now - self.last_pipe > 1.5:
+            self.link.setText(f"DISCONNECTED · {now - self.last_pipe:.1f} s")
+            for b in self.openers:
+                b.setDisabled(True)
+        elif (
+            not self.active
+            and self.latest[0]
+            and self.latest[0]["state"] == "running"
+            and now - self.last_live > 1.5
+        ):
+            self.link.setText("STALE · 最后可信帧")
         frame = self.latest[self.mode]
         if self.mode == 0 and self.preview.isChecked() and self.preview_frame:
             frame = self.preview_frame
@@ -391,7 +492,17 @@ class Window(QWidget):
             else:
                 self.manual.status.setText("已停止" if frame["state"] == "cancelled" else "已完成")
         if not frame:
-            self.source.setText("等待数据 …")
+            self.source.setText(
+                (
+                    "LIVE · batch / 状态"
+                    if self.active.get("runner_mode") == "batch"
+                    else "LIVE · 等待首帧"
+                    if self.active
+                    else "IDLE"
+                )
+                if self.mode == 0
+                else ("REPLAY" if self.mode == 1 else "PLAYGROUND")
+            )
             self.run_id.clear()
             self.position.clear()
             return
@@ -403,14 +514,16 @@ class Window(QWidget):
                 and frame.get("applied", 0) > 0
                 and frame["desired"] is not None
             )
-            source = "仅模型预览" if preview else "原生回放" if self.mode == 1 else "原生实时"
+            source = "MODEL" if preview else "REPLAY" if self.mode == 1 else "LIVE"
             mode = "WBC 闭环" if active else frame["mode"]
             self.source.setText(f"{source}    /    Go2-X5    /    {mode}")
             self.run_id.setText(frame["run"])
             self.position.setText(
                 "青色  实测 TCP    ·    橙色  求解器目标" if active else "无活动的求解器参考"
             )
-            self.link.setText("静态预览" if preview else "WSL    /    原生 MuJoCo")
+            if self.active or self.mode == 1:
+                return
+            self.link.setText("IDLE · 静态预览" if preview else "WSL    /    原生 MuJoCo")
             self.description.setText(
                 "初始模型姿态，无控制器或物理运行。再次点击预览可返回实时画面。"
                 if preview
@@ -418,18 +531,18 @@ class Window(QWidget):
             )
             return
         titles = {
-            "demo": "●   实时演示     /     MuJoCo",
-            "headless": "●   后台实验     /     MuJoCo",
+            "demo": "DEMO   单次演示     /     MuJoCo",
+            "headless": "LIVE   后台实验     /     MuJoCo",
             "playground": "独立测试     /     MuJoCo",
             "mock": "E001   /   Mock",
         }
         self.source.setText(
-            "实验回放     /     MuJoCo" if self.mode == 1 and src != "mock" else titles[src]
+            "REPLAY     /     MuJoCo" if self.mode == 1 and src != "mock" else titles[src]
         )
-        self.run_id.setText("只读    ·    自动循环" if src == "demo" else frame.get("run", ""))
+        self.run_id.setText("只读    ·    单次演示" if src == "demo" else frame.get("run", ""))
         if self.mode == 0:
             self.link.setText(
-                "已连接    /    " + ("循环演示" if src == "demo" else "正在观察后台实验")
+                "已连接    /    " + ("单次演示" if src == "demo" else "正在观察后台实验")
             )
             self.description.setText(
                 "暂无实时实验。当前画面来自独立的抓放仿真，不计入实验结果。"

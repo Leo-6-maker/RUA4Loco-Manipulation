@@ -8,7 +8,8 @@ from pathlib import Path
 from threading import Condition, Lock, Thread
 
 from rua.evaluation.record import encode
-from rua.studio.archive import catalogue, replay
+from rua.studio.archive import catalogue, inspect_run, replay
+from rua.studio.feed import Follow, annotate, busy, statuses
 from rua.studio.session import Session
 
 OUTPUT = Lock()
@@ -58,45 +59,55 @@ class Clock:
 
 class Live:
     def __init__(self):
-        self.last = 0
-        self.external = None
-        self.stamp = 0
-
-    def display(self, frame):
-        now = time.monotonic()
-        if now - self.last < 0.033 and frame["state"] == "running":
-            return
-        self.last = now
-        paths = Path("outputs/live")
-        if self.external is None or now - self.stamp > 0.2:
-            self.stamp = now
-            self.external = max(
-                (p for p in paths.glob("*.json") if time.time() - p.stat().st_mtime < 3),
-                default=False,
-            )
-        if self.external:
-            try:
-                age = time.time() - self.external.stat().st_mtime
-                if age < 3:
-                    live = json.loads(self.external.read_text())
-                    if age < 1 or live["state"] != "running":
-                        send("live", live)
-                        return
-            except (ValueError, OSError, KeyError):
-                self.external = None
-        send("live", frame)
+        self.follow = Follow()
+        self.demo = False
 
     def loop(self):
-        seed = 42
+        records = []
+        last = None
+        due = 0
         try:
             while True:
-                demo = Session(seed=seed)
-                clock = Clock()
-                demo.execute("pick_place", source="demo", emit=self.display, gate=clock.tick)
-                for _ in range(16):
-                    time.sleep(0.04)
-                    self.display(demo.frame("done"))
-                seed = 42 + (seed - 41) % 5
+                now = time.monotonic()
+                refresh = now >= due
+                if refresh:
+                    records = statuses()
+                    due = now + 0.25
+                info, frame = self.follow.read(records, now)
+                if refresh:
+                    send("status", [info, [s["run_id"] for s in records], busy()])
+                if info:
+                    self.demo = False
+                if frame:
+                    stamp = (frame["run"], frame["frame_seq"])
+                    if stamp != last:
+                        send("live", frame)
+                        last = stamp
+                elif not info and not self.follow.fixed:
+                    paths = list(Path("outputs/live").glob("*.json"))
+                    path = max(paths, key=lambda p: p.stat().st_mtime, default=None)
+                    if path and time.time() - path.stat().st_mtime < 1:
+                        if path.stat().st_mtime != last:
+                            last = path.stat().st_mtime
+                            send("live", json.loads(path.read_text()))
+                    elif self.demo and not busy():
+                        self.demo = False
+                        clock = Clock()
+
+                        def tick(clock=clock):
+                            if busy():
+                                return False
+                            send("status", [None, [s["run_id"] for s in statuses()], False])
+                            return clock.tick()
+
+                        Session(seed=42).execute(
+                            "pick_place",
+                            source="demo",
+                            emit=lambda f: send("live", f),
+                            gate=tick,
+                        )
+                        due = 0
+                time.sleep(0.034)
         except BrokenPipeError:
             return
         except Exception as exc:
@@ -161,13 +172,40 @@ class Sandbox:
 def main():
     sandbox = Sandbox()
     sandbox.reset({})
-    Thread(target=Live().loop, daemon=True).start()
+    live = Live()
+    Thread(target=live.loop, daemon=True).start()
     index = {}
     try:
         for line in sys.stdin:
             try:
                 cmd = json.loads(line)
-                if cmd["op"] == "preview":
+                if cmd["op"] == "follow":
+                    live.follow.fixed = cmd["run"]
+                    if not cmd["run"]:
+                        live.follow.active = ""
+                elif cmd["op"] == "demo" and not busy():
+                    live.follow.fixed = live.follow.active = ""
+                    live.demo = True
+                elif cmd["op"] == "note":
+                    send(
+                        "note",
+                        annotate(
+                            Path("outputs"),
+                            Path(cmd["key"]).name,
+                            cmd["time"],
+                            cmd["event"],
+                            cmd["text"],
+                            cmd["status"],
+                        ),
+                    )
+                elif cmd["op"] == "review":
+                    key = cmd["key"]
+                    if index[key][1].startswith("E003"):
+                        send("review", [key, inspect_run(Path(key))])
+                elif cmd["op"] == "run" and busy():
+                    send("idle", True)
+                    raise RuntimeError("Native experiment active")
+                elif cmd["op"] == "preview":
                     send("preview", json.loads(Path("outputs/native_preview.json").read_text()))
                 elif cmd["op"] == "catalogue":
                     index = catalogue()

@@ -50,14 +50,37 @@ def catalogue(root=Path("outputs")):
                 index[str(file.parent)] = [folder.name[:15], "mock", mode, fault, int(seed), ok]
             except (ValueError, KeyError, OSError):
                 continue
+    for kind in ("E003-R1", "E003-R2", "E003-S1"):
+        for file in (root / kind / "runs").glob("*/metrics.json"):
+            try:
+                folder = file.parent
+                m = json.loads((folder / "manifest.json").read_text())
+                r = json.loads(file.read_text())
+                if (folder / "frames.jsonl").exists() or (folder / "sim.bin").exists():
+                    name = " ".join([m["block"], m.get("group") or m["condition"], r["status"]])
+                    index[str(folder)] = [
+                        folder.name[:15],
+                        kind,
+                        name,
+                        "none",
+                        None,
+                        r["status"] == "PASS",
+                    ]
+            except (ValueError, KeyError, OSError):
+                continue
     return index
 
 
 def replay(folder, category):
-    if category == "E003":
+    if category.startswith("E003"):
         root = Path(folder)
         model = json.loads((root / "manifest.json").read_text())["model"]
-        frames = [json.loads(line) for line in (root / "frames.jsonl").read_text().splitlines()]
+        if (root / "frames.jsonl").exists():
+            frames = [json.loads(line) for line in (root / "frames.jsonl").read_text().splitlines()]
+        else:
+            frames = list(raw_frames(root, 0.02))
+            if frames:
+                frames[-1]["state"] = "failed"
         if not frames or any(
             f["source"] != "native"
             or f["model"] != model
@@ -109,3 +132,53 @@ def replay(folder, category):
                 )
             )
     return frames
+
+
+def raw_frames(folder, period):
+    import os
+
+    from rua.studio.native import SCENE, NativeModel
+    from rua.studio.native_stream import Reader
+
+    model = NativeModel(Path(os.getenv("RUA_SIM_ROOT", "../wbc_mujoco_minimal")) / SCENE)
+    if model.digest != json.loads((folder / "manifest.json").read_text())["model"]:
+        raise ValueError("Native scene mismatch")
+    yield from Reader(folder, model).read(period)
+
+
+def inspect_run(folder):
+    """The chart uses all native samples. Alignment uses WSL monotonic time."""
+    metrics = json.loads((folder / "metrics.json").read_text())
+    marks = {}
+    for line in (folder / "ros.jsonl").read_text().splitlines():
+        t, k, v = json.loads(line)
+        if k == "phase":
+            marks.setdefault(v, t)
+            if v == "R1_drift":
+                marks["start"] = t
+        elif k == "send":
+            marks["start"] = marks["requested"] = t
+        elif k == "key" and v == "2":
+            marks["HOLD request"] = t
+        elif k == "mode" and v == "HOLD" and "HOLD request" in marks:
+            marks.setdefault("HOLD ack", t)
+        elif k == "abort_cause":
+            marks["abort"] = t
+    for m in metrics.get("motion", []):
+        if m.get("rx"):
+            marks["planner"] = m["rx"]
+        if m.get("solver"):
+            marks["solver"] = m["solver"]
+    chain = metrics.get("chain", {})
+    for k in ("callback", "read", "change", "last_apply"):
+        if chain.get(k):
+            marks[k] = chain[k]
+    curves = []
+    file = folder / "layers.jsonl"
+    if file.exists():
+        for line in file.open():
+            r = json.loads(line)
+            curves.append([r["t"], r["selected"], r["applied"][2], r["opt"][2]])
+    return dict(
+        events=marks, trace=[[f["wall"], f["ee"][2]] for f in raw_frames(folder, 0)], layers=curves
+    )
