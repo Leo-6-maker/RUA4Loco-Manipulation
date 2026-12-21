@@ -1,6 +1,6 @@
 # 当前状态
 
-> **本轮 Codex 入口**　[SYS0-R1 接管诊断与首次原生 reach](plans/SYS0_R1_WBC_HANDOFF.md)。先复算启动瞬态与 B 保持窗口，再按证据补充只读观测。准入通过后接续[原生技能基线](plans/NATIVE_SYS0_HARNESS.md)。E005-R1 仅做配对审计。下方记录对应远端公开基线，本地新增实验仍须在本机核验。
+> **本轮 Codex 入口**　[SYS0-R2 空载接管单因素对照](plans/SYS0_R2_HOME_TARGET.md)。先复算 [R1](plans/SYS0_R1_WBC_HANDOFF.md) 证据。在明确授权的独立仿真副本内，检验最后有效 HOME 位置目标对早期下落、交接冲击和稳态偏差的影响。本轮只离线检查 reach 准入。以下为公开基线记录，本计划未新增实验结果。
 
 **主线为原生 Go2-X5 非 VLA 参数化运动技能。** [路线图](../ROADMAP.md) · [架构](ARCHITECTURE.md) · [复现步骤](START_HERE.md) · [CI](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/actions/workflows/ci.yml)
 
