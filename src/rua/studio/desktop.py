@@ -364,7 +364,7 @@ class Window(QWidget):
             prefix = {"mock": "E001", "playground": "测试", "skills": "技能"}.get(kind, kind)
             text = f"{'✓' if ok else '×'}  {prefix}  {title}  {FAULT_NAMES.get(fault, fault)}  #{seed}  {stamp[9:]}"
             if kind.startswith("E003"):
-                text = f"{'✓' if ok else '×'}  {prefix}   {name}   {stamp[9:]}  ·  {key[-8:]}"
+                text = f"{'✓' if ok else '×'}  {key[-8:]}  {prefix}   {name}   {stamp[9:]}"
             self.records.addItem(text, key)
             self.records.setItemData(self.records.count() - 1, key, Qt.ToolTipRole)
         if self.pending:

@@ -26,7 +26,9 @@ class Plot(QWidget):
             return
         low, high = min(values), max(values)
         p.drawText(8, 19, f"TCP Z   {low:.1f} – {high:.1f} mm   /   WSL")
-        p.drawText(8, 140, "−1 s               0                           +4 s")
+        p.drawText(8, 140, "−1 s")
+        p.drawText(4 + (w - 16) // 5, 140, "0")
+        p.drawText(w - 38, 140, "+4 s")
 
         def px(t):
             return 8 + (w - 16) * (t + 1) / 5
@@ -58,6 +60,8 @@ class Review(QWidget):
         self.plot = Plot()
         self.status = label("", "muted")
         self.status.setWordWrap(True)
+        self.status.setMinimumHeight(5 * self.status.fontMetrics().lineSpacing() + 10)
+        self.setMinimumHeight(430)
         self.text = QLineEdit()
         self.text.setPlaceholderText("本地观察，不写入实验")
         self.state = combo({"open": "待查", "reviewed": "已阅", "closed": "关闭"})

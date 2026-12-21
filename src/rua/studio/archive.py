@@ -150,13 +150,25 @@ def inspect_run(folder):
     """The chart uses all native samples. Alignment uses WSL monotonic time."""
     metrics = json.loads((folder / "metrics.json").read_text())
     marks = {}
+    prior = None
+    request = None
+    windows = []
     for line in (folder / "ros.jsonl").read_text().splitlines():
         t, k, v = json.loads(line)
+        if k == "ee" and request is None:
+            prior = v[0]
+        elif (
+            k in ("target_window", "policy_window")
+            and request is not None
+            and "E_cancel" not in marks
+        ):
+            windows.append((t, k, v))
         if k == "phase":
             marks.setdefault(v, t)
             if v == "R1_drift":
                 marks["start"] = t
         elif k == "send":
+            request = v
             marks["start"] = marks["requested"] = t
         elif k == "key" and v == "2":
             marks["HOLD request"] = t
@@ -169,6 +181,20 @@ def inspect_run(folder):
             marks["planner"] = m["rx"]
         if m.get("solver"):
             marks["solver"] = m["solver"]
+    if (
+        request
+        and prior is not None
+        and "solver" not in marks
+        and folder.parents[1].name == "E003-R1"
+    ):
+        # Preserve interrupted R1 prefixes even if their metrics omit motion.
+        from rua.evaluation.r1_request import match
+
+        targets, matched, _ = match(windows, request, prior)
+        if targets:
+            marks["planner"] = min(t for t, _ in targets.values())
+        if matched:
+            marks["solver"] = min(matched.values())
     chain = metrics.get("chain", {})
     for k in ("callback", "read", "change", "last_apply"):
         if chain.get(k):
@@ -176,8 +202,25 @@ def inspect_run(folder):
     curves = []
     file = folder / "layers.jsonl"
     if file.exists():
+        # Marker only if the selected policy carries the actual requested window.
+        motions = metrics.get("motion", [])
+        selected = set()
+        if motions:
+            from rua.evaluation.r2 import table
+
+            spans = {
+                (round(w["epoch"], 7), round(w["end"], 7)) for w in motions[0].get("windows", [])
+            }
+            for b in table(folder, "bridge"):
+                if (round(b[74], 7), round(b[75], 7)) in spans and b[1] >= marks.get(
+                    "requested", float("inf")
+                ):
+                    selected.add(b[6])
+                    marks.setdefault("selected", float(b[1]))
         for line in file.open():
             r = json.loads(line)
+            if r["payload"] and r["selected"] in selected:
+                marks.setdefault("applied", r["apply_s"])
             curves.append([r["t"], r["selected"], r["applied"][2], r["opt"][2]])
     return dict(
         events=marks, trace=[[f["wall"], f["ee"][2]] for f in raw_frames(folder, 0)], layers=curves

@@ -72,3 +72,41 @@ def test_initial_hold_is_not_ack(monkeypatch):
     ev = [(1, "mode", "HOLD"), (2.9, "create", {"value": "2"}), (3, "key", "2")]
     assert r2.hold_chain(None, ev)["class"] == "ack_missing_or_late"
     assert r2.hold_chain(None, ev + [(3.1, "mode", "HOLD")])["class"] == "PASS"
+
+
+def test_follow_uses_registration_time_and_retains_terminal(tmp_path):
+    from rua.studio.feed import statuses
+
+    status = tmp_path / "status"
+    for name, started in [("z", 1), ("a", 2)]:
+        atomic(
+            status / (name + ".json"),
+            dict(
+                schema="rua-status-2",
+                run_id=name,
+                started=started,
+                runner_mode="batch",
+                pid=1,
+                lifecycle="RUNNING",
+                heartbeat=1,
+            ),
+        )
+    follow = Follow(tmp_path)
+    assert follow.read(statuses(tmp_path), 1)[0]["run_id"] == "a"
+    records = statuses(tmp_path)
+    for item in records:
+        item["lifecycle"] = "TECHNICAL_ERROR"
+    assert follow.read(records, 4)[0]["lifecycle"] == "TECHNICAL_ERROR"
+    assert Follow(tmp_path).read(records, 4) == (None, None)
+
+
+def test_s0_archive_rejects_wrong_layout(tmp_path):
+    from rua.studio.archive import catalogue, replay
+
+    path = tmp_path / "E003-R2/runs/r"
+    atomic(path / "manifest.json", dict(model="same", condition="M0", block="pilot"))
+    atomic(path / "metrics.json", dict(status="FAIL"))
+    atomic(path / "frames.jsonl", dict(q=[1] * 26, source="native", model="same", run="r"))
+    assert not catalogue(tmp_path)[str(path)][-1]
+    with pytest.raises(ValueError):
+        replay(path, "E003-R2")
