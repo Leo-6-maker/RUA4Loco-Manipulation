@@ -45,7 +45,7 @@ HEADER = r"""
 #include <string>
 namespace {
 namespace log2r {
-constexpr unsigned N=32768, W=88;
+constexpr unsigned N=65536, W=88;
 static std::atomic<unsigned> idx{0};
 static std::atomic<unsigned> received{0};
 static double* storage(){

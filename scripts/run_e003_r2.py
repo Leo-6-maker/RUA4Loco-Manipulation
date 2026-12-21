@@ -45,7 +45,7 @@ def identity(ws, model, experiment, old):
         build_id=("v1" if old else build["products"]["sim"][:12]),
         trace_build=build,
         r2=read(f),
-        layout2="mmap-88x32768-v1",
+        layout2="mmap-88x65536-v1",
         trial="hold",
         host=os.uname().release,
     )
@@ -100,7 +100,7 @@ def run(ws, spec, binary, condition, stage, slot, mode, old=False, group=None):
         group=group,
         runner_mode=mode,
         index=slot,
-        count=15 if stage == "confirm" else 5,
+        count=15 if stage == "confirm" else 5 if stage == "pilot" else 1,
         started=time.time(),
         mono=time.monotonic(),
     )
@@ -199,11 +199,13 @@ def main():
         for slot, key in enumerate(schedule, 1):
             if a.slot and slot != a.slot:
                 continue
-            if a.s1 and a.s1 != key:
+            if a.s1 and a.stage in ("pilot", "confirm") and a.s1 != key:
                 continue
             paths = sorted((OUT / experiment / "runs").glob("*/manifest.json"))
             records = [(read(f), f.parent) for f in paths]
             if a.stage in ("pilot", "confirm"):
+                if a.s1 and a.mode != ("batch" if key == "A" else "observe"):
+                    raise ValueError("Mismatched S1 mode")
                 if any(
                     m["block"] == a.stage
                     and m["index"] == slot

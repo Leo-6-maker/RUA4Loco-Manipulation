@@ -28,7 +28,7 @@ def classify(chain):
 
 def table(folder, name):
     raw = np.memmap(folder / (name + ".bin"), dtype="<f8", mode="r").reshape(-1, 88)
-    if len(raw) != 32769 or raw[0, 0]:
+    if len(raw) != 65537 or raw[0, 0]:
         raise ValueError("Overflow or truncation " + name)
     data = raw[1:][raw[1:, 0] > 0]
     if (
