@@ -1,0 +1,34 @@
+experiment_id: E001
+backend: mock
+task: mobile_pick
+seeds: [7, 42, 101, 204, 305]
+faults:
+  - none
+  - target_unreachable
+  - first_grasp_failure
+  - persistent_grasp_failure
+  - target_displacement
+  - object_slip
+  - timeout
+  - backend_failure
+  - safety_stop
+budgets:
+  max_calls: 24
+  max_sim_s: 5.0
+methods:
+  baseline:
+    precondition_check: false
+    execution_monitor: false
+    outcome_verification: false
+    local_recovery: false
+    structured_feedback: false
+    max_retries: 0
+    max_replans: 0
+  harness:
+    precondition_check: true
+    execution_monitor: true
+    outcome_verification: true
+    local_recovery: true
+    structured_feedback: true
+    max_retries: 2
+    max_replans: 1
