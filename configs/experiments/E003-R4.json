@@ -1,0 +1,78 @@
+{
+  "schema": "r4.2",
+  "plan": "c67fc6219c750bce776498d3fb4ef44f40e09c10fd08c37f3583ea037c1dced0",
+  "files": {
+    "audit/history.json": "8fa83b72a640dc254c584de2752d6233683671ef59347cde1a9baf468a10c73c",
+    "offline/20261221T085632.944126Z_ef7ecde0/meta.json": "ba4b08747b0b3569dd9736d777bd060d7e65e92575623303eccc37e9684b46df",
+    "offline/20261221T085632.944126Z_ef7ecde0/df2b2b44.json": "57f84fed4dcdee7c795f607ced6fa26412f7e3fe383a879729409b4d8b5329d0",
+    "offline/20261221T085632.944126Z_ef7ecde0/c2e2adff.json": "9b48ff2d2b1dec531acd42ed19c4922d0e24ed51af7ae6772ef0dea8455e42dd",
+    "offline/20261221T085632.944126Z_ef7ecde0/fcd8496f.json": "18b93f451a8b7eb67ae2ab2ecd1a85ec53b02b94d4f4e075fcca89b78bfcff17",
+    "verify/20261221T090000.169218Z_79b119bc/native.json": "6b3ca026d94dca729755846316b337c2267aa123c4dea5f9c36873b2c74a0c7b"
+  },
+  "planner": {
+    "install/lib/python3.12/site-packages/go2_x5_planning/ee_trajectory.py": "3fd59ca29b257a4fec2a66409d33099d0cc0befe4ef6a5039d80b44d03dadf90",
+    "install/lib/python3.12/site-packages/go2_x5_planning/ee_trajectory_node.py": "29a905d66a221c0efa504f0b6ccaef94ebe6290a9fbbb5b767667beb0f5199e5",
+    "install/share/go2_x5_ocs2/launch/go2_x5_ros_mpc.launch.py": "9ebd8ac9bdcc1b674f12f6bee3721a2d45e98ba08b8b008402c512e31e2f6b0f",
+    "install/lib/go2_x5_planning/ee_trajectory_node": "6c11fad5116138f004b85389ba8829b1f8711a65cbd1e276c1dd3c1624c8ad18",
+    "install/share/ocs2_msgs/msg/MpcTargetTrajectories.msg": "25466eb6aaa378652c1f0dbe11c4d34477debe06642cbb822e0aeaa144853fae",
+    "install/share/ocs2_msgs/msg/MpcState.msg": "bd5dc349d705491a86e78cb525e1efb30afbf63644ccdb922ce8cfe6f206aebc",
+    "install/share/ocs2_msgs/msg/MpcInput.msg": "109e5528c62920c2671c7ffed6094f84e95ae69206eb4195ab7eb5365a20c891"
+  },
+  "ids": [
+    "df2b2b44",
+    "c2e2adff",
+    "fcd8496f"
+  ],
+  "baseline": "a274c48a26479177d9df2a04ccdd350f67084bbd",
+  "preflight": "20261221T093017.531764Z_13b8f6a2",
+  "inventory": "c81b9520ec4615a028b7f98d6901e8b766e37ef74dc1c4c6010e8d0c7a51b8c8",
+  "mode": "offline",
+  "cold_starts": 0,
+  "seed": null,
+  "arms": [
+    "N",
+    "RR-stock",
+    "RR-keep"
+  ],
+  "clock": "controller_s",
+  "frame": "world",
+  "tcp": "gripper_center",
+  "quaternion": "xyzw",
+  "duration_s": 2.5,
+  "pre_s": 0.05,
+  "horizon_s": 2,
+  "step_s": 0.05,
+  "schedule": "every archived multi-state target from send to E_cancel; exact stamp joins",
+  "rules": {
+    "t0": "first scheduled observation stamp",
+    "ts": "first emitted start, N virtual t0",
+    "expiry": "no message TTL; compare finite effective domain only",
+    "discrete": "exact; no reordering or time collapse",
+    "equivalence": "stationary singleton; exact linear + shortest SLERP contract; full coverage, all windows and lifecycle",
+    "P0": "two isolated runs exact observable equality including times, shapes and floats; historical u and dispatch order unknown"
+  },
+  "tolerance": {
+    "clock_s": 1e-09,
+    "position_m": 4.76837158203125e-07,
+    "angle_rad": 9.5367431640625e-07,
+    "norm": 9.5367431640625e-07,
+    "v_m_s": 9.5367431640625e-06,
+    "omega_rad_s": 1.9073486328125e-05,
+    "a_m_s2": 0.00038146972656249995,
+    "alpha_rad_s2": 0.0007629394531249999,
+    "source": "1 ns observation resolution; float32 epsilon e at unit scale, position 4e (two 3-vectors), norm and shortest angle 8e (4-vector normalization and double angle); velocity eps/0.05, FD acceleration 2eps/0.05^2; exact P0 repeat residual 0. Event identity, grid, zero input and flags exact.",
+    "nominal": "R3 pre-FK, bind and grid exact; gap/step 1e-8 mm or deg for float64 atan2 vs acos; wire rates 1e-5 m/s, 1e-3 m/s^2 (one float32 endpoint rounded over 50 ms and FD)"
+  },
+  "limits": {
+    "m": 0.01,
+    "v": 0.0075,
+    "a": 0.009238,
+    "angular": null,
+    "source": "E003_R1 C0/C1 measured-origin check; E003_R2 quintic envelope; E003_R3 B switch/step, no angular authorization"
+  },
+  "calibration": {
+    "df2b2b44": "c7512269da3ad2a9b5d2d84525d41d90162fb962f0c484c1aca1eab0c25967f2",
+    "c2e2adff": "a361df1387eaec2edc3a3f593a91b34b32b9cb616d57540035da3ae7111ae5f2",
+    "fcd8496f": "96ea64a853f36bde3e79fdd0b371814d9e73327dc9ee98ee504a5e143c3be462"
+  }
+}
