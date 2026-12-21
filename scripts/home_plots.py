@@ -51,7 +51,7 @@ def make(out, nominal):
     fig.text(
         0.045,
         0.901,
-        "Physics at 2 ms intervals. Dots mark the first applied WBC control. Paired lines use the scheduled blocks.",
+        "Physics at 2 ms intervals. Dots mark the first applied WBC control. P2 exceeded the pre-switch position limit and is shown for context.",
         color="#486373",
     )
     fig.legend(
@@ -90,20 +90,22 @@ def make(out, nominal):
         strict=True,
     ):
         ax.set(title=desc, ylabel=label)
+    axs[0, 0].set_ylim(-0.15, 2.75)
+    axs[0, 1].set_ylim(-14, 2)
     ax = axs[1, 1]
     for n in (1, 2, 3):
         pair = sorted([q for p, q in items if q["pair"] == n], key=lambda q: q["arm"])
         if len(pair) != 2:
             continue
         y = [q["rms"] for q in pair]
-        ax.plot([n - 0.24, n + 0.24], y, color="#8a99a7", lw=1.4)
+        ax.plot([n - 0.24, n + 0.24], y, color="#8a99a7", lw=1.4, ls="--" if n == 2 else "-")
         for k, c in enumerate((RUST, TEAL)):
             pos = n - 0.24 + k * 0.48
             ax.scatter(pos, y[k], s=50, c=c, zorder=4)
             ax.annotate(
                 f"{y[k]:.2f}", (pos, y[k]), xytext=(0, 8), textcoords="offset points", ha="center"
             )
-    ax.set_xticks([1, 2, 3], ["P1   AB", "P2   BA", "P3   AB"])
+    ax.set_xticks([1, 2, 3], ["P1   AB", "P2   BA *", "P3   AB"])
     ax.margins(0.16, 0.2)
     fig.savefig(out / "pairs.png", dpi=160)
     plt.close(fig)
