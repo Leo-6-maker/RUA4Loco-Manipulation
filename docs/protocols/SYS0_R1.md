@@ -44,3 +44,26 @@ resolutions exceed digitization and old FK disagreement. They do not change admi
 Order is unresolved within a pairing interval. First solve on actual data, preregister
 one prediction, falsifier and variable before a single diagnostic test. No controller tuning.
 Archive conditional skill refusals and replay, paired secondary audit and regression.
+
+## T2 diagnostic preregistration after T1, before the counterfactual
+
+Run 177f88d6 passed stationary qualification. An initial read of J4 shows that
+the HOME command is zero while the joint sits around −0.052 rad. With no target
+valid yet, command position becomes the sensor reading and ctrl falls from about
+1.295 Nm to zero. The initial descent precedes applied commands. The trace records
+a feedforward controller. The single hypothesis is that removing HOME position
+error removes the supporting PD torque at entry. This targets the early descent
+only. A different cause of the later positive error may coexist.
+
+First reproduce actual PD on all six axes using the saved sensor samples, gain,
+velocity and feedforward commands. Require max discrepancy below 1e-5 Nm and
+associate the applied control with subsequent integration. At precisely the first
+unsupported-command sample change only the six position setpoints to the last
+HOME setpoints, holding every other value constant. Prediction for J4 across both
+historical runs and T1: initial actual torque loses >1 Nm against HOME, bias
+remains >1 Nm, and offline substitution restores torque within 0.1 Nm of HOME.
+A mismatch, recovery below that bound, absence of the no-command interval, or
+actual descent starting only after new commands falsifies the corresponding
+mechanism or renders it unidentifiable. Inspect joint limits and forces including
+J3. No dynamics stepping, post-hoc gain changes or live substitution. Do not
+infer later settling, safety, or task feasibility from torque reconstruction.
