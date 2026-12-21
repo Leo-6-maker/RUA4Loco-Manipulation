@@ -21,7 +21,6 @@ R2 = OLD / "outputs/E003-R2/runs"
 CACHE = Path.home() / ".cache"
 BASE = "a274c48a26479177d9df2a04ccdd350f67084bbd"
 IDS = ["df2b2b44", "c2e2adff", "fcd8496f"]
-WIN = Path("/mnt/d/Users/NUS-courses/rua for loco-manipulation")
 
 
 def read(p):
@@ -49,6 +48,8 @@ def blob(rev, k):
 
 
 def snapshot():
+    win = Path((OUT / "windows-root.txt").read_text().strip())
+    need((win / "MuJoCo.cmd").is_file() and (win / "local_mujoco").is_dir(), "launcher root")
     data = {}
     for tag, base in [
         ("src", WS / "src"),
@@ -56,7 +57,7 @@ def snapshot():
         ("launch", WS / "local_mujoco"),
         ("trace", CACHE / "rua-e003-r2"),
         ("pair", CACHE / "rua-e003-r3"),
-        ("local", WIN / "local_mujoco"),
+        ("local", win / "local_mujoco"),
         ("r3", R3),
     ]:
         for p in base.rglob("*"):
@@ -64,7 +65,7 @@ def snapshot():
                 tag != "local" or p.suffix in (".ps1", ".bat", ".cmd", ".py", ".vbs", ".sh", ".lnk")
             ):
                 data[f"{tag}/{p.relative_to(base)}"] = sha(p)
-    for p in [*WIN.glob("*.cmd"), *WS.glob("*.sh")]:
+    for p in [*win.glob("*.cmd"), *WS.glob("*.sh")]:
         data["launcher/" + p.name] = sha(p)
     for k in git("ls-files", "-z").decode().split("\0")[:-1]:
         data["tracked/" + k] = sha(OLD / k)
