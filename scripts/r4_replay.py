@@ -34,6 +34,7 @@ def extract(key):
     spec = read(d / "manifest.json")
     need(
         spec["condition"] == past["condition"] == "M0"
+        and spec["block"] == "confirm"
         and spec["git_commit"] == past["version"]
         and spec["runner_mode"] == "batch",
         key,
@@ -126,6 +127,12 @@ def extract(key):
         all(mode == "WBC" for t, mode in stream("mode") if send - 0.25 <= t < cancel)
         and next(v for t, v in reversed(stream("mode")) if t < send) == "WBC",
         "mode",
+    )
+    need(all(v[2] == 1 for wall, v in stream("ee") if send - 0.05 < wall < cancel), "EE not ready")
+    need(
+        all(epoch < cancel for epoch, _ in wins)
+        and all(tick["ee"][0] == tick["obs"][0] for tick in ticks),
+        "tick clock",
     )
     observed = [v[0] for t, v in stream("obs") if send < t < cancel]
     raw_times = re.findall(

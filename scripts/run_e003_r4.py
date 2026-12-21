@@ -6,6 +6,7 @@ import sys
 import traceback
 
 from r4_custody import IDS, OUT, R3, ROOT, need, read, sha
+from r4_pairs import paired, positive
 from r4_replay import calibrate, extract, nominal
 
 from rua.evaluation.record import revision, run_dir, write_json
@@ -39,7 +40,18 @@ def main(stage):
             },
         ),
     )
+    need(IDS == config["ids"], "snapshot slots")
+    if stage == "paired":
+        need(not rev["git_dirty"] and rev["git_commit"], "clean freeze required")
     errors = []
+    slots = {key: {arm: "BLOCKED" for arm in config["arms"]} for key in IDS}
+    write_json(out / "planned.json", slots)
+    if stage == "paired":
+        try:
+            positive(out)
+        except Exception:
+            (out / "guard-error.txt").write_text(traceback.format_exc())
+            raise
     for key in IDS:
         d = out / key
         d.mkdir()
@@ -52,15 +64,24 @@ def main(stage):
             write_json(d / "R3-B.json", past)
             result = dict(m0=check, nominal=repro, m0_gap=x["history"]["m0_gap"])
             write_json(d / "P0.json", result)
-            print(key, json.dumps(result), flush=True)
+            if stage == "paired":
+                need(
+                    sha(d / "P0.json") == config["calibration"][key]
+                    and check["exact_fields"]
+                    and repro["R3_match"],
+                    "P0 changed",
+                )
+                slots[key] = paired(d, x, config)
+            print(key, json.dumps(slots[key] if stage == "paired" else result), flush=True)
         except Exception:
             errors.append(key)
             (d / "error.txt").write_text(traceback.format_exc())
             traceback.print_exc()
+    write_json(out / "slots.json", slots)
     need(not errors, errors)
 
 
 if __name__ == "__main__":
     (stage,) = sys.argv[1:]
-    need(stage == "preflight-v2", stage)
+    need(stage in ("preflight-v2", "paired"), stage)
     main(stage)
