@@ -2,7 +2,9 @@
 
 **主线为原生 Go2-X5 非 VLA 参数化运动技能。** [路线图](../ROADMAP.md) · [架构](ARCHITECTURE.md) · [复现步骤](START_HERE.md) · [CI](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/actions/workflows/ci.yml)
 
-- **P3A / [E003-R2](../reports/E003_R2.md)** 15 次确认，14 次完整，1 次 B 超限。H0 和 E2 各 3 次达到条件，M0、Z+、Z− 无完整跟踪通过。HOLD 后仍有 54–61 mm 世界位移，冷启动仅 50/91 对通过。禁止把末秒稳定用作携物锁定。下一步先以 H0 单因素验证输入交接修复。
+- **P3A / [E003-R3](../reports/E003_R3.md)** 静止交接在独立候选构建通过 5 次确认。原版 3 次中 fa8d7a2a 记录到回调写入后被旧周期清除，2 s 超时。封存其余原版槽，候选独立复检后仅用原定余槽。原工作区未替换。共同 1.5 s 内 WBC 漂移 0.53–0.88 mm，旧参考静差约 33 mm，HOLD 漂移 55.37–56.19 mm。在线 B、W2、运动取消仍阻塞。下一项仅离线检验 RR 首点连续性。
+- **[Studio S2](STUDIO.md)** Windows 事件逐项定位、窗口有效性与相对漂移对照已验证。原生阴影默认关闭。正式组继续 batch。跨本体[能力表](../reports/E003_R3_capabilities.json)仅支持当前构建无负载静止切换和末秒关节保持，合成测试未证明跨本体迁移。
+- **P3A / [E003-R2](../reports/E003_R2.md)** 15 次确认，14 次完整，1 次 B 超限。H0 和 E2 各 3 次达到条件，M0、Z+、Z− 无完整跟踪通过。HOLD 后仍有 54–61 mm 世界位移，冷启动仅 50/91 对通过。禁止把末秒稳定用作携物锁定。交接复核见 R3。
 - **桌面入口** [原生观察](STUDIO.md) 空闲显示 Go2-X5。DEMO 单次播放经过验证的 WBC 记录，默认回放分类仅显示原生记录。简化小车需要手动选择。
 - **[Studio S0 / S1](../reports/E003_S1.md)** Windows 可空闲、固定来源、定位原生事件、对照 TCP、标注和单独回放。正式采集默认 batch。S1 的 b7256cda 直接记录到 HOLD 键在消费前被清除，禁止将其解释为 Windows 因果效应。[D3](research/E003_D3.md) 仅合成格式验证。G2、正式交接与 E004 继续阻塞。
 - [Expert 复用审计](research/EXPERT_REUSE_AUDIT.md)核对两份历史提交。原专家原生抓持、抬升、保持 8/8，综合移动成功 7/8。历史执行版本与本机原生三件套摘要不同。未复现历史 Teacher。
