@@ -98,9 +98,9 @@ class Trial(legacy.Trial):
         if (
             self.owners(legacy.KEY) != [legacy.SIM]
             or self.owners(legacy.REF) != [MANAGER]
-            or self.owners(BASE) != [legacy.SIM]
+            or sorted(self.owners(BASE)) != sorted([legacy.SIM, self.node.get_name()])
         ):
-            raise RuntimeError("Nonexclusive command receivers")
+            raise RuntimeError(f"Nonexclusive command receivers: {self.owners(BASE)}")
         for topic, name in [
             (BASE, WBC),
             (legacy.REF, self.node.get_name()),
@@ -202,7 +202,8 @@ class Trial(legacy.Trial):
     def run(self, binary):
         try:
             super().run(binary)
-        except Exception:
+        except Exception as exc:
+            self.log("abort_cause", str(exc))
             if (
                 self.last.get("mode") == "WBC"
                 and not self.released
