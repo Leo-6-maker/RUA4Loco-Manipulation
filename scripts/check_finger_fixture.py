@@ -35,7 +35,7 @@ def vector(v):
     return " ".join(str(float(x)) for x in v)
 
 
-def build(detached=False, object_on_bench=False):
+def build(detached=False, object_on_bench=False, *, offset=0.0, xml_only=False):
     tree = ET.fromstring(re.sub(r"<!--.*?-->", "", ROBOT.read_text(), flags=re.S))
     design = ET.parse(URDF).getroot()
     tree.find("compiler").set("meshdir", str((ROBOT.parent / "assets").resolve()))
@@ -115,12 +115,14 @@ def build(detached=False, object_on_bench=False):
         ET.SubElement(
             world, "geom", type="plane", pos=vector(center - [0, 0, 0.0201]), size=".3 .3 .01"
         )
-        box = ET.SubElement(world, "body", name="coupon", pos=vector(center))
+        box = ET.SubElement(world, "body", name="coupon", pos=vector(center + [0, offset, 0]))
         ET.SubElement(box, "freejoint", name="coupon_free")
         ET.SubElement(
             box, "geom", name="coupon_geom", type="box", size=".020 .020 .020", mass=".05"
         )
     xml = ET.tostring(root, encoding="unicode")
+    if xml_only:
+        return xml
     return mj.MjModel.from_xml_string(xml), hashlib.sha256(xml.encode()).hexdigest()
 
 
