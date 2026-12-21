@@ -11,14 +11,14 @@ from rua.studio.native import digest, fingerprint
 from rua.studio.panels import button
 
 
-def display_model(root, archive, index_hash, scene, scene_hash, source_hash):
+def display_model(root, archive, index_hash, scene, scene_hash, source_hash, *, bench_root=None):
     index = root / "archive" / archive / "index.json"
     if digest(index) != index_hash or fingerprint(scene) != source_hash:
         raise ValueError("Unrecognized recording or mesh set")
     ((bench, model_hash),) = {
         (item["bench"], item["hand_model"]) for item in json.loads(index.read_bytes()).values()
     }
-    path = root / "bench" / bench
+    path = (bench_root or root / "bench") / bench
     xml = path / "go2_x5.xml"
     if digest(xml) != model_hash or digest(path / "scene.xml") != scene_hash:
         raise ValueError("Recording and display model differ")
