@@ -1,0 +1,35 @@
+{
+  "schema": "e003-s1.1",
+  "order": [
+    [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E"
+    ],
+    [
+      "D",
+      "E",
+      "A",
+      "B",
+      "C"
+    ],
+    [
+      "C",
+      "B",
+      "E",
+      "A",
+      "D"
+    ]
+  ],
+  "playback": "62b1b9fd",
+  "speed": 1,
+  "condition": "H0",
+  "freeze_s": 0.25,
+  "render": [
+    960,
+    600
+  ],
+  "power": "balanced"
+}
