@@ -27,10 +27,10 @@ def diagnostics(folder, metrics, events, frames):
             ),
             metrics["chain"]["callback"],
         )
-    if "abort" in events and "B_hold" in events:
+    if anomaly is None and "abort" in events and "B_hold" in events:
         start = events["B_hold"]
         before = next((v[1][:3] for t, k, v in reversed(stream) if k == "ee" and t < start), None)
-        if before:
+        if before and not any(k in events for k in ("R1_drift", "R1_motion", "E2_wait")):
             anomaly = next(
                 (
                     t

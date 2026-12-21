@@ -127,7 +127,18 @@ def measure(args):
             raise ValueError("Resolution")
         if args.stage == "check":
             r = win.review
+            lost_r3 = load("fa8d7a2a")
+            assert abs(lost_r3["issue"] - 1676.847553405) < 1e-7
+            win.jump()
+            assert r.event.currentText() == "first issue"
+            r.point.setCurrentIndex(
+                next(i for i, e in enumerate(lost_r3["track"]) if e["seq"] == 17451)
+            )
+            assert "#17451" in r.raw.text() and "HOLD ack" not in lost_r3["events"]
+            app.processEvents()
+            r.grab().save(str(out / "r3_loss.png"))
             lost = load("b7256cda")
+            assert abs(lost["issue"] - 1536.879883223) < 1e-7
             tags = [e["label"] for e in lost["track"]]
             assert "pre-clear 29" in tags and "consume" not in tags and "ack" not in tags
             win.jump()

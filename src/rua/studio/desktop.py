@@ -434,7 +434,7 @@ class Window(QWidget):
                     frame["fault"] = self.catalogue[key][3]
             go2 = frames and frames[0]["source"] == "native"
             self.plot_title.setText(
-                "TCP 绝对跟踪误差  /  空白段无有效参考"
+                "TCP 对求解器目标的误差  /  含端点保持"
                 if go2
                 else "末端至方块距离   /   橙线为当前帧"
             )

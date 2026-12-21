@@ -51,3 +51,15 @@ def test_native_event_order_and_missing_ack(tmp_path):
     assert e[2]["unknown"] and e[3]["unknown"]
     assert e[2]["interval_ms"] == pytest.approx(7)
     json.dumps(e)
+
+
+def test_first_issue_precedes_abort(tmp_path, monkeypatch):
+    from rua.studio import diagnostic
+
+    (tmp_path / "ros.jsonl").write_text('[0.2,"ee",[0,[0,0,0]]]\n[4.0,"error","timeout"]\n')
+    monkeypatch.setattr(diagnostic, "timeline", lambda *_: [dict(t=2.001, label="cleared 0")])
+    marks = dict(B_hold=0.25, abort=4.0, R1_drift=1.0)
+    diagnostic.diagnostics(
+        tmp_path, dict(chain=dict(callback=2.0, **{"class": "input_not_consumed"})), marks, []
+    )
+    assert marks["first issue"] == 2.001
