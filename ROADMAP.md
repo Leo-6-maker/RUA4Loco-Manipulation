@@ -28,15 +28,14 @@ controller fixed when comparing these mechanisms. Preserve the original safety r
 
 ## Immediate decision
 
-Use [SYS0-R1](docs/plans/SYS0_R1_WBC_HANDOFF.md) for the next local run. Retain the
-[native baseline and Harness design](docs/plans/NATIVE_SYS0_HARNESS.md) for later comparisons.
-The branch carries plans only. Public baseline results above remain unchanged.
+Use [SYS0-R2](docs/plans/SYS0_R2_HOME_TARGET.md) for the next local study.
+This planning branch publishes no new experimental results.
 
-1. Reconcile the HOME to WBC transient with the original B hold interval and TCP anchor.
-   Audit path admission separately from the commanded increment and measured tracking error.
-2. Reuse the two local starts before adding read-only probes. Locate the earliest divergence
-   from the nominal policy through feedback, actuation and physical motion. Keep Sys0 frozen.
-3. When the required checks pass, resume the bounded free-space reach and then the qualified
-   fixed-station grasp, lift and sustained hold. Preserve E003/E004 gates and stop conditions.
-4. Audit the existing E005-R1 paired results without more simplified runs. Defer broader RR
-   studies, mobile transport and new Harness comparisons until their dependencies are met.
+1. Recheck the HOME support torque and the interval before the first effective WBC command.
+   Preserve [R1](docs/plans/SYS0_R1_WBC_HANDOFF.md) as the diagnostic baseline.
+2. With explicit approval for the isolated simulation change, compare only the fallback arm
+   position target during that interval. Use one build and matched unloaded cold starts.
+   Keep the original timeout, safety response, gains and command arbitration.
+3. Score early TCP descent, the first WBC command transient and steady nominal tracking
+   separately. Check reach admission offline. Leave online reach and grasp for subsequent
+   qualification under the [native skill plan](docs/plans/NATIVE_SYS0_HARNESS.md).
