@@ -1,6 +1,6 @@
 # 当前状态
 
-> **本轮 Codex 入口**　[SYS0-R2 空载接管单因素对照](plans/SYS0_R2_HOME_TARGET.md)。先复算 [R1](plans/SYS0_R1_WBC_HANDOFF.md) 证据。在明确授权的独立仿真副本内，检验最后有效 HOME 位置目标对早期下落、交接冲击和稳态偏差的影响。本轮只离线检查 reach 准入。以下为公开基线记录，本计划未新增实验结果。
+> **本轮 Codex 入口**　[SYS0-R3 原生闭环触达与抓取](plans/SYS0_R3_CLOSED_LOOP_REACH.md) · [WBC 接口和 OCS2 源码审阅](research/SYS0_R3_SOURCE_REVIEW.md)。先实现闭环技能与单独正向入口，核实本机控制链。既有资格通过后推进原生触达与抓取。下方是公开基线，本次未运行原生实验。
 
 **主线为原生 Go2-X5 非 VLA 参数化运动技能。** [路线图](../ROADMAP.md) · [架构](ARCHITECTURE.md) · [复现步骤](START_HERE.md) · [CI](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/actions/workflows/ci.yml)
 
