@@ -167,7 +167,9 @@ def main():
         for line in sys.stdin:
             try:
                 cmd = json.loads(line)
-                if cmd["op"] == "catalogue":
+                if cmd["op"] == "preview":
+                    send("preview", json.loads(Path("outputs/native_preview.json").read_text()))
+                elif cmd["op"] == "catalogue":
                     index = catalogue()
                     send("catalogue", index)
                 elif cmd["op"] == "load":

@@ -28,6 +28,20 @@ def catalogue(root=Path("outputs")):
             ]
         except (ValueError, KeyError, OSError):
             continue
+    for file in (root / "E003").glob("*/metrics.json"):
+        try:
+            summary = json.loads(file.read_text())
+            if (file.parent / "frames.jsonl").exists():
+                index[str(file.parent)] = [
+                    file.parent.name[:15],
+                    "E003",
+                    summary["trial"],
+                    "none",
+                    None,
+                    summary["reported"],
+                ]
+        except (ValueError, KeyError, OSError):
+            continue
     for folder in sorted((root / "E001").glob("*"), reverse=True):
         for file in sorted(folder.glob("*/*/*/metrics.json")):
             try:
@@ -40,6 +54,19 @@ def catalogue(root=Path("outputs")):
 
 
 def replay(folder, category):
+    if category == "E003":
+        root = Path(folder)
+        model = json.loads((root / "manifest.json").read_text())["model"]
+        frames = [json.loads(line) for line in (root / "frames.jsonl").read_text().splitlines()]
+        if not frames or any(
+            f["source"] != "native"
+            or f["model"] != model
+            or f["run"] != root.name
+            or len(f["q"]) != 25
+            for f in frames
+        ):
+            raise ValueError("Invalid E003 recording")
+        return frames
     if category != "mock":
         return load_frames(Path(folder))
     # E001 has no joint state. Show only the discrete observed samples.

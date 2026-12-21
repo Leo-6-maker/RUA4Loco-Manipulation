@@ -88,14 +88,22 @@ class Trace(QWidget):
         p.fillRect(self.rect(), QColor("#f2f6f9"))
         if not self.series:
             return
-        peak = max(10, max(v[1] for v in self.series))
+        peak = max([10] + [v for t, v in self.series if v is not None])
         span = max(0.001, self.series[-1][0])
-        points = QPolygonF(
-            [QPointF(3 + (self.width() - 6) * t / span, 58 - 52 * v / peak) for t, v in self.series]
-        )
+        points = QPolygonF()
         p.setPen(QPen(QColor("#0e9488"), 2))
-        p.drawPolyline(points)
-        x = int(points[min(self.index, len(points) - 1)].x())
+        for t, v in self.series:
+            if v is None:
+                if not points.isEmpty():
+                    p.drawPolyline(points)
+                points = QPolygonF()
+            else:
+                points.append(QPointF(3 + (self.width() - 6) * t / span, 58 - 52 * v / peak))
+        if not points.isEmpty():
+            p.drawPolyline(points)
+        x = int(
+            3 + (self.width() - 6) * self.series[min(self.index, len(self.series) - 1)][0] / span
+        )
         p.setPen(QPen(QColor("#ea922b"), 2))
         p.drawLine(x, 0, x, 64)
 
@@ -107,6 +115,9 @@ class Inspector(Card):
         self.box.addLayout(row(label("仿真状态", "title"), None, self.state))
         self.task = label("", "muted")
         self.box.addWidget(self.task)
+        self.telemetry = label("", "code")
+        self.telemetry.setWordWrap(True)
+        self.box.addWidget(self.telemetry)
         grid = QGridLayout()
         self.values = {}
         for i, name in enumerate(("末端至方块", "方块高度", "夹爪开度", "双指接触")):
@@ -129,6 +140,37 @@ class Inspector(Card):
             self.hide()
             return
         self.show()
+        native = f["source"] == "native"
+        self.telemetry.setVisible(native)
+        for j in range(3, self.box.count()):
+            child = self.box.itemAt(j)
+            if child.widget():
+                child.widget().setVisible(not native)
+            if child.layout():
+                for k in range(child.layout().count()):
+                    child.layout().itemAt(k).widget().setVisible(not native)
+        if native:
+            self.state.setText(f["mode"])
+            self.task.setText("Go2-X5    /    " + f["skill"] + "    /    world")
+            lines = []
+            for key in ("base", "mount", "tcp", "reference"):
+                v = f.get(key)
+                if v is None:
+                    continue
+                lines.extend(
+                    [
+                        key.upper() + "    XYZ (m)    q (xyzw)",
+                        "  ".join(f"{x:+.4f}" for x in v[:3]),
+                        "  ".join(f"{x:+.3f}" for x in v[3:7]),
+                        "",
+                    ]
+                )
+            if f["err"] is not None:
+                lines.append(f"TCP error    {f['err']:.2f} mm")
+            if f.get("controller_time") is not None:
+                lines.append(f"MPC clock    {f['controller_time']:.3f} s")
+            self.telemetry.setText("\n".join(lines))
+            return
         self.state.setText("已暂停" if paused else STATES[f["state"]])
         name = "初始场景" if f["name"] == "ready" else f["name"]
         self.task.setText(

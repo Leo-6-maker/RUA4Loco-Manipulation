@@ -1,12 +1,17 @@
 """Native OpenGL MuJoCo visualization of a copy of an observed pose."""
 
 import hashlib
+import os
+from collections import deque
 from pathlib import Path
 
 import mujoco as mj
+import numpy as np
 from PyQt5.QtCore import QPointF, QRectF, Qt
 from PyQt5.QtGui import QColor, QFont, QImage, QPainter, QPen
 from PyQt5.QtWidgets import QWidget
+
+from rua.studio.native import NativeModel
 
 
 class Viewport(QWidget):
@@ -20,6 +25,11 @@ class Viewport(QWidget):
         self.camera = mj.MjvCamera()
         self.renderer = mj.Renderer(self.model, height=600, width=960)
         self.renderer.scene.flags[mj.mjtRndFlag.mjRND_REFLECTION] = False
+        self.simple = (self.digest, self.model, self.data)
+        self.native = None
+        self.native_active = False
+        self.failure = ""
+        self.history = deque(maxlen=120)
         self.image = None
         self.frame = None
         self.setMinimumSize(430, 310)
@@ -27,7 +37,7 @@ class Viewport(QWidget):
 
     def home(self):
         mj.mjv_defaultFreeCamera(self.model, self.camera)
-        self.camera.lookat[:] = [0.62, 0, 0.24]
+        self.camera.lookat[:] = [0.05, 0, 0.33] if self.native_active else [0.62, 0, 0.24]
         self.camera.distance = 1.48
         self.camera.azimuth = 111
         self.camera.elevation = -28
@@ -62,16 +72,73 @@ class Viewport(QWidget):
         )
         self.dirty = True
 
+    def switch_model(self, native):
+        if native == self.native_active:
+            return
+        if native and self.native is None:
+            if self.failure:
+                return
+            try:
+                m = NativeModel(Path(os.environ["RUA_GO2_SCENE"]))
+                m.model.vis.global_.offwidth = 960
+                m.model.vis.global_.offheight = 600
+                self.native = (m.digest, m.model, m.data)
+            except (KeyError, ValueError, OSError, RuntimeError, AssertionError) as exc:
+                self.failure = "无法加载原生场景，请核对 RUA_GO2_SCENE 和模型版本"
+                self.setToolTip(str(exc))
+                return
+        self.renderer.close()
+        self.digest, self.model, self.data = self.native if native else self.simple
+        self.renderer = mj.Renderer(self.model, height=600, width=960)
+        self.renderer.scene.flags[mj.mjtRndFlag.mjRND_REFLECTION] = False
+        self.native_active = native
+        self.history.clear()
+        self.home()
+
+    def trails(self, frame):
+        if self.history:
+            prev = self.history[-1]
+            if prev["run"] != frame["run"] or not 0 <= frame["t"] - prev["t"] < 0.18:
+                self.history.clear()
+        if not self.history or self.history[-1]["t"] != frame["t"]:
+            self.history.append(frame)
+        scene = self.renderer.scene
+        for key, color in (("ee", [0.05, 0.96, 0.79, 1]), ("desired", [1.0, 0.52, 0.02, 1])):
+            if frame.get(key) is None:
+                continue
+            for item in self.history:
+                point = item.get(key)
+                if point is None or scene.ngeom >= scene.maxgeom:
+                    continue
+                r = 0.005 if item is self.history[-1] else 0.0015
+                mj.mjv_initGeom(
+                    scene.geoms[scene.ngeom],
+                    mj.mjtGeom.mjGEOM_SPHERE,
+                    np.full(3, r),
+                    np.array(point),
+                    np.eye(3).ravel(),
+                    np.array(color, dtype=np.float32),
+                )
+                scene.ngeom += 1
+
     def show_frame(self, frame):
         if self.frame is frame and not self.dirty:
             return
         self.dirty = False
         self.frame = frame
         self.image = None
+        if frame and frame["source"] != "mock":
+            self.switch_model(frame["source"] == "native")
         if frame and frame.get("model") == self.digest:
             self.data.qpos[:] = frame["q"]
             mj.mj_forward(self.model, self.data)
             self.renderer.update_scene(self.data, camera=self.camera)
+            if self.native_active:
+                if not np.allclose(self.data.site("x5_ee").xpos, frame["ee"], atol=1e-6):
+                    self.failure = "TCP 不匹配，拒绝显示该帧"
+                    self.update()
+                    return
+                self.trails(frame)
             rgb = self.renderer.render()
             h, w, _ = rgb.shape
             self.image = QImage(rgb.data, w, h, 3 * w, QImage.Format_RGB888).copy()
@@ -95,7 +162,11 @@ class Viewport(QWidget):
             self.draw_mock(p, f)
         else:
             p.setPen(QColor("white"))
-            p.drawText(self.rect(), Qt.AlignCenter, "模型版本不同，请重新打开工作台并核对记录版本")
+            p.drawText(
+                self.rect(),
+                Qt.AlignCenter,
+                self.failure or "模型版本不同，请重新打开工作台并核对记录版本",
+            )
             return
         p.setPen(Qt.NoPen)
         p.setBrush(QColor(12, 28, 42, 208))

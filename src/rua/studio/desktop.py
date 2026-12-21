@@ -116,14 +116,20 @@ class Window(QWidget):
         self.description = label("", "muted")
         self.description.setWordWrap(True)
         live.box.addWidget(self.description)
+        self.preview = button("Go2-X5   /   仅预览模型", self.toggle_preview)
+        self.preview.setCheckable(True)
+        self.preview.setVisible(bool(os.getenv("RUA_GO2_SCENE")))
+        live.box.addWidget(self.preview)
         rec = Card()
         rec.box.addLayout(
             row(label("本地记录", "title"), None, button("刷新", lambda: self.send("catalogue")))
         )
         self.catalogue = {}
+        self.preview_frame = None
         self.category = combo(
             {
                 "all": "全部物理记录",
+                "E003": "E003  ·  Go2-X5 原生仿真",
                 "E002": "E002  ·  移动触达",
                 "skills": "后台技能实验",
                 "playground": "独立测试",
@@ -141,9 +147,11 @@ class Window(QWidget):
         self.meta.setWordWrap(True)
         rec.box.addWidget(self.meta)
         self.trace = Trace()
-        rec.box.addWidget(label("末端至方块距离    /    橙线为当前帧", "muted"))
+        self.plot_title = label("末端至方块距离    /    橙线为当前帧", "muted")
+        rec.box.addWidget(self.plot_title)
         rec.box.addWidget(self.trace)
-        rec.box.addWidget(button("跳到首次异常", self.jump))
+        self.jump_button = button("跳到首次异常", self.jump)
+        rec.box.addWidget(self.jump_button)
         self.manual = Manual(self.send)
         self.panels = [live, rec, self.manual]
         for card in self.panels:
@@ -204,8 +212,17 @@ class Window(QWidget):
             except (ValueError, KeyError, IndexError, TypeError) as exc:
                 self.warn(str(exc))
 
+    def toggle_preview(self):
+        if self.preview.isChecked():
+            self.send("preview")
+        self.view.dirty = True
+
     def receive(self, topic, data):
-        if topic == "live":
+        if topic == "preview":
+            self.preview_frame = data
+        elif topic == "live":
+            if data["source"] == "native" and self.preview.isChecked():
+                self.preview.setChecked(False)
             self.latest[0] = data
             self.last_live = time.monotonic()
         elif topic == "manual":
@@ -231,6 +248,13 @@ class Window(QWidget):
                 for frame in frames:
                     frame["seed"] = self.catalogue[key][4]
                     frame["fault"] = self.catalogue[key][3]
+            go2 = frames and frames[0]["source"] == "native"
+            self.plot_title.setText(
+                "TCP 绝对跟踪误差  /  空白段无有效参考"
+                if go2
+                else "末端至方块距离   /   橙线为当前帧"
+            )
+            self.jump_button.setText("跳至原生参考 / 保持" if go2 else "跳到首次异常")
             self.trace.series = [(f["t"], f["err"]) for f in frames]
             self.bar.slider.setRange(0, max(0, len(frames) - 1))
             self.seek(0)
@@ -256,6 +280,8 @@ class Window(QWidget):
             title = TASK_NAMES.get(name, SKILL_NAMES.get(name, name))
             prefix = {"mock": "E001", "playground": "测试", "skills": "技能"}.get(kind, kind)
             text = f"{'✓' if ok else '×'}  {prefix}  {title}  {FAULT_NAMES.get(fault, fault)}  #{seed}  {stamp[9:]}"
+            if kind == "E003":
+                text = f"{'✓' if ok else '×'}  E003   {name}   {stamp[9:]}  ·  {key[-8:]}"
             self.records.addItem(text, key)
             self.records.setItemData(self.records.count() - 1, key, Qt.ToolTipRole)
         self.records.blockSignals(False)
@@ -282,6 +308,13 @@ class Window(QWidget):
         self.send("load", key=self.key)
 
     def jump(self):
+        if self.frames and self.frames[0]["source"] == "native":
+            for stages in [("C_track", "G_base"), ("B_hold",)]:
+                for i, f in enumerate(self.frames):
+                    if f["skill"] in stages:
+                        self.seek(i)
+                        return
+            return
         for i, f in enumerate(self.frames):
             if any(e[2] not in ("verified", "completed") for e in f["events"]):
                 self.seek(i)
@@ -335,6 +368,8 @@ class Window(QWidget):
         if self.mode == 0 and self.last_live and now - self.last_live > 2:
             self.link.setText("数据已中断，画面停留在最后一帧")
         frame = self.latest[self.mode]
+        if self.mode == 0 and self.preview.isChecked() and self.preview_frame:
+            frame = self.preview_frame
         paused = self.mode == 2 and self.manual.paused
         if (
             frame is self.view.frame
@@ -361,6 +396,27 @@ class Window(QWidget):
             self.position.clear()
             return
         src = frame["source"]
+        if src == "native":
+            preview = frame["mode"] == "MODEL"
+            active = (
+                frame["mode"] == "WBC"
+                and frame.get("applied", 0) > 0
+                and frame["desired"] is not None
+            )
+            source = "仅模型预览" if preview else "原生回放" if self.mode == 1 else "原生实时"
+            mode = "WBC 闭环" if active else frame["mode"]
+            self.source.setText(f"{source}    /    Go2-X5    /    {mode}")
+            self.run_id.setText(frame["run"])
+            self.position.setText(
+                "青色  实测 TCP    ·    橙色  求解器目标" if active else "无活动的求解器参考"
+            )
+            self.link.setText("静态预览" if preview else "WSL    /    原生 MuJoCo")
+            self.description.setText(
+                "初始模型姿态，无控制器或物理运行。再次点击预览可返回实时画面。"
+                if preview
+                else "只读采样。控制指令和物理积分均由原生仿真链路完成。"
+            )
+            return
         titles = {
             "demo": "●   实时演示     /     MuJoCo",
             "headless": "●   后台实验     /     MuJoCo",
