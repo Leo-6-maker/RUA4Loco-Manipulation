@@ -66,7 +66,7 @@ def execute(args, key, slot, config, root):
                 )
 
         Viewport.paintEvent = painted
-        win = Window(prefix + ["-m", "rua.studio.worker"], None)
+        win = Window(prefix + ["-m", "rua.studio.worker"], None, idle_preview=False)
         area = app.primaryScreen().availableGeometry()
         win.resize(min(1370, area.width() - 40), min(875, area.height() - 56))
         win.show()

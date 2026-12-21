@@ -225,3 +225,46 @@ def inspect_run(folder):
     return dict(
         events=marks, trace=[[f["wall"], f["ee"][2]] for f in raw_frames(folder, 0)], layers=curves
     )
+
+
+def native_demo(index, model):
+    """Play a verified, completed WBC recording. Never execute a skill for Demo."""
+    from rua.studio.native import digest
+
+    candidates = []
+    for key, (_, kind, _, _, _, passed) in index.items():
+        if not passed or kind not in ("E003-R2", "E003-R1"):
+            continue
+        folder = Path(key)
+        try:
+            spec = json.loads((folder / "manifest.json").read_text())
+            if (
+                spec.get("model") != model
+                or not spec.get("block", "").startswith("confirm")
+                or spec.get("condition") not in ("E2", "H0")
+            ):
+                continue
+            candidates.append(
+                ((spec["condition"] != "E2", kind != "E003-R2", spec["started"]), key, kind)
+            )
+        except (KeyError, ValueError, OSError):
+            continue
+    for _, key, kind in sorted(candidates):
+        folder = Path(key)
+        try:
+            hashes = json.loads((folder / "hashes.json").read_text())
+            if any(
+                digest(folder / p) != hashes[p]
+                for p in ("manifest.json", "metrics.json", "frames.jsonl")
+            ):
+                continue
+            frames = replay(key, kind)
+            if (
+                frames[-1]["mode"] == "HOLD"
+                and any(f["mode"] == "WBC" and f.get("applied", 0) > 0 for f in frames)
+                and all(a["t"] <= b["t"] for a, b in zip(frames, frames[1:], strict=False))
+            ):
+                return key, frames
+        except (KeyError, ValueError, OSError):
+            continue
+    raise ValueError("没有匹配当前 Go2-X5 模型的完整 WBC 演示记录。可在回放页检查本地记录。")
