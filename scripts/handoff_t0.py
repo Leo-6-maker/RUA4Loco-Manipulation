@@ -9,7 +9,7 @@ import numpy as np
 from check_e005 import need, read, sha
 from handoff_data import BASE, CFG, OLD, ROOT, Trace, csvout, deg
 
-from rua.evaluation.handoff import selected, window
+from rua.evaluation.handoff import window
 from rua.evaluation.r1_request import request
 from rua.evaluation.r2 import table
 from rua.evaluation.record import revision, run_dir, write_json
@@ -106,7 +106,8 @@ def trace(x, out):
     pub = defaultdict(list)
     for a in b:
         need(
-            selected(received[a[6]][1], swaps[a[6]][1], a[1], a[74], a[75], a[5]), "policy mismatch"
+            received[a[6]][1] <= swaps[a[6]][1] <= a[1] and a[74] == a[75] and a[83] == 1,
+            "source order or nonstationary target",
         )
         pub[tuple(a[56:62])].append(a)
     applied = []
@@ -155,6 +156,7 @@ def trace(x, out):
                 possible=int(expected),
                 matched=len(rows),
                 cycles=len(set(i)),
+                policy_window="UNKNOWN in v1 bridge",
                 pub=len(b),
                 rx=len(arm),
                 swaps=len(sw),
