@@ -1,0 +1,10 @@
+experiment_id: E002
+task: mobile_reach
+seeds: [40, 41, 42, 43, 44, 45, 46, 47, 48, 49]
+fault: none
+skill_timeout_s: 4.0
+harness:
+  max_sim_s: 45.0
+  max_calls: 24
+  max_retries: 2
+  max_replans: 1

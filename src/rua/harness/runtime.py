@@ -24,7 +24,8 @@ EPS = 1e-9
 
 
 class Runtime:
-    def __init__(self, backend: Backend, config: HarnessConfig):
+    def __init__(self, backend: Backend, config: HarnessConfig, *, skill_timeout_s: float = 0.5):
+        self.skill_timeout_s = skill_timeout_s
         self.backend = backend
         self.config = config
         self.events: list[ExecutionEvent] = []
@@ -142,7 +143,11 @@ class Runtime:
             return finish(F.BACKEND_ERROR)
 
     def call(self, skill: str, arguments: dict) -> SkillResult:
-        return self.execute(SkillRequest(f"call-{len(self.results) + 1:03d}", skill, arguments))
+        return self.execute(
+            SkillRequest(
+                f"call-{len(self.results) + 1:03d}", skill, arguments, self.skill_timeout_s
+            )
+        )
 
     def run_skill(self, name: str, arguments: dict) -> SkillResult:
         result = self.call(name, arguments)
@@ -160,6 +165,8 @@ class Runtime:
             }.get(result.failure_code, ["observe"])
             if name in ("lift", "place") and result.failure_code == F.GRASP_FAILED:
                 repair = ["reach", "grasp"]
+            if "object_id" not in arguments and any(action != "observe" for action in repair):
+                return result
             if len(self.results) + len(repair) + 1 > self.config.max_calls:
                 self.log("budget_exhausted", limit="max_calls", pending=name)
                 return result
