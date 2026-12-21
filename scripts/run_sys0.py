@@ -21,7 +21,7 @@ from rua.studio.feed import own
 REPO = Path.cwd()
 
 
-def execute(folder, ws, binary, old):
+def execute(folder, ws, binary, old, *, overlay=None):
     scene = ROOT / "bench" / read(folder / "manifest.json")["sys0"]["bench"] / "scene.xml"
     env = dict(
         os.environ,
@@ -32,7 +32,7 @@ def execute(folder, ws, binary, old):
         LP_NUM_THREADS="2",
         ROS_LOG_DIR=str(folder / "logs"),
         RUA_TRACE=str(folder),
-        RUA_OVERLAY=str(r3.r2.CACHE),
+        RUA_OVERLAY=str(overlay or r3.r2.CACHE),
         SYS0_SCENE=str(scene.resolve()),
     )
     cmd = [

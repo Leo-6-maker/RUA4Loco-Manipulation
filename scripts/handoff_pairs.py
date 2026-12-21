@@ -149,7 +149,7 @@ print(json.dumps(verify(Path(sys.argv[1]),Path(sys.argv[2]))))"""
     csvout(out / "cells.csv", [dict(arm=a, **counts[a]) for a in sorted(counts)])
     print(
         "stops",
-        Counter((x["case"], x["stop_phase"], x["stop_reason"]) for x in stops),
+        Counter((x["case"], x["stop_phase"], tuple(x["stop_reason"])) for x in stops),
         Counter(sum(v["safety_stop"] for v in a.values()) for a in pair.values()),
     )
     print("samples", data["samples"], "repairs", len(repairs))
