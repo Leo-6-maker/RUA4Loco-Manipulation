@@ -93,6 +93,9 @@ class Viewport(QWidget):
         self.digest, self.model, self.data = self.native if native else self.simple
         self.renderer = mj.Renderer(self.model, height=600, width=960)
         self.renderer.scene.flags[mj.mjtRndFlag.mjRND_REFLECTION] = False
+        # One reversible display-only change. Leave the source MJCF and data alone.
+        if native and os.environ.get("RUA_STUDIO_SHADOWS") != "1":
+            self.renderer.scene.flags[mj.mjtRndFlag.mjRND_SHADOW] = False
         self.native_active = native
         self.history.clear()
         self.home()
