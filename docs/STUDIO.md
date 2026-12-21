@@ -60,3 +60,4 @@ py -3.10 -m venv .viewer
 - 「保存观察」将当前 run、仿真时间、事件、文本和处理状态追加到独立文件。只读列举用 `uv run python -m rua.studio.feed`。标注不会触发机器人命令或影响评分。
 - 原生诊断使用 `scripts/run_e003_r2.py`，沿用 R1 流程。默认 batch，可显式指定 `--mode observe` 做独立 H0 调试。原 R1 脚本保持冻结。正式组不手工并行启动旧脚本或其他任务。需要 WSL 外部工作区和相同指纹。早期不完整回合从 sim.bin 现场解码，缺样时不推断成功。
 
+本轮推荐先在 E003-R2 选择 **df2b2b44**，对照 **a7832529**，定位 start 观察零增量后的下探。再查看 **6b2e5597** 和 **b0d86af5**，定位 selected 与 applied。E003-S1 的 **b7256cda** 只有 HOLD request 和 callback，没有 read 或 HOLD ack。可与 **79368d91** 对照，原始微秒顺序见 [R2 报告](../reports/E003_R2.md)。
