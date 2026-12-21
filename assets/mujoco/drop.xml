@@ -1,0 +1,13 @@
+<mujoco model="RUA box drop">
+  <option timestep="0.002" gravity="0 0 -9.81"/>
+  <visual><global offwidth="320" offheight="240"/></visual>
+  <worldbody>
+    <light pos="0 -1 2" dir="0 0 -1"/>
+    <camera name="side" pos="0 -0.95 0.38" xyaxes="1 0 0 0 0.30 0.95"/>
+    <geom name="ground" type="plane" size="2 2 .02" rgba=".25 .35 .45 1"/>
+    <body name="box" pos="0 0 .55">
+      <freejoint/>
+      <geom type="box" size=".05 .05 .05" mass=".2" rgba=".95 .15 .07 1"/>
+    </body>
+  </worldbody>
+</mujoco>
