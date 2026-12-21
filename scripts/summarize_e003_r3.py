@@ -14,7 +14,7 @@ from rua.evaluation.r1 import ROOT, angles, code, trace
 from rua.evaluation.r2 import table
 from rua.evaluation.r3 import qualified, timeline
 from rua.evaluation.record import revision, run_dir, write_json
-from rua.harness.capabilities import Capability, Evidence, Scope
+from rua.harness.capabilities import Capability, Evidence, Receipt, Scope
 from rua.studio.native import SCENE, NativeModel, digest
 
 R = ROOT / "outputs/E003-R3"
@@ -128,6 +128,9 @@ def analyze(folder, model):
         )
         return dict(
             record=record,
+            receipt=asdict(Receipt(folder.name, "local-5", True, False, False, False, None))
+            if chain["class"] == "input_not_consumed"
+            else None,
             events=timeline(folder, events),
             reason=read(gate) if gate.exists() else "gate missing",
             tail_s=rows[-1, 0] - chain["publish"],
@@ -207,6 +210,7 @@ def analyze(folder, model):
     initial = pose(next(f for f in reversed(fs) if f["skill"] == "B_hold"), sim)
     return dict(
         record=record,
+        receipt=asdict(Receipt(folder.name, "local-5", True, True, True, True, None)),
         windows=waits,
         initial=initial,
         chain=check,
@@ -238,7 +242,7 @@ def capabilities(rows):
             "unladen",
             chosen[0]["record"]["build"] if chosen else "unknown",
             tol,
-            "H0 stationary transition only",
+            "H0 stationary transition, seconds from observed ACK",
         )
         reason = {
             Capability.CANCEL: "Static WBC only, no active trajectory",
@@ -251,8 +255,8 @@ def capabilities(rows):
             Evidence(
                 cap,
                 scope,
-                0,
-                1.5,
+                0.6 if cap == Capability.JOINTS else 0,
+                1.6 if cap == Capability.JOINTS else 1.5,
                 "verified" if ok else "unknown",
                 refs,
                 reason if good else "incomplete qualification",

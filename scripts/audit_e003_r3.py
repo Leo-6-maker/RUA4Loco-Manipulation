@@ -46,6 +46,7 @@ def matrix(ref, meas, stamp):
         steps = []
         rot = []
         inconsistent = []
+        post_angle = []
         for times, points in windows:
             dt = np.diff(times)
             v = np.diff(np.array(points)[:, :3], axis=0) / dt[:, None]
@@ -53,7 +54,10 @@ def matrix(ref, meas, stamp):
             acc.extend(np.linalg.norm(np.diff(v, axis=0) / dt[1:, None], axis=1))
             steps.extend(np.linalg.norm(np.diff(np.array(points)[:, :3], axis=0), axis=1))
             rot.extend(angles(np.array(points)[1:, 3:7], np.array(points)[:-1, 3:7]))
-            inconsistent.extend(offset(p + q, a)["mm"] for a in points[1:])
+            for a in points[1:]:
+                delta = offset(p + q, a)
+                inconsistent.append(delta["mm"])
+                post_angle.append(delta["deg"])
         out[name] = dict(
             request=p + q,
             first=first,
@@ -68,6 +72,9 @@ def matrix(ref, meas, stamp):
             max_mm_s=1000 * max(vs),
             max_mm_s2=1000 * max(acc),
             post_first_error_mm=max(inconsistent),
+            post_first_error_deg=max(post_angle),
+            changed_unmanipulated_position=name[0] == "R" and offset(ref, first)["mm"] > 1e-5,
+            changed_unmanipulated_orientation=name[1] == "R" and offset(ref, first)["deg"] > 1e-5,
             times=[windows[0][0][:2], windows[-1][0][-2:]],
             n_windows=len(windows),
             online=None,
@@ -84,6 +91,9 @@ def audit(folder, model):
         version=m["git_commit"],
         events=timeline(folder, ev),
         stages={},
+        layers=dict.fromkeys(
+            ("request", "planner", "solver", "MRT", "command", "applied", "physical")
+        ),
     )
     ph = {v: t for t, k, v in ev if k == "phase"}
     key = next((t for t, k, v in ev if k == "key" and v == "2"), None)
@@ -159,6 +169,15 @@ def audit(folder, model):
             )
         return out
     if not (folder / "layers.jsonl").exists():
+        sent = next((t for t, k, v in ev if k == "send"), None)
+        if sent:
+            out["layers"]["request"] = sent
+            out["layers"]["physical"] = next((f["wall"] for f in fs if f["wall"] >= sent), None)
+            from rua.studio.archive import inspect_run
+
+            marks = inspect_run(folder)["events"]
+            for field in ("planner", "solver"):
+                out["layers"][field] = marks.get(field)
         return out
     rows = [json.loads(line) for line in (folder / "layers.jsonl").read_text().splitlines()]
     t = next((t for t, k, _ in ev if k == "send"), ph.get("R1_drift"))
@@ -175,16 +194,33 @@ def audit(folder, model):
     chosen = [v for v in bridge if v[1] >= t and (round(v[74], 7), round(v[75], 7)) in bounds]
     ids = {v[6] for v in chosen}
     a = next((r for r in rows if r["payload"] and r["selected"] in ids), None)
+    cmd = [
+        v
+        for v in chosen
+        if a and v[6] == a["selected"] and v[5] == a["eval"] and v[1] <= a["apply_s"]
+    ]
     out["layers"] = dict(
         request=t,
         planner=motion.get("rx"),
         solver=motion.get("solver"),
         MRT=chosen[0][1] if chosen else None,
-        command=a["apply_s"] if a else None,
+        command=cmd[0][1] if len(cmd) == 1 else None,
+        applied=a["apply_s"] if a else None,
         physical=a["t"] if a else None,
     )
     if a:
         save("apply", fs[a["index"]])
+        if len(cmd) == 1 and q is not None:
+            ch = q[a["index"]]
+            out["first_application"] = dict(
+                opt_rad=cmd[0][14:20].tolist(),
+                command_rad=cmd[0][56:62].tolist(),
+                applied_rad=ch[8:14].tolist(),
+                actual_rad=ch[20:26].tolist(),
+                ctrl_nm=ch[32:38].tolist(),
+                force_nm=ch[38:44].tolist(),
+                serial=int(ch[5]),
+            )
     if m["condition"] != "M0":
         return out
     last = next(x for x in reversed(rows) if x["index"] == pre["idx"] and x["payload"])
