@@ -51,3 +51,28 @@ uv run --locked python scripts/run_e002.py --suite --speed 0
 - 改评测条件，复制 [E001 配置](../configs/experiments/E001.yaml)，使用新实验编号并写清唯一变量。
 - 读 [实验协议](protocols/E001_MOCK_RUNTIME.md) 和 [结果](../reports/E001.md)。后端新增时先验证接口、时钟、复位和中断。
 - 接入旧系统之前读 [审计记录](research/LEGACY_SYSTEM_AUDIT.md)。当前无需外部模型或机器人。
+
+## 原生 Go2-X5 仿真
+
+先读 [Expert 审计](research/EXPERT_REUSE_AUDIT.md)、[E003 协议](protocols/E003_NATIVE.md) 和[失败记录](../reports/E003.md)。
+当前仅使用已构建的本机独立仿真工作区，包含 ROS 2 Jazzy、CPU LibTorch、原生模拟器、控制器、既有腿策略、Xvfb 和本机环境脚本。桌面和历史实验的专有依赖不随库分发。不要把真实硬件接入测试域。
+
+```bash
+export RUA_SIM_ROOT="$(realpath ../wbc_mujoco_minimal)"
+uv sync --locked
+uv run --locked python scripts/native_preview.py "$RUA_SIM_ROOT"
+uv run --locked python scripts/native/build_probe.py "$RUA_SIM_ROOT" "$HOME/.cache/rua-e003"
+uv run --locked python scripts/run_e003.py "$RUA_SIM_ROOT" --trial hold
+```
+
+构建工具核对本机模拟器源文件摘要，将仅增加采样的编译单元通过标准输入送给原编译器。使用已有 CMake 构建选项，产物留在外部缓存。未修改原工作区源码或原可执行文件。其他版本需先复核观测点。原生测试使用本机共享内存、独立域 72、唯一仿真收件端和不含 RViz 的原生控制启动。每次只运行一项。进程中断和未通过的指标都要保留。
+
+以下命令用于复查已知失败路径。核对首点连续性风险和 HOLD 漂移后再复跑。不会自动发起 E004。
+
+```bash
+uv run --locked python scripts/run_e003.py "$RUA_SIM_ROOT" --trial track
+uv run --locked python scripts/run_e003.py "$RUA_SIM_ROOT" --trial base
+uv run --locked python scripts/compare_e003.py outputs/E003/*d5719114 outputs/E003/*f1c29700
+```
+
+最后一条读取本机保留的两次历史运行。其他机器可用各自同配置的两个目录替换。对比程序核对模型、配置、构建、输入文件摘要和 B 阶段，未声明进程内复位。通过 `RUA_SIM_ROOT` 显式启用原生资产映射测试，未设置时公共 CI 仅跳过该项。

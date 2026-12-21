@@ -1,0 +1,424 @@
+{
+  "build": {
+    "baseline": "353f99eba13949c1698009b29bafc8f600037a313bdef8922b06c6d8a7c85a1e",
+    "binary": "d133add52d59145e89e18a034cd47228feadd0bb3ea8d1b4c3a08ebc4a2bc1cc",
+    "flags": "ccb652ed211c1f435cf5bf39040dfacf76fa7e8fe89720321e219c7eeb99bc51",
+    "link": "b42b1a101b2d4f7de488deaa40db601396259031fb78585f301353e61c441061",
+    "probe": "7acee5932261ce5634cc575103b0386345c66eba92e7ba84e2bac9c09fb7e02a",
+    "sim_source": "bab45d14a665cf42ee616af1b8cbf7905e435b7557a5f67ec9d991118817fcbe"
+  },
+  "cold_restarts": [
+    {
+      "arm_max_rad": 0.037118713342986054,
+      "consistent": true,
+      "distances_m": {
+        "base": 0.006341651235542374,
+        "imu": 0.006222412925740584,
+        "tcp": 0.00756781084054108
+      },
+      "first": "20261221T041216.781956Z_d5719114",
+      "in_process_reset_verified": false,
+      "second": "20261221T041302.153160Z_f1c29700"
+    },
+    {
+      "arm_max_rad": 0.007273723407668558,
+      "consistent": true,
+      "distances_m": {
+        "base": 0.003499515098128777,
+        "imu": 0.003413203881039749,
+        "tcp": 0.0031061281110057164
+      },
+      "first": "20261221T041216.781956Z_d5719114",
+      "in_process_reset_verified": false,
+      "second": "20261221T041352.919401Z_6235fcd4"
+    }
+  ],
+  "evidence": "SIM_ONLY_E003",
+  "native_hashes": {
+    "arx5_ac1_floating.urdf": "403ce252c525437d66aa361a8a65b90bfe2b69dad0fcb1f7a17109582c7261bc",
+    "base.yaml": "b42c80faa2bb9e910cba0de65e0de9952d9c27643a9184a2475972bc1b642381",
+    "config.yaml": "d39fbb039751f24f7fbae04e4402f803595fc009456e18a10bb7bce992b19855",
+    "env-local.sh": "0777a3dde4410ccb7f05588eaf33b2ea4c6f794561d0eeab062f6fda2241a071",
+    "env.sh": "d241efb88282925994d302581e5c1756085257d51e81572f95dafe89ee8f25b8",
+    "go2_x5_ocs2_node": "f1b3dff3fc671364aad17dad1c0c099ff75715607f3bd895e12fca660a4c9a69",
+    "mobile_manipulator_mpc_node": "865fde62f2c17bde7bcb1e53643bc676aa0f7c35b003645de297d154b832e5be",
+    "policy.pt": "b07c2d494a47cdae2a97fd9b2471d8f6f243049741e949414a5d099fa5148e3a",
+    "run.sh": "fc164daf01837f8fe22908c5b37c23b666e5962538301e17fc76799f5385a830",
+    "task_floating.info": "0b69bd58db364a01e87331b0e4e777a9684fda18a4f67fa60aee55174f72dcca"
+  },
+  "runs": [
+    {
+      "E_hold": {
+        "arm_drift_rad": 0.0035805343881676333,
+        "mode_latency_ms": 8.050893000017822,
+        "qualified": true,
+        "stopped": true,
+        "tcp_change_mm": 45.13294396931584
+      },
+      "child_exits": [
+        0,
+        0
+      ],
+      "code": {
+        "native.py": "cfc5f0e831499c03dd64f6a2d85fe26e6b45830934e33be2a6e51aff06d4acbf",
+        "ros_probe.py": "984cd0eea3f8a2378b10c222cac8eaa4634b2e41eb5848d69cc699531477feeb",
+        "run_e003.py": "0f0a1c32b82ed80c8bc2c6ebbaa7cd6e105538a3a5c30bec4ed872b66be5a2c2"
+      },
+      "git_commit": "69bdd2f410dcc1378889c0f8850ef5c661f7ba0a",
+      "git_dirty": true,
+      "gripper": "BLOCKED_FIXED_FINGERS",
+      "hold": {
+        "ac_hz": 199.89414077233405,
+        "bc_hz": 199.89414077233405,
+        "control_hz": 178.8526522699831,
+        "counts": [
+          195,
+          798,
+          714,
+          714,
+          0
+        ],
+        "cpu_cores": 3.973261082275553,
+        "ee_hz": 199.89414077233405,
+        "final_bias_mm": 48.76532842371129,
+        "fk_vs_ros_p95_mm": 0.10622775270776227,
+        "max_age_ms": 8.48653899998908,
+        "obs_hz": 199.89414077233405,
+        "peak_rss_mib": 944.73046875,
+        "physics_hz": 499.735351931002,
+        "policy_hz": 182.35956702037493,
+        "qualified": true,
+        "rl_hz": 48.84631259474329,
+        "rtf": 0.9994707038620041,
+        "sim_s": 3.9900000000013325,
+        "tcp_drift_mm": 8.072780053294164,
+        "wall_s": 3.9921130099999687,
+        "z_span_mm": 7.0375603169475776
+      },
+      "model": "f04df8d6bd21890b88482dd3827c3bd53d84d9058fd1ce6539b4e1e4eae67a29",
+      "reported": true,
+      "run": "20261221T041001.770732Z_cc2072da",
+      "sha256": {
+        "exit.json": "95edbe21d8cf53096d2c4450775ede6391e5014d909d1b37d23e104904d4ba03",
+        "frames.jsonl": "9851a2711c7ec694c8fe6878d6e191ed8406cd5b44ac94683c49957629ff3aa1",
+        "manifest.json": "98b193371a9bcb1080bc5b3e677c5d24f767f1d131dde66fd5ff27258c3bc76a",
+        "metrics.json": "82bb49644a8a63fd5dd137003d9766f29264dc07027759fd9203a988903dad4e",
+        "ros.jsonl": "a2a0caabdd631800244e72ba0340006197aaec2f6eff989aea77a57717187d97",
+        "sim.bin": "1c00f8818dc152df8b712226948ccbdca4e5c53c9f0650edb47a226e112fa6e3",
+        "sim.log": "6307898b61a170f99e0a1afe49424eac9b2388042e4ab62a5ddca578cf36e10b",
+        "wbc.log": "3947fecb9173751afc68a3d8152d6b961bbd30d21fda2b684a686c4a54f0a2ee"
+      },
+      "startup": true,
+      "trial": "hold"
+    },
+    {
+      "E_hold": {
+        "arm_drift_rad": 0.0037519074269310726,
+        "mode_latency_ms": 4.220799999984592,
+        "qualified": true,
+        "stopped": true,
+        "tcp_change_mm": 57.33150140085252
+      },
+      "child_exits": [
+        0,
+        0
+      ],
+      "code": {
+        "native.py": "cfc5f0e831499c03dd64f6a2d85fe26e6b45830934e33be2a6e51aff06d4acbf",
+        "ros_probe.py": "44748605ea5f11575bfb3708815cb38ecc3329f92d9d6a5183014294a54a0569",
+        "run_e003.py": "ec0e4852f766640527f7cdcd20f666e400856b7988e3d6f0ae88b70dc456a8b4"
+      },
+      "git_commit": "69bdd2f410dcc1378889c0f8850ef5c661f7ba0a",
+      "git_dirty": true,
+      "gripper": "BLOCKED_FIXED_FINGERS",
+      "hold": {
+        "ac_hz": 199.84113015328546,
+        "bc_hz": 199.84113015328546,
+        "control_hz": 178.83154951138812,
+        "counts": [
+          194,
+          799,
+          715,
+          715,
+          0
+        ],
+        "cpu_cores": 3.671941895244693,
+        "ee_hz": 199.84113015328546,
+        "final_bias_mm": 32.94234453865563,
+        "fk_vs_ros_p95_mm": 0.07490826966168847,
+        "max_age_ms": 7.665836000001036,
+        "obs_hz": 199.84113015328546,
+        "peak_rss_mib": 948.4140625,
+        "physics_hz": 499.9779964662717,
+        "policy_hz": 189.83656794285815,
+        "qualified": true,
+        "rl_hz": 48.522126720572444,
+        "rtf": 0.9999559929325433,
+        "sim_s": 3.998000000001335,
+        "tcp_drift_mm": 5.378229539944858,
+        "wall_s": 3.9981759479999823,
+        "z_span_mm": 5.539469209324633
+      },
+      "model": "f04df8d6bd21890b88482dd3827c3bd53d84d9058fd1ce6539b4e1e4eae67a29",
+      "reported": true,
+      "run": "20261221T041216.781956Z_d5719114",
+      "sha256": {
+        "exit.json": "af72b50a25bfd1820735afbf01c6453e980770ba1414ed18c1023825694ad349",
+        "frames.jsonl": "b0343660cfd512aaf09c90d1639c46da6ffb1c63c64f8320c62b8a0bce6f07c9",
+        "manifest.json": "53b1c99d00f3d304c8c8c9f22c088b880b968b98bb99218add60382ad53d762a",
+        "metrics.json": "0b9f475caaf4929879f88fe85fcf21a821fd716a7254843b8fe51ac14f7d4edb",
+        "ros.jsonl": "019ca11a3b2a8e5a456bea7919ef04a0c6ce99b279c7db4330b98340ed664f4b",
+        "sim.bin": "495b28eb08f9427cb2096529032c448b0b6da51d3d5881d218d26bb46598edce",
+        "sim.log": "0fc1b710f473174cf110e496b3215c7f082301848efbf36df20ca99f997ccfab",
+        "wbc.log": "581b21121978f49b1506965272c602cbf5b921e96a7837a40674bb76bb1b73ae"
+      },
+      "startup": true,
+      "trial": "hold"
+    },
+    {
+      "C_track": {
+        "applied_cycles": 661,
+        "controller_epoch_s": 14.150128032,
+        "coverage": 1.0,
+        "eef_peak_mm": 33.142336781214254,
+        "eef_rmse_mm": 29.48593252672139,
+        "first_interval_mm": 32.15045210611754,
+        "first_interval_ms": 50.00000000000071,
+        "first_wire_offset_mm": 32.15121918485721,
+        "matches": 25,
+        "measured_s": 3.830029821000002,
+        "mount_displacement_mm": 2.115805114563339,
+        "progress_mm": 12.577991425802182,
+        "qualified": false,
+        "requested_mm": 9.999990463256836,
+        "rx_ms": 95.49906999995983,
+        "rx_wall": 541.628708011,
+        "selected_policy_id": null,
+        "sent_wall": 541.533208941,
+        "solver_ms": 114.65749399997094,
+        "solver_wall": 541.647866435,
+        "targets": 25,
+        "wire_dim": 7
+      },
+      "E_active": {
+        "duration_s": 1.00419789700004,
+        "in_flight": true
+      },
+      "E_hold": {
+        "arm_drift_rad": 0.0037391882270994825,
+        "mode_latency_ms": 6.025909999948453,
+        "qualified": true,
+        "stopped": true,
+        "tcp_change_mm": 55.36322740399121
+      },
+      "child_exits": [
+        0,
+        0
+      ],
+      "code": {
+        "native.py": "cfc5f0e831499c03dd64f6a2d85fe26e6b45830934e33be2a6e51aff06d4acbf",
+        "ros_probe.py": "c0195f27e8125ef161053dd77f9226c693bd8a95bb8aa5037dd0189e72c22acc",
+        "run_e003.py": "ec0e4852f766640527f7cdcd20f666e400856b7988e3d6f0ae88b70dc456a8b4"
+      },
+      "git_commit": "69bdd2f410dcc1378889c0f8850ef5c661f7ba0a",
+      "git_dirty": true,
+      "gripper": "BLOCKED_FIXED_FINGERS",
+      "hold": {
+        "ac_hz": 199.49803419624254,
+        "bc_hz": 199.49803419624254,
+        "control_hz": 175.4982706839126,
+        "counts": [
+          193,
+          799,
+          702,
+          702,
+          0
+        ],
+        "cpu_cores": 3.69222880112458,
+        "ee_hz": 199.49803419624254,
+        "final_bias_mm": 26.94123956439982,
+        "fk_vs_ros_p95_mm": 0.14282056402122068,
+        "max_age_ms": 11.796522999929948,
+        "obs_hz": 198.998039123069,
+        "peak_rss_mib": 948.921875,
+        "physics_hz": 499.9950731737071,
+        "policy_hz": 186.2481647571437,
+        "qualified": true,
+        "rl_hz": 48.24952456124663,
+        "rtf": 0.9999901463474143,
+        "sim_s": 4.000000000001336,
+        "tcp_drift_mm": 9.842441138505256,
+        "wall_s": 4.00003941500006,
+        "z_span_mm": 4.926396269119504
+      },
+      "model": "f04df8d6bd21890b88482dd3827c3bd53d84d9058fd1ce6539b4e1e4eae67a29",
+      "reported": false,
+      "run": "20261221T041302.153160Z_f1c29700",
+      "sha256": {
+        "exit.json": "29b42b130b698a3c33e4984eb6dabd24bcae0b25cf5a3398f2c1bbd5e10fca7b",
+        "frames.jsonl": "ec219fbe4981b760d119c1f67afc96584d2272b52841acb06bf3ce2d5568f070",
+        "manifest.json": "2ea934b23a460019f8eb13fa65c1ce9e7f9ba6dbd8036585f6db7f2957c68e53",
+        "metrics.json": "aab74db78a07d15dc10fc1344405029f5e77e6d3def6b1bd04f6b676ffb42587",
+        "ros.jsonl": "822e9b6e1fd101e956ead845248deccea4fe0bd3e5d320beb6b6e09e9380e937",
+        "sim.bin": "4cec5506e24ac370e4981e99593ff930be8dd0f4eedfb058227c435f2e40a813",
+        "sim.log": "bc29ea1e455cd353191df26c2f9ea9b58b9ca9c184d2795c69f67edfb3c2b318",
+        "wbc.log": "7320eb20f7485ad657d2f6e3608611e8c904027251c43a167bb0bd03303ab05a"
+      },
+      "startup": true,
+      "trial": "track"
+    },
+    {
+      "E_hold": {
+        "arm_drift_rad": 0.003659943770057114,
+        "mode_latency_ms": 3.0100769999990007,
+        "qualified": true,
+        "stopped": true,
+        "tcp_change_mm": 58.82669605875657
+      },
+      "G_base": {
+        "applied_cycles": 684,
+        "controller_epoch_s": 14.275090349,
+        "coverage": 1.0,
+        "eef_peak_mm": 32.90924328563122,
+        "eef_rmse_mm": 32.28701895828055,
+        "first_interval_mm": 32.92757654204802,
+        "first_interval_ms": 50.00000000000071,
+        "first_wire_offset_mm": 32.92757654204802,
+        "matches": 25,
+        "measured_s": 3.8350458960000005,
+        "mount_displacement_mm": 1.8885052533373783,
+        "progress_mm": 1.3985358151340568,
+        "qualified": false,
+        "requested_mm": 10.000000009313226,
+        "rx_ms": 68.74678799999856,
+        "rx_wall": 592.414893483,
+        "selected_policy_id": null,
+        "sent_wall": 592.346146695,
+        "solver_ms": 78.16913800002112,
+        "solver_wall": 592.424315833,
+        "targets": 25,
+        "wire_dim": 14
+      },
+      "child_exits": [
+        0,
+        0
+      ],
+      "code": {
+        "native.py": "cfc5f0e831499c03dd64f6a2d85fe26e6b45830934e33be2a6e51aff06d4acbf",
+        "ros_probe.py": "c0195f27e8125ef161053dd77f9226c693bd8a95bb8aa5037dd0189e72c22acc",
+        "run_e003.py": "ec0e4852f766640527f7cdcd20f666e400856b7988e3d6f0ae88b70dc456a8b4"
+      },
+      "git_commit": "69bdd2f410dcc1378889c0f8850ef5c661f7ba0a",
+      "git_dirty": true,
+      "gripper": "BLOCKED_FIXED_FINGERS",
+      "hold": {
+        "ac_hz": 200.09631716265466,
+        "bc_hz": 200.09631716265466,
+        "control_hz": 179.83656504993587,
+        "counts": [
+          195,
+          799,
+          719,
+          719,
+          0
+        ],
+        "cpu_cores": 3.6406951016700626,
+        "ee_hz": 199.84619676620133,
+        "final_bias_mm": 32.73250012769849,
+        "fk_vs_ros_p95_mm": 0.06344852199225084,
+        "max_age_ms": 5.866378000064287,
+        "obs_hz": 200.09631716265466,
+        "peak_rss_mib": 946.77734375,
+        "physics_hz": 499.9906725103503,
+        "policy_hz": 199.09583557684138,
+        "qualified": true,
+        "rl_hz": 48.77347730839707,
+        "rtf": 0.9999813450207006,
+        "sim_s": 3.998000000001335,
+        "tcp_drift_mm": 5.0312089592309786,
+        "wall_s": 3.998074583999937,
+        "z_span_mm": 5.201437503830897
+      },
+      "model": "f04df8d6bd21890b88482dd3827c3bd53d84d9058fd1ce6539b4e1e4eae67a29",
+      "reported": false,
+      "run": "20261221T041352.919401Z_6235fcd4",
+      "sha256": {
+        "exit.json": "96c5dc46a18e2404bfa22a174c7a87092c6af844e23cd48f069795bbbafe93c0",
+        "frames.jsonl": "25ac47ec361f6547dac911766d0d34a7c6a357abe27f247d3fa83d49d2e84ad8",
+        "manifest.json": "a94e9844504d131bf9fb70d9f4380df268d9b37014f76999ff607ba02ac0caef",
+        "metrics.json": "745608c0474236bf87fee1e7540066d78123286cfa80e37c4290dee8ed4783ce",
+        "ros.jsonl": "da8a1a874246ec80fa2e9388af1f5a1195c546243ea0145e04f964310314dd8f",
+        "sim.bin": "ec119f4e94d1f080381e7f7c8f0759e5e740219d223e60354aef87b64535e373",
+        "sim.log": "0b4162206679665a9ef1ce9a6efcb45d9b47cbc5dd89714ed7151807734e9286",
+        "wbc.log": "b3dbaa532d5dad9237868b0f6e8d69048f8c7d835b71840ad3a30ec80ab06a40"
+      },
+      "startup": true,
+      "trial": "base"
+    },
+    {
+      "E_hold": {
+        "arm_drift_rad": 0.003725672083831233,
+        "mode_latency_ms": 5.744185999901674,
+        "qualified": true,
+        "stopped": true,
+        "tcp_change_mm": 56.34778432667852
+      },
+      "child_exits": [
+        0,
+        0
+      ],
+      "code": {
+        "native.py": "b7a75cba8c84d8aabe555ee84382ff401250c596c6c4a4972f41014cac2ae18c",
+        "native_stream.py": "f143e3271a8d8b2280db3e6ea0b51ef8dc74d50054fdd420aead6862fc2deb6e",
+        "ros_probe.py": "c0195f27e8125ef161053dd77f9226c693bd8a95bb8aa5037dd0189e72c22acc",
+        "run_e003.py": "30f101d8e62abf49223b5d1b3ec889b46ac4497f8ed63e0e34dc4aed0282e06a"
+      },
+      "git_commit": "9ff3c8558c37a975c042cb3fb46f6d054c84cf7b",
+      "git_dirty": false,
+      "gripper": "BLOCKED_FIXED_FINGERS",
+      "hold": {
+        "ac_hz": 199.82193289851222,
+        "bc_hz": 199.82193289851222,
+        "control_hz": 179.31455054847717,
+        "counts": [
+          195,
+          800,
+          717,
+          717,
+          0
+        ],
+        "cpu_cores": 3.8553526898611685,
+        "ee_hz": 200.07202292717116,
+        "final_bias_mm": 32.547193501553494,
+        "fk_vs_ros_p95_mm": 0.06585554136260328,
+        "max_age_ms": 9.408294999957434,
+        "obs_hz": 199.82193289851222,
+        "peak_rss_mib": 947.91796875,
+        "physics_hz": 500.18005731809495,
+        "policy_hz": 191.81905198142536,
+        "qualified": true,
+        "rl_hz": 48.76755558849797,
+        "rtf": 1.00036011463619,
+        "sim_s": 4.000000000001336,
+        "tcp_drift_mm": 5.275069943533102,
+        "wall_s": 3.9985600600000453,
+        "z_span_mm": 5.42031413230043
+      },
+      "model": "f04df8d6bd21890b88482dd3827c3bd53d84d9058fd1ce6539b4e1e4eae67a29",
+      "reported": true,
+      "run": "20261221T042119.747557Z_d434a3b3",
+      "sha256": {
+        "exit.json": "7fad04129a202c6ee7e0f4529968641246a7b559e0fc966ef22ce1cd4f971dbf",
+        "frames.jsonl": "c0a15512751a68dfcaaf1d5e308ac2ce73bec269c82da851ebd0c929fa8195bd",
+        "manifest.json": "b8b5fb75d70efc69d6036547e76b99a4cfe968b27699cdf298048a299ff57e3c",
+        "metrics.json": "5fdf676dff1c9a8283d523f12c2a816e827288466d942f5649cadf09f1a5e2d8",
+        "ros.jsonl": "99a577798c0451add9f3639e133ba75491c7155763629ae895752eb697c8f226",
+        "sim.bin": "e17f2f1dd9cbe50344825611c2cdac28bec266e07c004988c9f537da148ff0e9",
+        "sim.log": "99c403acbde2cfc64deb428af8ce62e707825b5056661a20fdf4b88a078ae4df",
+        "wbc.log": "1ffa3d599958d348e2e3bb44fdaed9ef79b531f1a4e648db4611c57e14171ab0"
+      },
+      "startup": true,
+      "trial": "hold"
+    }
+  ]
+}

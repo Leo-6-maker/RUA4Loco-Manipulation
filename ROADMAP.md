@@ -1,19 +1,34 @@
 # Research roadmap
 
-| Phase | Status | Exit evidence |
+The required path runs without a VLA or an external language model.
+
+**Robot-Use Agent → Execution Harness → Parameterized Motion Skills → EEF / Base / Gripper References → Frozen MPC / WBC / RL Locomotion → Native Go2-X5 MuJoCo**
+
+The research questions are motion feasibility, physical execution monitoring, verification of
+effects, failure diagnosis, local motion recovery and high-level replanning. Keep the low-level
+controller fixed when comparing these mechanisms. Preserve the original safety response.
+
+| Phase | Status | Evidence or exit criterion |
 | --- | --- | --- |
-| P0 · Project foundations | Complete | Reproducible Python environment, source audit, tests and CI definition |
-| P1 · Execution harness | Complete for E0 | Four scripted tasks, eight skills, bounded faults and paired E001 replay |
-| P2A · Headless physics | Complete | Falling box settles and passes independent contact checks |
-| P2B · [E002 reach](reports/E002.md) | Complete | A planar base and simple arm reach world targets under deterministic reset and explicit simulation budgets |
-| **P3 · Dynamic pick and recovery** | **Next** | Measure contact, lift, slip and release with a physics-based scorer |
-| P4 · Go2 + ARX5 | Planned | Authorize dependencies, validate transport and clocks, then test one bounded reference with native safeguards |
-| P5 · Agent and perception | Planned | Compare scripted and learned planning under a fixed execution contract |
-| P6 · Matched studies | Planned | Predeclare splits, perturbations, ablations and reporting rules |
+| P0 · Foundations | Complete | Environment, versioned protocols, tests and CI |
+| P1 · Execution logic | Regression | [E001](reports/E001.md) matched mock cases, eight skills and bounded recovery |
+| P2A · Headless physics | Regression | [Box drop](reports/P2A.md), gravity and contact |
+| P2B · Simplified mobile arm | Regression | [E002](reports/E002.md) repeatable reach and the independent Studio sandbox |
+| P2C · Native visualization | Local integration tested | [Studio](docs/STUDIO.md) displays a named native scene, telemetry and replay with source, simulation clock, TCP, base and policy reference |
+| P3A · Native WBC qualification | **Partial** | [E003](reports/E003.md) startup and short hold pass. Resolve absolute EEF tracking, reference binding, physical fingers, reset and base motion before exposing dependent skills |
+| P3B · Non-VLA expert | **Blocked** | [E004 prerequisites](docs/protocols/E004_PLAN.md) known-pose pregrasp, approach, close, lift and continuous hold. Score directional movement separately |
+| P3C · Parameterized skill library | Planned | Expose only qualified providers, units, frames, deadlines, cancellation, observable effects and failure codes |
+| P4A · Motion feasibility assessment | Planned | Predict feasibility from kinematics, contacts, dynamics and valid reference limits. Measure both false acceptance and false rejection |
+| P4B · Physical execution monitoring | Planned | Link live references to motion, slip, drift, stale feedback, tracking error and stop latency |
+| P4C · Failure diagnosis and recovery | Planned | Separate perception, reference, execution and contact failures. Evaluate bounded local repairs and escalation |
+| P5A · Multi-level agent interfaces | Planned | Compare goal, skill and trajectory requests under the same budgets. Replan from current observations |
+| P5B · LLM / VLM integration | Later | Replace only the high-level planner or perception component with independent evaluation of each |
+| P6 · Matched benchmark and ablations | Later | Predeclare paired seeds, perturbations, holdout layouts, cost, failures and single-factor ablations |
+| Optional · Cross-policy evaluation | Independent | GR00T, SLA, other VLA and WAM providers can propose references through the same checks. No required model packages or training |
 
-## Next decision
+## Immediate decision
 
-Use the exploratory gripper in [RUA Studio](docs/STUDIO.md) to design a separate P3 protocol.
-Specify grasp retention, release stability and matched perturbations before comparing methods.
-Keep E001 fixed. Use a separately named configuration and metric for each physics experiment.
-Real hardware requires a separate review of platform limits and operating conditions.
+Resolve the measured binding discontinuity and static error before extending trajectory length.
+Qualify a physically actuated gripper in a separately versioned local scene. Preserve the
+[Expert audit](docs/research/EXPERT_REUSE_AUDIT.md) distinction between borrowing a motion
+mechanism and reproducing a frozen historical stack. Keep hardware outside the simulation path.

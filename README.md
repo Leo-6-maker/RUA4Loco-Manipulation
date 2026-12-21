@@ -7,10 +7,20 @@
 RUA separates command completion from observed effects. A scripted agent requests a skill,
 an execution harness checks the result, and an independent scorer evaluates the final task.
 
-The CPU path includes a discrete fault-injection backend and a headless MuJoCo mobile
-manipulator. [RUA Studio](docs/STUDIO.md) provides live viewing, recorded playback and
-independent manual skill tests on Windows. The [E002 check](reports/E002.md) covers mobile
-reach. Contact-based pick and place remains exploratory.
+The main research path uses a Robot-Use Agent, an execution harness and parameterized
+motion skills. The skills propose end-effector, base and gripper references for frozen
+MPC, WBC and RL locomotion in native Go2-X5 MuJoCo simulation. GR00T, SLA, VLA and WAM
+remain optional future skill providers. No external LLM is required.
+
+**Native status** — [E003](reports/E003.md) demonstrated startup and short holds.
+Absolute tracking and directed base motion missed their thresholds. The local scene has
+fixed fingers, so [E004](docs/protocols/E004_PLAN.md) remains blocked. The
+[Expert reuse audit](docs/research/EXPERT_REUSE_AUDIT.md) distinguishes the historical
+teacher from the available local stack.
+
+[RUA Studio](docs/STUDIO.md) supports read-only native telemetry, reference traces and
+replay alongside the independent simplified-arm sandbox. See [local prerequisites](docs/START_HERE.md).
+The public CPU regression path retains the mock backend and simplified mobile arm.
 
 ## Try a failed grasp
 
@@ -57,11 +67,13 @@ use `uv run python scripts/check_mujoco.py --render`.
 | --- | --- | --- |
 | [E001 mock](reports/E001.md) | Baseline 5/45, harness 20/45. False success reports fell from 20 to 0. | Checks logic on nine deliberately selected scenarios with five seeds each. |
 | [MuJoCo smoke test](reports/P2A.md) | A falling box came to rest on the ground. | Tests gravity, contact and headless stepping only. |
+| [E002 simplified reach](reports/E002.md) | 10/10 reached the target. | Tests the planar arm in a known scene. |
+| [E003 native simulation](reports/E003.md) | Five startups and short holds. EEF tracking RMS 29.49 mm. | No native grasp or historical reproduction claim. |
 | [Go2 + ARX5 audit](docs/research/LEGACY_SYSTEM_AUDIT.md) | Located historical execution code and documented the external control boundary. | No legacy code, policies or robot assets are bundled. |
 
 The scenario mix is synthetic. These numbers cannot estimate a robot's field success rate.
 
-## Watch a headless episode
+## Watch a simplified headless episode
 
 Run from the repository root with the locked development environment.
 
