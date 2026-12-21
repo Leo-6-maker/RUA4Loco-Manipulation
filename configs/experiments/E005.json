@@ -1,0 +1,33 @@
+{
+  "schema":"E005.v1",
+  "arms":["direct","check","repeat","observe_retry","repair","adaptive"],
+  "development":[40,41,42,43,44,45,46,47,48,49],
+  "pilot":[80,81],
+  "confirmation":[110,111,112,113,114,115,116,117,118,119,120,121],
+  "harness":{"max_sim_s":45.0,"max_calls":24,"max_retries":2,"max_replans":0},
+  "timeout_s":4.0,
+  "task":["observe","approach_object","reach","grasp","lift","place","retract"],
+  "reference":"E002B pilot b0882aba1053d16bae34a79ecce7bbf755b64b140bed3df4d885fae0b0529da1",
+  "scorer":{"samples":25,"dt":0.02,"distance_m":0.015,"speed_m_s":0.01,"target_m":[0.94,0.14,0.23]},
+  "fields":["skill","start_tick","kind","amount","repeat"],
+  "cases":{
+    "nominal":[],
+    "miss_soft":[["grasp",1,"limit",0.016,false]],
+    "miss_wide":[["grasp",1,"limit",0.008,false]],
+    "jam":[["grasp",1,"limit",0.012,true]],
+    "push_low":[["reach",4,"push_y",0.75,false]],
+    "push_mid":[["reach",4,"push_y",1.15,false]],
+    "push_high":[["reach",4,"push_y",1.50,false]],
+    "push_back":[["reach",19,"push_y",-1.25,false]],
+    "drop_early":[["lift",9,"open",0.0,false]],
+    "drop_mid":[["lift",19,"open",0.0,false]],
+    "drop_late":[["lift",31,"open",0.0,false]],
+    "drop_repeat":[["lift",19,"open",0.0,true]],
+    "miss_push":[["grasp",1,"limit",0.010,false],["grasp",25,"push_x",1.25,false]],
+    "push_drop":[["reach",4,"push_y",1.15,false],["lift",19,"open",0.0,false]],
+    "miss_drop":[["grasp",1,"limit",0.010,false],["lift",19,"open",0.0,false]],
+    "drop_out":[["lift",19,"open",0.0,false],["lift",19,"push_x",2.25,false]],
+    "release_early":[["place",35,"open",0.0,false]],
+    "post_shift":[["retract",28,"push_x",1.25,false]]
+  }
+}
