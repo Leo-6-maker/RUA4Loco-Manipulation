@@ -67,7 +67,7 @@ def hold_chain(folder, events):
         ack=ack,
         last_apply=max(apply[:, 1]) if len(apply) else None,
         late_apply=int(sum(apply[:, 1] > ack)) if ack else None,
-        cleared_unread=at(6, 5),
+        before_clear=at(6, 5),
         complete=bool(len(apply) and sim[-1, 1] > key),
         callbacks=int(sum((sim[:, 3] == 1) & (sim[:, 4] == 1) & (sim[:, 1] >= key))),
         cycles=int(sum(sim[:, 3] == 10)),
@@ -85,7 +85,7 @@ def hold_chain(folder, events):
             "change",
             "ack",
             "last_apply",
-            "cleared_unread",
+            "before_clear",
         )
         if chain[k] is not None
     }
