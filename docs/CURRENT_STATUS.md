@@ -2,7 +2,8 @@
 
 **当前主线为原生 Go2-X5 Sys0，冻结控制器。E005-R1 仅作辅助，暂停 E003-R4 RR 专项。** [路线图](../ROADMAP.md) · [架构](ARCHITECTURE.md) · [复现步骤](START_HERE.md) · [CI](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/actions/workflows/ci.yml)
 
-- **[SYS0-R1 接管复核](../reports/SYS0_R1.md)** 两条历史记录及一次新静止预检均在首条有效命令前失去约 1.295 N·m 的 J4 支撑力矩。新记录实际积分验证了早期响应，离线快照替换仅解释该力矩变化。B 末秒同刻名义 Z 高 34.73 mm，实测高 32.89 mm。C 预检不通过，两对跨构建 F 位置超限。仅建议另行验证无目标期间沿用最后 HOME 目标的空载对照。[Windows 回放](STUDIO.md)
+- **[SYS0-R2 空载对照](../reports/SYS0_R2.md)** 共 2 次预检、6 次确认。保留 HOME 目标时交权前下落中位数从 9.140 降至 0.013 mm，交权后 100 ms 下落从 3.467 增至 10.832 mm。末秒误差仍约 33 mm。P2 处理前位置超限，A、B 各自 F 均 1/3。保留 A 默认值，关闭 reach 和负载。下一步只做实选策略上移时的离线求解器复现。[回放](STUDIO.md)
+- **[SYS0-R1 接管复核](../reports/SYS0_R1.md)** 两条历史记录及一次新静止预检均在首条有效命令前失去约 1.295 N·m 的 J4 支撑力矩。新记录实际积分验证了早期响应，离线快照替换仅解释该力矩变化。B 末秒同刻名义 Z 高 34.73 mm，实测高 32.89 mm。C 预检不通过，两对跨构建 F 位置超限。此项空载对照已在 R2 执行。[Windows 回放](STUDIO.md)
 - **[E005-R1 配对复核](../reports/SYS0_R1/e005/pairs.csv)** 只读审计 1,296 条。A2 对 R2 在 miss_push 多 12 次、push_high 少 10 次，其余净差为零。72 次安全停止来自六组共同的 12 个种子。
 
 ### 前序里程碑

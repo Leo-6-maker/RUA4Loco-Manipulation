@@ -1,5 +1,9 @@
 # RUA Studio
 
+## SYS0-R2 空载对照回放
+
+在 Windows 项目下双击 SYS0-R2/Replay.cmd。默认 P3 B。选择 P1 的 d05d4d47 和 3c3759f1，在两条记录上分别定位「HOME 末周期」「t0 切入 WBC」「首次接收」「t1 首次采用」「空档最低点」「首次接触变化」「接管 +500 ms」「B_hold」。P2 处理前位置超过配对容差。预检与正式组分列，全部使用只读原生回放。相距很近的事件可能显示同一帧。定量差异见[积分结果](../reports/SYS0_R2.md)和[事件偏斜](../reports/SYS0_R2/replay.csv)。
+
 ## SYS0-R1 接管回放
 
 双击 Windows 项目下的 SYS0-R1/Replay.cmd。默认 177f88d6。点「定位事件」可在「WBC 接管」「首次有效桥接」「首次采用」「首次不足四足接触」和「B_hold」之间跳转。切换后约 0.5 s 查看瞬态，再到「B 末秒」查看稳态。4ac2ca24、d3af2426 分别为原站立和空夹爪记录。渲染使用 27 维状态，不推进仿真。正式 batch 前请关闭回放。日常入口不变。[事件表](../reports/SYS0_R1/replay.csv) · [实验分析](../reports/SYS0_R1.md)

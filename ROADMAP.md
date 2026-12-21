@@ -28,14 +28,14 @@ controller fixed when comparing these mechanisms. Preserve the original safety r
 
 ## Immediate decision
 
-[SYS0-R1](reports/SYS0_R1.md) found a loss of J4 support effort before the first
-valid WBC command in three unloaded traces. An offline setpoint substitution restores
-the initial effort algebraically. The later nominal Z offset remains unexplained.
-The inherited path gate blocks C and the two cross-build restart comparisons fail F.
-Keep [native Sys0](reports/NATIVE_SYS0.md), safeguards and R3 handoff frozen.
-The next proposed study needs separate authorization. Compare the current fallback
-with retaining the last verified HOME setpoint only until the first fresh WBC command,
-under identical unloaded startup, timeout, stop and restart checks. Keep RR paused.
+[SYS0-R2](reports/SYS0_R2.md) completed two unloaded preflights and three scheduled
+cold-start pairs. Retaining the last HOME target preserved the support effort lost
+in [R1](reports/SYS0_R1.md). Descent before adoption fell, but descent immediately
+after adoption grew. The final error remains near 33 mm. One pair exceeded the
+pre-treatment position limit and each arm passed only one of three restart comparisons.
+Keep A as the default, the controller and R3 mailbox frozen, and RR paused.
+Close the HOME study. Next, reconstruct the selected early upward prediction offline
+from fixed inputs and attribute its objective terms. C and F remain unqualified.
 Do not advance to loaded grasp, placement, ten cold starts or H0–H2 trials until the
 [qualification requirements](docs/protocols/NATIVE_SYS0.md) hold. Directed motion needs
 separate G evidence. The future-aware handoff study remains at design stage.
