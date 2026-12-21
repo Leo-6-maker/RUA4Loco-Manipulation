@@ -229,7 +229,14 @@ def main():
                     send("catalogue", index)
                 elif cmd["op"] == "load":
                     key = cmd["key"]
-                    send("replay", [key, replay(key, index[key][1])])
+                    start = time.perf_counter()
+                    frames = replay(key, index[key][1])
+                    loaded = time.perf_counter()
+                    line = encode(["replay", [key, frames]])
+                    encoded = time.perf_counter()
+                    with OUTPUT:
+                        print(line, flush=True)
+                    send("replay_cost", [key, 1000 * (loaded - start), 1000 * (encoded - loaded)])
                 else:
                     sandbox.command(cmd)
             except Exception as exc:

@@ -50,7 +50,7 @@ def catalogue(root=Path("outputs")):
                 index[str(file.parent)] = [folder.name[:15], "mock", mode, fault, int(seed), ok]
             except (ValueError, KeyError, OSError):
                 continue
-    for kind in ("E003-R1", "E003-R2", "E003-S1"):
+    for kind in ("E003-R1", "E003-R2", "E003-S1", "E003-R3"):
         for file in (root / kind / "runs").glob("*/metrics.json"):
             try:
                 folder = file.parent
@@ -222,8 +222,14 @@ def inspect_run(folder):
             if r["payload"] and r["selected"] in selected:
                 marks.setdefault("applied", r["apply_s"])
             curves.append([r["t"], r["selected"], r["applied"][2], r["opt"][2]])
+    from rua.studio.diagnostic import diagnostics
+
+    frames = list(raw_frames(folder, 0))
     return dict(
-        events=marks, trace=[[f["wall"], f["ee"][2]] for f in raw_frames(folder, 0)], layers=curves
+        events=marks,
+        trace=[[f["wall"], f["ee"][2]] for f in frames],
+        layers=curves,
+        **diagnostics(folder, metrics, marks, frames),
     )
 
 

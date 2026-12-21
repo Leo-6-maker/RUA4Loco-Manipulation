@@ -2,6 +2,7 @@
 
 import hashlib
 import os
+import time
 from collections import deque
 from pathlib import Path
 
@@ -29,6 +30,7 @@ class Viewport(QWidget):
         self.native = None
         self.native_active = False
         self.failure = ""
+        self.profile = None
         self.history = deque(maxlen=120)
         self.image = None
         self.frame = None
@@ -130,8 +132,10 @@ class Viewport(QWidget):
         if frame and frame["source"] != "mock":
             self.switch_model(frame["source"] == "native")
         if frame and frame.get("model") == self.digest:
+            start = time.perf_counter()
             self.data.qpos[:] = frame["q"]
             mj.mj_forward(self.model, self.data)
+            forward = time.perf_counter()
             self.renderer.update_scene(self.data, camera=self.camera)
             if self.native_active:
                 if not np.allclose(self.data.site("x5_ee").xpos, frame["ee"], atol=1e-6):
@@ -139,9 +143,21 @@ class Viewport(QWidget):
                     self.update()
                     return
                 self.trails(frame)
+            scene = time.perf_counter()
             rgb = self.renderer.render()
+            rendered = time.perf_counter()
             h, w, _ = rgb.shape
             self.image = QImage(rgb.data, w, h, 3 * w, QImage.Format_RGB888).copy()
+            if self.profile is not None:
+                self.profile.append(
+                    [
+                        frame["t"],
+                        (forward - start) * 1000,
+                        (scene - forward) * 1000,
+                        (rendered - scene) * 1000,
+                        (time.perf_counter() - rendered) * 1000,
+                    ]
+                )
         self.update()
 
     def paintEvent(self, _):

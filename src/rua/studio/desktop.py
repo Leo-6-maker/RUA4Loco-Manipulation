@@ -160,6 +160,7 @@ class Window(QWidget):
             {
                 "native": "Go2-X5  ·  全部原生记录",
                 "all": "全部物理记录（含简化模型）",
+                "E003-R3": "E003-R3  ·  命令交接",
                 "E003-R2": "E003-R2  ·  执行诊断",
                 "E003-S1": "E003-S1  ·  观察开销",
                 "E003-R1": "E003-R1  ·  原生对照",
@@ -261,7 +262,10 @@ class Window(QWidget):
         self.buffer = lines.pop()
         for line in lines:
             try:
+                started = time.perf_counter()
                 topic, data = json.loads(line)
+                if topic == "replay":
+                    self.decode_ms = (time.perf_counter() - started) * 1000
                 self.receive(topic, data)
             except (ValueError, KeyError, IndexError, TypeError) as exc:
                 self.warn(str(exc))
@@ -434,7 +438,7 @@ class Window(QWidget):
                 if go2
                 else "末端至方块距离   /   橙线为当前帧"
             )
-            self.jump_button.setText("跳至原生参考 / 保持" if go2 else "跳到首次异常")
+            self.jump_button.setText("定位异常 / 参考起点" if go2 else "跳到首次异常")
             self.trace.series = [(f["t"], f["err"]) for f in frames]
             self.bar.slider.setRange(0, max(0, len(frames) - 1))
             self.seek(0)
@@ -505,6 +509,13 @@ class Window(QWidget):
 
     def jump(self):
         if self.frames and self.frames[0]["source"] == "native":
+            d = self.review.data.get(self.key)
+            if d:
+                for mark in ("first issue", "start", "HOLD request"):
+                    if mark in d["events"]:
+                        self.review.event.setCurrentText(mark)
+                        self.review.jump()
+                        return
             for stages in [("C_track", "G_base"), ("B_hold",)]:
                 for i, f in enumerate(self.frames):
                     if f["skill"] in stages:
