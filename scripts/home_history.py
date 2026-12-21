@@ -1,11 +1,13 @@
 """Read-only R2 baseline reconstruction. Forces from saved controls are estimates."""
 
 from pathlib import Path
+
 import mujoco as mj
 import numpy as np
-from handoff_data import BASE, OLD, Trace, csvout, read, sha, deg
-from handoff_recheck import compare
+from handoff_data import BASE, OLD, Trace, csvout, deg, read, sha
 from handoff_layers import stream
+from handoff_recheck import compare
+
 from rua.evaluation.record import run_dir, write_json
 
 ROOT = Path("outputs/SYS0-R2")
@@ -64,7 +66,7 @@ def history(out):
         phase = np.flatnonzero((x.v >= x.v[i]) & (x.v <= x.v[i] + 0.75))
         lost = phase[h[phase, 10] != 15]
 
-        def ms(k):
+        def ms(k, x=x, i=i):
             return 1000 * (x.v[k] - x.v[i])
 
         for k in phase:
@@ -73,12 +75,12 @@ def history(out):
             d.ctrl[:] = h[k, 69:89]
             mj.mj_forward(m, d)
             f = np.zeros(4)
-            for l, con in enumerate(d.contact):
+            for contact_index, con in enumerate(d.contact):
                 a, b = con.geom
                 g = b if a == floor else a if b == floor else -1
                 if g in feet:
                     force = np.zeros(6)
-                    mj.mj_contactForce(m, d, l, force)
+                    mj.mj_contactForce(m, d, contact_index, force)
                     f[feet.index(g)] += force[0]
             contacts.append(
                 dict(
