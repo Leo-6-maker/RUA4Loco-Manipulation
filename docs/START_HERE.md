@@ -34,7 +34,16 @@ uv run python scripts/check_mujoco.py --render
 ```
 
 第一条在无显示环境中验证下落与接触。第二条可选，单独检查一帧 RGB。两者都不会启动 Go2。
-原有桌面入口继续使用独立的 WBC 工作区。不要把旧环境的 ROS、动态库或 Conda 路径写进本项目。
+[RUA Studio](STUDIO.md) 统一桌面入口，Go2-X5 与 WBC 保留独立的工作区。不要把旧环境的 ROS、动态库或 Conda 路径写进本项目。
+
+## 运行移动操作并查看轨迹
+
+```bash
+uv run --locked python scripts/run_e002.py --task pick_place --fault first_grasp_failure
+uv run --locked python scripts/run_e002.py --suite --speed 0
+```
+
+第一条接入 Live，第二条只保留回放。参见 [E002 协议](protocols/E002_MOBILE_REACH.md) 和 [本地调试指南](STUDIO.md)。
 
 ## 修改与复查
 

@@ -1,0 +1,45 @@
+# RUA Studio
+
+这是项目自建的 Windows 调试工具。MuJoCo 3.2.7 在 Windows 根据每一帧的关节位置和方块姿态渲染。WSL 中的 Python 进程负责执行技能、积分和记录。工作台通过本机管道读取数据，无需启动 WSLg、ROS 或网络服务。
+
+## 观察和操作
+
+- **实时观察 Live** 会优先显示最近启动、仍在发布的 RUA 实验。检查左上角来源和右上角运行编号。没有实验时显示独立的循环演示，不写入实验结果。视角操作只影响本机画面。
+- **实验回放 Replay** 默认按时间倒序展示物理实验。可按 E002、后台技能、独立测试或旧 E001 筛选。播放速度为 0.25 至 4 倍，可拖动时间轴、单帧切换或跳到首个异常。距离曲线显示末端至方块中心的距离，橙线标记当前位置。历史 E001 只展示离散的 X–Z 观测。XML 版本不匹配时需回到记录所用版本。
+- **独立测试 Playground** 使用单独的模型和仿真状态。切换页面不会暂停任务。右侧可暂停、单步 20 ms、继续、停止或复位。控制只作用于 Playground。关闭工作台不终止外部启动的 headless 实验。
+
+## 第一次调试
+
+1. 在独立测试选「抓取并放置」，选择「首次抓空」，点「应用并复位」，再点「运行任务」。观察双指接触、夹爪开度和恢复次数。向下滚动右栏查看逐项执行记录。
+2. 在回放的「独立测试」分类点「跳到首次异常」。找到 `grasp_failed`，用慢动作观察重试。
+3. 切回独立测试，选「无故障」并复位。按「接近目标 → 伸手 → 抓取 → 抬升 → 放置 → 收臂」逐项执行。每步继承物理状态，每次调用单独录制。可以用「移动底盘」指定基座 X。单技能调用保留配置内的局部恢复逻辑。若希望只执行一次尝试，取消「局部恢复」后复位。
+4. 取消「按种子生成位置」后可手动设定目标 X 和 Y。故障、位置和检查设置在「应用并复位」后生效。原生停止条件与执行预算一直启用。
+5. 左键旋转，右键平移，滚轮缩放。用「重置视角」恢复相机。
+
+## 在开发进程中发布状态
+
+在 Linux 仓库根目录运行任意一条命令。所有命令都能在无图形环境中执行。
+
+```bash
+uv run --locked python scripts/run_e002.py --seed 42
+uv run --locked python scripts/run_e002.py --task pick_place --fault object_slip
+uv run --locked python scripts/run_e002.py --suite --speed 0
+```
+
+默认 1 倍速发布到 `outputs/live`，渲染端抽样读取。`--speed 0` 适合批量测试，只保存回放。
+只有发布该格式的进程才会出现在 Live。多进程同时运行时显示最新启动且仍活跃的一条。
+工作台启动的子进程在启动时导入代码。修改模型和技能后重开工作台，再运行独立测试。
+
+每个回合在 `outputs/E002`、`outputs/skills` 或 `outputs/playground` 下独立保存。`frames.jsonl` 记录 20 ms 控制帧及起止状态。`events.jsonl` 包含请求、完成、验证、失败和恢复证据。`manifest.json` 记录版本与初始条件。完成写入 `metrics.json` 后本地目录才进入回放列表。回放按记录姿态显示，不会重新执行控制器。
+
+## 从源码启动桌面端
+
+先在 WSL 的仓库根目录完成 `uv sync --locked`。Windows 使用独立 Python 环境，已测试 3.10。将下面的发行版和 Linux 项目路径换成本机值。`desktop` 目录可通过资源管理器从 WSL 访问，也可以仅把该目录复制到 Windows。
+
+```powershell
+py -3.10 -m venv .viewer
+.\.viewer\Scripts\python.exe -m pip install -r .\desktop\requirements.txt
+.\.viewer\Scripts\python.exe .\desktop\open_studio.py --distro Ubuntu --project /path/to/rua-loco-mani
+```
+
+同一用户重复启动时会尝试切回已有窗口。公开仓库只包含通用入口。本机如配置了 Go2-X5 与 WBC，右上角按钮会调用各自独立的旧系统启动器。它们不共享 P2B 的控制器、时钟或实验记录。

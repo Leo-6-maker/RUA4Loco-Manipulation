@@ -7,8 +7,10 @@
 RUA separates command completion from observed effects. A scripted agent requests a skill,
 an execution harness checks the result, and an independent scorer evaluates the final task.
 
-The first release runs on a CPU. It includes a discrete fault-injection backend and a separate
-MuJoCo box-drop check. Robot control, learned policies and physical grasping remain future work.
+The CPU path includes a discrete fault-injection backend and a headless MuJoCo mobile
+manipulator. [RUA Studio](docs/STUDIO.md) provides live viewing, recorded playback and
+independent manual skill tests on Windows. The [E002 check](reports/E002.md) covers mobile
+reach. Contact-based pick and place remains exploratory.
 
 ## Try a failed grasp
 
@@ -59,6 +61,20 @@ use `uv run python scripts/check_mujoco.py --render`.
 
 The scenario mix is synthetic. These numbers cannot estimate a robot's field success rate.
 
+## Watch a headless episode
+
+Run from the repository root with the locked development environment.
+
+```bash
+uv run --locked python scripts/run_e002.py --task pick_place --fault object_slip
+uv run --locked python scripts/run_e002.py --suite --speed 0
+```
+
+The first command publishes poses for Live and records an exploratory episode. The second
+runs the ten reach seeds without pacing. Both work without a viewer. See the
+[protocol](docs/protocols/E002_MOBILE_REACH.md) and [desktop guide](docs/STUDIO.md).
+Machine-specific shortcuts, legacy controllers and generated trajectories stay local.
+
 ## Where to work
 
 | Location | Responsibility |
@@ -66,7 +82,7 @@ The scenario mix is synthetic. These numbers cannot estimate a robot's field suc
 | [Core](src/rua/core/types.py) · [Backend protocol](src/rua/backends/base.py) | State, capabilities, commands and outcomes |
 | [Agents](src/rua/agents/) · [Tasks](src/rua/tasks/) | Scripted plans and task definitions |
 | [Skills](src/rua/skills/) · [Harness](src/rua/harness/) | Setpoints, validation, monitoring, verification and recovery |
-| [Backends](src/rua/backends/) · [Assets](assets/mujoco/) | Discrete mock and isolated physics probe |
+| [Backends](src/rua/backends/) · [Assets](assets/mujoco/) | Discrete mock, physics probe and MuJoCo mobile scene |
 | [Evaluation](src/rua/evaluation/) · [Experiments](experiments/) | Independent scoring, records and replay |
 | [Current status](docs/CURRENT_STATUS.md) · [Environment](docs/ENVIRONMENT.md) | Chinese handoff notes and reproduction details |
 
