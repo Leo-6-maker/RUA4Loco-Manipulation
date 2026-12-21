@@ -215,6 +215,24 @@ def analyze(folder, model):
     a["ui"] = ui(folder.parents[1] / "windows" / (folder.name + ".json"), folder.name)
     if a["technical"] != "PASS":
         a["failure"] = inspect_failure(folder)
+        if m["group"] and a["chain"] and a["chain"].get("class") == "input_not_consumed":
+            from rua.evaluation.native import assess
+            from rua.evaluation.r2 import bands
+
+            raw = np.fromfile(folder / "sim.bin", dtype="<f8").reshape(-1, 32)
+            ev = [json.loads(s) for s in (folder / "ros.jsonl").read_text().splitlines()]
+            phase = {v: t for t, k, v in ev if k == "phase"}
+            b = raw[(raw[:, 0] >= phase["B_hold"]) & (raw[:, 0] < phase["R1_drift"])]
+            before = assess(folder, model)["B_hold"]
+            a["B"] = {k: v for k, v in before.items() if k != "final"}
+            a["layers"] = {
+                "intervals_ms": bands(b, ev),
+                "native_count": len(raw),
+                "cycles": a["chain"]["cycles"],
+            }
+            a["failure"]["application_span"] = (
+                raw[-1, 4:6] - raw[raw[:, 0] >= a["chain"]["publish"]][0, 4:6]
+            ).tolist()
         return a
     a["B"] = {k: v for k, v in r["v1"]["B_hold"].items() if k != "final"}
     a["B"]["run_cpu"] = r["v1"]["cpu_cores"]

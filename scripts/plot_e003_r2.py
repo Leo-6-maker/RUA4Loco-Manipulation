@@ -203,6 +203,47 @@ def joints(out, rows):
     )
 
 
+def lost_key(out, summary):
+    lost = next(
+        (r for r in summary if (r.get("chain") or {}).get("class") == "input_not_consumed"), None
+    )
+    if not lost:
+        return
+    rows = lost["failure"]["last_callback"]
+    t = lost["chain"]["publish"]
+    fig, axs = plt.subplots(2, 1, figsize=(10, 5.5))
+    for ax, limits in zip(axs, [(0.20, 0.45), (0, 6)], strict=True):
+        ax.set_xlim(*limits)
+        ax.set_ylim(-0.5, 3.6)
+        ax.set_yticks([0, 1, 2, 3], ["Clear", "Callback / inject", "Control read", "Use WBC"])
+        ax.axvspan((rows[1][1] - t) * 1000, (rows[6][1] - t) * 1000, color="#f7e6c9", alpha=0.6)
+        for i, (y, label, delta) in {
+            1: (2, "Empty", 0.29),
+            2: (3, "Active", 0.25),
+            3: (1, "Key 2 received", 0.25),
+            4: (1, "Num2 written", -0.4),
+            5: (0, "Num2", 0.25),
+            6: (0, "Empty", -0.42),
+            9: (2, "Still empty", 0.28),
+        }.items():
+            x = (rows[i][1] - t) * 1000
+            if not limits[0] < x < limits[1]:
+                continue
+            ax.scatter(x, y, s=52, color=COLORS[y], zorder=3)
+            if ax is axs[0] or i == 9:
+                ax.text(x, y + delta, label, ha="center", fontsize=9)
+        ax.set_xlabel("Milliseconds since publish")
+    save(
+        out,
+        "r2_lost_key",
+        fig,
+        "T1     A HOLD request arrives after the read and before the clear",
+        "S1 "
+        + lost["run"][-8:]
+        + "   •   Same native input cycle above, next read below.    WBC applications continued until the 2 s timeout.",
+    )
+
+
 def studio(out, rows):
     fig, axs = plt.subplots(2, 3, figsize=(13, 7))
     names = [
@@ -267,6 +308,7 @@ def main():
         joints(args.out, rows)
     else:
         studio(args.out, rows)
+        lost_key(args.out, json.loads(args.summary.read_text())["rows"])
 
 
 if __name__ == "__main__":
