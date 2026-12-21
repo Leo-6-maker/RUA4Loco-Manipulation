@@ -142,7 +142,7 @@ class Inspector(Card):
         )
         z = f["q"][11] if "q" in f else f["cube"][2]
         values = (
-            f"{f['err']:.1f} mm",
+            f"{f['err']:.3f} mm" if f["err"] < 1 else f"{f['err']:.1f} mm",
             f"{z * 1000:.1f} mm",
             f"{f['width'] * 1000:.1f} mm",
             f"{f['contacts']} / 2" if "contacts" in f else "—",

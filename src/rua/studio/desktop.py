@@ -214,6 +214,7 @@ class Window(QWidget):
             self.manual.set_paused(data)
         elif topic == "idle":
             self.manual.set_busy(False)
+            self.view.dirty = True
         elif topic == "saved":
             self.manual.status.setToolTip(data)
             if self.mode == 1:
@@ -344,6 +345,16 @@ class Window(QWidget):
         self.prev_pause = paused
         self.view.show_frame(frame)
         self.info.update_state(frame, paused)
+        if (
+            frame
+            and self.mode == 2
+            and not self.manual.busy
+            and frame["state"] in ("failed", "cancelled", "done")
+        ):
+            if frame["state"] == "failed" and frame["events"]:
+                self.manual.status.setText("失败  ·  " + frame["events"][-1][2])
+            else:
+                self.manual.status.setText("已停止" if frame["state"] == "cancelled" else "已完成")
         if not frame:
             self.source.setText("等待数据 …")
             self.run_id.clear()
