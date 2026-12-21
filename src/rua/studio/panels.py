@@ -177,7 +177,7 @@ class Inspector(Card):
             "   ·   ".join(
                 (
                     TASK_NAMES.get(name, SKILL_NAMES.get(name, name)),
-                    FAULT_NAMES.get(f.get("fault"), "Mock"),
+                    FAULT_NAMES.get(f.get("fault"), f.get("fault") or "Mock"),
                     "Seed " + str(f.get("seed", "—")),
                 )
             )

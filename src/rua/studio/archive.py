@@ -1,5 +1,6 @@
 """Catalogue of complete recordings. IDs are resolved only through this index."""
 
+import hashlib
 import json
 from math import dist
 from pathlib import Path
@@ -27,6 +28,37 @@ def catalogue(root=Path("outputs")):
                 ok,
             ]
         except (ValueError, KeyError, OSError):
+            continue
+    # Index only sealed paired batches. Rendering uses the existing read-only mobile path.
+    for ledger in (root / "E005").glob("*/seal.json"):
+        folder = ledger.parent
+        try:
+            schedule = json.loads((folder / "schedule.json").read_text())
+            group = schedule["group"]
+            kind = {"development": "E002B", "pilot": "E005-pilot", "confirmation": "E005"}[group]
+            seal = json.loads(ledger.read_text())
+            results = (folder / "results.jsonl").read_bytes()
+            if hashlib.sha256(results).hexdigest() != seal["files"]["results.jsonl"]:
+                continue
+            for line in results.splitlines():
+                row = json.loads(line)
+                name = row["run"]
+                if (
+                    row["status"] != "complete"
+                    or name not in seal["runs"]
+                    or not name.startswith(folder.name + "_")
+                    or Path(name).name != name
+                ):
+                    continue
+                index[str(folder / "runs" / name)] = [
+                    folder.name[:15],
+                    kind,
+                    row["arm"],
+                    row["case"],
+                    row["seed"],
+                    row["reported"] and row["task_success"],
+                ]
+        except (OSError, ValueError, KeyError, TypeError):
             continue
     for file in (root / "E003").glob("*/metrics.json"):
         try:
@@ -90,6 +122,15 @@ def replay(folder, category):
         ):
             raise ValueError("Invalid E003 recording")
         return frames
+    if category in ("E002B", "E005", "E005-pilot"):
+        root = Path(folder)
+        seal = json.loads((root.parents[1] / "seal.json").read_text())
+        digest = (root / "sha256.json").read_bytes()
+        if hashlib.sha256(digest).hexdigest() != seal["runs"][root.name]:
+            raise ValueError("Unknown episode digest")
+        for name in ("manifest.json", "frames.jsonl", "metrics.json"):
+            if hashlib.sha256((root / name).read_bytes()).hexdigest() != json.loads(digest)[name]:
+                raise ValueError("Changed episode")
     if category != "mock":
         return load_frames(Path(folder))
     # E001 has no joint state. Show only the discrete observed samples.

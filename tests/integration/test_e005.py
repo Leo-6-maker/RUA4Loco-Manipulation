@@ -82,3 +82,41 @@ def test_studio_record(arm, tmp_path):
     assert frames[-1]["metrics"]["task_success"] == r["task_success"]
     assert all(len(f["q"]) == 16 for f in frames)
     assert not r["safety_stop"] and r["calls"] <= 24
+
+
+def test_sealed_catalogue(tmp_path):
+    import hashlib
+
+    from rua.studio.archive import catalogue
+
+    root = tmp_path / "E005" / "test"
+    run = root / "runs" / "test_case"
+    run.mkdir(parents=True)
+    (root / "schedule.json").write_text(json.dumps(dict(group="confirmation")))
+    results = json.dumps(
+        dict(
+            run="test_case",
+            arm="adaptive",
+            case="nominal",
+            status="complete",
+            seed=42,
+            reported=True,
+            task_success=True,
+        )
+    )
+    (root / "results.jsonl").write_text(results)
+    assert not catalogue(tmp_path)
+    (root / "seal.json").write_text(
+        json.dumps(
+            dict(
+                files={"results.jsonl": hashlib.sha256(results.encode()).hexdigest()},
+                runs=dict(test_case="invalid"),
+            )
+        )
+    )
+    assert catalogue(tmp_path)[str(run)][1] == "E005"
+    (run / "sha256.json").write_text("{}")
+    with pytest.raises(ValueError):
+        replay(str(run), "E005")
+    (root / "results.jsonl").write_text("changed")
+    assert not catalogue(tmp_path)
