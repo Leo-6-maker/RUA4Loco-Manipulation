@@ -1,0 +1,13 @@
+{
+  "base":"145c529266b1c1b4348e0658ac2c94981697a3fd",
+  "plan":"b139b8e1aa015bb97288bcdec63853300dcd5334",
+  "plan_sha":"b08c8a6ca66a041c4fa82284c38198a718af4f315fcdab5a86a7549224ff58d1",
+  "preflight":"AB",
+  "confirm":"ABBAAB",
+  "pair_home":{"tcp_mm":20,"body_mm":20,"imu_mm":20,"arm_rad":0.05,"arm_speed_rad_s":0.05,"j4_Nm":0.1,"angle_deg":2,"gap_mm":1},
+  "equivalent":{"position_mm":0.1,"effort_Nm":0.01,"angle_deg":0.1,"time_ms":2},
+  "same_sample":{"q_rad":1e-7,"tau_Nm":1e-5,"clock_ms":6,"closure_mm":0.001},
+  "windows_ms":[100,500],
+  "nominal_onset":{"z_mm":2,"duration_ms":20,"max_gap_ms":12},
+  "mode":"batch","domain":72
+}
