@@ -14,7 +14,7 @@ from rua.studio.native import SCENE, NativeModel
 DISPLAY = Path("outputs/SYS0")
 
 
-def pack(x, folder, model, events):
+def pack(x, folder, model, events, *, extra=None, label=None):
     _, _, _, frames = trace(x.folder, model)
     doc = inspect_run(x.folder)
     marks = doc["events"]
@@ -35,14 +35,17 @@ def pack(x, folder, model, events):
         if k == "hand_effect":
             marks["夹爪到位 #" + str(int(v[4]))] = v[0]
     doc["reason"] = "接管观测。未下发 reach，未做负载抓取。"
+    if extra:
+        marks.update(extra)
+        doc["reason"] = f"{label} · 仅空载接管 · 未下发轨迹"
     exact = set()
-    for label, t in marks.items():
+    for event_name, t in marks.items():
         i = x.near(t)
         exact.add(i)
         events.append(
             dict(
                 run=x.key,
-                event=label,
+                event=event_name,
                 wall=t,
                 sim=x.v[i],
                 skew_ms=1000 * (x.wall[i] - t),
@@ -72,7 +75,7 @@ def pack(x, folder, model, events):
                 command=x.h[i, 5],
                 hand_seq=int(x.h[i, 4]),
                 support=int(x.h[i, 10]),
-                name="SYS0-R1 · HOME → WBC",
+                name=label or "SYS0-R1 · HOME → WBC",
             )
             f.write(encode(a) + "\n")
             n += 1
@@ -80,6 +83,7 @@ def pack(x, folder, model, events):
     return dict(
         file=dest.name,
         stage=robot["stage"],
+        **({"label": label} if label else {}),
         hand_model=robot["model"],
         bench=CFG["bench"],
         valid=True,

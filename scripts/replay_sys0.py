@@ -22,7 +22,7 @@ def respond(archive, index, message):
             key: [
                 key[:15],
                 "SYS0",
-                "空载开闭" if entry["stage"] == "fingers" else "站立",
+                entry.get("label", "空载开闭" if entry["stage"] == "fingers" else "站立"),
                 "",
                 key[-8:],
                 entry["valid"],

@@ -71,7 +71,9 @@ class Sys0Review(Window):
         super().receive(topic, data)
         if topic == "review" and data[0] == self.key:
             self.review.jump()
-            self.meta.setText(f"{self.key[-8:]}   ·   仅空载预检   ·   未执行抓取")
+            record = self.catalogue[self.key][2]
+            label = record if " · " in record else "仅空载预检"
+            self.meta.setText(f"{self.key[-8:]}   ·   {label}   ·   未执行抓取")
 
     def tick(self):
         super().tick()
