@@ -28,13 +28,14 @@ controller fixed when comparing these mechanisms. Preserve the original safety r
 
 ## Immediate decision
 
-Prioritize the [Harness experiments](reports/E005.md). Keep the native controller frozen and
-pause RR diagnostics. In a fresh cohort, share release verification between rule and adaptive
-recovery before isolating wait and reach decisions at fixed budgets. The current 13 additional
-successes include 12 after an extra release check. Preserve the high-push counterexamples.
-Keep R3 command evidence and the [two-reach handoff study](docs/protocols/FUTURE_AWARE_HANDOFF.md)
-separate from simplified task scores. The handoff study remains at design stage.
+Prioritize [native Sys0](reports/NATIVE_SYS0.md) with the frozen R3 mailbox and original
+controller. The proxy fixture, standing and unloaded hand preflights are complete. The
+first required path violates the measured-origin budget even after preserving its first
+point. Isolate the first half-second of the stationary WBC transition. Keep RR paused.
+Do not advance to loaded grasp, placement, ten cold starts or H0–H2 trials until the
+[qualification requirements](docs/protocols/NATIVE_SYS0.md) hold. Directed motion needs
+separate G evidence. The future-aware handoff study remains at design stage.
 
-Continue contact calibration and independent receiver checks on the local finger fixture.
-Native qualification and E004 remain gated. Preserve the [Expert audit](docs/research/EXPERT_REUSE_AUDIT.md)
-distinction between reusing a mechanism and reproducing a frozen historical stack. No hardware.
+E005-R1 is auxiliary. The separate research/e005-r1-ablation worktree records paired
+terminal verification and one shared repair on simplified physics. No native performance
+claim follows from that comparison. Preserve historical results, assets and daily launchers.
