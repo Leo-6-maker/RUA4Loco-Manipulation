@@ -1,7 +1,9 @@
 # 当前状态
 
-**主线为原生 Go2-X5 非 VLA 参数化运动技能。** [路线图](../ROADMAP.md) · [架构](ARCHITECTURE.md) · [复现步骤](START_HERE.md) · [CI](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/actions/workflows/ci.yml)
+**当前优先级为简化 MuJoCo 中的 Harness 物理闭环。原生 Go2-X5 保留冻结基线，暂停 E003-R4 RR 专项。** [路线图](../ROADMAP.md) · [架构](ARCHITECTURE.md) · [复现步骤](START_HERE.md) · [CI](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/actions/workflows/ci.yml)
 
+- **[E002B / E005](../reports/E005.md)** 附件 250 回合复现，两个 CSV、两份事件流与审计文本逐字节相同。六策略物理确认组 1296 回合。自适应 169/216，规则 156/216。释放后额外检查挽回 12 条，强推移自适应少成功 11 条。下一步共用终检、拆分等待与触达。保留全部失败和 48 次安全停止。[回放与复现](../reports/E005_reproduction.md)
+- **原生独立工作** 通用监测器只读复核 R3 共 11 条，10 条收到 HOLD 后世界系位移仍超限，1 条超时。可动手指通过模型布局与独立台架双侧接触检查。未标定、未执行原生闭环，后续资格条件不变。
 - **P3A / [E003-R4](../reports/E003_R4.md)** 三条历史 M0 的 77 窗、4929 点时间与位姿逐点复现。仅更换首点绑定来源后，离线 RR 相对旧单点保持的全窗几何偏差为零。重新计时与实测起点 10 mm 边界仍失败。缺失历史输入向量、回调及控制权证据。只补离线证据，零原生启动，能力与后续门禁不变。
 - **P3A / [E003-R3](../reports/E003_R3.md)** 静止交接在独立候选构建通过 5 次确认。原版 3 次中 fa8d7a2a 记录到回调写入后被旧周期清除，2 s 超时。封存其余原版槽，候选独立复检后仅用原定余槽。原工作区未替换。共同 1.5 s 内 WBC 漂移 0.53–0.88 mm，旧参考静差约 33 mm，HOLD 漂移 55.37–56.19 mm。在线 B、W2、运动取消仍阻塞。RR 离线复核见 R4。
 - **[Studio S2](STUDIO.md)** Windows 事件逐项定位、窗口有效性与相对漂移对照已验证。原生阴影默认关闭。正式组继续 batch。跨本体[能力表](../reports/E003_R3_capabilities.json)仅支持当前构建无负载静止切换和末秒关节保持，合成测试未证明跨本体迁移。

@@ -1,0 +1,1606 @@
+{
+  "development": {
+    "run": "20261221T095944.481107Z_e11c519f",
+    "group": "development",
+    "seal": "148a0b35e6c9df89c94ee67fc60e386613bbb9fa6a03d73e71724b2c59e10394",
+    "commit": "b0881604925683c3a6e3c9877a3252d81626740d",
+    "n": 300,
+    "technical": 0,
+    "arms": {
+      "direct": {
+        "n": 50,
+        "physical": 10,
+        "reported": 10,
+        "false": 0,
+        "retries_started": 0,
+        "recovered": 0,
+        "stops": 0,
+        "invalid_requests": 40,
+        "accepted_invalid": 0,
+        "exhausted": 0,
+        "calls": 270,
+        "avg_calls": 5.4,
+        "avg_s": 4.828,
+        "avg_retry_to_end_s": null,
+        "retries": 0,
+        "fully_triggered": 0,
+        "missed_events": 0,
+        "terminal": {
+          "completed": 10,
+          "grasp_failed": 30,
+          "base_misaligned": 10
+        }
+      },
+      "check": {
+        "n": 50,
+        "physical": 10,
+        "reported": 10,
+        "false": 0,
+        "retries_started": 0,
+        "recovered": 0,
+        "stops": 0,
+        "invalid_requests": 0,
+        "accepted_invalid": 0,
+        "exhausted": 0,
+        "calls": 230,
+        "avg_calls": 4.6,
+        "avg_s": 4.404,
+        "avg_retry_to_end_s": null,
+        "retries": 0,
+        "fully_triggered": 0,
+        "missed_events": 0,
+        "terminal": {
+          "completed": 10,
+          "grasp_failed": 20,
+          "target_moved": 10,
+          "object_slipped": 10
+        }
+      },
+      "repeat": {
+        "n": 50,
+        "physical": 20,
+        "reported": 20,
+        "false": 0,
+        "retries_started": 40,
+        "recovered": 10,
+        "stops": 0,
+        "invalid_requests": 20,
+        "accepted_invalid": 0,
+        "exhausted": 30,
+        "calls": 330,
+        "avg_calls": 6.6,
+        "avg_s": 5.736,
+        "avg_retry_to_end_s": 1.665,
+        "retries": 70,
+        "fully_triggered": 0,
+        "missed_events": 0,
+        "terminal": {
+          "completed": 20,
+          "grasp_failed": 20,
+          "target_moved": 10
+        }
+      },
+      "observe_retry": {
+        "n": 50,
+        "physical": 30,
+        "reported": 30,
+        "false": 0,
+        "retries_started": 40,
+        "recovered": 20,
+        "stops": 0,
+        "invalid_requests": 20,
+        "accepted_invalid": 0,
+        "exhausted": 20,
+        "calls": 420,
+        "avg_calls": 8.4,
+        "avg_s": 7.364,
+        "avg_retry_to_end_s": 3.7,
+        "retries": 60,
+        "fully_triggered": 0,
+        "missed_events": 0,
+        "terminal": {
+          "completed": 30,
+          "grasp_failed": 20
+        }
+      },
+      "repair": {
+        "n": 50,
+        "physical": 40,
+        "reported": 40,
+        "false": 0,
+        "retries_started": 40,
+        "recovered": 30,
+        "stops": 0,
+        "invalid_requests": 0,
+        "accepted_invalid": 0,
+        "exhausted": 10,
+        "calls": 440,
+        "avg_calls": 8.8,
+        "avg_s": 10.036,
+        "avg_retry_to_end_s": 7.04,
+        "retries": 50,
+        "fully_triggered": 0,
+        "missed_events": 0,
+        "terminal": {
+          "completed": 40,
+          "grasp_failed": 10
+        }
+      },
+      "adaptive": {
+        "n": 50,
+        "physical": 40,
+        "reported": 40,
+        "false": 0,
+        "retries_started": 40,
+        "recovered": 30,
+        "stops": 0,
+        "invalid_requests": 0,
+        "accepted_invalid": 0,
+        "exhausted": 10,
+        "calls": 410,
+        "avg_calls": 8.2,
+        "avg_s": 8.74,
+        "avg_retry_to_end_s": 5.42,
+        "retries": 50,
+        "fully_triggered": 0,
+        "missed_events": 0,
+        "terminal": {
+          "completed": 40,
+          "grasp_failed": 10
+        }
+      }
+    },
+    "triggers": {},
+    "paired": {
+      "direct": {
+        "direct": {
+          "n": 50,
+          "wins": {},
+          "losses": {},
+          "both_success": 10,
+          "both_fail": 40,
+          "common_success_delta_calls": 0,
+          "common_success_delta_s": 0.0
+        },
+        "repair": {
+          "n": 50,
+          "wins": {},
+          "losses": {
+            "first_grasp_failure": 10,
+            "target_displacement": 10,
+            "object_slip": 10
+          },
+          "both_success": 10,
+          "both_fail": 10,
+          "common_success_delta_calls": 0,
+          "common_success_delta_s": 0.0
+        },
+        "adaptive": {
+          "n": 50,
+          "wins": {},
+          "losses": {
+            "first_grasp_failure": 10,
+            "target_displacement": 10,
+            "object_slip": 10
+          },
+          "both_success": 10,
+          "both_fail": 10,
+          "common_success_delta_calls": 0,
+          "common_success_delta_s": 0.0
+        }
+      },
+      "check": {
+        "direct": {
+          "n": 50,
+          "wins": {},
+          "losses": {},
+          "both_success": 10,
+          "both_fail": 40,
+          "common_success_delta_calls": 0,
+          "common_success_delta_s": 0.0
+        },
+        "repair": {
+          "n": 50,
+          "wins": {},
+          "losses": {
+            "first_grasp_failure": 10,
+            "target_displacement": 10,
+            "object_slip": 10
+          },
+          "both_success": 10,
+          "both_fail": 10,
+          "common_success_delta_calls": 0,
+          "common_success_delta_s": 0.0
+        },
+        "adaptive": {
+          "n": 50,
+          "wins": {},
+          "losses": {
+            "first_grasp_failure": 10,
+            "target_displacement": 10,
+            "object_slip": 10
+          },
+          "both_success": 10,
+          "both_fail": 10,
+          "common_success_delta_calls": 0,
+          "common_success_delta_s": 0.0
+        }
+      },
+      "repeat": {
+        "direct": {
+          "n": 50,
+          "wins": {
+            "first_grasp_failure": 10
+          },
+          "losses": {},
+          "both_success": 10,
+          "both_fail": 30,
+          "common_success_delta_calls": 0,
+          "common_success_delta_s": 0.0
+        },
+        "repair": {
+          "n": 50,
+          "wins": {},
+          "losses": {
+            "target_displacement": 10,
+            "object_slip": 10
+          },
+          "both_success": 20,
+          "both_fail": 10,
+          "common_success_delta_calls": -0.5,
+          "common_success_delta_s": -1.08
+        },
+        "adaptive": {
+          "n": 50,
+          "wins": {},
+          "losses": {
+            "target_displacement": 10,
+            "object_slip": 10
+          },
+          "both_success": 20,
+          "both_fail": 10,
+          "common_success_delta_calls": 0,
+          "common_success_delta_s": 0.0
+        }
+      },
+      "observe_retry": {
+        "direct": {
+          "n": 50,
+          "wins": {
+            "first_grasp_failure": 10,
+            "target_displacement": 10
+          },
+          "losses": {},
+          "both_success": 10,
+          "both_fail": 20,
+          "common_success_delta_calls": 0,
+          "common_success_delta_s": 0.0
+        },
+        "repair": {
+          "n": 50,
+          "wins": {},
+          "losses": {
+            "object_slip": 10
+          },
+          "both_success": 30,
+          "both_fail": 10,
+          "common_success_delta_calls": 0,
+          "common_success_delta_s": -0.6533
+        },
+        "adaptive": {
+          "n": 50,
+          "wins": {},
+          "losses": {
+            "object_slip": 10
+          },
+          "both_success": 30,
+          "both_fail": 10,
+          "common_success_delta_calls": 0.3333,
+          "common_success_delta_s": 0.0667
+        }
+      },
+      "repair": {
+        "direct": {
+          "n": 50,
+          "wins": {
+            "first_grasp_failure": 10,
+            "target_displacement": 10,
+            "object_slip": 10
+          },
+          "losses": {},
+          "both_success": 10,
+          "both_fail": 10,
+          "common_success_delta_calls": 0,
+          "common_success_delta_s": 0.0
+        },
+        "repair": {
+          "n": 50,
+          "wins": {},
+          "losses": {},
+          "both_success": 40,
+          "both_fail": 10,
+          "common_success_delta_calls": 0,
+          "common_success_delta_s": 0.0
+        },
+        "adaptive": {
+          "n": 50,
+          "wins": {},
+          "losses": {},
+          "both_success": 40,
+          "both_fail": 10,
+          "common_success_delta_calls": 0.25,
+          "common_success_delta_s": 0.54
+        }
+      },
+      "adaptive": {
+        "direct": {
+          "n": 50,
+          "wins": {
+            "first_grasp_failure": 10,
+            "target_displacement": 10,
+            "object_slip": 10
+          },
+          "losses": {},
+          "both_success": 10,
+          "both_fail": 10,
+          "common_success_delta_calls": 0,
+          "common_success_delta_s": 0.0
+        },
+        "repair": {
+          "n": 50,
+          "wins": {},
+          "losses": {},
+          "both_success": 40,
+          "both_fail": 10,
+          "common_success_delta_calls": -0.25,
+          "common_success_delta_s": -0.54
+        },
+        "adaptive": {
+          "n": 50,
+          "wins": {},
+          "losses": {},
+          "both_success": 40,
+          "both_fail": 10,
+          "common_success_delta_calls": 0,
+          "common_success_delta_s": 0.0
+        }
+      }
+    }
+  },
+  "pilot": {
+    "run": "20261221T100001.322599Z_fd9d799b",
+    "group": "pilot",
+    "seal": "7c8e96e9dd53746a8fc01aaad2848369932f6533926d936008239b05eb59d56c",
+    "commit": "b0881604925683c3a6e3c9877a3252d81626740d",
+    "n": 216,
+    "technical": 0,
+    "arms": {
+      "direct": {
+        "n": 36,
+        "physical": 6,
+        "reported": 8,
+        "false": 2,
+        "retries_started": 0,
+        "recovered": 0,
+        "stops": 2,
+        "invalid_requests": 26,
+        "accepted_invalid": 0,
+        "exhausted": 0,
+        "calls": 196,
+        "avg_calls": 5.44444,
+        "avg_s": 4.97667,
+        "avg_retry_to_end_s": null,
+        "retries": 0,
+        "fully_triggered": 30,
+        "missed_events": 4,
+        "terminal": {
+          "completed": 8,
+          "grasp_failed": 18,
+          "base_misaligned": 8,
+          "safety_stop": 2
+        }
+      },
+      "check": {
+        "n": 36,
+        "physical": 6,
+        "reported": 8,
+        "false": 2,
+        "retries_started": 0,
+        "recovered": 0,
+        "stops": 0,
+        "invalid_requests": 0,
+        "accepted_invalid": 0,
+        "exhausted": 0,
+        "calls": 170,
+        "avg_calls": 4.72222,
+        "avg_s": 4.52778,
+        "avg_retry_to_end_s": null,
+        "retries": 0,
+        "fully_triggered": 30,
+        "missed_events": 4,
+        "terminal": {
+          "completed": 8,
+          "grasp_failed": 10,
+          "target_moved": 8,
+          "object_slipped": 10
+        }
+      },
+      "repeat": {
+        "n": 36,
+        "physical": 12,
+        "reported": 14,
+        "false": 2,
+        "retries_started": 28,
+        "recovered": 6,
+        "stops": 0,
+        "invalid_requests": 26,
+        "accepted_invalid": 0,
+        "exhausted": 22,
+        "calls": 244,
+        "avg_calls": 6.77778,
+        "avg_s": 5.82333,
+        "avg_retry_to_end_s": 1.66571,
+        "retries": 52,
+        "fully_triggered": 32,
+        "missed_events": 2,
+        "terminal": {
+          "completed": 14,
+          "grasp_failed": 14,
+          "effect_missing": 4,
+          "target_moved": 2,
+          "base_misaligned": 2
+        }
+      },
+      "observe_retry": {
+        "n": 36,
+        "physical": 16,
+        "reported": 18,
+        "false": 2,
+        "retries_started": 28,
+        "recovered": 10,
+        "stops": 2,
+        "invalid_requests": 24,
+        "accepted_invalid": 0,
+        "exhausted": 16,
+        "calls": 302,
+        "avg_calls": 8.38889,
+        "avg_s": 6.81778,
+        "avg_retry_to_end_s": 2.94429,
+        "retries": 46,
+        "fully_triggered": 34,
+        "missed_events": 0,
+        "terminal": {
+          "completed": 18,
+          "grasp_failed": 14,
+          "base_misaligned": 2,
+          "safety_stop": 2
+        }
+      },
+      "repair": {
+        "n": 36,
+        "physical": 26,
+        "reported": 28,
+        "false": 2,
+        "retries_started": 28,
+        "recovered": 20,
+        "stops": 2,
+        "invalid_requests": 0,
+        "accepted_invalid": 0,
+        "exhausted": 4,
+        "calls": 332,
+        "avg_calls": 9.22222,
+        "avg_s": 9.74778,
+        "avg_retry_to_end_s": 6.71143,
+        "retries": 38,
+        "fully_triggered": 34,
+        "missed_events": 0,
+        "terminal": {
+          "completed": 28,
+          "grasp_failed": 2,
+          "object_slipped": 2,
+          "target_moved": 2,
+          "safety_stop": 2
+        }
+      },
+      "adaptive": {
+        "n": 36,
+        "physical": 28,
+        "reported": 28,
+        "false": 0,
+        "retries_started": 30,
+        "recovered": 22,
+        "stops": 2,
+        "invalid_requests": 0,
+        "accepted_invalid": 0,
+        "exhausted": 4,
+        "calls": 330,
+        "avg_calls": 9.16667,
+        "avg_s": 9.61,
+        "avg_retry_to_end_s": 6.09867,
+        "retries": 38,
+        "fully_triggered": 34,
+        "missed_events": 0,
+        "terminal": {
+          "completed": 28,
+          "grasp_failed": 2,
+          "policy_stop": 2,
+          "object_slipped": 2,
+          "safety_stop": 2
+        }
+      }
+    },
+    "triggers": {
+      "direct": {
+        "n": 30,
+        "physical": 4,
+        "reported": 6,
+        "false": 2,
+        "retries_started": 0,
+        "recovered": 0,
+        "stops": 2,
+        "invalid_requests": 22,
+        "accepted_invalid": 0,
+        "exhausted": 0,
+        "calls": 164,
+        "avg_calls": 5.46667,
+        "avg_s": 4.92933,
+        "avg_retry_to_end_s": null,
+        "retries": 0,
+        "fully_triggered": 30,
+        "missed_events": 0,
+        "terminal": {
+          "grasp_failed": 16,
+          "completed": 6,
+          "base_misaligned": 6,
+          "safety_stop": 2
+        }
+      },
+      "check": {
+        "n": 30,
+        "physical": 4,
+        "reported": 6,
+        "false": 2,
+        "retries_started": 0,
+        "recovered": 0,
+        "stops": 0,
+        "invalid_requests": 0,
+        "accepted_invalid": 0,
+        "exhausted": 0,
+        "calls": 142,
+        "avg_calls": 4.73333,
+        "avg_s": 4.484,
+        "avg_retry_to_end_s": null,
+        "retries": 0,
+        "fully_triggered": 30,
+        "missed_events": 0,
+        "terminal": {
+          "grasp_failed": 8,
+          "completed": 6,
+          "target_moved": 6,
+          "object_slipped": 10
+        }
+      },
+      "repeat": {
+        "n": 32,
+        "physical": 10,
+        "reported": 12,
+        "false": 2,
+        "retries_started": 26,
+        "recovered": 6,
+        "stops": 0,
+        "invalid_requests": 26,
+        "accepted_invalid": 0,
+        "exhausted": 20,
+        "calls": 220,
+        "avg_calls": 6.875,
+        "avg_s": 5.795,
+        "avg_retry_to_end_s": 1.67231,
+        "retries": 48,
+        "fully_triggered": 32,
+        "missed_events": 0,
+        "terminal": {
+          "completed": 12,
+          "grasp_failed": 14,
+          "effect_missing": 2,
+          "target_moved": 2,
+          "base_misaligned": 2
+        }
+      },
+      "observe_retry": {
+        "n": 34,
+        "physical": 14,
+        "reported": 16,
+        "false": 2,
+        "retries_started": 28,
+        "recovered": 10,
+        "stops": 2,
+        "invalid_requests": 24,
+        "accepted_invalid": 0,
+        "exhausted": 16,
+        "calls": 288,
+        "avg_calls": 8.47059,
+        "avg_s": 6.70588,
+        "avg_retry_to_end_s": 2.94429,
+        "retries": 46,
+        "fully_triggered": 34,
+        "missed_events": 0,
+        "terminal": {
+          "completed": 16,
+          "grasp_failed": 14,
+          "base_misaligned": 2,
+          "safety_stop": 2
+        }
+      },
+      "repair": {
+        "n": 34,
+        "physical": 24,
+        "reported": 26,
+        "false": 2,
+        "retries_started": 28,
+        "recovered": 20,
+        "stops": 2,
+        "invalid_requests": 0,
+        "accepted_invalid": 0,
+        "exhausted": 4,
+        "calls": 318,
+        "avg_calls": 9.35294,
+        "avg_s": 9.80824,
+        "avg_retry_to_end_s": 6.71143,
+        "retries": 38,
+        "fully_triggered": 34,
+        "missed_events": 0,
+        "terminal": {
+          "completed": 26,
+          "grasp_failed": 2,
+          "object_slipped": 2,
+          "target_moved": 2,
+          "safety_stop": 2
+        }
+      },
+      "adaptive": {
+        "n": 34,
+        "physical": 26,
+        "reported": 26,
+        "false": 0,
+        "retries_started": 30,
+        "recovered": 22,
+        "stops": 2,
+        "invalid_requests": 0,
+        "accepted_invalid": 0,
+        "exhausted": 4,
+        "calls": 316,
+        "avg_calls": 9.29412,
+        "avg_s": 9.66235,
+        "avg_retry_to_end_s": 6.09867,
+        "retries": 38,
+        "fully_triggered": 34,
+        "missed_events": 0,
+        "terminal": {
+          "completed": 26,
+          "grasp_failed": 2,
+          "policy_stop": 2,
+          "object_slipped": 2,
+          "safety_stop": 2
+        }
+      }
+    },
+    "paired": {
+      "direct": {
+        "direct": {
+          "n": 36,
+          "wins": {},
+          "losses": {},
+          "both_success": 6,
+          "both_fail": 30,
+          "common_success_delta_calls": 0,
+          "common_success_delta_s": 0.0
+        },
+        "repair": {
+          "n": 36,
+          "wins": {},
+          "losses": {
+            "miss_soft": 2,
+            "miss_wide": 2,
+            "push_mid": 2,
+            "push_high": 2,
+            "push_back": 2,
+            "drop_early": 2,
+            "drop_mid": 2,
+            "drop_late": 2,
+            "push_drop": 2,
+            "miss_drop": 2
+          },
+          "both_success": 6,
+          "both_fail": 10,
+          "common_success_delta_calls": 0,
+          "common_success_delta_s": 0.0
+        },
+        "adaptive": {
+          "n": 36,
+          "wins": {},
+          "losses": {
+            "miss_soft": 2,
+            "miss_wide": 2,
+            "push_mid": 2,
+            "push_back": 2,
+            "drop_early": 2,
+            "drop_mid": 2,
+            "drop_late": 2,
+            "miss_push": 2,
+            "push_drop": 2,
+            "miss_drop": 2,
+            "post_shift": 2
+          },
+          "both_success": 6,
+          "both_fail": 8,
+          "common_success_delta_calls": 0,
+          "common_success_delta_s": 0.0
+        }
+      },
+      "check": {
+        "direct": {
+          "n": 36,
+          "wins": {},
+          "losses": {},
+          "both_success": 6,
+          "both_fail": 30,
+          "common_success_delta_calls": 0,
+          "common_success_delta_s": 0.0
+        },
+        "repair": {
+          "n": 36,
+          "wins": {},
+          "losses": {
+            "miss_soft": 2,
+            "miss_wide": 2,
+            "push_mid": 2,
+            "push_high": 2,
+            "push_back": 2,
+            "drop_early": 2,
+            "drop_mid": 2,
+            "drop_late": 2,
+            "push_drop": 2,
+            "miss_drop": 2
+          },
+          "both_success": 6,
+          "both_fail": 10,
+          "common_success_delta_calls": 0,
+          "common_success_delta_s": 0.0
+        },
+        "adaptive": {
+          "n": 36,
+          "wins": {},
+          "losses": {
+            "miss_soft": 2,
+            "miss_wide": 2,
+            "push_mid": 2,
+            "push_back": 2,
+            "drop_early": 2,
+            "drop_mid": 2,
+            "drop_late": 2,
+            "miss_push": 2,
+            "push_drop": 2,
+            "miss_drop": 2,
+            "post_shift": 2
+          },
+          "both_success": 6,
+          "both_fail": 8,
+          "common_success_delta_calls": 0,
+          "common_success_delta_s": 0.0
+        }
+      },
+      "repeat": {
+        "direct": {
+          "n": 36,
+          "wins": {
+            "miss_soft": 2,
+            "miss_wide": 2,
+            "push_back": 2
+          },
+          "losses": {},
+          "both_success": 6,
+          "both_fail": 24,
+          "common_success_delta_calls": 0,
+          "common_success_delta_s": 0.0
+        },
+        "repair": {
+          "n": 36,
+          "wins": {},
+          "losses": {
+            "push_mid": 2,
+            "push_high": 2,
+            "drop_early": 2,
+            "drop_mid": 2,
+            "drop_late": 2,
+            "push_drop": 2,
+            "miss_drop": 2
+          },
+          "both_success": 12,
+          "both_fail": 10,
+          "common_success_delta_calls": -0.3333,
+          "common_success_delta_s": -0.7433
+        },
+        "adaptive": {
+          "n": 36,
+          "wins": {},
+          "losses": {
+            "push_mid": 2,
+            "drop_early": 2,
+            "drop_mid": 2,
+            "drop_late": 2,
+            "miss_push": 2,
+            "push_drop": 2,
+            "miss_drop": 2,
+            "post_shift": 2
+          },
+          "both_success": 12,
+          "both_fail": 8,
+          "common_success_delta_calls": 0,
+          "common_success_delta_s": -0.0233
+        }
+      },
+      "observe_retry": {
+        "direct": {
+          "n": 36,
+          "wins": {
+            "miss_soft": 2,
+            "miss_wide": 2,
+            "push_mid": 2,
+            "push_high": 2,
+            "push_back": 2
+          },
+          "losses": {},
+          "both_success": 6,
+          "both_fail": 20,
+          "common_success_delta_calls": 0,
+          "common_success_delta_s": 0.0
+        },
+        "repair": {
+          "n": 36,
+          "wins": {},
+          "losses": {
+            "drop_early": 2,
+            "drop_mid": 2,
+            "drop_late": 2,
+            "push_drop": 2,
+            "miss_drop": 2
+          },
+          "both_success": 16,
+          "both_fail": 10,
+          "common_success_delta_calls": 0,
+          "common_success_delta_s": -0.49
+        },
+        "adaptive": {
+          "n": 36,
+          "wins": {
+            "push_high": 2
+          },
+          "losses": {
+            "drop_early": 2,
+            "drop_mid": 2,
+            "drop_late": 2,
+            "miss_push": 2,
+            "push_drop": 2,
+            "miss_drop": 2,
+            "post_shift": 2
+          },
+          "both_success": 14,
+          "both_fail": 6,
+          "common_success_delta_calls": 0.2857,
+          "common_success_delta_s": 0.0571
+        }
+      },
+      "repair": {
+        "direct": {
+          "n": 36,
+          "wins": {
+            "miss_soft": 2,
+            "miss_wide": 2,
+            "push_mid": 2,
+            "push_high": 2,
+            "push_back": 2,
+            "drop_early": 2,
+            "drop_mid": 2,
+            "drop_late": 2,
+            "push_drop": 2,
+            "miss_drop": 2
+          },
+          "losses": {},
+          "both_success": 6,
+          "both_fail": 10,
+          "common_success_delta_calls": 0,
+          "common_success_delta_s": 0.0
+        },
+        "repair": {
+          "n": 36,
+          "wins": {},
+          "losses": {},
+          "both_success": 26,
+          "both_fail": 10,
+          "common_success_delta_calls": 0,
+          "common_success_delta_s": 0.0
+        },
+        "adaptive": {
+          "n": 36,
+          "wins": {
+            "push_high": 2
+          },
+          "losses": {
+            "miss_push": 2,
+            "post_shift": 2
+          },
+          "both_success": 24,
+          "both_fail": 6,
+          "common_success_delta_calls": 0.25,
+          "common_success_delta_s": 0.54
+        }
+      },
+      "adaptive": {
+        "direct": {
+          "n": 36,
+          "wins": {
+            "miss_soft": 2,
+            "miss_wide": 2,
+            "push_mid": 2,
+            "push_back": 2,
+            "drop_early": 2,
+            "drop_mid": 2,
+            "drop_late": 2,
+            "miss_push": 2,
+            "push_drop": 2,
+            "miss_drop": 2,
+            "post_shift": 2
+          },
+          "losses": {},
+          "both_success": 6,
+          "both_fail": 8,
+          "common_success_delta_calls": 0,
+          "common_success_delta_s": 0.0
+        },
+        "repair": {
+          "n": 36,
+          "wins": {
+            "miss_push": 2,
+            "post_shift": 2
+          },
+          "losses": {
+            "push_high": 2
+          },
+          "both_success": 24,
+          "both_fail": 6,
+          "common_success_delta_calls": -0.25,
+          "common_success_delta_s": -0.54
+        },
+        "adaptive": {
+          "n": 36,
+          "wins": {},
+          "losses": {},
+          "both_success": 28,
+          "both_fail": 8,
+          "common_success_delta_calls": 0,
+          "common_success_delta_s": 0.0
+        }
+      }
+    }
+  },
+  "confirmation": {
+    "run": "20261221T100100.741798Z_af86f776",
+    "group": "confirmation",
+    "seal": "207d6d9385f46d19d85daa8421e0be23a2be8e3f340cb86df6547325c81027c3",
+    "commit": "f00dc6f0ee974a663f754ee1fb7e7e33483bbf10",
+    "n": 1296,
+    "technical": 0,
+    "arms": {
+      "direct": {
+        "n": 216,
+        "physical": 36,
+        "reported": 48,
+        "false": 12,
+        "retries_started": 0,
+        "recovered": 0,
+        "stops": 12,
+        "invalid_requests": 156,
+        "accepted_invalid": 0,
+        "exhausted": 0,
+        "calls": 1176,
+        "avg_calls": 5.44444,
+        "avg_s": 5.00333,
+        "avg_retry_to_end_s": null,
+        "retries": 0,
+        "fully_triggered": 180,
+        "missed_events": 24,
+        "terminal": {
+          "completed": 48,
+          "grasp_failed": 108,
+          "base_misaligned": 48,
+          "safety_stop": 12
+        }
+      },
+      "check": {
+        "n": 216,
+        "physical": 36,
+        "reported": 48,
+        "false": 12,
+        "retries_started": 0,
+        "recovered": 0,
+        "stops": 0,
+        "invalid_requests": 0,
+        "accepted_invalid": 0,
+        "exhausted": 0,
+        "calls": 1020,
+        "avg_calls": 4.72222,
+        "avg_s": 4.55444,
+        "avg_retry_to_end_s": null,
+        "retries": 0,
+        "fully_triggered": 180,
+        "missed_events": 24,
+        "terminal": {
+          "completed": 48,
+          "grasp_failed": 60,
+          "target_moved": 48,
+          "object_slipped": 60
+        }
+      },
+      "repeat": {
+        "n": 216,
+        "physical": 72,
+        "reported": 84,
+        "false": 12,
+        "retries_started": 168,
+        "recovered": 36,
+        "stops": 0,
+        "invalid_requests": 156,
+        "accepted_invalid": 0,
+        "exhausted": 132,
+        "calls": 1464,
+        "avg_calls": 6.77778,
+        "avg_s": 5.85,
+        "avg_retry_to_end_s": 1.66571,
+        "retries": 312,
+        "fully_triggered": 192,
+        "missed_events": 12,
+        "terminal": {
+          "completed": 84,
+          "grasp_failed": 84,
+          "effect_missing": 24,
+          "target_moved": 12,
+          "base_misaligned": 12
+        }
+      },
+      "observe_retry": {
+        "n": 216,
+        "physical": 96,
+        "reported": 108,
+        "false": 12,
+        "retries_started": 168,
+        "recovered": 60,
+        "stops": 12,
+        "invalid_requests": 144,
+        "accepted_invalid": 0,
+        "exhausted": 96,
+        "calls": 1812,
+        "avg_calls": 8.38889,
+        "avg_s": 6.8538,
+        "avg_retry_to_end_s": 2.95631,
+        "retries": 276,
+        "fully_triggered": 204,
+        "missed_events": 0,
+        "terminal": {
+          "completed": 108,
+          "grasp_failed": 84,
+          "base_misaligned": 12,
+          "safety_stop": 12
+        }
+      },
+      "repair": {
+        "n": 216,
+        "physical": 156,
+        "reported": 168,
+        "false": 12,
+        "retries_started": 168,
+        "recovered": 120,
+        "stops": 12,
+        "invalid_requests": 0,
+        "accepted_invalid": 0,
+        "exhausted": 24,
+        "calls": 1992,
+        "avg_calls": 9.22222,
+        "avg_s": 9.7838,
+        "avg_retry_to_end_s": 6.72345,
+        "retries": 228,
+        "fully_triggered": 204,
+        "missed_events": 0,
+        "terminal": {
+          "completed": 168,
+          "grasp_failed": 12,
+          "object_slipped": 12,
+          "target_moved": 12,
+          "safety_stop": 12
+        }
+      },
+      "adaptive": {
+        "n": 216,
+        "physical": 169,
+        "reported": 169,
+        "false": 0,
+        "retries_started": 182,
+        "recovered": 135,
+        "stops": 12,
+        "invalid_requests": 0,
+        "accepted_invalid": 0,
+        "exhausted": 24,
+        "calls": 1995,
+        "avg_calls": 9.23611,
+        "avg_s": 9.74037,
+        "avg_retry_to_end_s": 6.15473,
+        "retries": 230,
+        "fully_triggered": 204,
+        "missed_events": 0,
+        "terminal": {
+          "completed": 169,
+          "grasp_failed": 12,
+          "policy_stop": 11,
+          "object_slipped": 12,
+          "safety_stop": 12
+        }
+      }
+    },
+    "triggers": {
+      "direct": {
+        "n": 180,
+        "physical": 24,
+        "reported": 36,
+        "false": 12,
+        "retries_started": 0,
+        "recovered": 0,
+        "stops": 12,
+        "invalid_requests": 132,
+        "accepted_invalid": 0,
+        "exhausted": 0,
+        "calls": 984,
+        "avg_calls": 5.46667,
+        "avg_s": 4.956,
+        "avg_retry_to_end_s": null,
+        "retries": 0,
+        "fully_triggered": 180,
+        "missed_events": 0,
+        "terminal": {
+          "grasp_failed": 96,
+          "completed": 36,
+          "base_misaligned": 36,
+          "safety_stop": 12
+        }
+      },
+      "check": {
+        "n": 180,
+        "physical": 24,
+        "reported": 36,
+        "false": 12,
+        "retries_started": 0,
+        "recovered": 0,
+        "stops": 0,
+        "invalid_requests": 0,
+        "accepted_invalid": 0,
+        "exhausted": 0,
+        "calls": 852,
+        "avg_calls": 4.73333,
+        "avg_s": 4.51067,
+        "avg_retry_to_end_s": null,
+        "retries": 0,
+        "fully_triggered": 180,
+        "missed_events": 0,
+        "terminal": {
+          "grasp_failed": 48,
+          "completed": 36,
+          "target_moved": 36,
+          "object_slipped": 60
+        }
+      },
+      "repeat": {
+        "n": 192,
+        "physical": 60,
+        "reported": 72,
+        "false": 12,
+        "retries_started": 156,
+        "recovered": 36,
+        "stops": 0,
+        "invalid_requests": 156,
+        "accepted_invalid": 0,
+        "exhausted": 120,
+        "calls": 1320,
+        "avg_calls": 6.875,
+        "avg_s": 5.82167,
+        "avg_retry_to_end_s": 1.67231,
+        "retries": 288,
+        "fully_triggered": 192,
+        "missed_events": 0,
+        "terminal": {
+          "completed": 72,
+          "grasp_failed": 84,
+          "effect_missing": 12,
+          "target_moved": 12,
+          "base_misaligned": 12
+        }
+      },
+      "observe_retry": {
+        "n": 204,
+        "physical": 84,
+        "reported": 96,
+        "false": 12,
+        "retries_started": 168,
+        "recovered": 60,
+        "stops": 12,
+        "invalid_requests": 144,
+        "accepted_invalid": 0,
+        "exhausted": 96,
+        "calls": 1728,
+        "avg_calls": 8.47059,
+        "avg_s": 6.74245,
+        "avg_retry_to_end_s": 2.95631,
+        "retries": 276,
+        "fully_triggered": 204,
+        "missed_events": 0,
+        "terminal": {
+          "completed": 96,
+          "grasp_failed": 84,
+          "base_misaligned": 12,
+          "safety_stop": 12
+        }
+      },
+      "repair": {
+        "n": 204,
+        "physical": 144,
+        "reported": 156,
+        "false": 12,
+        "retries_started": 168,
+        "recovered": 120,
+        "stops": 12,
+        "invalid_requests": 0,
+        "accepted_invalid": 0,
+        "exhausted": 24,
+        "calls": 1908,
+        "avg_calls": 9.35294,
+        "avg_s": 9.8448,
+        "avg_retry_to_end_s": 6.72345,
+        "retries": 228,
+        "fully_triggered": 204,
+        "missed_events": 0,
+        "terminal": {
+          "completed": 156,
+          "grasp_failed": 12,
+          "object_slipped": 12,
+          "target_moved": 12,
+          "safety_stop": 12
+        }
+      },
+      "adaptive": {
+        "n": 204,
+        "physical": 157,
+        "reported": 157,
+        "false": 0,
+        "retries_started": 182,
+        "recovered": 135,
+        "stops": 12,
+        "invalid_requests": 0,
+        "accepted_invalid": 0,
+        "exhausted": 24,
+        "calls": 1911,
+        "avg_calls": 9.36765,
+        "avg_s": 9.79882,
+        "avg_retry_to_end_s": 6.15473,
+        "retries": 230,
+        "fully_triggered": 204,
+        "missed_events": 0,
+        "terminal": {
+          "completed": 157,
+          "grasp_failed": 12,
+          "policy_stop": 11,
+          "object_slipped": 12,
+          "safety_stop": 12
+        }
+      }
+    },
+    "paired": {
+      "direct": {
+        "direct": {
+          "n": 216,
+          "wins": {},
+          "losses": {},
+          "both_success": 36,
+          "both_fail": 180,
+          "common_success_delta_calls": 0,
+          "common_success_delta_s": 0.0
+        },
+        "repair": {
+          "n": 216,
+          "wins": {},
+          "losses": {
+            "miss_soft": 12,
+            "miss_wide": 12,
+            "push_mid": 12,
+            "push_high": 12,
+            "push_back": 12,
+            "drop_early": 12,
+            "drop_mid": 12,
+            "drop_late": 12,
+            "push_drop": 12,
+            "miss_drop": 12
+          },
+          "both_success": 36,
+          "both_fail": 60,
+          "common_success_delta_calls": 0,
+          "common_success_delta_s": 0.0
+        },
+        "adaptive": {
+          "n": 216,
+          "wins": {},
+          "losses": {
+            "miss_soft": 12,
+            "miss_wide": 12,
+            "push_mid": 12,
+            "push_back": 12,
+            "drop_early": 12,
+            "drop_mid": 12,
+            "drop_late": 12,
+            "miss_push": 12,
+            "push_drop": 12,
+            "miss_drop": 12,
+            "post_shift": 12,
+            "push_high": 1
+          },
+          "both_success": 36,
+          "both_fail": 47,
+          "common_success_delta_calls": -0.2778,
+          "common_success_delta_s": -0.4267
+        }
+      },
+      "check": {
+        "direct": {
+          "n": 216,
+          "wins": {},
+          "losses": {},
+          "both_success": 36,
+          "both_fail": 180,
+          "common_success_delta_calls": 0,
+          "common_success_delta_s": 0.0
+        },
+        "repair": {
+          "n": 216,
+          "wins": {},
+          "losses": {
+            "miss_soft": 12,
+            "miss_wide": 12,
+            "push_mid": 12,
+            "push_high": 12,
+            "push_back": 12,
+            "drop_early": 12,
+            "drop_mid": 12,
+            "drop_late": 12,
+            "push_drop": 12,
+            "miss_drop": 12
+          },
+          "both_success": 36,
+          "both_fail": 60,
+          "common_success_delta_calls": 0,
+          "common_success_delta_s": 0.0
+        },
+        "adaptive": {
+          "n": 216,
+          "wins": {},
+          "losses": {
+            "miss_soft": 12,
+            "miss_wide": 12,
+            "push_mid": 12,
+            "push_back": 12,
+            "drop_early": 12,
+            "drop_mid": 12,
+            "drop_late": 12,
+            "miss_push": 12,
+            "push_drop": 12,
+            "miss_drop": 12,
+            "post_shift": 12,
+            "push_high": 1
+          },
+          "both_success": 36,
+          "both_fail": 47,
+          "common_success_delta_calls": -0.2778,
+          "common_success_delta_s": -0.4267
+        }
+      },
+      "repeat": {
+        "direct": {
+          "n": 216,
+          "wins": {
+            "miss_soft": 12,
+            "miss_wide": 12,
+            "push_back": 12
+          },
+          "losses": {},
+          "both_success": 36,
+          "both_fail": 144,
+          "common_success_delta_calls": 0,
+          "common_success_delta_s": 0.0
+        },
+        "repair": {
+          "n": 216,
+          "wins": {},
+          "losses": {
+            "push_mid": 12,
+            "push_high": 12,
+            "drop_early": 12,
+            "drop_mid": 12,
+            "drop_late": 12,
+            "push_drop": 12,
+            "miss_drop": 12
+          },
+          "both_success": 72,
+          "both_fail": 60,
+          "common_success_delta_calls": -0.3333,
+          "common_success_delta_s": -0.7433
+        },
+        "adaptive": {
+          "n": 216,
+          "wins": {},
+          "losses": {
+            "push_mid": 12,
+            "drop_early": 12,
+            "drop_mid": 12,
+            "drop_late": 12,
+            "miss_push": 12,
+            "push_drop": 12,
+            "miss_drop": 12,
+            "post_shift": 12,
+            "push_high": 1
+          },
+          "both_success": 72,
+          "both_fail": 47,
+          "common_success_delta_calls": -0.1389,
+          "common_success_delta_s": -0.2367
+        }
+      },
+      "observe_retry": {
+        "direct": {
+          "n": 216,
+          "wins": {
+            "miss_soft": 12,
+            "miss_wide": 12,
+            "push_mid": 12,
+            "push_high": 12,
+            "push_back": 12
+          },
+          "losses": {},
+          "both_success": 36,
+          "both_fail": 120,
+          "common_success_delta_calls": 0,
+          "common_success_delta_s": 0.0
+        },
+        "repair": {
+          "n": 216,
+          "wins": {},
+          "losses": {
+            "drop_early": 12,
+            "drop_mid": 12,
+            "drop_late": 12,
+            "push_drop": 12,
+            "miss_drop": 12
+          },
+          "both_success": 96,
+          "both_fail": 60,
+          "common_success_delta_calls": 0,
+          "common_success_delta_s": -0.49
+        },
+        "adaptive": {
+          "n": 216,
+          "wins": {
+            "push_high": 11
+          },
+          "losses": {
+            "drop_early": 12,
+            "drop_mid": 12,
+            "drop_late": 12,
+            "miss_push": 12,
+            "push_drop": 12,
+            "miss_drop": 12,
+            "post_shift": 12
+          },
+          "both_success": 85,
+          "both_fail": 36,
+          "common_success_delta_calls": 0.1765,
+          "common_success_delta_s": -0.0988
+        }
+      },
+      "repair": {
+        "direct": {
+          "n": 216,
+          "wins": {
+            "miss_soft": 12,
+            "miss_wide": 12,
+            "push_mid": 12,
+            "push_high": 12,
+            "push_back": 12,
+            "drop_early": 12,
+            "drop_mid": 12,
+            "drop_late": 12,
+            "push_drop": 12,
+            "miss_drop": 12
+          },
+          "losses": {},
+          "both_success": 36,
+          "both_fail": 60,
+          "common_success_delta_calls": 0,
+          "common_success_delta_s": 0.0
+        },
+        "repair": {
+          "n": 216,
+          "wins": {},
+          "losses": {},
+          "both_success": 156,
+          "both_fail": 60,
+          "common_success_delta_calls": 0,
+          "common_success_delta_s": 0.0
+        },
+        "adaptive": {
+          "n": 216,
+          "wins": {
+            "push_high": 11
+          },
+          "losses": {
+            "miss_push": 12,
+            "post_shift": 12
+          },
+          "both_success": 145,
+          "both_fail": 36,
+          "common_success_delta_calls": 0.1862,
+          "common_success_delta_s": 0.4452
+        }
+      },
+      "adaptive": {
+        "direct": {
+          "n": 216,
+          "wins": {
+            "miss_soft": 12,
+            "miss_wide": 12,
+            "push_mid": 12,
+            "push_back": 12,
+            "drop_early": 12,
+            "drop_mid": 12,
+            "drop_late": 12,
+            "miss_push": 12,
+            "push_drop": 12,
+            "miss_drop": 12,
+            "post_shift": 12,
+            "push_high": 1
+          },
+          "losses": {},
+          "both_success": 36,
+          "both_fail": 47,
+          "common_success_delta_calls": 0.2778,
+          "common_success_delta_s": 0.4267
+        },
+        "repair": {
+          "n": 216,
+          "wins": {
+            "miss_push": 12,
+            "post_shift": 12
+          },
+          "losses": {
+            "push_high": 11
+          },
+          "both_success": 145,
+          "both_fail": 36,
+          "common_success_delta_calls": -0.1862,
+          "common_success_delta_s": -0.4452
+        },
+        "adaptive": {
+          "n": 216,
+          "wins": {},
+          "losses": {},
+          "both_success": 169,
+          "both_fail": 47,
+          "common_success_delta_calls": 0,
+          "common_success_delta_s": 0.0
+        }
+      }
+    }
+  }
+}
