@@ -57,3 +57,18 @@ def test_sources(tmp_path):
     assert connection({**s, "lifecycle": "FAIL"}, 8) == "FINISHED"
     annotate(tmp_path, "z", 1, "key", "check")
     assert p.read_text() == "{"
+
+
+def test_initial_hold_is_not_ack(monkeypatch):
+    import numpy as np
+
+    from rua.evaluation import r2
+
+    rows = np.zeros((6, 88))
+    rows[:, 1] = [2, 3.01, 3.02, 3.03, 3.04, 3.05]
+    rows[:, 3] = [9, 1, 2, 3, 4, 5]
+    rows[:, 4:6] = 1
+    monkeypatch.setattr(r2, "table", lambda *args: rows)
+    ev = [(1, "mode", "HOLD"), (2.9, "create", {"value": "2"}), (3, "key", "2")]
+    assert r2.hold_chain(None, ev)["class"] == "ack_missing_or_late"
+    assert r2.hold_chain(None, ev + [(3.1, "mode", "HOLD")])["class"] == "PASS"

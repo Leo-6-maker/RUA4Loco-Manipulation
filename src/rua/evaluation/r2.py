@@ -54,7 +54,7 @@ def hold_chain(folder, events):
         return next((x[1] for x in sim if x[1] >= key and x[3] == kind and x[col] == 1), None)
 
     apply = sim[(sim[:, 3] == 9) & (sim[:, 4] == 1)]
-    ack = event("mode", "HOLD")
+    ack = next((t for t, k, v in events if k == "mode" and v == "HOLD" and t >= key), None)
     chain = dict(
         create=next(t for t, k, v in events if k == "create" and v["value"] == "2"),
         publish=key,
