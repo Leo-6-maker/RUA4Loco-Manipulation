@@ -15,7 +15,7 @@ controller fixed when comparing these mechanisms. Preserve the original safety r
 | P2A · Headless physics | Regression | [Box drop](reports/P2A.md), gravity and contact |
 | P2B · Simplified mobile arm | Regression | [E002](reports/E002.md) repeatable reach and the independent Studio sandbox |
 | P2C · Native visualization | Local integration tested | [Studio](docs/STUDIO.md) displays a named native scene, telemetry and replay with source, simulation clock, TCP, base and policy reference |
-| P3A · Native WBC qualification | **Partial** | [E003](reports/E003.md) startup and short hold pass. Resolve absolute EEF tracking, reference binding, physical fingers, reset and base motion before exposing dependent skills |
+| P3A · Native WBC qualification | **Partial** | [E003](reports/E003.md) startup and short hold pass. [R1](reports/E003_R1.md) found a missing HOLD acknowledgement, persistent tracking error and variable cold starts. Keep base and grasp skills gated |
 | P3B · Non-VLA expert | **Blocked** | [E004 prerequisites](docs/protocols/E004_PLAN.md) known-pose pregrasp, approach, close, lift and continuous hold. Score directional movement separately |
 | P3C · Parameterized skill library | Planned | Expose only qualified providers, units, frames, deadlines, cancellation, observable effects and failure codes |
 | P4A · Motion feasibility assessment | Planned | Predict feasibility from kinematics, contacts, dynamics and valid reference limits. Measure both false acceptance and false rejection |
@@ -28,7 +28,9 @@ controller fixed when comparing these mechanisms. Preserve the original safety r
 
 ## Immediate decision
 
-Resolve the measured binding discontinuity and static error before extending trajectory length.
+Trace HOLD receipt and consumption first. Reconcile measured FK, selected policy, arm requests
+and joint response before extending the path. Keep the [two-reach handoff study](docs/protocols/FUTURE_AWARE_HANDOFF.md)
+at the design stage until fixed-point and bidirectional tracking qualify.
 Qualify a physically actuated gripper in a separately versioned local scene. Preserve the
 [Expert audit](docs/research/EXPERT_REUSE_AUDIT.md) distinction between borrowing a motion
 mechanism and reproducing a frozen historical stack. Keep hardware outside the simulation path.
