@@ -55,7 +55,15 @@ def link(cwd, cmd, dest):
 
 
 def build(out):
-    prior = r3.state(WS)
+    # Offline compilation consumes the sealed historical manifest. Live ownership
+    # and all current input hashes are checked again before launching anything.
+    item = read(Path("reports/SYS0/summary.json"))[0]
+    run = BASE / "runs" / item["run"]
+    need(sha(run / "hashes.json") == item["frozen"], "ledger")
+    need(sha(run / "manifest.json") == read(run / "hashes.json")["manifest.json"], "original")
+    prior = read(run / "manifest.json")
+    for k, h in prior["trace_build"]["inputs"].items():
+        need(sha(WS / k) == h, k)
     target = OVERLAY / out.name
     target.mkdir(parents=True)
     baseline = read(BASE / "build" / CFG["build"] / "build.json")
