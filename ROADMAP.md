@@ -28,14 +28,15 @@ controller fixed when comparing these mechanisms. Preserve the original safety r
 
 ## Immediate decision
 
-Use [SYS0-R2](docs/plans/SYS0_R2_HOME_TARGET.md) for the next local study.
-This planning branch publishes no new experimental results.
+Follow the [SYS0-R3 execution plan](docs/plans/SYS0_R3_CLOSED_LOOP_REACH.md) and
+[source review](docs/research/SYS0_R3_SOURCE_REVIEW.md) on the latest verified local worktree.
+The branch contains review notes, a synthetic reference check and planning documents only.
 
-1. Recheck the HOME support torque and the interval before the first effective WBC command.
-   Preserve [R1](docs/plans/SYS0_R1_WBC_HANDOFF.md) as the diagnostic baseline.
-2. With explicit approval for the isolated simulation change, compare only the fallback arm
-   position target during that interval. Use one build and matched unloaded cold starts.
-   Keep the original timeout, safety response, gains and command arbitration.
-3. Score early TCP descent, the first WBC command transient and steady nominal tracking
-   separately. Check reach admission offline. Leave online reach and grasp for subsequent
-   qualification under the [native skill plan](docs/plans/NATIVE_SYS0_HARNESS.md).
+1. Build the feedback reach skill and a single-direction test entry point. Keep the original
+   R2 control path. Verify the locally loaded WBC bridge, frame mapping and OCS2 reference.
+2. Run the existing gates against the full path. Use a bounded offline solver check only to
+   resolve a specific blocker. Preserve safety limits and distinguish task error from tracking.
+3. Once eligible, run the native free-space test and feedback reach. Continue to the fixed-station
+   grasp, lift and sustained hold as soon as the relevant E004 prerequisites pass.
+4. Keep the controller and skills fixed for later Harness comparisons. Defer additional HOME
+   comparisons, broad optimization sweeps, simplified fault studies and directed base motion.
