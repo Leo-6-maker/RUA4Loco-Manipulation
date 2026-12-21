@@ -28,15 +28,15 @@ controller fixed when comparing these mechanisms. Preserve the original safety r
 
 ## Immediate decision
 
-Follow the [native Sys0 and Harness execution plan](docs/plans/NATIVE_SYS0_HARNESS.md) from the latest local
-research worktrees. This branch distributes instructions only. It adds no experimental results.
+Use [SYS0-R1](docs/plans/SYS0_R1_WBC_HANDOFF.md) for the next local run. Retain the
+[native baseline and Harness design](docs/plans/NATIVE_SYS0_HARNESS.md) for later comparisons.
+The branch carries plans only. Public baseline results above remain unchanged.
 
-1. Qualify a fixed-station Go2-X5 grasp, lift, sustained hold, placement and withdrawal under
-   whole-body control. Track prerequisites per skill. Work on the independent physical gripper
-   and receiver while checking the required motion and stop paths. Keep existing E003/E004
-   gates. Reopen a reference-binding diagnostic only if the next required motion depends on it.
-2. Establish repeatability without active base translation. Freeze skill implementations,
-   reference generation and controller versions before comparing Harness decisions. Qualify
-   directional base motion and loaded transport separately before claiming mobile manipulation.
-3. Use the simplified E005-R1 ablation to separate verification from recovery in parallel.
-   It cannot qualify native skills. Defer broader fault sweeps and the full RR study.
+1. Reconcile the HOME to WBC transient with the original B hold interval and TCP anchor.
+   Audit path admission separately from the commanded increment and measured tracking error.
+2. Reuse the two local starts before adding read-only probes. Locate the earliest divergence
+   from the nominal policy through feedback, actuation and physical motion. Keep Sys0 frozen.
+3. When the required checks pass, resume the bounded free-space reach and then the qualified
+   fixed-station grasp, lift and sustained hold. Preserve E003/E004 gates and stop conditions.
+4. Audit the existing E005-R1 paired results without more simplified runs. Defer broader RR
+   studies, mobile transport and new Harness comparisons until their dependencies are met.
