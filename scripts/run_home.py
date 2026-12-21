@@ -67,20 +67,64 @@ def verify():
 
 
 def run(stage):
-    need(stage in ("preflight", "confirm"), "stage")
+    need(stage in ("preflight", "finish_pilot", "confirm"), "stage")
     OUT.mkdir(exist_ok=True)
+    finishing = stage == "finish_pilot"
     freeze = ROOT / (stage + ".json")
+    if finishing:
+        stage = "preflight"
     need(not freeze.exists(), "already registered")
     order = SPEC[stage]
-    before = 0 if stage == "preflight" else 2
+    before = 1 if finishing else (0 if stage == "preflight" else 2)
     with own(WS, r3.r2.OUT):
         spec = verify()
         need(
             len(list((ROOT / "runs").glob("*"))) == len(list(OUT.glob("*"))) == before,
             "wrong count",
         )
-        if before:
-            need(read(ROOT / "preflight.json")["git_commit"] == spec["git_commit"], "changed code")
+        if finishing:
+            # Acquisition succeeded. Only the old post-exit XYZ slice was wrong.
+            prior = read(ROOT / "preflight.json")
+            need(
+                prior["git_commit"].startswith("1723baf")
+                and prior["home"] == spec["home"]
+                and prior["inputs"] == spec["inputs"],
+                "pilot identity",
+            )
+            first = OUT / "01_preflight_A"
+            need(
+                read(first / "run.json")["status"] == "PASS"
+                and "could not be broadcast" in (first / "failure.txt").read_text(),
+                "no matching offline issue",
+            )
+            doc = read(first / "record.json")
+            need(
+                doc["frozen"] == "8d3dbcce64a0c95ad862568159d1c15c73010decec3bd89de2f79169f9f9793f",
+                "seal",
+            )
+            audit = ROOT / "rescore/20261221T134739.609419Z_ea0d3abc"
+            repeat = run_dir(ROOT, "validation")
+            res = score(doc, repeat, "A")
+            need(
+                res["cycles"] > 0
+                and res == read(audit / "result.json")
+                and sha(first / "checks.json") == sha(audit / "checks.json"),
+                "exact score",
+            )
+            write_json(
+                first / "passed.json",
+                dict(
+                    qualified=True,
+                    metrics=sha(audit / "result.json"),
+                    rescore=audit.name,
+                    validation=repeat.name,
+                ),
+            )
+            write_json(first / "exit.json", dict(clean=True, rechecked=True))
+        elif before:
+            need(
+                read(ROOT / "finish_pilot.json")["git_commit"] == spec["git_commit"], "changed code"
+            )
             for p in sorted(OUT.glob("*")):
                 need(
                     read(p / "passed.json")["qualified"] and read(p / "exit.json")["clean"], "pilot"
@@ -89,7 +133,11 @@ def run(stage):
             freeze,
             dict(**revision(), order=order, home=spec["home"], inputs=spec["inputs"], mode="batch"),
         )
+    if finishing:
+        before = 0
     for n, arm in enumerate(order, 1):
+        if finishing and n == 1:
+            continue
         reg = OUT / f"{n + before:02d}_{stage}_{arm}"
         with own(WS, r3.r2.OUT):
             spec = verify()

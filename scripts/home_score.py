@@ -70,9 +70,9 @@ def score(doc, out, arm):
     b = metric["v1"]["B_hold"]
     assert b["qualified"] and not metric["v1"]["interventions"]
     s0 = x.times["B_hold"]
-    stat = window(x.p, x.target, x.wall, s0, x.end)
+    stat = window(x.p, x.target[:3], x.wall, s0, x.end)
     assert abs(stat["drift"] - b["tcp_drift_mm"]) < 1e-6
-    cs = window(x.p, x.target, x.wall, x.end - 1, x.end)
+    cs = window(x.p, x.target[:3], x.wall, x.end - 1, x.end)
     mask = (x.wall >= x.end - 1) & (x.wall < x.end)
     p = s[:, 163:166] * 1000
     anchor = x.p[i - 1] * 1000
