@@ -356,3 +356,17 @@ def station_projection(out):
         missions=0,
         admitted=0,
     )
+
+
+if __name__ == "__main__":
+    from r7_common import finish, stage_dir
+
+    folder = stage_dir("W2geometry")
+    info = station_projection(folder)
+    write(folder / "summary.json", info)
+    finish(
+        "W2geometry",
+        folder,
+        "PROJECTIONS_ONLY",
+        f"F0 十次共 {info['rows']} 帧。固定工位未加载，零准入。",
+    )
