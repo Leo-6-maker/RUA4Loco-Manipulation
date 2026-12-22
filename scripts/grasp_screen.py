@@ -51,13 +51,13 @@ def modified(original, mult):
     return "".join(parts)
 
 
-def execute(out, snapshot, mult, exe=EXE):
+def execute(out, snapshot, mult, exe=EXE, *, transform=modified):
     s = read(A3 / (snapshot + ".json"))
     y, b = s["selected"], s["bridge"]
     d = out / f"{snapshot}_{mult}"
     d.mkdir()
     cfg = d / "task.info"
-    cfg.write_text(modified(TASK.read_text(), mult))
+    cfg.write_text(transform(TASK.read_text(), mult))
     payload = [y[5], b[74], y[3], *y[56:68], *s["target"], *y[44:56], *y[20:32]]
     (d / "input.txt").write_text(" ".join(map(str, payload)) + "\n")
     write_json(

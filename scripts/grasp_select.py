@@ -14,7 +14,7 @@ from reach_nodes import margins
 from rua.evaluation.record import write_json
 
 
-def cell(ee, folder, label, factor, calc):
+def cell(ee, folder, label, factor, calc, *, transform=modified, terminal=False):
     d = folder / f"{label}_{factor}"
     reg = read(d / "registered.json")
     raw = read(d / "exit.json")
@@ -22,7 +22,7 @@ def cell(ee, folder, label, factor, calc):
         raw["exit"] == 0
         and raw["raw"] == sha(d / "raw.log")
         and reg["candidate"] == sha(d / "task.info")
-        and (d / "task.info").read_text() == modified(TASK.read_text(), factor),
+        and (d / "task.info").read_text() == transform(TASK.read_text(), factor),
         "raw",
     )
     base = folder / f"{label}_1"
@@ -33,14 +33,16 @@ def cell(ee, folder, label, factor, calc):
     )
     fixed = parse(d, "FIXED")[0]
     first = parse(base, "FIXED")[0]
-    np.testing.assert_array_equal(np.delete(fixed, 32), np.delete(first, 32))
+    var = 37 if terminal else 32
+    running, final = (2, factor) if terminal else (factor, 1)
+    np.testing.assert_array_equal(np.delete(fixed, var), np.delete(first, var))
     pos = 0.5 * 10 * np.dot(fixed[25:28], fixed[25:28])
     rot = 0.5 * 5 * np.dot(fixed[28:31], fixed[28:31])
     need(
         pos > 0
         and rot > 0
-        and abs(fixed[32] - pos * factor - rot) < 1e-10
-        and abs(fixed[37] - pos - rot) < 1e-10,
+        and abs(fixed[32] - pos * running - rot) < 1e-10
+        and abs(fixed[37] - pos * final - rot) < 1e-10,
         "effective cost",
     )
     data = read(A3 / (label + ".json"))
@@ -89,7 +91,7 @@ def cell(ee, folder, label, factor, calc):
         snapshot=label,
         factor=factor,
         sha=reg["candidate"],
-        fixed_position=pos * factor,
+        fixed_position=pos * running,
         fixed_orientation=rot,
         terminal=fixed[37],
         cost=stat[2],
