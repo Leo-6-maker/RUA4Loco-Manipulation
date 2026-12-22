@@ -193,11 +193,11 @@ def urdf(out, samples):
     ]
 
 
-def stations(out):
+def stations(out, offset=0.0):
     samples = []
     paths = []
     groups = []
-    write_json(out / "plan.json", CONF)
+    write_json(out / "plan.json", dict(CONF, face_offset_x=offset))
     for p, _ in controls():
         x = Trace(R2, read(p / "record.json"))
         q = x.h[np.searchsorted(x.wall, x.end) - 1, 16:43]
@@ -210,7 +210,7 @@ def stations(out):
             d.qpos[:] = q
             mj.mj_forward(m, d)
             chain = []
-            for name, pt, r, gap, h in waypoints(d, center, rot):
+            for name, pt, r, gap, h in waypoints(d, center + [offset, 0, 0], rot):
                 d.qpos[25:27] = gap
                 err, angle, cond = solve(m, d, pt, r)
                 joints = d.qpos[19:25]
@@ -306,4 +306,9 @@ def stations(out):
 
 
 if __name__ == "__main__":
-    stations(fresh("geometry"))
+    import argparse
+
+    options = argparse.ArgumentParser()
+    options.add_argument("--offset", action="store_true")
+    adjust = options.parse_args().offset
+    stations(fresh("inset" if adjust else "geometry"), 0.004 if adjust else 0.0)

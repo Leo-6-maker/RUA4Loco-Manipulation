@@ -77,3 +77,13 @@ half thickness), 2 degrees (less than 1 mm at cube half-width), speed 2 mm/s
 for 200 ms. Require feedback resolution better than those margins before use.
 Keep R3 stop/budget checks. No reset of cumulative displacement. No grant for
 online motion from this document.
+
+## D supplementary geometric hypothesis after e03966cf
+
+All 15 paths first fail on approach. Keep those results. Test exactly one
+additional pad placement on all five unchanged sites, without moving the object.
+Shift the face centre 4 mm in world +X to increase wrist clearance. This is
+below the allowable shift of 20 - 11 cos(pitch) - 10 sin(pitch) - 2 mm across
+the pitch list, retaining at least 2 mm of lateral footprint. Keep every
+clearance, condition and joint threshold. The coupon bench does not certify
+eccentric grasping under load. No further station search.
