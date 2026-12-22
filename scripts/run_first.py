@@ -1,4 +1,4 @@
-"""SYS0-R5 v1. Preflight by default, one immutable physical slot under explicit opt-in."""
+"""SYS0-R5 v2. Preflight by default, one immutable physical slot under explicit opt-in."""
 
 import argparse
 import os
@@ -16,7 +16,7 @@ from rua.evaluation.record import revision, run_dir
 PRE = ROOT / "B0/20261222T070205.672574Z_1907c917/pass.json"
 PROOF = ROOT / "build" / BUILD / "proof.json"
 EXE = CACHE / BUILD / "fixed"
-SLOTS = ROOT / "slots"
+SLOTS = ROOT / "v2-slots"
 PROBE = Path("scripts/native/first_probe.py")
 
 

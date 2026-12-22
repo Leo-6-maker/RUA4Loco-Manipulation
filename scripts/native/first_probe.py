@@ -9,7 +9,7 @@ from pathlib import Path
 
 import numpy as np
 import ros_probe as base
-from first_math import Servo, fresh, profile, require, smooth
+from first_math import Servo, admit, fresh, profile, require, smooth
 
 now = time.monotonic
 WIDTH = 112 * 8
@@ -188,7 +188,11 @@ class Trial(base.Trial):
         with (self.out / "owner.map").open("r+b") as fp, (self.out / "hand.map").open("r+b") as hp:
             self.bus = mmap.mmap(fp.fileno(), 0)
             self.hand = mmap.mmap(hp.fileno(), 0)
-            self.spin(4, lambda: self.read()[3][1] >= 0.75)
+            delay = self.spec["plan"]["B"]["settle_before_getup_s"]
+            self.spin(4, lambda: self.read()[3][1] >= delay)
+            ready = self.read()[3][1]
+            require(0.12 <= ready <= 0.15, "missed passive get-up interval")
+            self.log("getup", ready)
             self.key("0")
             self.spin(4)
             self.key("1")
@@ -203,6 +207,8 @@ class Trial(base.Trial):
             self.spin(5, lambda: self.last.get("mode") == "HOME")
             self.spin(4)
             self.graph()
+            row = struct.unpack_from("<23d", self.hand, self.read()[2] * 224 * 8)
+            admit(ready, row[10], *row[19:22])
             self.send(np.zeros(6))
             self.key("4")
             try:

@@ -19,9 +19,8 @@ priority. Add a stricter 100 ms observer deadline. End by key 2, observe
 1.6 wall seconds and shut down. Record world drift. No loaded fallback.
 
 Use original 27/26/20 bench for unloaded Q0 through L1. Require graph
-exclusivity, first simulator observation after 0.75 sim seconds and native
-ready before key 0. This fixed passive settling interval precedes the unchanged
-warmups and reduces sensitivity to the first fall seen in R4. Do not modify
+exclusivity, native ready, then first observation at or after 0.120 sim seconds
+for key 0 (v2 only, reject later than 0.150 before sending). Do not modify
 the leg loop. First eligible window after 1 wall second of ownership.
 Four seconds of continuous monotone observations, no control gap above 20 ms,
 no missing physics step, complete foot-floor support at every hold control
@@ -58,3 +57,14 @@ of at least 0.1 mm in the stable current and terminal errors, no early
 regression above 0.1 mm, complete continuous positive preview and no new
 violations. No terminal-only benefit admission. Online ceiling one new H0.
 Do not transfer F or stationary evidence between versions.
+
+## B v2 · sole outer repair
+
+Seal v1 bc033325 and all its unused slots. Its extra 750 ms passive delay
+missed R4's get-up interval (124 ms for 1f422e42). Root x reached -412 mm
+before get-up, and the failed entry had only FL support. The observer waited
+for a stationary phase even though the passive robot was already falling.
+Counterexample a02d10d. Restore get-up in the R4 startup interval, with an
+additional fail-closed assertion before key 4 on four feet and an upright root
+(|w| > .9, world-up dot body-up > .95). No changes to post-get-up timing,
+actuation, thresholds, safety or binary. New slots, begin at Q0.

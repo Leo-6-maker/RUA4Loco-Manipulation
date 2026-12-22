@@ -90,3 +90,11 @@ class Servo:
         self.rate = rate
         self.target = q
         return q, (error, angle, cond)
+
+
+def admit(ready, feet, qw, qx, qy):
+    """An FSM label or in-range IMU height alone cannot certify a stand."""
+    require(0.12 <= ready <= 0.15, "missed passive get-up interval")
+    require(
+        feet == 15 and abs(qw) > 0.9 and 1 - 2 * (qx * qx + qy * qy) > 0.95, "unsupported transfer"
+    )
