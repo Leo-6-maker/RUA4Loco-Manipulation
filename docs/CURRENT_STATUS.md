@@ -1,6 +1,8 @@
 # 当前状态
 
-> **本轮 Codex 入口**　[SYS0-R5 整机触达、空走与物理抓取](plans/SYS0_R5_NATIVE_GRASP_FIRST.md)。以本地 R4 `d70ca88` 为实验基线。先验证 IK 排他控制，保留 WBC 终端位置权重单因素对照。任一合格后端可独立推进工位 1 空走与首次抓取。参见[上一轮计划](plans/SYS0_R4_NATIVE_GRASP.md)。下方为公开历史基线，R5 分支只发布计划，未执行新实验。
+> **本轮 Codex 入口**　[SYS0-R6 原生闭环长程任务](plans/SYS0_R6_NATIVE_CLOSED_LOOP.md) · [技术协议](protocols/SYS0_R6_VALIDATION.md) · [执行队列](plans/SYS0_R6_QUEUE.json)。从本地 R5 `fdd0b60` 新建研究工作树。按[上一轮计划](plans/SYS0_R5_NATIVE_GRASP_FIRST.md)的本机回报，B 已完成排他接管和静止保持，Q1 有一次 22 ms 超过 20 ms，Q2 与抓取尚未执行。工位 1 有起身重叠预测，未放行。先验证时序与准备姿态，再做空场触达、取消、全程空走、带物与十次冻结确认。A 只做离线判别。未上传本地 R5 代码或证据，R6 仅发布计划。
+
+## 以下为远端已发布的历史基线
 
 **主线为原生 Go2-X5 非 VLA 参数化运动技能。** [路线图](../ROADMAP.md) · [架构](ARCHITECTURE.md) · [复现步骤](START_HERE.md) · [CI](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/actions/workflows/ci.yml)
 

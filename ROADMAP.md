@@ -28,16 +28,26 @@ controller fixed when comparing these mechanisms. Preserve the original safety r
 
 ## Immediate decision
 
-Use the [SYS0-R5 execution plan](docs/plans/SYS0_R5_NATIVE_GRASP_FIRST.md) on a separate
-local worktree based on the verified R4 implementation. See the [R4 plan](docs/plans/SYS0_R4_NATIVE_GRASP.md)
-for earlier qualification requirements. This branch publishes instructions only.
+Read the [SYS0-R6 local execution plan](docs/plans/SYS0_R6_NATIVE_CLOSED_LOOP.md),
+[validation protocol](docs/protocols/SYS0_R6_VALIDATION.md) and
+[stage queue](docs/plans/SYS0_R6_QUEUE.json). Start from the local R5 research
+commit `fdd0b60` after verifying its identity. This branch carries plans only.
+The table above describes the published baseline. The local R5 report describes
+exclusive arm ownership and standing, with one 22 ms control gap against the
+20 ms bound. Motion and grasp remain unqualified.
 
-1. Verify exclusive arm command ownership and retained protection before testing the IK arm
-   with natural RL stance. Keep the original WBC route as a separate provider and limit its
-   new comparison to the terminal position weight.
-2. Qualify each provider independently. Prioritize measured feedback reach and a full
-   object-free rehearsal at the frozen station, including actual finger and wrist clearance.
-3. Advance the first qualified provider to contact, lift and continuous loaded hold.
-   Score release and retreat independently. Do not transfer qualification between providers.
-4. Preserve the original controller and evidence. Freeze the successful configuration before
-   subsequent reliability testing, active base motion and matched Harness comparisons.
+1. Use the isolated arm IK provider with native PD and RL stance for the first
+   physical loop. Reconstruct the missed update, verify readiness under load and
+   demonstrate feedback reach and active cancellation in free space.
+2. Screen the whole trajectory from startup. Admit the frozen station only after
+   accounting for the predicted startup conflict at station 1. Rehearse the full
+   motion, then verify grasp, lift, sustained hold, release and withdrawal.
+3. Freeze a complete success before ten independent starts. Compare skill reports
+   and postcondition verification on the same recordings. Physical recovery
+   benefits require a separate intervention.
+4. Keep native OCS2/WBC as its own provider. Limit new work on it to an offline
+   reference, timing and posture audit. Preserve its original qualification results
+   and all safeguards. Neither an IK result nor a synchronized simulation run
+   qualifies real-time WBC or mobile manipulation.
+
+See the [R5 plan](docs/plans/SYS0_R5_NATIVE_GRASP_FIRST.md) for the previous scope.

@@ -1,0 +1,206 @@
+{
+  "schema": "rua.sys0.r6.plan.v1",
+  "kind": "planning_only",
+  "includes_actuator_commands": false,
+  "branch": "plan/sys0-r6-native-closed-loop",
+  "plan_parent": "1f737d0e1124690051042fc1219de69039859ad0",
+  "code_base": {
+    "branch": "research/sys0-r5-native-grasp-first",
+    "short_sha": "fdd0b60",
+    "resolve_unique_local_commit": true
+  },
+  "documents": [
+    "docs/plans/SYS0_R6_NATIVE_CLOSED_LOOP.md",
+    "docs/protocols/SYS0_R6_VALIDATION.md"
+  ],
+  "scope": {
+    "native_online": "B_exclusive_arm_ik_native_pd_rl_stance",
+    "A": "offline_only",
+    "max_concurrent_simulators": 1,
+    "real_robot": false,
+    "active_base_motion": false,
+    "external_models": false,
+    "allow_safety_relaxation": false,
+    "upload_local_research": false
+  },
+  "budget": {
+    "unit": "native_process_start_attempt_including_failed_launch",
+    "initial_starts_cap": 44,
+    "new_version_requalification_reserve": 20,
+    "total_starts_cap": 64,
+    "arm_or_scene_repair_versions_per_distinct_issue_max": 1,
+    "scheduler_versions_including_sync_max": 2,
+    "new_offline_A_solves_max": 4,
+    "extra_layout_candidates_max": 48,
+    "online_backup_stations_max": 1,
+    "allow_slot_replacement": false,
+    "reserve_applies_to": [
+      "B1",
+      "B2",
+      "G1",
+      "D1",
+      "D2",
+      "K0",
+      "K1"
+    ]
+  },
+  "execution_rules": {
+    "requires": "all listed predecessor stage gates passed for the active lineage plus the technical protocol and all applicable local guards",
+    "on_protection": "terminate_episode_and_seal_affected_group",
+    "on_missing_qualification_evidence": "do_not_run_dependent_motion",
+    "resume": "reconcile_locks_processes_manifest_hashes_and_slot_ledger_first",
+    "schedule": "choose earliest eligible independent work and skip blocked work, prefer B, do not overlap compute with the simulator",
+    "finish": "always archive, score available evidence, report exclusions and blockers, and release owned locks"
+  },
+  "tasks": [
+    {
+      "id": "I0",
+      "requires": [],
+      "starts_cap": 0,
+      "action": "核验本地代码、原保护、所有权、模型、证据、时钟与冻结槽位。",
+      "evidence": "identity_and_qualification_matrix"
+    },
+    {
+      "id": "T0",
+      "requires": [
+        "I0"
+      ],
+      "starts_cap": 2,
+      "action": "先重建 22 ms 事件，必要时仅静止诊断。缺少因果证据时标未知，仍可交付可信的时序评分器。",
+      "evidence": "step_and_write_timeline"
+    },
+    {
+      "id": "G0",
+      "requires": [
+        "I0"
+      ],
+      "starts_cap": 0,
+      "action": "复现启动重叠，筛查原五工位和有条件的一次离线布局搜索。",
+      "evidence": "startup_and_path_sweep"
+    },
+    {
+      "id": "V0",
+      "requires": [
+        "I0"
+      ],
+      "starts_cap": 0,
+      "action": "冻结独立评分器及安全与效果判据，区分无载和载物。",
+      "evidence": "scoring_contract_and_counterexamples"
+    },
+    {
+      "id": "A0",
+      "requires": [
+        "I0"
+      ],
+      "starts_cap": 0,
+      "action": "一次旧参考与 MPC 离线判别，无原生日程依赖。",
+      "evidence": "wbc_comparability_and_sensitivity"
+    },
+    {
+      "id": "T1",
+      "requires": [
+        "T0"
+      ],
+      "starts_cap": 8,
+      "action": "两版候选总上限，每版至多一次静止预检及三次冷启动。首版通过即止。",
+      "evidence": "timing_Q0_Q1"
+    },
+    {
+      "id": "B1",
+      "requires": [
+        "T1"
+      ],
+      "starts_cap": 4,
+      "action": "合法脱离限位、支撑连续、READY 版 Q0 和三次 Q1。",
+      "evidence": "ready_Q0_Q1"
+    },
+    {
+      "id": "B2",
+      "requires": [
+        "B1"
+      ],
+      "starts_cap": 2,
+      "action": "空场 Q2 和 Q3，逐次证明最小闭环和活动取消。",
+      "evidence": "reach_and_active_cancel"
+    },
+    {
+      "id": "G1",
+      "requires": [
+        "B2",
+        "G0",
+        "V0"
+      ],
+      "starts_cap": 6,
+      "action": "确定工位，全程空桌资格。按影响重验 Q0、三次 Q1、Q2、Q3。",
+      "evidence": "station_and_empty_table_eligibility"
+    },
+    {
+      "id": "D1",
+      "requires": [
+        "G1"
+      ],
+      "starts_cap": 2,
+      "action": "分别开发验证 L1 预抓和 L2 空走。",
+      "evidence": "dry_development"
+    },
+    {
+      "id": "D2",
+      "requires": [
+        "D1"
+      ],
+      "starts_cap": 3,
+      "action": "同一版本三次完整独立冷启动 L1 到 L2，三次均合格。",
+      "evidence": "dry_confirmations"
+    },
+    {
+      "id": "K0",
+      "requires": [
+        "D2",
+        "V0"
+      ],
+      "starts_cap": 6,
+      "action": "负载、退出和夹爪证据及带物场景受影响的 Q 项。预检阶段无抓取。",
+      "evidence": "loaded_eligibility"
+    },
+    {
+      "id": "K1",
+      "requires": [
+        "K0"
+      ],
+      "starts_cap": 1,
+      "action": "一回合无恢复开发尝试，L3、L4、L5 分项报告。L5 通过才开放 L6。",
+      "evidence": "first_physical_pick_and_return"
+    },
+    {
+      "id": "H0",
+      "requires": [
+        "V0"
+      ],
+      "starts_cap": 0,
+      "action": "开发只读终检，旧数据和合成反例分开，L6 揭盲前冻结。",
+      "evidence": "offline_verifier_freeze"
+    },
+    {
+      "id": "L6",
+      "requires": [
+        "K1"
+      ],
+      "starts_cap": 10,
+      "action": "冻结后十个独立确认槽，禁止替换。封组后按实际启动数和原因报告。",
+      "evidence": "reliability_ledger"
+    },
+    {
+      "id": "H1",
+      "requires": [
+        "H0"
+      ],
+      "starts_cap": 0,
+      "action": "同轨迹比较技能报告和终检，须有 L6 已关闭批次与可评分轨迹。",
+      "evidence": "paired_reporting_audit",
+      "requires_closed": [
+        "L6"
+      ],
+      "min_scoreable_L6_traces": 1
+    }
+  ]
+}
