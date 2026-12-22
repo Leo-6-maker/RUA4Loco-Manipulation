@@ -1,6 +1,6 @@
 # 当前状态
 
-> **本轮 Codex 入口**　[SYS0-R6 原生闭环长程任务](plans/SYS0_R6_NATIVE_CLOSED_LOOP.md) · [技术协议](protocols/SYS0_R6_VALIDATION.md) · [执行队列](plans/SYS0_R6_QUEUE.json)。从本地 R5 `fdd0b60` 新建研究工作树。按[上一轮计划](plans/SYS0_R5_NATIVE_GRASP_FIRST.md)的本机回报，B 已完成排他接管和静止保持，Q1 有一次 22 ms 超过 20 ms，Q2 与抓取尚未执行。工位 1 有起身重叠预测，未放行。先验证时序与准备姿态，再做空场触达、取消、全程空走、带物与十次冻结确认。A 只做离线判别。未上传本地 R5 代码或证据，R6 仅发布计划。
+> **唯一执行入口 · SYS0-R6 v2**　[冻结 WBC 上的 Harness 长程计划](plans/SYS0_R6_NATIVE_CLOSED_LOOP.md) · [协议](protocols/SYS0_R6_VALIDATION.md) · [任务队列](plans/SYS0_R6_QUEUE.json) · [验收案例](plans/SYS0_R6_CASES.json)。本版撤销旧 R6 的 IK 接管和底层开发任务。复用已有合法技能，先交付能力登记、监测、验证、有限恢复与上报。抓取按能力准入。原生受阻时仍能提交真实历史轨迹的核验与拒绝证据。旧队列和旧检查点禁止续跑。本分支只发布计划，尚无 R6 v2 运行结果。
 
 ## 以下为远端已发布的历史基线
 

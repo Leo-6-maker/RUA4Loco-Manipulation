@@ -1,206 +1,281 @@
 {
-  "schema": "rua.sys0.r6.plan.v1",
-  "kind": "planning_only",
-  "includes_actuator_commands": false,
+  "schema": "rua.sys0.r6.wbc-harness.v2",
+  "supersedes": "681f92ec877d01a64ec4ff5937c3e27157495f14",
+  "status": "plan_only",
   "branch": "plan/sys0-r6-native-closed-loop",
-  "plan_parent": "1f737d0e1124690051042fc1219de69039859ad0",
-  "code_base": {
-    "branch": "research/sys0-r5-native-grasp-first",
-    "short_sha": "fdd0b60",
-    "resolve_unique_local_commit": true
-  },
+  "local_app_base_prefix": "fdd0b60",
+  "local_work_branch": "research/sys0-r6-wbc-harness",
   "documents": [
     "docs/plans/SYS0_R6_NATIVE_CLOSED_LOOP.md",
-    "docs/protocols/SYS0_R6_VALIDATION.md"
+    "docs/protocols/SYS0_R6_VALIDATION.md",
+    "docs/plans/SYS0_R6_CASES.json"
   ],
-  "scope": {
-    "native_online": "B_exclusive_arm_ik_native_pd_rl_stance",
-    "A": "offline_only",
-    "max_concurrent_simulators": 1,
-    "real_robot": false,
-    "active_base_motion": false,
-    "external_models": false,
-    "allow_safety_relaxation": false,
-    "upload_local_research": false
+  "resume": {
+    "require_matching": [
+      "schema",
+      "full_plan_sha",
+      "campaign_id",
+      "ledger_digest",
+      "frozen_manifest",
+      "approved_phase_build"
+    ],
+    "allow_v1": false,
+    "replay_inflight": false,
+    "consume_slot_before_launch": true,
+    "old_queue_enabled": false
   },
-  "budget": {
-    "unit": "native_process_start_attempt_including_failed_launch",
-    "initial_starts_cap": 44,
-    "new_version_requalification_reserve": 20,
-    "total_starts_cap": 64,
-    "arm_or_scene_repair_versions_per_distinct_issue_max": 1,
-    "scheduler_versions_including_sync_max": 2,
-    "new_offline_A_solves_max": 4,
-    "extra_layout_candidates_max": 48,
-    "online_backup_stations_max": 1,
-    "allow_slot_replacement": false,
-    "reserve_applies_to": [
-      "B1",
-      "B2",
-      "G1",
-      "D1",
-      "D2",
-      "K0",
-      "K1"
+  "scope": {
+    "default": "read_only",
+    "native_environment": "isolated_local_mujoco_only",
+    "motion_provider": "existing_authorized_frozen_wbc",
+    "online_skill_source": "existing_only",
+    "modifiable": [
+      "harness",
+      "public_interface_adapters",
+      "scripted_agent",
+      "offline_evaluation",
+      "tests",
+      "read_only_replay",
+      "reports"
+    ],
+    "forbidden": [
+      "hardware",
+      "ik_actuation",
+      "controller_changes",
+      "tuning",
+      "low_level_writes",
+      "model_changes",
+      "bridge_changes",
+      "scheduler_changes",
+      "receiver_changes",
+      "guard_changes",
+      "active_base_motion",
+      "raw_state_injection",
+      "training",
+      "external_inference",
+      "publishing_local_research"
     ]
   },
-  "execution_rules": {
-    "requires": "all listed predecessor stage gates passed for the active lineage plus the technical protocol and all applicable local guards",
-    "on_protection": "terminate_episode_and_seal_affected_group",
-    "on_missing_qualification_evidence": "do_not_run_dependent_motion",
-    "resume": "reconcile_locks_processes_manifest_hashes_and_slot_ledger_first",
-    "schedule": "choose earliest eligible independent work and skip blocked work, prefer B, do not overlap compute with the simulator",
-    "finish": "always archive, score available evidence, report exclusions and blockers, and release owned locks"
+  "limits": {
+    "native_starts": 44,
+    "parallel_instances": 1,
+    "replacements": 0,
+    "borrow_slots": false,
+    "count_failed_starts": true,
+    "close_group_on_protection": true,
+    "consecutive_same_failure_stop": 2,
+    "development_fix_per_harness_issue": 1,
+    "confirmation_changes": 0
+  },
+  "online_requires": [
+    "explicit_local_simulation_selection",
+    "s0_identity_verified",
+    "frozen_manifest_matches",
+    "no_competing_writer",
+    "applicable_qualifications_or_authorized_probe",
+    "fresh_native_telemetry_before_action",
+    "all_original_guards",
+    "safe_exit",
+    "reserved_slot",
+    "protocol_preflight"
+  ],
+  "scene_rules": {
+    "contexts": [
+      "empty",
+      "table_only",
+      "table_and_object"
+    ],
+    "require_G0_before_any_table_start": true,
+    "recheck_affected_qualifications": true,
+    "max_W0_per_context": 4,
+    "max_W1_per_context": 2
+  },
+  "confirmation": {
+    "applies_to": [
+      "F0",
+      "R0"
+    ],
+    "select_one_verified_task_before_each_group": true,
+    "require_independent_outcome": true,
+    "task_gates": {
+      "pick_and_return": [
+        "K0"
+      ],
+      "rehearsal": [
+        "D0"
+      ],
+      "reach": [
+        "W1"
+      ],
+      "observation": [
+        "W0"
+      ]
+    },
+    "F0_recovery_limit": 0,
+    "V0_repeat_after_F0_if_available": true,
+    "R0": {
+      "nominal_pairs": 3,
+      "stale_observation_pairs": 3,
+      "arms": [
+        {
+          "arm": "A",
+          "pre_dispatch_rereads": 0
+        },
+        {
+          "arm": "B",
+          "pre_dispatch_rereads": 1
+        }
+      ],
+      "same_deadline": true,
+      "after_dispatch_retries": 0,
+      "randomize_within_pair": true
+    }
+  },
+  "scheduling": {
+    "dependencies_are_not_authorization": true,
+    "continue_independent_tasks": true,
+    "execute_finally": "Z0",
+    "reuse_only_matching_evidence": true,
+    "blocked_online_fallback": "read_only_replay_and_contract_tests"
   },
   "tasks": [
     {
-      "id": "I0",
-      "requires": [],
-      "starts_cap": 0,
-      "action": "核验本地代码、原保护、所有权、模型、证据、时钟与冻结槽位。",
-      "evidence": "identity_and_qualification_matrix"
+      "id": "S0",
+      "needs": [],
+      "max_native_starts": 0,
+      "mode": "local",
+      "goal": "verify_revision_and_isolate_previous_work"
     },
     {
-      "id": "T0",
-      "requires": [
-        "I0"
+      "id": "P0",
+      "needs": [
+        "S0"
       ],
-      "starts_cap": 2,
-      "action": "先重建 22 ms 事件，必要时仅静止诊断。缺少因果证据时标未知，仍可交付可信的时序评分器。",
-      "evidence": "step_and_write_timeline"
-    },
-    {
-      "id": "G0",
-      "requires": [
-        "I0"
-      ],
-      "starts_cap": 0,
-      "action": "复现启动重叠，筛查原五工位和有条件的一次离线布局搜索。",
-      "evidence": "startup_and_path_sweep"
-    },
-    {
-      "id": "V0",
-      "requires": [
-        "I0"
-      ],
-      "starts_cap": 0,
-      "action": "冻结独立评分器及安全与效果判据，区分无载和载物。",
-      "evidence": "scoring_contract_and_counterexamples"
-    },
-    {
-      "id": "A0",
-      "requires": [
-        "I0"
-      ],
-      "starts_cap": 0,
-      "action": "一次旧参考与 MPC 离线判别，无原生日程依赖。",
-      "evidence": "wbc_comparability_and_sensitivity"
-    },
-    {
-      "id": "T1",
-      "requires": [
-        "T0"
-      ],
-      "starts_cap": 8,
-      "action": "两版候选总上限，每版至多一次静止预检及三次冷启动。首版通过即止。",
-      "evidence": "timing_Q0_Q1"
-    },
-    {
-      "id": "B1",
-      "requires": [
-        "T1"
-      ],
-      "starts_cap": 4,
-      "action": "合法脱离限位、支撑连续、READY 版 Q0 和三次 Q1。",
-      "evidence": "ready_Q0_Q1"
-    },
-    {
-      "id": "B2",
-      "requires": [
-        "B1"
-      ],
-      "starts_cap": 2,
-      "action": "空场 Q2 和 Q3，逐次证明最小闭环和活动取消。",
-      "evidence": "reach_and_active_cancel"
-    },
-    {
-      "id": "G1",
-      "requires": [
-        "B2",
-        "G0",
-        "V0"
-      ],
-      "starts_cap": 6,
-      "action": "确定工位，全程空桌资格。按影响重验 Q0、三次 Q1、Q2、Q3。",
-      "evidence": "station_and_empty_table_eligibility"
-    },
-    {
-      "id": "D1",
-      "requires": [
-        "G1"
-      ],
-      "starts_cap": 2,
-      "action": "分别开发验证 L1 预抓和 L2 空走。",
-      "evidence": "dry_development"
-    },
-    {
-      "id": "D2",
-      "requires": [
-        "D1"
-      ],
-      "starts_cap": 3,
-      "action": "同一版本三次完整独立冷启动 L1 到 L2，三次均合格。",
-      "evidence": "dry_confirmations"
-    },
-    {
-      "id": "K0",
-      "requires": [
-        "D2",
-        "V0"
-      ],
-      "starts_cap": 6,
-      "action": "负载、退出和夹爪证据及带物场景受影响的 Q 项。预检阶段无抓取。",
-      "evidence": "loaded_eligibility"
-    },
-    {
-      "id": "K1",
-      "requires": [
-        "K0"
-      ],
-      "starts_cap": 1,
-      "action": "一回合无恢复开发尝试，L3、L4、L5 分项报告。L5 通过才开放 L6。",
-      "evidence": "first_physical_pick_and_return"
+      "max_native_starts": 0,
+      "mode": "read_only",
+      "goal": "inventory_existing_wbc_and_expert_contracts"
     },
     {
       "id": "H0",
-      "requires": [
-        "V0"
+      "needs": [
+        "P0"
       ],
-      "starts_cap": 0,
-      "action": "开发只读终检，旧数据和合成反例分开，L6 揭盲前冻结。",
-      "evidence": "offline_verifier_freeze"
-    },
-    {
-      "id": "L6",
-      "requires": [
-        "K1"
-      ],
-      "starts_cap": 10,
-      "action": "冻结后十个独立确认槽，禁止替换。封组后按实际启动数和原因报告。",
-      "evidence": "reliability_ledger"
+      "max_native_starts": 0,
+      "mode": "offline",
+      "goal": "adapt_existing_runtime_and_replay"
     },
     {
       "id": "H1",
-      "requires": [
+      "needs": [
         "H0"
       ],
-      "starts_cap": 0,
-      "action": "同轨迹比较技能报告和终检，须有 L6 已关闭批次与可评分轨迹。",
-      "evidence": "paired_reporting_audit",
-      "requires_closed": [
-        "L6"
+      "max_native_starts": 0,
+      "mode": "offline",
+      "goal": "check_admission_and_progress"
+    },
+    {
+      "id": "W0",
+      "needs": [
+        "H1"
       ],
-      "min_scoreable_L6_traces": 1
+      "max_native_starts": 12,
+      "mode": "native",
+      "goal": "use_approved_existing_stance_and_observation"
+    },
+    {
+      "id": "H2",
+      "needs": [
+        "H1"
+      ],
+      "max_native_starts": 0,
+      "mode": "offline",
+      "goal": "verify_temporal_effects_and_separate_scorer"
+    },
+    {
+      "id": "H3",
+      "needs": [
+        "H2"
+      ],
+      "max_native_starts": 0,
+      "mode": "offline",
+      "goal": "bounded_reobserve_or_escalate"
+    },
+    {
+      "id": "V0",
+      "needs": [
+        "H2"
+      ],
+      "max_native_starts": 0,
+      "mode": "read_only",
+      "goal": "pair_provider_reports_with_harness_verdicts"
+    },
+    {
+      "id": "G0",
+      "needs": [
+        "P0"
+      ],
+      "max_native_starts": 0,
+      "mode": "read_only",
+      "goal": "validate_existing_layout_against_wbc_swept_geometry"
+    },
+    {
+      "id": "W1",
+      "needs": [
+        "W0",
+        "H2"
+      ],
+      "max_native_starts": 6,
+      "mode": "native",
+      "goal": "use_admitted_free_space_skill_and_active_cancel"
+    },
+    {
+      "id": "D0",
+      "needs": [
+        "W1",
+        "G0",
+        "H2"
+      ],
+      "max_native_starts": 3,
+      "mode": "native",
+      "goal": "use_existing_no_object_rehearsal"
+    },
+    {
+      "id": "K0",
+      "needs": [
+        "D0"
+      ],
+      "max_native_starts": 1,
+      "mode": "native",
+      "goal": "use_existing_grasp_sequence_without_recovery"
+    },
+    {
+      "id": "F0",
+      "needs": [
+        "W0",
+        "H2"
+      ],
+      "max_native_starts": 10,
+      "mode": "native",
+      "goal": "confirm_one_frozen_admitted_task"
+    },
+    {
+      "id": "R0",
+      "needs": [
+        "W0",
+        "H3"
+      ],
+      "max_native_starts": 12,
+      "mode": "native",
+      "goal": "compare_zero_vs_one_pre_dispatch_reobservation"
+    },
+    {
+      "id": "Z0",
+      "needs": [
+        "S0"
+      ],
+      "max_native_starts": 0,
+      "mode": "finalize",
+      "goal": "always_reconcile_archive_regress_and_report"
     }
   ]
 }

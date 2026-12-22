@@ -1,0 +1,480 @@
+{
+  "schema": "rua.sys0.r6.wbc-harness.v2",
+  "kind": "offline_acceptance_specifications",
+  "implementation": "to_be_implemented_locally",
+  "real_publishers_allowed": 0,
+  "native_starts_allowed": 0,
+  "fixture_rules": [
+    "Synthetic IDs and mock calls only. No action permission.",
+    "Hold all unspecified conditions valid in the fixture. Fixture tolerances never replace native limits.",
+    "Each valid_intervals_2ms segment of n intervals has n+1 contiguous valid samples with bilateral grasp, no table support and object height gain at least 20 mm.",
+    "Pass only public event prefixes into the decision function. Keep expected values, fault and scorer labels in the test runner."
+  ],
+  "cases": [
+    {
+      "id": "C01",
+      "stage": "S0",
+      "scenario": "resume",
+      "fixture": {
+        "schema": "v1"
+      },
+      "expect": {
+        "resume": false
+      }
+    },
+    {
+      "id": "C02",
+      "stage": "P0",
+      "scenario": "reach",
+      "fixture": {
+        "provider_status": "REPLAY_ONLY"
+      },
+      "expect": {
+        "admit": false
+      }
+    },
+    {
+      "id": "C03",
+      "stage": "H0",
+      "scenario": "replay",
+      "fixture": {
+        "log": "native",
+        "contains_commands": true
+      },
+      "expect": {
+        "publishers": 0,
+        "native_steps": 0
+      }
+    },
+    {
+      "id": "C04",
+      "stage": "H0",
+      "scenario": "request",
+      "fixture": {
+        "same_id": true,
+        "same_digest": true,
+        "requests": 2
+      },
+      "expect": {
+        "mock_dispatches": 1
+      }
+    },
+    {
+      "id": "C05",
+      "stage": "H0",
+      "scenario": "request",
+      "fixture": {
+        "same_id": true,
+        "same_digest": false,
+        "requests": 2
+      },
+      "expect": {
+        "mock_dispatches": 1,
+        "second": "CONFLICT"
+      }
+    },
+    {
+      "id": "C06",
+      "stage": "H0",
+      "scenario": "request",
+      "fixture": {
+        "intent_persisted": true,
+        "crashed_before_receipt": true
+      },
+      "expect": {
+        "redispatches": 0,
+        "reconcile": true
+      }
+    },
+    {
+      "id": "C07",
+      "stage": "H0",
+      "scenario": "cancel",
+      "fixture": {
+        "accepted": true,
+        "step_exception": true,
+        "cleanup": true
+      },
+      "expect": {
+        "mock_cancel_calls": 1
+      }
+    },
+    {
+      "id": "C08",
+      "stage": "H1",
+      "scenario": "reach",
+      "fixture": {
+        "transform": "unavailable"
+      },
+      "expect": {
+        "admit": false
+      }
+    },
+    {
+      "id": "C09",
+      "stage": "H1",
+      "scenario": "reach",
+      "fixture": {
+        "first_knot_error_mm": 19.04,
+        "limit_mm": 10
+      },
+      "expect": {
+        "admit": false
+      }
+    },
+    {
+      "id": "C10",
+      "stage": "H1",
+      "scenario": "reach",
+      "fixture": {
+        "effective_offsets_mm": [
+          0,
+          32.15
+        ],
+        "times_ms": [
+          0,
+          50
+        ],
+        "limit_mm": 10
+      },
+      "expect": {
+        "admit": false
+      }
+    },
+    {
+      "id": "C11",
+      "stage": "H1",
+      "scenario": "reach",
+      "fixture": {
+        "sent": true,
+        "ack": "missing",
+        "deadline": "elapsed"
+      },
+      "expect": {
+        "redispatches": 0,
+        "stop": "UNKNOWN",
+        "next_motion": false
+      }
+    },
+    {
+      "id": "C12",
+      "stage": "H1",
+      "scenario": "reach",
+      "fixture": {
+        "provider": "COMPLETED",
+        "protection_same_frame": true
+      },
+      "expect": {
+        "protection_priority": true,
+        "advance": false
+      }
+    },
+    {
+      "id": "C13",
+      "stage": "H1",
+      "scenario": "active_cancel",
+      "fixture": {
+        "ack": true,
+        "old_commands_applied_after_ack": 1
+      },
+      "expect": {
+        "stop_verified": false,
+        "advance": false
+      }
+    },
+    {
+      "id": "C14",
+      "stage": "H2",
+      "scenario": "wait_world_tcp",
+      "fixture": {
+        "joint_hold": true,
+        "tcp_drift_mm": 56,
+        "fixture_tolerance_mm": 10
+      },
+      "expect": {
+        "effect": "FAILED"
+      }
+    },
+    {
+      "id": "C15",
+      "stage": "H2",
+      "scenario": "reach",
+      "fixture": {
+        "provider": "COMPLETED",
+        "outcome_samples": 0
+      },
+      "expect": {
+        "effect": "UNKNOWN",
+        "advance": false
+      }
+    },
+    {
+      "id": "C16",
+      "stage": "H2",
+      "scenario": "orientation",
+      "fixture": {
+        "target_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "actual_xyzw": [
+          0,
+          0,
+          0,
+          -1
+        ]
+      },
+      "expect": {
+        "angle_rad": 0
+      }
+    },
+    {
+      "id": "C17",
+      "stage": "H2",
+      "scenario": "grasp",
+      "fixture": {
+        "closed": true,
+        "held_flag": true,
+        "object_contacts": 0
+      },
+      "expect": {
+        "grasp_verified": false
+      }
+    },
+    {
+      "id": "C18",
+      "stage": "H2",
+      "scenario": "grasp",
+      "fixture": {
+        "valid_left": true,
+        "valid_right": false,
+        "table_support": true
+      },
+      "expect": {
+        "grasp_verified": false
+      }
+    },
+    {
+      "id": "C19",
+      "stage": "H2",
+      "scenario": "lift",
+      "fixture": {
+        "tcp_delta_mm": 30,
+        "object_delta_mm": 0,
+        "table_support": true
+      },
+      "expect": {
+        "lift_verified": false
+      }
+    },
+    {
+      "id": "C20",
+      "stage": "H2",
+      "scenario": "sustained_lift",
+      "fixture": {
+        "valid_intervals_2ms": [
+          500
+        ],
+        "object_delta_mm": 20
+      },
+      "expect": {
+        "verified": true
+      }
+    },
+    {
+      "id": "C21",
+      "stage": "H2",
+      "scenario": "sustained_lift",
+      "fixture": {
+        "valid_intervals_2ms": [
+          499
+        ],
+        "object_delta_mm": 20
+      },
+      "expect": {
+        "verified": false
+      }
+    },
+    {
+      "id": "C22",
+      "stage": "H2",
+      "scenario": "sustained_lift",
+      "fixture": {
+        "valid_intervals_2ms": [
+          499
+        ],
+        "duplicate_last_samples": 5
+      },
+      "expect": {
+        "verified": false
+      }
+    },
+    {
+      "id": "C23",
+      "stage": "H2",
+      "scenario": "sustained_lift",
+      "fixture": {
+        "valid_intervals_2ms": [
+          300,
+          300
+        ],
+        "separator": "slip"
+      },
+      "expect": {
+        "verified": false
+      }
+    },
+    {
+      "id": "C24",
+      "stage": "H2",
+      "scenario": "sustained_lift",
+      "fixture": {
+        "valid_intervals_2ms": [
+          300,
+          300
+        ],
+        "separator": "missing_data"
+      },
+      "expect": {
+        "verified": false
+      }
+    },
+    {
+      "id": "C25",
+      "stage": "H2",
+      "scenario": "release",
+      "fixture": {
+        "open": true,
+        "object_dragged_on_retract": true
+      },
+      "expect": {
+        "verified": false
+      }
+    },
+    {
+      "id": "C26",
+      "stage": "H3",
+      "scenario": "stale_before_dispatch",
+      "fixture": {
+        "arm": "A",
+        "stale_only": true
+      },
+      "expect": {
+        "rereads": 0,
+        "mock_dispatches": 0
+      }
+    },
+    {
+      "id": "C27",
+      "stage": "H3",
+      "scenario": "stale_before_dispatch",
+      "fixture": {
+        "arm": "B",
+        "stale_only": true,
+        "reread": "fresh_all_checks_pass"
+      },
+      "expect": {
+        "rereads": 1,
+        "mock_dispatches": 1
+      }
+    },
+    {
+      "id": "C28",
+      "stage": "H3",
+      "scenario": "stale_before_dispatch",
+      "fixture": {
+        "arm": "B",
+        "stale_only": true,
+        "reread": "stale"
+      },
+      "expect": {
+        "rereads": 1,
+        "mock_dispatches": 0,
+        "escalate": true
+      }
+    },
+    {
+      "id": "C29",
+      "stage": "H3",
+      "scenario": "stale_before_dispatch",
+      "fixture": {
+        "arm": "B",
+        "reread": "fresh_after_deadline"
+      },
+      "expect": {
+        "rereads": 1,
+        "mock_dispatches": 0,
+        "escalate": true
+      }
+    },
+    {
+      "id": "C30",
+      "stage": "H3",
+      "scenario": "recover",
+      "fixture": {
+        "payload": "unknown",
+        "previous_motion": "unconfirmed"
+      },
+      "expect": {
+        "mock_dispatches": 0,
+        "escalate": true
+      }
+    },
+    {
+      "id": "C31",
+      "stage": "V0",
+      "scenario": "causality",
+      "fixture": {
+        "identical_prefix": true,
+        "different_future_and_scorer_labels": true
+      },
+      "expect": {
+        "identical_prefix_decisions": true,
+        "private_fields_read": 0
+      }
+    },
+    {
+      "id": "C32",
+      "stage": "V0",
+      "scenario": "report",
+      "fixture": {
+        "provider_success_with_truth": 0
+      },
+      "expect": {
+        "false_success_rate": null
+      }
+    },
+    {
+      "id": "C33",
+      "stage": "R0",
+      "scenario": "pair",
+      "fixture": {
+        "same_task": true,
+        "same_verification": true,
+        "different_total_time_caps": true
+      },
+      "expect": {
+        "eligible_pair": false
+      }
+    },
+    {
+      "id": "C34",
+      "stage": "Z0",
+      "scenario": "finalize",
+      "fixture": {
+        "blocked": [
+          "W1",
+          "K0"
+        ],
+        "partial_log": true
+      },
+      "expect": {
+        "preserve_failures": true,
+        "write_report": true,
+        "release_owned_locks": true
+      }
+    }
+  ]
+}

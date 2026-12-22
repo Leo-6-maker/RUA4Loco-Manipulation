@@ -15,7 +15,7 @@ controller fixed when comparing these mechanisms. Preserve the original safety r
 | P2A · Headless physics | Regression | [Box drop](reports/P2A.md), gravity and contact |
 | P2B · Simplified mobile arm | Regression | [E002](reports/E002.md) repeatable reach and the independent Studio sandbox |
 | P2C · Native visualization | Local integration tested | [Studio](docs/STUDIO.md) displays a named native scene, telemetry and replay with source, simulation clock, TCP, base and policy reference |
-| P3A · Native WBC qualification | **Partial** | [E003](reports/E003.md) startup and short hold pass. Resolve absolute EEF tracking, reference binding, physical fingers, reset and base motion before exposing dependent skills |
+| P3A · Native WBC qualification | **Partial** | [E003](reports/E003.md) startup and short hold pass. Document the applicable qualification evidence for each existing skill. Escalate unsupported capabilities to Sys0 maintainers |
 | P3B · Non-VLA expert | **Blocked** | [E004 prerequisites](docs/protocols/E004_PLAN.md) known-pose pregrasp, approach, close, lift and continuous hold. Score directional movement separately |
 | P3C · Parameterized skill library | Planned | Expose only qualified providers, units, frames, deadlines, cancellation, observable effects and failure codes |
 | P4A · Motion feasibility assessment | Planned | Predict feasibility from kinematics, contacts, dynamics and valid reference limits. Measure both false acceptance and false rejection |
@@ -28,26 +28,19 @@ controller fixed when comparing these mechanisms. Preserve the original safety r
 
 ## Immediate decision
 
-Read the [SYS0-R6 local execution plan](docs/plans/SYS0_R6_NATIVE_CLOSED_LOOP.md),
-[validation protocol](docs/protocols/SYS0_R6_VALIDATION.md) and
-[stage queue](docs/plans/SYS0_R6_QUEUE.json). Start from the local R5 research
-commit `fdd0b60` after verifying its identity. This branch carries plans only.
-The table above describes the published baseline. The local R5 report describes
-exclusive arm ownership and standing, with one 22 ms control gap against the
-20 ms bound. Motion and grasp remain unqualified.
+Follow [SYS0-R6 v2](docs/plans/SYS0_R6_NATIVE_CLOSED_LOOP.md), its
+[protocol](docs/protocols/SYS0_R6_VALIDATION.md), [queue](docs/plans/SYS0_R6_QUEUE.json)
+and [acceptance cases](docs/plans/SYS0_R6_CASES.json). The revision supersedes the
+entire earlier R6 queue. This branch publishes plans only.
 
-1. Use the isolated arm IK provider with native PD and RL stance for the first
-   physical loop. Reconstruct the missed update, verify readiness under load and
-   demonstrate feedback reach and active cancellation in free space.
-2. Screen the whole trajectory from startup. Admit the frozen station only after
-   accounting for the predicted startup conflict at station 1. Rehearse the full
-   motion, then verify grasp, lift, sustained hold, release and withdrawal.
-3. Freeze a complete success before ten independent starts. Compare skill reports
-   and postcondition verification on the same recordings. Physical recovery
-   benefits require a separate intervention.
-4. Keep native OCS2/WBC as its own provider. Limit new work on it to an offline
-   reference, timing and posture audit. Preserve its original qualification results
-   and all safeguards. Neither an IK result nor a synchronized simulation run
-   qualifies real-time WBC or mobile manipulation.
-
-See the [R5 plan](docs/plans/SYS0_R5_NATIVE_GRASP_FIRST.md) for the previous scope.
+1. Keep the existing authorized WBC stack and skill implementation fixed. Inventory
+   callable capabilities and adapt their public interfaces. Leave controller changes,
+   IK takeover, simulation timing changes and low-level tuning out of scope.
+2. Develop P3C and P4 against these capabilities now. Bind execution evidence to each
+   request, validate physical outcomes over time and escalate unsupported requests.
+3. Reuse the strongest qualified native task. Compare original reports and added
+   verification on identical traces. Test one bounded re-observation against zero
+   recovery with all verification and overall budgets held constant.
+4. Preserve original E003/E004 decisions. A blocked grasp limits the available task,
+   while observation, rejection, replay and lower-level task studies can proceed.
+   Keep physical success, information recovery and better reporting separate.
