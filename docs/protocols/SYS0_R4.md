@@ -47,3 +47,33 @@ The original binding remains ineligible for motion. This preview has no publishe
 The B pilot is motionless H0 only and does not install any planner change.
 Retain all three original A controls if every build, input, starting protocol and
 scene matches. Stop at the first failed protection or ineligible path.
+
+## D freeze · offline only
+
+Use the fixed list in SYS0_R4_D.json and the three A confirmation states at the
+last measured sample before the end of B. Forward kinematics on scratch data only.
+Screen all sites with the original geometry, a finite tabletop and a hypothetical
+40 mm cube. Use the centre between inner faces, not the link origin. Sample every
+<=2 mm and <=0.02 rad along the piecewise pose path, including closing and opening.
+Hold samples are the same geometric pose. A commanded trajectory would require
+additional dynamic certification. Respect the installed self distance (10 mm)
+and original limits. Demand positive non-neighbour geometry clearance, 3 mm to
+table and non-pad objects, no unintended pad contact, 20 mrad to arm stops,
+<=0.1 mm and <=0.001 rad IK residual, and finite condition <=150 with rotation
+scaled by 0.15 m/rad (tool scale). Exclude structural neighbouring links only.
+Rank by complete paths then worst clearance, joint margin and conditioning.
+Require all three. Do not move an online station or turn this into a physics test.
+
+Replay the frozen detached bench schedule with 2 ms force samples. Require open
+noise below 0.01 N. With 50 g and conservative pad friction 0.8, the symmetric
+minimum is 0.3066 N per side. Round up to 0.31 N for 200 ms (last ten 20 ms
+periods). Reject penetration greater than 2 mm (pad half thickness), external
+support during lift, missing bilateral force or any inherited bench failure.
+Use actual geom pairs and normals. An unloaded bench cannot demonstrate transport.
+
+Use only the signed measured pose, finger feedback, phase receipts and explicitly
+declared target geometry for motion. Offline tolerance candidates are 2 mm (pad
+half thickness), 2 degrees (less than 1 mm at cube half-width), speed 2 mm/s
+for 200 ms. Require feedback resolution better than those margins before use.
+Keep R3 stop/budget checks. No reset of cumulative displacement. No grant for
+online motion from this document.
