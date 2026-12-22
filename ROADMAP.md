@@ -28,13 +28,22 @@ controller fixed when comparing these mechanisms. Preserve the original safety r
 
 ## Immediate decision
 
+[SYS0-R5](reports/SYS0_R5.md) demonstrated exclusive arm handoff under native
+RL stance in isolated MuJoCo. B v2 passed Q0. All three endpoint pairs were
+within tolerance, but one control interval spanned 22 ms of simulated time
+against the 20 ms limit. Close this cohort. Test pacing separately before
+requalifying. Resolve HOME joint clearance and sweep the complete boot before
+a desk is introduced. The terminal-only A candidate failed offline. No Q2
+motion, station reach, dry run or grasp was admitted.
+[Replay](docs/STUDIO.md) · [Admission](docs/protocols/SYS0_R5.md)
+
 [SYS0-R4](reports/SYS0_R4.md) completed one isolated stationary pilot with twice
 the running position weight. It held for four seconds. The measured first point
 remained 19.04 mm from the previous reference, over 10 mm, with 9.35 degrees of
 rotation error. The pilot is closed. Keep original A. Offline station 1 passed
 the three geometric paths after a 4 mm wrist retreat. Detached squeeze remained
 supported. No native reach, grasp, loaded waiting or placement was attempted.
-A separate offline test of terminal position weight would require a new protocol.
+The separate terminal position comparison is documented in R5.
 [Replay](docs/STUDIO.md) · [Admission](docs/protocols/SYS0_R4.md)
 
 [SYS0-R2](reports/SYS0_R2.md) completed two unloaded preflights and three scheduled

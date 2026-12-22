@@ -1,5 +1,11 @@
 # RUA Studio
 
+## SYS0-R5 排他接管和冷启动
+
+双击 Windows 项目内 SYS0-R5/Replay.cmd。98fedf7c 为 B v2 Q0，bc033325 为首次支撑失败。冷启动按 820eb7e7、ef3c9e06、b47b159f 查看。选「B 首次采用」「保持检查」「HOLD 锁存」，在 ef3c9e06 比较「最大控制间隔前」「最大控制间隔后」。桌面风险只标记历史空载轨迹的离线几何投影。已核验 Windows 离屏解码与渲染，日常入口未动。
+
+[中文报告](../reports/SYS0_R5.md) · [逐事件偏差](../reports/SYS0_R5/replay.csv)
+
 ## SYS0-R4 单因素验证
 
 Windows 项目内双击 SYS0-R4/Replay.cmd。选 1f422e42（2×）和 d05d4d47（1×）。依次定位「t0 切入 WBC」「t1 首次采用」「稳定快照」「首点越界（离线预检）」。预检标记没有对应运动命令。另含 f7371d60、0d261cfb。正式 batch 无 Live。四条均为原生空载状态，已在 Windows 离屏逐帧解码和核验事件。日常入口未替换。
