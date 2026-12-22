@@ -68,3 +68,15 @@ def test_r4_pitch_does_not_rotate_station(g):
     assert pitch == 0.25
     assert np.allclose(station, [0.30, 0.01, 0.53])
     assert np.allclose(objects[0][1], [0.362, 0.01, 0.50])
+
+
+def test_tilted_cylinder_bound(monkeypatch):
+    monkeypatch.syspath_prepend("scripts")
+    from r7_clearance import cylinder_bound
+
+    half = np.full(3, 0.1)
+    size = np.array([0.02, 0.08, 0])
+    for mat in (np.eye(3), np.roll(np.eye(3), 1, axis=0)):
+        low, high = cylinder_bound(np.array([0.119, 0.119, 0.119]), mat, size, np.zeros(3), half)
+        assert low == pytest.approx(0.019 * np.sqrt(2) - 0.02)
+        assert high == pytest.approx(low)
