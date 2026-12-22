@@ -138,11 +138,7 @@ def test_budget_filter_and_duplicate():
     o = replace(OBS, t=1.0, consumed=1.0, applied=1, measured=move(2), window=exact(p, M))
     q = d.decide(o, exact)
     assert d.distance == pytest.approx(0.0025)
-    if q:
-        assert q.command == 2
-        assert d.decide(o, exact) is None and d.stop == "consumption"
-    else:
-        assert d.stop == "derivatives"
+    assert q is None and d.stop == "derivatives"
     d = driver()
     p = d.decide(OBS, exact)
     o = replace(OBS, t=2.0, consumed=2.0, applied=1, measured=move(5), window=exact(p, M))
@@ -187,3 +183,45 @@ def test_no_success_on_transient_or_missing_adoption():
     data[-1]["integrated"] = False
     with pytest.raises(ValueError, match="adoption"):
         score(data, G, (0, 0, 1), 0.01)
+
+
+@pytest.mark.parametrize(
+    ("field", "value", "message"),
+    [
+        ("applied", 3, "sequence"),
+        ("applied", 0, "lost application"),
+        ("safety", True, "unsafe"),
+        ("tcp", (*G[:3], 0.0, 0.6, 0.0, 0.8), "orientation"),
+    ],
+)
+def test_invalid_tail(field, value, message):
+    s = dict(
+        sim=0.0,
+        tcp=M,
+        task=M,
+        supported=True,
+        safety=False,
+        contact=False,
+        applied=1,
+        received=True,
+        matched=True,
+        integrated=True,
+    )
+    end = dict(s, sim=0.01)
+    end[field] = value
+    with pytest.raises(ValueError, match=message):
+        score([s, end], G, (0.0, 0.0, 1.0), 0.01)
+
+
+def test_replan_uses_feedback_not_absolute_repeat():
+    a = driver()
+    b = driver()
+    p = a.decide(OBS, exact)
+    b.decide(OBS, exact)
+    o = replace(OBS, t=2.0, consumed=2.0, applied=1, measured=move(5), window=exact(p, M))
+    q = a.decide(o, exact)
+    z = b.decide(replace(o, measured=move(5.5)), exact)
+    assert q.reference == z.reference
+    assert q.step == pytest.approx(0.005) and z.step == pytest.approx(0.0045)
+    assert z.candidate[-1] == pytest.approx(move(9.5))
+    assert z.desired[-1] == pytest.approx(G)

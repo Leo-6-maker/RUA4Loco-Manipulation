@@ -8,6 +8,7 @@ from rua.evaluation.rr import delta, ordered, require
 def score(samples, goal, direction, angle_limit):
     ordered([s["sim"] for s in samples])
     require(len(samples) > 1 and abs(dist(direction, (0,) * 3) - 1) < 1e-8, "direction")
+    require(isfinite(angle_limit) and angle_limit > 0, "orientation")
     errors = []
     since = None
     ids = set()
@@ -19,11 +20,14 @@ def score(samples, goal, direction, angle_limit):
             require(t - last <= 0.020000001, "gap")
         last = t
         require(s["supported"] and not s["contact"] and not s["safety"], "unsafe")
+        require(isinstance(s["applied"], int) and 0 <= s["applied"] <= len(ids) + 1, "sequence")
+        if ids:
+            require(s["applied"] >= max(ids), "lost application")
         if s["applied"]:
             require(s["received"] and s["matched"] and s["integrated"], "adoption")
-            require(s["applied"] >= max(ids, default=0), "order")
             ids.add(s["applied"])
         error = delta(s["tcp"], s["task"])
+        require(error["rad"] <= angle_limit, "orientation")
         errors.append(error["m"])
         g = delta(s["tcp"], goal)
         if g["m"] <= 0.004 and g["rad"] <= angle_limit:

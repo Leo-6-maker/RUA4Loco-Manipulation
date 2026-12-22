@@ -13,6 +13,7 @@ from handoff_data import Trace, csvout, deg
 from handoff_layers import accuracy, pd, quaternion, stream
 from handoff_t0 import path, trace
 from home_history import edges
+from home_score import inspect
 from home_summary import rows
 from reach_backend import R2, ROOT, SPEC, WS, bind, guarded_probe, installed, synthetic
 from sys0_mount import rotation
@@ -230,6 +231,7 @@ def audit(out, archive):
     cache = {}
     for _, folder, doc, meta in group:
         x = Trace(R2, doc)
+        inspect(x, meta["arm"])
         short = x.key[-8:]
         print(short, flush=True)
         info = dict(slot=meta["slot"], run=short, variant=meta["arm"], stage=meta["stage"])
@@ -387,7 +389,7 @@ def audit(out, archive):
                     )
                 },
                 fingers_mm=np.linalg.norm(centre - measured[163:166]) * 1000,
-                received_J4=a[59],
+                bridge_J4=a[59],
                 velocity=a[65],
                 used=match is not None,
                 ctrl=None if c is None else c[35],
