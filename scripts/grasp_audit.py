@@ -143,6 +143,7 @@ def audit(out):
             group.append(endpoints(x, metric))
         rows0, info, used = join(x, p, out)
         when, pre = preflight(x, ee, out)
+        pre["precheck_deg"] = pre.pop("angle")
         m = np.array(next(v["actual"] for t, k, v in x.events if k == "precheck"))
         for sign in (1, -1):
             for cont in (False, True):
