@@ -161,6 +161,10 @@ def collect():
         q = h[np.searchsorted(o[:, 0], stop) - 1, 16:43].copy()
         for station, site in enumerate(g.CONF["sites"], 1):
             m = g.scene(np.array(site[:3]))
+            # Independent read-only collision check. On the installed 3.2.7
+            # default query, swapping box order even changes penetration sign.
+            # Never change the bench, simulator, trajectory or prior evidence.
+            m.opt.enableflags |= mj.mjtEnableBit.mjENBL_NATIVECCD
             vv = sweep(m, s)
             np.save(out / f"{stage}_{station}.npy", vv)
             i, name = nearest(m, vv, 1)
