@@ -59,8 +59,13 @@ def historical(out):
             continue
         stamp, pre = [(t, v) for t, k, v in events if k == "precheck"][-1]
         obs = [v for t, k, v in events if k == "obs" and t <= stamp][-1]
+        tool = [v for t, k, v in events if k == "ee" and t <= stamp][-1]
         need(
-            len(sends) == 1 and sends[0] == request("E2") and obs[0] == pre["controller"],
+            len(sends) == 1
+            and sends[0] == request("E2")
+            and tool[0] == pre["controller"]
+            and tool[1] == pre["actual"]
+            and "base" not in sends[0],
             "original",
         )
         m = np.array(pre["actual"])
@@ -74,7 +79,8 @@ def historical(out):
             dict(
                 run=row["id"],
                 start=stamp,
-                controller=obs[0],
+                controller=tool[0],
+                observation=obs[0],
                 active=c["active"],
                 cancel_s=c["controller"] - c["epoch"],
                 callbacks=chain["callbacks"],
