@@ -81,7 +81,10 @@ def ownership(m, out):
     mapping = [3, 4, 5, 0, 1, 2, 9, 10, 11, 6, 7, 8, *range(12, 20)]
     for i in range(20):
         joint = m.joint(m.actuator_trnid[i, 0])
-        need(m.jnt_qposadr[joint.id] == i + 7 and m.jnt_dofadr[joint.id] == i + 6, "indices")
+        need(
+            m.jnt_qposadr[joint.id] == mapping[i] + 7 and m.jnt_dofadr[joint.id] == mapping[i] + 6,
+            "indices",
+        )
         group = 0 if i < 12 else 1 if i < 18 else 2
         rows.append(
             dict(
@@ -89,8 +92,8 @@ def ownership(m, out):
                 actuator=m.actuator(i).name,
                 ctrl=i,
                 logical=mapping[i],
-                qpos=i + 7,
-                qvel=i + 6,
+                qpos=mapping[i] + 7,
+                qvel=mapping[i] + 6,
                 startup=["FSM", "damping/HOME", "receiver"][group],
                 tracking=["RL", "B exclusive", "receiver"][group],
                 cancel=["RL", "HOLD", "receiver"][group],
