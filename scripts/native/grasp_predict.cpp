@@ -8,7 +8,8 @@
 #include <iomanip>
 using namespace ocs2;
 int main(int argc,char** argv) {
-    if(argc!=4) return 2;
+    const bool geometry=argc==5 && std::string(argv[4])=="--geometry";
+    if(argc!=4 && !geometry) return 2;
     mobile_manipulator::MobileManipulatorInterface model(argv[1],argv[2],argv[3]);
     const auto& oc=model.getOptimalControlProblem();
     auto ref=model.getReferenceManagerPtr();
@@ -38,6 +39,11 @@ int main(int argc,char** argv) {
         pre.requestFinal(Request::Cost+Request::SoftConstraint,at,x);
         std::cout<<" "<<oc.finalSoftConstraintPtr->getValue(at,x,r,pre)<<" "<<oc.finalCostPtr->getValue(at,x,r,pre)<<"\n";
     };
+    if(geometry) {
+        double index;
+        while(std::cin>>index) node("GEOM",index,read(12),vector_t::Zero(12));
+        return std::cin.eof()?0:7;
+    }
     node("FIXED",obs+.01,fixed,u0);
     const auto& ddp=model.ddpSettings();
     GaussNewtonDDP_MPC mpc(model.mpcSettings(),ddp,model.getRollout(),oc,model.getInitializer());
