@@ -129,7 +129,7 @@ def collect(exe=EXE):
                 print(traceback.format_exc(), flush=True)
 
 
-def envelope(ee, m, r, direction=1):
+def envelope(ee, m, r, direction=1, *, continuous=False):
     # C/E as separate hypotheses, never sent. Bind each against its own measured pose.
     doc = request("C2" if direction == 1 else "E2")
     doc["ee"]["frame"] = "world"
@@ -137,6 +137,9 @@ def envelope(ee, m, r, direction=1):
         point["position"] = (r[:3] + point["position"]).tolist()
         point["quaternion_xyzw"] = r[3:].tolist()
     obj = ee.TaskTrajectory.from_dict(doc).bind(ee.Pose.from_state(m), None, 0.0)
+    if continuous:
+        # Only the archived constant single-point target is eligible in this offline adapter.
+        obj.ee.start_pose = ee.Pose.from_state(r)
     series = []
     for k in range(26):
         ts, points, _ = obj.window(k * 0.1, 2.0, 0.05)

@@ -21,7 +21,7 @@ from rua.studio.feed import own
 REPO = Path.cwd()
 
 
-def execute(folder, ws, binary, old, *, overlay=None):
+def execute(folder, ws, binary, old, *, overlay=None, private_cache=None):
     scene = ROOT / "bench" / read(folder / "manifest.json")["sys0"]["bench"] / "scene.xml"
     env = dict(
         os.environ,
@@ -35,6 +35,11 @@ def execute(folder, ws, binary, old, *, overlay=None):
         RUA_OVERLAY=str(overlay or r3.r2.CACHE),
         SYS0_SCENE=str(scene.resolve()),
     )
+    prefix = ""
+    if private_cache is not None:
+        private_cache.mkdir(parents=True, exist_ok=False)
+        env["RUA_PRIVATE_CACHE"] = str(private_cache.resolve())
+        prefix = 'export OCS2_CODEGEN_DIR="$RUA_PRIVATE_CACHE"; '
     cmd = [
         "xvfb-run",
         "-a",
@@ -42,7 +47,7 @@ def execute(folder, ws, binary, old, *, overlay=None):
         "-screen 0 800x600x24",
         "bash",
         "-ec",
-        'source local_mujoco/env-local.sh; exec /usr/bin/python3 -u "$@"',
+        "source local_mujoco/env-local.sh; " + prefix + 'exec /usr/bin/python3 -u "$@"',
         "sys0",
         str(REPO / "scripts/native/sys0_probe.py"),
         str(folder),

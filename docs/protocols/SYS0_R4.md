@@ -37,3 +37,13 @@ Acquisition correction after the first exporter exit. Keep the initial recorded
 knot (source +1 ns), then exact common queries from +10 ms to +1 s. Reject any
 out-of-window lookup. No change to optimizer, factors or eligibility. Preserve
 all first pass inputs and costs for cross-checking.
+
+The installed world request binds its first point to M even when the requested
+first waypoint is R. Regression: M_z=.304, R_z=.300. Required first point=.300,
+actual=.304. Test a single external correction on a private, offline trajectory
+instance with proven stationary 7D R, preserving all remaining samples. Require
+both original and continuous full envelopes and continuity on the corrected path.
+The original binding remains ineligible for motion. This preview has no publisher.
+The B pilot is motionless H0 only and does not install any planner change.
+Retain all three original A controls if every build, input, starting protocol and
+scene matches. Stop at the first failed protection or ineligible path.
