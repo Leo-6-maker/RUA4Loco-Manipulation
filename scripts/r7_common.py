@@ -150,7 +150,9 @@ def source(stage):
 
 def stage_dir(stage):
     verify()
-    require(not any(r["stage"] == "Z0" for r in ledger()), "campaign closed")
+    done = {r["stage"] for r in ledger()}
+    require("Z0" not in done, "campaign closed")
+    require(stage not in done, "completed stage")
     out = run_dir(ROOT, stage)
     print(out, flush=True)
     write(

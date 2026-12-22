@@ -174,6 +174,10 @@ def main():
         sums, _ = sealed()
         print("R6 files", len(sums))
         check_files()
+        if "Z0" in folders:
+            paths = read(folders["Z0"] / "summary.json")["files"]
+            require(all(sha(Path(k)) == v for k, v in paths.items()), "summary digest")
+            print("Report and protocol files", len(paths))
         with (folders["Limits"] / "trials.csv").open() as f:
             trials = list(csv.DictReader(f))
         require(
