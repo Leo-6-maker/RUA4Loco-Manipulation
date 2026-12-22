@@ -90,3 +90,35 @@ def test_reject_unlisted_or_tampered_file(monkeypatch, tmp_path):
     sample.write_text("changed")
     with pytest.raises(ValueError, match="test"):
         run_r7.check_files()
+
+
+def test_nested_plan_digest_must_be_included_in_root_seal(monkeypatch, tmp_path):
+    monkeypatch.syspath_prepend("scripts")
+    import r7_seal
+    import run_r7
+
+    monkeypatch.setattr(r7_seal, "ROOT", tmp_path)
+    monkeypatch.setattr(run_r7, "ROOT", tmp_path)
+    plan = tmp_path / "authority" / "SHA256SUMS.txt"
+    plan.parent.mkdir()
+    plan.write_text("prior plan digest\n")
+    manifest = tmp_path / "SHA256SUMS.txt"
+    records = r7_seal.seal_records()
+    assert records == [run_r7.sha(plan) + "  authority/SHA256SUMS.txt\n"]
+    manifest.write_text("".join(records))
+    run_r7.check_files()
+    with pytest.raises(ValueError, match="existing root manifest"):
+        r7_seal.seal_records()
+    plan.write_text("changed")
+    with pytest.raises(ValueError, match="authority"):
+        run_r7.check_files()
+
+
+def test_reject_links_before_committing_closure(monkeypatch, tmp_path):
+    monkeypatch.syspath_prepend("scripts")
+    import r7_seal
+
+    monkeypatch.setattr(r7_seal, "ROOT", tmp_path)
+    (tmp_path / "link").symlink_to(tmp_path / "missing")
+    with pytest.raises(ValueError, match="link"):
+        r7_seal.seal_records()

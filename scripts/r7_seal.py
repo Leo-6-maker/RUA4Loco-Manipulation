@@ -81,6 +81,17 @@ def check():
     return stages, consistency(stages)
 
 
+def seal_records():
+    """Protect the original plan's nested manifest like any other input."""
+    require(not (ROOT / "SHA256SUMS.txt").exists(), "existing root manifest")
+    records = []
+    for p in sorted(ROOT.rglob("*")):
+        require(not p.is_symlink(), f"link in campaign: {p}")
+        if p.is_file():
+            records.append(f"{sha(p)}  {p.relative_to(ROOT)}\n")
+    return records
+
+
 def close():
     stages, summaries = check()
     require(not git("status", "--porcelain"), "uncommitted work")
@@ -97,6 +108,7 @@ def close():
         ),
         "Windows evidence",
     )
+    seal_records()  # Fail before recording Z0 if the existing tree is unsuitable.
     out = stage_dir("Z0")
     export = out / "evidence"
     export.mkdir()
@@ -137,11 +149,7 @@ def close():
         "CLOSED_OFFLINE",
         "只读交付已封存。X0 节点内部异常未解除，禁止启动或续发。余量 X0/Q0/V1/R1/W2 为 2/2/6/8/2。",
     )
-    records = []
-    for p in sorted(ROOT.rglob("*")):
-        if p.is_file():
-            require(not p.is_symlink() and p.name != "SHA256SUMS.txt", str(p))
-            records.append(f"{sha(p)}  {p.relative_to(ROOT)}\n")
+    records = seal_records()
     with (ROOT / "SHA256SUMS.txt").open("x") as sink:
         sink.writelines(records)
     check_files()
