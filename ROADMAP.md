@@ -28,6 +28,18 @@ controller fixed when comparing these mechanisms. Preserve the original safety r
 
 ## Immediate decision
 
+[SYS0-R7](reports/SYS0_R7.md) is closed for offline review. Three historical
+WBC-supported starts completed the original unloaded finger sequence. All three
+closes were cut short by the next command before the 200 ms research window.
+Only the final reopen permits a paired comparison. Neither judge reported an
+out-of-range aperture on those three declarations. The current composite API
+controls the intermediate actions internally. New native starts remain blocked
+by a shutdown exception inside a mandatory trajectory node. Preserve the
+original safety result. Require a verified exit path before a new X0 and Q0.
+[Protocol](docs/protocols/SYS0_R7.md) · [Incident](reports/SYS0_R7/maintenance.md) · [Replay](docs/STUDIO.md)
+
+## Previous WBC baseline
+
 [SYS0-R6 v2](reports/SYS0_R6_WBC.md) uses the existing frozen WBC service as the only
 online motion provider. The previous IK queue is retired. Across 22 isolated starts
 the harness rejected four invalid reach requests before dispatch. Nine unloaded finger

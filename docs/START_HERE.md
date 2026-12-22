@@ -1,5 +1,7 @@
 # 开发入口
 
+本机 [SYS0-R7](../reports/SYS0_R7.md) 保存在独立工作树 `rua-sys0-r7`。从该目录运行 `uv run --locked python scripts/run_r7.py inspect` 查看剩余预算与停止条件，使用 `verify` 核查本地证据。仅复查已封存的 g01，禁止恢复在线队列。
+
 先读 [当前状态](CURRENT_STATUS.md) 和 [路线图](../ROADMAP.md)。默认在 WSL2 的 Linux 文件系统中开发。
 已经克隆时直接进入项目目录。首次使用可按 [README](../README.md) 克隆。
 
