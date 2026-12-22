@@ -37,6 +37,7 @@ class Observation:
     receipt: int
     consumed_m: float
     valid_reference: bool
+    observed_slip_m: float
 
 
 @dataclass(frozen=True)
@@ -90,6 +91,7 @@ class OracleGrasp:
                         o.angle_error,
                         o.gap,
                         o.consumed_m,
+                        o.observed_slip_m,
                     ),
                 )
             )
@@ -115,6 +117,13 @@ class OracleGrasp:
             return stop("ownership or budget")
         if dist(o.measured[:3], o.reference[:3]) > 0.010 + 1e-12:
             return stop("reference gap")
+        if o.squeeze and o.unloaded:
+            return stop("contradictory hand readings")
+        if (
+            phase in ("VERIFY", "LIFT", "LOADED_WAIT", "LOWER")
+            and not 0 <= o.observed_slip_m <= 0.002
+        ):
+            return stop("slip")
         if phase in ("LIFT", "LOADED_WAIT", "LOWER") and (
             not o.squeeze or not 0.036 < o.gap < 0.042
         ):
@@ -145,7 +154,9 @@ class OracleGrasp:
         duration = c["settle_s"]
         settled = o.speed <= c["speed_m_s"] and o.angle_error <= c["rotation_rad"]
         if phase in MOVES:
-            goal = self.goals[phase]
+            goal = self.goals.get(phase)
+            if goal is None or len(goal) != 7 or not all(map(isfinite, goal)):
+                return stop("missing goal")
             error = dist(goal[:3], o.measured[:3])
             if phase in ("PREGRASP", "APPROACH", "RETRACT") and (not o.unloaded or o.gap <= 0.078):
                 return stop("obstruction")
@@ -172,6 +183,8 @@ class OracleGrasp:
                 )
             if phase == "PREGRASP" and self.moved < 2:
                 return stop("insufficient feedback")
+            if phase == "LIFT" and o.supported:
+                return stop("still supported")
             if phase == "LOWER":
                 settled &= o.supported
         elif phase in ("OPEN", "CLOSE", "RELEASE"):

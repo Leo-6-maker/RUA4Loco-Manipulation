@@ -81,7 +81,9 @@ def test_continuity():
 CONFIG = json.loads(Path("configs/experiments/SYS0_R4_D.json").read_text())["feedback"]
 GOAL = (0.0, 0.0, 0.02, 0.0, 0.0, 0.0, 1.0)
 ORIGIN = (0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0)
-OBS = Observation(0.0, 0.0, ORIGIN, ORIGIN, 0.0, 0.0, 0.081, False, True, True, True, 0, 0.0, True)
+OBS = Observation(
+    0.0, 0.0, ORIGIN, ORIGIN, 0.0, 0.0, 0.081, False, True, True, True, 0, 0.0, True, 0.0
+)
 
 
 def test_interlock():
@@ -130,3 +132,48 @@ def test_closed_online_slots():
     assert all(status(s)[0] == "BLOCKED" for s in STAGES)
     with pytest.raises(KeyError):
         status("track")
+
+
+@pytest.mark.parametrize("failure", ["none", "slip", "unsupported", "contact", "stale"])
+def test_supervisor_phases(failure):
+    # Synthetic protocol exercise, without a native connection or truth channel.
+    targets = {"PREGRASP": GOAL, "APPROACH": ORIGIN, "LIFT": GOAL, "LOWER": ORIGIN, "RETRACT": GOAL}
+    fsm = OracleGrasp(targets, CONFIG, True)
+    pose = ORIGIN
+    length = 0.0
+    phases = set()
+    for i in range(650):
+        phase = STAGES[fsm.i]
+        phases.add(phase)
+        loaded = phase in ("CLOSE", "VERIFY", "LIFT", "LOADED_WAIT", "LOWER")
+        obs = replace(
+            OBS,
+            t=i * 0.01,
+            measured=pose,
+            reference=pose,
+            squeeze=loaded,
+            gap=0.038 if loaded else 0.081,
+            unloaded=not loaded,
+            supported=phase not in ("LIFT", "LOADED_WAIT"),
+            receipt=fsm.seq,
+            consumed_m=length,
+        )
+        if phase == "LOADED_WAIT" and failure == "slip":
+            obs = replace(obs, observed_slip_m=0.003)
+        if phase == "RELEASE" and failure == "unsupported":
+            obs = replace(obs, supported=False)
+        if phase == "APPROACH" and failure == "contact":
+            obs = replace(obs, unloaded=False)
+        if phase == "VERIFY" and failure == "stale":
+            obs = replace(obs, age=0.2)
+        d = fsm.decide(obs)
+        if d.action == "PREVIEW_ONLY":
+            pose = d.proposal.desired[-1]
+            length += d.proposal.step
+        if fsm.stop:
+            break
+    assert fsm.stop
+    if failure == "none":
+        assert phases == set(STAGES) and fsm.stop.action == "END_UNSCORED"
+    else:
+        assert fsm.stop.action == "ABORT"
