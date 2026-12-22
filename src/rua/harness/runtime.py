@@ -45,12 +45,20 @@ class Runtime:
         caps = self.backend.capabilities
         cfg = self.config
         accepted = completed = False
+        cancel_sent = False
+
+        def cancel_once():
+            nonlocal cancel_sent
+            if not cancel_sent:
+                cancel_sent = True
+                self.backend.cancel()
+
         verified = None
         self.log("request", **asdict(req))
 
         def finish(error: F | None = None) -> SkillResult:
             if accepted and not completed:
-                self.backend.cancel()
+                cancel_once()
             end = self.backend.observe()
             if error:
                 status = SkillStatus.FAILED if accepted else SkillStatus.REJECTED
@@ -139,7 +147,7 @@ class Runtime:
                 if cfg.execution_monitor and (error := monitor(cmd, after)):
                     return finish(error)
         except (RuntimeError, OSError):
-            self.backend.cancel()
+            cancel_once()
             return finish(F.BACKEND_ERROR)
 
     def call(self, skill: str, arguments: dict) -> SkillResult:
