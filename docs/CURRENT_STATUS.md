@@ -1,6 +1,6 @@
 # 当前状态
 
-> **本轮 Codex 入口**　[SYS0-R3 原生闭环触达与抓取](plans/SYS0_R3_CLOSED_LOOP_REACH.md) · [WBC 接口和 OCS2 源码审阅](research/SYS0_R3_SOURCE_REVIEW.md)。先实现闭环技能与单独正向入口，核实本机控制链。既有资格通过后推进原生触达与抓取。下方是公开基线，本次未运行原生实验。
+> **本轮 Codex 入口**　[SYS0-R4 原生闭环触达与首次物理抓取](plans/SYS0_R4_NATIVE_GRASP.md)。以本地 R3 为开发基线，优先在独立仿真副本中完成有限过程位置权重验证。原有资格通过后直接推进固定工位抓取、抬升和持续持物。参见 [R3](plans/SYS0_R3_CLOSED_LOOP_REACH.md) 与[源码审阅](research/SYS0_R3_SOURCE_REVIEW.md)。以下是公开基线，此分支只发布计划，未执行 R4。
 
 **主线为原生 Go2-X5 非 VLA 参数化运动技能。** [路线图](../ROADMAP.md) · [架构](ARCHITECTURE.md) · [复现步骤](START_HERE.md) · [CI](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/actions/workflows/ci.yml)
 
