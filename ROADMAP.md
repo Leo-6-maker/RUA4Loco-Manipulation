@@ -28,15 +28,15 @@ controller fixed when comparing these mechanisms. Preserve the original safety r
 
 ## Immediate decision
 
-Follow the [SYS0-R3 execution plan](docs/plans/SYS0_R3_CLOSED_LOOP_REACH.md) and
-[source review](docs/research/SYS0_R3_SOURCE_REVIEW.md) on the latest verified local worktree.
-The branch contains review notes, a synthetic reference check and planning documents only.
+Follow the [SYS0-R4 execution plan](docs/plans/SYS0_R4_NATIVE_GRASP.md) from a separate
+local worktree based on the verified R3 implementation. See the [R3 plan](docs/plans/SYS0_R3_CLOSED_LOOP_REACH.md)
+and [source review](docs/research/SYS0_R3_SOURCE_REVIEW.md) for context. This branch contains planning documents only.
 
-1. Build the feedback reach skill and a single-direction test entry point. Keep the original
-   R2 control path. Verify the locally loaded WBC bridge, frame mapping and OCS2 reference.
-2. Run the existing gates against the full path. Use a bounded offline solver check only to
-   resolve a specific blocker. Preserve safety limits and distinguish task error from tracking.
-3. Once eligible, run the native free-space test and feedback reach. Continue to the fixed-station
-   grasp, lift and sustained hold as soon as the relevant E004 prerequisites pass.
-4. Keep the controller and skills fixed for later Harness comparisons. Defer additional HOME
-   comparisons, broad optimization sweeps, simplified fault studies and directed base motion.
+1. Verify the actual reference bounds, startup repeatability and the first blocking condition.
+   Preserve the original controller and existing qualification rules.
+2. If needed, screen the running end-effector position weight offline. Evaluate at most one
+   candidate in an isolated simulator. Check the complete trajectory and finger geometry.
+3. Once eligible, run feedback reach and proceed directly to a stationary physical grasp,
+   lift and sustained hold. Score placement and retreat separately.
+4. Freeze the qualified provider for subsequent Harness comparisons. If blocked, finish the
+   independent offline checks and report the first failed gate. Defer base motion and new ablations.
