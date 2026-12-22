@@ -57,17 +57,17 @@ def midpoint(d):
     return (d.site("left_inner").xpos + d.site("right_inner").xpos) * 0.5
 
 
-def waypoints(d, center, ori):
+def waypoints(d, center, ori, *, closed=0.019476):
     begin = midpoint(d)
     rot = d.site("x5_ee").xmat.copy().reshape(3, 3)
     plan = [
         ("open", begin, rot, 0.04, 0),
         ("pre", center + [0, 0, 0.04], ori, 0.04, 0),
         ("approach", center, ori, 0.04, 0),
-        ("close", center, ori, 0.019476, 0),
-        ("lift", center + [0, 0, 0.03], ori, 0.019476, 0.03),
-        ("wait", center + [0, 0, 0.03], ori, 0.019476, 0.03),
-        ("lower", center, ori, 0.019476, 0),
+        ("close", center, ori, closed, 0),
+        ("lift", center + [0, 0, 0.03], ori, closed, 0.03),
+        ("wait", center + [0, 0, 0.03], ori, closed, 0.03),
+        ("lower", center, ori, closed, 0),
         ("release", center, ori, 0.04, 0),
         ("retract", center + [0, 0, 0.04], ori, 0.04, 0),
     ]
