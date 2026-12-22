@@ -49,3 +49,83 @@ def test_motion_clocks_and_compensation():
     np.testing.assert_allclose(
         [math["profile"](t) for t in (0, 1.25, 2.5, 4)], [0, 0.005, 0.01, 0.01]
     )
+
+
+def test_preserve_task_and_terminal_reject(monkeypatch):
+    monkeypatch.syspath_prepend(str(root.parent.resolve()))
+    from first_terminal import terminal
+
+    original = "endEffector { muPosition 10.0 muOrientation 5.0 }\nfinalEndEffector { muPosition 10.0 muOrientation 5.0 }"
+    assert terminal(original, 1) == original.replace("10.0", "20.0", 1)
+    assert terminal(original, 2) == original.replace("10.0", "20.0")
+    for bad in (0, 4, 8):
+        with pytest.raises(ValueError):
+            terminal(original, bad)
+    with pytest.raises(ValueError):
+        terminal(original + "\n" + original, 2)
+
+
+def test_q1b_clock_and_cold_limits(monkeypatch):
+    monkeypatch.syspath_prepend(str(root.parent.resolve()))
+    from first_path import check_clock
+    from first_score import pairs
+
+    check_clock(np.array([10.182, 10.202]))
+    for times in [[10.182, 10.204], [1, 1], [1, 0.999]]:
+        with pytest.raises(ValueError):
+            check_clock(np.array(times))
+
+    def point(n):
+        return dict(tcp=np.array([n, 0, 0]), imu=np.zeros(3), base=np.zeros(3), arm=np.zeros(6))
+
+    assert [v["passed"] for v in pairs({"a": point(0), "b": point(0.015), "c": point(0.0201)})] == [
+        True,
+        False,
+        True,
+    ]
+
+
+def test_sat_misses_and_hits(monkeypatch):
+    monkeypatch.syspath_prepend(str(root.parent.resolve()))
+    from first_evidence import separating_axis
+
+    def dist(z):
+        return separating_axis(
+            np.array([0, 0, z]),
+            np.eye(3),
+            np.array([0.011, 0.002, 0.01]),
+            np.zeros(3),
+            np.array([0.09, 0.09, 0.01]),
+        )
+
+    assert dist(0.026) == pytest.approx(0.006)
+    assert dist(0.015) == pytest.approx(-0.005)
+
+
+def test_reject_unapproved_stage_and_replayed_slot(monkeypatch, tmp_path):
+    monkeypatch.syspath_prepend(str(root.parent.resolve()))
+    import run_first as runner
+
+    monkeypatch.setattr(runner, "SLOTS", tmp_path)
+    runner.eligible("Q0", {})
+    (tmp_path / "Q0").mkdir()
+    for stage in ["Q0", "L1", "L2", "L345", "Q2"]:
+        with pytest.raises(ValueError):
+            runner.eligible(stage, {})
+
+
+def test_target_slew_and_singularity():
+    v = np.zeros(112)
+    v[11:20] = v[23:32] = np.eye(3).flatten()
+    servo = math["Servo"]()
+
+    def step():
+        return servo.step(v, np.array([0, 0, 0.01]), np.eye(3), 0.005, 1)
+
+    with pytest.raises(ValueError):
+        step()
+    v[35:71] = np.eye(6).flatten()
+    q, _ = step()
+    assert 0 < q[2] <= 3 * 0.005**2
+    with pytest.raises(ValueError):
+        servo.step(v, np.array([0, 0, 0.025]), np.eye(3), 0.005, 1)

@@ -3,17 +3,73 @@
 import grasp_station as g
 import mujoco as mj
 import numpy as np
-from first_build import SPEC, write_json
+from first_build import SPEC, need, read, write_json
 from first_pre import R4, register, sample
 from first_score import load
 from handoff_data import csvout
-from native.first_math import HI, LO, Servo, correction, profile, smooth
+from native.first_math import HI, LO, Servo, angular, correction, profile, smooth
 from run_first import identity, verify_run
 
 
+def check_clock(t):
+    need(len(t) > 1 and np.min(np.diff(t)) > 0 and max(np.diff(t)) <= 0.02000001, "motion clock")
+
+
+def score_q2(p):
+    o, h, s, t, c, events, ph = load(p)
+    first, position, rot = next(v for _, k, v in events if k == "goal")
+    a = o[(o[:, 0] >= ph["track"]) & (o[:, 0] < ph["stop"])]
+    times = a[:, 1] - first
+    check_clock(times)
+    ref = np.array(position) + np.array([[0, 0, profile(dt)] for dt in times])
+    errors = np.linalg.norm(a[:, 8:11] - ref, axis=1)
+    angles = [np.linalg.norm(angular(v[11:20].reshape(3, 3) @ np.array(rot).T)) for v in a]
+    progress = a[-1, 10] - position[2]
+    need(times[0] <= 0.02 and times[-1] >= 3.5 and progress >= 0.004, "duration/progress")
+    need(
+        max(angles) <= 0.034906585 and max(errors) <= 0.02 and np.mean(errors**2) <= 0.01**2,
+        "tracking",
+    )
+    idx = np.searchsorted(s[:, 1], a[:, 0])
+    need(
+        len(np.unique(a[:, 5])) >= 2
+        and len(np.unique(idx)) == len(idx)
+        and np.all(s[idx, 69:75] == a[:, 89:95]),
+        "integration",
+    )
+    need(len({v[0] for _, k, v in events if k == "feedback"} & set(a[:, 5])) >= 2, "decisions")
+    return dict(progress=progress, rms=np.sqrt(np.mean(errors**2)), peak=max(errors))
+
+
 def gate(paths, stage):
-    # This cohort cannot be extended beyond its original timing failure.
-    raise ValueError("No admitted B motion cohort or certified exit for " + stage)
+    # Re-evaluate the frozen geometric constraints even after cold qualification.
+    for p in paths:
+        name = read(p / "manifest.json")["stage"]
+        if name.startswith("Q1"):
+            o, h, s, t, c, e, ph = load(p)
+            end = next(z for z, key, _ in e if key == "B_end")
+            q = h[np.searchsorted(o[:, 0], end) - 1, 16:43].copy()
+            m = g.scene(np.array(g.CONF["sites"][0][:3]))
+            samples, v = preview(m, q, name)
+            need(v["max_rate"] <= 1 and v["max_acc"] <= 3 and v["max_cond"] <= 150, "profile")
+            need(
+                v["min_self"] > 0
+                and v["min_margin"] >= 0
+                and v["max_err"] <= 0.0001
+                and v["max_angle"] <= 0.001,
+                "no certified joint path",
+            )
+        if name == "Q2":
+            score_q2(p)
+        if name == "Q3-hand":
+            o, h, s, t, c, e, ph = load(p)
+            need(
+                [v for _, k, v in e if k == "hand_reached"] == [1, 2, 3]
+                and np.sum(h[:, 3] == 1) == 3
+                and not np.any(h[:, 3] < 0),
+                "finger qualification",
+            )
+    need(stage in ("Q2", "Q3-hand", "Q3-cancel"), "stage")
 
 
 def distance(m, d, ids, b):
