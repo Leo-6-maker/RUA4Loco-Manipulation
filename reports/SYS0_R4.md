@@ -129,7 +129,7 @@ Windows 项目内双击 `SYS0-R4/Replay.cmd`。选择 **1f422e42**，再对照 *
 
 ### 原始索引
 
-以独立树下 `outputs/SYS0-R4/` 为基准。表中短 ID 为唯一目录后缀。文件指纹见本地清单。原始资产与记录不入 Git。
+以独立树下 `outputs/SYS0-R4/` 为基准。表中短 ID 为唯一目录后缀。文件指纹见本地 SHA256SUMS，270 个文件已复验，独立配置副本和生成缓存另行核查。原始资产与记录不入 Git。
 
 |目录或编号|内容|
 |---|---|
@@ -172,4 +172,4 @@ MPLBACKEND=Agg uv run --locked --with matplotlib==3.10.8 python scripts/grasp_fi
 
 原预测程序对应 f6e5d08，后续几何工具只加了独立查询入口。复查已存结果可直接使用 `uv run --locked python scripts/run_grasp.py` 查看各阶段关闭原因。F、C、E、D、reach、pick、place 分别验证拒发返回码 2。没有自动串联反向请求。Windows 在项目根用 `.\.rua-studio\Scripts\python.exe -B SYS0-R4\review.py --test` 复核。
 
-最终行为版 c6ae5d2，`uv run --locked ruff check .`、`uv run --locked ruff format --check .`、`uv run --locked pytest -q` 均通过，227 个文件，**232 个测试**。无显示 MuJoCo 20000 步，模拟 40 s。mock 首次抓取失败后重试一次完成。E001 的 90 回合与重放都通过一致性核验，直接组 5/45、Harness 20/45。E002 10/10。旧 E003-R3 的 11 条原生重放中，10 条停止确认通过但世界保持失败，fa8d7a2a 确认失败。保留这些历史失败，不计入本轮原生成绩。
+最终行为版 c6ae5d2，`uv run --locked ruff check .`、`uv run --locked ruff format --check .`、`uv run --locked pytest -q` 均通过，227 个文件，**232 个测试**。报告与末尾空行整理后在 e24613d 再次检查，228 个文件格式通过，232 项测试再次通过。无显示 MuJoCo 20000 步，模拟 40 s。mock 首次抓取失败后重试一次完成。E001 的 90 回合与重放都通过一致性核验，直接组 5/45、Harness 20/45。E002 10/10。旧 E003-R3 的 11 条原生重放中，10 条停止确认通过但世界保持失败，fa8d7a2a 确认失败。保留这些历史失败，不计入本轮原生成绩。
