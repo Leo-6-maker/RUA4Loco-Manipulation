@@ -18,6 +18,7 @@ from rua.core.types import (
 from rua.core.types import FailureCode as F
 from rua.harness.checks import monitor, precondition, verify
 from rua.harness.evidence import execute_evidenced
+from rua.harness.finger import execute as execute_finger
 from rua.skills.registry import REGISTRY, Target
 
 RETRYABLE = {F.GRASP_FAILED, F.OBJECT_SLIPPED, F.TARGET_MOVED, F.BASE_MISALIGNED, F.EFFECT_MISSING}
@@ -26,6 +27,7 @@ EPS = 1e-9
 
 class Runtime:
     execute_evidenced = staticmethod(execute_evidenced)
+    execute_finger = staticmethod(execute_finger)
 
     def __init__(self, backend: Backend, config: HarnessConfig, *, skill_timeout_s: float = 0.5):
         self.skill_timeout_s = skill_timeout_s
