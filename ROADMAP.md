@@ -28,15 +28,16 @@ controller fixed when comparing these mechanisms. Preserve the original safety r
 
 ## Immediate decision
 
-Follow the [SYS0-R4 execution plan](docs/plans/SYS0_R4_NATIVE_GRASP.md) from a separate
-local worktree based on the verified R3 implementation. See the [R3 plan](docs/plans/SYS0_R3_CLOSED_LOOP_REACH.md)
-and [source review](docs/research/SYS0_R3_SOURCE_REVIEW.md) for context. This branch contains planning documents only.
+Use the [SYS0-R5 execution plan](docs/plans/SYS0_R5_NATIVE_GRASP_FIRST.md) on a separate
+local worktree based on the verified R4 implementation. See the [R4 plan](docs/plans/SYS0_R4_NATIVE_GRASP.md)
+for earlier qualification requirements. This branch publishes instructions only.
 
-1. Verify the actual reference bounds, startup repeatability and the first blocking condition.
-   Preserve the original controller and existing qualification rules.
-2. If needed, screen the running end-effector position weight offline. Evaluate at most one
-   candidate in an isolated simulator. Check the complete trajectory and finger geometry.
-3. Once eligible, run feedback reach and proceed directly to a stationary physical grasp,
-   lift and sustained hold. Score placement and retreat separately.
-4. Freeze the qualified provider for subsequent Harness comparisons. If blocked, finish the
-   independent offline checks and report the first failed gate. Defer base motion and new ablations.
+1. Verify exclusive arm command ownership and retained protection before testing the IK arm
+   with natural RL stance. Keep the original WBC route as a separate provider and limit its
+   new comparison to the terminal position weight.
+2. Qualify each provider independently. Prioritize measured feedback reach and a full
+   object-free rehearsal at the frozen station, including actual finger and wrist clearance.
+3. Advance the first qualified provider to contact, lift and continuous loaded hold.
+   Score release and retreat independently. Do not transfer qualification between providers.
+4. Preserve the original controller and evidence. Freeze the successful configuration before
+   subsequent reliability testing, active base motion and matched Harness comparisons.
