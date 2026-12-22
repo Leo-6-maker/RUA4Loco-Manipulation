@@ -76,4 +76,3 @@ int main(int argc,char** argv) {
     for(int i=1;i<=100;++i) sample(t+i*.01);
     for(auto offset:{0.,.01,.15}) sample(obs+offset);
 }
-
