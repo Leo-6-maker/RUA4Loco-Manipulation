@@ -310,5 +310,10 @@ if __name__ == "__main__":
 
     options = argparse.ArgumentParser()
     options.add_argument("--offset", action="store_true")
-    adjust = options.parse_args().offset
-    stations(fresh("inset" if adjust else "geometry"), 0.004 if adjust else 0.0)
+    options.add_argument("--retreat", action="store_true")
+    args = options.parse_args()
+    need(not (args.offset and args.retreat), "one face offset")
+    if args.retreat:
+        stations(fresh("retreat"), -0.004)
+    else:
+        stations(fresh("inset" if args.offset else "geometry"), 0.004 if args.offset else 0.0)

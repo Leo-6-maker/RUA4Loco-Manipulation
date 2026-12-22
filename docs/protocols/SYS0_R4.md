@@ -87,3 +87,10 @@ below the allowable shift of 20 - 11 cos(pitch) - 10 sin(pitch) - 2 mm across
 the pitch list, retaining at least 2 mm of lateral footprint. Keep every
 clearance, condition and joint threshold. The coupon bench does not certify
 eccentric grasping under load. No further station search.
+
+## Sign correction, no change to sites
+
+b972dc9a falsified the predicted sign. A +4 mm face shift moved the proximal
+wrist towards the cube, adding 4 mm of overlap instead of providing clearance.
+Keep it as the adverse sign. Complete the symmetric -4 mm contrast with the
+same magnitude, five stations, three starts, object, desk and all gates.
