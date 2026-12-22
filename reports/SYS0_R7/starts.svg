@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="430" viewBox="0 0 1000 430"><rect width="1000" height="430" fill="#fff"/><g font-family="Segoe UI,Microsoft YaHei,sans-serif" fill="#162540">
+<text x="29" y="38" font-size="23" text-anchor="start" font-weight="600" fill="#233144">十次启动的世界位置复位与固定工位投影</text>
+<text x="29" y="66" font-size="15" text-anchor="start" font-weight="400" fill="#4c5e78">左图为 45 个共享启动的两两比较，右图为同一批轨迹对五个固定工位的采样检查。所有工位均未获运动准入。</text>
+<text x="34" y="101" font-size="16" text-anchor="start" font-weight="600" fill="#173950">原复位门槛  ·  失败 16 / 45</text>
+<text x="510" y="101" font-size="16" text-anchor="start" font-weight="600" fill="#173950">工位号</text>
+<text x="782" y="101" font-size="16" text-anchor="start" font-weight="600" fill="#173950">投影重叠次数</text>
+<text x="50" y="157" font-size="13" text-anchor="middle" font-weight="400" fill="#4D6676">01</text>
+<text x="86" y="134" font-size="13" text-anchor="middle" font-weight="400" fill="#4D6676">01</text>
+<text x="535" y="157" font-size="13" text-anchor="middle" font-weight="400" fill="#4D6676">01</text>
+<text x="50" y="179" font-size="13" text-anchor="middle" font-weight="400" fill="#4D6676">02</text>
+<text x="118" y="134" font-size="13" text-anchor="middle" font-weight="400" fill="#4D6676">02</text>
+<text x="535" y="179" font-size="13" text-anchor="middle" font-weight="400" fill="#4D6676">02</text>
+<text x="50" y="201" font-size="13" text-anchor="middle" font-weight="400" fill="#4D6676">03</text>
+<text x="150" y="134" font-size="13" text-anchor="middle" font-weight="400" fill="#4D6676">03</text>
+<text x="535" y="201" font-size="13" text-anchor="middle" font-weight="400" fill="#4D6676">03</text>
+<text x="50" y="223" font-size="13" text-anchor="middle" font-weight="400" fill="#4D6676">04</text>
+<text x="182" y="134" font-size="13" text-anchor="middle" font-weight="400" fill="#4D6676">04</text>
+<text x="535" y="223" font-size="13" text-anchor="middle" font-weight="400" fill="#4D6676">04</text>
+<text x="50" y="245" font-size="13" text-anchor="middle" font-weight="400" fill="#4D6676">05</text>
+<text x="214" y="134" font-size="13" text-anchor="middle" font-weight="400" fill="#4D6676">05</text>
+<text x="535" y="245" font-size="13" text-anchor="middle" font-weight="400" fill="#4D6676">05</text>
+<text x="50" y="267" font-size="13" text-anchor="middle" font-weight="400" fill="#4D6676">06</text>
+<text x="246" y="134" font-size="13" text-anchor="middle" font-weight="400" fill="#4D6676">06</text>
+<text x="535" y="267" font-size="13" text-anchor="middle" font-weight="400" fill="#4D6676">06</text>
+<text x="50" y="289" font-size="13" text-anchor="middle" font-weight="400" fill="#4D6676">07</text>
+<text x="278" y="134" font-size="13" text-anchor="middle" font-weight="400" fill="#4D6676">07</text>
+<text x="535" y="289" font-size="13" text-anchor="middle" font-weight="400" fill="#4D6676">07</text>
+<text x="50" y="311" font-size="13" text-anchor="middle" font-weight="400" fill="#4D6676">08</text>
+<text x="310" y="134" font-size="13" text-anchor="middle" font-weight="400" fill="#4D6676">08</text>
+<text x="535" y="311" font-size="13" text-anchor="middle" font-weight="400" fill="#4D6676">08</text>
+<text x="50" y="333" font-size="13" text-anchor="middle" font-weight="400" fill="#4D6676">09</text>
+<text x="342" y="134" font-size="13" text-anchor="middle" font-weight="400" fill="#4D6676">09</text>
+<text x="535" y="333" font-size="13" text-anchor="middle" font-weight="400" fill="#4D6676">09</text>
+<text x="50" y="355" font-size="13" text-anchor="middle" font-weight="400" fill="#4D6676">10</text>
+<text x="374" y="134" font-size="13" text-anchor="middle" font-weight="400" fill="#4D6676">10</text>
+<text x="535" y="355" font-size="13" text-anchor="middle" font-weight="400" fill="#4D6676">10</text>
+<text x="570" y="134" font-size="13" text-anchor="middle" font-weight="400" fill="#4D6676">1</text>
+<text x="609" y="134" font-size="13" text-anchor="middle" font-weight="400" fill="#4D6676">2</text>
+<text x="648" y="134" font-size="13" text-anchor="middle" font-weight="400" fill="#4D6676">3</text>
+<text x="687" y="134" font-size="13" text-anchor="middle" font-weight="400" fill="#4D6676">4</text>
+<text x="726" y="134" font-size="13" text-anchor="middle" font-weight="400" fill="#4D6676">5</text>
+<rect x="72" y="164" width="29" height="19" rx="3" fill="#007D73"/>
+<rect x="72" y="186" width="29" height="19" rx="3" fill="#007D73"/>
+<rect x="72" y="208" width="29" height="19" rx="3" fill="#007D73"/>
+<rect x="72" y="230" width="29" height="19" rx="3" fill="#007D73"/>
+<rect x="72" y="252" width="29" height="19" rx="3" fill="#007D73"/>
+<rect x="72" y="274" width="29" height="19" rx="3" fill="#007D73"/>
+<rect x="72" y="296" width="29" height="19" rx="3" fill="#A84321"/>
+<rect x="72" y="318" width="29" height="19" rx="3" fill="#007D73"/>
+<rect x="72" y="340" width="29" height="19" rx="3" fill="#007D73"/>
+<rect x="104" y="186" width="29" height="19" rx="3" fill="#007D73"/>
+<rect x="104" y="208" width="29" height="19" rx="3" fill="#A84321"/>
+<rect x="104" y="230" width="29" height="19" rx="3" fill="#007D73"/>
+<rect x="104" y="252" width="29" height="19" rx="3" fill="#007D73"/>
+<rect x="104" y="274" width="29" height="19" rx="3" fill="#007D73"/>
+<rect x="104" y="296" width="29" height="19" rx="3" fill="#A84321"/>
+<rect x="104" y="318" width="29" height="19" rx="3" fill="#007D73"/>
+<rect x="104" y="340" width="29" height="19" rx="3" fill="#007D73"/>
+<rect x="136" y="208" width="29" height="19" rx="3" fill="#A84321"/>
+<rect x="136" y="230" width="29" height="19" rx="3" fill="#007D73"/>
+<rect x="136" y="252" width="29" height="19" rx="3" fill="#007D73"/>
+<rect x="136" y="274" width="29" height="19" rx="3" fill="#007D73"/>
+<rect x="136" y="296" width="29" height="19" rx="3" fill="#A84321"/>
+<rect x="136" y="318" width="29" height="19" rx="3" fill="#007D73"/>
+<rect x="136" y="340" width="29" height="19" rx="3" fill="#007D73"/>
+<rect x="168" y="230" width="29" height="19" rx="3" fill="#A84321"/>
+<rect x="168" y="252" width="29" height="19" rx="3" fill="#007D73"/>
+<rect x="168" y="274" width="29" height="19" rx="3" fill="#A84321"/>
+<rect x="168" y="296" width="29" height="19" rx="3" fill="#A84321"/>
+<rect x="168" y="318" width="29" height="19" rx="3" fill="#A84321"/>
+<rect x="168" y="340" width="29" height="19" rx="3" fill="#A84321"/>
+<rect x="200" y="252" width="29" height="19" rx="3" fill="#A84321"/>
+<rect x="200" y="274" width="29" height="19" rx="3" fill="#007D73"/>
+<rect x="200" y="296" width="29" height="19" rx="3" fill="#A84321"/>
+<rect x="200" y="318" width="29" height="19" rx="3" fill="#007D73"/>
+<rect x="200" y="340" width="29" height="19" rx="3" fill="#007D73"/>
+<rect x="232" y="274" width="29" height="19" rx="3" fill="#007D73"/>
+<rect x="232" y="296" width="29" height="19" rx="3" fill="#A84321"/>
+<rect x="232" y="318" width="29" height="19" rx="3" fill="#007D73"/>
+<rect x="232" y="340" width="29" height="19" rx="3" fill="#A84321"/>
+<rect x="264" y="296" width="29" height="19" rx="3" fill="#A84321"/>
+<rect x="264" y="318" width="29" height="19" rx="3" fill="#007D73"/>
+<rect x="264" y="340" width="29" height="19" rx="3" fill="#007D73"/>
+<rect x="296" y="318" width="29" height="19" rx="3" fill="#A84321"/>
+<rect x="296" y="340" width="29" height="19" rx="3" fill="#007D73"/>
+<rect x="328" y="340" width="29" height="19" rx="3" fill="#007D73"/>
+<rect x="554" y="142" width="34" height="19" rx="3" fill="#A84321"/>
+<rect x="593" y="142" width="34" height="19" rx="3" fill="#A84321"/>
+<rect x="632" y="142" width="34" height="19" rx="3" fill="#007D73"/>
+<rect x="671" y="142" width="34" height="19" rx="3" fill="#007D73"/>
+<rect x="710" y="142" width="34" height="19" rx="3" fill="#007D73"/>
+<rect x="554" y="164" width="34" height="19" rx="3" fill="#A84321"/>
+<rect x="593" y="164" width="34" height="19" rx="3" fill="#A84321"/>
+<rect x="632" y="164" width="34" height="19" rx="3" fill="#007D73"/>
+<rect x="671" y="164" width="34" height="19" rx="3" fill="#007D73"/>
+<rect x="710" y="164" width="34" height="19" rx="3" fill="#007D73"/>
+<rect x="554" y="186" width="34" height="19" rx="3" fill="#A84321"/>
+<rect x="593" y="186" width="34" height="19" rx="3" fill="#A84321"/>
+<rect x="632" y="186" width="34" height="19" rx="3" fill="#007D73"/>
+<rect x="671" y="186" width="34" height="19" rx="3" fill="#007D73"/>
+<rect x="710" y="186" width="34" height="19" rx="3" fill="#007D73"/>
+<rect x="554" y="208" width="34" height="19" rx="3" fill="#A84321"/>
+<rect x="593" y="208" width="34" height="19" rx="3" fill="#A84321"/>
+<rect x="632" y="208" width="34" height="19" rx="3" fill="#007D73"/>
+<rect x="671" y="208" width="34" height="19" rx="3" fill="#007D73"/>
+<rect x="710" y="208" width="34" height="19" rx="3" fill="#007D73"/>
+<rect x="554" y="230" width="34" height="19" rx="3" fill="#A84321"/>
+<rect x="593" y="230" width="34" height="19" rx="3" fill="#A84321"/>
+<rect x="632" y="230" width="34" height="19" rx="3" fill="#007D73"/>
+<rect x="671" y="230" width="34" height="19" rx="3" fill="#007D73"/>
+<rect x="710" y="230" width="34" height="19" rx="3" fill="#007D73"/>
+<rect x="554" y="252" width="34" height="19" rx="3" fill="#A84321"/>
+<rect x="593" y="252" width="34" height="19" rx="3" fill="#A84321"/>
+<rect x="632" y="252" width="34" height="19" rx="3" fill="#007D73"/>
+<rect x="671" y="252" width="34" height="19" rx="3" fill="#007D73"/>
+<rect x="710" y="252" width="34" height="19" rx="3" fill="#007D73"/>
+<rect x="554" y="274" width="34" height="19" rx="3" fill="#A84321"/>
+<rect x="593" y="274" width="34" height="19" rx="3" fill="#A84321"/>
+<rect x="632" y="274" width="34" height="19" rx="3" fill="#007D73"/>
+<rect x="671" y="274" width="34" height="19" rx="3" fill="#007D73"/>
+<rect x="710" y="274" width="34" height="19" rx="3" fill="#007D73"/>
+<rect x="554" y="296" width="34" height="19" rx="3" fill="#007D73"/>
+<rect x="593" y="296" width="34" height="19" rx="3" fill="#A84321"/>
+<rect x="632" y="296" width="34" height="19" rx="3" fill="#007D73"/>
+<rect x="671" y="296" width="34" height="19" rx="3" fill="#007D73"/>
+<rect x="710" y="296" width="34" height="19" rx="3" fill="#007D73"/>
+<rect x="554" y="318" width="34" height="19" rx="3" fill="#A84321"/>
+<rect x="593" y="318" width="34" height="19" rx="3" fill="#A84321"/>
+<rect x="632" y="318" width="34" height="19" rx="3" fill="#007D73"/>
+<rect x="671" y="318" width="34" height="19" rx="3" fill="#007D73"/>
+<rect x="710" y="318" width="34" height="19" rx="3" fill="#007D73"/>
+<rect x="554" y="340" width="34" height="19" rx="3" fill="#A84321"/>
+<rect x="593" y="340" width="34" height="19" rx="3" fill="#A84321"/>
+<rect x="632" y="340" width="34" height="19" rx="3" fill="#007D73"/>
+<rect x="671" y="340" width="34" height="19" rx="3" fill="#007D73"/>
+<rect x="710" y="340" width="34" height="19" rx="3" fill="#007D73"/>
+<text x="784" y="158" font-size="15" text-anchor="start" font-weight="400" fill="#4D6676">工位 1</text>
+<text x="938" y="158" font-size="16" text-anchor="end" font-weight="600" fill="#A84321">9 / 10</text>
+<text x="784" y="191" font-size="15" text-anchor="start" font-weight="400" fill="#4D6676">工位 2</text>
+<text x="938" y="191" font-size="16" text-anchor="end" font-weight="600" fill="#A84321">10 / 10</text>
+<text x="784" y="224" font-size="15" text-anchor="start" font-weight="400" fill="#4D6676">工位 3</text>
+<text x="938" y="224" font-size="16" text-anchor="end" font-weight="600" fill="#007D73">0 / 10</text>
+<text x="784" y="257" font-size="15" text-anchor="start" font-weight="400" fill="#4D6676">工位 4</text>
+<text x="938" y="257" font-size="16" text-anchor="end" font-weight="600" fill="#007D73">0 / 10</text>
+<text x="784" y="290" font-size="15" text-anchor="start" font-weight="400" fill="#4D6676">工位 5</text>
+<text x="938" y="290" font-size="16" text-anchor="end" font-weight="600" fill="#007D73">0 / 10</text>
+<text x="35" y="389" font-size="14" text-anchor="start" font-weight="400" fill="#4D6676">F0 编号   ·   同一对只画一次</text>
+<rect x="390" y="376" width="16" height="16" rx="3" fill="#A84321"/>
+<text x="416" y="389" font-size="14" text-anchor="start" font-weight="400" fill="#A84321">复位失败或投影重叠</text>
+<rect x="640" y="376" width="16" height="16" rx="3" fill="#007D73"/>
+<text x="666" y="389" font-size="14" text-anchor="start" font-weight="400" fill="#007D73">复位通过或采样点满足间距</text>
+<text x="35" y="414" font-size="14" text-anchor="start" font-weight="400" fill="#4D6676">F0-08 对工位 1 已核对临界点。空场轨迹缺少实际靠近、接触和持物，不能用作避碰成功率。</text>
+</g></svg>

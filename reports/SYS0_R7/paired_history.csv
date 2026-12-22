@@ -1,0 +1,7 @@
+pair,starts,order,condition,F,tcp_mm,eligible,B_info,B_episode,A_info,A_episode
+1,2,BA,nominal,PASS,6.900290175341737,True,PASS,PASS,PASS,PASS
+2,2,AB,nominal,FAIL,45.85720266766257,False,PASS,PASS,PASS,PASS
+3,2,AB,nominal,PASS,1.8654474653519197,True,PASS,PASS,PASS,PASS
+4,2,AB,stale,PASS,1.331716404283753,False,PASS,SAFETY_STOP,FAIL,FAIL
+5,0,,,,,,,,,
+6,0,,,,,,,,,

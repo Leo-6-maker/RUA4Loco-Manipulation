@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="430" viewBox="0 0 1000 430"><rect width="1000" height="430" fill="#fff"/><g font-family="Segoe UI,Microsoft YaHei,sans-serif" fill="#162540">
+<text x="29" y="38" font-size="23" text-anchor="start" font-weight="600" fill="#233144">两层退出状态不一致，R0-08 保留安全停止</text>
+<text x="29" y="66" font-size="15" text-anchor="start" font-weight="400" fill="#4c5e78">以 launch 记录中断的时刻为零点  ·  单位为毫秒  ·  两次都只有一条 HOLD，请求已确认，没有晚到采用</text>
+<line x1="242.0" x2="242.0" y1="113" y2="346" stroke="#d9e1ec" stroke-width="1"/>
+<text x="242.0" y="101" font-size="13" text-anchor="middle" font-weight="400" fill="#4D6676">+0</text>
+<line x1="366.0" x2="366.0" y1="113" y2="346" stroke="#d9e1ec" stroke-width="1"/>
+<text x="366.0" y="101" font-size="13" text-anchor="middle" font-weight="400" fill="#4D6676">+50</text>
+<line x1="490.0" x2="490.0" y1="113" y2="346" stroke="#d9e1ec" stroke-width="1"/>
+<text x="490.0" y="101" font-size="13" text-anchor="middle" font-weight="400" fill="#4D6676">+100</text>
+<line x1="614.0" x2="614.0" y1="113" y2="346" stroke="#d9e1ec" stroke-width="1"/>
+<text x="614.0" y="101" font-size="13" text-anchor="middle" font-weight="400" fill="#4D6676">+150</text>
+<line x1="738.0" x2="738.0" y1="113" y2="346" stroke="#d9e1ec" stroke-width="1"/>
+<text x="738.0" y="101" font-size="13" text-anchor="middle" font-weight="400" fill="#4D6676">+200</text>
+<line x1="862.0" x2="862.0" y1="113" y2="346" stroke="#d9e1ec" stroke-width="1"/>
+<text x="862.0" y="101" font-size="13" text-anchor="middle" font-weight="400" fill="#4D6676">+250</text>
+<text x="34" y="156" font-size="16" text-anchor="start" font-weight="600" fill="#173950">R0-06  3f327f96</text>
+<text x="34" y="177" font-size="14" text-anchor="start" font-weight="400" fill="#4D6676">轨迹节点</text>
+<text x="34" y="213" font-size="14" text-anchor="start" font-weight="400" fill="#4D6676">上层两个退出码均为 0</text>
+<line x1="247.58757781982422" x2="663.8952369689941" y1="151" y2="151" stroke="#007D73" stroke-width="4"/>
+<circle cx="247.58757781982422" cy="151" r="5" fill="#007D73" stroke="white" stroke-width="1"/>
+<circle cx="663.8952369689941" cy="151" r="5" fill="#007D73" stroke="white" stroke-width="1"/>
+<text x="672.8952369689941" y="156" font-size="14" text-anchor="start" font-weight="600" fill="#007D73">170.1  退出码 0</text>
+<text x="251.58757781982422" y="140" font-size="13" text-anchor="start" font-weight="400" fill="#4D6676">收到 SIGINT</text>
+<line x1="773.3648852866572" x2="773.519743927056" y1="206" y2="206" stroke="#155A9E" stroke-width="2"/>
+<circle cx="773.3648852866572" cy="206" r="5" fill="#155A9E" stroke="white" stroke-width="1"/>
+<circle cx="773.519743927056" cy="206" r="5" fill="#155A9E" stroke="white" stroke-width="1"/>
+<text x="34" y="273" font-size="16" text-anchor="start" font-weight="600" fill="#173950">R0-08  a995d665</text>
+<text x="34" y="294" font-size="14" text-anchor="start" font-weight="400" fill="#4D6676">轨迹节点</text>
+<text x="34" y="330" font-size="14" text-anchor="start" font-weight="400" fill="#4D6676">上层两个退出码均为 0</text>
+<line x1="250.18151473999023" x2="779.3440551757812" y1="268" y2="268" stroke="#A84321" stroke-width="4"/>
+<circle cx="250.18151473999023" cy="268" r="5" fill="#A84321" stroke="white" stroke-width="1"/>
+<circle cx="779.3440551757812" cy="268" r="5" fill="#A84321" stroke="white" stroke-width="1"/>
+<text x="788.3440551757812" y="273" font-size="14" text-anchor="start" font-weight="600" fill="#A84321">216.7  退出码 1</text>
+<text x="254.18151473999023" y="257" font-size="13" text-anchor="start" font-weight="400" fill="#4D6676">收到 SIGINT</text>
+<line x1="773.1897318925367" x2="932.8339559725391" y1="323" y2="323" stroke="#155A9E" stroke-width="2"/>
+<circle cx="773.1897318925367" cy="323" r="5" fill="#155A9E" stroke="white" stroke-width="1"/>
+<circle cx="932.8339559725391" cy="323" r="5" fill="#155A9E" stroke="white" stroke-width="1"/>
+<rect x="30" y="365" width="940" height="47" rx="3" fill="#FCF0EA"/>
+<text x="52" y="394" font-size="16" text-anchor="start" font-weight="600" fill="#A84321">R0-08 轨迹节点在 take_message 抛出异常。父进程返回 0，不能证明所有子节点正常结束。</text>
+</g></svg>

@@ -1,0 +1,21 @@
+slot,group,source,state,reason,claimed,attempted,native_starts,refusals,publications,scorable,skill_effect,next_step_allowed,sequence_complete,exit_clean,episode_success,interruptions,primary,pair,arm,condition,order
+X0-01,X0,NOT_STARTED,BLOCKED,"mandatory node exception on exit, no verified external repair",0,0,0,0,0,0,NA,NA,NA,NA,NA,0,NA,,,,
+X0-02,X0,NOT_STARTED,BLOCKED,"mandatory node exception on exit, no verified external repair",0,0,0,0,0,0,NA,NA,NA,NA,NA,0,NA,,,,
+Q0-01,Q0,NOT_STARTED,BLOCKED,"X0 blocked, no admitted step-wise online authority",0,0,0,0,0,0,NA,NA,NA,NA,NA,0,composite,,,,
+Q0-02,Q0,NOT_STARTED,BLOCKED,"X0 blocked, no admitted step-wise online authority",0,0,0,0,0,0,NA,NA,NA,NA,NA,0,composite,,,,
+V1-01,V1,NOT_STARTED,BLOCKED,no Q0 qualification or frozen confirmation build,0,0,0,0,0,0,NA,NA,NA,NA,NA,0,composite,,,,
+V1-02,V1,NOT_STARTED,BLOCKED,no Q0 qualification or frozen confirmation build,0,0,0,0,0,0,NA,NA,NA,NA,NA,0,composite,,,,
+V1-03,V1,NOT_STARTED,BLOCKED,no Q0 qualification or frozen confirmation build,0,0,0,0,0,0,NA,NA,NA,NA,NA,0,composite,,,,
+V1-04,V1,NOT_STARTED,BLOCKED,no Q0 qualification or frozen confirmation build,0,0,0,0,0,0,NA,NA,NA,NA,NA,0,composite,,,,
+V1-05,V1,NOT_STARTED,BLOCKED,no Q0 qualification or frozen confirmation build,0,0,0,0,0,0,NA,NA,NA,NA,NA,0,composite,,,,
+V1-06,V1,NOT_STARTED,BLOCKED,no Q0 qualification or frozen confirmation build,0,0,0,0,0,0,NA,NA,NA,NA,NA,0,composite,,,,
+R1-01,R1,NOT_STARTED,BLOCKED,no X0/Q0 or frozen confirmation build,0,0,0,0,0,0,NA,NA,NA,NA,NA,0,composite,1,B,nominal,BA
+R1-02,R1,NOT_STARTED,BLOCKED,no X0/Q0 or frozen confirmation build,0,0,0,0,0,0,NA,NA,NA,NA,NA,0,composite,1,A,nominal,BA
+R1-03,R1,NOT_STARTED,BLOCKED,no X0/Q0 or frozen confirmation build,0,0,0,0,0,0,NA,NA,NA,NA,NA,0,composite,2,A,nominal,AB
+R1-04,R1,NOT_STARTED,BLOCKED,no X0/Q0 or frozen confirmation build,0,0,0,0,0,0,NA,NA,NA,NA,NA,0,composite,2,B,nominal,AB
+R1-05,R1,NOT_STARTED,BLOCKED,no X0/Q0 or frozen confirmation build,0,0,0,0,0,0,NA,NA,NA,NA,NA,0,composite,3,A,stale,AB
+R1-06,R1,NOT_STARTED,BLOCKED,no X0/Q0 or frozen confirmation build,0,0,0,0,0,0,NA,NA,NA,NA,NA,0,composite,3,B,stale,AB
+R1-07,R1,NOT_STARTED,BLOCKED,no X0/Q0 or frozen confirmation build,0,0,0,0,0,0,NA,NA,NA,NA,NA,0,composite,4,B,stale,BA
+R1-08,R1,NOT_STARTED,BLOCKED,no X0/Q0 or frozen confirmation build,0,0,0,0,0,0,NA,NA,NA,NA,NA,0,composite,4,A,stale,BA
+W2-01,W2,NOT_STARTED,BLOCKED,"X0, old handoff jump, measured envelope, angular authority, world F and unmatched station",0,0,0,0,0,0,NA,NA,NA,NA,NA,0,NA,,,,
+W2-02,W2,NOT_STARTED,BLOCKED,"X0, old handoff jump, measured envelope, angular authority, world F and unmatched station",0,0,0,0,0,0,NA,NA,NA,NA,NA,0,NA,,,,

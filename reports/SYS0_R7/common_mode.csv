@@ -1,0 +1,6 @@
+kind,stationary_truth_mm,fabricated_samples,span_ms,S_false,T_false,terminal,native_publications
+SYNTHETIC_ONLY,81.048,0,0,False,False,WAIT,0
+SYNTHETIC_ONLY,81.048,1,0,True,False,WAIT,0
+SYNTHETIC_ONLY,81.048,100,198,True,False,WAIT,0
+SYNTHETIC_ONLY,81.048,101,200,True,True,LOST,0
+SYNTHETIC_ONLY,81.048,120,238,True,True,LOST,0
