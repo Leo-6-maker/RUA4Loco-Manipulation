@@ -1,0 +1,12 @@
+slot,result,reason
+cold1,NOT_RUN,no readiness correction or new evidence
+cold2,NOT_RUN,no readiness correction or new evidence
+cold3,NOT_RUN,no readiness correction or new evidence
+C+,NOT_RUN,F / measured envelope / orientation
+reach-pre,NOT_RUN,C+ / bounded active stop / scene
+reach1,NOT_RUN,C+ / bounded active stop / scene
+reach2,NOT_RUN,C+ / bounded active stop / scene
+reach3,NOT_RUN,C+ / bounded active stop / scene
+grasp,NOT_RUN,C/E/F / load and contact
+lift,NOT_RUN,C/E/F / load and contact
+hold,NOT_RUN,C/E/F / load and contact

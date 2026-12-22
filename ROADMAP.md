@@ -34,8 +34,11 @@ in [R1](reports/SYS0_R1.md). Descent before adoption fell, but descent immediate
 after adoption grew. The final error remains near 33 mm. One pair exceeded the
 pre-treatment position limit and each arm passed only one of three restart comparisons.
 Keep A as the default, the controller and R3 mailbox frozen, and RR paused.
-Close the HOME study. Next, reconstruct the selected early upward prediction offline
-from fixed inputs and attribute its objective terms. C and F remain unqualified.
+[SYS0-R3](reports/SYS0_R3.md) exercised feedback reach offline and evaluated the installed
+OCS2 objective at two recorded snapshots. Continuous first points exceeded 10 mm in all
+three A confirmations. The planner rewrites the first point and violates the envelope at
+50 ms. C and F remain unqualified. Preserve the current entry policy and keep the skill
+unregistered. Any single-factor cost intervention requires separate authorization.
 Do not advance to loaded grasp, placement, ten cold starts or H0–H2 trials until the
 [qualification requirements](docs/protocols/NATIVE_SYS0.md) hold. Directed motion needs
 separate G evidence. The future-aware handoff study remains at design stage.
