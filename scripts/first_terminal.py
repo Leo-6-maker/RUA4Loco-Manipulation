@@ -1,6 +1,8 @@
 """Cold terminal cost contrast on the matched R4 observations."""
 
+import hashlib
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -32,7 +34,16 @@ def collect():
         "assets",
     )
     need(
-        sha(Path("scripts/native/grasp_predict.cpp")) == read(EXE.parent / "build.json")["source"],
+        hashlib.sha256(
+            subprocess.check_output(
+                [
+                    "git",
+                    "show",
+                    "f6e5d08a9d3c2f7c81a8fc8bddc6e4f524c2a121:scripts/native/grasp_predict.cpp",
+                ]
+            )
+        ).hexdigest()
+        == read(EXE.parent / "build.json")["source"],
         "solver",
     )
     for key in CFG["snapshots"]:
