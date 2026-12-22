@@ -1,6 +1,8 @@
 # 当前状态
 
-> **唯一执行入口 · SYS0-R6 v2**　[冻结 WBC 上的 Harness 长程计划](plans/SYS0_R6_NATIVE_CLOSED_LOOP.md) · [协议](protocols/SYS0_R6_VALIDATION.md) · [任务队列](plans/SYS0_R6_QUEUE.json) · [验收案例](plans/SYS0_R6_CASES.json)。本版撤销旧 R6 的 IK 接管和底层开发任务。复用已有合法技能，先交付能力登记、监测、验证、有限恢复与上报。抓取按能力准入。原生受阻时仍能提交真实历史轨迹的核验与拒绝证据。旧队列和旧检查点禁止续跑。本分支只发布计划，尚无 R6 v2 运行结果。
+> **当前交办 · SYS0-R8**　[长程计划](plans/SYS0_R8_VERIFIED_HANDOFF.md) · [验证协议](protocols/SYS0_R8_VALIDATION.md) · [机读队列](plans/SYS0_R8_QUEUE.json) · [验收案例](plans/SYS0_R8_CASES.json)。本分支只发布计划，R8 尚未执行。读取交办的完整计划提交，从本机 R7 研究提交新建工作树，不运行旧计划队列。
+
+据 R7 本地摘要，三次历史启动的九个双指动作满足原合同，闭合的额外持续窗受自动再开截断。原生新启动为零。必需 ROS 节点的退出与外部派发权需分开核验。冻结 WBC 及技能内部逻辑，在已有合法接口上控制后继调用。不得将历史验证当作原生在线交接。R6/R7 本地研究代码和原始证据不在本计划提交中。
 
 ## 以下为远端已发布的历史基线
 

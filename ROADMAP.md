@@ -28,19 +28,17 @@ controller fixed when comparing these mechanisms. Preserve the original safety r
 
 ## Immediate decision
 
-Follow [SYS0-R6 v2](docs/plans/SYS0_R6_NATIVE_CLOSED_LOOP.md), its
-[protocol](docs/protocols/SYS0_R6_VALIDATION.md), [queue](docs/plans/SYS0_R6_QUEUE.json)
-and [acceptance cases](docs/plans/SYS0_R6_CASES.json). The revision supersedes the
-entire earlier R6 queue. This branch publishes plans only.
+Follow [SYS0-R8](docs/plans/SYS0_R8_VERIFIED_HANDOFF.md), its
+[protocol](docs/protocols/SYS0_R8_VALIDATION.md), [queue](docs/plans/SYS0_R8_QUEUE.json)
+and [offline acceptance cases](docs/plans/SYS0_R8_CASES.json). This branch publishes a plan.
+R7 code and evidence remain local. Previous queues and checkpoints are historical only.
 
-1. Keep the existing authorized WBC stack and skill implementation fixed. Inventory
-   callable capabilities and adapt their public interfaces. Leave controller changes,
-   IK takeover, simulation timing changes and low-level tuning out of scope.
-2. Develop P3C and P4 against these capabilities now. Bind execution evidence to each
-   request, validate physical outcomes over time and escalate unsupported requests.
-3. Reuse the strongest qualified native task. Compare original reports and added
-   verification on identical traces. Test one bounded re-observation against zero
-   recovery with all verification and overall budgets held constant.
-4. Preserve original E003/E004 decisions. A blocked grasp limits the available task,
-   while observation, rejection, replay and lower-level task studies can proceed.
-   Keep physical success, information recovery and better reporting separate.
+1. Keep existing WBC stance, gripper drive and skill internals frozen. Identify who issues
+   the next command. Distinguish supported single actions from an atomic composite skill.
+2. Reproduce shutdown behavior in isolation. Check required leaf process exits separately
+   from the launcher, skill outcome and physical effect. Preserve all historical stops.
+3. Verify that the Harness can withhold or issue a specific authorized external operation.
+   Run non-actuating contract tests even when the native lifecycle is blocked.
+4. Gate native confirmation on clean shutdown qualification and an authorized boundary.
+   Report actual dispatch, independent physical outcome, missing evidence and total cost.
+   Keep reach, active base motion, grasping, controller work and IK takeover closed.

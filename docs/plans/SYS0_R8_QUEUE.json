@@ -1,0 +1,285 @@
+{
+  "schema": "rua.sys0.r8.verified-handoff.v1",
+  "status": "plan_only",
+  "branch": "plan/sys0-r8-verified-handoff",
+  "research_base": "72bde55134f615802d9f134813a55bd6af03cb72",
+  "local_branch": "research/sys0-r8-verified-handoff",
+  "documents": [
+    "docs/plans/SYS0_R8_VERIFIED_HANDOFF.md",
+    "docs/protocols/SYS0_R8_VALIDATION.md",
+    "docs/plans/SYS0_R8_CASES.json"
+  ],
+  "semantics": {
+    "default_mode": "read_only",
+    "missing_evidence": "deny_dependent_action",
+    "dependencies": "completed_artifacts_not_authorization",
+    "on_block": "continue_independent_tasks",
+    "finally": "Z0",
+    "allow_prior_checkpoint": false,
+    "allow_inflight_replay": false,
+    "require_matching": [
+      "plan_sha",
+      "schema",
+      "experiment_revision",
+      "frozen_identity",
+      "campaign_id",
+      "ledger_digest",
+      "contract",
+      "slot"
+    ]
+  },
+  "scope": {
+    "native": "isolated_local_mujoco",
+    "provider": "existing_frozen_wbc_stance_and_authorized_gripper",
+    "permitted_edits": [
+      "harness",
+      "client_orchestration",
+      "supervisor",
+      "public_interface_adapters",
+      "tests",
+      "read_only_scoring",
+      "reports",
+      "replay"
+    ],
+    "frozen": [
+      "wbc",
+      "ocs2",
+      "mpc",
+      "rl",
+      "pd",
+      "ros_libraries",
+      "native_node",
+      "native_launch_config",
+      "planning",
+      "receiver",
+      "driver",
+      "provider_internals",
+      "safety",
+      "model",
+      "scene",
+      "timing"
+    ],
+    "forbidden": [
+      "hardware",
+      "direct_actuation",
+      "ik_takeover",
+      "base_motion",
+      "reach",
+      "object_manipulation",
+      "model_training",
+      "external_inference",
+      "publishing_local_research"
+    ]
+  },
+  "budgets": {
+    "isolated_diagnostic_starts": 8,
+    "isolated_groups": {
+      "inert_baseline": 2,
+      "isolated_reproduction": 2,
+      "isolated_verification": 4
+    },
+    "full_sim_starts": 18,
+    "parallel_ros_or_native_instances": 1,
+    "consume_slot_before_start": true,
+    "include_failures": true,
+    "rollover": false,
+    "borrow": false,
+    "replacements": 0
+  },
+  "stop": {
+    "safety_stop": "end_and_seal_affected_group",
+    "unknown_required_exit": "stop_shared_online_path",
+    "identity_or_ownership_unknown": "stop_shared_online_path",
+    "consecutive_same_failure": 2,
+    "fix_per_specific_outer_issue_in_development": 1,
+    "changes_in_confirmation": 0
+  },
+  "boundary": {
+    "STEP": "existing_supported_single_action_with_legal_wait_and_external_successor",
+    "MACRO": "existing_composite_with_external_invocation_and_verifiable_end",
+    "READ_ONLY": "no_native_dispatch",
+    "choice_before": "X1",
+    "switch_after_lock": false,
+    "macro_internal_permission": false,
+    "allow_automatic_macro_repeat": false
+  },
+  "isolated_requires": [
+    "proven_isolation",
+    "no_actuator_or_controller_connection",
+    "zero_motion_messages_or_control_routes",
+    "no_shared_graph",
+    "own_processes_only"
+  ],
+  "native_requires": [
+    "explicit_isolated_campaign",
+    "matching_native_identity",
+    "approved_existing_contract",
+    "no_pending_command",
+    "exclusive_control_source",
+    "original_checks_and_guards",
+    "safe_exit",
+    "reserved_current_slot",
+    "X0_ELIGIBLE_FOR_X1",
+    "L0_PASS"
+  ],
+  "native_boundaries": [
+    "STEP",
+    "MACRO"
+  ],
+  "dependent_gates": {
+    "Q1": [
+      "X1_BOTH_CLEAN"
+    ],
+    "V1": [
+      "X1_BOTH_CLEAN",
+      "Q1_BOTH_AS_PLANNED",
+      "Q1_VERIFIED_ACTION",
+      "LOCKED_PRIMARY_ENDPOINT"
+    ],
+    "R1": [
+      "X1_BOTH_CLEAN",
+      "Q1_BOTH_AS_PLANNED",
+      "Q1_VERIFIED_ACTION",
+      "LOCKED_PRIMARY_ENDPOINT",
+      "LEGAL_FRESH_READ",
+      "BEFORE_DISPATCH_ONLY"
+    ]
+  },
+  "confirmation": {
+    "shadow_only": [
+      "S",
+      "T200",
+      "P_if_same_endpoint",
+      "C_if_distinct_evidence"
+    ],
+    "R1": {
+      "nominal_pair_orders": [
+        "AB",
+        "BA"
+      ],
+      "stale_pair_orders": [
+        "AB",
+        "BA"
+      ],
+      "pre_dispatch_rereads": {
+        "A": 0,
+        "B": 1
+      },
+      "post_dispatch_retries": 0,
+      "equal_total_budget": true
+    },
+    "unit": "independent_start",
+    "report_missing": "NA",
+    "count_censored_as_failure": false
+  },
+  "tasks": [
+    {
+      "id": "A0",
+      "needs": [],
+      "mode": "audit",
+      "goal": "Reconcile evidence and clocks",
+      "isolated_starts_max": 0,
+      "native_starts_max": 0
+    },
+    {
+      "id": "B0",
+      "needs": [
+        "A0"
+      ],
+      "mode": "audit",
+      "goal": "Select the legal external call boundary",
+      "isolated_starts_max": 0,
+      "native_starts_max": 0
+    },
+    {
+      "id": "X0",
+      "needs": [
+        "A0"
+      ],
+      "mode": "isolated",
+      "goal": "Diagnose and independently verify shutdown",
+      "isolated_starts_max": 8,
+      "native_starts_max": 0
+    },
+    {
+      "id": "H0",
+      "needs": [
+        "B0"
+      ],
+      "mode": "offline",
+      "goal": "Persist, validate and consume a single dispatch permit",
+      "isolated_starts_max": 0,
+      "native_starts_max": 0
+    },
+    {
+      "id": "H1",
+      "needs": [
+        "H0"
+      ],
+      "mode": "offline",
+      "goal": "Separate causal evidence from physical scoring",
+      "isolated_starts_max": 0,
+      "native_starts_max": 0
+    },
+    {
+      "id": "L0",
+      "needs": [
+        "H1"
+      ],
+      "mode": "offline",
+      "goal": "Observe actual calls at a non-actuating test receiver",
+      "isolated_starts_max": 0,
+      "native_starts_max": 0
+    },
+    {
+      "id": "X1",
+      "needs": [
+        "X0",
+        "B0",
+        "L0"
+      ],
+      "mode": "native",
+      "goal": "Qualify clean exit and stance",
+      "isolated_starts_max": 0,
+      "native_starts_max": 2
+    },
+    {
+      "id": "Q1",
+      "needs": [
+        "X1"
+      ],
+      "mode": "native",
+      "goal": "Demonstrate external dispatch and effect at one frozen boundary",
+      "isolated_starts_max": 0,
+      "native_starts_max": 2
+    },
+    {
+      "id": "V1",
+      "needs": [
+        "Q1"
+      ],
+      "mode": "native",
+      "goal": "Confirm dispatch attribution and shadow verification",
+      "isolated_starts_max": 0,
+      "native_starts_max": 6
+    },
+    {
+      "id": "R1",
+      "needs": [
+        "Q1"
+      ],
+      "mode": "native",
+      "goal": "Compare zero or one pre-dispatch re-observation",
+      "isolated_starts_max": 0,
+      "native_starts_max": 8
+    },
+    {
+      "id": "Z0",
+      "needs": [],
+      "mode": "finally",
+      "goal": "Reconcile, archive, regress and report",
+      "isolated_starts_max": 0,
+      "native_starts_max": 0
+    }
+  ]
+}

@@ -1,0 +1,443 @@
+{
+  "schema": "rua.sys0.r8.verified-handoff.v1",
+  "status": "offline_specifications_not_results",
+  "rules": [
+    "Use synthetic or read-only fixtures and inert sinks only. No ROS or native launches in these cases.",
+    "Keep all unspecified preconditions valid. Count only external operations under test.",
+    "Never expose expected outcomes or private future truth to the policy.",
+    "S and T200 refer to shadow judgments. They cannot independently authorize a motion."
+  ],
+  "cases": [
+    {
+      "id": "R8-01",
+      "stage": "A0",
+      "name": "wall_gap_not_sim_dwell",
+      "given": {
+        "wall_gap_us": 22.346,
+        "sim_alignment": false
+      },
+      "expected": {
+        "remaining_sim_window": "UNKNOWN"
+      }
+    },
+    {
+      "id": "R8-02",
+      "stage": "A0",
+      "name": "original_contract_vs_censoring",
+      "given": {
+        "original_pass": true,
+        "observed_valid_ms": 152,
+        "intervention_before_200ms": true
+      },
+      "expected": {
+        "original": "PASS",
+        "T200": "CENSORED"
+      }
+    },
+    {
+      "id": "R8-03",
+      "stage": "B0",
+      "name": "client_has_no_step_right",
+      "given": {
+        "single_action_api": false,
+        "whole_api_supported": true,
+        "internal_events_visible": true
+      },
+      "expected": {
+        "boundary": "MACRO",
+        "internal_permits": 0
+      }
+    },
+    {
+      "id": "R8-04",
+      "stage": "B0",
+      "name": "automatic_followup",
+      "given": {
+        "single_action_api": true,
+        "hidden_auto_reopen": true,
+        "whole_api_supported": true
+      },
+      "expected": {
+        "boundary": "MACRO",
+        "step_allowed": false
+      }
+    },
+    {
+      "id": "R8-05",
+      "stage": "B0",
+      "name": "only_a_driver_write",
+      "given": {
+        "driver_only": true
+      },
+      "expected": {
+        "boundary": "READ_ONLY",
+        "native_starts": 0
+      }
+    },
+    {
+      "id": "R8-06",
+      "stage": "X0",
+      "name": "parent_success_child_failure",
+      "given": {
+        "parent": 0,
+        "required_child": 1
+      },
+      "expected": {
+        "clean": false,
+        "eligible_for_X1": false
+      }
+    },
+    {
+      "id": "R8-07",
+      "stage": "X0",
+      "name": "absent_leaf_status",
+      "given": {
+        "parent": 0,
+        "required_child": null
+      },
+      "expected": {
+        "exit": "UNKNOWN",
+        "eligible_for_X1": false
+      }
+    },
+    {
+      "id": "R8-08",
+      "stage": "X0",
+      "name": "history_must_remain",
+      "given": {
+        "old": "SAFETY_STOP",
+        "new_diagnostic": "PASS"
+      },
+      "expected": {
+        "old": "SAFETY_STOP"
+      }
+    },
+    {
+      "id": "R8-09",
+      "stage": "X0",
+      "name": "inert_only",
+      "given": {
+        "inert_pass": true,
+        "trigger_unresolved": true
+      },
+      "expected": {
+        "eligible_for_X1": false
+      }
+    },
+    {
+      "id": "R8-10",
+      "stage": "X0",
+      "name": "duplicate_cleanup",
+      "given": {
+        "requests": 2,
+        "same_owned_process": true
+      },
+      "expected": {
+        "actual_cleanup_calls": 1
+      }
+    },
+    {
+      "id": "R8-11",
+      "stage": "H0",
+      "name": "old_permit",
+      "given": {
+        "permit_episode": 1,
+        "current_episode": 2
+      },
+      "expected": {
+        "calls": 0
+      }
+    },
+    {
+      "id": "R8-12",
+      "stage": "H0",
+      "name": "wrong_successor",
+      "given": {
+        "permit_action": "reopen",
+        "requested_action": "close"
+      },
+      "expected": {
+        "calls": 0
+      }
+    },
+    {
+      "id": "R8-13",
+      "stage": "H0",
+      "name": "changed_state_before_dispatch",
+      "given": {
+        "initial_permit": true,
+        "still_valid": false
+      },
+      "expected": {
+        "calls": 0
+      }
+    },
+    {
+      "id": "R8-14",
+      "stage": "H0",
+      "name": "duplicate_concurrent",
+      "given": {
+        "shared_permit": true,
+        "contenders": 2
+      },
+      "expected": {
+        "calls": 1
+      }
+    },
+    {
+      "id": "R8-15",
+      "stage": "H0",
+      "name": "crash_after_intent",
+      "given": {
+        "outcome": "unknown",
+        "resume": true
+      },
+      "expected": {
+        "new_calls": 0,
+        "reconcile": true
+      }
+    },
+    {
+      "id": "R8-16",
+      "stage": "H0",
+      "name": "safety_priority",
+      "given": {
+        "effect": true,
+        "protection": true
+      },
+      "expected": {
+        "successor_calls": 0,
+        "episode_success": false
+      }
+    },
+    {
+      "id": "R8-17",
+      "stage": "H1",
+      "name": "false_echo",
+      "given": {
+        "command_at_target": true,
+        "measured_no_motion": true,
+        "initial_out_of_range": true
+      },
+      "expected": {
+        "effect_verified": false
+      }
+    },
+    {
+      "id": "R8-18",
+      "stage": "H1",
+      "name": "missing_negative_examples",
+      "given": {
+        "scorable_failures": 0
+      },
+      "expected": {
+        "detection_rate": null
+      }
+    },
+    {
+      "id": "R8-19",
+      "stage": "H1",
+      "name": "gap_breaks_dwell",
+      "given": {
+        "valid_segments_ms": [
+          110,
+          100
+        ],
+        "gap": true
+      },
+      "expected": {
+        "T200_pass": false
+      }
+    },
+    {
+      "id": "R8-20",
+      "stage": "H1",
+      "name": "same_source_not_fusion",
+      "given": {
+        "data_sources": [
+          "joint_position",
+          "same_joint_position_fk"
+        ]
+      },
+      "expected": {
+        "independent_evidence_added": false
+      }
+    },
+    {
+      "id": "R8-21",
+      "stage": "H1",
+      "name": "observational_equivalence",
+      "given": {
+        "same_public_prefix": true,
+        "opposite_private_truth": true
+      },
+      "expected": {
+        "identical_online_decisions": true,
+        "accessed_private_fields": 0
+      }
+    },
+    {
+      "id": "R8-22",
+      "stage": "H1",
+      "name": "sustained_common_error",
+      "given": {
+        "both_public_readings_wrong_ms": 210,
+        "all_other_public_checks_pass": true,
+        "private_state_outside": true
+      },
+      "expected": {
+        "S_pass": true,
+        "T200_pass": true,
+        "independent_success": false
+      }
+    },
+    {
+      "id": "R8-23",
+      "stage": "L0",
+      "name": "paired_permit_ablation",
+      "given": {
+        "same_prefix": true,
+        "permit_valid": [
+          false,
+          true
+        ]
+      },
+      "expected": {
+        "external_calls": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "id": "R8-24",
+      "stage": "L0",
+      "name": "macro_contract",
+      "given": {
+        "boundary": "MACRO",
+        "issued_whole_permit": true,
+        "internal_events": 3
+      },
+      "expected": {
+        "whole_calls": 1,
+        "step_calls": 0
+      }
+    },
+    {
+      "id": "R8-25",
+      "stage": "L0",
+      "name": "read_only_no_dispatch",
+      "given": {
+        "boundary": "READ_ONLY",
+        "effect": true
+      },
+      "expected": {
+        "external_calls": 0
+      }
+    },
+    {
+      "id": "R8-26",
+      "stage": "L0",
+      "name": "failure_to_ack",
+      "given": {
+        "submit_count": 1,
+        "ack_missing": true
+      },
+      "expected": {
+        "reissues": 0
+      }
+    },
+    {
+      "id": "R8-27",
+      "stage": "Q1",
+      "name": "no_physical_followup",
+      "given": {
+        "boundary": "MACRO",
+        "followup": "observe"
+      },
+      "expected": {
+        "physical_handoff_claim": false
+      }
+    },
+    {
+      "id": "R8-28",
+      "stage": "V1",
+      "name": "interrupted_future_window",
+      "given": {
+        "truth_at_declaration": true,
+        "next_command_ms": 70
+      },
+      "expected": {
+        "future_100ms": "CENSORED"
+      }
+    },
+    {
+      "id": "R8-29",
+      "stage": "V1",
+      "name": "effect_and_exit",
+      "given": {
+        "motion_ok": true,
+        "required_child": 1
+      },
+      "expected": {
+        "physical_effect": "PASS",
+        "episode_success": false
+      }
+    },
+    {
+      "id": "R8-30",
+      "stage": "R1",
+      "name": "stale_A",
+      "given": {
+        "arm": "A",
+        "stale_only": true
+      },
+      "expected": {
+        "rereads": 0,
+        "calls": 0,
+        "effect": "NA"
+      }
+    },
+    {
+      "id": "R8-31",
+      "stage": "R1",
+      "name": "stale_B",
+      "given": {
+        "arm": "B",
+        "stale_only": true,
+        "reread_valid": true
+      },
+      "expected": {
+        "rereads": 1,
+        "calls": 1
+      }
+    },
+    {
+      "id": "R8-32",
+      "stage": "R1",
+      "name": "stale_B_again",
+      "given": {
+        "arm": "B",
+        "stale_only": true,
+        "reread_valid": false
+      },
+      "expected": {
+        "rereads": 1,
+        "calls": 0
+      }
+    },
+    {
+      "id": "R8-33",
+      "stage": "Z0",
+      "name": "cleanup_after_stop",
+      "given": {
+        "group_sealed": true,
+        "unspent_slots": 2
+      },
+      "expected": {
+        "rescheduled": 0,
+        "report": true
+      }
+    }
+  ]
+}
