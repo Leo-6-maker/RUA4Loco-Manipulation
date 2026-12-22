@@ -117,6 +117,13 @@ def scalar_cases(api):
             )
 
 
+def enabled_ee(message):
+    require(
+        len(message) == 3 and len(message[1]) == 7 and message[2] == 1, "inactive or incomplete EE"
+    )
+    return message[0], message[1]
+
+
 def metrics(scene, slot, api):
     directory = R6 / "slots" / slot
     root = R6 / "runs" / read(directory / "native.json")["run"]
@@ -147,7 +154,8 @@ def metrics(scene, slot, api):
     cache = {
         k: (t, v) for t, k, v in raw if t <= pre and k in ("policy_window", "ee", "obs", "policy")
     }
-    te, (ct, ee) = cache["ee"]
+    te, message = cache["ee"]
+    ct, ee = enabled_ee(message)
     tp, policy = cache["policy_window"]
     require(
         ee == doc["M"] and policy == record["reference_window"] and ct == doc["epoch"], "alignment"
@@ -186,6 +194,7 @@ def metrics(scene, slot, api):
         ee_s=te,
         ee_controller_s=ct,
         obs_controller_s=cache["obs"][1][0],
+        preview_minus_observation_ms=1000 * (ct - cache["obs"][1][0]),
         ref_origin_s=doc["controller_origin"],
         ref_window_changed_s=tp,
         latest_policy_s=cache["policy"][0],
