@@ -170,4 +170,6 @@ def parse(d, kind):
 
 
 if __name__ == "__main__":
-    collect()
+    import sys
+
+    collect(ROOT / "predict-build" / sys.argv[1] / "node")

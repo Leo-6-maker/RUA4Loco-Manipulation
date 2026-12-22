@@ -59,13 +59,15 @@ int main(int argc,char** argv) {
     for(size_t i=0;i<p.timeTrajectory_.size();++i)
         node("KNOT",p.timeTrajectory_[i],p.stateTrajectory_[i],p.inputTrajectory_.at(i));
     auto sample=[&](double at) {
-        if(at<p.timeTrajectory_.front()-1e-10 || at>p.timeTrajectory_.back()+1e-10)
+        if(at<p.timeTrajectory_.front() || at>p.timeTrajectory_.back())
             throw std::runtime_error("outside policy");
         vector_t x=LinearInterpolation::interpolate(at,p.timeTrajectory_,p.stateTrajectory_);
         vector_t u=LinearInterpolation::interpolate(at,p.timeTrajectory_,p.inputTrajectory_);
         node("GRID",at,x,u);
     };
-    for(int i=0;i<=100;++i) sample(t+i*.01);
+    if(std::abs(p.timeTrajectory_.front()-t)>2e-9) return 6;
+    sample(p.timeTrajectory_.front());
+    for(int i=1;i<=100;++i) sample(t+i*.01);
     for(auto offset:{0.,.01,.15}) sample(obs+offset);
 }
 

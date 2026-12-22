@@ -32,3 +32,8 @@ Freeze eligibility before any prediction.
 
 The station and force protocols are frozen separately before their runs. No change
 of performance criteria or actuation rights is implicit in a new offline diagnostic.
+
+Acquisition correction after the first exporter exit. Keep the initial recorded
+knot (source +1 ns), then exact common queries from +10 ms to +1 s. Reject any
+out-of-window lookup. No change to optimizer, factors or eligibility. Preserve
+all first pass inputs and costs for cross-checking.
