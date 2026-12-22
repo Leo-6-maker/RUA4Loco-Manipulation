@@ -199,7 +199,8 @@ def audit(out):
                 selected=len(rows0),
                 updates=info["updates"],
                 median_age=np.median([v["age_ms"] for v in rows0]),
-                policy_p95_us=info["policy_us"][2],
+                policy_p95_us=info["policy_us"][1],
+                policy_p99_us=info["policy_us"][2],
                 status="PASS H0 / BLOCKED C",
             )
         )

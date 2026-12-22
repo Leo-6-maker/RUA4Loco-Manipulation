@@ -119,3 +119,14 @@ def test_historical_budget():
     assert cases["same_plus"]["old"] and not cases["same_minus"]["old"]
     assert not cases["ideal"]["old"] and cases["ideal"]["draft_geometry"]
     assert not any(v["online"] for v in cases.values())
+
+
+def test_closed_online_slots():
+    import sys
+
+    sys.path.insert(0, str(Path("scripts").resolve()))
+    from run_grasp import STAGES, status
+
+    assert all(status(s)[0] == "BLOCKED" for s in STAGES)
+    with pytest.raises(KeyError):
+        status("track")

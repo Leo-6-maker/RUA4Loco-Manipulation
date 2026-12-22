@@ -158,19 +158,40 @@ def pilot(execute=False):
             write_json(SLOT / "exit.json", dict(clean=True))
 
 
-if __name__ == "__main__":
+STAGES = {
+    "F": "Exploratory 2x failed motion admission. A pairs 1/3.",
+    "C": "Continuous path beyond 10 mm. F and angular limits missing.",
+    "E": "No C. Reverse path and B safety excursion unresolved.",
+    "D": "Pilot closed. Detached test cannot qualify native fingers.",
+    "reach": "A-F incomplete. No certified angular limits or route budget.",
+    "pick": "No native feedback confirmations or loaded stop.",
+    "place": "No supported lift and controlled return.",
+}
+
+
+def status(stage):
+    if stage == "pilot":
+        if SLOT.exists() or list((ROOT / "runs").glob("*")):
+            return "CLOSED", "pilot slot consumed"
+        return "CHECK", "one offline-selected H0 under exclusive simulation lock"
+    return "BLOCKED", STAGES[stage]
+
+
+def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument(
-        "stage",
-        choices=["pilot", "F", "C", "E", "D", "reach", "pick", "place"],
-        default="pilot",
-        nargs="?",
-    )
+    parser.add_argument("stage", choices=["all", "pilot", *STAGES], default="all", nargs="?")
     parser.add_argument("--execute", action="store_true")
     args = parser.parse_args()
-    if args.stage == "pilot":
-        pilot(args.execute)
-    else:
-        print("BLOCKED", args.stage, "No certified first point and attitude or qualified cohort")
+    if args.stage == "all" and args.execute:
+        parser.error("No automatic chaining")
+    for stage in ["pilot", *STAGES] if args.stage == "all" else [args.stage]:
+        state, reason = status(stage)
+        print(stage, state, reason)
         if args.execute:
-            raise SystemExit(2)
+            if state != "CHECK" or stage != "pilot":
+                raise SystemExit(2)
+            pilot(True)
+
+
+if __name__ == "__main__":
+    main()
