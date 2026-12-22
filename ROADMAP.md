@@ -28,12 +28,21 @@ controller fixed when comparing these mechanisms. Preserve the original safety r
 
 ## Immediate decision
 
+[SYS0-R6 v2](reports/SYS0_R6_WBC.md) uses the existing frozen WBC service as the only
+online motion provider. The previous IK queue is retired. Across 22 isolated starts
+the harness rejected four invalid reach requests before dispatch. Nine unloaded finger
+events settled. Ten held-out runs delivered a fresh stance observation. The reread
+group closed after an exit error, leaving no qualified stale pair. Check provider
+reference continuity, cold-start geometry and clean shutdown before admitting motion.
+Active cancellation, table work and load handling remain blocked.
+[Admission](docs/protocols/SYS0_R6_WBC.md) · [Confirmation](docs/protocols/SYS0_R6_CONFIRM.md) · [Studio](docs/STUDIO.md)
+
+## Earlier experiments
+
 [SYS0-R5](reports/SYS0_R5.md) demonstrated exclusive arm handoff under native
 RL stance in isolated MuJoCo. B v2 passed Q0. All three endpoint pairs were
 within tolerance, but one control interval spanned 22 ms of simulated time
-against the 20 ms limit. Close this cohort. Test pacing separately before
-requalifying. Resolve HOME joint clearance and sweep the complete boot before
-a desk is introduced. The terminal-only A candidate failed offline. No Q2
+against the 20 ms limit. This cohort is closed. Its timing and HOME clearance issues remain recorded. The terminal-only A candidate failed offline. No Q2
 motion, station reach, dry run or grasp was admitted.
 [Replay](docs/STUDIO.md) · [Admission](docs/protocols/SYS0_R5.md)
 

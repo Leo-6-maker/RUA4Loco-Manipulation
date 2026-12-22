@@ -1,5 +1,11 @@
 # RUA Studio
 
+## SYS0-R6 v2 冻结 WBC 和执行证据
+
+双击 Windows 项目内 SYS0-R6-WBC/Replay.cmd。此入口只读取 c02 和两条旧记录，未改日常启动器。选 9b4a5c2a 对照「请求站立观测」「触达发前拒绝」「闭合 · 到位」「再次张开 · 到位」。回放 7c0e8805 查看无重读成功，01f68d17 查看旧引用发前拒绝，a995d665 查看重读和退出前最后状态。关闭进程时报错见 wbc.log，画面无法呈现退出后的异常。对比 9bb8476d 和 0efe13fb 查看冷启动的空间差别。世界标记是参考点。24 条均经 Windows 离屏核验。
+
+[中文报告](../reports/SYS0_R6_WBC.md) · [逐槽状态](../reports/SYS0_R6_WBC/trials.csv) · [配对](../reports/SYS0_R6_WBC/pairs.csv)
+
 ## SYS0-R5 排他接管和冷启动
 
 双击 Windows 项目内 SYS0-R5/Replay.cmd。98fedf7c 为 B v2 Q0，bc033325 为首次支撑失败。冷启动按 820eb7e7、ef3c9e06、b47b159f 查看。选「B 首次采用」「保持检查」「HOLD 锁存」，在 ef3c9e06 比较「最大控制间隔前」「最大控制间隔后」。桌面风险只标记历史空载轨迹的离线几何投影。已核验 Windows 离屏解码与渲染，日常入口未动。

@@ -1,6 +1,8 @@
 # 当前状态
 
-**当前主线为原生 Go2-X5 Sys0，冻结控制器。E005-R1 仅作辅助，暂停 E003-R4 RR 专项。** [路线图](../ROADMAP.md) · [架构](ARCHITECTURE.md) · [复现步骤](START_HERE.md) · [CI](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/actions/workflows/ci.yml)
+**当前主线是在原生 Go2-X5 冻结 WBC 上验证 Execution Harness，停用旧 R6 队列。E005-R1 仅作辅助，暂停 E003-R4 RR 专项。** [路线图](../ROADMAP.md) · [架构](ARCHITECTURE.md) · [复现步骤](START_HERE.md) · [CI](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/actions/workflows/ci.yml)
+
+- **[SYS0-R6 v2 冻结 WBC 与 Harness](../reports/SYS0_R6_WBC.md)** c02 已结束，实际启动 22 次。空载双指 9/9 到位，站立信息 F0 10/10。四次触达请求均超出 10 mm，零轨迹发送。R0 取得信息 7/8，整轮成功 6/8，最后一次重读后退出报错，按原生结果封组。无有效过期对，未执行带桌、运动取消和抓取。冷启动位置离散与退出异常待维护者核查。[准入](protocols/SYS0_R6_WBC.md) · [冻结](protocols/SYS0_R6_CONFIRM.md) · [回放](STUDIO.md)
 
 - **[SYS0-R5 原生独占接管](../reports/SYS0_R5.md)** B 完成 5 次空载启动。v1 支撑失败，v2 Q0 通过。三对冷启动位置差均合格，Q1b 控制间隔 22 ms 超过 20 ms，Q1 失败，未进 Q2。工位 1 在假设桌面下有起身冲突。A 终端位置项仅改善末端，未放行。未执行触达、空走或抓取。[五条回放](STUDIO.md)
 
