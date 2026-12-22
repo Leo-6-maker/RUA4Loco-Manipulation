@@ -1,5 +1,11 @@
 # RUA Studio
 
+## SYS0-R4 单因素验证
+
+Windows 项目内双击 SYS0-R4/Replay.cmd。选 1f422e42（2×）和 d05d4d47（1×）。依次定位「t0 切入 WBC」「t1 首次采用」「稳定快照」「首点越界（离线预检）」。预检标记没有对应运动命令。另含 f7371d60、0d261cfb。正式 batch 无 Live。四条均为原生空载状态，已在 Windows 离屏逐帧解码和核验事件。日常入口未替换。
+
+[中文结果](../reports/SYS0_R4.md) · [事件与时钟偏差](../reports/SYS0_R4/replay.csv)
+
 ## SYS0-R3 触达预检回看
 
 在 Windows 项目内双击 SYS0-R3/Replay.cmd。选择 d05d4d47，依次定位「t0 切入 WBC」「t1 首次采用」「前视上移峰值（预测）」「稳定快照」「首点越界（离线预检）」。对照 3c3759f1。所有八条均为 R2 原生空载历史，未下发新提案。画面不推进物理，日常入口保持原样。[分层证据](../reports/SYS0_R3.md) · [事件及时间偏斜](../reports/SYS0_R3/replay.csv)
