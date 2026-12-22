@@ -80,16 +80,42 @@ def reconcile():
         )
 
 
+def verify_replay(archive, win):
+    meta = read(archive)
+    index = archive.parent / "index.json"
+    need(sha(index) == meta["index"], "replay index")
+    bank = read(index)
+    measured = {}
+    for row in win.read_text().splitlines():
+        if row.startswith("verified "):
+            _, key, n, _ = row.split(maxsplit=3)
+            need(key not in measured, "duplicate replay id")
+            measured[key] = int(n)
+    expected = {e["run"] for e in log() if e["kind"] == "finish" and e["run"]}
+    expected.update(p.name for p in HISTORY)
+    need(set(measured) == set(bank) == expected and len(bank) == meta["runs"], "Windows runs")
+    for key, item in bank.items():
+        frames = archive.parents[2] / "review" / key / "frames.jsonl"
+        need(item["file"] == key and sha(frames) == item["frames"], key)
+        need(sha(archive.parent / (key + ".json")) == item["events"], "event digest")
+        need(measured[key] == len(frames.read_bytes().splitlines()), "Windows frame count")
+    need(sum(measured.values()) == meta["frames"], "replay census")
+    return dict(runs=meta["runs"], frames=meta["frames"], index=meta["index"])
+
+
 def seal(folder, win):
     s = state()
     need(s["gates"].get("Z0") is None and not s["pending"] and not revision()["git_dirty"], "state")
     summary = reconcile()
-    out = run_dir(ROOT, "seal")
     archive = sorted(Path("outputs/SYS0/archive").glob("*/proof.json"))[-1]
     artifacts = proof(folder) + [archive, archive.parent / "index.json", win]
     regression = sorted((ROOT / "regression").glob("*/regression.log"))[-1]
     need("COMPLETE" in regression.read_text(), "regression")
-    need(win.read_text().count("verified ") == read(archive)["runs"], "windows verification")
+    summary["replay"] = verify_replay(archive, win)
+    need({x["slot"] for x in summary["runs"]} == set(s["allocated"]), "all starts")
+    need(all(x["cleanup"] or x["slot"] == "W0-01" for x in summary["runs"]), "cleanup")
+    need(not (ROOT / "SHA256SUMS.txt").exists(), "already sealed")
+    out = run_dir(ROOT, "seal")
     write_json(
         out / "integrity.json",
         dict(summary, artifacts={str(f): sha(f) for f in [*artifacts, regression]}),
@@ -100,7 +126,7 @@ def seal(folder, win):
             proof(folder),
             stage="V0",
             status="LIMITED",
-            reason="explicit observations unavailable, hands and query evidence separate",
+            reason="no explicit provider completion for queries, hands and query evidence separate",
             folder=str(folder.relative_to(ROOT)),
         )
         record(
