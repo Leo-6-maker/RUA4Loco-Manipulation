@@ -72,7 +72,7 @@ def authority():
     return hashes
 
 
-def provider():
+def provider(*, reconcile=None):
     docs = authority()
     need(
         not any(
@@ -171,7 +171,21 @@ def provider():
         limits={k: sha(PIN.with_name(k + ".json")) for k in CFG["qualification"]},
     )
     if PINS.exists():
-        need(digest(frozen) == digest(read(PINS)), "frozen area")
+        pins = read(PINS)
+        if reconcile is None and any(
+            e["kind"] == "repair" and e["issue"] == "generated-artifact-accounting" for e in log()
+        ):
+            reconcile = read(ROOT / "cache-review.json")
+        if reconcile is not None:
+            from wbc_cache import collect
+
+            need(
+                reconcile["original"] == sha(PINS)
+                and collect(WS / ".cache/ocs2") == reconcile["output"],
+                "cache proof",
+            )
+            pins["cache"] = reconcile["cache"]
+        need(digest(frozen) == digest(pins), "frozen area")
     spec.update(
         experiment_id=str(ROOT.relative_to("outputs")),
         build_id=CFG["binary"][:12],

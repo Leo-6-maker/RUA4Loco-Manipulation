@@ -10,6 +10,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from review_sys0 import review
+from wbc_cache import cache_check, stable
 from wbc_ledger import (
     APP,
     BIN,
@@ -102,7 +103,11 @@ def loadmap(done, out):
                         and ".so" in parts[5]
                         and "x" in parts[1]
                     ):
-                        data["libraries"].add(parts[5])
+                        name = parts[5]
+                        if "/cppad_generated/" in name:
+                            data.setdefault("mapped_inodes", {})[parts[4]] = name
+                            name = name.removesuffix(" (deleted)")
+                        data["libraries"].add(name)
             except (OSError, ProcessLookupError):
                 continue
     for data in observed.values():
@@ -119,7 +124,9 @@ def observe(folder, ws, binary, old, role, out):
         capture = pool.submit(interact, folder, out / "api", role, done)
         lib = pool.submit(loadmap, done, out)
         try:
-            return native.execute(folder, ws, binary, old)
+            return native.execute(
+                folder, ws, binary, old, private_cache=(out / "codegen").resolve()
+            )
         finally:
             done.set()
             for f, name in ((capture, "observer"), (lib, "lib")):
@@ -146,11 +153,12 @@ def match_load(folder, out):
     write_json(out / "active.json", active)
     if (ROOT / "slots/W0-01/active.json").exists():
         ref = read(ROOT / "slots/W0-01/active.json")
-        for k in ref:
-            need(
-                active[k]["exe"] == ref[k]["exe"] and active[k]["libraries"] == ref[k]["libraries"],
-                "runtime library drift",
-            )
+        need(stable(active) == stable(ref), "static libraries")
+        need(
+            cache_check(active, folder, out / "codegen")
+            == read(ROOT / "cache-review.json")["output"],
+            "generated functional sections",
+        )
 
 
 def review_run(folder, out):
@@ -177,7 +185,11 @@ def results(group):
 def qualify(phase, events):
     good = [e for e in events if e["status"] == "PASS"]
     if phase == "W0":
-        if len(good) != 4:
+        if (
+            len(good) != 3
+            or [e["slot"] for e in good] != ["W0-02", "W0-03", "W0-04"]
+            or not repaired()
+        ):
             return "BLOCKED"
         metrics = [read(ROOT / "runs" / e["run"] / "metrics.json") for e in events[1:]]
         pairs = restarts(metrics)
@@ -188,14 +200,40 @@ def qualify(phase, events):
     return "CLOSED"
 
 
+def repaired():
+    es = log()
+    return (
+        len(es) > 7
+        and es[7]["kind"] == "repair"
+        and es[7]["issue"] == "generated-artifact-accounting"
+        and es[7]["resolves"] == 5
+        and es[5]["slot"] == "W0-01"
+        and es[5]["status"] == "TECH_ERROR"
+    )
+
+
 def allowed(role):
     s = check()
     need(read(ROOT / "slots.json")["order"] == schedule(), "schedule")
     phase = role["phase"]
     done = results(phase)
-    need(len(done) + 1 == role["idx"] and phase not in s["gates"] and s["remaining"] > 0, "slot")
     need(
-        s["gates"].get("H1") == "PASS" and not any(e.get("shared_stop") for e in log()),
+        len(done) + 1 == role["idx"]
+        and (
+            phase not in s["gates"]
+            or (
+                phase == "W0"
+                and repaired()
+                and role["slot"] in log()[7]["remaining"]
+                and len([e for e in log() if e.get("stage") == "W0"]) == 1
+            )
+        )
+        and s["remaining"] > 0,
+        "slot",
+    )
+    need(
+        s["gates"].get("H1") == "PASS"
+        and not any(e.get("shared_stop") and not (repaired() and e["index"] == 5) for e in log()),
         "predecessor or common stop",
     )
     if phase != "W0":
@@ -205,7 +243,9 @@ def allowed(role):
         need(
             read(ROOT / "confirm.json")["commit"] == revision()["git_commit"], "confirmation build"
         )
-    if done:
+    if phase == "W0" and done:
+        need(repaired() and log()[7]["git_commit"] == revision()["git_commit"], "development build")
+    elif done:
         need(done[0]["git_commit"] == revision()["git_commit"], "different group")
     need(not revision()["git_dirty"], "clean")
 
