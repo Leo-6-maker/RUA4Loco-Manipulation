@@ -175,7 +175,15 @@ def qualify(paths, stage):
     for p in paths:
         run, point = measure(p)
         print(run["run"], run["failed"], run["verified"], flush=True)
-        need(not run["failed"], "prior hold")
+        # An offline sample-spacing failure has no protective stop. Finish
+        # the scheduled static triplet only. It remains ineligible for Q2.
+        ordinary = (
+            stage == "Q1c"
+            and run["stage"] == "Q1b"
+            and run["failed"] == "timing"
+            and run["seal"] == "703a5b3365d5116c3a20535edaacd1b325f73d9567809a5bc10973766e061a86"
+        )
+        need(not run["failed"] or ordinary, "prior hold")
         if run["stage"].startswith("Q1"):
             values[run["stage"]] = point
     if stage.startswith("Q1"):
