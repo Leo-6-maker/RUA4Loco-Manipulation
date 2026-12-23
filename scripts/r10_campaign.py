@@ -9,8 +9,18 @@ from contextlib import contextmanager
 from pathlib import Path
 
 from r7_common import R6, WS, digest, git, read, require, sha
-from r7_exit import ownership
-from r8_campaign import FROZEN, index, save
+from r10_read import BASE, archive
+
+index, save = archive.index, archive.save
+FROZEN = (
+    "scripts/native",
+    "scripts/run_sys0.py",
+    "scripts/run_wbc_harness.py",
+    "scripts/r7_physics.py",
+    "configs/experiments/SYS0.json",
+    "scripts/run_e003.py",
+    "scripts/wbc_prefix.py",
+)
 
 ROOT = Path("outputs/SYS0-R10/e01")
 AUTH = ROOT / "authority"
@@ -18,7 +28,7 @@ SRC = ROOT / "source"
 OLD = Path("../rua-sys0-r9/outputs/SYS0-R9/m01")
 PLANNER = WS / "install/lib/python3.12/site-packages/go2_x5_planning"
 PLAN = "aaed02f82de8736fbe4917cc30770004e4a38692"
-BASE = "9e4f4462b1e1753ca11a14af4f9f4ba39f8c194b"
+
 HIST = "be742f62e744b9322dbd1a6c2b86a86af83b10f7"
 GLOBAL = "c2b245cb6da251833cfc9cf9813f4e01e9da2d85"
 REPORT = "dbf222b41cb666bff4dd5412b864d023aec69399"
@@ -171,6 +181,8 @@ def stage(slot):
         )
         account = {}
         if slot.startswith("client-"):
+            from r7_exit import ownership
+
             account = ownership()
             require(not account["processes"], "other instance")
             require(

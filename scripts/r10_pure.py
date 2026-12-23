@@ -65,9 +65,9 @@ def load():
         exec(code, module.__dict__)
         values.update({k: vars(module)[k] for k in wanted})
         modules[key] = module
-    from wbc_prefix import installed
+    from r10_read import prefix
 
-    planner = installed(read(R6 / "provider.json"))
+    planner = prefix.installed(read(R6 / "provider.json"))
     require("rclpy" not in sys.modules, "offline only")
     return SimpleNamespace(**values, planner=planner)
 

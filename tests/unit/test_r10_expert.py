@@ -76,3 +76,21 @@ def test_fixture_packets_and_stage_clock(local, tmp_path):
     assert not clk.observe("CLOSE", 5703)["exhausted"]
     assert clk.observe("CLOSE", 8703)["exhausted"]
     assert not clk.observe("CLOSE", 8703)["forced_transition"]
+
+
+def test_reconstruct_one_real_prefix_without_dispatch(local):
+    from r10_campaign import R6
+    from r10_shadow import one
+
+    if not (R6 / "slots/W0-02").exists():
+        pytest.skip("requires sealed sibling worktree")
+    event = one(local, R6 / "slots/W0-02")
+    assert event["accepted"] is None and event["actual_after"] is None
+    assert event["original_gate"] == "REFERENCE_CONTINUOUS / CURRENT_GATE_FAIL"
+    default = event["projections"]["default"]
+    old = event["projections"]["legacy"]
+    assert old["bound"]["first_out_s"] == 0
+    assert default["bound"]["first_out_s"] == pytest.approx(0.05)
+    assert old["bound"]["first_jump_mm"] < 0.01
+    assert default["bound"]["first_jump_mm"] > 32
+    assert all(v["result"]["dispatch"] == "NONE" for v in (old, default))
