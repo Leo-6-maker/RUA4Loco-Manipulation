@@ -57,7 +57,7 @@ def inherited(ref, root, script):
     prefix = root / "staging-v2"
     require(
         sha(root / "seal.json") == APPOINTED
-        and read(root / "seal.json") == {k: v for k, v in index(ROOT).items() if k != "seal.json"},
+        and read(root / "seal.json") == {k: v for k, v in index(root).items() if k != "seal.json"},
         "r01",
     )
     validate(root, script)
