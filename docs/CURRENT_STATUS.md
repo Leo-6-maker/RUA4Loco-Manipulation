@@ -2,7 +2,7 @@
 
 **当前主线是在原生 Go2-X5 冻结 WBC 上验证 Execution Harness，停用旧 R6 队列。E005-R1 仅作辅助，暂停 E003-R4 RR 专项。** [路线图](../ROADMAP.md) · [架构](ARCHITECTURE.md) · [复现步骤](START_HERE.md) · [CI](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/actions/workflows/ci.yml)
 
-- **[SYS0-R13 仿真定步与宏派发](../reports/SYS0_R13.md)** 托管原轨迹类的两次隔离图分别独立实收 15、20 条 HOLD 目标。原生整机未获准入，记录端否决与放行 0/1。独立无执行器定步和本地参考协议已完成，整机暂停仍需保留看门狗及冻结控制历史。下一步先取得正式管理入口的同版本依据，再开展两次 X。详见[协议](protocols/SYS0_R13.md)与 [Studio](STUDIO.md)。
+- **[SYS0-R13 原生启动与交接](../reports/SYS0_R13.md)** 已按正式指定的托管入口运行 X1（7bf8a6e5）。第 616 周期读到键 1，比推算起立就绪早 18 周期。等待 RL 模式确认超时，未进入 WBC，停止 X2 与 Q。原生宏效果未知。独立无执行器定步通过，本地双参考在第 5703 步撤销。下一步核实起立完成回执及保留墙钟保护的暂停屏障。[协议](protocols/SYS0_R13.md) · [Studio](STUDIO.md)
 
 - **[SYS0-R12 首次参考交接](../reports/SYS0_R12.md)** 四条历史前缀均在首次超限前取得同戳双状态，未获接管期写入权。三次隔离双路实验共 1,654 次回调，零控制发布。L1 环境中断已封存。历史 HOLD 后 80/80 个单点目标匹配禁用 EE，当前退出诊断未覆盖该行为。整机 0/12，未执行宏对照或抓取。[协议](protocols/SYS0_R12.md) · [Windows 回放](STUDIO.md)
 
