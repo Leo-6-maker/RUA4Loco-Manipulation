@@ -81,14 +81,22 @@ class Graph(QWidget):
 
 
 class ExpertReview(QWidget):
-    def __init__(self, path, expected):
+    def __init__(
+        self,
+        path,
+        expected,
+        *,
+        campaign="SYS0-R10",
+        subtitle="Expert 与退出对照",
+        initial="E2 · 9b4a5c2a",
+    ):
         super().__init__()
         source = path.read_bytes()
         if hashlib.sha256(source).hexdigest() != expected:
-            raise ValueError("R10 evidence changed")
+            raise ValueError(f"{campaign} evidence changed")
         self.archive = json.loads(source)
         self.setObjectName("window")
-        self.setWindowTitle("RUA Studio   /   SYS0-R10   ·   只读对照")
+        self.setWindowTitle(f"RUA Studio   /   {campaign}   ·   只读对照")
         self.resize(1010, 735)
         box = QVBoxLayout(self)
         box.setContentsMargins(22, 18, 22, 18)
@@ -98,7 +106,7 @@ class ExpertReview(QWidget):
         box.addLayout(
             row(
                 label("RUA  Studio", "brand"),
-                label("SYS0-R10    /    Expert 与退出对照", "title"),
+                label(f"{campaign}    /    {subtitle}", "title"),
                 None,
                 self.pick,
             )
@@ -137,7 +145,7 @@ class ExpertReview(QWidget):
         self.tree.currentItemChanged.connect(self.select)
         self.slider.valueChanged.connect(self.show_index)
         self.pick.currentTextChanged.connect(self.load)
-        self.pick.setCurrentText("E2 · 9b4a5c2a")
+        self.pick.setCurrentText(initial)
         self.load(self.pick.currentText())
 
     def load(self, key):
