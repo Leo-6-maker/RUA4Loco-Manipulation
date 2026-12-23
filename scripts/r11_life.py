@@ -73,9 +73,9 @@ def prove_interval(out, acct, trace, spin):
     """Bound a missed profiler event using the sole possible normal loop exit.
 
     Never impute a handler timestamp. This is a read-only explanation for the
-    sealed B-active capture and cannot grant online permission.
+    sealed B captures and cannot grant online permission.
     """
-    require(out.name == "B-active" and sha(SRC / "receiver_lifecycle.py") == LIFE, "unregistered")
+    require(out.name in ARMS[1:] and sha(SRC / "receiver_lifecycle.py") == LIFE, "unregistered")
     log = (out / "logs/latest/launch.log").read_text()
     require(
         log.count("sending signal 'SIGINT'") == 1
@@ -248,12 +248,13 @@ def run(slot):
         for earlier in ARMS[: ARMS.index(slot)]:
             folder = ROOT / earlier
             freeze = read(folder / "reservation.json")["commit"]
-            if earlier in ("A-active", "B-active"):
+            if earlier in ("A-active", "B-active", "B-drain"):
                 require(
                     freeze
                     == {
                         "A-active": "1b4c40373b1a679bbf3f974110bb6cbfc2b76ab0",
                         "B-active": "f74710973b128e860bfa2ca7ec4ca95b55c88228",
+                        "B-drain": "639bc97eea9238a717ade6c754e24fd04f8edaa1",
                     }[earlier]
                     and not git(
                         "diff",
