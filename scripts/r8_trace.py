@@ -37,9 +37,29 @@ def decode(folder):
     advance = fn(base, "iter_next", c.c_int, ptr)
     index = fn(ctf, "ctf_get_iter", ptr, ptr)(it)
     counts, topics, received, pubs = Counter(), {}, Counter(), []
+    rmw, sub, wire, takes, by_msg = {}, {}, Counter(), Counter(), Counter()
+    unresolved = []
     while ev := read(it):
         event = name(ev).decode()
         counts[event] += 1
+        fields = scope(ev, 5)
+
+        def get(k, fields=fields, ev=ev):
+            v = field(ev, fields, k)
+            require(v, k)
+            return integer(v)
+
+        if event == "ros2:rcl_subscription_init":
+            sub[get(b"rmw_subscription_handle")] = string(field(ev, fields, b"topic_name")).decode()
+        if event == "ros2:rmw_take":
+            takes[sub.get(get(b"rmw_subscription_handle"), "NON_RCL")] += 1
+        if event == "ros2:rmw_publish":
+            label = rmw.get(get(b"rmw_publisher_handle"), "NON_RCL")
+            wire[label] += 1
+            msg = get(b"message")
+            if msg in unresolved:
+                unresolved.remove(msg)
+                by_msg[label] += 1
         if event in ("ros2:rcl_publisher_init", "ros2:rcl_publish"):
             fields = scope(ev, 5)
             require(fields, "payload")
@@ -50,8 +70,11 @@ def decode(folder):
                 topic = field(ev, fields, b"topic_name")
                 require(topic, "topic")
                 topics[key] = string(topic).decode()
+                rmw[get(b"rmw_publisher_handle")] = topics[key]
                 pubs.append(topics[key])
             else:
+                if key not in topics:
+                    unresolved.append(get(b"message"))
                 received[topics.get(key, "UNKNOWN")] += 1
         require(advance(index) == 0, "truncated trace")
     fn(ctf, "ctf_iter_destroy", None, ptr)(it)
@@ -59,6 +82,11 @@ def decode(folder):
     return dict(
         counts=dict(counts),
         publishers=pubs,
+        rmw_publish=dict(wire),
+        rmw_take=dict(takes),
+        subscriptions=list(sub.values()),
+        unmatched_rcl_join_by_message=dict(by_msg),
+        remaining=len(unresolved),
         rcl_publishes=dict(received),
         discard_zero="Discarded events: 0" in (folder / "island.log").read_text(),
     )
