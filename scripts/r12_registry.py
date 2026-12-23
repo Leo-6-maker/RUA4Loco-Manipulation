@@ -56,7 +56,7 @@ def regression():
             "analyzer",
         )
         results.append(
-            dict(**result, original_failure=failure, source=sha(PREV / (slot + ".seal")))
+            dict(**result, original_failure=failure, source_seal=sha(PREV / (slot + ".seal")))
         )
     return results
 
