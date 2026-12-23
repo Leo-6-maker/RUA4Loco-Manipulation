@@ -182,6 +182,28 @@ def render(slot, target):
                 request=key,
                 marker="实测 · 读取键 " + key if code == 3 else "",
             )
+    if len(controls[controls[:, 7] == 1]):
+        active = controls[controls[:, 7] == 1][0]
+        put(
+            "RL control flag",
+            active[1],
+            "sim2.bin",
+            "MEASURED",
+            cycle=int(active[86]),
+            state="RL",
+            marker="实测 · 首个 RL 控制周期",
+        )
+    if np.any(sim[:, 2]):
+        first_forward = int(np.flatnonzero(sim[:, 2])[0])
+        put(
+            "first inference counter",
+            sim[first_forward, 0],
+            "sim.bin",
+            "MEASURED",
+            cycle=first_forward + 1,
+            state="RL",
+            marker="实测 · 首个推理计数",
+        )
     for t, k, v in ev:
         if k in (
             "mode",
@@ -200,7 +222,7 @@ def render(slot, target):
             if k == "abort_cause":
                 title = "实测 · 发前拒绝" if v == "stale state" else "实测 · 中断"
             if k == "hand_effect":
-                title = f"实测 · 动作 {int(v[4])} 供应方到位"
+                title = f"实测 · 动作 {int(v[4])} 指距到位"
             put(
                 k + " " + str(value)[:64],
                 t,
@@ -232,7 +254,13 @@ def render(slot, target):
     failures = [v for t, k, v in ev if k == "abort_cause"]
     reason = failures[0] if failures else verdict.get("error", "")
     brief = "站立、HOLD 与退出通过" if verdict["qualified"] else "未通过 · " + reason
-    if reason == "stale state":
+    if reason.startswith("Stale feedback"):
+        brief = (
+            "已进入 WBC。反馈过期触发中止，原生 HOLD 已确认。"
+            if "HOLD" in [v for _, k, v in ev if k == "mode"]
+            else "WBC 反馈过期。"
+        )
+    elif reason == "stale state":
         brief = "GetUp 已完成。发令前机械臂反馈超过 100 ms，未发布键 1。"
     elif name == "Q-D" and verdict["qualified"]:
         brief = "真实宏机会已撤销，原入口零调用，无手指指令。"
@@ -250,8 +278,14 @@ def render(slot, target):
             count=len(h),
             title=f"{grant['version']}  /  {name}  ·  {path.name[-8:]}",
             initial=markers.get(
-                "实测 · 动作 2 供应方到位",
-                markers.get("实测 · 发前拒绝", markers.get("实测 · 读取键 1", 615)),
+                "实测 · 动作 2 指距到位",
+                markers.get(
+                    "实测 · 发前拒绝",
+                    markers.get(
+                        "实测 · 中断",
+                        markers.get("实测 · DENY", markers.get("实测 · 读取键 1", 615)),
+                    ),
+                ),
             ),
             summary=brief + "   实测事件按邻近帧显示，推算仅作定位。",
             button="逐项记录",
@@ -307,13 +341,30 @@ def main(root):
             events.extend(ev)
             trials.append(r)
             v = read(slot / "verdict.json")
+            caller = runpath(slot) / "caller.jsonl"
+            decisions = lines(caller) if caller.exists() else []
+            received = lines(runpath(slot) / "receiver.jsonl")
             calls.append(
                 dict(
                     slot=name,
-                    opportunity=v.get("opportunity", 0),
-                    received_macro=v.get("actual_macro", 0),
+                    opportunity=sum(x["kind"] == "OPPORTUNITY" for x in decisions),
+                    decision="DENY"
+                    if any(x["kind"] == "DENY" for x in decisions)
+                    else "SUBMIT"
+                    if any(x["kind"] == "SUBMIT_INTENT" for x in decisions)
+                    else "NO_OPPORTUNITY",
+                    received_macro=sum(
+                        x["kind"] == "call"
+                        and x["method"] == "exercise"
+                        and x["stage"] == "fingers"
+                        for x in received
+                    ),
                     hand_requests=r["hand_requests"],
-                    effect="NA" if not name.startswith("Q") else v["qualified"],
+                    effect="NA"
+                    if not name.startswith("Q")
+                    else ("NO_MOTION" if name == "Q-D" else "OPEN_CLOSE_OPEN")
+                    if v["qualified"]
+                    else "UNQUALIFIED",
                 )
             )
         else:
