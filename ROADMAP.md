@@ -28,6 +28,16 @@ controller fixed when comparing these mechanisms. Preserve the original safety r
 
 ## Immediate decision
 
+[SYS0-R8](reports/SYS0_R8.md) verified one-use external permits at a recording-only
+receiver. The installed batch owns its internal open, close and reopen. Four isolated
+lifecycle diagnostics did not reproduce the historical subscription fault. X0 remains
+blocked, with no full simulations or native interventions. Request a supported,
+independently verified shutdown path before qualifying a whole-macro entry and
+pre-dispatch veto. Keep receipt uncertainty and common-source sensor errors explicit.
+[Protocol](docs/protocols/SYS0_R8.md) · [Boundary](reports/SYS0_R8/boundary.md) · [Incident](reports/SYS0_R8/exit_diagnosis.md)
+
+## Previous handoff evidence
+
 [SYS0-R7](reports/SYS0_R7.md) is closed for offline review. Three historical
 WBC-supported starts completed the original unloaded finger sequence. All three
 closes were cut short by the next command before the 200 ms research window.
