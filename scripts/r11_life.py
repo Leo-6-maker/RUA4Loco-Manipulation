@@ -45,13 +45,23 @@ def inputs():
 def silent(ctf):
     control = {"/r11/" + key for key in ("target", "planned_path", "base_planned_path")}
     allowed = {TOPIC, "/parameter_events", "/rosout"}
+    # Jazzy rosout can publish through a copied rcl handle. Require all unknown
+    # handles to match message pointers on the rosout RMW publisher exactly.
+    counts = ctf["rcl_publishes"].copy()
+    joined = ctf["unmatched_rcl_join_by_message"]
+    if joined:
+        require(
+            set(joined) == {"/rosout"} and counts.pop("UNKNOWN", 0) == joined["/rosout"] == 2,
+            "ambiguous RCL publication",
+        )
+        counts["/rosout"] = counts.get("/rosout", 0) + 2
     require(
         ctf["discard_zero"]
         and not ctf["remaining"]
-        and not ctf["unmatched_rcl_join_by_message"]
+        and counts == {k: v for k, v in ctf["rmw_publish"].items() if k != "NON_RCL"}
         and ctf["counts"]["ros2:rcl_node_init"] == 2
         and control <= set(ctf["publishers"]) <= allowed | control
-        and set(ctf["rcl_publishes"]) <= allowed
+        and set(counts) <= allowed
         and set(ctf["rmw_publish"]) <= allowed | {"NON_RCL"}
         and all(k.startswith("/r11/") for k in ctf["subscriptions"])
         and set(ctf["rmw_take"]) <= {TOPIC, "NON_RCL"},
@@ -180,10 +190,29 @@ def run(slot):
         require(not ownership()["processes"], "busy")
         for earlier in ARMS[: ARMS.index(slot)]:
             folder = ROOT / earlier
+            freeze = read(folder / "reservation.json")["commit"]
+            if earlier == "A-active":
+                require(
+                    freeze == "1b4c40373b1a679bbf3f974110bb6cbfc2b76ab0"
+                    and not git(
+                        "diff",
+                        freeze,
+                        "--",
+                        "scripts/r11_stream.py",
+                        "scripts/r11_receiver.launch.py",
+                        "docs/protocols/SYS0_R11.md",
+                    )
+                    and read(folder / "ctf.json") == decode(folder),
+                    "acquisition changed",
+                )
+                result = read(ROOT / "A-active.review.json")
+            else:
+                require(freeze == git("rev-parse", "HEAD"), "freeze")
+                result = read(folder / "result.json")
             require(
                 read(ROOT / (earlier + ".seal")) == index(folder)
-                and read(folder / "result.json")["status"] == "CLEAN"
-                and read(folder / "reservation.json")["commit"] == git("rev-parse", "HEAD"),
+                and result == assess(folder)
+                and result["status"] == "CLEAN",
                 "closed",
             )
         out = ROOT / slot

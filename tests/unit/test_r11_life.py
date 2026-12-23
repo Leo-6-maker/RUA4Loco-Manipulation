@@ -30,3 +30,14 @@ def test_output_proof(monkeypatch):
     ):
         with pytest.raises(ValueError):
             silent(ctf | bad)
+    logs = ctf | dict(
+        rcl_publishes={TOPIC: 300, "UNKNOWN": 2},
+        rmw_publish={TOPIC: 300, "/rosout": 2},
+        unmatched_rcl_join_by_message={"/rosout": 2},
+    )
+    silent(logs)
+    for target in ("/r11/target", "NON_RCL", "/r11/planned_path"):
+        with pytest.raises(ValueError):
+            silent(logs | dict(unmatched_rcl_join_by_message={target: 2}))
+    with pytest.raises(ValueError):
+        silent(logs | dict(rmw_publish={TOPIC: 300, "/rosout": 1}))
