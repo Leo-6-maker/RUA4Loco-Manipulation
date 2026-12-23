@@ -2,6 +2,8 @@
 
 **当前主线是在原生 Go2-X5 冻结 WBC 上验证 Execution Harness，停用旧 R6 队列。E005-R1 仅作辅助，暂停 E003-R4 RR 专项。** [路线图](../ROADMAP.md) · [架构](ARCHITECTURE.md) · [复现步骤](START_HERE.md) · [CI](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/actions/workflows/ci.yml)
 
+- **[SYS0-R13 仿真定步与宏派发](../reports/SYS0_R13.md)** 托管原轨迹类的两次隔离图分别独立实收 15、20 条 HOLD 目标。原生整机未获准入，记录端否决与放行 0/1。独立无执行器定步和本地参考协议已完成，整机暂停仍需保留看门狗及冻结控制历史。下一步先取得正式管理入口的同版本依据，再开展两次 X。详见[协议](protocols/SYS0_R13.md)与 [Studio](STUDIO.md)。
+
 - **[SYS0-R12 首次参考交接](../reports/SYS0_R12.md)** 四条历史前缀均在首次超限前取得同戳双状态，未获接管期写入权。三次隔离双路实验共 1,654 次回调，零控制发布。L1 环境中断已封存。历史 HOLD 后 80/80 个单点目标匹配禁用 EE，当前退出诊断未覆盖该行为。整机 0/12，未执行宏对照或抓取。[协议](protocols/SYS0_R12.md) · [Windows 回放](STUDIO.md)
 
 - **[SYS0-R11 接管与原节点退出](../reports/SYS0_R11.md)** 四条 WBC 记录首帧重合。首次实际应用臂命令时，TCP 已下落 10.68–12.59 mm，站立检查末的位置偏差为 32.49–32.84 mm。已复用原双参考保持和增量接续函数。四次原节点只收观测共 1,085 次回调，零控制发布。带 EE 的完整退出与 10 mm 运动准入仍未满足，整机启动 0。下一步优先核验完整退出合同和初始化双参考权限。[冻结协议](protocols/SYS0_R11.md) · [Windows 回放](STUDIO.md)

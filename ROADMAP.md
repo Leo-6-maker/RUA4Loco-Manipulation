@@ -28,6 +28,16 @@ controller fixed when comparing these mechanisms. Preserve the original safety r
 
 ## Immediate decision
 
+[SYS0-R13](reports/SYS0_R13.md) verified actual HOLD delivery in isolated ROS
+graphs and absolute stepping on a passive plant. Only a recording endpoint
+received the gated macro. Qualify the managed entry for the installed version
+before two independent native standing exits and the veto/allow trials.
+Separately, require unchanged wall watchdog coverage during a pause, then
+verify exclusive reference installation, cancellation and stop on that build.
+[Protocol](docs/protocols/SYS0_R13.md) · [Studio](docs/STUDIO.md)
+
+## Earlier startup qualification
+
 [SYS0-R12](reports/SYS0_R12.md) found paired states before the first measured
 limit crossing in all four recorded startups. Three isolated sessions exercised
 both subscriptions in WBC marker wait. The post-HOLD publication path is still
