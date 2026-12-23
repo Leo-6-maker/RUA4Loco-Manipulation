@@ -20,7 +20,7 @@ def work(snapshot):
     return start, clock(), result
 
 
-def produce(topics, done):
+def produce(topics, done, grant):
     isolated()
     import rclpy
     from std_msgs.msg import Float32MultiArray
@@ -36,6 +36,8 @@ def produce(topics, done):
             if clock() > limit:
                 raise RuntimeError("missing isolated subscriber")
             time.sleep(0.003)
+        if not grant.wait(4):
+            raise RuntimeError("not identified")
         i = 0
         while not done.is_set() and i < 500:
             i += 1
@@ -57,7 +59,8 @@ def test(pool, split, snap, expected):
     topics = {k: f"/r17/shadow{int(split)}/{k}" for k in ("ac", "bc")}
     ctx = get_context("spawn")
     stop = ctx.Event()
-    child = ctx.Process(target=produce, args=(topics, stop))
+    grant = ctx.Event()
+    child = ctx.Process(target=produce, args=(topics, stop, grant))
     sink = rclpy.create_node("shadow_reader")
     child.start()
     ack = []
@@ -81,6 +84,14 @@ def test(pool, split, snap, expected):
                         raise RuntimeError("no coverage")
                     rclpy.spin_once(sink, timeout_sec=0.002)
 
+            pump(
+                lambda: all(
+                    [q.node_name for q in sink.get_publishers_info_by_topic(t)] == ["fixture_only"]
+                    for t in topics.values()
+                )
+            )
+            writers(sink, topics, "fixture_only")
+            grant.set()
             pump(lambda: len(guard.rows) >= 12)
             guard.arm(writers(sink, topics, "fixture_only"))
             if split:
