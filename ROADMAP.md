@@ -28,6 +28,17 @@ controller fixed when comparing these mechanisms. Preserve the original safety r
 
 ## Immediate decision
 
+[SYS0-R10](reports/SYS0_R10.md) ran the pinned Expert numerical methods through 131
+synthetic decisions. Across four recorded WBC prefixes the old binding reduced the first
+interval to 0.0059 mm while the initial measured gap remained over 32 mm. All eight
+shadow proposals failed the unchanged 10 mm check. Two isolated measurement clients
+shut down cleanly. The installed planner can publish holds even before reference enable.
+Verify output isolation and same-provider teardown independently of initial reference
+alignment and consumption. Keep motion and loaded testing closed.
+[Offline verification](docs/protocols/SYS0_R10.md) · [Studio](docs/STUDIO.md)
+
+## Previous dispatch evidence
+
 [SYS0-R9](reports/SYS0_R9.md) recorded zero native macro calls. The original outer
 dispatch delivered one request to an isolated recorder with a valid permit and zero
 after revocation. A crash after intent left one request undelivered. Three measured

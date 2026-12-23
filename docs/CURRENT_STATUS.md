@@ -2,6 +2,8 @@
 
 **当前主线是在原生 Go2-X5 冻结 WBC 上验证 Execution Harness，停用旧 R6 队列。E005-R1 仅作辅助，暂停 E003-R4 RR 专项。** [路线图](../ROADMAP.md) · [架构](ARCHITECTURE.md) · [复现步骤](START_HERE.md) · [CI](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/actions/workflows/ci.yml)
 
+- **[SYS0-R10 本机复用 Expert 与生命周期](../reports/SYS0_R10.md)** e01 复算原任务 8/8、加移动 7/8。原数值函数完成 131 次合成决策。四条 WBC 真实前缀的 8 个影子提案均被 10 mm 门槛拒绝。两次真实只收 ROS 对照正常，原节点在禁用参考时仍可能发布目标。L1 阻塞，整机 0/12。下一步分别核对同版节点无控制输出的退出入口和 WBC 接管时已消费的参考原点。[复核](protocols/SYS0_R10.md) · [回放](STUDIO.md)
+
 - **[SYS0-R9 原生双指复合技能派发](../reports/SYS0_R9.md)** m01 已封组，原生调用 0 次，整机启动 0/12。原 mark 到独立记录端已验证撤销后 0 实收和放行后 1 实收，意图后中断可未送达。3 次活跃或已确认取消息的隔离诊断正常结束，尚无同版轨迹节点独立退出路径的资格证据。X1 阻塞 X2、Q0、P0。[执行索引](protocols/SYS0_R9.md) · [维护者复核](../reports/SYS0_R9/maintenance.md) · [事件回放](STUDIO.md)
 
 - **[SYS0-R8 后继派发权](../reports/SYS0_R8.md)** v01 完成隔离验证和清账。原生只支持整段空载宏，后继由原循环派发。4 次隔离 ROS 诊断未复现必需节点异常，X0 继续阻塞，完整仿真 0/18。无执行器三组许可对照实收均为 0 和 1。一个意图落盘后中断未送达，持续同源错误仍会误放行。[执行协议](protocols/SYS0_R8.md) · [接口确认](../reports/SYS0_R8/boundary.md) · [退出复现](../reports/SYS0_R8/exit_diagnosis.md) · [回放](STUDIO.md)
