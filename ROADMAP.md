@@ -28,6 +28,14 @@ controller fixed when comparing these mechanisms. Preserve the original safety r
 
 ## Immediate decision
 
+[SYS0-R17B](reports/SYS0_R17B.md) confirmed a stale JSON can arm while
+disabled and reach the private solver on re-enable. Require the original
+owner to reject old generations and confirm drain before reconsidering
+native dispatch. Keep the native queue closed. Independent preview
+and worker-exit checks cover private fixtures only.
+
+## Earlier R17 decision
+
 [SYS0-R17](reports/SYS0_R17.md) measured native protection in two cold starts.
 One passed, the other stopped on stale feedback during synchronous preview.
 The installed MPC carried an initial and renewed reference in isolation.
