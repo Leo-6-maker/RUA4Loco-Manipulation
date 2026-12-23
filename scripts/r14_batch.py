@@ -13,11 +13,23 @@ from r7_exit import ownership
 from r10_campaign import FROZEN, index
 from r10_read import definitions
 from r13_registry import BIN, frozen_installation
-from r14_audit import ARCHIVE, BASE, BRANCH, OLD, OUT, PIN, PLAN, PREVIOUS, PROBE, build_identity
+from r14_audit import (
+    ARCHIVE,
+    BASE,
+    BRANCH,
+    OLD,
+    PIN,
+    PLAN,
+    PREVIOUS,
+    PROBE,
+    build_identity,
+)
+from r14_audit import OUT as FIRST
 from r14_score import qualify
 
 from rua.studio.feed import own
 
+OUT = FIRST.parent / "c02"
 SLOTS = ("D0", "X1", "X2", "Q-D", "Q-A")
 PROTOCOL = Path("docs/protocols/SYS0_R14.md")
 LOCK = OUT / "registration.json"
@@ -49,11 +61,24 @@ def preflight():
         and not git("-C", str(OLD), "status", "--porcelain"),
         "previous checkout",
     )
-    audit = read(OUT / "audit/identity.json")
+    require(
+        sha(FIRST / "D0.seal") == "5d51bdb1e3fc50ca8a14ecb83a830d32936873266ebb97bf623c9b2e80e72125"
+        and index(FIRST / "D0") == read(FIRST / "D0.seal")
+        and not read(FIRST / "D0/verdict.json")["qualified"]
+        and not any((FIRST / k).exists() for k in SLOTS[1:]),
+        "prior stop",
+    )
+    require(
+        read(OUT / "authority.json")["slots"] == list(SLOTS)
+        and read(FIRST / "development/summary.json")["projections_identical"]
+        and "24 passed" in (OUT / "tests/ready.log").read_text(),
+        "revised tests",
+    )
+    audit = read(FIRST / "audit/identity.json")
     require(audit == dict(plan=PLAN, probe=PROBE, base=BASE, **build_identity()), "pinned source")
     require(
-        "OK" in (OUT / "audit/probe.log").read_text()
-        and "22 passed" in (OUT / "tests/ready.log").read_text(),
+        "OK" in (FIRST / "audit/probe.log").read_text()
+        and "22 passed" in (FIRST / "tests/ready.log").read_text(),
         "probe",
     )
     ref = frozen_installation()
@@ -66,7 +91,9 @@ def preflight():
     )
     require(decision["ONLINE_GATE"] == "ELIGIBLE_FOR_X2", "managed path")
     return spec, dict(
-        version="SYS0-R14",
+        version="SYS0-R14.1",
+        previous_dev=sha(FIRST / "D0.seal"),
+        authority=sha(OUT / "authority.json"),
         base=BASE,
         revision=git("rev-parse", "HEAD"),
         entry="r14_online.py",
@@ -76,7 +103,7 @@ def preflight():
         seed=spec["seed"],
         tree=git("rev-parse", "HEAD^{tree}"),
         decision=decision,
-        audit=index(OUT / "audit"),
+        audit=index(FIRST / "audit"),
         slots=list(SLOTS),
         manager=old["appointed"],
         binary=sha(BIN),

@@ -101,7 +101,7 @@ def snapshot(folder, width):
 
 
 def adapter(parent, ros, provider, grant):
-    check(grant["version"] == "SYS0-R14" and grant["entry"] == "r14_online.py", "wrong campaign")
+    check(grant["version"] == "SYS0-R14.1" and grant["entry"] == "r14_online.py", "wrong campaign")
 
     class Ready(parent):
         step = "initial"
