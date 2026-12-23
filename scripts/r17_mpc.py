@@ -12,6 +12,8 @@ from r8_life import isolated
 from r12_stream import NODE, PORTS, checked
 from r16_path import reserve, world
 
+from rua.harness.installation import Installation
+
 ns = time.monotonic_ns
 P = "/r17/"
 events = []
@@ -120,6 +122,16 @@ def execute(ros, manager, node, proc, tag, snapshot):
     reset.reset = True
     reset.target_trajectories = manager._message([t], [Pose.from_state(meas)])
     initial = win(reset.target_trajectories)
+    fault = tag.startswith("X")
+    if fault:
+        held = msg(snapshot["ee"], -0.1)
+        held.mode = 0
+        ee.publish(held)
+        pump(lambda: len(windows) > 0)
+        assert manager.target_pub.wait_for_all_acked(Duration(seconds=0.25))
+        assert windows[-1][0] == [t - 0.1]
+        note("pre_reset_hold", digest=digest(windows[-1]))
+        windows.clear()
     note("reset_call", digest=digest(initial))
     f = service.call_async(reset)
     pump(f.done)
@@ -135,6 +147,11 @@ def execute(ros, manager, node, proc, tag, snapshot):
         assert list(policies[-1].init_observation.state.value) == snapshot["obs"][1]
         note("carry", digest=digest(desired), time=policies[-1].init_observation.time)
 
+    if fault:
+        tick(0, initial)
+        note("reset_replaced_old")
+        windows.clear()
+        t += 0.1
     if tag.startswith("reset"):
         tick(0, initial)
     else:
@@ -175,7 +192,12 @@ def execute(ros, manager, node, proc, tag, snapshot):
             note("submit", phase_remaining_ms=manager.timer.time_until_next_call() * 1e-6)
             send.publish(String(data=blob.decode()))
 
-        assert ticket.submit(ns(), "private-1", node.get_name(), exclusive(), submit)
+        scope = (str(proc.pid), tag + "-epoch")
+        owner = node.get_name()
+        permit = Installation(ticket, *scope, ns() + 1_000_000_000, 14 if "dual" in tag else 7)
+        assert permit.send(ns(), *scope, owner, f.result().done, exclusive(), submit)
+        assert not permit.send(ns(), *scope, owner, True, True, submit)
+        note("duplicate_blocked", scope=scope, until=permit.until)
         pump(lambda: manager.trajectory_started)
         assert ticket.receipt(ns(), "private-1", ticket.request.key)
         note("armed", bound=manager.bound_start)
@@ -184,14 +206,31 @@ def execute(ros, manager, node, proc, tag, snapshot):
         assert manager.bound_start == t
         assert manager.target_pub.wait_for_all_acked(Duration(seconds=0.25))
         note("bound", start=manager.bound_start)
-        tick(0, windows[0])
+
+        def carry(delta, index):
+            w = windows[-1]
+            assert permit.window(ns(), *scope, index, digest(w), len(w[1][0]))
+            tick(delta, w)
+            assert permit.carried(
+                ns(), *scope, index, digest(win(policies[-1].plan_target_trajectories))
+            )
+
+        carry(0, 1)
         ob.publish(msg(snapshot["obs"], 0.1))
         ee.publish(msg(snapshot["ee"], 0.1))
         pump(lambda: manager.observation.time == t + 0.1 and manager.ee_time == t + 0.1)
         pump(lambda: any(w[0][0] == t + 0.1 for w in windows))
         assert manager.target_pub.wait_for_all_acked(Duration(seconds=0.25))
-        tick(0.1, windows[-1])
-        note("local_revoke", sent=ticket.cancel(ns()))
+        carry(0.1, 2)
+        permit.cancel(ns())
+        note(
+            "local_revoke",
+            sent=ticket.sent is not None,
+            account=permit.outcome(),
+            ledger=permit.journal,
+        )
+        assert not permit.window(ns(), *scope, 3, digest(windows[0]), permit.width)
+        note("late_window_refused")
         stop = msg(snapshot["ee"], 0.2)
         stop.mode = 0
         ee.publish(stop)
