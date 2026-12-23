@@ -9,7 +9,7 @@ from r12_life import PRIVATE
 from r13_environment import island
 from r13_registry import BIN, LIFE, ROOT, reserve
 
-PREFIX = ROOT / "staging"
+PREFIX = ROOT / "staging-v2"
 SCRIPT = Path(__file__).resolve().parent
 PROBE = Path.home() / ".cache/rua-e003-r2"
 CONTRACT = Path("../rua-sys0-r9/outputs/SYS0-R9/m01/M0/contract.json")
@@ -86,7 +86,7 @@ def validate():
 
 def main():
     out = reserve(
-        "staging",
+        "staging-v2",
         "no-graph",
         [
             "Resolve original M0 provider and private lifecycle under domain 72 without init",
@@ -106,7 +106,9 @@ def main():
         f"#!/usr/bin/python3\nimport sys\nsys.path.insert(0,{str(SCRIPT)!r})\nfrom r13_manager import launch\nlaunch()\n"
     )
     entry.chmod(0o700)
-    island(out, SCRIPT, "staging", BODY, environment())
+    env = environment()
+    require(env.pop("WBC_ROS_DOMAIN_ID") == "72", "domain")
+    island(out, SCRIPT, "staging-v2", "export WBC_ROS_DOMAIN_ID=72\n" + BODY, env)
     contract = validate()
     write(
         out / "sources.json",
