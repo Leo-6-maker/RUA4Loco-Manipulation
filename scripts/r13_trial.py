@@ -9,7 +9,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE / "native"), str(HERE.parent / "src")]
-from r9_macro import event, precheck  # noqa: E402
+from r9_macro import event, precheck, request_deadline  # noqa: E402
 
 
 def private():
@@ -67,12 +67,14 @@ def once(folder, run_id):
 def final_gate(trial, provider, slot, run_id, call):
     if slot not in ("Q-D", "Q-A"):
         raise ValueError(slot)
+    if call.__self__ is not trial or call.__func__ is not provider.Trial.exercise:
+        raise RuntimeError("unexpected macro implementation")
     start = time.monotonic()
     log = trial.out / "caller.jsonl"
     once(trial.out, run_id)
     event(log, "INTENT", run=run_id)
     sample, proof = read_scene(trial, provider.WIDTH, provider.fresh)
-    expiry = min(start + 0.5, sample["stamp"] + 0.05)
+    expiry = min(request_deadline(start, sample["hand"][0], 0.5), sample["stamp"] + 0.05)
     event(log, "OPPORTUNITY", proof=proof, deadline=expiry, reading=sample)
     revoked = slot == "Q-D"
     if revoked:

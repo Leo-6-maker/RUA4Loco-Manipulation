@@ -12,7 +12,7 @@ from r13_registry import BIN, LIFE, ROOT, reserve
 PREFIX = ROOT / "staging-v2"
 SCRIPT = Path(__file__).resolve().parent
 PROBE = Path.home() / ".cache/rua-e003-r2"
-CONTRACT = Path("../rua-sys0-r9/outputs/SYS0-R9/m01/M0/contract.json")
+CONTRACT = Path("../rua-sys0-r9/outputs/SYS0-R9/m01/M1-f1/contract.json")
 PACKAGE = "go2_x5_planning"
 BODY = (
     PRIVATE.split('cd "$1"')[0]
@@ -61,6 +61,12 @@ def environment():
 
 
 def validate():
+    require(
+        sha(CONTRACT)
+        == read(CONTRACT.parent.parent / "seal.json")["M1-f1/contract.json"]
+        == "2789bc1f51865f45901812944c931fca265c48b7273e62dfb484cbc3ce152e22",
+        "frozen M1",
+    )
     contract = read(CONTRACT)
     for path, h in (contract["sources"] | contract["scoring_files"]).items():
         require(sha(Path(path)) == h, path)
@@ -109,6 +115,10 @@ def main():
     env = environment()
     require(env.pop("WBC_ROS_DOMAIN_ID") == "72", "domain")
     island(out, SCRIPT, "staging-v2", "export WBC_ROS_DOMAIN_ID=72\n" + BODY, env)
+    record(out)
+
+
+def record(out):
     contract = validate()
     write(
         out / "sources.json",
@@ -116,7 +126,7 @@ def main():
             inherited=sha(CONTRACT),
             level=contract["level"],
             scripts={k: sha(SCRIPT / k) for k in ["r13_trial.py", "r13_manager.py"]},
-            overlay=index(prefix),
+            overlay=index(out / "overlay"),
             approval="not implied by resolution",
         ),
     )
