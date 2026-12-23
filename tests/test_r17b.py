@@ -86,3 +86,18 @@ def test_worker_is_one_version_and_expires():
     assert not accept(Scope("a", "m", "mono", "v2"))
     assert not accept(Scope("a", "n", "mono", "v1"))
     assert not snap.accept(Snapshot(s, b"two", 1, 60), s, 59, alive=True, stopped=False)
+
+
+def test_studio_does_not_invent_an_active_target():
+    from rua.studio.reference_review import history_text
+
+    point = dict(
+        tcp=[0, 0, 0.5],
+        mount=[0, 0, 0.3],
+        local=[0, 0, 0.2],
+        bridge_link=None,
+        solver_seen=[0, 0, 0.51],
+        section="stop",
+    )
+    text = history_text(point, True)
+    assert "桥接参考  NA" in text and "510.00" in text and "末帧后" in text
