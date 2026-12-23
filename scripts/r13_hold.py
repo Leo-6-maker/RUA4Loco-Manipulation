@@ -188,6 +188,41 @@ def inspect(out):
     )
 
 
+def discovery_regression():
+    from r13_graph import decode as endpoints
+
+    d = ROOT / "A1-1"
+    r = read(d / "reservation.json")
+    raw = decode(d)
+    topology = endpoints(d)
+    prefix = "/" + r["namespace"] + "/"
+    require(
+        index(d) == read(ROOT / "A1-1.seal")
+        and not (d / "ready").exists()
+        and "_NODE_NAME_UNKNOWN_" in (d / "record.log").read_text()
+        and "already called" in (d / "source.log").read_text()
+        and raw["discard_zero"]
+        and set(raw["rmw_publish"]) == {"/parameter_events", "/rosout", "NON_RCL"}
+        and topology == read(ROOT / "A1-1.endpoints.json")
+        and {x["node"] for x in topology}
+        == {"go2_x5_ee_trajectory_manager", "r13_recorder", "r13_source"}
+        and [
+            x["node"]
+            for x in topology
+            if x["topic"] == prefix + "ee_state" and x["direction"] == "pub"
+        ]
+        == ["r13_source"]
+        and [
+            x["node"]
+            for x in topology
+            if x["topic"] == prefix + "target" and x["direction"] == "sub"
+        ]
+        == ["r13_recorder"]
+        and read(d / "account.json")["codes"] == dict(launch=0, manager=0, record=1, source=1),
+        "unexpected first interruption",
+    )
+
+
 def run(slot):
     entry, phase, run_id = PHASES[slot]
     require(
@@ -203,6 +238,9 @@ def run(slot):
     with (ROOT / "lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         for key in list(PHASES)[: list(PHASES).index(slot)]:
+            if key == "A1-1":
+                discovery_regression()
+                continue
             p = ROOT / key
             require(
                 index(p) == read(ROOT / (key + ".seal"))

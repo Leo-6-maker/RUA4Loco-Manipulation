@@ -164,6 +164,19 @@ def verify_graph(node):
     names = node.get_node_names()
     if len(set(names)) != len(names) or set(names) - {MANAGER, "r13_source", "r13_recorder"}:
         raise RuntimeError(f"unexpected node {names}")
+    # Participant and node metadata are separate DDS discoveries. No replay
+    # until name-based discovery *and* independent endpoint identity agree.
+    if not Path("ready").exists():
+        if len(names) != 3:
+            return False
+        for name, expected_topics in [("r13_source", set(TOPICS)), (MANAGER, {TARGET})]:
+            announced = {k for k, _ in node.get_publisher_names_and_types_by_node(name, "/")}
+            if not expected_topics <= announced:
+                return False
+        if not set(TOPICS) <= {
+            k for k, _ in node.get_subscriber_names_and_types_by_node(MANAGER, "/")
+        }:
+            return False
     observed = {}
     for topic, types in node.get_topic_names_and_types():
         if topic in ("/parameter_events", "/rosout"):
@@ -218,7 +231,8 @@ def recorder():
         verify_graph(node)
     finally:
         node.destroy_node()
-        rclpy.shutdown()
+        if rclpy.ok():
+            rclpy.shutdown()
 
 
 def source():
@@ -232,6 +246,8 @@ def source():
         sends = [node.create_publisher(MpcObservation, t, 10) for t in TOPICS]
         deadline = time.monotonic() + 10
         while not (Path("ready").exists() and all(p.get_subscription_count() == 1 for p in sends)):
+            if Path("abort").exists() or Path("end-source").exists():
+                raise RuntimeError("revoked before discovery")
             if time.monotonic() >= deadline:
                 raise TimeoutError("endpoints")
             time.sleep(0.003)
@@ -261,7 +277,8 @@ def source():
             time.sleep(0.01)
     finally:
         node.destroy_node()
-        rclpy.shutdown()
+        if rclpy.ok():
+            rclpy.shutdown()
 
 
 def supervise(slot):
