@@ -63,7 +63,7 @@ def sources():
             manifest,
             R6 / "slots" / v["slot"] / "intent.json",
             R6 / "slots" / v["slot"] / "native.json",
-            *run.glob("logs/*/launch.log"),
+            *run.glob("logs/20*/launch.log"),
         ]
         for name in [
             "manifest.json",
