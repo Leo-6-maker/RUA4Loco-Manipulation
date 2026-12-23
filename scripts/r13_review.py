@@ -155,10 +155,32 @@ def archive():
             ["边界事件", "录制端已返回"],
             data,
         )
+    samples = []
+    count = Counter()
+    with (ROOT / "scheduler-dev/calls.csv").open() as f:
+        journal = list(csv.DictReader(f))
+    for sample in journal:
+        count[sample["role"]] += 1
+        samples.append(
+            [
+                round((int(sample["wall_ns"]) - int(journal[0]["wall_ns"])) / 1e6, 3),
+                count["fast"],
+                count["slow"],
+                float(sample["sim_s"]) * 1000,
+                "固定帧 · " + sample["role"],
+            ]
+        )
+    panels["B · 墙钟回调"] = panel(
+        "暂停物理积分后的本机 LoopFunc",
+        "只读计数回调。物理时间保持在 2 ms，两个周期任务仍然运行。没有运行控制器或策略。",
+        "墙钟 ms",
+        ["5 ms 计数", "20 ms 计数", "仿真 ms"],
+        samples,
+    )
     return panels
 
 
 if __name__ == "__main__":
     review = archive()
-    write(ROOT / "studio.json", review)
+    write(ROOT / "studio-v2.json", review)
     print(len(review), sum(len(p["data"]) for p in review.values()))
