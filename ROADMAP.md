@@ -28,16 +28,16 @@ controller fixed when comparing these mechanisms. Preserve the original safety r
 
 ## Immediate decision
 
-Follow [SYS0-R9](docs/plans/SYS0_R9_MACRO_DISPATCH.md), its
-[protocol](docs/protocols/SYS0_R9_VALIDATION.md), [queue](docs/plans/SYS0_R9_QUEUE.json)
-and [decision cases](docs/plans/SYS0_R9_CASES.json). This branch publishes a plan.
-R8 implementation and evidence remain local. Previous queues are historical.
+Follow the [SYS0-R10 local plan](docs/plans/SYS0_R10_LOCAL_EXPERT.md),
+[historical source review](docs/research/SYS0_R10_EXPERT_TRACE.md),
+[validation protocol](docs/protocols/SYS0_R10_VALIDATION.md),
+[queue](docs/plans/SYS0_R10_QUEUE.json) and [fixtures](docs/plans/SYS0_R10_FIXTURES.json).
+R9 application code and evidence stay local. Read the plan at its assigned commit.
+Do not merge this planning branch into the research worktree.
 
-1. Freeze the existing WBC stance and gripper implementation. Use the whole macro as the
-   external unit. Trace the real invocation and distinguish it from starting a process.
-2. Establish subscription coverage and verify a supported shutdown path. Track the
-   historical root cause separately from current diagnostic eligibility. Keep all stops.
-3. Demonstrate one genuine pre-dispatch veto followed by one independent admission,
-   an attributed macro receipt, a physical close and reopen, and clean exits.
-4. Only then compare bounded pre-dispatch re-observation under matched budgets.
-   Keep internal step control, reach, grasping, base motion and controller tuning closed.
+1. Reconstruct the existing Expert's measured feedback, reference transport, timing
+   and grasp predicates offline. Score the current envelope independently of continuity.
+2. Independently assess the prior receiver's process lifecycle with current node semantics.
+   Keep controller, motion protocols and safeguards fixed. Preserve all failures.
+3. Only after exit qualification, test a genuine macro veto and admission, then paired
+   pre-dispatch re-observation. No online Expert motion, reach, load or controller tuning.

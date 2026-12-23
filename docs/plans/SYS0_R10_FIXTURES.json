@@ -1,0 +1,119 @@
+{
+  "kind": "offline_only",
+  "source_commit": "be742f62e744b9322dbd1a6c2b86a86af83b10f7",
+  "reference_binding": {
+    "description": "Synthetic scalar reconstruction using four reported R6 magnitudes. No actual robot motion or timestamp replay.",
+    "frame": "world",
+    "units": "mm",
+    "reference_xyz": [
+      0,
+      0,
+      0
+    ],
+    "measured_z": [
+      32.811,
+      32.838,
+      32.742,
+      32.494
+    ],
+    "orientation": "identity",
+    "count": 41,
+    "period_s": 0.05,
+    "start_delay_s": 0,
+    "lead_in_s": 0,
+    "packet": {
+      "operation": "install",
+      "episode": "offline",
+      "source_mpc_s": 1,
+      "ttl_s": 0.4,
+      "sequence": 1
+    },
+    "previous_sequence": 0,
+    "now_s": 1,
+    "expected_jump_mm": {
+      "default": "measured_z",
+      "historical": 0
+    },
+    "expected_max_distance_to_measured_mm": "measured_z for both",
+    "current_position_gate_mm": 10,
+    "independent_reject_mutations": [
+      {
+        "sequence": 2
+      },
+      {
+        "now_s": 1.03
+      },
+      {
+        "count": 40
+      },
+      {
+        "ttl_s": 0.5
+      }
+    ]
+  },
+  "translation_transport_only": {
+    "axis": "z",
+    "ref_mm": 0,
+    "measured_mm": 32,
+    "desired_mm": [
+      32,
+      37,
+      27
+    ],
+    "expected_installed_mm": [
+      0,
+      5,
+      -5
+    ],
+    "example_partial_follow": {
+      "goal_mm": 37,
+      "measured_next_mm": 35.5,
+      "remaining_mm": 1.5,
+      "synthetic": true
+    }
+  },
+  "clock": {
+    "step_s": 0.002,
+    "knots_horizon": 40,
+    "atom_steps": 25,
+    "install_atoms": [
+      0,
+      7
+    ],
+    "commit_after_steps": 250,
+    "reject_after_steps": [
+      249,
+      251
+    ],
+    "require_exact_pending_object": true,
+    "commit_knot": 10,
+    "knot_s": 0.5,
+    "previous_knot_s": 0.45
+  },
+  "stage": {
+    "pregrasp_distance_mm": [
+      4.1,
+      3.9
+    ],
+    "expected_next": [
+      "PREGRASP",
+      "DESCEND"
+    ],
+    "assume_distinct_grasp_goal": true,
+    "close_without_grasp": "CLOSE",
+    "lift_tcp_delta_mm": 26,
+    "object_min_lift_mm": 20,
+    "continuous_grasp_s": 1,
+    "negatives": [
+      "object_rise_19mm",
+      "one_finger",
+      "interrupted_grasp",
+      "missing_interval_unknown"
+    ],
+    "specific_offset": {
+      "mode": "M_FREE",
+      "condition": "F2",
+      "z_mm": 8
+    }
+  }
+}

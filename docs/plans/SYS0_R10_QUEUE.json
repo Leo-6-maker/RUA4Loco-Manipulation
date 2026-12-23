@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "plan_ref": "plan/sys0-r10-local-expert-reuse",
+  "plan_sha_source": "externally_pinned_PLAN_SHA",
+  "local_app": "9e4f4462b1e1753ca11a14af4f9f4ba39f8c194b",
+  "simulation_only": true,
+  "automatic_launch": false,
+  "limits": {
+    "isolated": 6,
+    "native": 12
+  },
+  "replace_failed_trials": false,
+  "dependencies": "Require eligible upstream results per protocol. E and L run independently after identity review. Z0 always runs.",
+  "stages": [
+    {
+      "id": "A0",
+      "requires": [],
+      "resource": "offline",
+      "slots": [],
+      "finally": false
+    },
+    {
+      "id": "E0",
+      "requires": [
+        "A0"
+      ],
+      "resource": "offline",
+      "slots": [],
+      "finally": false
+    },
+    {
+      "id": "E1",
+      "requires": [
+        "E0"
+      ],
+      "resource": "offline",
+      "slots": [],
+      "finally": false
+    },
+    {
+      "id": "E2",
+      "requires": [
+        "E1"
+      ],
+      "resource": "offline",
+      "slots": [],
+      "finally": false
+    },
+    {
+      "id": "L0",
+      "requires": [
+        "A0"
+      ],
+      "resource": "offline",
+      "slots": [],
+      "finally": false
+    },
+    {
+      "id": "L1",
+      "requires": [
+        "L0"
+      ],
+      "resource": "isolated",
+      "slots": [
+        "client-A",
+        "client-B",
+        "node-A",
+        "node-B",
+        "drain-B",
+        "active-B"
+      ],
+      "finally": false
+    },
+    {
+      "id": "X2",
+      "requires": [
+        "L1"
+      ],
+      "resource": "native",
+      "slots": [
+        "stand-1",
+        "stand-2"
+      ],
+      "finally": false
+    },
+    {
+      "id": "Q0",
+      "requires": [
+        "X2"
+      ],
+      "resource": "native",
+      "slots": [
+        "deny",
+        "admit"
+      ],
+      "finally": false
+    },
+    {
+      "id": "P0",
+      "requires": [
+        "Q0"
+      ],
+      "resource": "native",
+      "slots": [
+        "fresh-1-A",
+        "fresh-1-B",
+        "fresh-2-B",
+        "fresh-2-A",
+        "stale-1-A",
+        "stale-1-B",
+        "stale-2-B",
+        "stale-2-A"
+      ],
+      "finally": false
+    },
+    {
+      "id": "Z0",
+      "requires": [],
+      "resource": "offline",
+      "slots": [],
+      "finally": true
+    }
+  ]
+}
