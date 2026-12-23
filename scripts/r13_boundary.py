@@ -1,6 +1,5 @@
 """No graph, driver or simulator. Check only the newly bound exercise boundary."""
 
-
 from r7_common import lines, read, require, sha, write
 from r12_life import PRIVATE
 from r13_environment import island
