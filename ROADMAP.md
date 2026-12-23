@@ -28,6 +28,16 @@ controller fixed when comparing these mechanisms. Preserve the original safety r
 
 ## Immediate decision
 
+[SYS0-R12](reports/SYS0_R12.md) found paired states before the first measured
+limit crossing in all four recorded startups. Three isolated sessions exercised
+both subscriptions in WBC marker wait. The post-HOLD publication path is still
+unqualified. Establish supported shutdown for that activity before two native
+standing trials. Macro veto and admission then remain independent of the
+paused reference interface. No online dual hold or grasp evidence is available.
+[Protocol](docs/protocols/SYS0_R12.md) · [Studio](docs/STUDIO.md)
+
+## Earlier handoff study
+
 [SYS0-R11](reports/SYS0_R11.md) located the initial drop at or before the first
 applied WBC arm command in four recorded startups. The later positive offset
 remains above the 10 mm admission limit. Four private observation streams exercised
