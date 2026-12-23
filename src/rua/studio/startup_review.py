@@ -32,7 +32,19 @@ class StartupReview(QWidget):
             )
         ):
             raise ValueError("bad frame mapping")
-        self.markers = sorted(meta["markers"].items(), key=lambda p: p[1])
+        labels = (
+            {
+                "实测 · FSM 已进入 GetUp": "接收 · GetUp 已激活日志",
+                "实测 · 正式完成行接收": "接收 · 正式起立完成日志",
+                "实测 · FSM 已进入 RL": "接收 · RL 已激活日志",
+            }
+            if meta.get("title", "").startswith("SYS0-R14")
+            else {}
+        )
+        self.markers = sorted(
+            ((labels.get(label, label), index) for label, index in meta["markers"].items()),
+            key=lambda p: p[1],
+        )
         heading = meta.get("title", "SYS0-R13   /   X1  ·  7bf8a6e5")
         self.setWindowTitle("RUA Studio  /  " + heading + " · 原生启动回放")
         self.setObjectName("window")
