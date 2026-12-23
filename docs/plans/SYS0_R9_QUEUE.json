@@ -1,0 +1,255 @@
+{
+  "schema": "rua.sys0.r9.macro-dispatch.v1",
+  "status": "plan_only",
+  "plan_branch": "plan/sys0-r9-macro-dispatch",
+  "local_research_branch": "research/sys0-r9-macro-dispatch",
+  "local_research_base": "7d044cdc76a963df3bafe013c0a8b3a39634d1b3",
+  "documents": [
+    "docs/plans/SYS0_R9_MACRO_DISPATCH.md",
+    "docs/protocols/SYS0_R9_VALIDATION.md",
+    "docs/plans/SYS0_R9_CASES.json"
+  ],
+  "scope": {
+    "default_mode": "read_only",
+    "native_environment": "isolated_local_mujoco_only",
+    "boundary": "MACRO",
+    "provider": "frozen_wbc_stance_and_existing_gripper_cycle",
+    "forbidden": [
+      "hardware",
+      "internal_step_control",
+      "macro_changes",
+      "wbc_changes",
+      "controller_or_ros_changes",
+      "configuration_or_timing_changes",
+      "direct_actuation",
+      "state_writes",
+      "protection_changes",
+      "reach",
+      "base_motion",
+      "ik_takeover",
+      "object_manipulation",
+      "training",
+      "external_inference",
+      "publishing_local_research"
+    ]
+  },
+  "scheduling": {
+    "depends_on_completed_artifacts_only": true,
+    "task_completion_grants_permission": false,
+    "unknown_blocks_dependent_online_action": true,
+    "continue_independent": true,
+    "always_finalize": "Z0",
+    "require_matching": [
+      "plan_sha",
+      "schema",
+      "local_revision",
+      "campaign_id",
+      "ledger",
+      "locked_contract",
+      "provider_identity",
+      "slot"
+    ],
+    "allow_previous_campaign": false,
+    "resubmit_inflight": false
+  },
+  "limits": {
+    "isolated_instances": 8,
+    "isolated_groups": {
+      "D1": 2,
+      "D2": 2,
+      "D3": 4
+    },
+    "full_sim_starts": 12,
+    "max_concurrent_instances": 1,
+    "reserve_before_launch": true,
+    "failures_count": true,
+    "borrow_slots": false,
+    "replacements": 0,
+    "fix_per_specific_outer_defect": 1,
+    "changes_in_confirmation": 0,
+    "consecutive_same_failure_stop": 2
+  },
+  "gates": {
+    "isolated": [
+      "dedicated_isolation",
+      "no_control_route",
+      "no_motion_messages",
+      "no_controller_or_sim",
+      "no_hardware",
+      "non_control_test_topics_only"
+    ],
+    "native": [
+      "explicit_sim_selection",
+      "isolated_graph",
+      "reserved_slot",
+      "locked_identity",
+      "existing_original_guards",
+      "no_unresolved_execution_or_protection_fault",
+      "observable_required_children",
+      "safe_exit",
+      "unambiguous_ownership",
+      "M0_authorized_macro_with_clean_denial",
+      "M1_pass",
+      "X1_ELIGIBLE_FOR_X2"
+    ],
+    "X1": {
+      "require_verified_path": true,
+      "path_evidence_any_of": [
+        "CORRECTED_CALLER",
+        "SUPPORTED_ALTERNATIVE"
+      ],
+      "evidence_alone_not_sufficient": [
+        "clean_idle_repeats",
+        "inert_receiver",
+        "parent_exit_0",
+        "documentation_without_matching_evidence",
+        "same_unresolved_shutdown_path"
+      ],
+      "unknown_history_does_not_equal_fixed": true
+    },
+    "Q0": [
+      "X2_both_clean",
+      "deny_before_allow",
+      "stop_if_denial_not_proven"
+    ],
+    "P0": [
+      "X2_both_clean",
+      "Q0_D_real_boundary_zero_receipts_clean",
+      "Q0_A_one_receipt_physical_success_clean",
+      "valid_stale_reference_protocol",
+      "frozen_paired_design"
+    ]
+  },
+  "stop_shared_path_on": [
+    "safety_stop",
+    "unexpected_required_exit",
+    "unintended_dispatch",
+    "identity_or_ownership_mismatch"
+  ],
+  "Q0": {
+    "slots": [
+      "Q0-D",
+      "Q0-A"
+    ],
+    "expected_native_receipts": [
+      0,
+      1
+    ]
+  },
+  "P0": {
+    "normal_orders": [
+      "AB",
+      "BA"
+    ],
+    "stale_orders": [
+      "AB",
+      "BA"
+    ],
+    "pre_dispatch_rereads": {
+      "A": 0,
+      "B": 1
+    },
+    "only_on_stale_as_sole_problem": true,
+    "same_total_time": true,
+    "post_dispatch_retries": 0
+  },
+  "score": {
+    "unit": "independent_start",
+    "primary": "actual_external_macro_receipts_by_condition",
+    "native_contract": "unchanged",
+    "T200": "shadow_only",
+    "interrupted_window": "CENSORED",
+    "missing": "UNKNOWN",
+    "no_physical_attempt": "NA",
+    "no_failures_detection_rate": null
+  },
+  "tasks": [
+    {
+      "id": "A0",
+      "needs": [],
+      "mode": "audit",
+      "goal": "Verify R8 provenance for referenced evidence",
+      "isolated_cap": 0,
+      "native_cap": 0
+    },
+    {
+      "id": "M0",
+      "needs": [
+        "A0"
+      ],
+      "mode": "offline",
+      "goal": "Locate the last owned call site and distinguish trial from macro",
+      "isolated_cap": 0,
+      "native_cap": 0
+    },
+    {
+      "id": "X0",
+      "needs": [
+        "A0"
+      ],
+      "mode": "audit",
+      "goal": "Identify the failing take stage and previous diagnostic coverage",
+      "isolated_cap": 0,
+      "native_cap": 0
+    },
+    {
+      "id": "X1",
+      "needs": [
+        "X0"
+      ],
+      "mode": "isolated",
+      "goal": "Test relevant subscription activity and supported teardown",
+      "isolated_cap": 8,
+      "native_cap": 0
+    },
+    {
+      "id": "M1",
+      "needs": [
+        "M0"
+      ],
+      "mode": "offline",
+      "goal": "Exercise the real outer orchestration against an inert receiver",
+      "isolated_cap": 0,
+      "native_cap": 0
+    },
+    {
+      "id": "X2",
+      "needs": [
+        "X1",
+        "M1"
+      ],
+      "mode": "native",
+      "goal": "Validate approved exit path with live state flow and no macro",
+      "isolated_cap": 0,
+      "native_cap": 2
+    },
+    {
+      "id": "Q0",
+      "needs": [
+        "X2"
+      ],
+      "mode": "native",
+      "goal": "Veto then admit a whole gripper macro at the real entry",
+      "isolated_cap": 0,
+      "native_cap": 2
+    },
+    {
+      "id": "P0",
+      "needs": [
+        "Q0"
+      ],
+      "mode": "native",
+      "goal": "Pair no reread with one bounded pre-dispatch reread",
+      "isolated_cap": 0,
+      "native_cap": 8
+    },
+    {
+      "id": "Z0",
+      "needs": [],
+      "mode": "finally",
+      "goal": "Reconcile all slots, regress, archive and state the earliest gap",
+      "isolated_cap": 0,
+      "native_cap": 0
+    }
+  ]
+}

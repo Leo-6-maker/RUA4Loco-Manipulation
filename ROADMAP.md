@@ -28,17 +28,16 @@ controller fixed when comparing these mechanisms. Preserve the original safety r
 
 ## Immediate decision
 
-Follow [SYS0-R8](docs/plans/SYS0_R8_VERIFIED_HANDOFF.md), its
-[protocol](docs/protocols/SYS0_R8_VALIDATION.md), [queue](docs/plans/SYS0_R8_QUEUE.json)
-and [offline acceptance cases](docs/plans/SYS0_R8_CASES.json). This branch publishes a plan.
-R7 code and evidence remain local. Previous queues and checkpoints are historical only.
+Follow [SYS0-R9](docs/plans/SYS0_R9_MACRO_DISPATCH.md), its
+[protocol](docs/protocols/SYS0_R9_VALIDATION.md), [queue](docs/plans/SYS0_R9_QUEUE.json)
+and [decision cases](docs/plans/SYS0_R9_CASES.json). This branch publishes a plan.
+R8 implementation and evidence remain local. Previous queues are historical.
 
-1. Keep existing WBC stance, gripper drive and skill internals frozen. Identify who issues
-   the next command. Distinguish supported single actions from an atomic composite skill.
-2. Reproduce shutdown behavior in isolation. Check required leaf process exits separately
-   from the launcher, skill outcome and physical effect. Preserve all historical stops.
-3. Verify that the Harness can withhold or issue a specific authorized external operation.
-   Run non-actuating contract tests even when the native lifecycle is blocked.
-4. Gate native confirmation on clean shutdown qualification and an authorized boundary.
-   Report actual dispatch, independent physical outcome, missing evidence and total cost.
-   Keep reach, active base motion, grasping, controller work and IK takeover closed.
+1. Freeze the existing WBC stance and gripper implementation. Use the whole macro as the
+   external unit. Trace the real invocation and distinguish it from starting a process.
+2. Establish subscription coverage and verify a supported shutdown path. Track the
+   historical root cause separately from current diagnostic eligibility. Keep all stops.
+3. Demonstrate one genuine pre-dispatch veto followed by one independent admission,
+   an attributed macro receipt, a physical close and reopen, and clean exits.
+4. Only then compare bounded pre-dispatch re-observation under matched budgets.
+   Keep internal step control, reach, grasping, base motion and controller tuning closed.

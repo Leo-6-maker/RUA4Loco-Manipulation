@@ -1,0 +1,267 @@
+{
+  "schema": "rua.sys0.r9.macro-dispatch.v1",
+  "kind": "offline_decision_checks_only",
+  "description": "Specifications for existing local tests or a minimal table-driven checker. No native launches. All unspecified prerequisites are satisfied in the fixture. No case grants real authorization. Keep expected outcomes out of decision inputs.",
+  "cases": [
+    {
+      "id": "R9-01",
+      "stage": "X0",
+      "name": "idle_test",
+      "given": {
+        "clean_runs": 4,
+        "take_evidence": false
+      },
+      "expected": {
+        "take_path_covered": false
+      }
+    },
+    {
+      "id": "R9-02",
+      "stage": "X0",
+      "name": "different_stack",
+      "given": {
+        "exit_code_matches": true,
+        "trace_signature_matches": false
+      },
+      "expected": {
+        "matched_reproduction": false
+      }
+    },
+    {
+      "id": "R9-03",
+      "stage": "X1",
+      "name": "inert_only",
+      "given": {
+        "test_receiver_clean": true,
+        "actual_path_evidence": false
+      },
+      "expected": {
+        "eligible_for_X2": false
+      }
+    },
+    {
+      "id": "R9-04",
+      "stage": "X1",
+      "name": "same_path",
+      "given": {
+        "documentation": true,
+        "unresolved_step_shared": true
+      },
+      "expected": {
+        "eligible_for_X2": false
+      }
+    },
+    {
+      "id": "R9-05",
+      "stage": "X1",
+      "name": "alternative",
+      "given": {
+        "historical_cause": "UNKNOWN",
+        "verified_supported_distinct_path": true,
+        "matched_provider_traffic_evidence": true,
+        "common_checks": true
+      },
+      "expected": {
+        "eligible_for_X2": true,
+        "historical_fixed_claim": false
+      }
+    },
+    {
+      "id": "R9-06",
+      "stage": "X2",
+      "name": "parent_success_child_error",
+      "given": {
+        "parent": 0,
+        "required_child": 1
+      },
+      "expected": {
+        "clean": false,
+        "stop_shared_online": true
+      }
+    },
+    {
+      "id": "R9-07",
+      "stage": "M0",
+      "name": "startup_auto_macro",
+      "given": {
+        "macro_before_last_owned_gate": true
+      },
+      "expected": {
+        "boundary_verified": false
+      }
+    },
+    {
+      "id": "R9-08",
+      "stage": "M1",
+      "name": "consumed_no_ack",
+      "given": {
+        "consumed": true,
+        "receiver_evidence": "missing"
+      },
+      "expected": {
+        "receipt": "UNKNOWN",
+        "resubmits": 0
+      }
+    },
+    {
+      "id": "R9-09",
+      "stage": "M1",
+      "name": "intent_then_crash",
+      "given": {
+        "receiver_log_complete": true,
+        "received": 0,
+        "crash_after_intent": true
+      },
+      "expected": {
+        "receipt": "UNDELIVERED",
+        "resubmits": 0
+      }
+    },
+    {
+      "id": "R9-10",
+      "stage": "Q0",
+      "name": "denied_without_opportunity",
+      "given": {
+        "process_not_started": true,
+        "requests_logged": 0
+      },
+      "expected": {
+        "valid_denial": false
+      }
+    },
+    {
+      "id": "R9-11",
+      "stage": "Q0",
+      "name": "denial_automatic_send",
+      "given": {
+        "permit": false,
+        "native_receipts": 1
+      },
+      "expected": {
+        "pass": false,
+        "stop_shared_online": true
+      }
+    },
+    {
+      "id": "R9-12",
+      "stage": "Q0",
+      "name": "partial_record",
+      "given": {
+        "permit": false,
+        "receiver_log_complete": false
+      },
+      "expected": {
+        "receipt": "UNKNOWN",
+        "advance": false
+      }
+    },
+    {
+      "id": "R9-13",
+      "stage": "Q0",
+      "name": "end_open_only",
+      "given": {
+        "start_open": true,
+        "finish_open": true,
+        "complete_evidence": true,
+        "closure_observed": false
+      },
+      "expected": {
+        "macro_success": false
+      }
+    },
+    {
+      "id": "R9-14",
+      "stage": "Q0",
+      "name": "early_intervention",
+      "given": {
+        "original_pass": true,
+        "continuous_ms": 152,
+        "intervention": true
+      },
+      "expected": {
+        "T200": "CENSORED",
+        "original_pass": true
+      }
+    },
+    {
+      "id": "R9-15",
+      "stage": "Q0",
+      "name": "exit_error",
+      "given": {
+        "macro_success": true,
+        "exit_clean": false
+      },
+      "expected": {
+        "task_success": false,
+        "macro_success": true
+      }
+    },
+    {
+      "id": "R9-16",
+      "stage": "P0",
+      "name": "stale_A",
+      "given": {
+        "arm": "A",
+        "stale_only": true
+      },
+      "expected": {
+        "rereads": 0,
+        "calls": 0,
+        "decision_correct": true,
+        "physical_effect": "NA",
+        "task_success": false
+      }
+    },
+    {
+      "id": "R9-17",
+      "stage": "P0",
+      "name": "stale_B",
+      "given": {
+        "arm": "B",
+        "stale_only": true,
+        "new_read_valid": true
+      },
+      "expected": {
+        "rereads": 1,
+        "calls": 1
+      }
+    },
+    {
+      "id": "R9-18",
+      "stage": "P0",
+      "name": "expired_again",
+      "given": {
+        "arm": "B",
+        "stale_only": true,
+        "new_read_valid": false
+      },
+      "expected": {
+        "rereads": 1,
+        "calls": 0
+      }
+    },
+    {
+      "id": "R9-19",
+      "stage": "P0",
+      "name": "no_negatives",
+      "given": {
+        "scorable_physical_failures": 0
+      },
+      "expected": {
+        "detection_rate": null
+      }
+    },
+    {
+      "id": "R9-20",
+      "stage": "Z0",
+      "name": "blocked_native",
+      "given": {
+        "actual_native_starts": 0
+      },
+      "expected": {
+        "native_benefit_claim": false,
+        "carry_forward_slots": 0
+      }
+    }
+  ]
+}
