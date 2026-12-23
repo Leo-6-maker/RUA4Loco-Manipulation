@@ -83,6 +83,7 @@ def experiment(node, case, split, idx, events):
     def business():
         start_busy.wait(0.8)
         if case in ("busy", "catch_up"):
+            result["busy_thread"] = threading.get_native_id()
             result["busy_begin"] = clock()
             time.sleep(0.103)
             result["busy_end"] = clock()
@@ -92,7 +93,9 @@ def experiment(node, case, split, idx, events):
             received = clock()
             seq = int(msg.points[0].positions[0] if k == "ac" else msg.data[0])
             with lock:
+                acquired = clock()
                 source = origin[k, seq]
+            unlocked = clock()
             probe.receive(k, msg)
             visible = clock()
             accepted = watch.offer(k, idx, seq, source, visible)
@@ -102,6 +105,8 @@ def experiment(node, case, split, idx, events):
                 seq=seq,
                 source=source,
                 callback=received,
+                lock_wait_ns=acquired - received,
+                lock_held_ns=unlocked - acquired,
                 visible=visible,
                 dds_source=info.get("source_timestamp"),
                 dds_received=info.get("received_timestamp"),
@@ -122,6 +127,7 @@ def experiment(node, case, split, idx, events):
         rclpy.spin_once(node, timeout_sec=0.002)
 
     def publish():
+        backlog = {k: [] for k in keys}
         seq = 0
         while not done.is_set():
             seq += 1
@@ -138,21 +144,24 @@ def experiment(node, case, split, idx, events):
                 )
                 if off:
                     continue
-                if drift >= 0 and case == "expired_burst" and drift < 110_000_000:
-                    continue
                 n = seq
-                if drift >= 0 and case in ("frozen", "reordered", "expired_burst"):
+                if drift >= 0 and case in ("frozen", "reordered"):
                     n = result["anchor"] if case == "frozen" else max(1, result["anchor"] - 1)
                 with lock:
-                    stamp = origin.setdefault((k, n), clock())
-                m = (
-                    JointTrajectory(points=[JointTrajectoryPoint(positions=[float(n)])])
-                    if k == "ac"
-                    else Float32MultiArray(data=[float(n)])
-                )
-                before = clock()
-                p.publish(m)
-                note("publish", seq=n, key=k, source=stamp, begin=before)
+                    origin.setdefault((k, n), clock())
+                backlog[k].append(n)
+                if 0 <= drift < 115_000_000 and case == "expired_burst":
+                    continue
+                for n in backlog[k]:
+                    m = (
+                        JointTrajectory(points=[JointTrajectoryPoint(positions=[float(n)])])
+                        if k == "ac"
+                        else Float32MultiArray(data=[float(n)])
+                    )
+                    before = clock()
+                    p.publish(m)
+                    note("publish", seq=n, key=k, source=origin[k, n], begin=before)
+                backlog[k].clear()
             done.wait(0.005)
 
     source = threading.Thread(target=publish)
@@ -161,7 +170,8 @@ def experiment(node, case, split, idx, events):
     watch = ChannelWatch(idx, clock())
     source.start()
     sink.start()
-    helper.start()
+    if split:
+        helper.start()
     result["original_peak_ms"] = 0
     usage = resource.getrusage(resource.RUSAGE_THREAD)
     try:
@@ -192,6 +202,8 @@ def experiment(node, case, split, idx, events):
                     raise
             else:
                 raise RuntimeError("no controller present")
+            if stale and "original_due" not in result:
+                result["original_due"] = int(min(probe.recv[k] for k in keys) * 1e9) + 100000001
             if stale:
                 result.setdefault("original_stale", clock())
             if (stale or (split and not ok)) and "ban" not in result:
@@ -211,7 +223,8 @@ def experiment(node, case, split, idx, events):
         done.set()
         start_busy.set()
         source.join()
-        helper.join()
+        if split:
+            helper.join()
         sink.join()
         for s in subs:
             node.destroy_subscription(s)
@@ -261,6 +274,9 @@ def main():
                 for x in content:
                     f.write(json.dumps(x) + "\n")
     for r in reports:
+        if r["case"] in ("busy", "catch_up"):
+            assert r["busy_end"] - r["busy_begin"] >= 103_000_000
+            assert (r["busy_thread"] != threading.get_native_id()) == r["split"]
         if r["split"]:
             assert ("ban" in r) == (r["case"] != "busy")
             if "ban" in r:
