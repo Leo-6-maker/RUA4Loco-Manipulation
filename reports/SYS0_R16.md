@@ -141,9 +141,13 @@ uv run --locked ruff check .
 uv run --locked ruff format --check .
 uv run --locked pytest -q
 PYTHONPATH=scripts .venv/bin/python -B scripts/run_r16.py check
-PYTHONPATH=scripts .venv/bin/python -B scripts/r16_ledger.py verify
+PYTHONPATH=scripts .venv/bin/python -B scripts/r16_verify.py
 ```
 
 开发阶段实际使用 `scripts/run_r16.py feedback dev01`、`feedback dev02` 和 `receiver dev01`。目录按排他方式创建。封存后仅做只读核验，不重复登记。证据包括 `baseline.json`、`gate_map.csv`、`feedback_timeline.csv`、`feedback_matrix.csv`、`feedback-dev02/events.jsonl`、`receiver-dev01/windows.json`、`reference_chain.jsonl`、`trials.csv`、`effects.csv`、`build_manifest.json` 和 `seal.json`。原始实验室文件、模型、历史数据与 Windows 启动器不进入 Git。
 
 下一轮只需先解决两个授权与接口问题。其一，让既有唯一执行者能在原生初始化后合法交给静态参考，证实首窗与续装由同一代求解器携带。其二，接通可验证源时间的独立监督和可追踪的停止回执。先做零增量安装资格，再做完整站立、触达和活动取消。保持原参数和所有门槛。
+
+### 封存复验
+
+原 c01 封存 115 个文件，清单 SHA-256 为 `1a6d6cfcfbbe14f14bdfca52be130b543cc88a8ff5f9de6ce34b221bcb154c81`。初次复验按 Python 内存类型比较，遇到 JSON 将请求编号元组保存成数组、CSV 将稀疏停止字段写为空列。保留原文件和首次错误。改用独立只读复验器，按序列化格式比较请求链并逐字节复算三张 CSV，同时检查清单及两套代码摘要，全部一致。原封存 NEXT.md 的复验命令已由上文 `scripts/r16_verify.py` 替代。复验日志在 `outputs/SYS0-R16/verification/`。未重新采集或改变判定。
