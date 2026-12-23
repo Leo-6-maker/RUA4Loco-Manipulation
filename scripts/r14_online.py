@@ -9,6 +9,7 @@ import time
 from pathlib import Path
 
 import r13_online
+from r14_cursor import ControlCursor, post_event
 from r14_ready import Startup, check
 
 now = time.monotonic
@@ -85,44 +86,6 @@ class Source:
         self.journal.close()
 
 
-def controls(path, pid, keys):
-    # Inspect only complete rows committed by this exact frozen producer.
-    found = {k: [] for k in (1, 2, 14, 3, 7, 10)}
-    with (path / "sim2.bin").open("rb", buffering=0) as f:
-        check(f.read(8) == bytes(8), "trace overflow")
-        f.seek(704)
-        for j in range(1, 65537):
-            r = struct.unpack("<8d624xd8x", f.read(704))
-            if not r[0]:
-                break
-            check(r[0] == j and r[2] == pid and r[3] not in (15, 16), "trace origin or conflict")
-            if r[3] in found:
-                found[r[3]].append(r)
-    seq = list(range(1, len(keys) + 1))
-    for k in (1, 2, 14):
-        check(
-            [r[5] for r in found[k]] == seq and all(r[6] == 1 for r in found[k]),
-            "pending or duplicate input",
-        )
-    check([r[7] for r in found[2]] == [ord(c) for c in keys], "wrong payload")
-    reads = [r for r in found[3] if r[4] != 0]
-    check(
-        [r[4] for r in reads] == [int(c) + 27 for c in keys]
-        and [r[8] for r in reads] == [r[7] for r in found[14]],
-        "wrong key or cycle",
-    )
-    check(all(r[4] == 0 for r in found[7]), "input remains set")
-    n = len(found[10])
-    check(
-        n > 0
-        and len(found[3]) >= n
-        and len(found[7]) >= n
-        and all(found[k][n - 1][8] == n for k in (3, 7, 10)),
-        "uncommitted cycle",
-    )
-    return found[3][n - 1], found[10][n - 1]
-
-
 def snapshot(folder, width):
     with (folder / "hand.map").open("rb", buffering=0) as f:
         n, fault, pending = struct.unpack("<3Q", f.read(24))
@@ -177,7 +140,7 @@ def adapter(parent, ros, provider, grant):
         def facts(self):
             s = self.stream14
             s.poll()
-            read, applied = controls(self.out, s.child.pid, "0")
+            read, applied = self.cursor.update("0")
             n, h, sim = snapshot(self.out, provider.WIDTH)
             provider.fresh(h, now())
             low, high = self.cfg["height_range_m"]
@@ -217,7 +180,7 @@ def adapter(parent, ros, provider, grant):
             check(now() < s.gate.deadline, "startup deadline")
             if s.gate.state != "RL":
                 return False
-            r, a = controls(self.out, s.child.pid, "01")
+            r, a = self.cursor.update("01")
             n, h, sim = snapshot(self.out, provider.WIDTH)
             if not s.gate.active(now(), r[7], sim[2], any(abs(x) > 1e-8 for x in h[69:81])):
                 return False
@@ -248,7 +211,8 @@ def adapter(parent, ros, provider, grant):
                         return False
                     # Require a new completed control sample after receiving the signal.
                     _, row, _ = snapshot(self.out, provider.WIDTH)
-                    return row[0] > s.gate.done
+                    _, applied = self.cursor.update("0")
+                    return post_event(s.gate.done, self.recv, applied[1], row[0])
 
                 return super().spin(s.gate.deadline - now() - 1, ready)
             if self.step == "sent":
@@ -266,6 +230,7 @@ def adapter(parent, ros, provider, grant):
             s = self.stream14
             if value == "0":
                 check(self.step == "initial", "duplicate start")
+                self.cursor = ControlCursor(self.out, s.child.pid)
                 self.authority14 = self.owners14()
                 s.poll()
                 s.gate.arm(now(), self.cfg["warmup_stand_s"] + 1 + 10)
