@@ -69,6 +69,53 @@ def silent(ctf):
     )
 
 
+def prove_interval(out, acct, trace, spin):
+    """Bound a missed profiler event using the sole possible normal loop exit.
+
+    Never impute a handler timestamp. This is a read-only explanation for the
+    sealed B-active capture and cannot grant online permission.
+    """
+    require(out.name == "B-active" and sha(SRC / "receiver_lifecycle.py") == LIFE, "unregistered")
+    log = (out / "logs/latest/launch.log").read_text()
+    require(
+        log.count("sending signal 'SIGINT'") == 1
+        and "SIGTERM" not in log
+        and acct["closure"]["signals"] == ["SIGINT"]
+        and acct["publisher"]["signals"] == []
+        and acct["request_ns"] <= acct["closure"]["sent_ns"][0]
+        and "process has finished cleanly" in log
+        and acct["leaf"] == 0,
+        "signal ownership",
+    )
+
+    # A successful run with an explicit rclpy.shutdown() call in the pinned
+    # finally means ok() was still true. No path reinitializes the context.
+    # The only other break is the handler's stop flag. The target receives its
+    # signal from launch, after the owned supervisor trigger and before return.
+    def event(module, name, kind):
+        (item,) = [
+            e["ns"]
+            for e in trace
+            if e["module"] == module and e["name"] == name and e["kind"] == kind
+        ]
+        return item
+
+    require(
+        event("history_life", "spin_until_stopped", "call")
+        < acct["closure"]["sent_ns"][0]
+        <= event("history_life", "spin_until_stopped", "return")
+        <= event("rclpy.executors", "shutdown", "return")
+        <= event("rclpy.executors", "remove_node", "return")
+        <= event("rclpy.node", "destroy_node", "return")
+        <= event("rclpy", "shutdown", "call")
+        <= event("rclpy", "shutdown", "return")
+        <= event("history_life", "run", "return")
+        and spin >= 0,
+        "cannot establish ordered exit",
+    )
+    return [0.0, spin]
+
+
 def assess(out):
     acct = read(out / "account.json")
     trace = read(out / "lifetime.json")
@@ -138,9 +185,15 @@ def assess(out):
     spin = at("spin_until_stopped" if managed else "spin")
     executor = at("shutdown", module="rclpy.executors")
     destroy = at("destroy_node")
+    interval = None
     if managed:
+        if marker is None:
+            interval = prove_interval(out, acct, trace, spin)
+        else:
+            interval = [marker, marker]
         require(
-            end["restored"] and 0 <= marker <= spin <= executor <= destroy <= shutdown,
+            end["restored"]
+            and 0 <= interval[0] <= interval[1] <= spin <= executor <= destroy <= shutdown,
             "shutdown ordering",
         )
     require(
@@ -149,7 +202,7 @@ def assess(out):
         else sent[0]["ns"] < t < sent[-1]["ns"],
         "phase",
     )
-    return dict(
+    result = dict(
         slot=out.name,
         sent=len(sent),
         take=len(take),
@@ -175,6 +228,10 @@ def assess(out):
         online=False,
     )
 
+    if interval is not None:
+        result.update(stop_bounds_ms=interval, handler_measured=marker is not None)
+    return result
+
 
 def run(slot):
     require(
@@ -191,9 +248,13 @@ def run(slot):
         for earlier in ARMS[: ARMS.index(slot)]:
             folder = ROOT / earlier
             freeze = read(folder / "reservation.json")["commit"]
-            if earlier == "A-active":
+            if earlier in ("A-active", "B-active"):
                 require(
-                    freeze == "1b4c40373b1a679bbf3f974110bb6cbfc2b76ab0"
+                    freeze
+                    == {
+                        "A-active": "1b4c40373b1a679bbf3f974110bb6cbfc2b76ab0",
+                        "B-active": "f74710973b128e860bfa2ca7ec4ca95b55c88228",
+                    }[earlier]
                     and not git(
                         "diff",
                         freeze,
@@ -205,7 +266,7 @@ def run(slot):
                     and read(folder / "ctf.json") == decode(folder),
                     "acquisition changed",
                 )
-                result = read(ROOT / "A-active.review.json")
+                result = read(ROOT / (earlier + ".review.json"))
             else:
                 require(freeze == git("rev-parse", "HEAD"), "freeze")
                 result = read(folder / "result.json")

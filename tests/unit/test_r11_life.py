@@ -41,3 +41,22 @@ def test_output_proof(monkeypatch):
             silent(logs | dict(unmatched_rcl_join_by_message={target: 2}))
     with pytest.raises(ValueError):
         silent(logs | dict(rmw_publish={TOPIC: 300, "/rosout": 1}))
+
+
+def test_review_never_fills_in_time(monkeypatch):
+    monkeypatch.syspath_prepend("scripts")
+    from r11_life import ROOT, assess, prove_interval, read
+
+    slot = ROOT / "B-active"
+    # Analysis is local-only and also requires the frozen runtime.
+    if not (slot / "failure.json").exists():
+        pytest.skip("local trace")
+    result = assess(slot)
+    assert not result["online"] and result["request_ms"] is None and not result["handler_measured"]
+    assert result["stop_bounds_ms"] == [0.0, result["spin_ms"]]
+    acct = read(slot / "account.json")
+    trace = read(slot / "lifetime.json")
+    with pytest.raises(ValueError):
+        prove_interval(slot, acct, [e for e in trace if e["module"] != "rclpy"], result["spin_ms"])
+    with pytest.raises(ValueError):
+        prove_interval(slot, acct | dict(leaf=1), trace, result["spin_ms"])
