@@ -37,7 +37,7 @@ def digest(obj):
     ).hexdigest()
 
 
-def execute(ros, manager, node, proc, tag, snapshot):
+def execute(ros, manager, node, proc, tag, snapshot, scenario=None):
     from go2_x5_planning.ee_trajectory import Pose
     from ocs2_msgs.msg import MpcFlattenedController, MpcObservation, MpcTargetTrajectories
     from ocs2_msgs.srv import Reset
@@ -152,7 +152,10 @@ def execute(ros, manager, node, proc, tag, snapshot):
         note("reset_replaced_old")
         windows.clear()
         t += 0.1
-    if tag.startswith("reset"):
+    if scenario is not None:
+        assert tag == "WX" and not fault
+        scenario(manager, node, proc, snapshot, ee, ob, send, msg, exclusive, pump, tick, windows)
+    elif tag.startswith("reset"):
         tick(0, initial)
     else:
         phase = int(tag[1])
@@ -283,7 +286,7 @@ def execute(ros, manager, node, proc, tag, snapshot):
     )
 
 
-def main():
+def main(scenario=None):
     isolated()
     import rclpy
     from go2_x5_planning import ee_trajectory_node as provider
@@ -348,7 +351,7 @@ def main():
     with Path("solver.log").open("xb") as log:
         proc = subprocess.Popen(args, stdout=log, stderr=log, stdin=subprocess.DEVNULL)
         try:
-            result = execute(rclpy, manager, node, proc, tag, snap)
+            result = execute(rclpy, manager, node, proc, tag, snap, scenario)
         finally:
             if proc.poll() is None:
                 proc.send_signal(signal.SIGINT)
