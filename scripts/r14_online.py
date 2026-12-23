@@ -10,6 +10,7 @@ from pathlib import Path
 
 import r13_online
 from r14_cursor import ControlCursor, post_event
+from r14_observer import targeted
 from r14_ready import Startup, check
 
 now = time.monotonic
@@ -101,7 +102,7 @@ def snapshot(folder, width):
 
 
 def adapter(parent, ros, provider, grant):
-    check(grant["version"] == "SYS0-R14.1" and grant["entry"] == "r14_online.py", "wrong campaign")
+    check(grant["version"] == "SYS0-R14.2" and grant["entry"] == "r14_online.py", "wrong campaign")
 
     class Ready(parent):
         step = "initial"
@@ -275,4 +276,4 @@ def adapter(parent, ros, provider, grant):
 
 
 if __name__ == "__main__":
-    raise SystemExit(r13_online.main(adapter))
+    raise SystemExit(r13_online.main(adapter, targeted))

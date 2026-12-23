@@ -29,7 +29,7 @@ from r14_score import qualify
 
 from rua.studio.feed import own
 
-OUT = FIRST.parent / "c02"
+OUT = Path("outputs/SYS0-R14.2/c03")
 SLOTS = ("D0", "X1", "X2", "Q-D", "Q-A")
 PROTOCOL = Path("docs/protocols/SYS0_R14.md")
 LOCK = OUT / "registration.json"
@@ -68,6 +68,26 @@ def preflight():
         and not any((FIRST / k).exists() for k in SLOTS[1:]),
         "prior stop",
     )
+    prior = FIRST.parent
+    second = prior / "c02"
+    require(
+        sha(prior / "seal.json")
+        == "46f0c63b3375b08954b764e1b60b00b9ed27dd2647108de184fc61fb50ee90a3"
+        and {k: v for k, v in index(prior).items() if k != "seal.json"} == read(prior / "seal.json")
+        and read(second / "D0/verdict.json")["qualified"]
+        and not read(second / "X1/verdict.json")["qualified"]
+        and not any((second / k).exists() for k in SLOTS[2:])
+        and sha(second / "observer.csv")
+        == "0c2ccc19c3838283ba9f7c0ffdc5cd23a6854aa45492da07a5807903d287ebbb",
+        "prior cohorts closed",
+    )
+    grant = read(OUT / "authority.json")
+    require(
+        grant["version"] == "SYS0-R14.2"
+        and grant["limit"] == len(SLOTS)
+        and grant["authority"] == "授权 R14.2，独立最多 5 次，若再失败即停组汇报",
+        "budget",
+    )
     require(
         read(OUT / "authority.json")["slots"] == list(SLOTS)
         and read(FIRST / "development/summary.json")["projections_identical"]
@@ -91,7 +111,9 @@ def preflight():
     )
     require(decision["ONLINE_GATE"] == "ELIGIBLE_FOR_X2", "managed path")
     return spec, dict(
-        version="SYS0-R14.1",
+        version="SYS0-R14.2",
+        previous_group=sha(prior / "seal.json"),
+        listener=sha(Path("scripts/r14_observer.py")),
         previous_dev=sha(FIRST / "D0.seal"),
         authority=sha(OUT / "authority.json"),
         base=BASE,

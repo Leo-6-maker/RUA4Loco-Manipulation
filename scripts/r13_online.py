@@ -31,7 +31,7 @@ def after_denial(cls, provider):
     return ObservedDenial
 
 
-def main(startup=None):
+def main(startup=None, listener=None):
     private()
     import ros_probe
     import sys0_probe as p
@@ -79,11 +79,17 @@ def main(startup=None):
             )
 
     event(log, "OPEN")
-    sys.setprofile(observer)
     try:
-        rc = ros_probe.main()
+        if listener is not None:
+            with listener(observer, code, action):
+                rc = ros_probe.main()
+        else:
+            sys.setprofile(observer)
+            try:
+                rc = ros_probe.main()
+            finally:
+                sys.setprofile(None)
     finally:
-        sys.setprofile(None)
         event(log, "CLOSE")
     return rc
 
