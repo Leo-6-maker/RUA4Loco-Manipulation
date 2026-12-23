@@ -28,6 +28,15 @@ controller fixed when comparing these mechanisms. Preserve the original safety r
 
 ## Immediate decision
 
+[SYS0-R16](reports/SYS0_R16.md) verified the existing receiver in an isolated
+graph and traced the initial solver target to the first enabled EE sample.
+Both recorded entry screens failed, so no native motion was sent.
+Confirm the [handoff contract](docs/research/SYS0_R16_HANDOFF.md), source
+freshness, initial ownership and stop receipts before qualifying continuous
+reach and active cancellation. Keep contact tasks gated.
+
+## Earlier R15 decision
+
 [SYS0-R15](reports/SYS0_R15.md) restored a stale request to one native
 unloaded gripper macro in P2-B. Both stale comparisons were ineligible.
 In a separate cohort P3-B received one macro and stopped on feedback age
