@@ -12,7 +12,7 @@ from r7_common import lines, rows
 from r9_audit import folder
 from r9_campaign import ROOT, WS, read, require, save, sha, stage
 
-from rua.harness.evidence import canonical
+from rua.harness.evidence import canonical, digest
 
 
 def prefix():
@@ -195,12 +195,32 @@ def execute(out):
 def run():
     path = ROOT / "M0/contract.json"
     card = read(path)
+    from r9_contract import contract
+
+    require(
+        read(ROOT / "state.json")["results"]["M1"].startswith("INTERRUPTED"),
+        "development repair only",
+    )
+    previous = card
+    card = contract()
+    updated = card["scoring_files"]["scripts/r9_macro.py"]
+    require(
+        card
+        == dict(
+            previous, scoring_files={**previous["scoring_files"], "scripts/r9_macro.py": updated}
+        ),
+        "only caller may change",
+    )
+    require(
+        "0.501631167 <= 0.5" in (ROOT / "tests/budget-red.log").read_text(),
+        "missing failure regression",
+    )
     require(
         all(sha(Path(k)) == v for k, v in (card["scoring_files"] | card["sources"]).items()),
         "frozen files",
     )
     projection = prefix()
-    with stage("M1", ["M0"], sha(path)) as (out, res):
+    with stage("M1-f1", ["M0"], digest(card)) as (out, res):
         save(out / "contract.json", card)
         save(out / "prefix.json", projection)
         execute(out)

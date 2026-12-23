@@ -26,7 +26,7 @@ QUEUE = read(AUTH / "SYS0_R9_QUEUE.json")
 INST = WS / "install/lib/python3.12/site-packages"
 MANAGER = INST / "go2_x5_planning/ee_trajectory_node.py"
 DIAGNOSTICS = ("D1-S", "D2-D", "D2-A")
-SLOTS = ("A0", "M0", "X0", *DIAGNOSTICS, "X1", "M1", "Z0")
+SLOTS = ("A0", "M0", "X0", *DIAGNOSTICS, "X1", "M1", "M1-f1", "Z0")
 
 
 def previous():

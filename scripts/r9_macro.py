@@ -56,6 +56,10 @@ def precheck(trial, reading, now, validate_hand):
     return digest(reading)
 
 
+def request_deadline(start, received, budget):
+    return min(start, received) + budget
+
+
 class MacroDispatch:
     """R8 Runtime callables, with a capability limited to an isolated recording endpoint."""
 
@@ -109,7 +113,7 @@ class MacroDispatch:
             "fingers",
             {},
             "stance-cache",
-            start + self.card["decision_s"],
+            request_deadline(start, public["stamp"], self.card["decision_s"]),
             "finger_slide",
             version=VERSION,
         )
