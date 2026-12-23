@@ -28,12 +28,13 @@ controller fixed when comparing these mechanisms. Preserve the original safety r
 
 ## Immediate decision
 
-[SYS0-R14](reports/SYS0_R14.md) tied a single RL request to the full GetUp
-completion event and fresh state. Both R14.1 starts reached RL and WBC.
-The development check passed. X1 stopped on stale feedback during the
-standing check. The 100 ms protection remains active. Both cohorts are closed.
-The narrower receipt listener has only offline evidence. A new authorized cohort
-must pass development and both cold starts before the paired gripper trials.
+[SYS0-R14.2](reports/SYS0_R14.md) passed the development gate, two native
+cold starts and a paired veto and release of the existing unloaded gripper
+macro. Q-D suppressed the original call. Q-A invoked it once. All three
+physical effects passed the 150 ms contract and every exit was clean.
+Preserve the two earlier interrupted cohorts. Keep the 100 ms protection.
+Next compare rejection of stale observations with one bounded reread.
+Qualify pause compatibility independently. Reaching and object grasp remain gated.
 
 ## Earlier R13 decision
 

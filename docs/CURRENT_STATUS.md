@@ -2,7 +2,9 @@
 
 **当前主线是在原生 Go2-X5 冻结 WBC 上验证 Execution Harness，停用旧 R6 队列。E005-R1 仅作辅助，暂停 E003-R4 RR 专项。** [路线图](../ROADMAP.md) · [架构](ARCHITECTURE.md) · [复现步骤](START_HERE.md) · [CI](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/actions/workflows/ci.yml)
 
-- **[SYS0-R14 起立就绪与真实派发](../reports/SYS0_R14.md)** 首版 D0 发前拒绝。R14.1 的 D0、X1 各实读一次键 1，均在第 638 周期进入 RL。D0 通过，X1 在 WBC 站立检查遇到 EE 反馈年龄 126.56 ms，已保护性 HOLD 并停组。X2 与 Q 未准入。仅监听目标方法的改动已有离线对照，缺新组原生验证。[协议](protocols/SYS0_R14.md) · [Studio](STUDIO.md)
+- **[SYS0-R14.2 原生宏对照通过](../reports/SYS0_R14.md)** 独立组五槽均通过。两次正式站立满足冷启动一致性。Q-D 在真实机会撤销，原宏零调用。Q-A 实收一次，独立指距 81.048 → 7.049 → 81.048 mm，连续到位 156、158、732 ms。五次退出均通过。仅确认一次空载配对。下一步验证发前过期与一次有界重读。[协议](protocols/SYS0_R14.md) · [Studio](STUDIO.md)
+
+- **[SYS0-R14 起立就绪与真实派发](../reports/SYS0_R14.md)** 首版 D0 发前拒绝。R14.1 的 D0、X1 各实读一次键 1，均在第 638 周期进入 RL。D0 通过，X1 在 WBC 站立检查遇到 EE 反馈年龄 126.56 ms，已保护性 HOLD 并停组。X2 与 Q 未准入。该组已封存。[协议](protocols/SYS0_R14.md) · [Studio](STUDIO.md)
 
 - **[SYS0-R13 原生启动与交接](../reports/SYS0_R13.md)** 已按正式指定的托管入口运行 X1（7bf8a6e5）。第 616 周期读到键 1，比推算起立就绪早 18 周期。等待 RL 模式确认超时，未进入 WBC，停止 X2 与 Q。原生宏效果未知。独立无执行器定步通过，本地双参考在第 5703 步撤销。下一步核实起立完成回执及保留墙钟保护的暂停屏障。[协议](protocols/SYS0_R13.md) · [Studio](STUDIO.md)
 
