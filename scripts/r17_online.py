@@ -21,7 +21,12 @@ def build(parent, ros, provider, grant, seen):
         or grant["startup"] != {"version": "SYS0-R14.2", "entry": "r14_online.py"}
     ):
         raise RuntimeError("standing only")
-    ready = adapter(parent, ros, provider, grant["startup"])
+    ready = adapter(
+        parent,
+        ros,
+        provider,
+        dict(**grant["startup"], binary=grant["binary"], run_id=grant["run_id"]),
+    )
 
     class Stand(ready):
         def __init__(self, folder):

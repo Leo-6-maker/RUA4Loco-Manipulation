@@ -55,3 +55,33 @@ def test_no_replacement(feed):
     for new in [r, dict(r, seq=2, dds=2, gid="2")]:
         with pytest.raises(RuntimeError):
             g.commit("bc", new)
+
+
+def test_actual_stand_dispatch_before_sim_with_stub(feed, tmp_path, monkeypatch):
+    online = importlib.import_module("r17_online")
+    ready = importlib.import_module("r14_online")
+    grant = dict(
+        slot="D0",
+        stage17="G1",
+        version="SYS0-R17",
+        entry="r17_online.py",
+        startup=dict(version="SYS0-R14.2", entry="r14_online.py"),
+        binary="fake",
+        run_id="epoch",
+    )
+    observed = []
+    cls = online.build(object, None, None, grant, {})
+    obj = object.__new__(cls)
+    obj.out = tmp_path
+    obj.children = []
+    obj.log = lambda *args: None
+    monkeypatch.setattr(ready.subprocess, "Popen", lambda args, **kw: SimpleNamespace(pid=5))
+    monkeypatch.setattr(ready, "Source", lambda out, p, epoch: observed.append((p.pid, epoch)))
+    with pytest.raises(RuntimeError):
+        obj.start("sim", ["other", "go2_x5", "scene"])
+    obj.start("sim", ["fake", "go2_x5", "scene"])
+    assert observed == [(5, "epoch")]
+    with pytest.raises(RuntimeError):
+        obj.request()
+    with pytest.raises(RuntimeError):
+        obj.action()
