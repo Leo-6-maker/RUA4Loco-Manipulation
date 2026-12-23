@@ -28,6 +28,16 @@ controller fixed when comparing these mechanisms. Preserve the original safety r
 
 ## Immediate decision
 
+[SYS0-R11](reports/SYS0_R11.md) located the initial drop at or before the first
+applied WBC arm command in four recorded startups. The later positive offset
+remains above the 10 mm admission limit. Four private observation streams exercised
+the installed manager with zero control publications. Verify shutdown with representative
+EE activity and formal authority for a fixed dual reference during initialization.
+Keep X2 and reach gated until their respective prerequisites hold.
+[Protocol](docs/protocols/SYS0_R11.md) · [Studio](docs/STUDIO.md)
+
+## Previous Expert evidence
+
 [SYS0-R10](reports/SYS0_R10.md) ran the pinned Expert numerical methods through 131
 synthetic decisions. Across four recorded WBC prefixes the old binding reduced the first
 interval to 0.0059 mm while the initial measured gap remained over 32 mm. All eight

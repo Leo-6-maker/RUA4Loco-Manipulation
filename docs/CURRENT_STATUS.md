@@ -2,6 +2,8 @@
 
 **当前主线是在原生 Go2-X5 冻结 WBC 上验证 Execution Harness，停用旧 R6 队列。E005-R1 仅作辅助，暂停 E003-R4 RR 专项。** [路线图](../ROADMAP.md) · [架构](ARCHITECTURE.md) · [复现步骤](START_HERE.md) · [CI](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/actions/workflows/ci.yml)
 
+- **[SYS0-R11 接管与原节点退出](../reports/SYS0_R11.md)** 四条 WBC 记录首帧重合。首次实际应用臂命令时，TCP 已下落 10.68–12.59 mm，站立检查末的位置偏差为 32.49–32.84 mm。已复用原双参考保持和增量接续函数。四次原节点只收观测共 1,085 次回调，零控制发布。带 EE 的完整退出与 10 mm 运动准入仍未满足，整机启动 0。下一步优先核验完整退出合同和初始化双参考权限。[冻结协议](protocols/SYS0_R11.md) · [Windows 回放](STUDIO.md)
+
 - **[SYS0-R10 本机复用 Expert 与生命周期](../reports/SYS0_R10.md)** e01 复算原任务 8/8、加移动 7/8。原数值函数完成 131 次合成决策。四条 WBC 真实前缀的 8 个影子提案均被 10 mm 门槛拒绝。两次真实只收 ROS 对照正常，原节点在禁用参考时仍可能发布目标。L1 阻塞，整机 0/12。下一步分别核对同版节点无控制输出的退出入口和 WBC 接管时已消费的参考原点。[复核](protocols/SYS0_R10.md) · [回放](STUDIO.md)
 
 - **[SYS0-R9 原生双指复合技能派发](../reports/SYS0_R9.md)** m01 已封组，原生调用 0 次，整机启动 0/12。原 mark 到独立记录端已验证撤销后 0 实收和放行后 1 实收，意图后中断可未送达。3 次活跃或已确认取消息的隔离诊断正常结束，尚无同版轨迹节点独立退出路径的资格证据。X1 阻塞 X2、Q0、P0。[执行索引](protocols/SYS0_R9.md) · [维护者复核](../reports/SYS0_R9/maintenance.md) · [事件回放](STUDIO.md)
