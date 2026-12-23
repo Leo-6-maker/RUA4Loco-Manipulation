@@ -42,7 +42,7 @@ def test_wall_timeout_survives_pause():
 def test_sealed_tick_5128_requires_source_clock_domain():
     from types import SimpleNamespace
 
-    from r13_reference import source_stamp
+    from rua.backends.step_runtime import source_stamp
 
     raw = 10.256000000000094
     source = source_stamp(SimpleNamespace(sim_s=raw))

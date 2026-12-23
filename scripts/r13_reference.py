@@ -10,13 +10,8 @@ from r7_common import read, require, rows, sha, write
 from r10_pure import load, matrix
 from r13_registry import R12, reserve
 
-from rua.backends.step_runtime import Quota, StepRuntime
+from rua.backends.step_runtime import Quota, StepRuntime, source_stamp
 from rua.harness.evidence import digest
-
-
-def source_stamp(frame):
-    # The historical /clock adapter publishes integer nanoseconds, never raw mjData doubles.
-    return round(frame.sim_s * 1e9) / 1e9
 
 
 class LocalReceiver:

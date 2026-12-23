@@ -156,3 +156,8 @@ class StepRuntime:
                 raise
         finally:
             self._lock.release()
+
+
+def source_stamp(frame):
+    # The historical /clock adapter publishes integer nanoseconds, never raw mjData doubles.
+    return round(frame.sim_s * 1e9) / 1e9
