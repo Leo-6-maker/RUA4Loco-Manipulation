@@ -315,6 +315,67 @@ def release(out):
     print(len(archive), "cards", sum(len(v["data"]) for v in archive.values()), "positions")
 
 
+def transitions(out):
+    """Check if the enabled-only diagnosis includes the actual post-HOLD traffic."""
+    from collections import defaultdict
+
+    summary, detail = [], []
+    for row in records(ROOT / "review/macro_exit.csv"):
+        run = row["run"]
+        (folder,) = R6.glob("runs/*" + run)
+        require(
+            sha(folder / "hashes.json") == row["source"]
+            and sha(folder / "ros.jsonl") == read(folder / "hashes.json")["ros.jsonl"],
+            "mode trace",
+        )
+        log = lines(folder / "ros.jsonl")
+        ack, hold = [t for t, k, v in log if k == "mode" and v in ("WBC", "HOLD")]
+        seen = defaultdict(list)
+        for t, k, v in log:
+            if k == "ee":
+                seen[v[0]].append((t, v[1], v[2]))
+            if k != "target_window" or ack <= t <= hold:
+                continue
+            (stamp,), (target,) = v
+            hits = [
+                wall
+                for wall, pose, mode in seen[stamp]
+                if mode == 0 and wall <= t and pose == target
+            ]
+            detail.append(
+                dict(
+                    run=run,
+                    phase="PRE_WBC" if t < ack else "POST_HOLD",
+                    probe_target_s=t,
+                    controller_s=stamp,
+                    dim=len(target),
+                    exact_preceding_disabled_matches=len(hits),
+                    ee_rx_s=hits[0] if len(hits) == 1 else None,
+                    relative_ms=1000 * (t - (ack if t < ack else hold)),
+                )
+            )
+        for name in ("PRE_WBC", "POST_HOLD"):
+            segment = [r for r in detail if r["run"] == run and r["phase"] == name]
+            summary.append(
+                dict(
+                    run=run,
+                    phase=name,
+                    leaf_exit=int(row["ee_trajectory_node"]),
+                    disabled_ee=sum(
+                        k == "ee" and v[2] == 0 and (t < ack if name == "PRE_WBC" else t > hold)
+                        for t, k, v in log
+                    ),
+                    windows=len(segment),
+                    matched=sum(r["exact_preceding_disabled_matches"] == 1 for r in segment),
+                    nearest_transition_ms=min(abs(r["relative_ms"]) for r in segment),
+                    last_matches=segment[-1]["exact_preceding_disabled_matches"],
+                    actual_publisher_id=None,
+                )
+            )
+    rows(out / "mode_coverage.csv", summary)
+    rows(out / "hold_targets.csv", detail)
+
+
 def check():
     verify()
     with tempfile.TemporaryDirectory() as tmp:
@@ -322,6 +383,7 @@ def check():
         rows(folder / "parser_recheck.csv", regression())
         export(folder, analyze())
         release(folder)
+        transitions(folder)
         for k, v in index(folder).items():
             require(sha(HOME / k) == v, k)
     if (HOME / "seal.json").exists():
@@ -337,5 +399,6 @@ if __name__ == "__main__":
         check()
     elif sys.argv[1:] == ["build"]:
         release(HOME)
+        transitions(HOME)
     else:
         raise SystemExit("expected build or verify")
