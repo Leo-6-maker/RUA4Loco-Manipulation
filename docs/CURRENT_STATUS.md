@@ -1,6 +1,10 @@
 # 当前状态
 
-> **当前交办 · SYS0-R16**　[本地 Codex 入口](plans/SYS0_R16_NATIVE_REACH.md) · [R15 复核](research/SYS0_R16_R15_REVIEW.md) · [实验协议](protocols/SYS0_R16_VALIDATION.md) · [队列](plans/SYS0_R16_QUEUE.json) · [离线判定案例](plans/SYS0_R16_CASES.json)
+> **当前交办 · SYS0-R18**　[本机 Codex 入口](plans/SYS0_R18_REFERENCE_REVOCATION.md) · [R17B 审核与源码探针](research/SYS0_R18_R17B_REVIEW.md) · [验收协议](protocols/SYS0_R18_VALIDATION.md) · [队列](plans/SYS0_R18_QUEUE.json) · [判别用例](plans/SYS0_R18_CASES.json)
+
+本机 R17B（`dea773b`）报告了禁用期迟到的旧 14D 轨迹重回冻结 MPC 的隔离反例。整机启动 0 次。新监督仅隔离验证，原生触达、活动取消和抓持没有新增资格。R18 先交付可撤销参考请求及合法新请求的成对验证，并行准备站立与运动准入。计划本身不开放原生启动。此分支只更新任务和研究资料，不含本地应用与数据。以下旧计划仅供追溯。
+
+> **历史计划 · SYS0-R16**　[本地 Codex 入口](plans/SYS0_R16_NATIVE_REACH.md) · [R15 复核](research/SYS0_R16_R15_REVIEW.md) · [实验协议](protocols/SYS0_R16_VALIDATION.md) · [队列](plans/SYS0_R16_QUEUE.json) · [离线判定案例](plans/SYS0_R16_CASES.json)
 
 按本机摘要，R14.2 完成原生空载夹爪宏否决及放行。R15 正式 P2-B 在重读后完成一次真实物理宏，P2-A 资格不完整，P3-B 进入宏后因反馈超时停止，手指指令为零。尚无合格的过期条件配对。封存该组。R16 优先验证完整反馈保护和连续 WBC 无接触触达与活动取消，条件不足不派发。此分支仅交付计划，R15 代码与原始数据仍在本机。旧计划不重新启动。
 

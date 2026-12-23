@@ -1,0 +1,235 @@
+{
+  "schema": "rua.sys0.r18.plan.v1",
+  "plan_ref": "plan/sys0-r18-reference-revocation",
+  "pin": "PLAN_SHA",
+  "plan_parent": "75fb48e4e93b2c080e553e748310387d2a777018",
+  "local_branch": "research/sys0-r17b-reference-handoff",
+  "local_prefix": "dea773b",
+  "new_branch": "research/sys0-r18-reference-revocation",
+  "files": [
+    "docs/plans/SYS0_R18_REFERENCE_REVOCATION.md",
+    "docs/research/SYS0_R18_R17B_REVIEW.md",
+    "docs/protocols/SYS0_R18_VALIDATION.md",
+    "docs/plans/SYS0_R18_QUEUE.json",
+    "docs/plans/SYS0_R18_CASES.json"
+  ],
+  "simulation_only": true,
+  "executable": false,
+  "auto_launch": false,
+  "native_cap": 0,
+  "allow_replacement": false,
+  "native_reference_trials": 0,
+  "hardware_allowed": false,
+  "rules": [
+    "requires means verified prerequisites for the stated scope, not completion alone. Every ROS path also requires A1 except the separately gated standing annex after isolated teardown.",
+    "uses_if_available lists evidence inputs only, never blockers. Refresh decisions with available results before Z. A missing comparison forbids a comparative claim, not other research.",
+    "Run R0 minimum controls before freezing B when available. Start with X01 X02 X03 P01 P02 and clean P04. Software fallback stays labeled software.",
+    "Never promote a protocol fixture or candidate prototype to an installed or native qualification. Use the validation protocol for scope, stop and evidence rules.",
+    "Count one focused local correction per identified path before freezing. Preserve failures. Do not spend native slots on debugging. Always run Z.",
+    "after_terminal controls finalization order only. Skipped, blocked, failed, not authorized and not run are terminal. Close Z on interruption with incomplete work recorded."
+  ],
+  "stages": [
+    {
+      "id": "A0",
+      "requires": [],
+      "uses_if_available": [],
+      "cases": [],
+      "objective": "Reconcile local identity, authority, R17B evidence, applicable contracts and stop status.",
+      "always": false,
+      "slots": []
+    },
+    {
+      "id": "A1",
+      "requires": [
+        "A0"
+      ],
+      "uses_if_available": [],
+      "cases": [],
+      "objective": "Prove actuator-unreachable isolation, sole target writer per graph and clean teardown.",
+      "always": false,
+      "slots": []
+    },
+    {
+      "id": "R0",
+      "requires": [
+        "A1"
+      ],
+      "uses_if_available": [],
+      "cases": [
+        "X01",
+        "X02",
+        "X03",
+        "X04",
+        "P04"
+      ],
+      "objective": "Reproduce the original negative and positive controls, pin actual delivery order and coverage.",
+      "always": false,
+      "slots": []
+    },
+    {
+      "id": "R1",
+      "requires": [
+        "A0"
+      ],
+      "uses_if_available": [],
+      "cases": [
+        "X07",
+        "X08",
+        "X09"
+      ],
+      "objective": "Implement local cancellation ledger and candidate owner. Preserve original binding and guards. Start with failing tests.",
+      "always": false,
+      "slots": []
+    },
+    {
+      "id": "R2",
+      "requires": [
+        "A1",
+        "R1"
+      ],
+      "uses_if_available": [
+        "R0"
+      ],
+      "cases": [
+        "X01",
+        "X02",
+        "X03",
+        "X04",
+        "X05",
+        "X06",
+        "X10",
+        "X11",
+        "X12",
+        "P01",
+        "P02",
+        "P03",
+        "P04"
+      ],
+      "objective": "Compare A and B under matched orders. Classify scope of the prototype and missing production interfaces.",
+      "always": false,
+      "slots": []
+    },
+    {
+      "id": "F",
+      "requires": [
+        "A0"
+      ],
+      "uses_if_available": [],
+      "cases": [
+        "F01",
+        "F02"
+      ],
+      "objective": "Revalidate preview at commit and independently exercise feedback protection. Isolated ROS work also needs A1.",
+      "always": false,
+      "slots": []
+    },
+    {
+      "id": "H",
+      "requires": [
+        "A0"
+      ],
+      "uses_if_available": [
+        "R0",
+        "R1",
+        "R2",
+        "F"
+      ],
+      "cases": [
+        "H01",
+        "H02"
+      ],
+      "objective": "Compare J0/J1/J2 on predeclared shadow cases and all available traces. Compute decision denominators.",
+      "always": false,
+      "slots": []
+    },
+    {
+      "id": "D",
+      "requires": [
+        "A0"
+      ],
+      "uses_if_available": [
+        "R0",
+        "R2",
+        "F",
+        "G1",
+        "G2"
+      ],
+      "cases": [
+        "D01",
+        "D02"
+      ],
+      "objective": "Check DIRECT and INIT authority, common validity, actual policy use, clearance and next discriminating action.",
+      "always": false,
+      "slots": []
+    },
+    {
+      "id": "Z",
+      "requires": [],
+      "uses_if_available": [],
+      "cases": [],
+      "objective": "Always seal completed, failed, unknown, blocked and not-run items. Preserve original worktrees.",
+      "always": true,
+      "slots": [],
+      "after_terminal": [
+        "A0",
+        "A1",
+        "R0",
+        "R1",
+        "R2",
+        "F",
+        "H",
+        "D",
+        "G1",
+        "G2"
+      ]
+    }
+  ],
+  "standing_annex": {
+    "enabled": false,
+    "authorization_provided": false,
+    "automatic_fallback": false,
+    "separate_authorization_required": true,
+    "scope": "R18 standing only, approved unmodified native path with new supervisor, no new reference output, no fault injection, no re-enable. Outside default queue.",
+    "conditional_upper_bound": 2,
+    "conditions": [
+      "Explicit applicable standing authorization with charged slots",
+      "All applicable standing and feedback conditions verified",
+      "Isolation experiments shut down and separate fresh graph confirmed",
+      "Old work unreachable, no pending action or reachable stale ingress",
+      "Original guards, stop clearance, cleanup and sole owner verified"
+    ],
+    "slots": [
+      {
+        "id": "G1",
+        "requires": [
+          "A0",
+          "F"
+        ],
+        "objective": "One approved cold stand, normal stop and clean exit."
+      },
+      {
+        "id": "G2",
+        "requires": [
+          "G1"
+        ],
+        "objective": "Same-version independent stand and within-variant comparison."
+      }
+    ],
+    "on_failure": "Charge started slot, halt all further native work, preserve evidence and continue independent offline work."
+  },
+  "excluded": [
+    "I1",
+    "H1 native hold",
+    "H2 native hold",
+    "CE1",
+    "V1",
+    "active cancellation on native graph",
+    "grasp",
+    "workcell",
+    "base motion",
+    "hardware",
+    "controller tuning",
+    "automatic retry",
+    "remote application push"
+  ]
+}

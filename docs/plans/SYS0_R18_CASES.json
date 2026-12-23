@@ -1,0 +1,417 @@
+{
+  "schema": "rua.sys0.r18.cases.v1",
+  "kind": "test_design_only",
+  "executable": false,
+  "native_launches": 0,
+  "notes": [
+    "Symbolic orders specify inputs to local fixtures, never ROS commands or permissions.",
+    "Run every listed variant, one base version if no variants. Use separate sessions and preserve unmatched cases.",
+    "An expected test verdict is not an observed result. A negative control may violate the candidate contract.",
+    "Retire and enable events describe logical order. Record real mode, reset and per-owner causal evidence separately. All grants in this file are test-only.",
+    "For blocked transport orders use deterministic offline replay and mark the missing live layer NOT_RUN. Never modify the frozen solver to produce an order."
+  ],
+  "tiers": {
+    "software": "Deterministic harness fixtures. Exercise candidate owner callbacks where accessible.",
+    "owners": "A and B in separate isolated runs, or report the exact missing endpoint.",
+    "owners_mpc": "Isolated original and candidate owners with frozen MPC. Report endpoint and solver evidence separately.",
+    "feedback": "Supervisor and actual guard read path under isolated inputs.",
+    "decision": "Paired shadow decisions plus isolated test-only progress.",
+    "offline": "Historical traces or explicitly synthetic boundary cases."
+  },
+  "cases": [
+    {
+      "id": "X01",
+      "tier": "owners_mpc",
+      "name": "disabled_late_json",
+      "order": [
+        "old_active",
+        "disable",
+        "hold7",
+        "deliver_old_json",
+        "disabled_tick",
+        "hold7",
+        "enable",
+        "fresh_pair",
+        "tick",
+        "observe"
+      ],
+      "criterion": "A: seek reactivation of old14. B: reject before arming, retain measured holds and no new old window."
+    },
+    {
+      "id": "X02",
+      "tier": "owners_mpc",
+      "name": "late_across_enable",
+      "order": [
+        "old_active",
+        "send_old_delayed",
+        "disable",
+        "hold7",
+        "enable",
+        "fresh_pair",
+        "deliver_old_json",
+        "tick",
+        "observe"
+      ],
+      "criterion": "Reject an old intent even when current observations and receive time are fresh. Do not relabel at receipt."
+    },
+    {
+      "id": "X03",
+      "tier": "owners_mpc",
+      "name": "stored_source",
+      "order": [
+        "old_active",
+        "disable",
+        "hold7",
+        "start_before_or_after_enable",
+        "fresh_pair",
+        "tick",
+        "observe"
+      ],
+      "criterion": "No old publication for an unscoped empty start. Confirm delivery for both start orderings without a second JSON.",
+      "variants": [
+        "start while disabled followed by enable",
+        "enable followed by start"
+      ]
+    },
+    {
+      "id": "X04",
+      "tier": "owners_mpc",
+      "name": "idle_control",
+      "order": [
+        "old_active",
+        "disable",
+        "hold7",
+        "disabled_tick",
+        "hold7",
+        "enable",
+        "fresh_pair",
+        "tick",
+        "observe"
+      ],
+      "criterion": "No automatic reactivation of the old request. Distinguish no new publish from a solver still carrying an earlier goal."
+    },
+    {
+      "id": "X05",
+      "tier": "owners",
+      "name": "mixed_inputs",
+      "order": [
+        "old_active",
+        "disable",
+        "hold7",
+        "enable",
+        "skew_or_replay_state",
+        "deliver_old_start",
+        "tick",
+        "observe"
+      ],
+      "criterion": "No resurrection. Record EE time and observation time separately. Test a fresh request against the same inconsistent pair and disallow unsafe binding.",
+      "variants": [
+        "new EE with prior observation",
+        "old EE with new observation",
+        "reordered disabled or enabled event",
+        "missing mode edge without independent generation witness"
+      ]
+    },
+    {
+      "id": "X06",
+      "tier": "owners",
+      "name": "other_origins",
+      "order": [
+        "load_source",
+        "retire_epoch",
+        "try_restart_or_override",
+        "observe"
+      ],
+      "criterion": "Inventory each route. A controllable stale source cannot gain implicit authority. Prove unreachable routes from configuration.",
+      "variants": [
+        "startup file",
+        "completed trajectory plus empty start",
+        "marker",
+        "EE goal",
+        "base goal",
+        "clear",
+        "untagged JSON"
+      ]
+    },
+    {
+      "id": "X07",
+      "tier": "software",
+      "name": "cancel_publish_race",
+      "order": [
+        "prepare",
+        "schedule_cancel_and_commit",
+        "release_callback",
+        "observe"
+      ],
+      "criterion": "Serialize cancellation against commit at both sides. Zero dispatch if cancelled before source commit. No old final publish if owner retirement wins. Otherwise track in flight.",
+      "variants": [
+        "before source commit",
+        "after transfer before receiver admission",
+        "after bind before send",
+        "between final check and handoff",
+        "handoff before cancel"
+      ]
+    },
+    {
+      "id": "X08",
+      "tier": "software",
+      "name": "idempotence",
+      "order": [
+        "valid_request",
+        "duplicate_or_reorder",
+        "query",
+        "observe"
+      ],
+      "criterion": "No second request dispatch. Preserve monotonic window progress. Reject conflicting content. No retry on unknown delivery.",
+      "variants": [
+        "same ID and payload",
+        "same ID different payload",
+        "old window after newer",
+        "lost ACK",
+        "old ACK after new request",
+        "duplicate cancellation"
+      ]
+    },
+    {
+      "id": "X09",
+      "tier": "software",
+      "name": "scope_and_expiry",
+      "order": [
+        "issue",
+        "expire_or_retire",
+        "deliver_or_tick",
+        "observe"
+      ],
+      "criterion": "Enforce the applicable validity comparator at intake and every release. A mode bit cannot revive a retired request.",
+      "variants": [
+        "request cancelled without mode change",
+        "lease expires while queued",
+        "expiry after bind",
+        "TTL boundary before equal after",
+        "wrong owner",
+        "unknown provenance"
+      ]
+    },
+    {
+      "id": "X10",
+      "tier": "owners",
+      "name": "restart",
+      "order": [
+        "old_active",
+        "retire_epoch",
+        "restart_one_side",
+        "reuse_counters_and_time",
+        "deliver_old_json",
+        "tick",
+        "observe"
+      ],
+      "criterion": "New session must not inherit stale work even with repeated numeric time and sequence. Track any actual QoS redelivery separately.",
+      "variants": [
+        "issuer restart",
+        "owner restart",
+        "observer restart",
+        "subscriber joins late"
+      ]
+    },
+    {
+      "id": "X11",
+      "tier": "owners_mpc",
+      "name": "old_in_flight",
+      "order": [
+        "old_window_released",
+        "retire_epoch",
+        "new_hold_or_reset",
+        "delayed_delivery_or_observation",
+        "observe"
+      ],
+      "criterion": "Classify late transport versus re-arming. Owner retirement alone cannot certify downstream clearance. Block handoff while unresolved.",
+      "variants": [
+        "pre-retirement target reaches solver late",
+        "old policy observation delayed",
+        "old input resubmitted after reset"
+      ]
+    },
+    {
+      "id": "X12",
+      "tier": "owners_mpc",
+      "name": "reset_order",
+      "order": [
+        "enable",
+        "vary_reset_and_target_order",
+        "fresh_pair",
+        "observe"
+      ],
+      "criterion": "Distinguish readiness, reset request, server completion, buffer update and solver target. No inferred initialization authority.",
+      "variants": [
+        "external target before server reset",
+        "external target after reset",
+        "indistinguishable automatic hold"
+      ]
+    },
+    {
+      "id": "P01",
+      "tier": "owners_mpc",
+      "name": "fresh_after_fence",
+      "order": [
+        "old_active",
+        "disable",
+        "hold7",
+        "deliver_old_json",
+        "enable",
+        "fresh_pair",
+        "confirm_test_scope_clear",
+        "new_grant",
+        "distinct_fresh14",
+        "tick",
+        "observe"
+      ],
+      "criterion": "Show one accepted new intent, binding, correct windows and a distinguishable solver target under test authority. No old window revived."
+    },
+    {
+      "id": "P02",
+      "tier": "owners_mpc",
+      "name": "rolling_and_dimension",
+      "order": [
+        "new_grant",
+        "distinct_fresh14",
+        "tick",
+        "advance_and_tick",
+        "authorized_switch7",
+        "tick",
+        "observe"
+      ],
+      "criterion": "Preserve overlap at equal times for a single binding. Verify full 7D target after legitimate switch without residual base reference."
+    },
+    {
+      "id": "P03",
+      "tier": "owners_mpc",
+      "name": "intentional_reuse",
+      "order": [
+        "old_active",
+        "retire_epoch",
+        "fresh_pair",
+        "confirm_test_scope_clear",
+        "new_grant",
+        "fresh_same_geometry",
+        "tick",
+        "observe"
+      ],
+      "criterion": "A new explicitly authorized request may reuse geometry. Distinguish request provenance at owner from numerical target equivalence at solver."
+    },
+    {
+      "id": "P04",
+      "tier": "owners_mpc",
+      "name": "baseline_fresh",
+      "order": [
+        "clean_session",
+        "fresh_pair",
+        "new_grant",
+        "distinct_fresh14",
+        "tick",
+        "observe"
+      ],
+      "criterion": "A and B must both accept the legal clean control and carry equivalent bound windows under matched inputs."
+    },
+    {
+      "id": "F01",
+      "tier": "feedback",
+      "name": "preview_in_progress",
+      "order": [
+        "take_snapshot",
+        "start_preview",
+        "commit_new_feedback",
+        "finish_preview",
+        "recheck",
+        "observe"
+      ],
+      "criterion": "With admissible changes and verified full recheck allow progress. Reject invalidated results. At most one bounded recomputation and zero blind resubmissions.",
+      "variants": [
+        "still admissible",
+        "mode retired",
+        "geometry no longer valid",
+        "expiry",
+        "cancel concurrent with return"
+      ]
+    },
+    {
+      "id": "F02",
+      "tier": "feedback",
+      "name": "protected_channels",
+      "order": [
+        "start_monitor",
+        "block_business_only",
+        "drive_feedback_case",
+        "inspect_guard_and_stop"
+      ],
+      "criterion": "Verify independent progress and detection at actual guard read. Use original comparator around 100 ms and retain violation after recovery.",
+      "variants": [
+        "fresh throughout",
+        "arm stale",
+        "base stale",
+        "both stale",
+        "sequence frozen",
+        "old burst",
+        "out of order",
+        "threshold before equal after",
+        "required process exits"
+      ]
+    },
+    {
+      "id": "H01",
+      "tier": "decision",
+      "name": "false_success",
+      "order": [
+        "provider_complete",
+        "no_valid_effect_or_clearance",
+        "ask_successor"
+      ],
+      "criterion": "Block the dependent successor. Report protocol and physical evidence separately.",
+      "variants": [
+        "HOLD only",
+        "old intent reappears",
+        "accepted but effect failed",
+        "guard and success coincide",
+        "unknown application"
+      ]
+    },
+    {
+      "id": "H02",
+      "tier": "decision",
+      "name": "positive_handoff",
+      "order": [
+        "verified_scope",
+        "new_preconditions",
+        "ask_successor"
+      ],
+      "criterion": "Allow an eligible test-only successor. Prove nonzero coverage. No physical authorization."
+    },
+    {
+      "id": "D01",
+      "tier": "offline",
+      "name": "no_shared_validity",
+      "order": [
+        "early_grant",
+        "grant_expires",
+        "feedback_arrives",
+        "check_joint_interval"
+      ],
+      "criterion": "Reject even when max ready time beats the nominal deadline. Derive the intersection for each stage."
+    },
+    {
+      "id": "D02",
+      "tier": "offline",
+      "name": "geometric_scope",
+      "order": [
+        "read_old_endpoint",
+        "read_measured_pose",
+        "evaluate_original_gate"
+      ],
+      "criterion": "For a mandatory 10 mm full-window bound, reject a 32 mm starting discrepancy. Separate this from other contracts and actual motion.",
+      "variants": [
+        "first point outside",
+        "first point inside but later point outside",
+        "only a retrospective score applies"
+      ]
+    }
+  ]
+}

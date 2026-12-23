@@ -28,6 +28,21 @@ controller fixed when comparing these mechanisms. Preserve the original safety r
 
 ## Immediate decision
 
+Start with the [R18 assignment](docs/plans/SYS0_R18_REFERENCE_REVOCATION.md),
+[R17B review](docs/research/SYS0_R18_R17B_REVIEW.md),
+[validation protocol](docs/protocols/SYS0_R18_VALIDATION.md),
+[queue](docs/plans/SYS0_R18_QUEUE.json) and [cases](docs/plans/SYS0_R18_CASES.json).
+The application stays on the local R17B lineage. This branch carries planning material only.
+
+1. Reproduce stale reference reactivation under isolation. Test the original owner's
+   ability to revoke old work and accept a newly authorized request on the same trace.
+2. Evaluate successor decisions and feedback freshness independently. Prepare standing
+   qualification without granting native launch authority in this plan.
+3. Identify the first remaining obstacle to a supported, unloaded native reach.
+   Preserve the absolute tracking, cancellation and contact prerequisites.
+
+## Historical R16 decision
+
 Use the [R16 local handoff](docs/plans/SYS0_R16_NATIVE_REACH.md),
 [R15 evidence review](docs/research/SYS0_R16_R15_REVIEW.md),
 [validation protocol](docs/protocols/SYS0_R16_VALIDATION.md),
