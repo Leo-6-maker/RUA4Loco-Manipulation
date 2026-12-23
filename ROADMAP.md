@@ -28,6 +28,16 @@ controller fixed when comparing these mechanisms. Preserve the original safety r
 
 ## Immediate decision
 
+[SYS0-R15](reports/SYS0_R15.md) restored a stale request to one native
+unloaded gripper macro in P2-B. Both stale comparisons were ineligible.
+In a separate cohort P3-B received one macro and stopped on feedback age
+before any finger command. Both cohorts are closed. Leave P4 unused.
+Prioritize [continuous WBC reference ownership and receipts](reports/SYS0_R15_reference.md)
+before a bounded noncontact reach and active cancellation. Retain all safety
+limits. Object handling remains gated.
+
+## Earlier R14 decision
+
 [SYS0-R14.2](reports/SYS0_R14.md) passed the development gate, two native
 cold starts and a paired veto and release of the existing unloaded gripper
 macro. Q-D suppressed the original call. Q-A invoked it once. All three
