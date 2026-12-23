@@ -15,7 +15,9 @@ URDF = WS / "install/share/go2_x5_description/urdf/arx5_ac1_floating.urdf"
 
 def run(mode, tag):
     require(
-        mode in ("r16_feedback", "r17_feed", "r17_mpc", "r17_preview") and tag.isalnum(), "fixture"
+        mode in ("r16_feedback", "r17_feed", "r17_mpc", "r17_preview", "r17_faults")
+        and tag.isalnum(),
+        "fixture",
     )
     folder = OUT / (mode + "-" + tag)
     folder.mkdir()
