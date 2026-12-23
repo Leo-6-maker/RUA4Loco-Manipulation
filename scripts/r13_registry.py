@@ -134,6 +134,10 @@ def freeze():
         and not git("diff", BASE, "--", *FROZEN),
         "worktree",
     )
+    return frozen_installation()
+
+
+def frozen_installation():
     require(
         sha(R12 / "seal.json")
         == "cc17695344b08528845e11ef322f15884e252cca963e82960beb5e552d9fb690",

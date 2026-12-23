@@ -31,7 +31,7 @@ def after_denial(cls, provider):
     return ObservedDenial
 
 
-def main():
+def main(startup=None):
     private()
     import ros_probe
     import sys0_probe as p
@@ -48,16 +48,18 @@ def main():
         or spec["condition"] != "H0"
         or sys.argv[2] != grant["binary"]
         or grant["run_id"] != os.environ["R13_RUN"]
-        or slot not in ("X1", "X2", "Q-D", "Q-A")
-        or spec["sys0"]["stage"] != ("stand" if slot.startswith("X") else "fingers")
+        or slot not in (("D0", "X1", "X2", "Q-D", "Q-A") if startup else ("X1", "X2", "Q-D", "Q-A"))
+        or spec["sys0"]["stage"] != ("stand" if slot in ("D0", "X1", "X2") else "fingers")
     ):
         raise RuntimeError("registration")
     with (out.parent.parent / "claimed").open("x") as lock:
         lock.write(grant["run_id"])
         lock.flush()
         os.fsync(lock.fileno())
-    cls = build(p, slot, grant["run_id"])
+    cls = p.Trial if slot == "D0" else build(p, slot, grant["run_id"])
     ros_probe.Trial = after_denial(cls, p) if slot == "Q-D" else cls
+    if startup:
+        ros_probe.Trial = startup(ros_probe.Trial, ros_probe, p, grant)
     log = out / "receiver.jsonl"
     code = p.Trial.exercise.__code__
     action = p.Trial.action.__code__

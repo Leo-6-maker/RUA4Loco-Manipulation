@@ -50,21 +50,25 @@ exit "$rc"
 
 
 def preflight():
-    ref = freeze()
+    return inherited(freeze(), ROOT, SCRIPT)
+
+
+def inherited(ref, root, script):
+    prefix = root / "staging-v2"
     require(
-        sha(ROOT / "seal.json") == APPOINTED
-        and read(ROOT / "seal.json") == {k: v for k, v in index(ROOT).items() if k != "seal.json"},
+        sha(root / "seal.json") == APPOINTED
+        and read(root / "seal.json") == {k: v for k, v in index(ROOT).items() if k != "seal.json"},
         "r01",
     )
-    validate()
-    evidence = read(PREFIX / "sources.json")
+    validate(root, script)
+    evidence = read(prefix / "sources.json")
     require(
-        index(PREFIX / "overlay") == evidence["overlay"]
-        and all(sha(SCRIPT / k) == v for k, v in evidence["scripts"].items()),
+        index(prefix / "overlay") == evidence["overlay"]
+        and all(sha(script / k) == v for k, v in evidence["scripts"].items()),
         "private management pins",
     )
     for k in ("A1-2", "A1-4"):
-        r = read(ROOT / k / "result.json")
+        r = read(root / k / "result.json")
         require(
             r["entry"] == "managed"
             and r["matched"] == r["targets"] > 0
@@ -74,11 +78,11 @@ def preflight():
             "managed path",
         )
         require(
-            all(sha(Path(p)) == h for p, h in read(ROOT / k / "identity.json")["binaries"].items()),
+            all(sha(Path(p)) == h for p, h in read(root / k / "identity.json")["binaries"].items()),
             "ROS libraries",
         )
     require(
-        shutil.disk_usage(ROOT).free > 4 * 1024**3 and "microsoft" in os.uname().release.lower(),
+        shutil.disk_usage(root).free > 4 * 1024**3 and "microsoft" in os.uname().release.lower(),
         "host",
     )
     require(
@@ -146,14 +150,14 @@ def preflight():
     require(all(sha(Path(p)) == h for p, h in ref["probe"].items()), "probe")
     require(
         sha(Path("scripts/run_sys0.py")) == ref["interface"]
-        and sha(ROOT / "source/receiver_lifecycle.py") == LIFE,
+        and sha(root / "source/receiver_lifecycle.py") == LIFE,
         "source",
     )
     spec.update(sys0=baseline["sys0"], trial="hold", build_id=baseline["build_id"])
     return spec
 
 
-def env(folder):
+def env(folder, root=ROOT):
     codegen = folder.parent.parent / "codegen"
     codegen.mkdir()
     data = dict(
@@ -163,7 +167,7 @@ def env(folder):
         WBC_ROOT_R8=str(WS),
         MAPPED_USER=str(os.getuid()),
         PYTHONDONTWRITEBYTECODE="1",
-        **environment(),
+        **environment(root),
         RUA_STATE_FILE=str(folder / "sim.bin"),
         RUA_TRACE=str(folder),
         RUA_PRIVATE_CACHE=str(codegen),
@@ -178,7 +182,7 @@ def env(folder):
     return data
 
 
-def execute(folder, ws, binary, old):
+def execute(folder, ws, binary, old, *, root=ROOT, entry="r13_online.py"):
     require(binary == BIN and not old and folder.is_absolute() and ws == WS, "existing binary")
     out = folder.parent.parent
     command = [
@@ -191,10 +195,10 @@ def execute(folder, ws, binary, old):
         PROGRAM,
         "slot",
         str(folder),
-        str(SCRIPT / "r13_online.py"),
+        str(SCRIPT / entry),
         str(binary),
     ]
-    environ = env(folder)
+    environ = env(folder, root)
     write(out / "launch.json", dict(argv=command, env=environ, wall=time.monotonic()))
     stop = threading.Event()
     with ThreadPoolExecutor(2) as pool, (folder / "probe.log").open("x") as log:
@@ -254,7 +258,40 @@ def check():
             original="a995d665 SAFETY_STOP",
         ),
     )
-    tmp = R02 / "dry" / "runs" / "offline"
+    dry_run(R02, ROOT)
+    decision = definitions("scripts/r9_exit.py", ("decision",)).decision(
+        distinct=True, matched=True, shared=False, common=True
+    )
+    require(decision["ONLINE_GATE"] == "ELIGIBLE_FOR_X2", "independent gate")
+    write(
+        R02 / "qualification.json",
+        dict(
+            **decision,
+            seed=spec["seed"],
+            management=sha(R02 / "management.json"),
+            lifecycle=["A1-2", "A1-4"],
+            provider=sha(R6 / "provider.json"),
+            entry=sha(PREFIX / "sources.json"),
+            code={
+                f.name: sha(f)
+                for f in sorted(SCRIPT.glob("r13*.py"))
+                if f.name
+                in (
+                    "r13_online.py",
+                    "r13_trial.py",
+                    "r13_manager.py",
+                    "r13_batch.py",
+                    "r13_stage.py",
+                )
+            },
+            stop="original key 2, HOLD acknowledgment, 1.6 s, original close, each leaf or stop",
+        ),
+    )
+    print(decision)
+
+
+def dry_run(round_dir, root):
+    tmp = round_dir / "dry" / "runs" / "offline"
     tmp.mkdir(parents=True)
     write(tmp / "manifest.json", dict(r13=dict(run_id=uuid4().hex)))
     stub = tmp / "no_graph.py"
@@ -291,42 +328,13 @@ Path('env_ok.json').write_text(json.dumps(dict(manager=manager.__name__,ROS=ros.
                 str(BIN),
             ],
             cwd=WS,
-            env=env(tmp.resolve()),
+            env=env(tmp.resolve(), root),
             stdout=log,
             stderr=subprocess.STDOUT,
             check=True,
             timeout=30,
         )
     require(not read(tmp / "env_ok.json")["ROS"] and not ownership()["processes"], "preflight")
-    decision = definitions("scripts/r9_exit.py", ("decision",)).decision(
-        distinct=True, matched=True, shared=False, common=True
-    )
-    require(decision["ONLINE_GATE"] == "ELIGIBLE_FOR_X2", "independent gate")
-    write(
-        R02 / "qualification.json",
-        dict(
-            **decision,
-            seed=spec["seed"],
-            management=sha(R02 / "management.json"),
-            lifecycle=["A1-2", "A1-4"],
-            provider=sha(R6 / "provider.json"),
-            entry=sha(PREFIX / "sources.json"),
-            code={
-                f.name: sha(f)
-                for f in sorted(SCRIPT.glob("r13*.py"))
-                if f.name
-                in (
-                    "r13_online.py",
-                    "r13_trial.py",
-                    "r13_manager.py",
-                    "r13_batch.py",
-                    "r13_stage.py",
-                )
-            },
-            stop="original key 2, HOLD acknowledgment, 1.6 s, original close, each leaf or stop",
-        ),
-    )
-    print(decision)
 
 
 def launch(slot):

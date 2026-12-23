@@ -52,15 +52,17 @@ PY
 )
 
 
-def environment():
+def environment(root=ROOT):
+    prefix = root / "staging-v2"
     return dict(
         WBC_ROS_DOMAIN_ID="72",
-        R13_LIFE=str((ROOT / "source/receiver_lifecycle.py").resolve()),
-        RUA_OVERLAY=f"{PREFIX.resolve() / 'overlay'}:{PROBE}",
+        R13_LIFE=str((root / "source/receiver_lifecycle.py").resolve()),
+        RUA_OVERLAY=f"{prefix.resolve() / 'overlay'}:{PROBE}",
     )
 
 
-def validate():
+def validate(root=ROOT, script=SCRIPT):
+    prefix = root / "staging-v2"
     require(
         sha(CONTRACT)
         == read(CONTRACT.parent.parent / "seal.json")["M1-f1/contract.json"]
@@ -70,7 +72,7 @@ def validate():
     contract = read(CONTRACT)
     for path, h in (contract["sources"] | contract["scoring_files"]).items():
         require(sha(Path(path)) == h, path)
-    require(sha(Path(environment()["R13_LIFE"])) == LIFE, "executor")
+    require(sha(Path(environment(root)["R13_LIFE"])) == LIFE, "executor")
     (base,) = R6.glob("runs/*83e643a0")
     prior = read(base / "loaded.json")
     require(
@@ -78,13 +80,13 @@ def validate():
         and sha(BENCH / "go2_x5.xml") == read(base / "manifest.json")["sys0"]["model"],
         "build",
     )
-    data = read(PREFIX / "resolve.json")
+    data = read(prefix / "resolve.json")
     for name, (exe, h) in data["binaries"].items():
         require(sha(Path(exe)) == h and (name not in prior or h == prior[name]["sha"]), name)
     require(
-        Path(data["binaries"]["ee_trajectory_node"][0]).is_relative_to(PREFIX.resolve() / "overlay")
+        Path(data["binaries"]["ee_trajectory_node"][0]).is_relative_to(prefix.resolve() / "overlay")
         and not data["graph"]
-        and Path(data["macro"]) == SCRIPT / "native/sys0_probe.py",
+        and Path(data["macro"]) == script / "native/sys0_probe.py",
         "mapping",
     )
     return contract
