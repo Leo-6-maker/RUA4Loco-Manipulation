@@ -51,7 +51,7 @@ def produce(topics, done, grant):
         rclpy.shutdown()
 
 
-def test(pool, split, snap, expected):
+def test(pool, split, snap, expected, scenario=None):
     import rclpy
     from std_msgs.msg import Float32MultiArray
     from trajectory_msgs.msg import JointTrajectory
@@ -64,7 +64,11 @@ def test(pool, split, snap, expected):
     sink = rclpy.create_node("shadow_reader")
     child.start()
     ack = []
-    guard = Guard("test", lambda: ack.append(clock()), child.is_alive)
+
+    def alive():
+        return child.is_alive() and (scenario is None or pool.is_alive())
+
+    guard = Guard("test", lambda: ack.append(clock()), alive)
     try:
         with listen() as observed:
 
@@ -94,6 +98,8 @@ def test(pool, split, snap, expected):
             grant.set()
             pump(lambda: len(guard.rows) >= 12)
             guard.arm(writers(sink, topics, "fixture_only"))
+            if scenario is not None:
+                return scenario(pool, snap, expected, guard, pump, ack)
             if split:
                 task = pool.submit(work, snap)
                 pump(task.done)
@@ -109,7 +115,7 @@ def test(pool, split, snap, expected):
         child.join(3)
         sink.destroy_node()
         Path(f"guard-{split}.json").write_text(json.dumps(guard.rows))
-    assert child.exitcode == 0
+        assert child.exitcode == 0
     return dict(
         split=split,
         cost_ms=(end - start) * 1e-6,
