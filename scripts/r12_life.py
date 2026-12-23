@@ -19,14 +19,19 @@ from r12_registry import HOME as ROOT
 from r12_stream import ARMS, LIFE, NODE, PHASE, TOPICS
 
 DEVICES = """
-mount -n -t tmpfs tmpfs /tmp
-mkdir -p /tmp/devices/shm
-mount -n -t tmpfs tmpfs /tmp/devices
-mkdir -p /tmp/devices/shm
-for n in null zero random urandom;do touch "/tmp/devices/$n";mount -n --bind "/dev/$n" "/tmp/devices/$n"; done
-ln -s /proc/self/fd /tmp/devices/fd
-for n in 0 1 2;do setname=(stdin stdout stderr);ln -s "/proc/self/fd/$n" "/tmp/devices/${setname[$n]}";done
-mount -n --move /tmp/devices /dev
+exec 91<>/dev/null 92</dev/zero 93</dev/random 94</dev/urandom
+mount -n -t tmpfs tmpfs /dev
+mkdir /dev/shm
+ln -s /proc/1/fd/91 /dev/null
+ln -s /proc/1/fd/92 /dev/zero
+ln -s /proc/1/fd/93 /dev/random
+ln -s /proc/1/fd/94 /dev/urandom
+ln -s /proc/self/fd /dev/fd
+ln -s /proc/self/fd/0 /dev/stdin
+ln -s /proc/self/fd/1 /dev/stdout
+ln -s /proc/self/fd/2 /dev/stderr
+echo ok >/dev/null
+head -c 1 /dev/urandom >/dev/null
 """
 PRIVATE = ISLAND.replace("for p in /dev/shm", DEVICES + "\nfor p in /dev/shm").replace(
     "do mount -t", "do mount -n -t"
@@ -255,6 +260,26 @@ def run(slot):
         require(not ownership()["processes"], "busy")
         for earlier in ARMS[: ARMS.index(slot)]:
             d = ROOT / earlier
+            if earlier == "L1":
+                require(
+                    index(d) == read(ROOT / "L1.seal")
+                    and read(d / "reservation.json")["commit"]
+                    == "1d5c34e0b4b5a3a53670803b8f4e084eafb562a6"
+                    and set(index(d))
+                    == {"reservation.json", "island.log", "samples.json", "failure.json"}
+                    and "local_setup.bash: line 8: /dev/null: Permission denied"
+                    in (d / "island.log").read_text()
+                    and not git(
+                        "diff",
+                        read(d / "reservation.json")["commit"],
+                        "--",
+                        "scripts/r12_stream.py",
+                        "scripts/r12_registry.py",
+                        "scripts/r12_receiver.launch.py",
+                    ),
+                    "L1 unclassified",
+                )
+                continue
             require(
                 index(d) == read(ROOT / (earlier + ".seal"))
                 and not git(
@@ -321,8 +346,8 @@ def run(slot):
             ]
             with (out / "island.log").open("xb") as log:
                 proc = subprocess.run(cmd, env=env, stdout=log, stderr=log, timeout=60)
-            write(out / "ctf.json", decode(out))
             proc.check_returncode()
+            write(out / "ctf.json", decode(out))
             result = assess(out)
             write(out / "result.json", result)
             print(result, flush=True)
