@@ -1,4 +1,4 @@
-"""Read-only playback of a failed cold start, preserving stationary wall time."""
+"""Read-only playback of native cold starts, preserving stationary wall time."""
 
 import json
 from bisect import bisect_right
@@ -33,7 +33,8 @@ class StartupReview(QWidget):
         ):
             raise ValueError("bad frame mapping")
         self.markers = sorted(meta["markers"].items(), key=lambda p: p[1])
-        self.setWindowTitle("RUA Studio  /  SYS0-R13  /  X1 · 原生启动回放")
+        heading = meta.get("title", "SYS0-R13   /   X1  ·  7bf8a6e5")
+        self.setWindowTitle("RUA Studio  /  " + heading + " · 原生启动回放")
         self.setObjectName("window")
         box = QVBoxLayout(self)
         box.setContentsMargins(18, 15, 18, 15)
@@ -41,15 +42,18 @@ class StartupReview(QWidget):
         box.addLayout(
             row(
                 label("RUA Studio", "brand"),
-                label("SYS0-R13   /   X1  ·  7bf8a6e5", "title"),
+                label(heading, "title"),
                 None,
                 label("原生记录  ·  只读", "teal"),
-                button("定步与退出对照", details),
+                button(meta.get("button", "定步与退出对照"), details),
             )
         )
         box.addWidget(
             label(
-                "启动超时    周期 616 已读取按键 1，起立条件推算在周期 634 才满足。未进入 WBC。",
+                meta.get(
+                    "summary",
+                    "启动超时    周期 616 已读取按键 1，起立条件推算在周期 634 才满足。未进入 WBC。",
+                ),
                 "title",
             )
         )
@@ -96,7 +100,7 @@ class StartupReview(QWidget):
         self.slider.valueChanged.connect(self.paint_frame)
         self.select.activated.connect(self.jump)
         self.speed.activated.connect(self.pause)
-        self.seek(615)
+        self.seek(meta.get("initial", 615))
 
     def home(self):
         self.view.home()
