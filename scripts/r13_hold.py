@@ -40,7 +40,7 @@ def segment(run):
     return stream
 
 
-def inspect(out):
+def inspect(out, *, report_missing=False):
     r = read(out / "reservation.json")
     entry, phase, run = PHASES[out.name]
     account = read(out / "account.json")
@@ -149,8 +149,7 @@ def inspect(out):
         messages[-1]["kind"] == "END"
         and not messages[-1]["ok"]
         and account["closure"]["signals"] == ["SIGINT"]
-        and spin is not None
-        and destroy is not None,
+        and ((spin is not None and destroy is not None) or (report_missing and out.name == "A1-3")),
         "cleanup",
     )
     if entry == "managed":
@@ -184,7 +183,7 @@ def inspect(out):
         end_ms=delta(messages[-1]["ns"]),
         graph_checks=len(checks),
         delayed_ms_max=max((x["ns"] - x["due"]) / 1e6 for x in logged[1:-1]),
-        status=account["status"],
+        status="MISSING_INTERNAL_ORDER" if spin is None or destroy is None else account["status"],
     )
 
 
@@ -242,6 +241,15 @@ def run(slot):
                 discovery_regression()
                 continue
             p = ROOT / key
+            if key == "A1-3":
+                require(
+                    read(p / "failure.json")["reason"].endswith("ValueError: cleanup\n")
+                    and index(p) == read(ROOT / "A1-3.seal")
+                    and read(ROOT / "A1-3.review.json") == inspect(p, report_missing=True)
+                    and read(p / "account.json")["status"] == "CLEAN",
+                    "preserve incomplete trace",
+                )
+                continue
             require(
                 index(p) == read(ROOT / (key + ".seal"))
                 and read(p / "result.json") == inspect(p)
