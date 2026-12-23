@@ -19,6 +19,10 @@ class StartupReview(QWidget):
         if digest(path) != meta["frames"]:
             raise ValueError("recording changed")
         self.frames = [json.loads(line) for line in path.read_bytes().splitlines()]
+        self.archive_arm = meta.get("source_kind") == "E003"
+        nq = 25 if self.archive_arm else 27
+        if native[1].nq != nq:
+            raise ValueError("model dimension mismatch")
         self.timeline = [x["elapsed"] for x in self.frames]
         if (
             len(self.frames) != meta["count"]
@@ -26,7 +30,7 @@ class StartupReview(QWidget):
             or any(
                 f["model"] != native[0]
                 or f["cycle"] != i
-                or len(f["q"]) != 27
+                or len(f["q"]) != nq
                 or f["run"] != meta["run"]
                 for i, f in enumerate(self.frames, 1)
             )
@@ -112,7 +116,10 @@ class StartupReview(QWidget):
         self.slider.valueChanged.connect(self.paint_frame)
         self.select.activated.connect(self.jump)
         self.speed.activated.connect(self.pause)
+        # Setting the slider to its initial zero does not emit valueChanged.
         self.seek(meta.get("initial", 615))
+        if self.view.frame is None:
+            self.paint_frame(self.slider.value())
 
     def home(self):
         self.view.home()
@@ -133,7 +140,10 @@ class StartupReview(QWidget):
         self.clocktext.setText(
             f"{index + 1} / {len(self.frames)}    墙钟 {f['elapsed']:.3f} s    仿真 {f['t']:.3f} s    基座 Z {1000 * f['base'][2]:.1f} mm"
         )
-        self.position.setText(f"足接触位 {f['foot']:04b}    指间距 {f['gap_mm']:.3f} mm")
+        if self.archive_arm:
+            self.position.setText(f"历史 · {f['skill']}    TCP Z {f['ee'][2] * 1000:.2f} mm")
+        else:
+            self.position.setText(f"足接触位 {f['foot']:04b}    指间距 {f['gap_mm']:.3f} mm")
         self.select.setCurrentIndex(max(0, self.select.findData(index)))
 
     def tick(self):

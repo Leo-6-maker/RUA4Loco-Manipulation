@@ -3,6 +3,7 @@
 import math
 
 import pytest
+
 from rua.harness.continuous import (
     ChannelWatch,
     Request,
@@ -112,3 +113,61 @@ def test_r09_r10_r11():
     assert not cancellation(0, 2.5, 2.6, 2.7, 2.61, 0.001)
     assert not cancellation(0, 2.5, 1, 1.01, 1.02, 0.001)
     assert cancellation(0, 2.5, 1, 1.01, 1.005, 0.001)
+
+
+def test_one_active_id_and_lost_ack():
+    from dataclasses import replace
+
+    from rua.harness.continuous import ReferenceLane
+
+    lane = ReferenceLane("run", "e", "owner")
+    r = tx().request
+    a = lane.register(r)
+    assert a.submit(2, "e", "owner", True, lambda _: None)
+    assert a.cancel(3)
+    assert not lane.close(r.key, 4, mode_hold=True)
+    with pytest.raises(ValueError):
+        lane.register(replace(r, seq=2))
+    assert lane.close(r.key, 5, mode_hold=True, drained=True)
+    for stale in (r, replace(r, epoch="old", seq=2)):
+        with pytest.raises(ValueError):
+            lane.register(stale)
+    assert lane.register(replace(r, seq=2))
+
+
+def test_receipt_order_base_and_reflow():
+    from rua.harness.continuous import reconcile
+
+    events = [
+        (1, "published", "g", "w", 7),
+        (2, "solver", "g", "w", 7),
+        (3, "applied", "g", "w", 7),
+        (6, "disabled_hold", "g", "h", 7),
+        (7, "drained", "g", "h", 7),
+    ]
+
+    def score(data):
+        return reconcile(data, start=0, stop=4, hold=5, epoch="g", expected={"w"}, exclusive=True)
+
+    assert score(events)["drain"] == "VERIFIED"
+    assert score(events[:1])["solver"] == "UNKNOWN"
+    assert score(events + [(8, "applied", "g", "w", 7)])["drain"] == "FAILED"
+    assert score([(1, "published", "g", "w", 14)])["published"] == "FAILED"
+    assert score([(1, "solver", "g", "w", 7)])["solver"] == "FAILED"
+    assert score([(1, "published", "old", "w", 7)])["published"] == "UNKNOWN"
+    with pytest.raises(ValueError):
+        score(list(reversed(events)))
+
+
+def test_world_request_never_reanchors_nonzero_bias(monkeypatch):
+    monkeypatch.syspath_prepend("scripts")
+    from r16_path import world
+
+    r = [0.0, 0.0, 0.6, 0.0, 0.0, 0.0, 1.0]
+    m = [0.0, 0.0, 0.632, 0.0, 0.0, 0.0, 1.0]
+    for kind, goal in [("M0", 0.6), ("C2", 0.61), ("E2", 0.59)]:
+        path = world(r, m, kind)["ee"]
+        assert path["frame"] == "world" and path["waypoints"][0]["position"] == r[:3]
+        assert path["waypoints"][-1]["position"][2] == pytest.approx(goal)
+    with pytest.raises(ValueError):
+        world(r + r, m)

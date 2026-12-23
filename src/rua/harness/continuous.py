@@ -195,3 +195,81 @@ def cancellation(start, end, request, hold, last_used, drift):
         and start <= last_used <= hold
         and 0 <= drift <= 0.05
     )
+
+
+class ReferenceLane:
+    """Hold the active slot even on timeouts. A confirmed stop is needed to release it."""
+
+    def __init__(self, run, epoch, owner):
+        self.scope = (run, epoch, owner)
+        self.active = None
+        self.last = 0
+        self.lock = threading.Lock()
+
+    def register(self, r):
+        with self.lock:
+            if self.active or r.seq <= self.last or (r.run, r.epoch, r.owner) != self.scope:
+                raise ValueError("occupied or out of generation")
+            self.last = r.seq
+            self.active = Transaction(r)
+            return self.active
+
+    def close(self, key, at, *, mode_hold=False, drained=False):
+        with self.lock:
+            t = self.active
+            if t is None or t.request.key != key:
+                return False
+            if t.cancelled is None or at < t.cancelled:
+                return False
+            if t.sent is not None and not (mode_hold and drained):
+                return False
+            self.active = None
+            return True
+
+
+def reconcile(windows, *, start, stop, hold, epoch, expected, exclusive):
+    """Match complete window digests in one clock domain. No inferred policy ID."""
+    chain = {
+        "published": "UNKNOWN",
+        "solver": "UNKNOWN",
+        "applied": "UNKNOWN",
+        "drain": "UNKNOWN",
+        "selected_policy": "UNKNOWN",
+    }
+    if not exclusive or not expected or not start <= stop <= hold:
+        return chain
+    offered, matched, used = set(), set(), set()
+    last = start
+    for at, kind, scope, token, dim in windows:
+        if scope != epoch:
+            continue
+        if at < last:
+            raise ValueError("unordered evidence")
+        last = at
+        if kind == "disabled_hold":
+            if dim != 7 or token in expected:
+                chain["drain"] = "FAILED"
+            continue
+        if kind == "drained":
+            if at >= hold and chain["drain"] != "FAILED":
+                chain["drain"] = "VERIFIED"
+            continue
+        if kind not in ("published", "solver", "applied"):
+            raise ValueError("unknown receipt")
+        if at >= hold or dim != 7 or token not in expected:
+            chain["drain" if at >= hold else kind] = "FAILED"
+            continue
+        if kind == "published":
+            if at >= stop:
+                chain["drain"] = "FAILED"
+            offered.add(token)
+        elif kind == "solver" and token in offered:
+            matched.add(token)
+        elif kind == "applied" and token in matched:
+            used.add(token)
+        else:
+            chain[kind] = "FAILED"
+    for k, data in (("published", offered), ("solver", matched), ("applied", used)):
+        if data == set(expected) and chain[k] == "UNKNOWN":
+            chain[k] = "VERIFIED"
+    return chain
