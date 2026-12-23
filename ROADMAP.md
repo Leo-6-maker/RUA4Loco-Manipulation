@@ -28,6 +28,15 @@ controller fixed when comparing these mechanisms. Preserve the original safety r
 
 ## Immediate decision
 
+[SYS0-R14](reports/SYS0_R14.md) tied a single RL request to the full GetUp
+completion event and fresh state. Both R14.1 starts reached RL and WBC.
+The development check passed. X1 stopped on stale feedback during the
+standing check. The 100 ms protection remains active. Both cohorts are closed.
+The narrower receipt listener has only offline evidence. A new authorized cohort
+must pass development and both cold starts before the paired gripper trials.
+
+## Earlier R13 decision
+
 [SYS0-R13](reports/SYS0_R13.md) ran native X1 with the designated lifecycle.
 The locomotion key was read 18 cycles before estimated GetUp completion.
 Startup timed out before WBC. X2 and both macro trials are closed under the
