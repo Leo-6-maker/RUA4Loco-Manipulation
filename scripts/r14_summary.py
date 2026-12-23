@@ -184,6 +184,9 @@ def check():
 
 
 if __name__ == "__main__":
+    if len(sys.argv) == 3:
+        require(sys.argv[2] == "R14.2", "unknown archive")
+        ROOT = Path("outputs/SYS0-R14.2")
     if sys.argv[1] == "verify":
         check()
     else:
