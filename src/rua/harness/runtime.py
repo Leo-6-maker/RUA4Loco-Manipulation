@@ -19,6 +19,7 @@ from rua.core.types import FailureCode as F
 from rua.harness.checks import monitor, precondition, verify
 from rua.harness.evidence import execute_evidenced
 from rua.harness.finger import execute as execute_finger
+from rua.harness.handoff import dispatch, prepare
 from rua.skills.registry import REGISTRY, Target
 
 RETRYABLE = {F.GRASP_FAILED, F.OBJECT_SLIPPED, F.TARGET_MOVED, F.BASE_MISALIGNED, F.EFFECT_MISSING}
@@ -26,6 +27,8 @@ EPS = 1e-9
 
 
 class Runtime:
+    prepare_handoff = staticmethod(prepare)
+    dispatch_handoff = staticmethod(dispatch)
     execute_evidenced = staticmethod(execute_evidenced)
     execute_finger = staticmethod(execute_finger)
 
