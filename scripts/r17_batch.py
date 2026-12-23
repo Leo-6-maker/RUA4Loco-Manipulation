@@ -16,17 +16,32 @@ from r14_audit import OLD as R13
 from r14_audit import PREVIOUS, build_identity
 from r14_score import qualify, runpath
 from r15_batch import FIXED
-from r17_island import OUT
+from r17_island import OUT as FIRST
 
 from rua.evaluation.r1 import restarts
 from rua.studio.feed import own
 
 BASE = "5ad400a0df6b38ce9bb2aa1504224b7170901594"
 SLOTS = ("G1", "G2")
+OUT = FIRST.parent / "c02"
 LOCK = OUT / "registration.json"
 
 
 def preflight():
+    require(
+        index(FIRST / "G1") == read(FIRST / "G1.seal")
+        and not read(FIRST / "G1/verdict.json")["qualified"]
+        and not (FIRST / "G2").exists()
+        and "KeyError: 'binary'" in (runpath(FIRST / "G1") / "probe.log").read_text()
+        and read(OUT / "authority.json")
+        == dict(
+            group="R17.1",
+            slots=list(SLOTS),
+            stop_on_failure=True,
+            authority="授权 R17.1 独立 G1、G2 两槽",
+        ),
+        "original group closed",
+    )
     require(
         git("branch", "--show-current") == "research/sys0-r17-reference-handoff"
         and git("merge-base", BASE, "HEAD") == BASE
@@ -44,7 +59,7 @@ def preflight():
     )
     spec = legacy.inherited(frozen_installation(), PREVIOUS, R13 / "scripts")
     prior = read(Path("../rua-sys0-r14/outputs/SYS0-R14.2/c03/registration.json"))
-    pin = sha(OUT / "inputs/SYS0-R17-Codex-Plan.md")
+    pin = sha(FIRST / "inputs/SYS0-R17-Codex-Plan.md")
     require(
         prior["binary"] == sha(BIN)
         and prior["manager"] == legacy.LIFE
@@ -52,14 +67,14 @@ def preflight():
         and pin == "ee43c67f7d93cb40ddc1727ee3934553130f631cccb672773ea7622d7ae44627",
         "provider",
     )
-    proof = read(OUT / "r17_feed-f02/summary.json")
-    f = lines(OUT / "r16_feedback-f01/runs.jsonl")
+    proof = read(FIRST / "r17_feed-f02/summary.json")
+    f = lines(FIRST / "r16_feedback-f01/runs.jsonl")
     require(
         len(f) == 16
         and all(("ban" in r) == (r["case"] != "busy") for r in f if r["split"])
         and proof["count"] == 64
         and len(proof["stopped"]) == len(proof["child"]) == 1
-        and read(OUT / "r17_feed-f02/inputs.json")["inputs"]["scripts/r17_feed.py"]
+        and read(FIRST / "r17_feed-f02/inputs.json")["inputs"]["scripts/r17_feed.py"]
         == sha(Path("scripts/r17_feed.py"))
         and "passed" in (OUT / "checks/ready.log").read_text(),
         "F",
@@ -72,10 +87,13 @@ def preflight():
         startup=dict(version="SYS0-R14.2", entry="r14_online.py"),
         entry="r17_online.py",
         slots=list(SLOTS),
-        native_order=["G1", "G2", "I1", "H1", "H2", "CE1", "V1"],
+        native_order=list(SLOTS),
+        group="R17.1",
+        authority=sha(OUT / "authority.json"),
+        previous=sha(FIRST / "G1.seal"),
         protocol=sha(Path("docs/protocols/SYS0_R17.md")),
         scope="normal load stand only",
-        proofs=[index(OUT / k) for k in ("r17_feed-f02", "r16_feedback-f01")],
+        proofs=[index(FIRST / k) for k in ("r17_feed-f02", "r16_feedback-f01")],
         stop="one attempt, stop on failure, no refill",
         clock="monotonic + local writer realtime",
     )
