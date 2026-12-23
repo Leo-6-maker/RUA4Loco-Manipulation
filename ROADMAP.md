@@ -28,16 +28,16 @@ controller fixed when comparing these mechanisms. Preserve the original safety r
 
 ## Immediate decision
 
-Follow the [SYS0-R10 local plan](docs/plans/SYS0_R10_LOCAL_EXPERT.md),
-[historical source review](docs/research/SYS0_R10_EXPERT_TRACE.md),
-[validation protocol](docs/protocols/SYS0_R10_VALIDATION.md),
-[queue](docs/plans/SYS0_R10_QUEUE.json) and [fixtures](docs/plans/SYS0_R10_FIXTURES.json).
-R9 application code and evidence stay local. Read the plan at its assigned commit.
-Do not merge this planning branch into the research worktree.
+Use the [R16 local handoff](docs/plans/SYS0_R16_NATIVE_REACH.md),
+[R15 evidence review](docs/research/SYS0_R16_R15_REVIEW.md),
+[validation protocol](docs/protocols/SYS0_R16_VALIDATION.md),
+[queue](docs/plans/SYS0_R16_QUEUE.json) and [decision cases](docs/plans/SYS0_R16_CASES.json).
+The application baseline is the local R15 commit. Keep this planning branch separate.
 
-1. Reconstruct the existing Expert's measured feedback, reference transport, timing
-   and grasp predicates offline. Score the current envelope independently of continuity.
-2. Independently assess the prior receiver's process lifecycle with current node semantics.
-   Keep controller, motion protocols and safeguards fixed. Preserve all failures.
-3. Only after exit qualification, test a genuine macro veto and admission, then paired
-   pre-dispatch re-observation. No online Expert motion, reach, load or controller tuning.
+1. Preserve the R14.2 empty-gripper dispatch evidence and R15 preflight refresh results.
+   Close that sampling campaign. Do not claim a paired benefit or load handling.
+2. Verify that real feedback loss remains detectable even during blocking work.
+   Build the continuous reference adapter and audit the effective trajectory in parallel.
+3. Qualify one supported route on frozen WBC. Seek actual unloaded TCP progress,
+   absolute tracking and active cancellation. Do not bypass original limits.
+4. Require evidence before moving to workcell dry runs and subsequent grasp trials.

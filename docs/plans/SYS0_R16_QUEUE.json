@@ -1,0 +1,107 @@
+{
+  "schema": "rua.sys0.r16.plan.v1",
+  "plan_ref": "plan/sys0-r16-native-reach",
+  "pin": "PLAN_SHA",
+  "local_branch": "research/sys0-r15-preflight-refresh",
+  "local_prefix": "3b04227",
+  "new_branch": "research/sys0-r16-native-reach",
+  "simulation_only": true,
+  "auto_launch": false,
+  "native_cap": 7,
+  "allow_replacement": false,
+  "parallel": "F and R can develop independently. Only one native instance at any time.",
+  "rules": "Use the protocol for applicable qualifications. Dependencies require evidence, not merely completed jobs. A reused qualification needs same identity and scope. An unavailable gate blocks dependants. Z always runs.",
+  "stages": [
+    {
+      "id": "A0",
+      "requires": [],
+      "slots": [],
+      "objective": "baseline",
+      "always": false
+    },
+    {
+      "id": "F",
+      "requires": [
+        "A0"
+      ],
+      "slots": [],
+      "objective": "feedback protection validated",
+      "always": false
+    },
+    {
+      "id": "R",
+      "requires": [
+        "A0"
+      ],
+      "slots": [],
+      "objective": "one legal candidate and independent cancellation preconditions",
+      "always": false
+    },
+    {
+      "id": "G",
+      "requires": [
+        "F",
+        "A0"
+      ],
+      "slots": [
+        "G1",
+        "G2"
+      ],
+      "objective": "standing and supervision have independent value, or reference route exists",
+      "always": false
+    },
+    {
+      "id": "I",
+      "requires": [
+        "G",
+        "R"
+      ],
+      "slots": [
+        "I1"
+      ],
+      "objective": "static installation and stop",
+      "always": false
+    },
+    {
+      "id": "H",
+      "requires": [
+        "I"
+      ],
+      "slots": [
+        "H1",
+        "H2"
+      ],
+      "objective": "stable hold, repeatability and preflight",
+      "always": false
+    },
+    {
+      "id": "CE",
+      "requires": [
+        "H"
+      ],
+      "slots": [
+        "CE1"
+      ],
+      "objective": "C first, E only after verified C and separate reverse preflight",
+      "always": false
+    },
+    {
+      "id": "V",
+      "requires": [
+        "CE"
+      ],
+      "slots": [
+        "V1"
+      ],
+      "objective": "confirm only after full CE1 pass",
+      "always": false
+    },
+    {
+      "id": "Z",
+      "requires": [],
+      "slots": [],
+      "objective": "report and reconcile",
+      "always": true
+    }
+  ]
+}

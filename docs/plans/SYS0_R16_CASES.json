@@ -1,0 +1,91 @@
+{
+  "schema": "rua.sys0.r16.cases.v1",
+  "scope": "Synthetic decision checks only. Not raw trials, motion permits or new thresholds. Replay real observations separately. Never send fixtures to a live graph.",
+  "cases": [
+    {
+      "id": "f01",
+      "condition": "Business handler busy 103 ms, both original feedback sources advancing, verified independent listener and protection reader remain timely",
+      "expected": "Record age on each path; handler delay alone does not prove source loss"
+    },
+    {
+      "id": "f02",
+      "condition": "Arm source freezes beyond the original age limit while 20 goals arrive and 14 are applied",
+      "expected": "Protect, no dispatch; goals do not count as feedback"
+    },
+    {
+      "id": "f03",
+      "condition": "Repeated old source frames enter callbacks with recent wall timestamps",
+      "expected": "Do not refresh source age"
+    },
+    {
+      "id": "f04",
+      "condition": "Both streams go stale during a blocking handler then catch up",
+      "expected": "No missed stop, do not retroactively clear the violation"
+    },
+    {
+      "id": "f05",
+      "condition": "P2-A mode evidence belongs to another startup epoch",
+      "expected": "Reject before sending; no refresh override"
+    },
+    {
+      "id": "r01",
+      "condition": "Old endpoint is mandatory, gap 32 mm, applicable endpoint budget 10 mm, first sample rebound to measured",
+      "expected": "Reject; inspect full window and identify endpoint gate"
+    },
+    {
+      "id": "r02",
+      "condition": "Same mandatory endpoint and gap, desired increment reduced from 10 to 1 mm",
+      "expected": "Still reject"
+    },
+    {
+      "id": "r03",
+      "condition": "Two simultaneous ball constraints of radius 10 mm, centers 31.7 mm apart",
+      "expected": "No feasible point, only if both constraints verified"
+    },
+    {
+      "id": "r04",
+      "condition": "Two simultaneous ball constraints of radius 10 mm, centers 20 mm apart",
+      "expected": "Geometric screen alone cannot grant permission"
+    },
+    {
+      "id": "r05",
+      "condition": "No independent exclusive writer or no supported stop path",
+      "expected": "No send"
+    },
+    {
+      "id": "r06",
+      "condition": "Armed log only or repeated constant target without unique attribution",
+      "expected": "Installation unknown; no success"
+    },
+    {
+      "id": "r07",
+      "condition": "14D to 7D request but previous base component remains effective",
+      "expected": "Handoff unverified; no reach"
+    },
+    {
+      "id": "r08",
+      "condition": "Cancellation prior to commit; late ACK from another epoch",
+      "expected": "Zero sends; old ACK ignored"
+    },
+    {
+      "id": "r09",
+      "condition": "Actual TCP moves after HOLD only",
+      "expected": "Do not count toward C"
+    },
+    {
+      "id": "r10",
+      "condition": "5 mm signed progress with 12 mm absolute RMS",
+      "expected": "C failed; do not start reverse motion"
+    },
+    {
+      "id": "r11",
+      "condition": "HOLD confirmed after trajectory ended",
+      "expected": "Ordinary stop; active cancellation unverified"
+    },
+    {
+      "id": "r12",
+      "condition": "Zero increment proposal violates a posture or workspace constraint",
+      "expected": "No send even for static qualification"
+    }
+  ]
+}

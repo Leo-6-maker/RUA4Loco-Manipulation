@@ -1,8 +1,8 @@
 # 当前状态
 
-> **当前交办 · SYS0-R10**　[本地开发计划](plans/SYS0_R10_LOCAL_EXPERT.md) · [历史源码和结果](research/SYS0_R10_EXPERT_TRACE.md) · [验证协议](protocols/SYS0_R10_VALIDATION.md) · [队列](plans/SYS0_R10_QUEUE.json) · [固定探针](plans/SYS0_R10_FIXTURES.json)。本分支发布研究计划与离线核对结果，未运行本机 R10 原生活动。
+> **当前交办 · SYS0-R16**　[本地 Codex 入口](plans/SYS0_R16_NATIVE_REACH.md) · [R15 复核](research/SYS0_R16_R15_REVIEW.md) · [实验协议](protocols/SYS0_R16_VALIDATION.md) · [队列](plans/SYS0_R16_QUEUE.json) · [离线判定案例](plans/SYS0_R16_CASES.json)
 
-按本机 R9 摘要，实际外层调用位置已接入许可，八项无执行器对照已做，三次有效流量退出诊断未复现历史异常。新增原生宏调用零次。R9 代码及原始记录保留在本机。先用已有资源复算历史 Expert，并单独验证退出路径。当前在线上限仍是通过资格后调用既有完整空载双指宏。旧队列不重启。
+按本机摘要，R14.2 完成原生空载夹爪宏否决及放行。R15 正式 P2-B 在重读后完成一次真实物理宏，P2-A 资格不完整，P3-B 进入宏后因反馈超时停止，手指指令为零。尚无合格的过期条件配对。封存该组。R16 优先验证完整反馈保护和连续 WBC 无接触触达与活动取消，条件不足不派发。此分支仅交付计划，R15 代码与原始数据仍在本机。旧计划不重新启动。
 
 ## 以下为远端已发布的历史基线
 
