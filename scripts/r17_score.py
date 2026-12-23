@@ -14,7 +14,21 @@ from r17_island import OUT, TASK
 from rua.harness.continuous import angle
 from rua.studio.native import SCENE, NativeModel
 
-TAGS = ["reset2", "A0single2", "A0dual2", "A1", "B1", "A2", "B2", "A3", "B3", "A4", "B4", "X0dual1"]
+TAGS = [
+    "reset2",
+    "A0single2",
+    "A0dual2",
+    "A1",
+    "B1",
+    "A2",
+    "B2",
+    "A3",
+    "B3",
+    "A4",
+    "B4",
+    "X0dual1",
+    "H0dual",
+]
 
 
 def fk(model, x):
