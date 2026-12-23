@@ -173,6 +173,27 @@ def execute(ros, manager, node, proc, tag, snapshot):
         if "dual" in tag:
             doc["base"] = world(base, base, "M0")["ee"]
 
+        if tag == "H0dual":
+            assert (
+                json.loads(Path("../inputs/assist.audit.json").read_bytes())["decision"]
+                == "PRIVATE_ONLY"
+            )
+            doc = json.loads(Path("../inputs/assist.json").read_bytes())
+            assert (
+                max(
+                    sum((a - b) ** 2 for a, b in zip(point["position"], meas[:3], strict=True))
+                    for point in doc["ee"]["waypoints"]
+                )
+                < 1e-16
+            )
+            assert (
+                max(
+                    sum((a - b) ** 2 for a, b in zip(point["position"], base[:3], strict=True))
+                    for point in doc["base"]["waypoints"]
+                )
+                < 1e-16
+            )
+
         def ready():
             left = manager.timer.time_until_next_call() * 1e-6
             target = [51, 97, 50, 7, 50][phase]
