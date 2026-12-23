@@ -14,6 +14,11 @@ from rua.backends.step_runtime import Quota, StepRuntime
 from rua.harness.evidence import digest
 
 
+def source_stamp(frame):
+    # The historical /clock adapter publishes integer nanoseconds, never raw mjData doubles.
+    return round(frame.sim_s * 1e9) / 1e9
+
+
 class LocalReceiver:
     """One writer. No RPC, no knowledge of ROS, no inference of native acceptance."""
 
@@ -55,6 +60,7 @@ class LocalReceiver:
                     step=frame.step,
                     receipt=frame.receipt_seq,
                     sim=frame.sim_s,
+                    clock_s=source_stamp(frame),
                     mono_ns=monotonic_ns(),
                     scope="LOCAL_ONLY",
                 )
@@ -66,7 +72,7 @@ class LocalReceiver:
         require(
             not self.stopped and owner == self.writer and self.clock.current(frame), "ownership"
         )
-        now = frame.sim_s
+        now = source_stamp(frame)
         require(
             all(isfinite(x) and 0 <= now - x <= 0.025 for x in (src, ee_time, obs_time))
             and abs(ee_time - obs_time) <= 0.025
@@ -127,11 +133,11 @@ class LocalReceiver:
 
 def main():
     out = reserve(
-        "reference-dev",
+        "reference-dev-ns",
         "local reference buffer, no ROS or robot",
         [
-            "Bind a fixed historical world pose at an actual paused passive frame through the historical parser",
-            "Test complete lease coverage, paired same-frame cancellation and stop separately from physical control",
+            "Serialize synthetic source stamps as integer nanoseconds as in the original clock",
+            "Distinguish signed floating rounding age at tick 5128 from genuine future samples",
             "A missing receipt blocks the local adapter. No outcome grants B2, B3 or B4.",
         ],
     )
@@ -155,13 +161,23 @@ def main():
         for j in range(128):
             if j % 7 == 0:
                 local.transact(
-                    owner, frame, "install", frame.sim_s, ee_time=frame.sim_s, obs_time=frame.sim_s
+                    owner,
+                    frame,
+                    "install",
+                    source_stamp(frame),
+                    ee_time=source_stamp(frame),
+                    obs_time=source_stamp(frame),
                 )
             margin = local.preview(frame)
             checkpoints.append(dict(index=j, step=frame.step, lease=local.seq, **margin))
             frame = to(frame.step + 25)
         local.transact(
-            owner, frame, "cancel", frame.sim_s, ee_time=frame.sim_s, obs_time=frame.sim_s
+            owner,
+            frame,
+            "cancel",
+            source_stamp(frame),
+            ee_time=source_stamp(frame),
+            obs_time=source_stamp(frame),
         )
         local.stop(frame)
     require(

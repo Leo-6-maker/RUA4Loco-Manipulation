@@ -37,3 +37,14 @@ def test_wall_timeout_survives_pause():
     with pytest.raises(TimeoutError):
         rt.monitor()
     assert rt.state().step == 0
+
+
+def test_sealed_tick_5128_requires_source_clock_domain():
+    from types import SimpleNamespace
+
+    from r13_reference import source_stamp
+
+    raw = 10.256000000000094
+    source = source_stamp(SimpleNamespace(sim_s=raw))
+    assert source == 10.256 and source - raw < 0
+    assert round(raw * 1e9) / 1e9 - source == 0
