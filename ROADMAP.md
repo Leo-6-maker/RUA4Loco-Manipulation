@@ -28,6 +28,15 @@ controller fixed when comparing these mechanisms. Preserve the original safety r
 
 ## Immediate decision
 
+[SYS0-R17](reports/SYS0_R17.md) measured native protection in two cold starts.
+One passed, the other stopped on stale feedback during synchronous preview.
+The installed MPC carried an initial and renewed reference in isolation.
+Validate independent preview and reception under the same safeguards,
+then require an exclusive early lease, selected policy evidence and
+confirmed cancellation before motion. Both native groups are closed.
+
+## Earlier R16 decision
+
 [SYS0-R16](reports/SYS0_R16.md) verified the existing receiver in an isolated
 graph and traced the initial solver target to the first enabled EE sample.
 Both recorded entry screens failed, so no native motion was sent.

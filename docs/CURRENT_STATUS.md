@@ -2,6 +2,8 @@
 
 **当前主线是在原生 Go2-X5 冻结 WBC 上验证 Execution Harness，停用旧 R6 队列。E005-R1 仅作辅助，暂停 E003-R4 RR 专项。** [路线图](../ROADMAP.md) · [架构](ARCHITECTURE.md) · [复现步骤](START_HERE.md) · [CI](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/actions/workflows/ci.yml)
 
+- **[SYS0-R17 原生监督与隔离交接](../reports/SYS0_R17.md)** 首版启动适配失败，独立 R17.1 G1 通过，G2 因命令年龄超限触发 HOLD 并封组。无整机参考派发或活动取消。私有图已核实首窗、续装及历史 M_ASSIST 静态窗由实际 MPC 携带。先验证预览解耦，再核实早期写权、选用与撤销。见[协议](protocols/SYS0_R17.md)及[回放](STUDIO.md)。
+
 - **[SYS0-R16 连续参考交接](../reports/SYS0_R16.md)** 原生运动零派发。13 条既有启动均确认首个启用 EE 对应求解器初始保持。DIRECT 完整窗超界，INIT 缺 B 前授权。私有图的独立反馈处理、安装版接收及禁用语义已验证。下一步先核验[接管接口](research/SYS0_R16_HANDOFF.md)和独立停止证明。七槽未启动，不补跑。[协议](protocols/SYS0_R16.md) · [Studio](STUDIO.md)
 
 - **[SYS0-R15 发前重读](../reports/SYS0_R15.md)** 原组 P2-B 只重读一次，原生空载宏三段独立到位 164、168、468 ms。P2-A 未过模式合同且冷启动差超限。独立组 P3-A 正确拒绝，P3-B 入口实收后反馈超时，手指指令零，已停组，P4 未运行。没有合格过期配对。下一步优先验证连续 WBC 的参考安装、续装、取消和真实无接触运动。[W 线](../reports/SYS0_R15_reference.md) · [协议](protocols/SYS0_R15.md) · [Studio](STUDIO.md)
