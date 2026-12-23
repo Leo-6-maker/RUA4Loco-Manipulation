@@ -14,24 +14,28 @@ def after_denial(cls, provider):
     class ObservedDenial(cls):
         def exercise(self):
             super().exercise()
-            last = json.loads((self.out / "caller.jsonl").read_text().splitlines()[-1])
-            if last["kind"] != "DENY":
-                raise RuntimeError("unconfirmed denial")
-            with (self.out / "hand.map").open("rb") as f:
-                self.bus = mmap.mmap(f.fileno(), 0, access=mmap.ACCESS_READ)
-            for i in range(1, struct.unpack_from("<Q", self.bus)[0] + 1):
-                row = struct.unpack_from("<16d", self.bus, i * provider.WIDTH)
-                if row[0] >= self.b_start:
-                    provider.fresh(row, row[0])
-            self.readback()
-            self.mark("R1_drift")
-            self.spin(3.9, wbc=True)
-            self.feedback()
+            observe_denial(self, provider)
 
     return ObservedDenial
 
 
-def main(startup=None, listener=None):
+def observe_denial(self, provider):
+    last = json.loads((self.out / "caller.jsonl").read_text().splitlines()[-1])
+    if last["kind"] != "DENY":
+        raise RuntimeError("unconfirmed denial")
+    with (self.out / "hand.map").open("rb") as f:
+        self.bus = mmap.mmap(f.fileno(), 0, access=mmap.ACCESS_READ)
+    for i in range(1, struct.unpack_from("<Q", self.bus)[0] + 1):
+        row = struct.unpack_from("<16d", self.bus, i * provider.WIDTH)
+        if row[0] >= self.b_start:
+            provider.fresh(row, row[0])
+    self.readback()
+    self.mark("R1_drift")
+    self.spin(3.9, wbc=True)
+    self.feedback()
+
+
+def main(startup=None, listener=None, *, external=None):
     private()
     import ros_probe
     import sys0_probe as p
@@ -48,7 +52,20 @@ def main(startup=None, listener=None):
         or spec["condition"] != "H0"
         or sys.argv[2] != grant["binary"]
         or grant["run_id"] != os.environ["R13_RUN"]
-        or slot not in (("D0", "X1", "X2", "Q-D", "Q-A") if startup else ("X1", "X2", "Q-D", "Q-A"))
+        or (
+            external is None
+            and slot
+            not in (("D0", "X1", "X2", "Q-D", "Q-A") if startup else ("X1", "X2", "Q-D", "Q-A"))
+        )
+        or (
+            external is not None
+            and (
+                slot not in external
+                or spec["sys0"]["stage"] != "fingers"
+                or startup is None
+                or listener is None
+            )
+        )
         or spec["sys0"]["stage"] != ("stand" if slot in ("D0", "X1", "X2") else "fingers")
     ):
         raise RuntimeError("registration")
@@ -56,8 +73,11 @@ def main(startup=None, listener=None):
         lock.write(grant["run_id"])
         lock.flush()
         os.fsync(lock.fileno())
-    cls = p.Trial if slot == "D0" else build(p, slot, grant["run_id"])
-    ros_probe.Trial = after_denial(cls, p) if slot == "Q-D" else cls
+    if external is not None:
+        ros_probe.Trial = p.Trial
+    else:
+        cls = p.Trial if slot == "D0" else build(p, slot, grant["run_id"])
+        ros_probe.Trial = after_denial(cls, p) if slot == "Q-D" else cls
     if startup:
         ros_probe.Trial = startup(ros_probe.Trial, ros_probe, p, grant)
     log = out / "receiver.jsonl"

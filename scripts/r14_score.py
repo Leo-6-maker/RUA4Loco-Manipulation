@@ -149,7 +149,7 @@ def startup(path, ev):
     )
 
 
-def qualify(slot):
+def qualify(slot, *, observation_anchor=None):
     path = runpath(slot)
     name = slot.name
     result = read(path / "metrics.json")
@@ -193,6 +193,10 @@ def qualify(slot):
     methods = [x for x in calls if x["kind"] == "call"]
     receipt = [x for x in methods if x["method"] == "exercise"]
     actions = [x["seq"] for x in methods if x["method"] == "action"]
+    # R15 has no per-arm expected outcome. Score only the independently recorded entry.
+    if observation_anchor is not None:
+        require(all(e["stage"] == "fingers" for e in methods), "wrong macro")
+        name = "Q-A" if receipt else "Q-D"
     require(
         len(receipt) == int(name != "Q-D") and actions == ([1, 2, 3] if name == "Q-A" else []),
         "actual invocation",
@@ -210,13 +214,19 @@ def qualify(slot):
             if name == "Q-D"
             else ["FINAL_CHECK", "CONSUME", "SUBMIT_INTENT", "RETURN"]
         )
+        if observation_anchor is not None and name == "Q-D":
+            expected = ["INTENT", "OPPORTUNITY"]
+            if ledger[2]["kind"] == "REJECT":
+                expected.append("REJECT")
+            expected.extend(["FINAL_CHECK", "DENY"])
         require(
             [r["kind"] for r in ledger] == expected
             and ledger[0]["run"] == read(slot / "admission.json")["run_id"],
             "opportunity",
         )
         require(
-            ledger[4]["mono_ns"] * 1e-9 < ledger[1]["deadline"]
+            ledger[len(expected) - 1 if name == "Q-D" else 4]["mono_ns"] * 1e-9
+            < ledger[1]["deadline"]
             and (
                 not receipt or ledger[4]["mono_ns"] <= receipt[0]["mono_ns"] < ledger[5]["mono_ns"]
             ),
@@ -273,7 +283,7 @@ def qualify(slot):
         if name == "Q-A":
             pair = out / "pair"
             pair.mkdir()
-            for p in [runpath(slot.parent / "X1"), path]:
+            for p in [runpath(observation_anchor or slot.parent / "X1"), path]:
                 (pair / p.name).symlink_to(p.resolve(), target_is_directory=True)
             folder = pair / path.name
         report = review(folder, out)
@@ -311,14 +321,14 @@ def qualify(slot):
         write(out / "independent.json", effects)
         require(all(e["physical_ms"] >= 150 - 1e-6 for e in effects), "independent 150 ms")
     repeat = []
-    if name in ("X2", "Q-A"):
+    if observation_anchor is None and name in ("X2", "Q-A"):
         other = slot.parent / ("X1" if name == "X2" else "Q-D")
         repeat = restarts([read(runpath(other) / "metrics.json"), result])
         write(out / "restart.json", repeat)
         require(repeat[0]["status"] == "PASS", "restart")
     return dict(
         qualified=True,
-        slot=name,
+        slot=slot.name,
         run=path.name,
         exit=exit_info,
         startup=start,
