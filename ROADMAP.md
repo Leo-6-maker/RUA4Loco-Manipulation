@@ -28,6 +28,16 @@ controller fixed when comparing these mechanisms. Preserve the original safety r
 
 ## Immediate decision
 
+[SYS0-R9](reports/SYS0_R9.md) recorded zero native macro calls. The original outer
+dispatch delivered one request to an isolated recorder with a valid permit and zero
+after revocation. A crash after intent left one request undelivered. Three measured
+subscription runs covered real message takes. X1 still lacks evidence of a supported
+teardown path that isolates the suspect step on the installed provider under active
+traffic. Keep X2, Q0 and P0 closed until that evidence and the shared guards are verified.
+[Protocol](docs/protocols/SYS0_R9.md) · [Evidence request](reports/SYS0_R9/maintenance.md) · [Studio](docs/STUDIO.md)
+
+## Previous permit evidence
+
 [SYS0-R8](reports/SYS0_R8.md) verified one-use external permits at a recording-only
 receiver. The installed batch owns its internal open, close and reopen. Four isolated
 lifecycle diagnostics did not reproduce the historical subscription fault. X0 remains
