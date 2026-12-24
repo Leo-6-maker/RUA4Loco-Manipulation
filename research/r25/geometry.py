@@ -215,7 +215,10 @@ def main(root, out, q):
     coeff = {
         key: read(q / ("P0_" + key + "_worker") / "client.jsonl")[0]["u"] for key in ("up", "down")
     }
-    canonical = lambda x: json.dumps(x, allow_nan=False, indent=2, default=lambda y: y.item())
+
+    def canonical(x):
+        return json.dumps(x, allow_nan=False, indent=2, default=lambda y: y.item())
+
     (out / "geometry.json").write_text(canonical(rows))
     (out / "binding.json").write_text(canonical(dict(inputs=inputs, coeff=coeff)))
     with (out / "Ledger.csv").open("w", encoding="utf-8-sig") as stream:

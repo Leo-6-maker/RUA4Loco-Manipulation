@@ -31,7 +31,7 @@ def ms(t):
     return float(t * 1e3)
 
 
-def assess(o, tag):
+def assess(o, tag, *, replay=None):
     slot = o / tag
     (d,) = (slot / "runs").iterdir()
     a = np.fromfile(d / "sim.bin", dtype="<f8").reshape(-1, 32)
@@ -184,11 +184,18 @@ def assess(o, tag):
     active = (t >= times["READY"]) & (t < release)
     hand_gap = m[active, 7] * 1000
     assert all(x["goal_pubs"] == 0 and x["target_pubs"] == 1 for x in rt if x["event"] == "ARMABLE")
+    stop = o / "STOP"
+    closed = stop.exists()
+    if replay is not None and closed and not fault:
+        # Only for offline score comparison, after the *later* episode closed the study.
+        assert replay.resolve() != slot.resolve() and not replay.exists()
+        stamp = int(stop.read_text().split()[0])
+        closed = stamp <= clocks["done"]["ns"]
     completed = bool(
         phases.get("E_cancel", 0) - phases.get("R1_drift", math.inf) >= 3.89
         and not fault
         and load(d / "exit.json")["returncode"] == 0
-        and not (o / "STOP").exists()
+        and not closed
     )
     result = dict(
         tag=tag,
@@ -247,6 +254,9 @@ def assess(o, tag):
             cursor_ok and b_ok and guard and chain_ok and clean and steady and completed
         ),
     )
+    if replay is not None:
+        replay.mkdir()
+        slot = replay
     with (slot / "physical.csv").open("w") as f:
         w = csv.writer(f)
         w.writerow(

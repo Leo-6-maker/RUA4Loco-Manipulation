@@ -99,11 +99,23 @@ def test_history(out):
         s.qpos[:] = r["last"]
         mj.mj_forward(model, s)
         end = s.site("x5_ee").xpos.copy() * 1000
+        # Retrospective diagnostic only: substitute the observed final base.
+        conditioned = mj.MjData(model)
+        conditioned.qpos[:] = r["first"]
+        conditioned.qpos[:7] = r["last"][:7]
+        conditioned.qpos[19:25] = x["q"]
+        mj.mj_forward(model, conditioned)
+        transformed = conditioned.site("x5_ee").xpos.copy() * 1000
         result.append(
             dict(
                 path=r["path"],
                 keys=r["key_sequence"],
                 constant_mm=np.linalg.norm(x["rigid"] - end),
+                final_base_diagnostic_mm=np.linalg.norm(transformed - end),
+                base_translation_mm=np.linalg.norm(
+                    np.array(r["last"][:3]) - np.array(r["first"][:3])
+                )
+                * 1000,
                 prediction_mm=np.linalg.norm(x["eq"] - end),
                 arm_rad=max(abs(s.qpos[19:25] - x["q"])),
                 observed_mm=(end - x["base"]).tolist(),
@@ -113,7 +125,13 @@ def test_history(out):
     (out / "history.json").write_text(json.dumps(result, indent=2, allow_nan=False))
     if result:
         print(Counter(r["keys"] for r in result))
-        for key in ["constant_mm", "prediction_mm", "arm_rad"]:
+        for key in [
+            "constant_mm",
+            "prediction_mm",
+            "final_base_diagnostic_mm",
+            "base_translation_mm",
+            "arm_rad",
+        ]:
             print(key, np.percentile([r[key] for r in result], [0, 50, 100]))
 
 
