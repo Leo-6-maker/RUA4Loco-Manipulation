@@ -26,7 +26,15 @@ controller fixed when comparing these mechanisms. Preserve the original safety r
 | P6 · Matched benchmark and ablations | Later | Predeclare paired seeds, perturbations, holdout layouts, cost, failures and single-factor ablations |
 | Optional · Cross-policy evaluation | Independent | GR00T, SLA, other VLA and WAM providers can propose references through the same checks. No required model packages or training |
 
-## Active assignment · R20
+## Active assignment · R21
+
+[Work order](docs/plans/SYS0_R21_WORK_ORDER.md) · [Protocol](docs/protocols/SYS0_R21_EARLY_GUARD.md) · [R20 audit](docs/research/SYS0_R21_R20_AUDIT.md) · [Queue](docs/plans/SYS0_R21_QUEUE.json)
+
+R20 reported no native treatment and a reduction in unauthorized execution on a simplified backend. R21 tests a single static EE goal under earlier, independent feedback supervision. Verify eligibility at delivery and at renewal. Distinguish physical changes from a changed scoring target, using matched native controls.
+
+Up to six static starts and four conditional transfer starts are planned in isolated MuJoCo only. No hardware, controller changes or automatic launch. This assignment supersedes earlier milestone estimates for R21. Contact tasks remain deferred.
+
+## Historical assignment · R20
 
 [Work order](docs/plans/SYS0_R20_WORK_ORDER.md) · [Protocol](docs/protocols/SYS0_R20_SIMULATION.md) · [R19 assessment](docs/research/SYS0_R20_R19_REVIEW.md) · [Queue](docs/plans/SYS0_R20_QUEUE.json)
 

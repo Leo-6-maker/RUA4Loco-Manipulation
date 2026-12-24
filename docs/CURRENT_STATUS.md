@@ -1,6 +1,12 @@
 # 当前状态
 
-> **当前交办 · R20**　[长程任务书](plans/SYS0_R20_WORK_ORDER.md) · [实验协议](protocols/SYS0_R20_SIMULATION.md) · [复核与取舍](research/SYS0_R20_R19_REVIEW.md) · [矩阵](plans/SYS0_R20_MATRIX.json) · [任务队列](plans/SYS0_R20_QUEUE.json)
+> **当前交办 · R21**　[长程任务书](plans/SYS0_R21_WORK_ORDER.md) · [验收协议](protocols/SYS0_R21_EARLY_GUARD.md) · [深度复核](research/SYS0_R21_R20_AUDIT.md) · [矩阵](plans/SYS0_R21_MATRIX.json) · [队列](plans/SYS0_R21_QUEUE.json)
+
+2026-12-24　R20 本机摘要报告 NO_TREATMENT。一次自然保持通过，B 段 RMS 32.178 mm，没有新任务写入。末次已观测几何合格点和监督生效相差约 1.29 s。简化 E002 故障对旧请求消费 20→0，两组终点均 30/30。原档及应用 7deccf4b 仍由本机复核。
+
+R21 计划先验证提前保护与单点 I7 的末次复核及刷新，再做同版配对。原锚和新目标分别评分。附带快照方法级测试不代表原生运行。本轮未在此启动原生仿真。旧队列和槽位不继承。
+
+> **历史交办 · R20**　[长程任务书](plans/SYS0_R20_WORK_ORDER.md) · [实验协议](protocols/SYS0_R20_SIMULATION.md) · [复核与取舍](research/SYS0_R20_R19_REVIEW.md) · [矩阵](plans/SYS0_R20_MATRIX.json) · [任务队列](plans/SYS0_R20_QUEUE.json)
 
 2026-12-24　R19 本机封存摘要报告 EMPTY。已审计的 15 次 DIRECT 在旧端点、第一跳和整窗上失格，绑定后第 0 点可为零。B 前有几何合格记录，缺历史静态许可。S3 的软件增量不能外推原生。应用 f6574860 与原始数据尚待本机核实。
 

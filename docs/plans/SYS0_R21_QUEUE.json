@@ -1,0 +1,164 @@
+{
+  "schema": "rua.r21.queue.v1",
+  "plan_ref": "plan/sys0-r21-early-guard-i7",
+  "plan_parent": "675b67cc2042d7263757c2f1e943b47bfa0895ac",
+  "application_base": "7deccf4beadc3e23118ca00c4075d72f8699633b",
+  "source_branch": "research/sys0-r20-static-handoff",
+  "local_branch": "research/sys0-r21-early-guard-i7",
+  "executable": false,
+  "limits": {
+    "simulation_only": true,
+    "hardware": false,
+    "automatic_launch": false,
+    "remote_push": false,
+    "controller_changes": false,
+    "relax_protection": false,
+    "external_models": false,
+    "base_motion_request": false,
+    "contact_task": false,
+    "online_I14": false,
+    "native_max": 10
+  },
+  "files": [
+    "docs/plans/SYS0_R21_WORK_ORDER.md",
+    "docs/protocols/SYS0_R21_EARLY_GUARD.md",
+    "docs/research/SYS0_R21_R20_AUDIT.md",
+    "docs/plans/SYS0_R21_MATRIX.json",
+    "docs/plans/SYS0_R21_QUEUE.json",
+    "docs/plans/check_r21_plan.py",
+    "docs/plans/probe_r21_goal.py",
+    "docs/plans/score_r21_pair.py",
+    "docs/protocols/SYS0_R20_SIMULATION.md",
+    "docs/plans/SYS0_R20_WORK_ORDER.md",
+    "docs/plans/SYS0_R20_MATRIX.json",
+    "docs/protocols/E003_NATIVE.md",
+    "docs/protocols/SYS0_R16_VALIDATION.md",
+    "docs/protocols/SYS0_R19_ADMISSION.md",
+    "docs/protocols/SYS0_R18_VALIDATION.md",
+    "configs/experiments/E003.json",
+    "docs/protocols/E002_MOBILE_REACH.md"
+  ],
+  "stages": [
+    {
+      "id": "BASE",
+      "requires": [],
+      "objective": "Verify plan and local application lineage, read local contracts, preserve original records.",
+      "after_terminal": [],
+      "always": false
+    },
+    {
+      "id": "AUDIT",
+      "requires": [
+        "BASE"
+      ],
+      "objective": "Resolve reported counts and scope. Lock input manifests and development vs validation splits.",
+      "after_terminal": [],
+      "always": false
+    },
+    {
+      "id": "GUARD",
+      "requires": [
+        "BASE"
+      ],
+      "objective": "Pre-arm the independent supervisor and test time order, coverage, faults and handoff.",
+      "after_terminal": [],
+      "always": false
+    },
+    {
+      "id": "CLEAR",
+      "requires": [
+        "BASE"
+      ],
+      "objective": "Establish scene, support, ordinary and abort stop margins, with justified uncertainty.",
+      "after_terminal": [],
+      "always": false
+    },
+    {
+      "id": "LAB",
+      "requires": [
+        "BASE",
+        "GUARD"
+      ],
+      "objective": "Exercise the installed receiver and solver on isolated prefixes. No actuator graph.",
+      "after_terminal": [],
+      "always": false
+    },
+    {
+      "id": "LOCK",
+      "requires": [
+        "BASE"
+      ],
+      "objective": "Freeze N rules and candidate on accounted evidence. Record eligibility for N and I separately.",
+      "after_terminal": [
+        "AUDIT",
+        "GUARD",
+        "CLEAR",
+        "LAB"
+      ],
+      "always": false
+    },
+    {
+      "id": "STATIC",
+      "requires": [
+        "LOCK",
+        "N_READY"
+      ],
+      "objective": "Measure matched N and conditional I7 pairs. I requires N1_ACCEPTED and I_READY.",
+      "after_terminal": [],
+      "always": false
+    },
+    {
+      "id": "TRANSFER",
+      "requires": [
+        "STATIC",
+        "ROUTE_READY"
+      ],
+      "objective": "Only if the actual route meets the inherited full static and motion gates.",
+      "after_terminal": [],
+      "always": false
+    },
+    {
+      "id": "SCORE",
+      "requires": [],
+      "objective": "Reconcile missing pairs and adverse outcomes, separate anchor effects and task qualification.",
+      "after_terminal": [
+        "BASE",
+        "AUDIT",
+        "GUARD",
+        "CLEAR",
+        "LAB",
+        "LOCK",
+        "STATIC",
+        "TRANSFER"
+      ],
+      "always": true
+    },
+    {
+      "id": "Z",
+      "requires": [],
+      "objective": "Always seal partial evidence, regressions, conclusion and one next action.",
+      "after_terminal": [
+        "BASE",
+        "AUDIT",
+        "GUARD",
+        "CLEAR",
+        "LAB",
+        "LOCK",
+        "STATIC",
+        "TRANSFER",
+        "SCORE"
+      ],
+      "always": true
+    }
+  ],
+  "events": {
+    "N_READY": "Verified early supervision and natural simulation safety, with an outstanding discriminating measurement.",
+    "N1_ACCEPTED": "New matched early-supervised N1 passed required startup, hold, stop and exit.",
+    "I_READY": "Verified eligible delivery path, actual protection, identified solve change, positive applicable margins and safe retention or retirement.",
+    "ROUTE_READY": "All original applicable B/F, full-window, stop and transfer gates satisfied on a single route."
+  },
+  "rules": [
+    "No external actuation. Prelaunch and final live predicates are separate. A readiness label never substitutes for live checks.",
+    "Account for blocked or interrupted branches, continue independent work, and always finalize SCORE and Z."
+  ]
+}

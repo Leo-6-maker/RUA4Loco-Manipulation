@@ -1,0 +1,182 @@
+{
+  "schema": "rua.r21.matrix.v1",
+  "executable": false,
+  "baseline": "N",
+  "intervention": "I7",
+  "checks": [
+    {
+      "id": "A01",
+      "objective": "Reconcile R20 hashes, ledger, outcome and denominator per build."
+    },
+    {
+      "id": "A02",
+      "objective": "Recompute E002 paired consumption, simulated duration and actual displacement per seed."
+    },
+    {
+      "id": "A03",
+      "objective": "Close the N1 transform decomposition in XYZ. Verify original anchor, static RMS and spread."
+    },
+    {
+      "id": "A04",
+      "objective": "Reconstruct arm, base, observation, mode, reset, policy and protection clocks. Enumerate per-start opportunities."
+    },
+    {
+      "id": "G01",
+      "objective": "Replay old and candidate supervision on identical prefixes. Cover startup, no first sample and delayed second channel."
+    },
+    {
+      "id": "G02",
+      "objective": "Check strict threshold edges on each source, duplicate timestamps, stale new arrivals and sequence rollback."
+    },
+    {
+      "id": "G03",
+      "objective": "Race cancellation, stale preview, blocking business code and shutdown. Latch prior faults."
+    },
+    {
+      "id": "G04",
+      "objective": "Check no future-frame use, no sample index trigger, independent fresh-state revalidation and nominal progress."
+    },
+    {
+      "id": "S01",
+      "objective": "Check hardware isolation, sole owner, extraneous topics, one-shot generation and end-of-run cleanup."
+    },
+    {
+      "id": "S02",
+      "objective": "Bound normal and abort sweeps with frame, time, model and sampling uncertainty."
+    },
+    {
+      "id": "S03",
+      "objective": "Reconcile HOLD with FSM, last use, mount and arm motion and missing post-stop frames."
+    },
+    {
+      "id": "S04",
+      "objective": "Verify slot accounting, restart handling, frozen thresholds and candidate lock before comparison."
+    },
+    {
+      "id": "D01",
+      "objective": "Negative control for pure reference relabeling with a fixed physical path."
+    },
+    {
+      "id": "D02",
+      "objective": "Positive control for physical change and null control for reset-equivalent I7."
+    }
+  ],
+  "isolated": [
+    {
+      "id": "L01",
+      "topic": "reset_equivalence",
+      "objective": "Immediate I7 vs default reset. Require indistinguishability to be reported."
+    },
+    {
+      "id": "L02",
+      "topic": "qualified_reentry",
+      "objective": "First causal eligible reentry vs matched no-write control. Check actual solve content."
+    },
+    {
+      "id": "L03",
+      "topic": "cached_goal",
+      "objective": "No observation at receipt, then arrival. Track deferred output after expiry or withdrawal."
+    },
+    {
+      "id": "L04",
+      "topic": "source_identity",
+      "objective": "Wrong frame, stale header, cross-epoch delivery, same geometry fresh authorization."
+    },
+    {
+      "id": "L05",
+      "topic": "dimension",
+      "objective": "Preexisting base goal, pending trajectory or marker activity must not be mislabeled as I7."
+    },
+    {
+      "id": "L06",
+      "topic": "repeat",
+      "objective": "Refresh and marker ownership changes. Verify authority of every publication and old window disposition."
+    },
+    {
+      "id": "L07",
+      "topic": "withdrawal",
+      "objective": "Withdraw immediately before and after final publication. Reconcile X11 and disallow unearned release."
+    },
+    {
+      "id": "L08",
+      "topic": "recovery",
+      "objective": "Resolve an ambiguous receipt or close the scope. Allow a fresh independent eligible operation only with proof."
+    }
+  ],
+  "native": {
+    "per_slot": 1,
+    "max_cold_starts": 10,
+    "static_cap": 6,
+    "transfer_cap": 4,
+    "max_nonzero_tasks": 2,
+    "max_init_intents_per_start": 1,
+    "max_transfer_intents_per_start": 1,
+    "slots": [
+      {
+        "id": "N1",
+        "pair": 1,
+        "phase": "static",
+        "arm": "N"
+      },
+      {
+        "id": "I1",
+        "pair": 1,
+        "phase": "static",
+        "arm": "I7"
+      },
+      {
+        "id": "I2",
+        "pair": 2,
+        "phase": "static",
+        "arm": "I7"
+      },
+      {
+        "id": "N2",
+        "pair": 2,
+        "phase": "static",
+        "arm": "N"
+      },
+      {
+        "id": "N3",
+        "pair": 3,
+        "phase": "static",
+        "arm": "N"
+      },
+      {
+        "id": "I3",
+        "pair": 3,
+        "phase": "static",
+        "arm": "I7"
+      },
+      {
+        "id": "H1",
+        "pair": 1,
+        "phase": "conditional_transfer",
+        "arm": "H"
+      },
+      {
+        "id": "C1",
+        "pair": 1,
+        "phase": "conditional_transfer",
+        "arm": "C"
+      },
+      {
+        "id": "C2",
+        "pair": 2,
+        "phase": "conditional_transfer",
+        "arm": "C"
+      },
+      {
+        "id": "H2",
+        "pair": 2,
+        "phase": "conditional_transfer",
+        "arm": "H"
+      }
+    ]
+  },
+  "notes": [
+    "Offline checks and isolated scenarios are obligations, not independent physical samples.",
+    "Dry-run isolation failures narrow the eligible scope. They cannot issue a native grant.",
+    "No prior launch slot is carried forward. Every native start includes the same early supervisor."
+  ]
+}
