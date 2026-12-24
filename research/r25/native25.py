@@ -137,8 +137,9 @@ def ready(tag):
     assert json.loads(pack(build_identity())) == obj(E / "inputs/native_build.json")
     assert all(sha(O / "observer" / k) == v for k, v in obj(O / "observer/pin.json").items())
     assert "guards OK" in (O / "dry0/island.log").read_text()
-    assert not obj(O / "leases/dry/close.json")["fault"]
-    m = lines(O / "leases/dry/meter.jsonl")
+    preflight = O / "leases" / ("dry1" if tag.startswith("V") else "dry")
+    assert not obj(preflight / "close.json")["fault"]
+    m = lines(preflight / "meter.jsonl")
     assert len(m) > 2500 and all(not x["fault"] for x in m)
     spec = legacy.inherited(frozen_installation(), PREVIOUS, R13 / "scripts")
     old = obj(E / "inputs/native_spec.json")
