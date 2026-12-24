@@ -1,6 +1,8 @@
 # Research roadmap
 
-**[SYS0-R18 v2](reports/SYS0_R18_XR.md)**　已完成隔离技能交接研究。下一项为 R19 同几何交接的状态准入判别，保留冻结控制器和原生权限边界。
+**[SYS0-R19](reports/SYS0_R19.md)**　15 个历史预检点的共同入口为空。先只读核实原所有者初始化静态保持接口的同代许可与原几何交集，冻结控制器和原保护不变。
+
+**[SYS0-R18 v2](reports/SYS0_R18_XR.md)**　已完成隔离技能交接研究。
 
 The required path runs without a VLA or an external language model.
 

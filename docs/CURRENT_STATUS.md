@@ -1,5 +1,7 @@
 # 当前状态
 
+**[SYS0-R19 已封存](../reports/SYS0_R19.md)**　EMPTY。原 10 mm 端点条件排除全部 15 个离散入口。真实 P、N3 均为 0。四个隔离图已核验，旧目标在新保持之后仍进入求解，策略实选未证。补齐离线输入后 525 项回归通过。无新增原生权限。
+
 **[SYS0-R18 v2 已封存](../reports/SYS0_R18_XR.md)**　XR 托管合成 64 格、无执行器冻结求解 20 格。XB 清理后仍有旧源重绑，候选保留合法新请求。J2 对缺证前缀有漏放。原生启动和参考写入均为零，未开放物理后继。
 
 **当前主线是在原生 Go2-X5 冻结 WBC 上验证 Execution Harness，停用旧 R6 队列。E005-R1 仅作辅助，暂停 E003-R4 RR 专项。** [路线图](../ROADMAP.md) · [架构](ARCHITECTURE.md) · [复现步骤](START_HERE.md) · [CI](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/actions/workflows/ci.yml)
