@@ -1,6 +1,12 @@
 # 当前状态
 
-> **当前交办 · R22**　[自主执行任务书](plans/SYS0_R22_WORK_ORDER.md) · [验收协议](protocols/SYS0_R22_GATES.md) · [R21 复核](research/SYS0_R22_R21_REVIEW.md) · [矩阵](plans/SYS0_R22_MATRIX.json) · [队列](plans/SYS0_R22_QUEUE.json)
+> **当前交办 · R23**　[本机自主研究任务书](plans/SYS0_R23_WORK_ORDER.md) · [研究与评分参考（选读）](research/SYS0_R23_MEASUREMENT_NOTES.md)
+
+2026-12-24　R22 本机摘要报告 STOPPED。HOME 阶段读钟跨度 1.209924 ms，超过本机冻结的 1 ms 上限。未报告本次发生回拨。未进入 WBC，没有新增任务参考，未获得 B 段或 I7 物理结果。旧批已封存。
+
+R23 聚焦 Go2-X5 运动能力和 Harness 任务级物理对照。两条线独立推进，技术路线由本机 Codex 选择。R22 记录只作为历史依据。本次发布仅含研究计划。
+
+> **历史交办 · R22**　[自主执行任务书](plans/SYS0_R22_WORK_ORDER.md) · [验收协议](protocols/SYS0_R22_GATES.md) · [R21 复核](research/SYS0_R22_R21_REVIEW.md) · [矩阵](plans/SYS0_R22_MATRIX.json) · [队列](plans/SYS0_R22_QUEUE.json)
 
 2026-12-24　R21 本机摘要报告 STOPPED。N1 在 B 后触发负源龄保护，新增任务写入为零。8 个局部候选尚不足以证明可交付。旧槽位封存。本机须核实应用 ec0061a9、运行构建 0a797888 与原档。
 

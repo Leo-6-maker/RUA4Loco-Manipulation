@@ -26,7 +26,15 @@ controller fixed when comparing these mechanisms. Preserve the original safety r
 | P6 · Matched benchmark and ablations | Later | Predeclare paired seeds, perturbations, holdout layouts, cost, failures and single-factor ablations |
 | Optional · Cross-policy evaluation | Independent | GR00T, SLA, other VLA and WAM providers can propose references through the same checks. No required model packages or training |
 
-## Active assignment · R22
+## Active assignment · R23
+
+[Autonomous research brief](docs/plans/SYS0_R23_WORK_ORDER.md) · [Optional measurement notes](docs/research/SYS0_R23_MEASUREMENT_NOTES.md)
+
+Measure which motion skills the frozen Go2-X5 backend can deliver and when execution supervision improves a physical task. Compare absolute tracking, incremental response and natural drift. Independently test whether evidence-based successor admission prevents mistakes while preserving legitimate progress. Report costs and negative results.
+
+The local researcher chooses the methods, order and sample sizes. Pursue the physical benchmark even if native integration stalls. R22 remains closed. This brief supersedes older scheduling proposals and preserves the simulator-only scope and existing runtime protections.
+
+## Historical assignment · R22
 
 [Local work order](docs/plans/SYS0_R22_WORK_ORDER.md) · [Decision gates](docs/protocols/SYS0_R22_GATES.md) · [R21 evidence review](docs/research/SYS0_R22_R21_REVIEW.md) · [Queue](docs/plans/SYS0_R22_QUEUE.json)
 

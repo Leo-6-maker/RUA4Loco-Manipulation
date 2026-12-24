@@ -3,7 +3,9 @@
 [![CPU checks](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/actions/workflows/ci.yml)
 [Start here](docs/START_HERE.md) · [Architecture](docs/ARCHITECTURE.md) · [Results](reports/E001.md) · [Roadmap](ROADMAP.md)
 
-**Active plan** · [R22 autonomous work order](docs/plans/SYS0_R22_WORK_ORDER.md) · [Gates](docs/protocols/SYS0_R22_GATES.md) · [Matrix](docs/plans/SYS0_R22_MATRIX.json) · [Queue](docs/plans/SYS0_R22_QUEUE.json) · [R21 review](docs/research/SYS0_R22_R21_REVIEW.md)
+**Active plan** · [R23 physical skills and reliable execution](docs/plans/SYS0_R23_WORK_ORDER.md) · [Optional measurement notes](docs/research/SYS0_R23_MEASUREMENT_NOTES.md)
+
+**Previous plan** · [R22 autonomous work order](docs/plans/SYS0_R22_WORK_ORDER.md) · [Gates](docs/protocols/SYS0_R22_GATES.md) · [Matrix](docs/plans/SYS0_R22_MATRIX.json) · [Queue](docs/plans/SYS0_R22_QUEUE.json) · [R21 review](docs/research/SYS0_R22_R21_REVIEW.md)
 
 **Previous plan** · [R21 local work order](docs/plans/SYS0_R21_WORK_ORDER.md) · [Simulation protocol](docs/protocols/SYS0_R21_EARLY_GUARD.md) · [Matrix](docs/plans/SYS0_R21_MATRIX.json) · [R20 audit](docs/research/SYS0_R21_R20_AUDIT.md)
 
