@@ -42,9 +42,12 @@ class Chain:
         self.path = spec.get("prep", []) + spec["moves"]
         self.stopped = False
 
+    def adjust(self, i, t, x, u):
+        return u
+
     def act(self, t, x, r):
         self.points.append(x)
-        if self.stopped or t % 350:
+        if not self.path or self.stopped or t % 350:
             return 0, zero
         i = t // 350
         if i:
@@ -73,6 +76,7 @@ class Chain:
                 adj = np.linalg.solve(J, residual)
         try:
             u = move_ee_relative(desired * 0.001, method=method, adjustment=adj)
+            u = self.adjust(i, t, x, u)
         except ValueError as e:
             self.log(t, "deny_next", reason=str(e))
             self.stopped = True
@@ -96,7 +100,11 @@ def main():
         def log(t, event, **kw):
             print(json.dumps(dict(t=t, event=event, at=time.monotonic_ns(), **kw)), file=journal)
 
-        if s["kind"] == "chain":
+        if s.get("variant") in ("adaptive", "maintain"):
+            from adapt import AdaptiveChain, Maintenance
+
+            agent = (AdaptiveChain if s["kind"] == "chain" else Maintenance)(s, log)
+        elif s["kind"] == "chain":
             agent = Chain(s, log)
         else:
             from transport import Consumer
