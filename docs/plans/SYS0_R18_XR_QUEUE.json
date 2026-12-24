@@ -1,0 +1,277 @@
+{
+  "schema": "rua.r18.xr.plan.v2",
+  "plan_ref": "plan/sys0-r18-xr-skill-handoffs",
+  "pin": "PLAN_SHA",
+  "plan_parent": "c83da6c8f746284d6b07f8b5a001c82664a21b05",
+  "xr_commit": "6865484ca739228f814a6a1485e0d66db23846c5",
+  "local_branch": "research/sys0-r17b-reference-handoff",
+  "local_prefix": "dea773b",
+  "new_branch": "research/sys0-r18-xr-skill-handoffs",
+  "files": [
+    "docs/plans/SYS0_R18_REFERENCE_REVOCATION.md",
+    "docs/research/SYS0_R18_R17B_REVIEW.md",
+    "docs/protocols/SYS0_R18_VALIDATION.md",
+    "docs/plans/SYS0_R18_QUEUE.json",
+    "docs/plans/SYS0_R18_CASES.json",
+    "docs/plans/SYS0_R18_XR_HANDOFF.md",
+    "docs/protocols/SYS0_R18_XR_COMPARISON.md",
+    "docs/research/XR_RUA_SKILL_HANDOFF_ROADMAP.md",
+    "docs/plans/SYS0_R18_XR_MATRIX.json",
+    "docs/plans/SYS0_R18_XR_QUEUE.json",
+    "docs/plans/check_r18_xr_plan.py"
+  ],
+  "executable": false,
+  "auto_launch": false,
+  "native_cap": 0,
+  "native_reference_trials": 0,
+  "hardware_allowed": false,
+  "standing_annex_enabled": false,
+  "remote_application_push": false,
+  "rules": [
+    "Use this queue instead of the previous queue. Do not schedule G1/G2. No native launches.",
+    "requires is a hard dependency for this scope. uses_if_available is evidence, not a gate. after_terminal accepts failed, blocked, interrupted and not-run work. Always finalize Z.",
+    "A1 is mandatory for every isolated ROS or solver test. No XR access to a native graph. XR3 is an isolated subset only.",
+    "Finish the legacy cases under their original protocol. Score the XR matrix separately. Do not reinterpret planned rows as trials."
+  ],
+  "stages": [
+    {
+      "id": "A0",
+      "requires": [],
+      "uses_if_available": [],
+      "cases": [],
+      "objective": "Reconcile local identity, authority, R17B evidence, applicable contracts and stop status."
+    },
+    {
+      "id": "A1",
+      "requires": [
+        "A0"
+      ],
+      "uses_if_available": [],
+      "cases": [],
+      "objective": "Prove actuator-unreachable isolation, sole target writer per graph and clean teardown."
+    },
+    {
+      "id": "R0",
+      "requires": [
+        "A1"
+      ],
+      "uses_if_available": [],
+      "cases": [
+        "X01",
+        "X02",
+        "X03",
+        "X04",
+        "P04"
+      ],
+      "objective": "Reproduce the original negative and positive controls, pin actual delivery order and coverage."
+    },
+    {
+      "id": "R1",
+      "requires": [
+        "A0"
+      ],
+      "uses_if_available": [],
+      "cases": [
+        "X07",
+        "X08",
+        "X09"
+      ],
+      "objective": "Implement local cancellation ledger and candidate owner. Preserve original binding and guards. Start with failing tests."
+    },
+    {
+      "id": "R2",
+      "requires": [
+        "A1",
+        "R1"
+      ],
+      "uses_if_available": [
+        "R0"
+      ],
+      "cases": [
+        "X01",
+        "X02",
+        "X03",
+        "X04",
+        "X05",
+        "X06",
+        "X10",
+        "X11",
+        "X12",
+        "P01",
+        "P02",
+        "P03",
+        "P04"
+      ],
+      "objective": "Compare A and B under matched orders. Classify scope of the prototype and missing production interfaces."
+    },
+    {
+      "id": "F",
+      "requires": [
+        "A0"
+      ],
+      "uses_if_available": [],
+      "cases": [
+        "F01",
+        "F02"
+      ],
+      "objective": "Revalidate preview at commit and independently exercise feedback protection. Isolated ROS work also needs A1."
+    },
+    {
+      "id": "H",
+      "requires": [
+        "A0"
+      ],
+      "uses_if_available": [
+        "R0",
+        "R1",
+        "R2",
+        "F"
+      ],
+      "cases": [
+        "H01",
+        "H02"
+      ],
+      "objective": "Compare J0/J1/J2 on predeclared shadow cases and all available traces. Compute decision denominators."
+    },
+    {
+      "id": "D",
+      "requires": [
+        "A0"
+      ],
+      "uses_if_available": [
+        "R0",
+        "R2",
+        "F"
+      ],
+      "cases": [
+        "D01",
+        "D02"
+      ],
+      "objective": "Check DIRECT and INIT authority, common validity, actual policy use, clearance and next discriminating action."
+    },
+    {
+      "id": "XR0",
+      "requires": [
+        "A0"
+      ],
+      "uses_if_available": [],
+      "cases": [],
+      "objective": "Pin upstream and local review assets. Reuse matching evidence, reproduce the managed submit_skill round trip and audit intermittent failures."
+    },
+    {
+      "id": "XR1",
+      "requires": [
+        "XR0"
+      ],
+      "uses_if_available": [
+        "R0"
+      ],
+      "cases": [],
+      "objective": "Implement and qualify matched XA/XB fixtures. Keep the real gateway, compare nominal envelopes, drain, idle and ambiguous outcomes.",
+      "groups": [
+        "XA",
+        "XB"
+      ]
+    },
+    {
+      "id": "XR2",
+      "requires": [
+        "XR1",
+        "R1"
+      ],
+      "uses_if_available": [
+        "R2",
+        "F"
+      ],
+      "cases": [],
+      "objective": "Attach the same owner core and decision logic for XC/XD. Compare all registered schedules. Do not require ROS or solver access for synthetic trials.",
+      "groups": [
+        "XC",
+        "XD"
+      ]
+    },
+    {
+      "id": "XR3",
+      "requires": [
+        "XR2",
+        "A1",
+        "R2"
+      ],
+      "uses_if_available": [
+        "R0"
+      ],
+      "cases": [],
+      "objective": "Attempt the isolated end-to-end intersection with the frozen solver, report the highest observed layer. Keep transport and native permissions separate.",
+      "groups": [
+        "XA",
+        "XB",
+        "XC",
+        "XD"
+      ],
+      "subset": [
+        "M06",
+        "M07",
+        "M11",
+        "M12",
+        "M15"
+      ]
+    },
+    {
+      "id": "SCORE",
+      "requires": [
+        "A0"
+      ],
+      "uses_if_available": [
+        "R0",
+        "R1",
+        "R2",
+        "F",
+        "H",
+        "D",
+        "XR0",
+        "XR1",
+        "XR2",
+        "XR3"
+      ],
+      "cases": [],
+      "objective": "Reconcile every planned cell and tier even when stages were blocked. Report paired effects, exposure and cost.",
+      "after_terminal": [
+        "A0",
+        "A1",
+        "R0",
+        "R1",
+        "R2",
+        "F",
+        "H",
+        "D",
+        "XR0",
+        "XR1",
+        "XR2",
+        "XR3"
+      ]
+    },
+    {
+      "id": "Z",
+      "requires": [],
+      "uses_if_available": [],
+      "cases": [],
+      "objective": "Always seal all outcomes and partial records, clean up owned processes and recommend exactly one next experiment.",
+      "after_terminal": [
+        "A0",
+        "A1",
+        "R0",
+        "R1",
+        "R2",
+        "F",
+        "H",
+        "D",
+        "XR0",
+        "XR1",
+        "XR2",
+        "XR3",
+        "SCORE"
+      ],
+      "always": true
+    }
+  ]
+}

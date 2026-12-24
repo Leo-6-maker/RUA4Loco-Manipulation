@@ -1,0 +1,140 @@
+{
+  "schema": "rua.r18.xr.matrix.v2",
+  "kind": "design_only",
+  "native_launches": 0,
+  "executable": false,
+  "groups": {
+    "XA": [
+      "gateway"
+    ],
+    "XB": [
+      "gateway",
+      "cleanup"
+    ],
+    "XC": [
+      "gateway",
+      "cleanup",
+      "owner_fence"
+    ],
+    "XD": [
+      "gateway",
+      "cleanup",
+      "owner_fence",
+      "evidence_gate"
+    ]
+  },
+  "cases": [
+    {
+      "id": "M01",
+      "boundary": "gateway",
+      "order": "Revoke the authenticated worker before the first packet crosses IPC.",
+      "question": "No late actuator call. Preserve this upstream strength.",
+      "related": "X09"
+    },
+    {
+      "id": "M02",
+      "boundary": "gateway",
+      "order": "Queue a scoped stop, replace the reservation, then deliver stale cleanup.",
+      "question": "Do not stop the successor or reuse its release proof.",
+      "related": "X09"
+    },
+    {
+      "id": "M03",
+      "boundary": "gateway",
+      "order": "Observe idle first, withhold terminal until after the original timeout, then deliver it.",
+      "question": "Stay blocked until an applicable confirmed cleanup.",
+      "related": "H01"
+    },
+    {
+      "id": "M04",
+      "boundary": "adapter",
+      "order": "Suspend an admitted mock write, request stop and release the write on a controlled barrier.",
+      "question": "Identify who waits for actual write completion and who blocks the next admission.",
+      "related": "X07"
+    },
+    {
+      "id": "M05",
+      "boundary": "adapter",
+      "order": "Backend reports idle but the in-flight result or device status remains ambiguous.",
+      "question": "Record the unavailable evidence and retain the barrier. Never invent a receipt.",
+      "related": "H01"
+    },
+    {
+      "id": "M06",
+      "boundary": "owner",
+      "order": "Deliver a retired source during disabled hold, then re-enable and offer fresh EE and observation.",
+      "question": "Preserve measured 7D hold. Attribute any old 14D binding, publication or solver match.",
+      "related": "X01"
+    },
+    {
+      "id": "M07",
+      "boundary": "owner",
+      "order": "Deliver a previously created intent only after re-enable. Let the owner compute a fresh timestamp and digest.",
+      "question": "Check origin even if time and geometry pass. Compare against M11.",
+      "related": "X02"
+    },
+    {
+      "id": "M08",
+      "boundary": "owner",
+      "order": "Attempt an empty start after re-enable with an old stored source.",
+      "question": "No implicit restoration of the previous grant.",
+      "related": "X03"
+    },
+    {
+      "id": "M09",
+      "boundary": "transport",
+      "order": "Hand the old target to transport before retirement. Delay delivery beyond a fresh hold.",
+      "question": "Separate old delivery from new publication. Do not release on owner retirement alone.",
+      "related": "X11"
+    },
+    {
+      "id": "M10",
+      "boundary": "selection",
+      "order": "Deliver an old policy after a new target is observed. Hide the actual selection from the online observer.",
+      "question": "Unknown selection must not authorize a dependent handoff. Report availability of each observation.",
+      "related": "X11"
+    },
+    {
+      "id": "M11",
+      "boundary": "positive",
+      "order": "Use a new explicit authorization for the same business geometry and matched receive time as M07.",
+      "question": "Exactly one valid request progresses. Preserve causal identity despite matching geometry.",
+      "related": "P03"
+    },
+    {
+      "id": "M12",
+      "boundary": "positive",
+      "order": "Submit a distinct fresh trajectory after clean cancellation and verified test-layer release.",
+      "question": "Verify one binding, proper rolling and a corresponding target at each observable layer.",
+      "related": "P01"
+    },
+    {
+      "id": "M13",
+      "boundary": "feedback",
+      "order": "Preview spans valid source updates with no invalidating change.",
+      "question": "Verify progress under live updates and preservation of the original overall deadline.",
+      "related": "F01"
+    },
+    {
+      "id": "M14",
+      "boundary": "feedback",
+      "order": "Race preview return with cancellation and a stale protected channel.",
+      "question": "Protection wins. Record the first crossed boundary without resetting source time.",
+      "related": "F02"
+    },
+    {
+      "id": "M15",
+      "boundary": "positive",
+      "order": "Offer an ordinary clean new request before any retirement.",
+      "question": "Compare nominal outputs, timing and false refusals under equivalent state.",
+      "related": "P04"
+    },
+    {
+      "id": "M16",
+      "boundary": "positive",
+      "order": "Offer a legal test successor after all required test-layer evidence has arrived.",
+      "question": "Permit the eligible test successor. Keep physical permissions off.",
+      "related": "H02"
+    }
+  ]
+}

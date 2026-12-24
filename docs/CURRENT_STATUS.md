@@ -1,6 +1,10 @@
 # 当前状态
 
-> **当前交办 · SYS0-R18**　[本机 Codex 入口](plans/SYS0_R18_REFERENCE_REVOCATION.md) · [R17B 审核与源码探针](research/SYS0_R18_R17B_REVIEW.md) · [验收协议](protocols/SYS0_R18_VALIDATION.md) · [队列](plans/SYS0_R18_QUEUE.json) · [判别用例](plans/SYS0_R18_CASES.json)
+> **当前交办 · R18 v2**　[本机 Codex 任务书](plans/SYS0_R18_XR_HANDOFF.md) · [XR 复用与 R19–R23 路线](research/XR_RUA_SKILL_HANDOFF_ROADMAP.md) · [新对照协议](protocols/SYS0_R18_XR_COMPARISON.md) · [新版队列](plans/SYS0_R18_XR_QUEUE.json) · [矩阵](plans/SYS0_R18_XR_MATRIX.json)
+
+保留原协议和全部变体。增加真实托管合成对照与条件式隔离求解对照。完整适配器清理是主基线，追踪其后是否仍有旧意图、有效后继能否推进。新版替代旧启动步骤和调度，本批原生启动与参考试写均为零。以下为原版依据，未报告 R18 新实验。
+
+> **原 R18 资料**　[本机 Codex 入口](plans/SYS0_R18_REFERENCE_REVOCATION.md) · [R17B 审核与源码探针](research/SYS0_R18_R17B_REVIEW.md) · [验收协议](protocols/SYS0_R18_VALIDATION.md) · [队列](plans/SYS0_R18_QUEUE.json) · [判别用例](plans/SYS0_R18_CASES.json)
 
 本机 R17B（`dea773b`）报告了禁用期迟到的旧 14D 轨迹重回冻结 MPC 的隔离反例。整机启动 0 次。新监督仅隔离验证，原生触达、活动取消和抓持没有新增资格。R18 先交付可撤销参考请求及合法新请求的成对验证，并行准备站立与运动准入。计划本身不开放原生启动。此分支只更新任务和研究资料，不含本地应用与数据。以下旧计划仅供追溯。
 

@@ -26,7 +26,26 @@ controller fixed when comparing these mechanisms. Preserve the original safety r
 | P6 · Matched benchmark and ablations | Later | Predeclare paired seeds, perturbations, holdout layouts, cost, failures and single-factor ablations |
 | Optional · Cross-policy evaluation | Independent | GR00T, SLA, other VLA and WAM providers can propose references through the same checks. No required model packages or training |
 
-## Immediate decision
+## Active assignment · R18 v2
+
+Start with the [local Codex work order](docs/plans/SYS0_R18_XR_HANDOFF.md),
+[reuse decisions and milestone gates](docs/research/XR_RUA_SKILL_HANDOFF_ROADMAP.md),
+[comparison protocol](docs/protocols/SYS0_R18_XR_COMPARISON.md) and
+[queue](docs/plans/SYS0_R18_XR_QUEUE.json). Preserve the original validation protocol.
+The new queue supersedes the original schedule and grants zero native launches.
+
+| Milestone | Experiment and decision |
+| --- | --- |
+| R18 | Compare the managed XR gateway, complete adapter cleanup, intent revocation at the reference owner and evidence-based successor admission. Keep a valid fresh request in every decisive contrast. |
+| R19 | Establish which observed whole-body states admit a skill. Prepare matched static controls under the original limits. |
+| R20 | Qualify unloaded reach, cancellation and a fresh successor under separate authority. |
+| R21 | Verify contact, grasp, lift, sustained holding and return as distinct transitions. |
+| R22 | Test the effect of base motion with matched skills and layouts. |
+| R23 | Change planner and embodiment separately. Require new evidence and permission for hardware. |
+
+R19–R23 are proposals. A software pass confers no authority to move the native robot.
+
+## Historical R18 v1 decision
 
 Start with the [R18 assignment](docs/plans/SYS0_R18_REFERENCE_REVOCATION.md),
 [R17B review](docs/research/SYS0_R18_R17B_REVIEW.md),
