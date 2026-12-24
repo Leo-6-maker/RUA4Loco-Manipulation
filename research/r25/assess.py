@@ -53,7 +53,7 @@ def assess(o, tag):
     times = {x["event"]: x["ns"] / 1e9 for x in rt}
     start = key["4"]
     b = phases["B_hold"]
-    end = next(t for t, k, v in ev if k == "precheck")
+    end = next(t for t, k, v in ev if k in ("precheck", "abort_cause"))
     release = key["2"]
     chain = hold_chain(d, both)
     ack = chain["ack"]
@@ -150,7 +150,8 @@ def assess(o, tag):
     pre = load(d / "preview22.json")
     shape = {v["kind"]: v["detail"] for v in pre["rows"]}
     b_ok = bool(
-        end - b >= 4
+        any(k == "precheck" for _, k, _ in ev)
+        and end - b >= 4
         and drift <= 0.03
         and min(z) > 0.15
         and max(z) < 0.5
@@ -184,7 +185,7 @@ def assess(o, tag):
     hand_gap = m[active, 7] * 1000
     assert all(x["goal_pubs"] == 0 and x["target_pubs"] == 1 for x in rt if x["event"] == "ARMABLE")
     completed = bool(
-        phases.get("E_cancel", 0) - phases["R1_drift"] >= 3.89
+        phases.get("E_cancel", 0) - phases.get("R1_drift", math.inf) >= 3.89
         and not fault
         and load(d / "exit.json")["returncode"] == 0
         and not (o / "STOP").exists()
