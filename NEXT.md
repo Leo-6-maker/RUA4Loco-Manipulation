@@ -1,4 +1,10 @@
-# SYS0-R23 研究交接
+# SYS0-R24 研究交接
+
+[研究报告](reports/SYS0_R24.md) · [复现](research/r24/REPRODUCE.md)
+
+只优先做一项实验。在新的授权代次将逐帧检查接入独立轮询，验证自然 OCS2 交接、完整 B 和 HOLD 闭环。保留 A0 原始 STOP，禁止复用旧租约或在该入口加入任务写入。现有证据支持近邻相对运动和隔离交接，原生技能未获证实。
+
+## SYS0-R23 研究交接
 
 [研究报告](reports/SYS0_R23.md) · [复算入口](research/r23/REPRODUCE.md)
 
