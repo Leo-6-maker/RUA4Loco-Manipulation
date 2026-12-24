@@ -108,3 +108,22 @@ def test_rigid_split(monkeypatch):
     v = geometry.split(x, y, z, np.array([0, 0, 1]), np.eye(3), r, z)
     np.testing.assert_allclose(v["vectors"][-1], z)
     assert sum(v["projection"]) == pytest.approx(np.linalg.norm(y))
+
+
+@pytest.mark.parametrize("case", ["late", "stale", "wrong", "corrupt", "future"])
+def test_forecast_never_uses_unavailable_frame(monkeypatch, case):
+    root = Path(__file__).resolve().parents[1]
+    for folder in ("scripts", "research/r25"):
+        monkeypatch.syspath_prepend(str(root / folder))
+    est = importlib.import_module("anticipate")
+    h = np.zeros((2, 224))
+    h[1, 0] = {"stale": 0.85, "future": 1.02}.get(case, 0.95)
+    row = dict(
+        head=1,
+        index=1,
+        source=0.91 if case == "wrong" else h[1, 0],
+        done=1000000000 + int(case == "late"),
+        error=case == "corrupt",
+    )
+    with pytest.raises(ValueError):
+        est.estimate_tick(None, h, row, 1000000000, None)
