@@ -86,3 +86,33 @@ def test_guard_dominates_preview_and_cancellation():
     assert test_value((0.001, 0.011)) == "GEOMETRY"
     assert test_value((0.001,), 100) == "TIMEOUT"
     assert test_value((0.001,), 100, False, True) == "PROTECT"
+
+
+def test_abandoned_delivery_cannot_be_reissued(tmp_path):
+    a, p = example()
+    g = Ledger(a, tmp_path / "db")
+    assert g.request(p, 10) == "NEW" and g.bind(p, 11)
+
+    def lose_receipt():
+        raise TimeoutError
+
+    with pytest.raises(TimeoutError):
+        g.tick(p, 1, lambda: 12, lambda: True, lose_receipt)
+    assert g.query(p.key) == ("UNKNOWN", (1,))
+    assert g.request(p, 15) == "QUERY"
+    assert g.request(replace(p, key="other", seq=2), 15) == "BLOCK"
+    assert not g.tick(p, 2, lambda: 16, lambda: True, pytest.fail)
+    g.close()
+
+
+def test_tombstone_survives_other_traffic(tmp_path):
+    a, p = example()
+    g = Ledger(a, tmp_path / "db")
+    assert g.request(p, 10) == "NEW" and g.cancel(p, lambda: None)
+    for i in range(2, 259):
+        q = replace(p, key=str(i), seq=i)
+        assert g.request(q, 11) == "NEW" and g.cancel(q, lambda: None)
+    assert g.request(p, 13) == "QUERY"
+    assert g.request(replace(p, key="reused"), 13) == "REJECT"
+    assert not g.bind(p, 14)
+    g.close()
