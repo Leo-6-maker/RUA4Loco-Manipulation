@@ -1,4 +1,4 @@
-"""R25 N1 and optional independent N2 only. Each stand uses a fresh lease. No trajectory entry."""
+"""R25 natural hold only, including the independently qualified deferred-preview variant. Each stand uses a fresh lease. No trajectory entry."""
 
 import json
 import os
@@ -44,18 +44,43 @@ def ready(tag):
     assert not git("status", "--porcelain") and not git(
         "diff", base, "--", "scripts", "configs", "src"
     )
-    assert tag in ("N1", "N2") and ownership() == clean
+    deferred = tag in ("S1", "S2")
+    if deferred:
+        first = Path(os.environ["FIRST"])
+        assert first != O and (first / "STOP").exists() and not (first / "N2").exists()
+        closed = obj(first / "N1/score.json")
+        assert closed["revision"] == git("rev-parse", "d03abaf") and not closed["qualified"]
+        assert (
+            closed["cursor_ok"]
+            and closed["chain_ok"]
+            and closed["B"]
+            and closed["clean"]
+            and closed["guard"]
+        )
+        assert closed["fault"][1].startswith("Stale feedback:") and closed["task_writes"] == 0
+        assert sha(first / "SHA256SUMS") == obj(O / "revision.json")["c01"]
+        assert (
+            sha(O / "observer" / "sys0_probe.py") == obj(O / "observer/pin.json")["sys0_probe.py"]
+        )
+        assert "input" in (O / "observer/sys0_probe.py").read_text()
+        latency = obj(O / "latency/measured.json")
+        assert (
+            latency["same"] and latency["snapshot"] < latency["old"] and len(latency["rows"]) == 16
+        )
+    else:
+        assert tag in ("N1", "N2") and not (O / "revision.json").exists()
+    assert ownership() == clean
     assert not any((O / x).exists() for x in (tag, "STOP", "leases/" + tag))
     assert (
         Path(os.environ["Q"], "STOP").exists()
         and obj(Path(os.environ["Q"]) / "identity.json")["final"] == base
     )
     assert (O / "cursor_validation.json").is_file() and obj(O / "cursor_validation.json")["ok"]
-    if tag == "N2":
-        n = obj(O / "N1/score.json")
+    if tag.endswith("2"):
+        n = obj(O / (tag[0] + "1/score.json"))
         assert n["qualified"] and n["revision"] == head() and n["chain"]["class"] == "PASS"
     else:
-        assert not (O / "N2").exists()
+        assert not (O / (tag[0] + "2")).exists()
     ctx = obj(E / "lock.json")
     for files in [
         ctx["sources"],
@@ -117,7 +142,7 @@ def launch(tag):
             live(auth, fd)
             slot.mkdir()
             intent = dict(
-                version="SYS0-R25",
+                version="SYS0-R25.1" if tag.startswith("S") else "SYS0-R25",
                 entry="online25.py",
                 startup=dict(version="SYS0-R14.2", entry="r14_online.py"),
                 stage25=tag,
@@ -172,8 +197,8 @@ def launch(tag):
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("assertions required")
-    if sys.argv[1] in ("N1", "N2"):
+    if sys.argv[1] in ("N1", "N2", "S1", "S2"):
         launch(sys.argv[1])
     else:
-        ready("N1")
+        ready("S1" if (O / "revision.json").exists() else "N1")
         print("ready")
