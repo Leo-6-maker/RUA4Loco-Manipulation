@@ -1,5 +1,7 @@
 # 当前状态
 
+**[SYS0-R18 v2 已封存](../reports/SYS0_R18_XR.md)**　XR 托管合成 64 格、无执行器冻结求解 20 格。XB 清理后仍有旧源重绑，候选保留合法新请求。J2 对缺证前缀有漏放。原生启动和参考写入均为零，未开放物理后继。
+
 **当前主线是在原生 Go2-X5 冻结 WBC 上验证 Execution Harness，停用旧 R6 队列。E005-R1 仅作辅助，暂停 E003-R4 RR 专项。** [路线图](../ROADMAP.md) · [架构](ARCHITECTURE.md) · [复现步骤](START_HERE.md) · [CI](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/actions/workflows/ci.yml)
 
 - **[SYS0-R17B 旧请求失效与重绑](../reports/SYS0_R17B.md)** 仅离线与隔离。已复现禁用期到达的旧 JSON 在再启用后进入 MPC，历史桥接未提供新请求唯一 ID。工作进程退出能触发本地停止信号。原生 0 次。先核实原所有者的旧代拒绝和排空证明。[协议](protocols/SYS0_R17B.md)

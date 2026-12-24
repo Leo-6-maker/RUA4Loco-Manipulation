@@ -1,5 +1,7 @@
 # Research roadmap
 
+**[SYS0-R18 v2](reports/SYS0_R18_XR.md)**　已完成隔离技能交接研究。下一项为 R19 同几何交接的状态准入判别，保留冻结控制器和原生权限边界。
+
 The required path runs without a VLA or an external language model.
 
 **Robot-Use Agent → Execution Harness → Parameterized Motion Skills → EEF / Base / Gripper References → Frozen MPC / WBC / RL Locomotion → Native Go2-X5 MuJoCo**
