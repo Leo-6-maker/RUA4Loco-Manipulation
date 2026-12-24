@@ -57,3 +57,32 @@ def test_preflight_race():
     assert not g.tick(u, 1, lambda: 12, lambda: g.cancel(u, lambda: None), pytest.fail)
     assert judges(True, True, True, None, True, False) == (True, True, False)
     assert judges(True, True, True, True, True, False) == (True, True, True)
+
+
+def test_same_owner_different_downstream_needs():
+    from rua.harness.recheck import Release
+
+    r = Release("u", True, False, True, protected=False)
+    args = dict(locally_closed=True, enabled=True, scope="fixture")
+    assert r.decide("u", **args) == "TEST_ONLY"
+    assert r.decide("v", **args) == "OWNER_UNCONFIRMED"
+    assert replace(r, selection_required=True).decide("u", **args) == "SELECTION_UNRESOLVED"
+    assert replace(r, pending=True).decide("u", **args) == "PENDING"
+    assert replace(r, effect=None).decide("u", **args) == "EFFECT_UNCONFIRMED"
+    assert r.decide("u", **dict(args, scope="physical")) == "OUT_OF_SCOPE"
+
+
+def test_guard_dominates_preview_and_cancellation():
+    from rua.harness.recheck import Review
+
+    q = Review("a", b"frozen", 100, (0.001, 0.009))
+
+    def test_value(window, now=99, guard=True, cancel=False):
+        return q.resolve(
+            now, "a", b"frozen", window, healthy=guard, cancelled=cancel, pending=False
+        )
+
+    assert test_value((0.001, 0.008)) == "TEST_ONLY"
+    assert test_value((0.001, 0.011)) == "GEOMETRY"
+    assert test_value((0.001,), 100) == "TIMEOUT"
+    assert test_value((0.001,), 100, False, True) == "PROTECT"
