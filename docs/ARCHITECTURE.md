@@ -1,6 +1,10 @@
 # RUA 技术架构
 
-> [R18 v2 系统边界](research/XR_RUA_SKILL_HANDOFF_ROADMAP.md) · [对照协议](protocols/SYS0_R18_XR_COMPARISON.md) · [当前执行入口](plans/SYS0_R18_XR_HANDOFF.md)
+> [R19 任务书](plans/SYS0_R19_WORK_ORDER.md) · [准入实验协议](protocols/SYS0_R19_ADMISSION.md)
+
+R19 在本机 R18 应用旁增加只读判断与独立评分。XR 管理上层任务，XC 保留所有者撤销。共同前提检查授权与在途证据，S0–S3 在同一可见前缀上评估状态。评分器独立读取来源与合同。裁剪组无控制输出，实验 ID、后续帧和评分标签不能输入判断器。新一轮不接通整机。
+
+> [R18 v2 系统边界](research/XR_RUA_SKILL_HANDOFF_ROADMAP.md) · [对照协议](protocols/SYS0_R18_XR_COMPARISON.md) · [历史执行入口](plans/SYS0_R18_XR_HANDOFF.md)
 
 ### 拟验证的调用路径
 
@@ -19,7 +23,7 @@ flowchart TD
     I --> D
 ```
 
-XR 持有任务与设备租约，本方管理技能请求与后继条件，最终参考所有者串行处理绑定、提交与撤销。实际保护独立于 Agent 和业务阻塞。事后标签不得回流。当前托管路径仅在合成后端有本机接通报告，冻结求解器交集待验证。
+XR 持有任务与设备租约，本方管理技能请求与后继条件，最终参考所有者串行处理绑定、提交与撤销。实际保护独立于 Agent 和业务阻塞。事后标签不得回流。R18 本机摘要报告托管合成与隔离求解器子集已接通。真实策略选用及物理作用仍待核实。
 
 > [原 R18 设计任务](plans/SYS0_R18_REFERENCE_REVOCATION.md)　核心 Harness 管理请求、取消、结果和后继许可。适配器核对来源、代次和反馈时效。原参考所有者才可确认旧意图已失效。求解器目标、实选、应用和物理停止各有独立证据。[审核](research/SYS0_R18_R17B_REVIEW.md)列出已知缺口。这是待验证的设计，不能据此登记原生能力。
 

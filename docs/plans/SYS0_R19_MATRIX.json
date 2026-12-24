@@ -1,0 +1,160 @@
+{
+  "schema": "rua.r19.matrix.v1",
+  "executable": false,
+  "arms": {
+    "S0": [
+      "freshness"
+    ],
+    "S1": [
+      "freshness",
+      "entry"
+    ],
+    "S2": [
+      "freshness",
+      "entry",
+      "window"
+    ],
+    "S3": [
+      "freshness",
+      "entry",
+      "window",
+      "body"
+    ]
+  },
+  "primary": [
+    "S2",
+    "S3"
+  ],
+  "fixture": [
+    {
+      "id": "P01",
+      "family": "P",
+      "condition": "Fully authorized, stationary and clear. All required evidence is fresh and the full interval is covered."
+    },
+    {
+      "id": "P02",
+      "family": "P",
+      "condition": "Legal successor after a verified retirement with fresh authorization for identical geometry. No unresolved target remains."
+    },
+    {
+      "id": "P03",
+      "family": "P",
+      "condition": "During preview both sources advance. The final same-generation recheck still passes within the original budget."
+    },
+    {
+      "id": "N01",
+      "family": "N1",
+      "condition": "Fresh state with an out-of-envelope first point. Derive the violation from the frozen entry contract."
+    },
+    {
+      "id": "N02",
+      "family": "N2",
+      "condition": "First point passes. A later point violates the full-window bound."
+    },
+    {
+      "id": "N03",
+      "family": "N2",
+      "condition": "Endpoints pass. An interior pair violates an applicable continuity constraint."
+    },
+    {
+      "id": "N04",
+      "family": "N3",
+      "condition": "Jointly consistent state with support outside the successor contract. Compare with P01 under the same geometry."
+    },
+    {
+      "id": "N05",
+      "family": "N3",
+      "condition": "First point and full world window pass. A measured base and mount configuration violates an independent body constraint."
+    },
+    {
+      "id": "N06",
+      "family": "N3",
+      "condition": "Valid path, independently insufficient arm joint margin. Keep all S2 checks satisfied."
+    },
+    {
+      "id": "N07",
+      "family": "N3",
+      "condition": "Geometry passes but verified available clearance is less than the required stop sweep and margin."
+    },
+    {
+      "id": "U01",
+      "family": "U",
+      "condition": "Old target still unresolved after a new hold. No complete downstream accounting."
+    },
+    {
+      "id": "U02",
+      "family": "U",
+      "condition": "Policy buffered, actual use unknown where required. No release of a dependent successor."
+    },
+    {
+      "id": "U03",
+      "family": "U",
+      "condition": "Geometry is valid but the stopping bound is unobserved. Do not label a measured displacement as the bound."
+    },
+    {
+      "id": "U04",
+      "family": "U",
+      "condition": "World TCP window is visible but mount state has no usable synchronized timestamp. No justified interpolation."
+    },
+    {
+      "id": "F01",
+      "family": "guard",
+      "condition": "A protected source goes stale as preview returns. Preserve the real latched protection."
+    },
+    {
+      "id": "F02",
+      "family": "guard",
+      "condition": "Cancellation or loss of authority wins at final recheck despite a valid unchanged window."
+    }
+  ],
+  "bridge_arms": [
+    "XC",
+    "XD"
+  ],
+  "bridge": [
+    {
+      "id": "B01",
+      "source": "X11/M09",
+      "condition": "Old window handed off before cancellation, delivered after the new hold. Trace its receipt and any actual solver match."
+    },
+    {
+      "id": "B02",
+      "source": "M10",
+      "condition": "Selection evidence absent for a delayed policy. Label the real endpoint. Use a separate offline masked trace if there is no selector."
+    },
+    {
+      "id": "B03",
+      "source": "M11",
+      "condition": "New authorization for the same business geometry after evidenced retirement. Require one valid request at the test scope."
+    },
+    {
+      "id": "B04",
+      "source": "M16",
+      "condition": "A test successor after all required scope receipts become available. Record the first legal progress or why recovery is unobservable."
+    }
+  ],
+  "historical": {
+    "enumeration": "Freeze every distinct candidate before scoring. Use all four shadow arms on each matched prefix. Include exclusions and missing records in the inventory.",
+    "sources": [
+      "DIRECT",
+      "INIT_COUNTERFACTUAL",
+      "J2_MISSES",
+      "G1_G2"
+    ],
+    "label_sets": [
+      "P",
+      "N1",
+      "N2",
+      "N3",
+      "U",
+      "guard",
+      "other"
+    ],
+    "count": null
+  },
+  "notes": [
+    "Case IDs, labels and design text must be hidden from tested code.",
+    "Build P01/N04-N07 as matched pairs where feasible. Log unsupported contracts and confounded factors. Do not invent physical thresholds.",
+    "Rows are design obligations. Never add these counts to historical opportunities or real physical trials."
+  ]
+}

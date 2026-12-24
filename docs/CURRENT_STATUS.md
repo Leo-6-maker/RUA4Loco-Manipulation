@@ -1,6 +1,12 @@
 # 当前状态
 
-> **当前交办 · R18 v2**　[本机 Codex 任务书](plans/SYS0_R18_XR_HANDOFF.md) · [XR 复用与 R19–R23 路线](research/XR_RUA_SKILL_HANDOFF_ROADMAP.md) · [新对照协议](protocols/SYS0_R18_XR_COMPARISON.md) · [新版队列](plans/SYS0_R18_XR_QUEUE.json) · [矩阵](plans/SYS0_R18_XR_MATRIX.json)
+> **当前交办 · R19**　[本机任务书](plans/SYS0_R19_WORK_ORDER.md) · [研究决策](research/SYS0_R19_DECISION.md) · [准入协议](protocols/SYS0_R19_ADMISSION.md) · [矩阵](plans/SYS0_R19_MATRIX.json) · [队列](plans/SYS0_R19_QUEUE.json)
+
+2026-12-24　R18 本机报告已封存至 82427b22。报告称隔离 MPC 上 XB 的 2/2 旧意图重现降至 XC 的 0/2，两组均保留 3/3 新请求推进。X11 表明已交付的旧窗仍可能迟到。此处未复算本机原档。隔离结果不授予原生资格。
+
+R19 仅发布计划。先核实 DIRECT 的共同有效区间和 INIT 的授权范围，再比较完整参考窗 S2 与全身判据 S3。对照需同时寻找真实 P 与 N3。数据为空、缺证、无增量均可独立报告。旧版队列、开工命令和所有原生槽位不沿用。
+
+> **历史交办 · R18 v2**　[本机 Codex 任务书](plans/SYS0_R18_XR_HANDOFF.md) · [XR 复用与 R19–R23 路线](research/XR_RUA_SKILL_HANDOFF_ROADMAP.md) · [新对照协议](protocols/SYS0_R18_XR_COMPARISON.md) · [新版队列](plans/SYS0_R18_XR_QUEUE.json) · [矩阵](plans/SYS0_R18_XR_MATRIX.json)
 
 保留原协议和全部变体。增加真实托管合成对照与条件式隔离求解对照。完整适配器清理是主基线，追踪其后是否仍有旧意图、有效后继能否推进。新版替代旧启动步骤和调度，本批原生启动与参考试写均为零。以下为原版依据，未报告 R18 新实验。
 

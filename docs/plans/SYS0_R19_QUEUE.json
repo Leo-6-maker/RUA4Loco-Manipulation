@@ -1,0 +1,149 @@
+{
+  "schema": "rua.r19.queue.v1",
+  "plan_ref": "plan/sys0-r19-whole-body-admission",
+  "plan_parent": "3f8caa848de17f13f7c2b9b6e3793b959abf2e62",
+  "local_commit": "82427b22d5b163bd615b8e268373eb3a2ddbac8a",
+  "local_branch": "research/sys0-r18-xr-skill-handoffs",
+  "new_branch": "research/sys0-r19-whole-body-admission",
+  "xr_commit": "6865484ca739228f814a6a1485e0d66db23846c5",
+  "executable": false,
+  "limits": {
+    "native_launches": 0,
+    "native_writes": 0,
+    "hardware": false,
+    "remote_push": false,
+    "training": false,
+    "external_models": false,
+    "modify_controller": false
+  },
+  "files": [
+    "docs/plans/SYS0_R19_WORK_ORDER.md",
+    "docs/protocols/SYS0_R19_ADMISSION.md",
+    "docs/research/SYS0_R19_DECISION.md",
+    "docs/plans/SYS0_R19_MATRIX.json",
+    "docs/plans/SYS0_R19_QUEUE.json",
+    "docs/plans/check_r19_plan.py",
+    "docs/protocols/SYS0_R18_VALIDATION.md",
+    "docs/protocols/SYS0_R18_XR_COMPARISON.md",
+    "docs/research/XR_RUA_SKILL_HANDOFF_ROADMAP.md",
+    "docs/protocols/SYS0_R16_VALIDATION.md"
+  ],
+  "stages": [
+    {
+      "id": "A0",
+      "requires": [],
+      "after_terminal": [],
+      "objective": "Check identity, plan, local lineage, constraints and archived inputs."
+    },
+    {
+      "id": "AUDIT",
+      "requires": [
+        "A0"
+      ],
+      "after_terminal": [],
+      "objective": "Index builds, audit blind controls, reconcile revisions and score denominators."
+    },
+    {
+      "id": "TIME",
+      "requires": [
+        "A0"
+      ],
+      "after_terminal": [
+        "AUDIT"
+      ],
+      "objective": "Reconstruct DIRECT and counterfactual INIT intervals before scoring."
+    },
+    {
+      "id": "CORE",
+      "requires": [
+        "A0"
+      ],
+      "after_terminal": [
+        "TIME"
+      ],
+      "objective": "Build a prefix-only, actuator-free decision core and independent fixture tests."
+    },
+    {
+      "id": "HIST",
+      "requires": [
+        "AUDIT",
+        "TIME",
+        "CORE"
+      ],
+      "after_terminal": [],
+      "objective": "Run S0-S3 on the frozen historical cohort and audit J2 misses."
+    },
+    {
+      "id": "LINEAGE",
+      "requires": [
+        "A0"
+      ],
+      "after_terminal": [
+        "AUDIT",
+        "TIME"
+      ],
+      "objective": "Inspect loaded observer, selection and application interfaces without edits."
+    },
+    {
+      "id": "ISO",
+      "requires": [
+        "A0",
+        "LINEAGE"
+      ],
+      "after_terminal": [],
+      "objective": "Verify no actuator or native graph can be reached."
+    },
+    {
+      "id": "BRIDGE",
+      "requires": [
+        "ISO",
+        "LINEAGE"
+      ],
+      "after_terminal": [
+        "AUDIT",
+        "CORE"
+      ],
+      "objective": "Attempt matched XC/XD bridge controls on isolated and versioned endpoints only."
+    },
+    {
+      "id": "SCORE",
+      "requires": [],
+      "after_terminal": [
+        "A0",
+        "AUDIT",
+        "TIME",
+        "CORE",
+        "HIST",
+        "LINEAGE",
+        "ISO",
+        "BRIDGE"
+      ],
+      "objective": "Reconcile every disposition by scope and make one decision even if blocked.",
+      "always": true
+    },
+    {
+      "id": "Z",
+      "requires": [],
+      "after_terminal": [
+        "A0",
+        "AUDIT",
+        "TIME",
+        "CORE",
+        "HIST",
+        "LINEAGE",
+        "ISO",
+        "BRIDGE",
+        "SCORE"
+      ],
+      "objective": "Always seal evidence, regressions, handoff and owned-process cleanup.",
+      "always": true
+    }
+  ],
+  "priority": [
+    "UNTRACEABLE",
+    "EMPTY",
+    "NO_POSITIVE",
+    "INCONCLUSIVE",
+    "REVIEW_STATIC"
+  ]
+}

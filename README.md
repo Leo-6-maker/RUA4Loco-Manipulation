@@ -3,9 +3,11 @@
 [![CPU checks](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/actions/workflows/ci.yml)
 [Start here](docs/START_HERE.md) · [Architecture](docs/ARCHITECTURE.md) · [Results](reports/E001.md) · [Roadmap](ROADMAP.md)
 
-**Planning branch** · [R18 v2 work order](docs/plans/SYS0_R18_XR_HANDOFF.md) · [XR comparison](docs/protocols/SYS0_R18_XR_COMPARISON.md) · [Research route](docs/research/XR_RUA_SKILL_HANDOFF_ROADMAP.md)
+**Active plan** · [R19 local work order](docs/plans/SYS0_R19_WORK_ORDER.md) · [Admission protocol](docs/protocols/SYS0_R19_ADMISSION.md) · [Experiment matrix](docs/plans/SYS0_R19_MATRIX.json) · [Research decision](docs/research/SYS0_R19_DECISION.md)
 
-This branch holds plans and a read-only design checker. The research application stays on its
+**Previous plan** · [R18 v2 work order](docs/plans/SYS0_R18_XR_HANDOFF.md) · [XR comparison](docs/protocols/SYS0_R18_XR_COMPARISON.md) · [Research route](docs/research/XR_RUA_SKILL_HANDOFF_ROADMAP.md)
+
+This branch holds plans and read-only design checks. The research application stays on its
 local lineage. The native status below describes the historical public baseline.
 
 **What should a Robot-Use Agent do when the gripper closes but the object stays on the table?**

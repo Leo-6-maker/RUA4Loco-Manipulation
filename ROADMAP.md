@@ -26,7 +26,19 @@ controller fixed when comparing these mechanisms. Preserve the original safety r
 | P6 · Matched benchmark and ablations | Later | Predeclare paired seeds, perturbations, holdout layouts, cost, failures and single-factor ablations |
 | Optional · Cross-policy evaluation | Independent | GR00T, SLA, other VLA and WAM providers can propose references through the same checks. No required model packages or training |
 
-## Active assignment · R18 v2
+## Active assignment · R19
+
+Read the [work order](docs/plans/SYS0_R19_WORK_ORDER.md), [decision](docs/research/SYS0_R19_DECISION.md),
+[protocol](docs/protocols/SYS0_R19_ADMISSION.md), [matrix](docs/plans/SYS0_R19_MATRIX.json)
+and [queue](docs/plans/SYS0_R19_QUEUE.json). Use the pinned local R18 application lineage.
+No native launches or native writes are scheduled.
+
+1. Check R18 evidence and reconstruct simultaneous admission intervals for each historical opportunity.
+2. Compare S2 and S3 on identical prefixes. Look for an independently eligible positive and a geometry-valid, body-invalid negative. Track unknowns separately.
+3. Audit late targets and actual policy use in isolation. Identify the first missing receipt. Keep evidence tiers separate.
+4. Return one decision, including a simpler rule or a closed entry if supported. Any future physical work requires separate review.
+
+## Previous assignment · R18 v2
 
 Start with the [local Codex work order](docs/plans/SYS0_R18_XR_HANDOFF.md),
 [reuse decisions and milestone gates](docs/research/XR_RUA_SKILL_HANDOFF_ROADMAP.md),
