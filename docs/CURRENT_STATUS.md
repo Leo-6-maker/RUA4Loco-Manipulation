@@ -1,6 +1,12 @@
 # 当前状态
 
-> **当前交办 · R19**　[本机任务书](plans/SYS0_R19_WORK_ORDER.md) · [研究决策](research/SYS0_R19_DECISION.md) · [准入协议](protocols/SYS0_R19_ADMISSION.md) · [矩阵](plans/SYS0_R19_MATRIX.json) · [队列](plans/SYS0_R19_QUEUE.json)
+> **当前交办 · R20**　[长程任务书](plans/SYS0_R20_WORK_ORDER.md) · [实验协议](protocols/SYS0_R20_SIMULATION.md) · [复核与取舍](research/SYS0_R20_R19_REVIEW.md) · [矩阵](plans/SYS0_R20_MATRIX.json) · [任务队列](plans/SYS0_R20_QUEUE.json)
+
+2026-12-24　R19 本机封存摘要报告 EMPTY。已审计的 15 次 DIRECT 在旧端点、第一跳和整窗上失格，绑定后第 0 点可为零。B 前有几何合格记录，缺历史静态许可。S3 的软件增量不能外推原生。应用 f6574860 与原始数据尚待本机核实。
+
+R20 仅发布计划。新范围允许限额空载原生 MuJoCo，对比默认保持和一个有辨识力的静态交接，合格后验证原 C。另设独立 E002 物理对照。保留控制器、实际保护和原评分。以下为旧批次说明，旧零预算与旧槽位均不继承。
+
+> **历史交办 · R19**　[本机任务书](plans/SYS0_R19_WORK_ORDER.md) · [研究决策](research/SYS0_R19_DECISION.md) · [准入协议](protocols/SYS0_R19_ADMISSION.md) · [矩阵](plans/SYS0_R19_MATRIX.json) · [队列](plans/SYS0_R19_QUEUE.json)
 
 2026-12-24　R18 本机报告已封存至 82427b22。报告称隔离 MPC 上 XB 的 2/2 旧意图重现降至 XC 的 0/2，两组均保留 3/3 新请求推进。X11 表明已交付的旧窗仍可能迟到。此处未复算本机原档。隔离结果不授予原生资格。
 

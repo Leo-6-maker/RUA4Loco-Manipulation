@@ -1,0 +1,124 @@
+{
+  "schema": "rua.r20.queue.v1",
+  "plan_ref": "plan/sys0-r20-static-handoff",
+  "plan_parent": "a6d7824976cea3ab339c004991de91e6f860a080",
+  "application_base": "f657486019023a547e2eaa52ef66e1947d4c7457",
+  "source_branch": "research/sys0-r19-whole-body-admission",
+  "local_branch": "research/sys0-r20-static-handoff",
+  "executable": false,
+  "limits": {
+    "simulation_only": true,
+    "hardware": false,
+    "automatic_launch": false,
+    "controller_changes": false,
+    "disable_protection": false,
+    "remote_application_push": false,
+    "training": false,
+    "base_motion_request": false,
+    "contact_task_native": false,
+    "native_max": 10
+  },
+  "files": [
+    "docs/plans/SYS0_R20_WORK_ORDER.md",
+    "docs/protocols/SYS0_R20_SIMULATION.md",
+    "docs/research/SYS0_R20_R19_REVIEW.md",
+    "docs/plans/SYS0_R20_MATRIX.json",
+    "docs/plans/SYS0_R20_QUEUE.json",
+    "docs/plans/check_r20_plan.py",
+    "docs/protocols/SYS0_R16_VALIDATION.md",
+    "docs/protocols/E003_NATIVE.md",
+    "docs/protocols/SYS0_R6_VALIDATION.md",
+    "docs/protocols/SYS0_R18_VALIDATION.md",
+    "docs/protocols/SYS0_R19_ADMISSION.md",
+    "configs/experiments/E003.json",
+    "reports/E003.md",
+    "docs/protocols/E002_MOBILE_REACH.md"
+  ],
+  "stages": [
+    {
+      "id": "A0",
+      "requires": [],
+      "goal": "Resolve the two lineages and local instructions. Preserve sealed runs.",
+      "always": false
+    },
+    {
+      "id": "MAP",
+      "requires": [
+        "A0"
+      ],
+      "goal": "Classify constraints and local feasibility. Reconcile R19 data.",
+      "always": false
+    },
+    {
+      "id": "LAB",
+      "requires": [
+        "A0"
+      ],
+      "goal": "Build the adapter, independent supervision, isolated tests and scorer.",
+      "always": false
+    },
+    {
+      "id": "ALT",
+      "requires": [
+        "A0"
+      ],
+      "goal": "Run the independent simplified physics transfer comparison.",
+      "always": false
+    },
+    {
+      "id": "SELECT",
+      "requires": [
+        "MAP",
+        "LAB"
+      ],
+      "goal": "Freeze natural control and at most one intervention before native runs.",
+      "always": false
+    },
+    {
+      "id": "N",
+      "requires": [
+        "MAP",
+        "LAB"
+      ],
+      "goal": "Qualify native natural hold, no new reference. N1 can proceed without a feasible I.",
+      "always": false
+    },
+    {
+      "id": "I",
+      "requires": [
+        "SELECT",
+        "N1_ACCEPTED"
+      ],
+      "goal": "Use the one frozen prospective static intervention in matched cold starts.",
+      "always": false
+    },
+    {
+      "id": "HC",
+      "requires": [
+        "STATIC_QUALIFIED"
+      ],
+      "goal": "Run matched no-motion and original E003 C trials only with all current gates.",
+      "always": false
+    },
+    {
+      "id": "SCORE",
+      "requires": [],
+      "goal": "Account for every row, including conditional non-runs. Give a scoped diagnosis.",
+      "always": true
+    },
+    {
+      "id": "Z",
+      "requires": [],
+      "goal": "Seal partial or complete campaign and stop.",
+      "always": true
+    }
+  ],
+  "events": {
+    "N1_ACCEPTED": "The N1 natural trial satisfied its applicable protections and standing checks, and exited cleanly.",
+    "STATIC_QUALIFIED": "The selected static route met all applicable static, repeatability, transfer and protection requirements. Not inferred from the audit script."
+  },
+  "rules": [
+    "Stage N and I are interleaved in matrix order. Slot-specific conditions in the protocol control execution. A failed capability blocks only dependent work unless a shared stop rule applies.",
+    "Handle every stage and slot before SCORE. Seal even on interruption. No branch checkout, launch or control action is encoded in this queue."
+  ]
+}

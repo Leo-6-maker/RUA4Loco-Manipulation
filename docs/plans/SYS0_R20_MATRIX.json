@@ -1,0 +1,166 @@
+{
+  "schema": "rua.r20.matrix.v1",
+  "executable": false,
+  "probes": [
+    {
+      "id": "Q01",
+      "topic": "contract",
+      "goal": "Trace old endpoint, binder index zero, first jump and full window independently on a typical and an extreme prefix."
+    },
+    {
+      "id": "Q02",
+      "topic": "interval",
+      "goal": "Account for the reported 197 and 159 samples by cohort, overlap, clock and launch. Include missing periods."
+    },
+    {
+      "id": "Q03",
+      "topic": "authority",
+      "goal": "Separate a historical grant, technical capability and a prospective simulation-only grant. Reject replay across boots."
+    },
+    {
+      "id": "Q04",
+      "topic": "reset",
+      "goal": "Require matching reset completion or independent compatible evidence. Reject ambiguous identical values."
+    },
+    {
+      "id": "Q05",
+      "topic": "race",
+      "goal": "Exercise withdrawal before final commit, ambiguous return and query-only recovery."
+    },
+    {
+      "id": "Q06",
+      "topic": "transport",
+      "goal": "Exercise X11 in isolation. Show either downstream rejection or unresolved status and the exact limit of cold-start containment."
+    },
+    {
+      "id": "Q07",
+      "topic": "feedback",
+      "goal": "Test fresh updates, threshold edges, lost source, stale preview and independent stop priority."
+    },
+    {
+      "id": "Q08",
+      "topic": "geometry",
+      "goal": "Compare N, I7, I14 on matched snapshots. Include full-window continuity, mount rotation and original E003 scores."
+    },
+    {
+      "id": "Q09",
+      "topic": "lineage",
+      "goal": "Audit receipt to buffer, activation, evaluation, command, arm and base consumption. Ambiguous ownership stays unknown."
+    },
+    {
+      "id": "Q10",
+      "topic": "exit",
+      "goal": "Check no hardware can be reached, no competing writer, failure termination, evidence capture and owned cleanup."
+    },
+    {
+      "id": "Q11",
+      "topic": "accounting",
+      "goal": "Exercise interruption after slot reservation and simulated protection trip. Neither may trigger automatic retry."
+    },
+    {
+      "id": "Q12",
+      "topic": "leakage",
+      "goal": "Blind case names, permute irrelevant IDs, swap authorized provenance alone and vary future frames. Check scorer independence."
+    }
+  ],
+  "candidates": {
+    "N": "Existing automatic initialization and natural hold, no new task reference.",
+    "I7": "One fixed same-epoch world EE hold using the sole supported reference owner.",
+    "I14": "One fixed EE and measured mount hold, no base displacement request."
+  },
+  "native": {
+    "max_cold_starts": 10,
+    "per_slot": 1,
+    "max_init_per_start": 1,
+    "max_task_per_start": 1,
+    "max_nonzero_tasks": 2,
+    "slots": [
+      {
+        "id": "N1",
+        "arm": "N",
+        "pair": 1,
+        "phase": "static"
+      },
+      {
+        "id": "I1",
+        "arm": "I",
+        "pair": 1,
+        "phase": "static"
+      },
+      {
+        "id": "I2",
+        "arm": "I",
+        "pair": 2,
+        "phase": "static"
+      },
+      {
+        "id": "N2",
+        "arm": "N",
+        "pair": 2,
+        "phase": "static"
+      },
+      {
+        "id": "N3",
+        "arm": "N",
+        "pair": 3,
+        "phase": "static"
+      },
+      {
+        "id": "I3",
+        "arm": "I",
+        "pair": 3,
+        "phase": "static"
+      },
+      {
+        "id": "H1",
+        "arm": "H",
+        "pair": 1,
+        "phase": "transfer"
+      },
+      {
+        "id": "C1",
+        "arm": "C",
+        "pair": 1,
+        "phase": "transfer"
+      },
+      {
+        "id": "C2",
+        "arm": "C",
+        "pair": 2,
+        "phase": "transfer"
+      },
+      {
+        "id": "H2",
+        "arm": "H",
+        "pair": 2,
+        "phase": "transfer"
+      }
+    ]
+  },
+  "secondary": {
+    "name": "E002-Handoff",
+    "seeds": [
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49
+    ],
+    "cases": [
+      "clean",
+      "retired_then_fresh",
+      "fresh_same_geometry"
+    ],
+    "arms": [
+      "baseline",
+      "owner_check"
+    ],
+    "max_episodes": 60,
+    "physics": "simplified_mujoco_only"
+  }
+}

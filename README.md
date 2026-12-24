@@ -3,7 +3,9 @@
 [![CPU checks](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/actions/workflows/ci.yml)
 [Start here](docs/START_HERE.md) · [Architecture](docs/ARCHITECTURE.md) · [Results](reports/E001.md) · [Roadmap](ROADMAP.md)
 
-**Active plan** · [R19 local work order](docs/plans/SYS0_R19_WORK_ORDER.md) · [Admission protocol](docs/protocols/SYS0_R19_ADMISSION.md) · [Experiment matrix](docs/plans/SYS0_R19_MATRIX.json) · [Research decision](docs/research/SYS0_R19_DECISION.md)
+**Active plan** · [R20 local work order](docs/plans/SYS0_R20_WORK_ORDER.md) · [Simulation protocol](docs/protocols/SYS0_R20_SIMULATION.md) · [Matrix](docs/plans/SYS0_R20_MATRIX.json) · [R19 interpretation](docs/research/SYS0_R20_R19_REVIEW.md)
+
+**Previous plan** · [R19 local work order](docs/plans/SYS0_R19_WORK_ORDER.md) · [Admission protocol](docs/protocols/SYS0_R19_ADMISSION.md) · [Experiment matrix](docs/plans/SYS0_R19_MATRIX.json) · [Research decision](docs/research/SYS0_R19_DECISION.md)
 
 **Previous plan** · [R18 v2 work order](docs/plans/SYS0_R18_XR_HANDOFF.md) · [XR comparison](docs/protocols/SYS0_R18_XR_COMPARISON.md) · [Research route](docs/research/XR_RUA_SKILL_HANDOFF_ROADMAP.md)
 

@@ -26,7 +26,15 @@ controller fixed when comparing these mechanisms. Preserve the original safety r
 | P6 · Matched benchmark and ablations | Later | Predeclare paired seeds, perturbations, holdout layouts, cost, failures and single-factor ablations |
 | Optional · Cross-policy evaluation | Independent | GR00T, SLA, other VLA and WAM providers can propose references through the same checks. No required model packages or training |
 
-## Active assignment · R19
+## Active assignment · R20
+
+[Work order](docs/plans/SYS0_R20_WORK_ORDER.md) · [Protocol](docs/protocols/SYS0_R20_SIMULATION.md) · [R19 assessment](docs/research/SYS0_R20_R19_REVIEW.md) · [Queue](docs/plans/SYS0_R20_QUEUE.json)
+
+The reported empty DIRECT entry applies to the observed R19 prefixes. Evaluate a prospective static handoff in isolated native MuJoCo. Compare natural hold and one identifiable static installation, then compare a matched hold and the original +Z task only on a qualified route. Preserve the controller, runtime protections and absolute scores. Ten independent simulator starts are a ceiling. No hardware or automatic launch.
+
+Separately measure intent compliance and physical task success on E002. Keep simplified and native evidence separate. R19 classifier evidence remains secondary. Do not require a historical classifier improvement to investigate physical feasibility.
+
+## Historical assignment · R19
 
 Read the [work order](docs/plans/SYS0_R19_WORK_ORDER.md), [decision](docs/research/SYS0_R19_DECISION.md),
 [protocol](docs/protocols/SYS0_R19_ADMISSION.md), [matrix](docs/plans/SYS0_R19_MATRIX.json)
