@@ -44,7 +44,19 @@ def ready(tag):
     assert not git("status", "--porcelain") and not git(
         "diff", base, "--", "scripts", "configs", "src"
     )
-    deferred = tag in ("S1", "S2")
+    deferred = tag in ("S1", "S2", "T1", "T2")
+    if tag.startswith("T"):
+        second = Path(os.environ["SECOND"])
+        assert O != second and (second / "STOP").exists() and not (second / "S2").exists()
+        assert sha(second / "SHA256SUMS") == obj(O / "revision.json")["c02"]
+        startup = obj(second / "S1/score.json")
+        assert (
+            startup["clean"] and startup["keys"] == ["0"] and startup["fault"] == "foreground lag"
+        )
+        a, b = obj(O / "stress/result.json")["measured_ms"]
+        assert 0 < b < a and obj(O / "revision.json")["scope"] == "stand only"
+    else:
+        assert not (O / "stress").exists()
     if deferred:
         first = Path(os.environ["FIRST"])
         assert first != O and (first / "STOP").exists() and not (first / "N2").exists()
@@ -142,7 +154,7 @@ def launch(tag):
             live(auth, fd)
             slot.mkdir()
             intent = dict(
-                version="SYS0-R25.1" if tag.startswith("S") else "SYS0-R25",
+                version={"T": "SYS0-R25.2", "S": "SYS0-R25.1", "N": "SYS0-R25"}[tag[0]],
                 entry="online25.py",
                 startup=dict(version="SYS0-R14.2", entry="r14_online.py"),
                 stage25=tag,
@@ -197,8 +209,8 @@ def launch(tag):
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("assertions required")
-    if sys.argv[1] in ("N1", "N2", "S1", "S2"):
+    if sys.argv[1] in ("N1", "N2", "S1", "S2", "T1", "T2"):
         launch(sys.argv[1])
     else:
-        ready("S1" if (O / "revision.json").exists() else "N1")
+        ready("T1" if (O / "stress").exists() else "S1" if (O / "revision.json").exists() else "N1")
         print("ready")
