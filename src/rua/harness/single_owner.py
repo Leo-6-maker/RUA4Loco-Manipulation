@@ -10,7 +10,7 @@ from dataclasses import dataclass
 
 from .continuous import LIMIT_NS, angle
 from .early_guard import SinglePoint, Snapshot
-from .revocation import Authority
+from .revocation import Authority, Ledger, Permit
 
 MARGIN_NS = 5_000_000  # one source period reserved in the *fixture* deadline
 
@@ -178,3 +178,30 @@ class FrozenPort:
         self.previous = prepared
         self.seq += 1
         return True
+
+
+class OneInstallation(Ledger):
+    """A solver receipt never proves the previous policy has ceased to act.
+
+    Permit a fresh intake after an unsent rejection on this serial executor.
+    Any committed packet consumes the graph. On reopen allow only queries.
+    """
+
+    def __init__(self, authority, path):
+        super().__init__(authority, path)
+        self.consumed = self.db.execute("SELECT 1 FROM journal LIMIT 1").fetchone() is not None
+
+    def request(self, p, now):
+        if self.consumed:
+            if not isinstance(p, Permit):
+                return "REJECT"
+            if not self.db.execute("SELECT 1 FROM journal WHERE id=?", (p.key,)).fetchone():
+                return "BLOCK"
+        return super().request(p, now)
+
+    def tick(self, p, seq, clock, review, deliver):
+        def once():
+            self.consumed = True
+            deliver()
+
+        return super().tick(p, seq, clock, review, once)

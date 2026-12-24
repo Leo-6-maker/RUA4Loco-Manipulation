@@ -151,3 +151,21 @@ def test_serialized_final_read_differs_from_prepare():
         lambda: NOW,
         lambda: pytest.fail("ownership changed"),
     )
+
+
+def test_solver_receipt_does_not_clear_a_graph_for_another_intent(tmp_path):
+    from rua.harness.single_owner import OneInstallation
+
+    path = tmp_path / "owner.sqlite"
+    lease = Permit(A, "one", 1, NOW, NOW + 2_000_000_000, "obs1", pose_bytes(POSE))
+    nxt = replace(lease, key="two", seq=2)
+    db = OneInstallation(A, path)
+    assert db.request(lease, NOW) == "NEW" and db.bind(lease, NOW)
+    assert db.tick(lease, 1, lambda: NOW, lambda: True, lambda: None)
+    assert db.cancel(lease, lambda: None)
+    assert db.retire(lease, 1)
+    assert db.request(nxt, NOW) == "BLOCK" and db.request(lease, NOW) == "QUERY"
+    db.close()
+    reopened = OneInstallation(A, path)
+    assert reopened.request(nxt, NOW) == "BLOCK" and reopened.request(lease, NOW) == "QUERY"
+    reopened.close()
