@@ -41,6 +41,8 @@ def test_release_boundary(modules, scene, method, old, success):
     assert r["old_motion"] == old and r["task"] == success
     assert r["old_reissue"] == 0 and r["stopped"] == 0
     if method == "XD":
+        if scene == "clean":
+            assert r["early_start"] == 0
         assert r["before_retirement"] == 0
     if method == "Stop":
         assert r["clean_task"] == 1
