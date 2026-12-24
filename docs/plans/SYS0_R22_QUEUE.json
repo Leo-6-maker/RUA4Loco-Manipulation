@@ -1,0 +1,377 @@
+{
+  "schema": "rua.r22.queue.v1",
+  "plan_ref": "plan/sys0-r22-clock-gated-handoff",
+  "plan_parent": "13fc65eee13e27a7fec48d8110850548f9511e67",
+  "application_base": "ec0061a9eaf1e61a0a213cb2bf240bab13927a29",
+  "r21_build": "0a797888d9563eaa8e708cf789733dadca9cb2a8",
+  "source_branch": "research/sys0-r21-early-guard-i7",
+  "local_branch": "research/sys0-r22-clock-gated-handoff",
+  "executable": false,
+  "limits": {
+    "sim_only": true,
+    "hardware": false,
+    "controller_changes": false,
+    "relax_protection": false,
+    "set_clock": false,
+    "remote_application_push": false,
+    "external_models": false,
+    "automatic_actuation": false,
+    "native_max": 10,
+    "static_max": 6,
+    "transfer_max": 4,
+    "nonzero_max": 2
+  },
+  "files": [
+    "docs/plans/SYS0_R22_WORK_ORDER.md",
+    "docs/protocols/SYS0_R22_GATES.md",
+    "docs/research/SYS0_R22_R21_REVIEW.md",
+    "docs/plans/SYS0_R22_QUEUE.json",
+    "docs/plans/SYS0_R22_MATRIX.json",
+    "docs/plans/r22_next.py",
+    "docs/plans/r22_clock.py",
+    "docs/plans/test_r22_plan.py",
+    "docs/protocols/SYS0_R21_EARLY_GUARD.md",
+    "docs/plans/SYS0_R21_WORK_ORDER.md",
+    "docs/research/SYS0_R21_R20_AUDIT.md",
+    "docs/protocols/E003_NATIVE.md",
+    "docs/protocols/SYS0_R20_SIMULATION.md",
+    "docs/plans/score_r21_pair.py",
+    "configs/experiments/E003.json",
+    "docs/plans/probe_r21_goal.py"
+  ],
+  "stages": [
+    {
+      "id": "BASE",
+      "requires": [],
+      "any_pass": [],
+      "after_terminal": [],
+      "native": false,
+      "objective": "核实 Git 血缘、现行范围、旧槽关闭及本机输入。"
+    },
+    {
+      "id": "AUDIT",
+      "requires": [
+        "BASE"
+      ],
+      "any_pass": [],
+      "after_terminal": [],
+      "native": false,
+      "objective": "重算 R21 时间线、原评分、HOLD 和三类 RMS。"
+    },
+    {
+      "id": "REPLAY",
+      "requires": [
+        "BASE",
+        "AUDIT"
+      ],
+      "any_pass": [],
+      "after_terminal": [],
+      "native": false,
+      "objective": "原保护复算全部检查，回拨、失鲜与合法更新对照。"
+    },
+    {
+      "id": "SYNC",
+      "requires": [
+        "BASE"
+      ],
+      "any_pass": [],
+      "after_terminal": [],
+      "native": false,
+      "objective": "只读确认当前启动首次成功同步，记录 boot 和时钟来源。"
+    },
+    {
+      "id": "ISO",
+      "requires": [
+        "BASE"
+      ],
+      "any_pass": [],
+      "after_terminal": [],
+      "native": false,
+      "objective": "验证执行器不可达、无桥接和隔离清理能力。"
+    },
+    {
+      "id": "WINDOW",
+      "requires": [
+        "REPLAY",
+        "SYNC",
+        "ISO"
+      ],
+      "any_pass": [],
+      "after_terminal": [],
+      "native": false,
+      "objective": "当前监督器完成两段有效正常回放，保留原故障拒绝。"
+    },
+    {
+      "id": "OWNER",
+      "requires": [
+        "BASE",
+        "ISO"
+      ],
+      "any_pass": [],
+      "after_terminal": [],
+      "native": false,
+      "objective": "在隔离所有者验证首次及刷新末检、缓存撤销、在途核对。"
+    },
+    {
+      "id": "CLEAR",
+      "requires": [
+        "BASE"
+      ],
+      "any_pass": [],
+      "after_terminal": [],
+      "native": false,
+      "objective": "分析全部禁碰对，给出 N 依据及 I 风险缺口。"
+    },
+    {
+      "id": "BENCH",
+      "requires": [
+        "BASE"
+      ],
+      "any_pass": [],
+      "after_terminal": [],
+      "native": false,
+      "objective": "独立完成上层时钟故障与业务恢复比较，不调用控制图。"
+    },
+    {
+      "id": "LOCK",
+      "requires": [
+        "AUDIT",
+        "WINDOW",
+        "CLEAR"
+      ],
+      "any_pass": [],
+      "after_terminal": [
+        "OWNER"
+      ],
+      "native": false,
+      "objective": "冻结构建、阈值、配对、N 适用净空、退出补证和独立停机。"
+    },
+    {
+      "id": "N1",
+      "requires": [
+        "LOCK"
+      ],
+      "any_pass": [],
+      "after_terminal": [],
+      "native": true,
+      "objective": "无新写入，验证同版提前监督、站立、时钟、停止及退出。"
+    },
+    {
+      "id": "I_READY",
+      "requires": [
+        "N1",
+        "OWNER",
+        "CLEAR"
+      ],
+      "any_pass": [],
+      "after_terminal": [],
+      "native": false,
+      "objective": "用既定方法复核拟交付、实际写权、I 正净空及全程撤销。"
+    },
+    {
+      "id": "I1",
+      "requires": [
+        "I_READY"
+      ],
+      "any_pass": [],
+      "after_terminal": [],
+      "native": true,
+      "objective": "一次合格单点处理并验证安装、可辨求解、应用及退出。"
+    },
+    {
+      "id": "I2",
+      "requires": [
+        "I1"
+      ],
+      "any_pass": [],
+      "after_terminal": [],
+      "native": true,
+      "objective": "第二块处理，独立重验。"
+    },
+    {
+      "id": "N_MORE",
+      "requires": [
+        "N1"
+      ],
+      "any_pass": [],
+      "after_terminal": [
+        "I1",
+        "I2"
+      ],
+      "native": false,
+      "objective": "仅在有可比处理或 N1 本身满足独立扩展预检时继续。"
+    },
+    {
+      "id": "N2",
+      "requires": [
+        "N_MORE"
+      ],
+      "any_pass": [],
+      "after_terminal": [],
+      "native": true,
+      "objective": "第二块自然对照。"
+    },
+    {
+      "id": "N3",
+      "requires": [
+        "N2"
+      ],
+      "any_pass": [],
+      "after_terminal": [],
+      "native": true,
+      "objective": "第三块自然对照。"
+    },
+    {
+      "id": "I3",
+      "requires": [
+        "I2",
+        "N3"
+      ],
+      "any_pass": [],
+      "after_terminal": [],
+      "native": true,
+      "objective": "第三块处理。"
+    },
+    {
+      "id": "QUAL_N",
+      "requires": [
+        "N1",
+        "N2",
+        "N3"
+      ],
+      "any_pass": [],
+      "after_terminal": [
+        "I3"
+      ],
+      "native": false,
+      "objective": "复核自然路线同版 B/F、W1、在途和停止净空。"
+    },
+    {
+      "id": "QUAL_I",
+      "requires": [
+        "I1",
+        "I2",
+        "I3"
+      ],
+      "any_pass": [],
+      "after_terminal": [],
+      "native": false,
+      "objective": "复核 I7 路线同版 B/F、W1、在途和停止净空。"
+    },
+    {
+      "id": "H1",
+      "requires": [],
+      "any_pass": [
+        "QUAL_N",
+        "QUAL_I"
+      ],
+      "after_terminal": [
+        "QUAL_N",
+        "QUAL_I"
+      ],
+      "native": true,
+      "objective": "仅选择一条合格路线。等时零增量对照。"
+    },
+    {
+      "id": "C1",
+      "requires": [
+        "H1"
+      ],
+      "any_pass": [],
+      "after_terminal": [],
+      "native": true,
+      "objective": "原 +Z 10 mm 严格运动评分。"
+    },
+    {
+      "id": "C2",
+      "requires": [
+        "C1"
+      ],
+      "any_pass": [],
+      "after_terminal": [],
+      "native": true,
+      "objective": "独立复验，不补跑。"
+    },
+    {
+      "id": "H2",
+      "requires": [
+        "H1"
+      ],
+      "any_pass": [],
+      "after_terminal": [
+        "C1",
+        "C2"
+      ],
+      "native": true,
+      "objective": "若仍有比较价值，独立完成等时对照。"
+    },
+    {
+      "id": "SCORE",
+      "requires": [],
+      "any_pass": [],
+      "after_terminal": [
+        "BASE",
+        "AUDIT",
+        "REPLAY",
+        "SYNC",
+        "ISO",
+        "WINDOW",
+        "OWNER",
+        "CLEAR",
+        "BENCH",
+        "LOCK",
+        "N1",
+        "I_READY",
+        "I1",
+        "I2",
+        "N_MORE",
+        "N2",
+        "N3",
+        "I3",
+        "QUAL_N",
+        "QUAL_I",
+        "H1",
+        "C1",
+        "C2",
+        "H2"
+      ],
+      "native": false,
+      "objective": "对账所有阶段，给出唯一主判决和首个缺口。"
+    },
+    {
+      "id": "Z",
+      "requires": [],
+      "any_pass": [],
+      "after_terminal": [
+        "BASE",
+        "AUDIT",
+        "REPLAY",
+        "SYNC",
+        "ISO",
+        "WINDOW",
+        "OWNER",
+        "CLEAR",
+        "BENCH",
+        "LOCK",
+        "N1",
+        "I_READY",
+        "I1",
+        "I2",
+        "N_MORE",
+        "N2",
+        "N3",
+        "I3",
+        "QUAL_N",
+        "QUAL_I",
+        "H1",
+        "C1",
+        "C2",
+        "H2",
+        "SCORE"
+      ],
+      "native": false,
+      "objective": "封存、回归、局部提交，输出完整交接。"
+    }
+  ],
+  "schedule": "On evidenced PASS continue without asking. Failure closes dependent stages only. Shared protection closes all remaining native slots. Always finish SCORE and Z. No execution by the advisor."
+}

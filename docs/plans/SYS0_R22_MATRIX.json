@@ -1,0 +1,179 @@
+{
+  "schema": "rua.r22.design.v1",
+  "executable": false,
+  "rows": [
+    {
+      "stage": "AUDIT",
+      "id": "A01",
+      "aim": "实际运行构建与最终提交差异、B 帧、技术错误与 HOLD 跨日志对账"
+    },
+    {
+      "stage": "AUDIT",
+      "id": "A02",
+      "aim": "原锚、未安装目标、约束交集和两个剩余物理帧的范围"
+    },
+    {
+      "stage": "REPLAY",
+      "id": "R01",
+      "aim": "原 4374 次逐次重放，保留末读锁存与原始失败"
+    },
+    {
+      "stage": "REPLAY",
+      "id": "R02",
+      "aim": "只将子进程存活固定为真，其他输入不变，锁存读取点不变"
+    },
+    {
+      "stage": "REPLAY",
+      "id": "R03",
+      "aim": "真实源时效合格下的正常更新与恢复，独立于原始回拨记录"
+    },
+    {
+      "stage": "REPLAY",
+      "id": "R04",
+      "aim": "负源龄、零、阈值两侧、等于 100 ms 与正向跳变"
+    },
+    {
+      "stage": "REPLAY",
+      "id": "R05",
+      "aim": "重复、乱序、冻结、单路断流、双路断流与晚到帧"
+    },
+    {
+      "stage": "REPLAY",
+      "id": "R06",
+      "aim": "时钟跳变与取消、清理、退出并发，唯一停机和终态保持"
+    },
+    {
+      "stage": "SYNC",
+      "id": "T01",
+      "aim": "本次启动首次校时与当前同步凭据，交叉核对启动身份"
+    },
+    {
+      "stage": "WINDOW",
+      "id": "T02",
+      "aim": "隔离监督正常窗一，覆盖完整运行同长时间"
+    },
+    {
+      "stage": "WINDOW",
+      "id": "T03",
+      "aim": "隔离监督正常窗二，含业务预览与记录负载"
+    },
+    {
+      "stage": "WINDOW",
+      "id": "T04",
+      "aim": "隔离快照跨启动、休眠疑点、时钟证据失效不得沿用"
+    },
+    {
+      "stage": "OWNER",
+      "id": "O01",
+      "aim": "同值重置与可辨单点对照，冻结首次因果触发"
+    },
+    {
+      "stage": "OWNER",
+      "id": "O02",
+      "aim": "过期缓存、旧代、14D 残留、marker 抢占、刷新复核"
+    },
+    {
+      "stage": "OWNER",
+      "id": "O03",
+      "aim": "最终发布与撤销先后、在途迟到和合法后继"
+    },
+    {
+      "stage": "CLEAR",
+      "id": "D01",
+      "aim": "403 对身份、最紧对、几何误差与允许接触复核"
+    },
+    {
+      "stage": "CLEAR",
+      "id": "D02",
+      "aim": "分开 N、I 与 H/C 正常和中止扫掠界及缺口"
+    },
+    {
+      "stage": "BENCH",
+      "id": "B01",
+      "aim": "离线干净前缀：同一监督器、原准入与新准入，比较可用代价"
+    },
+    {
+      "stage": "BENCH",
+      "id": "B02",
+      "aim": "离线跨校时前缀：区分发前拒绝与运行期停机"
+    },
+    {
+      "stage": "BENCH",
+      "id": "B03",
+      "aim": "真实陈旧与时钟回拨组合：两组均保留保护，禁止错放"
+    },
+    {
+      "stage": "LOCK",
+      "id": "L01",
+      "aim": "原始与补充证据同源，冻结试次和不可重放预算"
+    },
+    {
+      "stage": "I_READY",
+      "id": "D03",
+      "aim": "N1 后重新核验可交付机会与停止裕量，不改已冻结规则"
+    }
+  ],
+  "slots": [
+    {
+      "id": "N1",
+      "pair": 1,
+      "phase": "static",
+      "role": "natural"
+    },
+    {
+      "id": "I1",
+      "pair": 1,
+      "phase": "static",
+      "role": "single_I7"
+    },
+    {
+      "id": "I2",
+      "pair": 2,
+      "phase": "static",
+      "role": "single_I7"
+    },
+    {
+      "id": "N2",
+      "pair": 2,
+      "phase": "static",
+      "role": "natural"
+    },
+    {
+      "id": "N3",
+      "pair": 3,
+      "phase": "static",
+      "role": "natural"
+    },
+    {
+      "id": "I3",
+      "pair": 3,
+      "phase": "static",
+      "role": "single_I7"
+    },
+    {
+      "id": "H1",
+      "pair": 1,
+      "phase": "transfer",
+      "role": "zero"
+    },
+    {
+      "id": "C1",
+      "pair": 1,
+      "phase": "transfer",
+      "role": "original_C"
+    },
+    {
+      "id": "C2",
+      "pair": 2,
+      "phase": "transfer",
+      "role": "original_C"
+    },
+    {
+      "id": "H2",
+      "pair": 2,
+      "phase": "transfer",
+      "role": "zero"
+    }
+  ],
+  "note": "Design obligations only. A missing opportunity consumes a started slot, not an extra attempt. Trials and observation counts are separate."
+}

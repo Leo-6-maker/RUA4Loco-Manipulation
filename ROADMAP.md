@@ -26,7 +26,15 @@ controller fixed when comparing these mechanisms. Preserve the original safety r
 | P6 · Matched benchmark and ablations | Later | Predeclare paired seeds, perturbations, holdout layouts, cost, failures and single-factor ablations |
 | Optional · Cross-policy evaluation | Independent | GR00T, SLA, other VLA and WAM providers can propose references through the same checks. No required model packages or training |
 
-## Active assignment · R21
+## Active assignment · R22
+
+[Local work order](docs/plans/SYS0_R22_WORK_ORDER.md) · [Decision gates](docs/protocols/SYS0_R22_GATES.md) · [R21 evidence review](docs/research/SYS0_R22_R21_REVIEW.md) · [Queue](docs/plans/SYS0_R22_QUEUE.json)
+
+R21 reported an early supervised window and a protective stop after a wall-clock step. No native I7 treatment was installed. R22 replays that fault, verifies two post-sync windows and independently checks ownership and stopping clearance. Once assigned locally, continue through each supported gate without pausing for routine confirmation. Close dependent trials on missing evidence and finish independent work.
+
+New simulation-only ceiling of six static and four conditional transfer starts. Preserve all protections, frozen controllers and historical closures. No hardware, automatic launch or application push. This plan supersedes earlier milestone estimates.
+
+## Historical assignment · R21
 
 [Work order](docs/plans/SYS0_R21_WORK_ORDER.md) · [Protocol](docs/protocols/SYS0_R21_EARLY_GUARD.md) · [R20 audit](docs/research/SYS0_R21_R20_AUDIT.md) · [Queue](docs/plans/SYS0_R21_QUEUE.json)
 

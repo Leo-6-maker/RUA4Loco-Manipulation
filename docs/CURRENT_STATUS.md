@@ -1,6 +1,12 @@
 # 当前状态
 
-> **当前交办 · R21**　[长程任务书](plans/SYS0_R21_WORK_ORDER.md) · [验收协议](protocols/SYS0_R21_EARLY_GUARD.md) · [深度复核](research/SYS0_R21_R20_AUDIT.md) · [矩阵](plans/SYS0_R21_MATRIX.json) · [队列](plans/SYS0_R21_QUEUE.json)
+> **当前交办 · R22**　[自主执行任务书](plans/SYS0_R22_WORK_ORDER.md) · [验收协议](protocols/SYS0_R22_GATES.md) · [R21 复核](research/SYS0_R22_R21_REVIEW.md) · [矩阵](plans/SYS0_R22_MATRIX.json) · [队列](plans/SYS0_R22_QUEUE.json)
+
+2026-12-24　R21 本机摘要报告 STOPPED。N1 在 B 后触发负源龄保护，新增任务写入为零。8 个局部候选尚不足以证明可交付。旧槽位封存。本机须核实应用 ec0061a9、运行构建 0a797888 与原档。
+
+R22 为新计划。先验证原回拨拒绝和当前启动正例，并行核查所有者与停止净空。通过后连续做有证据支持的静态和条件式运动对照。发布计划不启动仿真。
+
+> **历史交办 · R21**　[长程任务书](plans/SYS0_R21_WORK_ORDER.md) · [验收协议](protocols/SYS0_R21_EARLY_GUARD.md) · [深度复核](research/SYS0_R21_R20_AUDIT.md) · [矩阵](plans/SYS0_R21_MATRIX.json) · [队列](plans/SYS0_R21_QUEUE.json)
 
 2026-12-24　R20 本机摘要报告 NO_TREATMENT。一次自然保持通过，B 段 RMS 32.178 mm，没有新任务写入。末次已观测几何合格点和监督生效相差约 1.29 s。简化 E002 故障对旧请求消费 20→0，两组终点均 30/30。原档及应用 7deccf4b 仍由本机复核。
 
