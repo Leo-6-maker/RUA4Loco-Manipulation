@@ -44,8 +44,24 @@ def ready(tag):
     assert not git("status", "--porcelain") and not git(
         "diff", base, "--", "scripts", "configs", "src"
     )
-    deferred = tag in ("S1", "S2", "T1", "T2", "U1", "U2", "V1", "V2")
-    if tag.startswith("V"):
+    deferred = tag in ("S1", "S2", "T1", "T2", "U1", "U2", "V1", "V2", "W1", "W2")
+    if tag.startswith("W"):
+        fifth = Path(os.environ["FIFTH"])
+        assert (
+            fifth != O
+            and (fifth / "STOP").exists()
+            and sha(fifth / "SHA256SUMS") == obj(O / "revision.json")["c05"]
+        )
+        assert obj(fifth / "V1/score.json")["qualified"]
+        prev = obj(fifth / "V2/score.json")
+        assert not prev["qualified"] and prev["chain_ok"] and not prev["clock_ok"]
+        assert obj(fifth / "V2_after.json") == clean
+        assert obj(fifth / "leases/V2/close.json")["joined"] == [True, True]
+        ck = obj(O / "causes.json")
+        assert ck["rows"] == 96 and ck["lease"] == sha(O / "observer/lease22.py")
+        assert ck["identity"] == sha(O / "observer/sync22.py") == sha(fifth / "observer/sync22.py")
+        assert len(list(O.parent.glob("c*/??/runs/*/manifest.json"))) == (6 if tag == "W1" else 7)
+    if tag.startswith(("V", "W")):
         fourth = Path(os.environ["FOURTH"])
         assert fourth != O and (fourth / "STOP").exists() and not (fourth / "U2").exists()
         assert sha(fourth / "SHA256SUMS") == obj(O / "revision.json")["c04"]
@@ -59,7 +75,7 @@ def ready(tag):
         )
         trace = obj(O / "source_check.json")
         assert trace["widths_ns"]["ac"] > 1000000 and trace["n"] == 20000 and trace["over_1ms"] == 0
-    if tag.startswith(("U", "V")):
+    if tag.startswith(("U", "V", "W")):
         third = Path(os.environ["THIRD"])
         assert O != third and (third / "STOP").exists() and not (third / "T2").exists()
         assert sha(third / "SHA256SUMS") == obj(O / "revision.json")["c03"]
@@ -68,7 +84,7 @@ def ready(tag):
         stamp = obj(O / "stamps.json")
         assert stamp["n"] == 20000 and stamp["replay"] == "width" and stamp["over_1ms"] == 0
         assert "stamps.so" in obj(O / "observer/pin.json")
-    if tag.startswith(("T", "U", "V")):
+    if tag.startswith(("T", "U", "V", "W")):
         second = Path(os.environ["SECOND"])
         assert O != second and (second / "STOP").exists() and not (second / "S2").exists()
         assert sha(second / "SHA256SUMS") == obj(O / "revision.json")["c02"]
@@ -136,7 +152,9 @@ def ready(tag):
     )
     assert json.loads(pack(build_identity())) == obj(E / "inputs/native_build.json")
     assert all(sha(O / "observer" / k) == v for k, v in obj(O / "observer/pin.json").items())
-    assert "guards OK" in (O / "dry0/island.log").read_text()
+    assert (
+        "guards OK" in (O / ("dry1" if tag.startswith("W") else "dry0") / "island.log").read_text()
+    )
     preflight = O / "leases" / ("dry1" if tag.startswith("V") else "dry")
     assert not obj(preflight / "close.json")["fault"]
     m = lines(preflight / "meter.jsonl")
@@ -179,6 +197,7 @@ def launch(tag):
             slot.mkdir()
             intent = dict(
                 version={
+                    "W": "SYS0-R25.5",
                     "V": "SYS0-R25.4",
                     "U": "SYS0-R25.3",
                     "T": "SYS0-R25.2",
@@ -239,11 +258,13 @@ def launch(tag):
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("assertions required")
-    if sys.argv[1] in ("N1", "N2", "S1", "S2", "T1", "T2", "U1", "U2", "V1", "V2"):
+    if sys.argv[1] in ("N1", "N2", "S1", "S2", "T1", "T2", "U1", "U2", "V1", "V2", "W1", "W2"):
         launch(sys.argv[1])
     else:
         ready(
-            "V1"
+            "W1"
+            if (O / "causes.json").exists()
+            else "V1"
             if (O / "source_check.json").exists()
             else "U1"
             if (O / "stamps.json").exists()
