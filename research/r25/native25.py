@@ -44,8 +44,17 @@ def ready(tag):
     assert not git("status", "--porcelain") and not git(
         "diff", base, "--", "scripts", "configs", "src"
     )
-    deferred = tag in ("S1", "S2", "T1", "T2")
-    if tag.startswith("T"):
+    deferred = tag in ("S1", "S2", "T1", "T2", "U1", "U2")
+    if tag.startswith("U"):
+        third = Path(os.environ["THIRD"])
+        assert O != third and (third / "STOP").exists() and not (third / "T2").exists()
+        assert sha(third / "SHA256SUMS") == obj(O / "revision.json")["c03"]
+        failed = obj(third / "T1/score.json")
+        assert failed["clean"] and failed["fault"] == "width" and not failed["keys"]
+        stamp = obj(O / "stamps.json")
+        assert stamp["n"] == 20000 and stamp["replay"] == "width" and stamp["over_1ms"] == 0
+        assert "stamps.so" in obj(O / "observer/pin.json")
+    if tag.startswith(("T", "U")):
         second = Path(os.environ["SECOND"])
         assert O != second and (second / "STOP").exists() and not (second / "S2").exists()
         assert sha(second / "SHA256SUMS") == obj(O / "revision.json")["c02"]
@@ -154,7 +163,9 @@ def launch(tag):
             live(auth, fd)
             slot.mkdir()
             intent = dict(
-                version={"T": "SYS0-R25.2", "S": "SYS0-R25.1", "N": "SYS0-R25"}[tag[0]],
+                version={"U": "SYS0-R25.3", "T": "SYS0-R25.2", "S": "SYS0-R25.1", "N": "SYS0-R25"}[
+                    tag[0]
+                ],
                 entry="online25.py",
                 startup=dict(version="SYS0-R14.2", entry="r14_online.py"),
                 stage25=tag,
@@ -209,8 +220,16 @@ def launch(tag):
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("assertions required")
-    if sys.argv[1] in ("N1", "N2", "S1", "S2", "T1", "T2"):
+    if sys.argv[1] in ("N1", "N2", "S1", "S2", "T1", "T2", "U1", "U2"):
         launch(sys.argv[1])
     else:
-        ready("T1" if (O / "stress").exists() else "S1" if (O / "revision.json").exists() else "N1")
+        ready(
+            "U1"
+            if (O / "stamps.json").exists()
+            else "T1"
+            if (O / "stress").exists()
+            else "S1"
+            if (O / "revision.json").exists()
+            else "N1"
+        )
         print("ready")
