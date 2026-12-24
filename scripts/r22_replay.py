@@ -24,6 +24,8 @@ def replay(rows, epoch, alive):
         return alive(at)
 
     def get_mono():
+        if i > trips[0]:
+            return at  # a later commit can be observed after the latch
         if requests:
             return trip["request_return"]
         if guard.failure:
@@ -86,6 +88,10 @@ def replay(rows, epoch, alive):
             )
             if diff:
                 raise ValueError(f"mismatch at line {i + 1}")
-        if requests != [output[-1]["ns"]] or guard.rows[-1] != trip or guard.read("AFTER"):
+        if (
+            requests != [output[-1]["ns"]]
+            or [r for r in guard.rows if r["event"] == "TRIP"] != [trip]
+            or guard.read("AFTER")
+        ):
             raise ValueError("trip was not uniquely retained")
     return output

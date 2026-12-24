@@ -41,6 +41,8 @@ def test_raw_succession(monkeypatch):
     assert out[-1]["called_alive"] is False
     with pytest.raises(ValueError):
         replay(rows[:-1], "e", lambda t: True)
+    late = dict(rows[1], seq=2, dds=205, lo=11, hi=12, ns=13, wall=205, source=11)
+    assert replay([*rows, late, dict(event="HOLD", ns=14)], "e", lambda t: True) == out
     rows[3]["real_ages"]["ac"] += 1
     with pytest.raises(ValueError):
         replay(rows, "e", lambda t: True)
