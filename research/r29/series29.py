@@ -100,7 +100,7 @@ if __name__ == "__main__":
     jobs.update(
         {
             f"V{letter}{k}": (k, p, shift)
-            for letter, p, shift in [("a", 3, -24), ("b", 0, 8)]
+            for letter, p, shift in [("a", 3, -24), ("b", 0, 8), ("c", 1, 4), ("d", 2, -10)]
             for k in "RY"
         }
     )

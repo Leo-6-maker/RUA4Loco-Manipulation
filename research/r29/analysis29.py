@@ -208,7 +208,7 @@ def main():
             denials=str(denied),
         )
     for k in [*line]:
-        if k.endswith("Y") and (k.startswith("B") or k in ("V2Y", "VaY", "VbY")):
+        if k.endswith("Y") and (k.startswith("B") or k in ("V2Y", "VaY", "VbY", "VcY", "VdY")):
             for x in "RDQ":
                 j = k[:-1] + x
                 if j in line:
