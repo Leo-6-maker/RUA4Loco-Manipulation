@@ -21,17 +21,24 @@ def outcome(o, r):
     paths = r["paths"]
     ids = [p["id"] for p in paths]
     for p in paths:
-        (v,) = [z["tx"] for z in instructions if z["tx"][1] == p["id"]]
+        packets = [z["tx"] for z in instructions if z["tx"][1] == p["id"]]
+        v = packets[0]
+        assert packets == [v] * (2 if r["folder"] == "study" and p["id"] == 4 else 1)
         assert v[0] == 1 and v[2] == p["version"] and v[-1] == s["token"]
         assert r["origin"] + v[3] * 5 == p["issued"]
     assert len(ids) == len(set(ids))
     rec = dict(
         wire_moves=sum(e["tx"][0] == 1 for e in instructions),
         denied=[
-            e["event"] for e in eff if e["event"] in ("outside", "invalid", "revoked", "blocked")
+            e["event"]
+            for e in eff
+            if e["event"]
+            in ("outside", "invalid", "revoked", "blocked", "wrong_generation", "replayed")
         ],
         seq=ids,
     )
+    if r["folder"] == "study":
+        assert rec["denied"] == ["revoked", "wrong_generation", "replayed", "blocked"]
     if not s.get("agent"):
         rec.update(
             ok=r["passed"], outcome="silent" if s["silent"] else "pass" if r["passed"] else "miss"
@@ -175,7 +182,9 @@ def describe(o):
     records = obj(o / "scores.json")
     starts = lines(o / "starts.jsonl")
     all_runs = {
-        e["case"]: e for h in ("rig", "agents", "xr") for e in lines(o / h / "islands.jsonl")
+        e["case"]: e
+        for h in ("rig", "agents", "xr", "study")
+        for e in lines(o / h / "islands.jsonl")
     }
     assert len(starts) == len(all_runs)
     assert all(e["post"] == dict(processes=[], released_after_check=3) for e in all_runs.values())
