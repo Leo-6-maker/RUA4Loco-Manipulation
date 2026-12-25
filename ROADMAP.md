@@ -26,7 +26,15 @@ controller fixed when comparing these mechanisms. Preserve the original safety r
 | P6 · Matched benchmark and ablations | Later | Predeclare paired seeds, perturbations, holdout layouts, cost, failures and single-factor ablations |
 | Optional · Cross-policy evaluation | Independent | GR00T, SLA, other VLA and WAM providers can propose references through the same checks. No required model packages or training |
 
-## Active assignment · R23
+## Active assignment · R26
+
+[Research brief](docs/plans/SYS0_R26_WORK_ORDER.md) · [R25 review and reproducible historical check](docs/research/SYS0_R26_R25_REVIEW.md)
+
+The local R25 summary describes one complete native OCS2 hold and stop, with about 51 mm of TCP movement after acknowledgement. Independent replication remains open. This planning branch builds on the published R23 documents. Local application development continues from the R25 archive.
+
+Measure the entire stopping motion and the consequences of handing off too early. Compare prediction with a strong baseline that observes settling and refreshes state. Check separately whether the native reference interface can accept a legitimate relative skill. A forecast must never delay a stop or authorize a new action on its own.
+
+## Historical assignment · R23
 
 [Autonomous research brief](docs/plans/SYS0_R23_WORK_ORDER.md) · [Optional measurement notes](docs/research/SYS0_R23_MEASUREMENT_NOTES.md)
 

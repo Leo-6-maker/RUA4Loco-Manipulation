@@ -3,7 +3,9 @@
 [![CPU checks](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/actions/workflows/ci.yml)
 [Start here](docs/START_HERE.md) · [Architecture](docs/ARCHITECTURE.md) · [Results](reports/E001.md) · [Roadmap](ROADMAP.md)
 
-**Active plan** · [R23 physical skills and reliable execution](docs/plans/SYS0_R23_WORK_ORDER.md) · [Optional measurement notes](docs/research/SYS0_R23_MEASUREMENT_NOTES.md)
+**Active plan** · [R26 physical settling and skill handoffs](docs/plans/SYS0_R26_WORK_ORDER.md) · [R25 review and historical evidence](docs/research/SYS0_R26_R25_REVIEW.md)
+
+**Previous plan** · [R23 physical skills and reliable execution](docs/plans/SYS0_R23_WORK_ORDER.md) · [Optional measurement notes](docs/research/SYS0_R23_MEASUREMENT_NOTES.md)
 
 **Previous plan** · [R22 autonomous work order](docs/plans/SYS0_R22_WORK_ORDER.md) · [Gates](docs/protocols/SYS0_R22_GATES.md) · [Matrix](docs/plans/SYS0_R22_MATRIX.json) · [Queue](docs/plans/SYS0_R22_QUEUE.json) · [R21 review](docs/research/SYS0_R22_R21_REVIEW.md)
 
