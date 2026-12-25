@@ -4,8 +4,8 @@ import csv
 import itertools
 
 import numpy as np
-from measure31 import totals
-from paired import encode, load
+from criteria31 import totals
+from paired import encode, lines, load
 from trials import o, obj
 
 
@@ -51,6 +51,23 @@ def divergence(study, arms):
             ),
             None,
         )
+
+        def commands(key, study=study, arms=arms):
+            w = o / study / arms[key]["id"] / "wire.jsonl"
+            return [row["tx"][:-1] for row in lines(w) if row["tx"][0] == 1]
+
+        offered = next(
+            (
+                min(x[3], y[3]) * 5 - 25
+                for x, y in itertools.zip_longest(
+                    commands(left), commands(r), fillvalue=[0, 0, 0, 10**7]
+                )
+                if x != y
+            ),
+            None,
+        )
+        if offered is not None and offered >= 0:
+            decision = offered if decision is None else min(decision, offered)
         same = np.array_equal(a[:pre, :], b[:pre, :]) and np.array_equal(
             u[u[:, 0] < pre, 4:], v[v[:, 0] < pre, 4:]
         )

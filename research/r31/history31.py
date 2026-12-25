@@ -1,5 +1,6 @@
 """Reapply the archived R29 ruler and independent contract tests. No historical relabelling."""
 
+import json
 import os
 import sys
 from pathlib import Path
@@ -44,7 +45,7 @@ def main():
         path = p29 / "measures" / ("line-" + name + ".json")
         v = obj(path)
         r = analysis29.agent(v, p29 / "line" / name)
-        assert __import__("json").loads(encode(r)) == old
+        assert json.loads(encode(r)) == old
         receipts.extend([dict(case=name, **x) for x in r["receipts"]])
     (o / "past.json").write_text(encode(dict(pose=result, receipts=receipts, agent=past)))
     print("historical agent", len(receipts), sum(r["error_complete"] for r in receipts))

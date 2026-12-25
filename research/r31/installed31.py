@@ -79,6 +79,7 @@ def run(mode):
     jobs = {
         "transfer": [("ros1", 1, -28), ("ros2", 2, 20)],
         "cal": [("cal1", 1, -28), ("cal2", 2, 20)],
+        "bounded": [("arc2", 2, 20), ("arc3", 3, -24), ("arc0", 0, 8)],
         "linear": [("fit1", 1, -28), ("fit2", 2, 20), ("fit3", 3, -24)],
     }
     if mode == "cal":
@@ -86,10 +87,26 @@ def run(mode):
             "bias=(0,0,0) if n==1000 else (.31,.06,0)",
             "bias=(.8,-.04,.26) if n==1000 else (.58,-.1,.10)",
         )
-    if mode == "linear":
+    if mode in ("linear", "bounded"):
         bench.source = lambda: source().replace(
             "bias=(0,0,0) if n==1000 else (.31,.06,0)",
             "bias=(.34,-.02,.25) if n==1000 else (.58,-.1,.10)",
+        )
+    if mode == "bounded":
+        linear = bench.source()
+        marker = '        record("r31",n'
+        assert linear.count(marker) == 1
+        # Plan a new admissible endpoint without editing any issued sample or physical goal.
+        bench.source = lambda: linear.replace(
+            marker,
+            """        if n==1760:
+            ideal=[x+v*.001 for x,v in zip(old,step)]
+            scale=min(1,.00980/math.dist(ideal,xyz))
+            plan=[x+(v-x)*scale for x,v in zip(xyz,ideal)]
+            record("design31",n,target,ideal,scale,plan)
+            step=[1000*(v-x) for v,x in zip(plan,old)]
+"""
+            + marker,
         )
     for name, ph, shift in jobs[mode]:
         try:
