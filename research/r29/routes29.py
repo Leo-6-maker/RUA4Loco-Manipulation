@@ -110,7 +110,7 @@ def run(m, d, name):
     assert np.all(f[:, 4:6] == [15, 0])
     b = b[(b[:, 0] >= start[0]) & (b[:, 0] < len(a))]
     valid = b[:, 17] > 0
-    cmd = np.array(obj(d / "commands.json"))
+    cmd = np.array(obj(d / "commands.json")).reshape(-1, 16)
     u = cmd[b[valid, 17].astype(int) - 1]
     np.testing.assert_array_equal(u[:, 4:], b[valid, 5:17])
     assert np.all(u[:, 2] == 2)
@@ -151,6 +151,10 @@ def run(m, d, name):
         mode_acks=[x[2:] for x in events if x[1] == "retire"],
         misses=[x[1:] for x in events if x[1] in ("not_fresh", "lag", "cancel_queued")],
     )
+    if not pol:
+        assert not valid.any() and not z["done"]
+        z.update(reset=None, B_count=0)
+        return z
     ref = pol[0][5][:7]
     tick = np.array(obj(d / "samples.json"))
     z["reset"] = ref

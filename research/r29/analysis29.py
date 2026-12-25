@@ -176,7 +176,7 @@ def main():
             fail[key] = dict(
                 last=u[-5:],
                 completed_physics=v["done"],
-                command_tail=obj(d / "commands.json")[-1][:4],
+                command_tail=(obj(d / "commands.json") or [[]])[-1][:4],
                 paths=v["paths"],
             )
         denied = [x for x in v["admissions"] if x[-1]]

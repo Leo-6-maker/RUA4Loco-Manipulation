@@ -127,7 +127,7 @@ def check(root):
         count += 1
         total += n
         pol = obj(d + "policies.json")
-        r = pol[0][5]
+        r = pol[0][5] if pol else None
         drives = rows(d + "ticks.bin", 46)
         commands = obj(d + "commands.json")
         marks = markers(d)
