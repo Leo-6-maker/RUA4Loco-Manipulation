@@ -65,6 +65,8 @@ class Client:
             return 0, zero
         if mode == 3:
             assert self.release is None
+            if self.dead:
+                return 0, zero
             if k == 1:
                 self.log(
                     k,
@@ -80,7 +82,7 @@ class Client:
             residual = float(52 * np.exp(-k * 0.01 / 0.22))
             m = facts(self.t, self.x, self.q, residual)
             if m:
-                m.update(fixed=k >= 100)
+                m.update(fixed=k >= 100, fixed120=k >= 120)
                 for name in ["fixed", "quiet", "measured", "predicted", "trend"]:
                     if m[name] and name not in self.thresholds:
                         self.thresholds[name] = k
@@ -91,7 +93,6 @@ class Client:
                     and m[self.s["method"]]
                     and k <= 200
                 ):
-                    self.release = k
                     if self.s["intent"] == "world":
                         delta = self.last + np.array(self.s["delta"]) - x
                         if norm(delta) > 5.001:
@@ -105,6 +106,7 @@ class Client:
                             )
                             self.dead = True
                             return 0, zero
+                    self.release = k
                     self.log(
                         k,
                         "reobserve",
@@ -120,6 +122,10 @@ class Client:
             self.goal = self.last + delta if self.s["intent"] == "world" else x + delta
             try:
                 u = local(self.goal - x)
+                if "bias" in self.s:
+                    u -= np.linalg.solve(J, self.s["bias"])
+                    if norm(u) > 10 or not np.isfinite(u).all():
+                        raise ValueError("corrected reference outside envelope")
             except ValueError as err:
                 self.log(
                     k,
