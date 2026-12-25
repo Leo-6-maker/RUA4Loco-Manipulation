@@ -26,7 +26,13 @@ controller fixed when comparing these mechanisms. Preserve the original safety r
 | P6 · Matched benchmark and ablations | Later | Predeclare paired seeds, perturbations, holdout layouts, cost, failures and single-factor ablations |
 | Optional · Cross-policy evaluation | Independent | GR00T, SLA, other VLA and WAM providers can propose references through the same checks. No required model packages or training |
 
-## Active assignment · R27
+## Active assignment · R29
+
+[Local Codex SOP](docs/plans/SYS0_R29_WORK_ORDER.md) · [Physics review](docs/research/SYS0_R29_R28_PHYSICS_REVIEW.md) · [Metrics](docs/protocols/SYS0_R29_METRICS.md)
+
+Test one generation-isolated static I14 installation against natural holding in native Go2-X5 MuJoCo. In the isolated physics backend, compare the planned and realized mount motion and quantify the pose cost of yaw assistance. Evaluate session-dependent effects, successor admission and post-release retention separately. The R28 application and raw measurements remain local.
+
+## Historical assignment · R27
 
 [Local Codex SOP](docs/plans/SYS0_R27_WORK_ORDER.md) · [Metrics and comparisons](docs/protocols/SYS0_R27_METRICS.md) · [Offline geometry check](docs/plans/score_r27_pair.py)
 

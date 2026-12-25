@@ -3,7 +3,9 @@
 [![CPU checks](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/actions/workflows/ci.yml)
 [Start here](docs/START_HERE.md) · [Architecture](docs/ARCHITECTURE.md) · [Results](reports/E001.md) · [Roadmap](ROADMAP.md)
 
-**Active plan** · [R27 session-aware RUA SOP](docs/plans/SYS0_R27_WORK_ORDER.md) · [Quantitative metrics](docs/protocols/SYS0_R27_METRICS.md) · [Offline pair scorer](docs/plans/score_r27_pair.py)
+**Active plan** · [R29 native static handoff SOP](docs/plans/SYS0_R29_WORK_ORDER.md) · [R28 physics review](docs/research/SYS0_R29_R28_PHYSICS_REVIEW.md) · [Metrics](docs/protocols/SYS0_R29_METRICS.md) · [Offline pose scorer](docs/plans/score_r29_pose.py)
+
+**Previous plan** · [R27 session-aware RUA SOP](docs/plans/SYS0_R27_WORK_ORDER.md) · [Quantitative metrics](docs/protocols/SYS0_R27_METRICS.md) · [Offline pair scorer](docs/plans/score_r27_pair.py)
 
 **Previous plan** · [R26 physical settling and skill handoffs](docs/plans/SYS0_R26_WORK_ORDER.md) · [R25 review and historical evidence](docs/research/SYS0_R26_R25_REVIEW.md)
 

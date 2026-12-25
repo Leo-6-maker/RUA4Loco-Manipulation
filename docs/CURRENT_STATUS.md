@@ -1,6 +1,12 @@
 # 当前状态
 
-> **当前交办 · R27**　[自主执行 SOP](plans/SYS0_R27_WORK_ORDER.md) · [量化指标与对照](protocols/SYS0_R27_METRICS.md) · [离线几何评分](plans/score_r27_pair.py)
+> **当前交办 · R29**　[自主执行 SOP](plans/SYS0_R29_WORK_ORDER.md) · [R28 物理审核](research/SYS0_R29_R28_PHYSICS_REVIEW.md) · [实验与判决](protocols/SYS0_R29_METRICS.md) · [回调探针](plans/probe_r29_i14.py) · [离线评分](plans/score_r29_pose.py)
+
+2026-12-25　R28 本机摘要报告原生自然保持 RMS 43.59 mm，原生任务写入 0。安装版控制链与隔离物理副本的偏航辅助返回末秒位置合格 4/4，平均末帧误差 7.74 mm，姿态仍偏约 30°，HOLD 后 22–30 ms 离开范围。应用 4fe6c29e 与测量包待本机复核。
+
+R29 优先验证原生单次静态交接，独立量化预测与实测安装座运动的差异、偏航代价和 Agent 对任务失效的处理。本次只发布审核、计划和离线工具。
+
+> **历史交办 · R27**　[自主执行 SOP](plans/SYS0_R27_WORK_ORDER.md) · [量化指标与对照](protocols/SYS0_R27_METRICS.md) · [离线几何评分](plans/score_r27_pair.py)
 
 2026-12-25　R26 本机封存摘要报告，隔离异步 OCS2 连续后继合格 8/8，末秒峰值最高 0.392 mm，等时静默组命中 0/4。原生 A1 在第一条按键前因时钟异常闭锁，新增原生任务参考写入 0。两层证据分开报告，应用与原始记录待本机复核。
 
