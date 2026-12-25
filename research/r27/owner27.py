@@ -21,7 +21,7 @@ def trial(m, node, proc, snap, ee, ob, send, msg, exclusive, pump, tick, windows
     data = json.loads(Path("../inputs/exact.json").read_text())
     original = os.environ["CELL"].startswith("original")
     path = Path("inspection.json")
-    expected = [[snap["ee"][0]], [snap["ee"][1]], [[0.0] * 12]]
+    expected = win(m._message([snap["ee"][0]], [Pose.from_state(snap["ee"][1])]))
     tick(0, expected)
     t0 = snap["ee"][0]
     previous = expected[1][-1]
