@@ -69,7 +69,7 @@ def data(key):
     k = np.rint(h[:, 1] / 0.002).astype(int)
     assert np.max(abs(k * 0.002 - h[:, 1])) < 1e-8 and np.all(np.diff(k) >= 0)
     phases = s["phases"]
-    end = phases.get("end", phases.get("abort"))
+    end = s["tail_end"] if key == "R30" else phases.get("end", phases.get("abort"))
     sel = (t >= s["mode"]) & (t <= end)
     timing = np.flatnonzero(sel)
     start = timing[0]
@@ -95,7 +95,11 @@ def run(key, depth):
     d.mkdir()
     matrix.astype("<f8").tofile(d / "input.bin")
     (d / "meta.json").write_text(json.dumps(meta))
-    subprocess.run([binary, BENCH / "scene.xml", root / "pairs.txt", d, str(depth)], check=True)
+    subprocess.run(
+        [binary, BENCH / "scene.xml", root / "pairs.txt", d, str(depth)]
+        + (["late"] if key == "R30" else []),
+        check=True,
+    )
     score(key)
 
 

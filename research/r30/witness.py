@@ -32,6 +32,10 @@ def trace(m, key, tag, entry):
     else:
         path = o / "timing" / key
         a = np.fromfile(path / "input.bin").reshape(-1, 76)
+        if key == "R30":
+            d = mj.MjData(m)
+            d.ctrl[:] = a[np.flatnonzero(a[:, 1])[0], 56:]
+            mj.mj_forward(m, d)
         ident = int(entry["row"])
         k = int(entry["k"])
         for r in a[:ident]:

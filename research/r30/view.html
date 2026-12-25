@@ -6,7 +6,10 @@
 </style>
 <header><div><nav><b>RUA　/　SYS0 R30　 ·　GO2-X5</b><a href="Report.html">中文报告</a><a href="Ledger.csv">实验账本</a><a href="Reproduce.html">复算</a></nav>
 <h1>HOLD 之后，机器人还会走多远？</h1><p>逐个查看切换时刻、实际扫掠和保护事件。再对照电机输出持续时的第一处接触。仅限 MuJoCo，所有时间轴都以物理步换算，原生墙钟另计。</p></div></header>
-<main><section>
+<main><section><div class="grid"><div><h2>原生 N　·　保护触发后的最后 13 步</h2><p class="warn">臂反馈龄 103.874 ms　/　底座 55.304 ms</p>
+<p>模式在停止发布后 5.517 ms 切换。此后 6 帧电机输出与锁存位置的 HOLD 控制律一致。拖动查看有记录的位移，时间零点取首次核实的 HOLD 电机帧。</p>
+<p class="note">回执后只记录了 23.04 ms 墙钟时间。记录结束时仍有运动，无法确定完整停止距离。原生 I14 及配对均未启动。</p></div>
+<div><h3>世界 TCP 位移 · mm　/　仿真 ms</h3><canvas id="real"></canvas><div class="bar"><input type="range" id="native" min="0" max="13" value="13" aria-label="原生停止尾段"><output id="nread"></output></div></div></div></section><section>
 <div class="flex"><h2>01　切换窗口</h2><select aria-label="起始历史" id="session"><option value="0">主对照 · N0 / I14 P0</option><option value="2">复验 · N2 / I14 P2</option><option value="3">复验 · N3 / I14 P3</option><option>B0Y</option><option>B1Y</option><option>B3Y</option></select></div>
 <div class="flex note"><span><i class="key" style="background:#17846d"></i>跑完观察窗</span><span><i class="key" style="background:#d87b3c"></i>B 漂移拒绝</span><span><i class="key" style="background:#9a4162"></i>力矩限幅诊断</span><span id="legend"></span></div>
 <canvas id="band"></canvas>
@@ -32,12 +35,12 @@ function plot(id,series,at=null,zero=false){let[c,w]=ctx(id,192),values=series.f
  c.fillStyle='#516b68';c.textAlign='right';for(let j=0;j<5;j++){let y=ymin+(ymax-ymin)*j/4;c.fillText(y.toFixed(1),35,Y(y)+4);c.fillStyle='#e2e9e6';c.fillRect(40,Y(y),w-60,1);c.fillStyle='#516b68'}
  c.textAlign='center';for(let j=0;j<5;j++){let x=Math.round(xmax*j/4);c.fillText(x,X(x),182)}
  if(zero){c.fillStyle='#b95735';c.fillRect(40,Y(0),w-60,1.5)}
- series.forEach((s,i)=>{c.strokeStyle=colors[i];c.lineWidth=2;c.beginPath();s.forEach(([x,y])=>c.lineTo(X(x),Y(y)));c.stroke()});
+ series.forEach((s,i)=>{c.strokeStyle=colors[((id=='sweep'||id=='demand')&&keys.length==1)?1:i];c.lineWidth=2;c.beginPath();s.forEach(([x,y])=>c.lineTo(X(x),Y(y)));c.stroke()});
  if(!values.length)c.fillText('没有可评分的尾段',w/2,90);
  if(at!==null){c.fillStyle='#d2743c';c.fillRect(X(at)-1,11,2,151)}
 }
 function choose(){let k=$('session').value;keys=k.length==1?['N'+k,'P'+k]:[k];limit=D.trials[keys[0]].length-1;$('idx').max=limit;$('idx').value=limit>40?28:14;render()}
-function render(){let j=+$('idx').value,[c,w]=ctx('band',keys.length*30+12),b=(w-59)/(limit+1);
+function real(){let i=+$('native').value;plot('real',[D.tail.reached_mm.map((x,k)=>[k*2,x])],i*2);$('nread').textContent=(i*2)+' ms · '+D.tail.reached_mm[i].toFixed(3)+' mm'}$('native').oninput=real;function render(){real();let j=+$('idx').value,[c,w]=ctx('band',keys.length*30+12),b=(w-59)/(limit+1);
  $('legend').textContent=(limit+1)+' 个时刻 / 历史';let rows=keys.map(k=>D.trials[k][j]);$('label').textContent='#'+rows[0][0]+' · '+rows[0][7]+' ms';
  keys.forEach((k,t)=>{let y=t*30+6;c.fillStyle=colors[t];c.fillText(k,5,y+15);D.trials[k].forEach((r,a)=>{c.fillStyle=fill[r[1]];c.fillRect(54+a*b,y,b+.3,22)})});c.strokeStyle='#122d31';c.lineWidth=2;c.strokeRect(54+j*b-1,2,b+2,keys.length*30)
  $('read').innerHTML=rows.map((r,t)=>'<div class="card" style="border-color:'+colors[t]+'"><b>'+keys[t]+' · '+status[r[1]]+'</b><strong>'+(r[2]==null?'—':r[2].toFixed(2)+' mm')+'</strong><div class="label">TCP 最大扫掠</div>J2 '+r[4].toFixed(2)+' N·m<br>净空 '+(r[3]==null?'—':r[3].toFixed(4)+' mm')+(r[8]==null?'':'<br>B 漂移 '+r[8].toFixed(2)+' mm')+'</div>').join('');
@@ -49,7 +52,7 @@ const kinds={active:'运行中',released:'实际 HOLD 后',switch:'切换 HOLD �
 for(let [id,r] of Object.entries(D.w))$('case').add(new Option((r.key=='A1'?'R28 A1':r.key)+' · '+kinds[r.kind]+' #'+r.index,id));
 function stop(){clearInterval(timer);timer=null;$('play').textContent='播放'}
 function select(){stop();let r=D.w[$('case').value];$('frame').max=r.ticks;$('frame').value=r.ticks;
- $('reason').textContent='相同起点，原记录在 '+2*r.actual+' ms 后刷新。离线保持首拍电机输出，'+2*r.ticks+' ms 时几何 '+r.pair.join(' / ')+' 首次接触。原记录未出现这次接触。';draw()}
+ $('reason').textContent='相同起点，原记录在 '+2*r.actual+' ms 后刷新。离线保持首拍电机输出，'+2*r.ticks+' ms 时几何 '+r.pair.join(' / ')+' 首次接触。原控制间隔内未出现这次接触，超出记录的部分仅为离线推演。';draw()}
 function draw(){let r=D.w[$('case').value],i=+$('frame').value,x=r.frames[i],[c,w]=ctx('model',280),a=+$('yaw').value*Math.PI/180;
  let pts=r.frames.flatMap(x=>x.s),center=[0,1,2].map(k=>(Math.max(...pts.map(p=>p[k]))+Math.min(...pts.map(p=>p[k])))/2),s=Math.min(w-60,215)/(.09+Math.max(...pts.map(p=>2*Math.hypot(...p.map((v,j)=>v-center[j]))))),xy=p=>[w/2+s*((p[0]-center[0])*Math.cos(a)+(p[1]-center[1])*Math.sin(a)),141-s*(p[2]-center[2])];
  c.lineCap='round';for(let j of [0,1]){let p=xy(x.s[2*j]),q=xy(x.s[2*j+1]);c.beginPath();c.moveTo(...p);c.lineTo(...q);c.strokeStyle=j?'#ffae68cc':'#67d3bacc';c.lineWidth=s*2*r.radii[j];c.stroke();c.lineWidth=1;c.strokeStyle='#fff';c.stroke()}

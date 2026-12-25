@@ -148,7 +148,15 @@ if __name__ == "__main__":
             for j in range(0, 1003, 32):
                 for key in spec["primary"][:: 1 if j % 128 == 0 else -1]:
                     tag = f"{key}-{j:04d}"
-                    if key == "P0" and j < 64:
+                    # Preserve the original 64-case batch, including its eight vetoes.
+                    if (
+                        key == "P0"
+                        and j == 32
+                        and obj(lab / "P0-0000/scenario.json")["ids"] == list(range(64))
+                    ):
+                        continue
+                    if key == "P0" and not j and not (lab / tag).exists():
+                        run(key, list(range(64)), tag)
                         continue
                     if not (lab / tag).exists():
                         run(key, list(range(j, min(1003, j + 32))), tag)

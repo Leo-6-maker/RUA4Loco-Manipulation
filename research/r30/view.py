@@ -43,7 +43,6 @@ def main():
         w = obj(o / "examples" / f"{key}.json")
         data[key] = dict(
             **r,
-            radii=w["radii"],
             frames=[
                 dict(t=x["tick"], s=x["segments"], g=x["gap_mm"], u=x["outside"])
                 for x in w["trace"]
@@ -53,6 +52,7 @@ def main():
     curves = {k: v["predicted_clips"] for k, v in gate["switch_intervals"].items()}
     payload = dict(
         trials=trials,
+        tail=obj(o / "tail.json"),
         w=data,
         curves=curves,
         archive=gate["archives"],

@@ -124,6 +124,7 @@ def judge(a, m, work, idx, d, status, start, kp, kd, ind):
         tilt_max=chart["tilt"],
         slide_min=chart["pad_sum"],
         outside=",".join(chart["outside"]),
+        stream_peak=float(np.linalg.norm(v[:, 73:] - v[0, 73:], axis=1).max() * 1000),
         sensor_peak=float(np.linalg.norm(tip - v[0, 73:] * 1000, axis=1).max()),
     )
     if status == "B":

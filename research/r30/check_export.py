@@ -126,7 +126,7 @@ def check(folder):
         assert abs(expected - float(row["net_mm"])) < 1e-8
         r = struct.unpack_from("<3d", buf, 73 * 8)
         sweep = max(math.dist(r, t) for t in struct.iter_unpack("<584x3d", buf)) * 1000
-        assert abs(sweep - float(row["sensor_peak"])) < 1e-8
+        assert abs(sweep - float(row["stream_peak"])) < 1e-8
         verified += 1
     assert seen == {
         (k, i)
@@ -152,6 +152,28 @@ def check(folder):
         for r in struct.iter_unpack("<76d", raw(p + "input.bin")):
             if r[0] < ref["steps"]:
                 assert struct.unpack_from("<53d", base, int(r[0]) * 480) == r[3:56]
+    s = doc("A1/score.json")
+    assert s["task_writes"] == 0 and s["chain"]["late_apply"] == 0 and s["chain_ok"]
+    assert not s["qualified"] and s["steady"] is None and s["watch"]["ages"]["ac"] > 100000000
+    native = doc("tail.json")
+    base = raw("timing/R30/baseline.bin")
+    hand = raw("A1/runs/" + s["run"] + "/hand.map")
+    length, err, pending = struct.unpack_from("<QQQ", hand)
+    assert length == s["physical_rows"] and not err and not pending
+    frames = list(struct.iter_unpack("<224d", hand[1792 : 1792 * (length + 1)]))
+    h = next(i for i, r in enumerate(frames) if r[0] >= s["chain"]["change"])
+    assert h == native["row"]
+    for frame in frames[h:]:
+        for j, (kp, kd) in enumerate(
+            zip([40, 70, 70, 25, 25, 25], [3, 15, 15, 2, 2, 2], strict=True)
+        ):
+            latch = struct.unpack("<f", struct.pack("<f", frames[h][121 + j]))[0]
+            assert kp * (latch - frame[121 + j]) - kd * frame[139 + j] == frame[81 + j]
+    xyz = [r[57:] for r in struct.iter_unpack("<60d", base[native["hold_step"] * 480 :])]
+    assert len(xyz) == len(native["reached_mm"]) - 1
+    assert all(
+        abs(1000 * math.dist(xyz[0], v) - native["reached_mm"][i]) < 1e-8 for i, v in enumerate(xyz)
+    )
     if z:
         z.close()
     print(

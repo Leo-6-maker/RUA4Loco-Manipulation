@@ -63,8 +63,19 @@ void same_state(const double*x,const double*y,int n){
   }
 }
 // Every row has an absolute step, selection flag, actual q, dq and applied motor vector.
-void stall(const string& dir,int count){
+void stall(const string& dir,int count,bool late){
   auto d=mj_makeData(m),c=mj_makeData(m);
+  if(late){
+    // The asynchronous loader can finish after zero-time control callbacks.
+    ifstream pending(dir+"/input.bin",ios::binary);
+    double r[76];int i=0;
+    while(pending.read((char*)r,sizeof(r))){
+      assert(!r[0]&&!r[2]);
+      if(r[1]){mju_copy(d->ctrl,r+56,20);break;}
+      ++i;
+    }
+    assert(pending && i==62);
+  }
   mj_forward(m,d);
   ifstream f(dir+"/input.bin",ios::binary);
   ofstream base(dir+"/baseline.bin",ios::binary),log(dir+"/events.csv"),first(dir+"/first.bin",ios::binary);
@@ -124,7 +135,7 @@ void stall(const string& dir,int count){
 }
 #ifndef R30_LIB
 int main(int argc,char**argv){
-  assert(argc==5);
+  assert(argc==5||(argc==6&&string(argv[5])=="late"));
   char error[1024]={};
   m=mj_loadXML(argv[1],nullptr,error,sizeof(error));
   assert(m&&m->nq==27&&m->ngeom==73&&mj_version()==327&&m->nplugin==0);
@@ -133,7 +144,7 @@ int main(int argc,char**argv){
   while(pairs>>p.a>>p.b>>p.margin)forbidden.push_back(p);
   assert(forbidden.size()==403);
   rotate(forbidden.begin(),forbidden.end()-1,forbidden.end());
-  stall(argv[3],stoi(argv[4]));
+  stall(argv[3],stoi(argv[4]),argc==6);
   mj_deleteModel(m);
 }
 #endif
