@@ -112,8 +112,8 @@ def source():
     patch(
         "        w = msg.plan_target_trajectories",
         """        w = msg.plan_target_trajectories
-        if state==2:
-            # Save every policy arm position for independent interpolation against commands.
+        if state==2 and (n<=550 or n%10==0):
+            # Save early and periodic policy arm position for independent interpolation against commands.
             witness.append([len(policies),epoch,clock(),msg.init_observation.time,list(msg.time_trajectory),
                 [list(x.value[6:]) for x in msg.state_trajectory[:26]]])""",
     )
@@ -156,6 +156,12 @@ def source():
                         queued.clear()
                         deliver(msg)
             if n == 1015 + epoch * extra:""",
+    )
+    patch(
+        "                    active = policies[-1][5]",
+        """                    if not fresh_enough(row):
+                        record("lag",n,clock()-row[3],clock()-commands[-1][0],clock()-policies[-1][0],owner.observation.time-owner.ee_time)
+                    active = policies[-1][5]""",
     )
     compile(s, "ros29.py", "exec")
     return s
