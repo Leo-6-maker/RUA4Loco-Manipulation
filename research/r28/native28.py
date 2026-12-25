@@ -199,7 +199,12 @@ def observe(tag):
         raise RuntimeError("occupied")
     out.mkdir()
     reader = subprocess.Popen(
-        [sys.executable, str(Path(__file__).with_name("forecast.py")), str(out), str(O / tag)],
+        [
+            sys.executable,
+            str(Path(__file__).parents[1] / "r26/forecast.py"),
+            str(out),
+            str(O / tag),
+        ],
         env=dict(os.environ, OPENBLAS_NUM_THREADS="1", OMP_NUM_THREADS="1"),
     )
     try:
