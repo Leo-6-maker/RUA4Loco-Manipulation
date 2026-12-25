@@ -52,6 +52,98 @@ def main():
     def record(*v):
         events.append([clock(), *v])
 
+    op = env.get("OP")
+    extra = int(env.get("EXTEND", "0"))
+    request = node.create_publisher(String, "/go2_x5/ee/trajectory_json", 1) if op else None
+    paths = []
+    windows = []
+    evidence = []
+
+    def fresh_enough(row):
+        return (
+            owner.reference_enabled
+            and owner.observation
+            and row[86] > 0
+            and abs(owner.observation.time - owner.ee_time) < 0.03
+            and clock() - row[3] < 0.03
+            and clock() - commands[-1][0] < 0.03
+            and clock() - policies[-1][0] < 0.03
+        )
+
+    def offer(n, row):
+        from go2_x5_planning.ee_trajectory import TaskTrajectory
+
+        old = policies[-1][5] if not paths else paths[0][-1]
+        amount = (
+            {"H": 0, "C": 10, "D": 10, "S": 10, "A": 5, "B": 5}[op]
+            if n == 1000
+            else (-3 if op in ("D", "A") else 0)
+        )
+        xyz = row[77:80]
+        end = list(old)
+        end[2] += amount * 0.001
+        gap = math.dist(old[:3], xyz)
+        peak = max(gap, math.dist(end[:3], xyz))
+        reason = []
+        if len(evidence) != 800 or not all(evidence):
+            reason.append("B")
+        if (
+            not fresh_enough(row)
+            or not exclusive()
+            or not sent
+            or not row[86]
+            or min(row[18], row[19], row[84], row[85]) < 0
+        ):
+            reason.append("state")
+        if len(old) != 14 or owner.trajectory_started or not owner.target_has_base:
+            reason.append("owner")
+        if n == 1000 and (
+            not owner.has_goal() or len(set(v[4] for v in policies[first:] if v[5] == old)) < 2
+        ):
+            reason.append("static")
+        if n != 1000 and (
+            not windows
+            or math.dist(windows[-1][2][-1][:3], old[:3]) > 1e-6
+            or owner.has_goal()
+            or clock() - paths[0][0] < 3.6
+        ):
+            reason.append("unresolved")
+        if (
+            peak > 0.01
+            or math.dist(old[:3], owner.ee_state.position) > 0.01
+            or math.dist(end[:3], owner.ee_state.position) > 0.01
+        ):
+            reason.append("geometry")
+        record("admission", n, gap, peak, reason)
+        if reason:
+            return
+
+        def wp(v, t):
+            return dict(time=t, position=v[:3], quaternion_xyzw=v[3:7])
+
+        pts = []
+        for i in range(51):
+            u = i / 50
+            v = list(old[:7])
+            v[2] += amount * 0.001 * u**3 * (10 - 15 * u + 6 * u * u)
+            pts.append(wp(v, i * 0.05))
+        doc = dict(
+            version=1,
+            ee=dict(frame="world", waypoints=pts),
+            base=dict(frame="world", waypoints=[wp(old[7:], 0.0), wp(old[7:], 2.5)]),
+        )
+        data = json.dumps(doc, allow_nan=False)
+        bound = TaskTrajectory.from_json(data).bind(
+            owner.ee_state, owner.base_state(), owner.observation.time
+        )
+        for sample in [0.0, 0.1, 2.5]:
+            times, ee, base = bound.window(owner.observation.time + sample, 2.0, 0.05)
+            assert base and max(math.dist(x.position, xyz) for x in ee) <= 0.010000001
+        assert not requests and exclusive() and fresh_enough(row)
+        paths.append([clock(), n, amount, old, doc, end])
+        request.publish(String(data=data))
+        record("offer", n, amount, old, end, owner.observation.time)
+
     def control(msg):
         p = msg.points[0]
         now = clock()
@@ -67,7 +159,13 @@ def main():
 
     def policy(msg):
         w = msg.plan_target_trajectories
-        assert len(w.time_trajectory) == 1
+        if len(w.time_trajectory) != 1:
+            assert op and paths and epoch == 1
+            if not windows or w.time_trajectory[0] != windows[-1][1][0]:
+                windows.append(
+                    [clock(), list(w.time_trajectory), [list(v.value) for v in w.state_trajectory]]
+                )
+            assert len(w.state_trajectory[-1].value) == 14
         policies.append(
             [
                 clock(),
@@ -95,7 +193,8 @@ def main():
             and node.count_subscribers(prefix + "/arm") == 1
             and node.count_subscribers(prefix + "/base") == 0
             and node.count_publishers("/go2_x5/ee/marker_target") == 0
-            and node.count_publishers("/go2_x5/ee/trajectory_json") == 0
+            and node.count_publishers("/go2_x5/ee/trajectory_json") == int(bool(op))
+            and (not request or request.get_subscription_count() == 1)
             and node.count_publishers("/go2_x5/ee/goal") == int(study == 7)
             and node.count_publishers("/go2_x5/base/goal") == int(study == 14)
             and (not goal or goal.get_subscription_count() == 1)
@@ -268,7 +367,20 @@ def main():
                         sent = True
                         goal.publish(m)
                         record("submit", epoch, n, q, ee, xyz, owner.observation.time)
-            if n == 1015:
+            if op and epoch and state == 2:
+                if 200 <= n < 1000:
+                    active = policies[-1][5]
+                    evidence.append(
+                        bool(
+                            sent
+                            and fresh_enough(row)
+                            and len(active) == 14
+                            and math.dist(xyz, active[:3]) <= 0.01
+                        )
+                    )
+                if n == 1000 or (n == 1760 and paths and extra > 760):
+                    offer(n, row)
+            if n == 1015 + epoch * extra:
                 record(
                     "retire",
                     epoch,
@@ -276,7 +388,7 @@ def main():
                     owner.has_goal(),
                     owner.target_has_base,
                 )
-            if n == 1458:
+            if n == 1458 + epoch * extra:
                 assert (
                     not owner.reference_enabled
                     and not owner.has_goal()
@@ -284,7 +396,7 @@ def main():
                 )
             spin()
         assert plant.wait(timeout=4) == 0 and not requests and exclusive()
-        assert expected == 1500 * int(env["ROUNDS"])
+        assert expected == 1500 * int(env["ROUNDS"]) + extra
         record("complete", len(samples), len(commands), len(policies))
     finally:
         if plant and plant.poll() is None:
@@ -297,6 +409,9 @@ def main():
             record("exit", p.wait(timeout=5))
         for key, value in [
             ("events", events),
+            ("paths", paths),
+            ("windows", windows),
+            ("evidence", evidence),
             ("commands", commands),
             ("policies", policies),
             ("requests", requests),

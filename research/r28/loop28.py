@@ -12,7 +12,7 @@ from port27 import MPC, PROGRAM, TASK, URDF, WS, island, legacy, own, ownership,
 from r7_common import BENCH
 
 o = Path(os.environ["O"])
-root = o / "loop"
+root = o / os.getenv("RIG28", "loop")
 src = Path(__file__).parent
 
 
@@ -66,6 +66,19 @@ double now(){return std::chrono::duration<double>(Timer::now().time_since_epoch(
         .replace("  if(pipeline){pipeline->drain();pipeline.reset();}", "")
         .replace("  finish_solver(api);", "")
     )
+    if root.name == "line":
+        s = s.replace("begin+span*rounds", "begin+span*rounds+extra").replace(
+            "const int cycles=",
+            'const int extra=std::stoi(std::getenv("EXTEND")); const int cycles=',
+        )
+        s = s.replace(
+            "std::max(0,(drive-begin)/span)", "std::min(1,std::max(0,(drive-begin)/span))"
+        )
+        s = s.replace("if(n==1002)", "if(n==1002+epoch*extra)").replace(
+            "if(mode==3&&n>=1458", "if(mode==3&&!epoch&&n>=1458"
+        )
+        s = s.replace("if(mode==2){\n    check(now()", "if(mode==2){\n    check(now()")
+        assert "1002+epoch" in s
     (root / "plant.cpp").write_text(s)
     subprocess.run(
         [sys.executable, root / "build.py", os.environ["W"], root / "build", "plant", "link"],
@@ -98,6 +111,10 @@ def run(name):
         PH=phase,
         SHIFT=shift,
     )
+    if root.name == "line":
+        op = name.split("_")[5]
+        assert op in ["H", "C", "D", "S", "A", "B"] and rounds == "2"
+        params.update(OP=op, EXTEND="760" if op in ("H", "C") else "1520")
     clean = dict(processes=[], released_after_check=3)
     assert ownership() == clean
     write(
