@@ -150,6 +150,31 @@ def scan(root):
         == 185
     )
     assert len(table("Replay.csv")) == 1 * len(ledger) + len(json.loads(get("ros.json")))
+    replay = {r["file"]: r for r in table("Replay.csv")}
+    assert len(replay) == len(ledger) + 10
+    for r in json.loads(get("ros.json")):
+        d = "transfer/" + r["id"] + "/"
+        a = doubles(d + "states.bin", 134)
+        marks = table(d + "markers.csv")
+        k = [int(x["step"]) for x in marks if x["event"] == "reset_OCS2"][-1] + 2500
+        assert k == r["origin"] and len(a) == int(replay[d + "states.bin"]["steps"]) * 134
+        paths = json.loads(get(d + "paths.json"))
+        assert len(paths) == len(r["paths"])
+        independently = []
+        for key, end, mm in [("first", 1800, 5), ("handoff", 1900, 5), ("second", 3700, 2)]:
+            target = a[134 * k + 91 : 134 * k + 94]
+            target[2] += mm * 0.001
+            value = 1000 * max(
+                math.dist(target, a[i * 134 + 91 : i * 134 + 94])
+                for i in range(k + end - 500, k + end + 1)
+            )
+            assert abs(value - r[key]) < 1e-9
+            independently.append(value)
+        assert r["clean"] == (len(paths) == 2 and max(independently) <= 0.5)
+    for r in ledger:
+        path = r["study"] + "/" + r["id"] + "/states.bin"
+        assert path in replay and (r["known"] == "False" or replay[path]["steps"] == r["steps"])
+    assert sum(int(row["steps"]) for row in replay.values()) == 2427160
     if zipped:
         for p in [
             "Ledger.csv",

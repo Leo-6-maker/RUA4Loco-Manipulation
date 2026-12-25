@@ -132,6 +132,7 @@ def main(out):
         }
         for j in range(1, 6):
             clocks["gap" + str(j)] = [j, *grid]
+            clocks["all" + str(j)] = [j, *grid]
         for label, sequence in clocks.items():
             c = copy.copy(d)
             when = 0
@@ -146,7 +147,8 @@ def main(out):
                 time.sleep(0.088)
             for k in range(101):
                 # Replay same leg and gripper stream to isolate arm cadence.
-                c.ctrl[:] = v[k, 53:73] if len(v) else a[h, 59:79]
+                ix = 0 if label.startswith("all") and k < sequence[0] else k
+                c.ctrl[:] = v[ix, 53:73] if len(v) else a[h, 59:79]
                 sample = time.monotonic_ns()
                 if when == k:
                     u = kp * (fixed - c.sensordata[12:18]) - kd * c.sensordata[30:36]
@@ -154,6 +156,9 @@ def main(out):
                     while when == k:
                         when += int(next(seq))
                     write = time.monotonic_ns()
+                if name == "P0-15" and label.startswith("all") and k == sequence[0]:
+                    table = np.loadtxt(p30 / "intervals/P0.csv", delimiter=",", skiprows=1)
+                    assert u[1] == table[(table[:, 0] == 15) & (table[:, 2] == k), 5][0]
                 largest = max(largest, max(abs(u / limits)))
                 c.ctrl[12:18] = u
                 zs.append(c.qpos.copy())
