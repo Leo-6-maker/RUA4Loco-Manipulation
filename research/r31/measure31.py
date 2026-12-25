@@ -287,8 +287,8 @@ def readall(study):
     root = o / study
     design = (
         obj(y / "matrix.json")[study]
-        if study not in ("dev", "tune")
-        else obj(root.with_suffix(".json"))
+        if study not in ("dev", "tune", "extension")
+        else obj(y / "extension.json" if study == "extension" else root.with_suffix(".json"))
     )
     logs = {e["case"]: e for e in lines(root / "islands.jsonl")}
     assert len(logs) == len(design)
