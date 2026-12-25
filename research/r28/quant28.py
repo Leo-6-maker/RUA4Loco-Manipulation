@@ -35,13 +35,14 @@ def error(y):
     )
 
 
-def follow(a, k, g, dz):
-    # t=0 at the first actually applied command. Exact 50 ms waypoint interpolation.
+def follow(a, k, g, dz, vector=None):
+    # Replica t=0 is application. For ROS use physical request step, then batch sensitivity to solver latency. Exact 50 ms waypoint interpolation.
     h = np.arange(1751)
     p = a[k + h, 91:94] * 1000
     u = np.linspace(0, 1, 51)
     ref = np.tile(g, (len(h), 1))
-    ref[:, 2] += dz * np.interp(h, u * 1250, u**3 * (10 - 15 * u + 6 * u * u))
+    v = np.array([0.0, 0.0, dz]) if vector is None else vector
+    ref += np.outer(np.interp(h, u * 1250, u**3 * (10 - 15 * u + 6 * u * u)), v)
     err = error(p - ref)
     return dict(
         step=k,
@@ -84,7 +85,7 @@ def audit(d, m, save=False):
     tip = a[:, 91:94] * 1e3
     mode = d.parent.name
     name = d.name
-    if mode == "loop":
+    if mode in ("loop", "line"):
         events = obj(d / "events.json")
         assert events[-3][1] == "complete" and obj(d / "requests.json") == []
         policies = obj(d / "policies.json")
@@ -247,6 +248,59 @@ def audit(d, m, save=False):
                     )
                 )
                 g = points[-1, 1:4] * 1e3
+    if mode == "line":
+        paths = obj(d / "paths.json")
+        windows = obj(d / "windows.json")
+        second = result["epochs"][1]
+        origin = second["origin"]
+        entry = second["entry"]
+        act = a[entry : second["hold"]]
+        initial = entry + 2500
+        result["admissions"] = [v[2:] for v in events if v[1] == "admission"]
+        result["retire"] = [v[2:] for v in events if v[1] == "retire"]
+        result["clear_65ms"] = all(not any(v[1:]) for v in result["retire"])
+        result["first_gap"] = norm(tip[initial] - origin)
+        result["end_gap"] = error(tip[second["hold"] - 500 : second["hold"]] - origin)
+        result["closest"] = min(norm(tip[initial : second["hold"]] - origin))
+        result["net"] = tip[second["hold"] - 1] - tip[initial]
+        result["last_target"] = second["target"]
+        for j, (stamp, n, dz, start_pose, doc, final) in enumerate(paths):
+            assert n == 1000 + 760 * j and all(obj(d / "evidence.json"))
+            assert second["installed"]["max"] <= 10
+            i = entry + n * 5 // 2
+            last = paths[j + 1][0] if j + 1 < len(paths) else 1e10
+            use = [v for v in windows if stamp <= v[0] < last]
+            assert use
+            poses = np.array([pt["position"] for pt in doc["ee"]["waypoints"]]) * 1000
+            g = np.array(start_pose[:3]) * 1000
+            eq(g, result["last_target"])
+            np.testing.assert_allclose(poses[0], g, atol=1e-8, rtol=0)
+            vec = np.array(final[:3]) * 1e3 - g
+            assert norm(vec) <= 10.000001 and max(norm(poses - tip[i])) <= 10.000001
+            np.testing.assert_allclose(use[-1][2][-1], final, atol=1e-6, rtol=0)
+            response = int(tick[np.searchsorted(tick[:, 4], use[0][0]), 2])
+            observed = entry + response * 5 // 2
+            assert observed >= i and observed + 1750 < second["hold"]
+            matrix = np.vstack([t[2] for t in use])
+            assert matrix.shape[1] == 14 and np.all(np.isfinite(matrix))
+            result["moves"].append(
+                dict(
+                    **follow(a, i, g, dz, vec),
+                    vector=vec,
+                    old=g,
+                    endpoint=g + vec,
+                    window_count=len(use),
+                    points=len(matrix),
+                    delay_ms=(use[0][0] - stamp) * 1e3,
+                    solver_step=observed,
+                    solver_aligned=follow(a, observed, g, dz, vec),
+                    first_jump=norm(matrix[1, :3] - matrix[0, :3]) * 1e3,
+                    max_window=max(norm(poses - tip[i])),
+                    received_max=max(norm(matrix[:, :3] * 1000 - tip[i])),
+                    end_gap=error(tip[i + 1250 : i + 1751] - origin),
+                )
+            )
+            result["last_target"] = np.array(final[:3]) * 1e3
     if save:
         replay(m, a)
         (o / "verified" / f"{mode}-{name}.json").write_text(encode(result))
