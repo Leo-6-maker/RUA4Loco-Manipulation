@@ -200,10 +200,11 @@ def native(o, m, out):
     for end in range(2, len(ts) + 1):
         flags = facts(ts[:end], pos[:end, 2:5], a[:end], float(52 * np.exp(-ts[end - 1] / 0.22)))
         if flags:
-            flags.update(fixed=ts[end - 1] >= 1.0)
-            for key in ("fixed", "quiet", "predicted", "measured"):
+            flags.update(fixed=ts[end - 1] >= 1.0, fixed120=ts[end - 1] >= 1.20)
+            for key in ("fixed", "quiet", "predicted", "measured", "fixed120"):
                 if key not in cand and flags[key]:
                     cand[key] = dict(wait=ts[end - 1], remaining=pos[end - 1, 11], evidence=flags)
+    cand["ack"] = dict(wait=ts[0], remaining=pos[0, 11])
     data["shadows"] = cand
     prev = np.arange(np.searchsorted(h[:, 0], ack - 0.2), s["last"])
     np.savetxt(
@@ -248,7 +249,12 @@ def replica(d, m, out):
     result = metrics(d.name, m, t, t, q, curve, eq, details, out)
     # First observable ACK sample is ten ms after the local mode application.
     shadow = {}
-    for e in trace:
+    sensor = a[i:, 91:94] * 1000
+    oracle = next(
+        k for k in range(len(sensor) - 150) if np.max(norm(sensor[k:] - sensor[k])) <= 0.5
+    )
+    result.update(oracle_sensor_s=oracle * 0.002, sensor_tail_s=(len(sensor) - 1) * 0.002)
+    for e in [*trace, dict(event="candidate", which="fixed120", k=120)]:
         if e["event"] not in ("ack_sample", "candidate"):
             continue
         key = e.get("which", "ack")
@@ -258,7 +264,8 @@ def replica(d, m, out):
             wait=e["k"] * 0.01,
             remaining=worst,
             early=bool(worst > 0.5),
-            margin=e["k"] * 0.01 - result["ready_s"],
+            margin=e["k"] * 0.01 - result["oracle_sensor_s"],
+            short_remaining=max(norm((a[j : i + 801, 91:94] - a[j, 91:94]) * 1000)),
         )
     result["shadows"] = shadow
     return result
@@ -269,7 +276,7 @@ def main(o):
     out = o / "sweeps"
     out.mkdir(exist_ok=True)
     data = [native(o, m, out)]
-    for name in "NPDFGK":
+    for name in "NPDFGKXYZ":
         data.append(replica(o / "lab" / (name + "A"), m, out))
     (o / "sweeps.json").write_text(encode(data))
     for x in data:
