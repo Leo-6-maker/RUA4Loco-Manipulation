@@ -1,12 +1,13 @@
 """Independent, serialized simulation islands. No ROS, no physical interface."""
 
-import os
-import sys
-import subprocess
 import hashlib
+import os
 import shutil
+import subprocess
+import sys
 from pathlib import Path
-from matrix28 import spec, invoke
+
+from matrix28 import invoke, spec
 from paired import obj
 
 here = Path(__file__).parent
