@@ -62,7 +62,7 @@ def limited(d, script, slot, program, params):
 island = bench.island
 
 
-def run():
+def run(mode):
     verify()
     bench.root = o / "transfer"
     bench.source = source
@@ -76,7 +76,16 @@ def run():
 
     bench.write = write
     bench.island = limited
-    for name, ph, shift in [("ros1", 1, -28), ("ros2", 2, 20)]:
+    jobs = {
+        "transfer": [("ros1", 1, -28), ("ros2", 2, 20)],
+        "cal": [("cal1", 1, -28), ("cal2", 2, 20)],
+    }
+    if mode == "cal":
+        bench.source = lambda: source().replace(
+            "bias=(0,0,0) if n==1000 else (.31,.06,0)",
+            "bias=(.8,-.04,.26) if n==1000 else (.58,-.1,.10)",
+        )
+    for name, ph, shift in jobs[mode]:
         try:
             bench.run(name, "A", ph, shift)
         except (subprocess.CalledProcessError, subprocess.TimeoutExpired):
@@ -86,4 +95,6 @@ def run():
 
 
 if __name__ == "__main__":
-    run()
+    import sys
+
+    run(sys.argv[1] if len(sys.argv) > 1 else "transfer")
