@@ -26,7 +26,15 @@ controller fixed when comparing these mechanisms. Preserve the original safety r
 | P6 · Matched benchmark and ablations | Later | Predeclare paired seeds, perturbations, holdout layouts, cost, failures and single-factor ablations |
 | Optional · Cross-policy evaluation | Independent | GR00T, SLA, other VLA and WAM providers can propose references through the same checks. No required model packages or training |
 
-## Active assignment · R26
+## Active assignment · R27
+
+[Local Codex SOP](docs/plans/SYS0_R27_WORK_ORDER.md) · [Metrics and comparisons](docs/protocols/SYS0_R27_METRICS.md) · [Offline geometry check](docs/plans/score_r27_pair.py)
+
+Investigate native in-session skill transfer, multi-step accuracy across planning delays, and feedback-driven tool use. Preserve an independent physical benchmark while native integration is pending. Compare a +5 mm then −3 mm sequence with a matched no-successor control. Separate authorization, actual application, geometry and task reporting.
+
+No engineering quotas are assigned. Research targets do not grant actuation authority. Keep the frozen controllers, runtime safeguards and simulator-only scope. The application remains on the local R26 lineage.
+
+## Historical assignment · R26
 
 [Research brief](docs/plans/SYS0_R26_WORK_ORDER.md) · [R25 review and reproducible historical check](docs/research/SYS0_R26_R25_REVIEW.md)
 
