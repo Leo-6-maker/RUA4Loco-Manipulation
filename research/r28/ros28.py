@@ -14,6 +14,21 @@ from r8_life import isolated
 from r12_stream import NODE, checked
 
 
+def steer(old, measured, target, sensed):
+    """Return one bounded waypoint. The old reference is never replaced by the measurement."""
+    desired = [(x - y) * k for x, y, k in zip(target, measured, (1.0, 1.0, 1.0), strict=True)]
+    direction = [x / max(1e-9, math.hypot(*desired)) for x in desired]
+    # Prefer forward progress but reserve 0.35 mm margin on both measured poses.
+    # Project the nominal next endpoint into the intersection of the three balls.
+    v = [a + 0.00995 * d for a, d in zip(old, direction, strict=True)]
+    for _ in range(8):
+        for origin, radius in [(measured, 0.00965), (sensed, 0.00965), (old, 0.00998)]:
+            delta = [x - y for x, y in zip(v, origin, strict=True)]
+            scale = min(1.0, radius / max(1e-9, math.hypot(*delta)))
+            v = [x + scale * y for x, y in zip(origin, delta, strict=True)]
+    return v
+
+
 def main():
     isolated()
     import rclpy as ros
@@ -73,15 +88,30 @@ def main():
     def offer(n, row):
         from go2_x5_planning.ee_trajectory import TaskTrajectory
 
-        old = policies[-1][5] if not paths else paths[0][-1]
+        old = policies[-1][5] if not paths else paths[-1][-1]
         amount = (
-            {"H": 0, "C": 10, "D": 10, "S": 10, "A": 5, "B": 5}[op]
+            {"H": 0, "C": 10, "D": 10, "S": 10, "A": 5, "B": 5, "R": 10, "Z": 10, "Q": 10}[op]
             if n == 1000
             else (-3 if op in ("D", "A") else 0)
         )
         xyz = row[77:80]
         end = list(old)
         end[2] += amount * 0.001
+        if op in ("R", "Z", "Q") and n > 1000:
+            # Fixed world goal, no edits to any previous waypoint. Compare a single stroke
+            # followed by waiting, vertical-only steps, and feedback in xyz.
+            target = policies[0][5][:3]
+            if op == "Q" or math.dist(xyz, target) <= 0.008:
+                record("wait", n, math.dist(xyz, target))
+                return
+            if op == "Z":
+                end[2] += min(0.01, max(0, target[2] - old[2]))
+            else:
+                end[:3] = steer(old[:3], xyz, target, owner.ee_state.position)
+            amount = (end[2] - old[2]) * 1000
+            if math.dist(old[:3], end[:3]) < 0.0004:
+                record("blocked", n)
+                return
         gap = math.dist(old[:3], xyz)
         peak = max(gap, math.dist(end[:3], xyz))
         reason = []
@@ -101,11 +131,29 @@ def main():
             not owner.has_goal() or len(set(v[4] for v in policies[first:] if v[5] == old)) < 2
         ):
             reason.append("static")
+        if paths:
+            _, prev_n, _, prev, _, goal_pose = paths[-1]
+            tail = samples[-761:-60]
+            assert len(tail) == 701 and tail[0][2] == prev_n
+            err = []
+            for point in tail:
+                u = min(1.0, (point[2] - prev_n) / 500)
+                f = u**3 * (10 - 15 * u + 6 * u * u)
+                truth = [a + (b - a) * f for a, b in zip(prev[:3], goal_pose[:3], strict=True)]
+                err.append(math.dist(point[6:9], truth))
+            if max(err) > 0.02 or sum(t * t for t in err) > len(err) * 0.01**2:
+                reason.append("previous tracking")
+            if (
+                not windows
+                or windows[-1][0] < paths[-1][0]
+                or not all(abs(a - b) < 1e-6 for a, b in zip(windows[-1][2][-1], old, strict=True))
+            ):
+                reason.append("previous policy")
         if n != 1000 and (
             not windows
             or math.dist(windows[-1][2][-1][:3], old[:3]) > 1e-6
             or owner.has_goal()
-            or clock() - paths[0][0] < 3.6
+            or clock() - paths[-1][0] < 3.6
         ):
             reason.append("unresolved")
         if (
@@ -125,7 +173,8 @@ def main():
         for i in range(51):
             u = i / 50
             v = list(old[:7])
-            v[2] += amount * 0.001 * u**3 * (10 - 15 * u + 6 * u * u)
+            for j in range(3):
+                v[j] += (end[j] - old[j]) * u**3 * (10 - 15 * u + 6 * u * u)
             pts.append(wp(v, i * 0.05))
         doc = dict(
             version=1,
@@ -378,7 +427,7 @@ def main():
                             and math.dist(xyz, active[:3]) <= 0.01
                         )
                     )
-                if n == 1000 or (n == 1760 and paths and extra > 760):
+                if n == 1000 or (paths and n == 1000 + 760 * len(paths) and n < 1000 + extra):
                     offer(n, row)
             if n == 1015 + epoch * extra:
                 record(

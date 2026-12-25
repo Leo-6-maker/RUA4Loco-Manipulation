@@ -113,8 +113,10 @@ def run(name):
     )
     if root.name == "line":
         op = name.split("_")[5]
-        assert op in ["H", "C", "D", "S", "A", "B"] and rounds == "2"
-        params.update(OP=op, EXTEND="760" if op in ("H", "C") else "1520")
+        assert op in ["H", "C", "D", "S", "A", "B", "R", "Z", "Q"] and rounds == "2"
+        params.update(
+            OP=op, EXTEND="6080" if op in ("R", "Z", "Q") else "760" if op in ("H", "C") else "1520"
+        )
     clean = dict(processes=[], released_after_check=3)
     assert ownership() == clean
     write(
