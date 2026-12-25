@@ -90,5 +90,12 @@ if __name__ == "__main__":
     jobs.update({"V" + k: v for k, v in list(jobs.items())})
     jobs.update({"V2" + k: (k, 2, 20) for k in "RYD"})
     jobs.update({"Vcheck": ("Y", 2, 20, "point")})
+    jobs.update(
+        {
+            "Vpost": ("Y", 1, -28, "release"),
+            "Vpost2": ("Y", 2, 20, "release"),
+            "Vpoint2": ("Y", 1, -28, "point"),
+        }
+    )
     for key in sys.argv[1:]:
         run(key, *jobs[key])

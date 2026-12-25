@@ -170,3 +170,16 @@ def test_pose(api):
         assert contract.status([a] * 501, 0.002, False) is ok
     assert contract.status([a] * 501, 0.002, True)
     assert abs(m.rotation(t[3:], m.toward(t[3:], a[3:], 0.026)) - 1.48969) < 1e-4
+
+
+def test_release_cannot_borrow_history(api):
+    _, m = api
+    t = T[:7]
+    agent = m.ScriptAgent(m.Contract("return", t, "release"), "s", 1)
+    for count in [None, 1, 200]:
+        assert agent.observe([t] * 201, 0.005, 3.0, True, count)["success"] is None
+    rec = agent.observe([t] * 201, 0.005, 4.0, True, 201)
+    assert rec["success"] and rec["next_skill"] is None
+    assert agent.decide(rec, 4.01, "retry", 1, True) == "refuse"
+    rec = agent.observe([t] * 200 + [(0.011, *t[1:])], 0.005, 5.0, True, 201)
+    assert rec["success"] is False

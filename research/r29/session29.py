@@ -73,9 +73,15 @@ class ScriptAgent:
         self.history = []
         self.armed = True
 
-    def observe(self, ticks, dt, now, holding=False):
+    def observe(self, ticks, dt, now, holding=False, post_samples=None):
         if holding:
             self.armed = False
+        if self.spec.kind == "release" and holding:
+            # Holding is a mode, not a timestamp. Count samples from the actual switch.
+            if type(post_samples) is not int or post_samples <= 0:
+                ticks = []
+            else:
+                ticks = ticks[-post_samples:]
         ok = self.spec.status(ticks, dt, holding)
         result = dict(
             contract=asdict(self.spec),

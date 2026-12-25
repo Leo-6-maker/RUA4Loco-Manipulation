@@ -17,7 +17,7 @@
                 agent=ScriptAgent(Contract('return',tuple(policies[0][5]),env["CONTRACT"]),env["RUN"],epoch)
                 record("contract",agent.spec.kind,agent.spec.anchor)
             if agent and n in (6280,6318,6320,7019,7082,7282):
-                receipt=agent.observe(history[-201:],.005,row[3],state==3)
+                receipt=agent.observe(history[-201:],.005,row[3],state==3,post_samples=n-(1002+extra)+1 if state==3 else None)
                 record("receipt",n,receipt)
                 if n==6280:
                     agent.cancel("withdraw")
