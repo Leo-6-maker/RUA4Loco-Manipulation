@@ -99,3 +99,46 @@ def test_repeated_observation_no_effect():
     assert not s.update(replace(x, tick=2, producer_ns=108, peak_m=float("nan")))
     assert s.call("verify", key=a["key"]) == {"status": "unknown"}
     assert not sent
+
+
+def test_provider_text_is_never_evidence():
+    from rua.harness.tool_agent import ToolAgent
+
+    s, sent, _, _ = new()
+    agent = ToolAgent(
+        lambda **_: {"choices": [{"message": dict(role="assistant", content="done")}]},
+        "demo",
+        ["one"],
+    )
+    assert agent.run(s.call)["status"] == "unconfirmed"
+    with pytest.raises(RuntimeError):
+        agent.turn(s.call)
+    assert not sent
+
+
+def test_provider_turn_limit_and_unresolved_writer():
+    from rua.harness.tool_agent import ToolAgent
+
+    s, _, _, a = new()
+
+    def offline(*args):
+        raise TimeoutError()
+
+    s.write = offline
+    with pytest.raises(TimeoutError):
+        s.call("submit_skill", **a)
+    assert s.call("submit_skill", **a)["duplicate"]
+    assert s.call("submit_skill", **dict(a, key="b"))["status"] == "pending"
+    assert ToolAgent(None, "demo", ["a"]).run(s.call, max_turns=0)["status"] == "unconfirmed"
+
+
+def test_wrong_shape_and_multiple_calls():
+    s, sent, _, _ = new()
+    for calls in [[{}, {}], [{"function": dict(name="submit_skill", arguments="[]")}]]:
+        with pytest.raises(ValueError):
+            model_step(
+                lambda calls=calls, **_: {"choices": [{"message": dict(tool_calls=calls)}]},
+                [],
+                s.call,
+            )
+    assert not sent
