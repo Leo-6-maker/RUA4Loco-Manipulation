@@ -122,6 +122,7 @@ void stall(const string& dir,int count){
   cout<<dir<<" "<<step<<" steps "<<branches<<" branches "<<shortest<<endl;
   mj_deleteData(d);mj_deleteData(c);
 }
+#ifndef R30_LIB
 int main(int argc,char**argv){
   assert(argc==5);
   char error[1024]={};
@@ -135,3 +136,4 @@ int main(int argc,char**argv){
   stall(argv[3],stoi(argv[4]));
   mj_deleteModel(m);
 }
+#endif

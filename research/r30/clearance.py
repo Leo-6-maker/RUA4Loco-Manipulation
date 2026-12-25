@@ -221,6 +221,28 @@ def certify(m, i, j, margin):
     return dict(i=i, j=j, margin=margin, lower=min(r["lower"] for r in leaves), leaves=leaves)
 
 
+def missing(pairs, terms):
+    absent = [name for name, v in terms.items() if v is not True]
+    if len({(r["i"], r["j"]) for r in pairs}) != 403 or not all(
+        np.isfinite(r["lower"]) and r["lower"] > 0 for r in pairs
+    ):
+        absent.append("strict_clearance")
+    return absent
+
+
+def segment_gap(p, a, q, b):
+    """Segments p+s*a, q+t*b for -1<=s,t<=1, endpoints and interior."""
+    delta = p - q
+    candidates = []
+    for r in [-1, 1]:
+        candidates.append((r, np.clip((delta + r * a) @ b / (b @ b), -1, 1)))
+        candidates.append((np.clip((r * b - delta) @ a / (a @ a), -1, 1), r))
+    s, t = np.linalg.lstsq(np.column_stack([a, -b]), -delta, rcond=None)[0]
+    if max(abs(s), abs(t)) <= 1:
+        candidates.append((s, t))
+    return min(float(np.linalg.norm(delta + s * a - t * b)) for s, t in candidates)
+
+
 def main():
     from forecast import scene
 
