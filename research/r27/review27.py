@@ -23,6 +23,7 @@ def generate(o):
         "wait": [],
         "cases": results["cases"],
         "profiles": {},
+        "after": obj(o / "groups.json")["after"],
     }
     for k, x in scores.items():
         p = x["paths"]
@@ -30,6 +31,9 @@ def generate(o):
         if k.startswith("K"):
             data["chains"][k] = {"peak": [q.get("peak") for q in p], "closure": x["closure"]}
         if k.removesuffix("S") not in pairs and k not in (
+            "M_shorte",
+            "Sleep_direct",
+            "Sleep_xr",
             "K10c",
             "K10f",
             "D_change",
