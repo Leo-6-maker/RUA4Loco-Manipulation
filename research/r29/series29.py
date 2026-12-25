@@ -97,5 +97,12 @@ if __name__ == "__main__":
             "Vpoint2": ("Y", 1, -28, "point"),
         }
     )
+    jobs.update(
+        {
+            f"V{letter}{k}": (k, p, shift)
+            for letter, p, shift in [("a", 3, -24), ("b", 0, 8)]
+            for k in "RY"
+        }
+    )
     for key in sys.argv[1:]:
         run(key, *jobs[key])

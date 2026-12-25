@@ -1,0 +1,3 @@
+## Independent replication
+
+After R29 first series B, retain all cases. No replacement, rerating or threshold change. Compare barrier version 2 on two additional fresh phases a (phase 3, shift −24, R then Y) and b (phase 0, shift 8, Y then R). Pair only under original tolerances and both clean exits. Include exploratory phase 2 at shift 20 separately. Report one-second 501-sample original-world peak, orientation and pads. Exclude no technical attempts from the ledger. Agent post-HOLD bug discovered on Crelease. Replicate corrected release contract at (1,−28) and (2,20). Repeat position contract once more at (1,−28) with identical reverse offer at 6320. Compare measured response with release-contract wait at the same opportunity, not with a desired displacement.
