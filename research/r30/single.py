@@ -105,7 +105,7 @@ def ready(tag):
     )
     assert json.loads(pack(build_identity())) == obj(E / "inputs/native_build.json")
     assert all(sha(O / "observer" / k) == v for k, v in obj(O / "observer/pin.json").items())
-    assert "guards OK" in (O / "dry0" / "island.log").read_text()
+    assert "guards OK" in (O / "dry1" / "island.log").read_text()
     preflight = O / "leases" / "dry"
     assert not obj(preflight / "close.json")["fault"]
     m = lines(preflight / "meter.jsonl")
