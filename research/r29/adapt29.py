@@ -28,6 +28,10 @@ def source():
     patch(
         "    paths = []",
         """    op=env["OP"]
+    import gc
+    gc.collect()
+    gc.disable()
+    queued=[]
     agent=None
     history=[]
     witness=[]
@@ -47,7 +51,13 @@ def source():
             if state!=2:
                 record("retired-window",epoch,n)
                 return
-            assert not single and paths and not requests and exclusive() and fresh_enough(row)
+            assert not single and paths and not requests and exclusive()
+            if not fresh_enough(row):
+                record("not_fresh",n,clock()-row[3],clock()-commands[-1][0],clock()-policies[-1][0],owner.observation.time-owner.ee_time,row[86])
+                assert not queued
+                queued.append((clock(),epoch,len(paths),msg))
+                return
+            assert abs(owner.observation.time-msg.time_trajectory[0])<.03
             # Bound the actual window about its authorized, fixed measurement.
             anchor=history[paths[-1][1]+100][:3] if False else release_anchor[-1]
             assert all(len(v.value)==14 and math.dist(v.value[:3],anchor)<=.010001 and
@@ -132,6 +142,20 @@ def source():
     patch(
         '            Path(key + ".json").write_text(json.dumps(value, allow_nan=False))',
         '            Path(key+".json").write_text(json.dumps(value,allow_nan=False,separators=(",",":")))',
+    )
+    patch(
+        "            if n == 1015 + epoch * extra:",
+        """            if queued:
+                queued_at,lease,index,msg=queued[0]
+                if state!=2 or epoch!=lease:
+                    record("cancel_queued",n)
+                    queued.clear()
+                else:
+                    assert clock()-queued_at<.020 and index==len(paths)
+                    if fresh_enough(row):
+                        queued.clear()
+                        deliver(msg)
+            if n == 1015 + epoch * extra:""",
     )
     compile(s, "ros29.py", "exec")
     return s
