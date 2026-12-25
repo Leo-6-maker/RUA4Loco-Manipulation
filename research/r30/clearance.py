@@ -132,8 +132,8 @@ def forbidden(m):
 def support(m, d, g, n):
     """Support about the center along a world unit axis."""
     a, b, c = np.abs(d.geom_xmat[g].reshape(3, 3).T @ n)
-    r, h, l = m.geom_size[g]
-    return {2: r, 3: r + h * c, 5: r * np.hypot(a, b) + h * c, 6: r * a + h * b + l * c}[
+    r, h, depth = m.geom_size[g]
+    return {2: r, 3: r + h * c, 5: r * np.hypot(a, b) + h * c, 6: r * a + h * b + depth * c}[
         int(m.geom_type[g])
     ]
 
