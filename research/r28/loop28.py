@@ -91,7 +91,7 @@ def run(name):
         MPC=str(MPC),
         BRIDGE=bridge,
         EXE=str(root / "build/testbed"),
-        SCENE=str(BENCH / "scene.xml"),
+        SCENE=str((BENCH / "scene.xml").resolve()),
         STUDY=study,
         WINDOW=window,
         ROUNDS=rounds,
