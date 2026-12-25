@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>一次交接，两条轨迹 · SYS0-R26</title>
+<style>
+*{box-sizing:border-box}body{font:16px/1.65 "Segoe UI","Microsoft YaHei",sans-serif;margin:0;color:#162e3c;background:#f3f3ec}
+main{max-width:1170px;margin:auto;padding:25px 3% 75px}nav,header,.bar,.cols,.facts{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+nav{letter-spacing:.04em;font-size:14px}a{color:#006c67;text-underline-offset:4px}nav b{margin-right:auto}header{margin:28px 0;align-items:flex-end}
+header div{flex:2;min-width:min(100%,470px)}header p{flex:1;min-width:min(100%,250px);color:#405764}
+h1,h2,h3,p{margin:0 0 10px}h1{font-size:clamp(28px,4vw,51px);letter-spacing:-.03em;line-height:1.2}
+h2{font-size:clamp(21px,2.4vw,29px);line-height:1.4}h3{font-size:16px}
+section{border:1px solid #d8dfdc;padding:clamp(14px,2.4vw,28px);margin:14px 0 24px;background:white;border-radius:15px}
+small,.small{color:#50626c;font-size:14px}.label{font:bold 13px/2 monospace;color:#006d63;letter-spacing:.07em}
+.bar{justify-content:space-between}.bar>div:first-child{flex:1;min-width:min(100%,250px)}
+select,button{font:inherit;color:#173d49;padding:7px 13px;border-radius:7px;border:1px solid #98adac;background:#f5f8f7;max-width:100%;cursor:pointer}
+button{background:#065f59;color:white}input{accent-color:#006a68;min-width:0;flex:1}
+.facts{margin:16px 0}.facts div{flex:1;min-width:140px;padding:10px 13px;border-left:3px solid #168679;background:#eff6f3}
+.facts b{font-size:24px;display:block;line-height:1.35;font-variant-numeric:tabular-nums}
+.cols{align-items:flex-start;gap:24px}.cols>div{flex:1;min-width:min(100%,350px)}.legend{font-size:13px;display:flex;flex-wrap:wrap;gap:14px;margin:4px 0}
+canvas{width:100%;display:block;height:247px;touch-action:pan-y}.short{height:155px}
+.scroll{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:14px;font-variant-numeric:tabular-nums}
+td,th{padding:9px 11px;text-align:right;border-bottom:1px solid #dae2df}td:first-child,th:first-child{text-align:left}
+th{color:#355864;background:#f3f7f6}.good{color:#007366}.bad{color:#ae400e}.warning{background:#fff3e6;border-left:3px solid #c46630;padding:12px 15px;margin:12px 0}
+#timeline{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:6px;margin:14px 0}
+#timeline span{font-weight:600;background:#f0f4f6;border-top:3px solid #416578;padding:8px;font-size:14px}
+#timeline small{display:block;font-weight:400}summary{cursor:pointer;color:#006962;padding:8px 0}
+@media(max-width:600px){.facts{gap:6px}.facts div{min-width:118px;padding:8px}.facts b{font-size:20px}nav b{width:100%}body{font-size:15px}section{border-radius:9px}canvas{height:215px}}
+</style><main>
+<nav><b>RUA / SYSTEM 0 &nbsp; · &nbsp; R26</b><a href="Report.html">研究报告</a><a href="Reproduce.html">复算</a><a href="Ledger.csv">实验账本</a></nav>
+<header><div><div class="label">GO2-X5　/　MUJOCO　/　2026.12.25</div><h1>一次交接，两条轨迹</h1></div>
+<p>正常完成时能否保留控制会话？必须停止时，回执之后还要等多久？下列轨迹均来自物理记录。后继动作只在隔离副本执行。</p></header>
+<section>
+<div class="bar"><div><div class="label">01　/　固定世界目标 · 同步副本</div><h2>目标没动，机械臂先下沉了</h2></div>
+<select id="world" aria-label="选择前驱"><option value="F">前驱上移 5 mm → 再上移 3 mm</option><option value="G">前驱下移 5 mm → 再下移 3 mm</option></select></div>
+<p class="small">两条轨迹在分支前逐帧相同。目标由分支前 10 ms 的观测一次确定，之后始终保留世界坐标。</p>
+<div class="facts" id="facts"></div>
+<div class="cols"><div><h3>距同一个目标的三维距离 · mm</h3><div class="legend"><b class="good">● 保留会话</b><b class="bad">● 切入 HOLD</b></div><canvas id="wplot"></canvas></div>
+<div><h3>保留会话后，末秒能否达标 · mm</h3><div class="legend"><b class="good">● 实际误差</b><b class="bad">┄ 0.5 mm 门槛</b></div><canvas id="zoom"></canvas></div></div>
+<p id="worldnote" class="warning"></p>
+</section>
+<section>
+<div class="bar"><div><div class="label">02　/　异步副本 · 单求解线程</div><h2>同向、反向和不发后继命令</h2></div><select id="group" aria-label="异步前驱"></select></div>
+<p class="small">第一项技能从 0 s 启动，3.7 s 时决定是否发下一条。每条线是独立仿真，按各自初始 Z 对齐。虚线标记发令与末秒评分起点。</p>
+<div class="legend"><b class="good">● 同向</b><b style="color:#5754ad">● 反向</b><b class="bad">● 无后继</b></div>
+<canvas id="session"></canvas><div class="scroll"><table><thead><tr><th>条件</th><th>前驱峰值 mm</th><th>后继 ΔZ mm</th><th>末秒峰值 mm</th><th>判定</th></tr></thead><tbody id="srows"></tbody></table></div>
+<small>无后继按同向目标量距。原生 R26 在启动期时钟保护退出，没有进入 OCS2。</small></section>
+<section>
+<div class="bar"><div><div class="label">03　/　停止过程 · 逐帧回放</div><h2>回执与物理静稳相隔多远</h2></div><select id="run" aria-label="停止记录"></select></div>
+<div id="timeline"></div>
+<div class="bar"><button id="play">播放</button><input id="time" type="range" aria-label="停止后仿真时间" min="0" value="0"><output id="clock"></output></div>
+<div id="readout" class="facts"></div>
+<div class="cols"><div><h3>TCP 世界 Z 变化 · mm</h3><div class="legend"><b class="good">● 实测</b><b class="bad">┄ 重力动态预测</b><b style="color:#5754ad">● 臂相对运动</b></div><canvas id="drop"></canvas></div>
+<div><h3>安装座对 Z 的贡献 · mm</h3><div class="legend"><b class="good">● 平移</b><b style="color:#5754ad">● 转动</b></div><canvas id="mount"></canvas></div></div>
+<div id="joint"><h3>J3 驱动力矩与偏置项 · N·m，横轴相对请求时间</h3><div class="legend"><b class="good">● 实际驱动</b><b class="bad">┄ 偏置项</b></div><canvas class="short" id="torque"></canvas></div>
+<p id="obs" class="small"></p>
+<h3>夹爪下沿与虚拟水平面的净空</h3><div class="bar"><label for="plane">平面高度</label><input type="range" id="plane" min="490" max="575" value="511" step=".1"><b id="zplane"></b></div><p id="risk"></p>
+<small>仅对两块夹指垫做离线半空间查询，没有添加障碍或碰撞响应。选择 ZA 可查看 3 mm 预测带失守的例子。</small>
+</section>
+<section>
+<div class="bar"><div><div class="label">04　/　静稳的有效期 · 九个场景</div><h2>静稳声明要覆盖多久？</h2></div><select id="horizon" aria-label="就绪后的考察时长"><option value="0.5">后续 0.5 秒</option><option value="1" selected>后续 1 秒</option><option value="2">后续 2 秒</option><option value="4">后续 4 秒</option></select></div>
+<div class="scroll"><table><thead><tr><th>策略</th><th>等待 s</th><th>之后最大偏移范围 mm</th><th>≤ 0.5 mm</th></tr></thead><tbody id="hrows"></tbody></table></div>
+<p id="judgment" class="warning"></p>
+<small>九次延长至 6 s 的无后继分支与原记录重叠段完全一致。每个场景计一次。后续帧只用于打分，不能作为在线输入。</small>
+<details><summary>查看实际后继动作的末秒峰值</summary><div class="scroll"><table><thead><tr><th>分支</th><th>方法</th><th>重入等待 s</th><th>后继实移 Z mm</th><th>峰值 mm</th></tr></thead><tbody id="prows"></tbody></table></div></details></section>
+<footer class="small">R25 V1 为历史原生开发样本。其他数据来自无硬件、无 ROS 图的 Go2-X5 物理副本。图表按屏幕分辨率显示，评分取原始数据。</footer>
+</main>
+<script>
+const d=/*DATA*/, $=id=>document.getElementById(id), f=(x,n=3)=>x.toFixed(n), green='#00776a',rust='#bc511c',purple='#6154ae';
+function option(id,v,s){$(id).add(new Option(s,v))}
+function facts(id,rows){$(id).innerHTML=rows.map(([k,x])=>'<div><small>'+k+'</small><b>'+x+'</b></div>').join('')}
+function graph(id,series,lo,hi,marks=[],cursor=null,hline=null,left=0,right=null){
+ const c=$(id),w=c.clientWidth,h=c.clientHeight,r=devicePixelRatio||1;if(!w)return;
+ c.width=w*r;c.height=h*r;const g=c.getContext('2d');g.scale(r,r);
+ const end=right||Math.max(...series.map(s=>s[0].at(-1)[0])),X=t=>45+(w-63)*(t-left)/(end-left),Y=v=>10+(h-40)*(hi-v)/(hi-lo);
+ g.font='12px Segoe UI, sans-serif';g.textAlign='right';g.lineWidth=1;
+ function line(a,b,x,y,color,dash=[]){g.beginPath();g.strokeStyle=color;g.setLineDash(dash);g.moveTo(a,b);g.lineTo(x,y);g.stroke()}
+ for(let i=0;i<=4;i++){let y=lo+(hi-lo)*i/4;line(45,Y(y),w-18,Y(y),'#dce4e2');g.fillStyle='#4b6069';g.fillText(f(y,hi-lo<2?2:1),40,Y(y)+4)}
+ g.textAlign='center';for(let i=0;i<=4;i++){let t=left+(end-left)*i/4;g.fillText(f(t,2)+(i==4?' s':''),X(t),h-8)}
+ g.save();g.beginPath();g.rect(45,7,w-62,h-34);g.clip();
+ for(const a of marks)line(X(a),8,X(a),h-30,'#718997',[3,4]);
+ if(hline!==null)line(45,Y(hline),w-18,Y(hline),rust,[6,3]);
+ for(const [data,col,dash] of series){g.strokeStyle=col;g.setLineDash(dash||[]);g.beginPath();g.lineWidth=2.3;for(let i=0;i<data.length;i++){let [t,v]=data[i];if(i)g.lineTo(X(t),Y(v));else g.moveTo(X(t),Y(v))}g.stroke()}
+ if(cursor!==null){line(X(cursor),8,X(cursor),h-30,'#142f3c');for(const [data,col] of series){const v=data.find(a=>a[0]>=cursor);if(v){g.fillStyle=col;g.beginPath();g.arc(X(cursor),Y(v[1]),4,0,7);g.fill()}}}
+ g.restore()
+}
+const extract=(a,j)=>a.map(r=>[r[0],r[j]]);
+function first(){
+ let p=$('world').value,[a,b]=d.world.filter(x=>x.name[0]===p),n=extract(d.actions[a.name],4),q=extract(d.actions[b.name],4);
+ facts('facts',[['正常后继 · 末秒峰值',f(a.peak)+' mm'],['切换后 · 重观测距离',f(b.distance,2)+' mm'],['切换后 · 处置','保留目标并重规划']]);
+ graph('wplot',[[n,green],[q,rust]],0,60,[.1,b.wait]);
+ graph('zoom',[[n,green]],0,.8,[2.7,3.7],null,.5,2.55,3.75);
+ $('worldnote').textContent='连续交接在 100 ms 时发令，3.7 s 时完成评分。释放分支在 '+f(b.wait,2)+' s 重观测，目标超出 5 mm 技能范围。此时没有发送后继命令。'
+}
+for(let [k,l] of [['F','上移'],['G','下移'],['new_F','复验上移'],['new_G','复验下移']])if(d.session.some(a=>a.name===k+'_continue'))option('group',k,l+' 5 mm');
+function showSession(){
+ let rows=[],series=[];
+ for(const [key,title,col] of [['continue','同向',green],['reverse','反向',purple],['coast','无后继',rust]]){
+  let z=d.session.find(x=>x.name===$('group').value+'_'+key);if(!z)continue;
+  let a=d.actions[z.name];series.push([a.map(r=>[r[0],r[3]-a[0][3]]),col]);
+  rows.push('<tr><td>'+title+'</td><td>'+f(z.prior_peak)+'</td><td>'+f(z.move[2])+'</td><td>'+f(z.peak)+'</td><td>'+(z.coast?'对照':z.success?'达标':'超差')+'</td></tr>')
+ }
+ $('srows').innerHTML=rows.join('');graph('session',series,-10,10,[3.7,6.3])
+}
+for(const x of d.sweeps)option('run',x.name,x.name==='V1'?'R25 · V1 原生历史':'副本 · '+x.name);
+let timer=0;
+function risk(){
+ const x=d.sweeps.find(r=>r.name===$('run').value),z=Number($('plane').value),a=x.pad_min-z,b=x.methods.time.pad_min-z;
+ $('zplane').textContent=f(z,1)+' mm';$('risk').className=(a<=0||b<=0)?'bad':'good';
+ $('risk').textContent='实测最小 '+f(a)+' mm　/　预测最小 '+f(b)+' mm　·　'+(a<=0&&b>0?'漏报':a>0&&b<=0?'误报':a<=0?'两者均穿过平面':'两者均在平面上方')
+}
+function trace(){
+ const x=d.sweeps.find(r=>r.name===$('run').value),v=x.name==='V1',a=d.traces[x.name];$('time').max=a.length-1;
+ let r=a[+$('time').value],t=r[0],e=x.ready_s;$('clock').textContent=f(t)+' s';
+ $('timeline').innerHTML=(v?[['−3.98 ms','最后臂命令应用'],['0 ms','HOLD 请求'],['+2.51 ms','模式切换'],['+3.77 ms','模式回执'],['+882 ms','事后静稳窗起点'],['+1.607 s','最大偏离与末帧']]:[['0 ms','本地 HOLD 应用'],['10 ms','首次可观测'],[f(e)+' s','事后静稳窗起点'],[f(x.peak_s)+' s','最大偏离'],['2.000 s','预测评分截止']]).map(v=>'<span>'+v[0]+'<small>'+v[1]+'</small></span>').join('');
+ facts('readout',[['TCP 下移',f(-r[4],2)+' mm'],['三维偏离',f(r[5],2)+' mm'],['臂贡献 Z',f(r[6],2)+' mm'],['座贡献 Z',f(r[7]+r[8])+' mm']]);
+ graph('drop',[[extract(a,6),purple],[extract(a,4),green,[6,3]],[extract(a,12),rust,[2,4]]],-55,5,[e,x.peak_s],t);
+ graph('mount',[[extract(a,7),green],[extract(a,8),purple]],-.6,.6,[e],t);
+ $('joint').hidden=!v;if(v)graph('torque',[[extract(d.torque,6),green],[extract(d.torque,7),rust,[5,4]]],-1,7,[0],t+.004,null,-.055,.48);
+ $('obs').textContent=(v?'事件按主机请求计时，曲线从 ACK 后第一帧起按仿真秒表示。':'副本从模式应用起按仿真秒表示。')+'竖虚线为事后静稳窗起点，要求到本图末帧的剩余运动 ≤ 0.5 mm 且至少还有 300 ms。峰值偏离 '+f(x.peak)+' mm，累计路径 '+f(x.length)+' mm。臂与 TCP 曲线近乎重合。';
+ risk()
+}
+function stop(){clearInterval(timer);timer=0;$('play').textContent='播放'}
+$('play').onclick=()=>{if(timer){stop();return}let q=$('time');if(+q.value>=+q.max)q.value=0;$('play').textContent='暂停';timer=setInterval(()=>{q.value=+q.value+4;trace();if(+q.value>=+q.max)stop()},36)};
+$('run').onchange=()=>{stop();$('time').value=0;trace()};$('world').onchange=first;$('time').oninput=trace;$('plane').oninput=risk;$('group').onchange=showSession;
+function span(x){let m=Math.min(...x),M=Math.max(...x);return f(m)+(m===M?'':' – '+f(M))}
+function horizon(){
+ let key=$('horizon').value;
+ $('hrows').innerHTML=[['ack','A · 仅回执影子'],['fixed','B · 固定 1 s'],['quiet','C · 实测 100 ms'],['predicted','D · 预测增强'],['fixed120','B+ · 固定 1.2 s'],['measured','C+ · 实测 200 ms']].map(([m,name])=>{
+ let v=d.stats.decisions[m],a=v.horizons[key],n=a.filter(x=>x<=.5).length;
+ return '<tr><td>'+name+'</td><td>'+span(v.wait)+'</td><td>'+span(a)+'</td><td class="'+(n===9?'good':'bad')+'">'+n+' / 9</td></tr>'}).join('');
+ $('judgment').textContent=key>=2?'所有策略均超差。持续 HOLD 下还有慢漂，交接前需要更新观测。':key==1?'固定 1.2 秒与两种增强策略都通过。D 比固定等待早 20 ms，未提升后继成功数。':'只看半秒会掩盖迟发的位移。仅凭回执的判断仍全部过早。'
+}
+$('horizon').onchange=horizon;
+$('prows').innerHTML=d.pairs.filter(x=>x.sent).map(x=>'<tr><td>'+x.name+'</td><td>'+x.method+'</td><td>'+(x.decision?f(x.decision,2):'连续')+'</td><td>'+f(x.move[2])+'</td><td class="'+(x.success?'good':'bad')+'">'+f(x.peak)+'</td></tr>').join('');
+function draw(){first();showSession();trace();horizon()}draw();window.onresize=draw;
+</script></html>
