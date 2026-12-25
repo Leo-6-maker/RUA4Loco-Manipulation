@@ -26,6 +26,9 @@ class FailureCode(StrEnum):
     BUDGET = "episode_budget"
     CANCELLED = "cancelled"
     EFFECT_MISSING = "effect_missing"
+    STALE_OBSERVATION = "stale_observation"
+    GAIT_UNSETTLED = "gait_unsettled"
+    UNRECOVERABLE_FAULT = "unrecoverable_fault"
 
 
 class SkillStatus(StrEnum):
@@ -59,6 +62,8 @@ class Pose:
 class ObjectState:
     pose: Pose
     held: bool
+    support_mask: int = 1
+    speed: float = 0.0
 
 
 @dataclass(frozen=True)
@@ -67,6 +72,11 @@ class RobotState:
     ee: Pose
     gripper_width: float
     safety_stop: bool = False
+    feet_mask: int = 15
+    loco_settled_steps: int = 100
+    base_speed_xy: float = 0.0
+    walk_busy: bool = False
+    tilt_deg: float = 0.0
 
 
 @dataclass(frozen=True)
@@ -75,6 +85,13 @@ class Observation:
     robot: RobotState
     objects: dict[str, ObjectState]
     place_target: Pose
+    obs_timestamp: float | None = None
+
+    @property
+    def obs_age_s(self) -> float:
+        if self.obs_timestamp is None:
+            return 0.0
+        return max(0.0, self.timestamp - self.obs_timestamp)
 
 
 @dataclass(frozen=True)
@@ -154,6 +171,14 @@ class HarnessConfig(BaseModel):
     outcome_verification: bool = True
     local_recovery: bool = True
     structured_feedback: bool = True
+    # R32/R33 explicit 5-primitive execution-harness controls (backward-compatible defaults)
+    active_cancel: bool = True
+    fault_diagnosis: bool = True
+    arm_replan: bool = True
+    base_reposition: bool = True
+    max_obs_age_s: float | None = None
+    require_gait_settle: bool = False
+    min_settled_steps: int = Field(default=55, ge=0, le=2000)
     max_retries: int = Field(default=2, ge=0, le=10)
     max_replans: int = Field(default=1, ge=0, le=10)
     max_calls: int = Field(default=24, ge=1, le=1000)

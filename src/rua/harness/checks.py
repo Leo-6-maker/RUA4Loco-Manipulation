@@ -2,9 +2,61 @@
 
 from math import dist
 
-from rua.core.types import BackendCapabilities, Command, Observation
+from rua.core.types import BackendCapabilities, Command, Observation, Pose
 from rua.core.types import FailureCode as F
 from rua.skills.registry import reachable
+
+MANIPULATION_SKILLS = frozenset({"reach", "grasp", "lift", "place"})
+
+
+def check_freshness(o: Observation, max_age_s: float) -> F | None:
+    """Reject stale/frozen observations whose sensor timestamp lags plant time."""
+    if o.obs_age_s > max_age_s:
+        return F.STALE_OBSERVATION
+    return None
+
+
+def check_gait_settled(o: Observation, min_settled_steps: int = 55) -> F | None:
+    """Require 4-foot settled standing stance before launching manipulation skills."""
+    r = o.robot
+    if r.walk_busy or r.feet_mask != 15 or r.loco_settled_steps < min_settled_steps:
+        return F.GAIT_UNSETTLED
+    return None
+
+
+def arbitrate_base_vs_arm(
+    base: Pose,
+    target: Pose,
+    *,
+    safe_dy: float = 0.095,
+    safe_dx: tuple[float, float] = (0.375, 0.445),
+) -> bool:
+    """Return True when target lies outside safe stationary arm envelope and requires base reposition."""
+    dx = target.x - base.x
+    dy = abs(target.y - base.y)
+    return dy > safe_dy or dx < safe_dx[0] or dx > safe_dx[1]
+
+
+def diagnose_mobile_fault(
+    o: Observation,
+    object_id: str,
+    *,
+    safe_dy: float = 0.095,
+    safe_dx: tuple[float, float] = (0.375, 0.445),
+) -> F:
+    """Classify a loco-manipulation fault using only public observations."""
+    obj = o.objects.get(object_id)
+    if obj is None:
+        return F.TARGET_NOT_FOUND
+    if (obj.support_mask & 2) != 0:
+        return F.UNRECOVERABLE_FAULT
+    if not obj.held and arbitrate_base_vs_arm(
+        o.robot.base, obj.pose, safe_dy=safe_dy, safe_dx=safe_dx
+    ):
+        return F.BASE_MISALIGNED
+    if not obj.held:
+        return F.OBJECT_SLIPPED
+    return F.EFFECT_MISSING
 
 
 def precondition(cmd: Command, o: Observation, caps: BackendCapabilities) -> F | None:
