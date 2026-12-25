@@ -26,7 +26,12 @@ def run(name, op, p, shift, contract=""):
         assert hashlib.sha256(Path(f).read_bytes()).hexdigest() == h
     root.mkdir(exist_ok=True)
     d = root / name
-    content = source()
+    if name.startswith("V"):
+        from barrier29 import source as revised
+
+        content = revised()
+    else:
+        content = source()
     d.mkdir()
     for item in ["guard29.py", "session29.py"]:
         shutil.copyfile(here / item, d / item)
@@ -82,5 +87,8 @@ if __name__ == "__main__":
         {f"C{k}": (op, 1, -28, k) for k, op in [("point", "Y"), ("pose", "D"), ("release", "Y")]}
     )
     jobs.update(dict(pilot=("Y", 1, 8), pilotD=("D", 1, 8)))
+    jobs.update({"V" + k: v for k, v in list(jobs.items())})
+    jobs.update({"V2" + k: (k, 2, 20) for k in "RYD"})
+    jobs.update({"Vcheck": ("Y", 2, 20, "point")})
     for key in sys.argv[1:]:
         run(key, *jobs[key])
