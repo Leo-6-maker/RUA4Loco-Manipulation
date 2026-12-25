@@ -238,7 +238,7 @@ def main(o, full):
     folder = o / "verified"
     folder.mkdir(exist_ok=True)
     results = {}
-    for root in ["rig", "agents", "xr", "repair", "study"]:
+    for root in ["rig", "agents", "xr", "repair", "study", "xrdelay"]:
         source = o / root
         if not (source / "islands.jsonl").exists():
             continue

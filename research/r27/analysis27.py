@@ -121,6 +121,10 @@ def outcome(o, r):
             wait_wall_ms=(wall(tick) - wall(360)) * 1e-6,
             request_after_ms=(int(queued["mono_ns"]) - wall(360)) * 1e-6 if queued else None,
         )
+    if r["folder"] == "xrdelay":
+        rec["planner_sleep_s"] = next((e["elapsed"] for e in calls if e["kind"] == "resumed"), None)
+        if rec["ok"]:
+            assert rec["planner_sleep_s"] >= 10 and rec["request_after_ms"] >= 10000
     retire = next((e for e in eff if e["event"] in ("revoke", "release")), None)
     if retire:
         tx = next(q for q in instructions if q["tx"][0] != 1)
@@ -183,7 +187,8 @@ def describe(o):
     starts = lines(o / "starts.jsonl")
     all_runs = {
         e["case"]: e
-        for h in ("rig", "agents", "xr", "study")
+        for h in ("rig", "agents", "xr", "study", "xrdelay")
+        if (o / h / "islands.jsonl").exists()
         for e in lines(o / h / "islands.jsonl")
     }
     assert len(starts) == len(all_runs)
