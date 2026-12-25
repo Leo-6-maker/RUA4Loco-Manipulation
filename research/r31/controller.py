@@ -22,6 +22,16 @@ def choose(strategy, residual, window, valid, phase, threshold):
     return "advance"
 
 
+STRONG = (0.00045, -0.00004, 0.0)
+FAR = (0.00060, -0.00014, 0.0)
+
+
+def compensation(policy, err):
+    if policy == "K":
+        return STRONG
+    return BIAS if err < 0.9 else (STRONG if err < 2 else FAR)
+
+
 class Script:
     def __init__(self, cfg, emit):
         self.c = cfg
@@ -32,8 +42,8 @@ class Script:
         self.retired = False
         self.last = 0
         self.count = 0
-        self.a = 360 + cfg["wait"]
-        self.b = self.a + 380
+        self.b = 360 + cfg["wait"]
+        self.a = self.b - 380 if cfg["wait"] >= 390 else -1000
         self.end = self.b + (740 if cfg["task"] == "via" else 360)
         self.packet(1, 1, 0, 5, (0.0, 0.0, 0.0))
 
@@ -55,6 +65,14 @@ class Script:
         if not t:
             self.origin = (x, y, z)
         c = self.c
+        if c["task"] in ("renew", "change", "expire"):
+            if t == 363:
+                self.emit(1, 71, self.v, self.b, 0, 0.002, 2, BIAS)
+            if t == 372:
+                self.packet(2, 72, 0, 0)
+                self.v += 1
+            if t == 377 and epoch == self.v:
+                self.packet(1, 73, self.b, 2, version=self.v - 1)
         if t == self.end + 5 and not self.retired:
             self.packet(3, 99, 0, 0)
             self.retired = True
@@ -63,9 +81,18 @@ class Script:
             self.log(
                 "report",
                 tick=t,
-                receipt=(status == 2 and n == self.count and self.last == self.end - 360),
+                skill_receipt=(status == 2 and n == self.count and self.last == self.end - 360),
             )
         if self.retired:
+            if t in (self.end + 15, self.end + 225):
+                self.log(
+                    "reobserve",
+                    tick=t,
+                    mode=mode,
+                    epoch=epoch,
+                    position=(x, y, z),
+                    age_ns=time.monotonic_ns() - wall,
+                )
             return
         if t == self.a - 5:
             phase, when, target = "recovery", self.a, 5
@@ -93,10 +120,12 @@ class Script:
             and 0 <= begin - wall < 1e8
         )
         action = choose(c["strategy"], err, hi, valid, phase, c["threshold"])
+        if c["task"] == "expire":
+            action = "expired"
         if action == "restore":
-            self.packet(1, 2, when, 5, c["bias"])
+            self.packet(1, 2, when, 5, compensation(c["strategy"], err))
         if action == "advance" and phase != "withdraw":
-            self.packet(1, 3, when, 2)
+            self.packet(1, 3, when, 3.5 if c["task"] == "change" else 2)
         if action == "withdraw" or (phase == "withdraw" and action == "advance"):
             self.packet(1, 4, when, 0)
         self.log(

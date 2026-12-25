@@ -44,9 +44,7 @@ def setup(d):
     shutil.copy2(y / "controller.py", d / "script27.py")
 
 
-def spec(
-    key, ph, shift, wait, arm, task="z", paced=False, bias=(0.00031, 0.00006, 0.0), threshold=0.34
-):
+def spec(key, ph, shift, wait, arm, task="z", paced=False, threshold=0.0):
     return dict(
         id=key + "_" + arm,
         token=int(hashlib.sha256((key + arm).encode()).hexdigest()[:7], 16),
@@ -57,9 +55,8 @@ def spec(
         method="same",
         paced=paced,
         brake=360,
-        duration=360 + wait + 380 + (740 if task == "via" else 360) + 245,
+        duration=360 + wait + (740 if task == "via" else 360) + 245,
         task=task,
-        bias=bias,
         threshold=threshold,
         strategy=arm,
     )
@@ -73,6 +70,21 @@ def run(d, design):
     import launch
 
     assert digest(d / "script27.py") == digest(y / "controller.py")
+    if all(not s["paced"] for s in design):
+        from group31 import batch
+
+        if not (d / "group31.py").exists():
+            shutil.copy2(y / "group31.py", d)
+        assert digest(d / "group31.py") == digest(y / "group31.py")
+        for j, prefix in enumerate(dict.fromkeys(s["id"].split("_")[0] for s in design)):
+            chunk = [s for s in design if s["id"].split("_")[0] == prefix]
+            group = f"batch{j:03d}"
+            if (d / group).exists():
+                for i in chunk:
+                    assert obj(d / i["id"] / "scenario.json") == i and (d / i["id"] / "rc").exists()
+            else:
+                batch(launch, d, group, chunk)
+        return
     for s in design:
         name = s["id"]
         if (d / name).exists():
@@ -93,11 +105,4 @@ def run(d, design):
 
 if __name__ == "__main__":
     d = o / sys.argv[1]
-    if len(sys.argv) > 2:
-        design = [
-            spec("d" + str(j), ph, shift, w, arm)
-            for j, (ph, shift, w) in enumerate([(1, 8, 10), (0, -30, 500), (2, 22, 1000)])
-            for arm in sys.argv[2]
-        ]
-        save(d.with_suffix(".json"), design)
-    run(d, obj(d.with_suffix(".json")))
+    run(d, obj(y / "matrix.json")[d.name])
