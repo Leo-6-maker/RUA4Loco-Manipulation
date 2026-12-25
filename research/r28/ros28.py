@@ -29,6 +29,15 @@ def steer(old, measured, target, sensed):
     return v
 
 
+def yaw(q, angle):
+    """World left rotation of an xyzw quaternion, limited to a small sensitivity probe."""
+    if not math.isfinite(angle) or abs(angle) > 0.02600001 or abs(math.hypot(*q) - 1) > 1e-6:
+        raise ValueError("rotation outside the probe")
+    x, y, z, w = q
+    a, b = math.cos(angle / 2), math.sin(angle / 2)
+    return [a * x - b * y, a * y + b * x, a * z + b * w, a * w - b * z]
+
+
 def main():
     isolated()
     import rclpy as ros
@@ -90,14 +99,16 @@ def main():
 
         old = policies[-1][5] if not paths else paths[-1][-1]
         amount = (
-            {"H": 0, "C": 10, "D": 10, "S": 10, "A": 5, "B": 5, "R": 10, "Z": 10, "Q": 10}[op]
+            {"H": 0, "C": 10, "D": 10, "S": 10, "A": 5, "B": 5, "R": 10, "Z": 10, "Q": 10, "Y": 10}[
+                op
+            ]
             if n == 1000
             else (-3 if op in ("D", "A") else 0)
         )
         xyz = row[77:80]
         end = list(old)
         end[2] += amount * 0.001
-        if op in ("R", "Z", "Q") and n > 1000:
+        if op in ("R", "Z", "Q", "Y") and n > 1000:
             # Fixed world goal, no edits to any previous waypoint. Compare a single stroke
             # followed by waiting, vertical-only steps, and feedback in xyz.
             target = policies[0][5][:3]
@@ -112,6 +123,9 @@ def main():
             if math.dist(old[:3], end[:3]) < 0.0004:
                 record("blocked", n)
                 return
+        twist = -0.026 if op == "Y" and n == 1760 else 0.0
+        if twist:
+            end[3:7] = yaw(old[3:7], twist)
         gap = math.dist(old[:3], xyz)
         peak = max(gap, math.dist(end[:3], xyz))
         reason = []
@@ -175,6 +189,8 @@ def main():
             v = list(old[:7])
             for j in range(3):
                 v[j] += (end[j] - old[j]) * u**3 * (10 - 15 * u + 6 * u * u)
+            if twist:
+                v[3:7] = yaw(old[3:7], twist * u**3 * (10 - 15 * u + 6 * u * u))
             pts.append(wp(v, i * 0.05))
         doc = dict(
             version=1,
