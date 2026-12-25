@@ -3,10 +3,11 @@
 import json
 import os
 import shutil
-import sys
 import subprocess
+import sys
 from pathlib import Path
-from matrix28 import spec, invoke
+
+from matrix28 import invoke, spec
 from stage import once
 
 o = Path(os.environ["O"])
