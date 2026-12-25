@@ -145,12 +145,15 @@ if __name__ == "__main__":
             run("P0", [0, 14, 15, 55, 160, 300, 600, 980, 1002], "pilot")
         elif arg == "full":
             check()
-            for j in range(0, 1003, 64):
+            for j in range(0, 1003, 32):
                 for key in spec["primary"][:: 1 if j % 128 == 0 else -1]:
                     tag = f"{key}-{j:04d}"
+                    if key == "P0" and j < 64:
+                        continue
                     if not (lab / tag).exists():
-                        run(key, list(range(j, min(1003, j + 64))), tag)
+                        run(key, list(range(j, min(1003, j + 32))), tag)
         elif arg == "check":
             check()
             for key in spec["check"]:
-                run(key, spec["validation"], key + "-validation")
+                if not (lab / (key + "-validation")).exists():
+                    run(key, spec["validation"], key + "-validation")

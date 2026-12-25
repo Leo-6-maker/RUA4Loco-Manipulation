@@ -41,6 +41,8 @@ def one(index):
         if p.returncode == 0 and "simulation_end" in mark
         else "B"
         if "TERMINATED: B bounds" in log and "HOLD" in mark
+        else "limit"
+        if "TERMINATED: actuator limit" in log and "HOLD" in mark
         else "error"
     )
     return [index, p.returncode, tag]
