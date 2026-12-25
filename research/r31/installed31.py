@@ -79,11 +79,17 @@ def run(mode):
     jobs = {
         "transfer": [("ros1", 1, -28), ("ros2", 2, 20)],
         "cal": [("cal1", 1, -28), ("cal2", 2, 20)],
+        "linear": [("fit1", 1, -28), ("fit2", 2, 20), ("fit3", 3, -24)],
     }
     if mode == "cal":
         bench.source = lambda: source().replace(
             "bias=(0,0,0) if n==1000 else (.31,.06,0)",
             "bias=(.8,-.04,.26) if n==1000 else (.58,-.1,.10)",
+        )
+    if mode == "linear":
+        bench.source = lambda: source().replace(
+            "bias=(0,0,0) if n==1000 else (.31,.06,0)",
+            "bias=(.34,-.02,.25) if n==1000 else (.58,-.1,.10)",
         )
     for name, ph, shift in jobs[mode]:
         try:
