@@ -28,8 +28,8 @@ table{border-collapse:collapse;text-align:right;width:100%;font-size:14px;white-
 <div class=plots><article><canvas id=chart aria-label="误差和时间" role=img></canvas></article><article><canvas id=space aria-label="末端运动投影" role=img></canvas></article></div>
 <div class=controls><button id=play>播放</button><input type=range id=time min=0 step=1 aria-label=时间轴><select id=speed aria-label=倍速><option>1</option><option selected>2</option><option>5</option></select><button id=end>末次 HOLD 前</button></div>
 <div id=events></div><div id=live></div><p id=note></p>
-<p>时间图可点选。阴影表示锁存 HOLD。轨迹投影虚线为请求路径，圆为 10 mm 球的投影，是否过线按三维距离判定。HOLD 后不再显示活动指令误差。图形按约 20 ms 抽样，统计使用全量记录。</p></section>
-<section><h2>安装版 ROS 闭环 · 返回首个世界位置</h2><p>独立仿真消费端，底座只站立。峰值取末次 HOLD 前完整一秒，保留一切超过 10 mm 的帧。换姿态的结果只评价位置。</p>
+<p>时间图可点选。切换分量或投影坐标可分解误差。阴影表示锁存 HOLD。轨迹投影虚线为请求路径，圆为 10 mm 球的投影，是否过线按三维距离判定。HOLD 后不再显示活动指令误差。图形按约 20 ms 抽样，统计使用全量记录。</p></section>
+<section><h2>安装版 ROS 闭环 · 返回首个世界位置</h2><p>独立仿真消费端，底座只站立。峰值取末次 HOLD 前完整一秒，保留一切超过 10 mm 的帧。换姿态的结果只评价位置。位置反馈单独使用时 2/4 达标，加入一次小偏航后 4/4 达标。HOLD 后两者都离开目标。</p>
 <div class=scroll><table><thead><tr><th>方法 / 相位</th><th>执行段</th><th>开始 mm</th><th>末帧 mm</th><th>峰值 mm</th><th>≤10 mm</th><th>姿态差 °</th><th>停止后 mm</th></tr></thead><tbody id=routes></tbody></table></div></section>
 <section><h2>等时对照 · 实际 Z 轴位移</h2><p>按独立启动配对。净位移取运动组减去等时零增量组。拒绝样本没有运动得分。单位均为毫米。</p>
 <div class=scroll><table><thead><tr><th>后端</th><th>运动组</th><th>零增量组</th><th>净位移</th><th>运动 RMS</th><th>零增量 RMS</th><th>两组跟踪</th></tr></thead><tbody id=pairs></tbody></table></div></section>
@@ -110,5 +110,5 @@ $('chart').onclick=e=>{stop();jump(Math.max(0,(e.offsetX-42)/(e.target.clientWid
 $('play').onclick=()=>{if(playing){stop();return}if(+$('time').value>=rows.length-2||rows[+$('time').value][0]>=run.t0-.01)jump(0);
  playing=true;$('play').textContent='暂停';offset=rows[+$('time').value][0];started=performance.now();
  function tick(now){if(!playing)return;offset+=(now-started)*.001*+$('speed').value;started=now;jump(offset);if(offset>=rows.at(-1)[0])stop();else requestAnimationFrame(tick)}requestAnimationFrame(tick)};
-window.onresize=draw;choose('14_37_2_1_8_R');
+window.onresize=draw;choose('14_37_2_1_8_Y');
 </script></html>
