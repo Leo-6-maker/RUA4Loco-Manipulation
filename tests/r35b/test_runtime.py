@@ -1,7 +1,5 @@
 from dataclasses import replace
 
-import pytest
-
 from rua.core.types import (
     BackendCapabilities,
     FailureCode,
@@ -41,9 +39,6 @@ class FrozenSensor:
         return Step(completed=True)
 
 
-@pytest.mark.xfail(
-    strict=True, reason="Runtime verifies a lifted object from a repeated sensor stamp"
-)
 def test_frozen_sensor_does_not_verify():
     result = Runtime(FrozenSensor(), HarnessConfig(max_obs_age_s=0.025)).call(
         "lift", {"object_id": "cube", "height": 0.08}

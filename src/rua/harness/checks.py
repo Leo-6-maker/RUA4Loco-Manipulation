@@ -1,6 +1,6 @@
 """All decisions in this module use only public observations."""
 
-from math import dist
+from math import atan2, cos, dist, hypot, isfinite, remainder, sin, tau
 
 from rua.core.types import BackendCapabilities, Command, Observation, Pose
 from rua.core.types import FailureCode as F
@@ -11,7 +11,14 @@ MANIPULATION_SKILLS = frozenset({"reach", "grasp", "lift", "place"})
 
 def check_freshness(o: Observation, max_age_s: float) -> F | None:
     """Reject stale/frozen observations whose sensor timestamp lags plant time."""
-    if o.obs_age_s > max_age_s:
+    if (
+        not isfinite(o.timestamp)
+        or (
+            o.obs_timestamp is not None
+            and (not isfinite(o.obs_timestamp) or o.obs_timestamp > o.timestamp + 1e-9)
+        )
+        or o.obs_age_s > max_age_s
+    ):
         return F.STALE_OBSERVATION
     return None
 
@@ -24,6 +31,11 @@ def check_gait_settled(o: Observation, min_settled_steps: int = 55) -> F | None:
     return None
 
 
+def heading(pose: Pose) -> float:
+    x, y, z, w = pose.xyzw
+    return atan2(2 * (w * z + x * y), 1 - 2 * (y * y + z * z))
+
+
 def arbitrate_base_vs_arm(
     base: Pose,
     target: Pose,
@@ -32,8 +44,10 @@ def arbitrate_base_vs_arm(
     safe_dx: tuple[float, float] = (0.375, 0.445),
 ) -> bool:
     """Return True when target lies outside safe stationary arm envelope and requires base reposition."""
-    dx = target.x - base.x
-    dy = abs(target.y - base.y)
+    yaw = heading(base)
+    x, y = target.x - base.x, target.y - base.y
+    dx = cos(yaw) * x + sin(yaw) * y
+    dy = abs(cos(yaw) * y - sin(yaw) * x)
     return dy > safe_dy or dx < safe_dx[0] or dx > safe_dx[1]
 
 
@@ -62,7 +76,7 @@ def diagnose_mobile_fault(
 def precondition(cmd: Command, o: Observation, caps: BackendCapabilities) -> F | None:
     name = cmd.request.skill_name
     if name in ("move_base", "approach_object"):
-        if abs(cmd.goal.x) > caps.base_limit_m:
+        if hypot(cmd.goal.x, cmd.goal.y) > caps.base_limit_m:
             return F.TARGET_UNREACHABLE
     elif cmd.goal and not reachable(o.robot.base, cmd.goal, caps):
         return F.TARGET_UNREACHABLE
@@ -91,7 +105,10 @@ def verify(cmd: Command, o: Observation) -> F | None:
     if name == "observe":
         return None
     if name in ("move_base", "approach_object"):
-        ok = dist(o.robot.base.xyz, cmd.goal.xyz) < 0.01
+        ok = (
+            dist(o.robot.base.xyz[:2], cmd.goal.xyz[:2]) < 0.01
+            and abs(remainder(heading(o.robot.base) - heading(cmd.goal), tau)) <= 0.06
+        )
     elif name == "retract":
         ok = dist(o.robot.ee.xyz, cmd.goal.xyz) < 0.01
     else:

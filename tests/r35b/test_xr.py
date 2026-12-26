@@ -3,8 +3,12 @@
 import ast
 import hashlib
 import json
+import runpy
+import struct
 from pathlib import Path
 from types import SimpleNamespace
+
+import pytest
 
 LEGACY = Path(__file__).resolve().parents[2] / "research/r34/run_xr_paired34.py"
 
@@ -67,3 +71,116 @@ def test_r34_async_loop_discards_transport_failure():
     exec(compile(ast.fix_missing_locations(expr), str(LEGACY), "exec"), env)
     assert seen == [("r34-1", "walk", {})]
     assert "res" not in env
+
+
+def _isolated_host(monkeypatch, send, *, receipt=None, dispatch=True, corrupt=False):
+    """Exercise the parent-side handshake with an in-memory transport double."""
+    adapter = runpy.run_path(str(LEGACY.parents[1] / "r35b/xr.py"))
+    host = adapter["XRHost"](send)
+    host._pipe = object()
+    host._record_owner("w1")
+    messages = []
+    results = []
+
+    def put(_pipe, **message):
+        messages.append(message)
+        if message["kind"] != "submit":
+            return
+        req = message["request"]
+        if dispatch:
+            results.append(
+                dict(kind="dispatch", request={**req, "owner": "other"} if corrupt else req)
+            )
+        terminal = dict(
+            kind="result",
+            request_id=req["request_id"],
+            err_code="",
+            states=["running", "succeeded"],
+            terminal="succeeded",
+            completion="commands_sent",
+            correlated=True,
+            latency_ms=0.25,
+        )
+        results.append({**terminal, **(receipt or {})})
+
+    monkeypatch.setitem(host.submit.__globals__, "_put", put)
+    monkeypatch.setitem(host.submit.__globals__, "_get", lambda _pipe: results.pop(0))
+    return host, messages, adapter["XRFailure"]
+
+
+def _command(cid=7, credential=42):
+    return struct.pack("<12d", 5, cid, 1, 0.02, 0.01, 0, 0.3, 0, credential, 0, 0, 0)
+
+
+def test_two_stage_receipt_does_not_expose_plant_credentials(monkeypatch):
+    sent = []
+    host, messages, failure = _isolated_host(monkeypatch, lambda data: sent.append(data) or True)
+    assert host.submit(_command())
+    assert sent == [_command()]
+    assert bytes.fromhex(messages[0]["request"]["payload"]) == _command(credential=0)
+    assert "payload" not in host.evidence["requests"][0]
+    assert messages[-1] == {"kind": "send_result", "sent": True}
+    with pytest.raises(failure):
+        host.submit(_command())
+    assert sent == [_command()]
+
+
+@pytest.mark.parametrize(
+    "send", [lambda _: False, lambda _: None, lambda _: (_ for _ in ()).throw(OSError())]
+)
+def test_failed_dispatch_rejects_even_a_successful_rpc(monkeypatch, send):
+    host, messages, failure = _isolated_host(monkeypatch, send)
+    with pytest.raises(failure):
+        host.submit(_command())
+    assert messages[-1] == {"kind": "send_result", "sent": False}
+    assert not host.evidence["requests"][0]["sent"]
+
+
+@pytest.mark.parametrize(
+    "receipt",
+    [
+        {"err_code": "DEADLINE_EXCEEDED"},
+        {"err_code": "UNAVAILABLE"},
+        {"states": ["running"]},
+        {"states": ["running", "failed"]},
+        {"states": ["running", "cancelled"]},
+        {"completion": "accepted"},
+        {"correlated": False},
+        {"request_id": "unbound"},
+        {"terminal": "failed"},
+    ],
+)
+def test_uncertain_or_failed_rpc_fences_dispatch(monkeypatch, receipt):
+    sent = []
+    host, _, failure = _isolated_host(
+        monkeypatch, lambda packet: sent.append(packet) or True, receipt=receipt
+    )
+    with pytest.raises((failure, TimeoutError)):
+        host.submit(_command())
+    with pytest.raises(failure):
+        host.submit(_command(8))
+    assert sent == [_command()]
+    assert host.evidence["requests"][0]["sent"] is True
+
+
+@pytest.mark.parametrize("corrupt", [True, False])
+def test_disallow_mismatched_request_or_missing_send(monkeypatch, corrupt):
+    host, _, failure = _isolated_host(
+        monkeypatch, lambda _: pytest.fail("unexpected write"), dispatch=corrupt, corrupt=corrupt
+    )
+    with pytest.raises(failure):
+        host.submit(_command())
+
+
+def test_denied_rpc_does_not_send(monkeypatch):
+    host, _, _ = _isolated_host(
+        monkeypatch,
+        lambda _: pytest.fail("old write"),
+        dispatch=False,
+        receipt=dict(err_code="PERMISSION_DENIED", states=[], terminal="", completion=""),
+    )
+    host._revoked = True
+    with pytest.raises(PermissionError):
+        host.submit(_command())
+    assert host.denied
+    assert not host.evidence["requests"][0]["attempted"]
