@@ -1,0 +1,31 @@
+{
+  "binary_name": "testbed35a_a2",
+  "binary_sha256": "c5a5650126cb86e8fe176da6ff91e82351b71b2de8ccbc9fee5f707485dc236a",
+  "frozen_assets_sha256": {
+    "frozen:N1_s29_175632/policy.pt": "b07c2d494a47cdae2a97fd9b2471d8f6f243049741e949414a5d099fa5148e3a",
+    "frozen:WbcBridgeCore.cpp.o": "0c96d22781e42c0f62ad9d3641d6840e2a793a9cc99799b09347148773325a83",
+    "frozen:arx5_ac1_floating.urdf": "403ce252c525437d66aa361a8a65b90bfe2b69dad0fcb1f7a17109582c7261bc",
+    "frozen:base.yaml": "b42c80faa2bb9e910cba0de65e0de9952d9c27643a9184a2475972bc1b642381",
+    "frozen:go2_x5.xml": "866fdf1fe40d81f72f430efa49254506588a86e3fc82b8ec60933e8f2c7e997a",
+    "frozen:scene.xml": "f85a5138ea76e4f60fead6281dc6b03b91455c738e4a0266875d3854aef7cec1",
+    "frozen:task_floating.info": "0b69bd58db364a01e87331b0e4e777a9684fda18a4f67fa60aee55174f72dcca",
+    "research/r34/PROTOCOL34.md": "9128714293fe43af5b775eb1a4839abeec0489f54ad6b42c30e424dc33fdb6b5",
+    "research/r34/scenes/scene_l_station.xml": "e381ef098b1bae8b85b8687a3aed872435efeed41f68a567bf594947dd9dc19c",
+    "research/r34/scenes/scene_two_station.xml": "a24203efa44762cf10bb0c60d44de2ef8650e2fc95fb7837a167a2ae5f98275a"
+  },
+  "locked_files_sha256": {
+    "research/r35a/PROTOCOL_A2.md": "716100b893458a04694e2032487b39d11e10dddc2cf6f4434187e7dfaee5afb4",
+    "research/r35a/a2/PROTOCOL_A2_SCREEN.md": "0e296a1973a5ec0327fe56276a04bd97bfe0e4d55c9556161cda639c5b052054",
+    "research/r35a/a2/build_a2.py": "df56bfc1ee43dc8f836d6a133d37a4e57ae9870ac0832e03695cf1891a8cc8ea",
+    "research/r35a/a2/plant35a_a2.cpp": "5afa654b65eae4c1597daedd2d07789a809266998e48c2281ddfca56dacb54c9",
+    "research/r35a/a2/policy_a2.py": "b4e62f61f72de21dfa61bed7b6afe54b82fad448bc99ad9a42c062ba247fcb70",
+    "research/r35a/a2/screen_a2.py": "29d69a064380e1eab687cf42301c1fffb4407493a4c6967ba83c5807a3a959e5",
+    "research/r35a/a2/verify_a2_screen.py": "ddcc746565f17032ee2524a51d55e5da5a59b7ed5ff5beef1aa8e1ce0987bfba",
+    "research/r35a/a2_candidates.json": "489afa7eae2564b8836ce96772695717f1dfe8caa839775fb02a581b1cf55f08",
+    "research/r35a/a2_lock_manifest.json": "5165e4058d22230e8f6ccb7253fb5cf2bc16d974c618d0227c405401c1ba43d9",
+    "research/r35a/testbed/solver35a.cpp": "eb3cadfc6f46d17f98c39b996d52cb7cca6858e096effa1d1330264177521337"
+  },
+  "plant35a_a2_cpp_sha256": "5afa654b65eae4c1597daedd2d07789a809266998e48c2281ddfca56dacb54c9",
+  "schema_version": "r35a_a2_screen_lock_manifest_v1",
+  "solver35a_cpp_sha256": "eb3cadfc6f46d17f98c39b996d52cb7cca6858e096effa1d1330264177521337"
+}
