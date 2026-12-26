@@ -1,7 +1,12 @@
 """No SDK or plant is launched in CI. Check the captured SDK fixture against the FSM."""
 
+import hashlib
 import json
+import os
 import socket
+import struct
+import subprocess
+import sys
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import asdict
 from pathlib import Path
@@ -100,7 +105,68 @@ def test_invalid_port_and_no_inferred_h2(tmp_path):
 
 
 def test_capture_matches_causal_trajectory():
-    trace = json.loads((REPORT / "XR.json").read_bytes())
+    # Use a reproducible BLAS kernel in a child interpreter for the synthetic
+    # fixture only. Never set CPU features or BLAS options on a live session.
+    subprocess.run(
+        [
+            sys.executable,
+            "-B",
+            "-c",
+            "import runpy,sys; runpy.run_path(sys.argv[1])['_check_capture']('XR_portable.json')",
+            str(Path(__file__).resolve()),
+        ],
+        cwd=ROOT,
+        check=True,
+        env=dict(os.environ, OPENBLAS_CORETYPE="Nehalem", OPENBLAS_NUM_THREADS="1"),
+    )
+
+
+def test_sealed_cpu_profiles():
+    # This is an exact cross-capture comparison, not a tolerance used at runtime.
+    profiles = []
+    for name, sha in [
+        ("XR.json", "bfac4716d7e845a9e2775ded962426b64131f5910d0ed2317bba4737bddb4530"),
+        ("XR_portable.json", "8bc8b58ef7f7e4fd17b530b9c66ca758674f9f3cb9ee254f5b680c24d5929ef2"),
+    ]:
+        data = (REPORT / name).read_bytes()
+        assert hashlib.sha256(data).hexdigest() == sha
+        log = json.loads(data)
+        profiles.append(log["cells"] + log["placement"] + log["race"])
+    differences = []
+    for native, portable in zip(*profiles, strict=True):
+        for key in (
+            "arm",
+            "scheduler",
+            "fixture",
+            "policy_identity",
+            "scenario",
+            "delay_ms",
+            "vision",
+            "sink",
+            "checked",
+            "terminal",
+        ):
+            assert native[key] == portable[key]
+        for a, b in zip(native["proposals"], portable["proposals"], strict=True):
+            if a == b:
+                continue
+            x, y = a["packet"], b["packet"]
+            assert a == dict(b, packet=x)
+            assert x[:3] + x[6:] == y[:3] + y[6:]
+            assert x[3:6] == [-0.005239891558627059, -0.13974417219876453, 0.006641526401052995]
+            assert y[3:6] == [-0.005239891558627058, -0.1397441721987645, 0.006641526401052994]
+            differences.append((native["scenario"], native["arm"], native["delay_ms"], a["tick"]))
+            for session, packet in [(native, x), (portable, y)]:
+                rpc = next(t for t in session["xr"] if t["cid"] == packet[1])
+                assert (
+                    hashlib.sha256(struct.pack("<12d", *packet)).hexdigest()
+                    == rpc["payload_sha256"]
+                )
+    assert differences == [("start", arm, 0, 2) for arm in ("00", "10", "11", "01")]
+
+
+def _check_capture(name):
+    trace = json.loads((REPORT / name).read_bytes())
     assert trace["physical_starts"] == 0
     assert [len(trace[k]) for k in ("cells", "placement", "race")] == [10, 5, 2]
     for row in trace["cells"] + trace["placement"] + trace["race"]:

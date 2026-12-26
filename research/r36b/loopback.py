@@ -229,6 +229,7 @@ def main():
     cells = allocations()
     # Select metadata only. Use one F1 allocation at each delay, no environment scripts.
     out = dict(physical_starts=0, mode="CPU synthetic feedback only; no task acceptance", cells=[])
+    out["requested_blas_core"] = os.environ.get("OPENBLAS_CORETYPE")
     for delay in (0, 40):
         block = next(
             c["block_id"] for c in cells if c["template"] == "F1" and c["delay_ms"] == delay
@@ -281,7 +282,7 @@ def main():
 if __name__ == "__main__":
     if sys.argv[1:] == ["--memory-only"]:
         main()
-    elif not sys.argv[1:]:
+    elif sys.argv[1:] in ([], ["--portable-cpu"]):
         sandbox.require(
             Path.cwd() == ROOT
             and subprocess.run(
@@ -316,6 +317,8 @@ if __name__ == "__main__":
                 RUA_HOST_NET=os.readlink("/proc/self/ns/net"),
                 OMP_NUM_THREADS="1",
                 OPENBLAS_NUM_THREADS="1",
+                # Optional reference kernel for this synthetic CPU probe only.
+                **({"OPENBLAS_CORETYPE": "Nehalem"} if sys.argv[1:] else {}),
             ),
         )
     else:

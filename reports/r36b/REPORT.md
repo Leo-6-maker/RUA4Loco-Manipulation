@@ -56,7 +56,7 @@
 
 ## 5　复现与回归
 
-锁定环境本地 147 项 R36 专项通过。全库初次收集发现同名测试，已改用独立文件名。复测 1,423 项通过、8 项跳过，Ruff、格式及 404 条历史账本通过。通用 drop.xml 无头检查 20,000 步，E001 验证 90 个 mock 回合，两者均与 R36 新任务分离。下列前五项可在普通开发树执行。其余限具备原机原件或只读 SDK 的空闲环境。XR CPU 工具内部持锁，墙钟数值会随系统变化。
+锁定环境首轮 147 项 R36 专项通过。全库初次收集发现同名测试，已改用独立文件名。复测 1,423 项通过、8 项跳过，Ruff、格式及 404 条历史账本通过。通用 drop.xml 无头检查 20,000 步，E001 验证 90 个 mock 回合，两者均与 R36 新任务分离。下列前五项可在普通开发树执行。其余限具备原机原件或只读 SDK 的空闲环境。XR CPU 工具内部持锁，墙钟数值会随系统变化。
 
 ```bash
 uv sync --locked
@@ -69,3 +69,20 @@ D="$HOME/rua-experiments/r35b"
 OPENBLAS_NUM_THREADS=1 flock -n "$HOME/.cache/rua/r35-physics.lock" .venv/bin/python -B -m research.r36b.history "$D/run-b43-xAYlNrA7" "$D/g3-ce7f2a28-run" | cmp - reports/r36b/history.json
 .venv/bin/python -B -m research.r36b.timeplot "$D/g3-ce7f2a28-run/01055062be051190528a0de6" | cmp - reports/r36b/timeplot.svg
 ```
+
+## 6　跨数值内核复算反例与修订
+
+首版报告提交 `593243d3dcfa44652baee50a9d080f5d3ef948e4` 的 [CI 失败记录](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/actions/runs/51953503883) 保留。此前相同代码的候选 CI 通过，原机也通过。报告提交未修改代码。原机分别指定 SkylakeX 与 Haswell、Nehalem、Sandybridge 的 OpenBLAS 分派，后三种均能复现同一失败。无法仅从远端日志确定失败主机实际使用的分派。
+
+差异恰在起始夹具 0 ms、第 2 拍、00/10/11/01 的 ARM 1002。饱和参考三分量各相差 1 ULP，导致载荷散列不同。该例中视觉行、已记录状态摘要、阶段、动作类别、发送列表和撤回一致。不能假设在真实接触、不同采样时序下这种差异永远无害。以后联合物理实验需一并登记 CPU、数值库及分派，在同一原机复核。
+
+新增 [固定 CPU 内核回环](XR_portable.json)，仍为 17 个真实 XR 合成会话，0 次 R36 物理启动。它仅用于复算可移植性，不叠加试验数。原始 [XR.json](XR.json) 未改，原机按原路径逐字段精确重放，CI 在独立子进程使用 Nehalem 分派重放可移植夹具。两次封存都锁定整文件摘要，4 个差异包逐一锁定两组精确值及回执消息摘要。未放宽误差，未改变实际执行器、策略、仲裁、控制器或评分。
+
+```bash
+.venv/bin/python -I -B research/r36b/loopback.py --portable-cpu
+uv run --locked pytest -q tests/r36b/test_public_r36.py -k 'capture or profiles'
+# 原机默认分派核对首份回环
+.venv/bin/python -B -c 'import runpy;runpy.run_path("tests/r36b/test_public_r36.py")["_check_capture"]("XR.json")'
+```
+
+修订后本地 R36 专项 148 通过，全库 1,424 通过、8 项跳过。两项数值复算测试在 Haswell 与 SkylakeX 两种父进程设置下均通过。

@@ -9,6 +9,7 @@
   "executions": {
     "G0_XR_sessions": 17,
     "XR_revision": "6865484ca739228f814a6a1485e0d66db23846c5",
+    "additional_portability_sessions_excluded": 17,
     "denied_mutations": 153,
     "development_sessions_excluded": [
       10,
@@ -48,8 +49,8 @@
   "local_regression": {
     "drop_xml_steps": 20000,
     "e001_mock": 90,
-    "focused": 147,
-    "passed": 1423,
+    "focused": 148,
+    "passed": 1424,
     "r34": 404,
     "ruff": true,
     "skipped": 8
@@ -64,9 +65,18 @@
     "results": null,
     "templates": 6
   },
+  "portability": {
+    "failed_ci": 51953503883,
+    "failure": "4 fixture ARM requests differ by 1 ULP per xyz value",
+    "kernel": "Nehalem",
+    "production_changes": [],
+    "reference": "XR_portable.json",
+    "scope": "CPU fixture only; execution and physical judgement unchanged"
+  },
   "sha256": {
-    "reports/r36b/REPORT.md": "ca2f3f001e9d63d637ab4882224a7bc7e47924480084ed846cba1f88338fc5f4",
+    "reports/r36b/REPORT.md": "3bfc471f2e5ba9f971f6031e70c8bde71afa35c82c79e19636cf37b2201fd965",
     "reports/r36b/XR.json": "bfac4716d7e845a9e2775ded962426b64131f5910d0ed2317bba4737bddb4530",
+    "reports/r36b/XR_portable.json": "8bc8b58ef7f7e4fd17b530b9c66ca758674f9f3cb9ee254f5b680c24d5929ef2",
     "reports/r36b/blind/README.md": "2444d9e929c308375ccff861e1222635251d5a52019448076e50d655306019e8",
     "reports/r36b/blind/historical.json": "0f70cc6872aa6a5d70dd833d0ecc071a20b589a89cd08c7277c5053638dc6347",
     "reports/r36b/development/CPU.json": "3808c2c3b07350040c3ba551976db9a576d048619057f037173e4d77f6dea8da",
@@ -92,7 +102,7 @@
     "research/r36b/evidence.py": "207dc0685c6efe14f9af04dcfb98972673e3601823372da740dbd1caa7fec439",
     "research/r36b/exchange.py": "38006c97156db04b7a01dc3918aad2be4ecd578b7d61807706a1f9dcf76ac835",
     "research/r36b/history.py": "f35f3adc645092ea8bb224f54ded3651fd84aaf13727463a4d9b9e1ff5f69c6e",
-    "research/r36b/loopback.py": "a6748406c3b6e27be85ccfd7343eea21511a41cc9764c0bdf813776793c7472b",
+    "research/r36b/loopback.py": "766d8e7605cede04411307cd55f17c0f0f160ad2d13fb6d13ec44547177eecf1",
     "research/r36b/policy.py": "bf2dabdba00d4d1e47d925cf74129568ac955c33d461fbe46149a51b5a913265",
     "research/r36b/replay.py": "bd2dba2b3b5e922edee18aad76c654ae44c1b0ed29b5bb3d59a8e276b7f8d02e",
     "research/r36b/runtime.py": "ae2470909dd2216edeebbf348fbfb421a4df18b07298129f16d7075b82599308",
@@ -104,7 +114,7 @@
     "tests/r36b/test_blind.py": "c1973c03d55cf49a120533c577b3abe67ac8c196501abd1cbae4776c992c552c",
     "tests/r36b/test_evidence.py": "816377709fcbecf12333de8e94d601620298aa5e95c0bd47071e759a7b2dbad1",
     "tests/r36b/test_policy.py": "f1854c8ef7578410f821da46d53bbeb5cfe72e935b611c069da7b71600b31098",
-    "tests/r36b/test_public_r36.py": "a672581fdeb2c126a095423a9ebe500d05e447e81f9b5b7bafc92af6818d864d",
+    "tests/r36b/test_public_r36.py": "0ed8cc29e550104f6294d7ba6a7e47a3589b835bcb79ad61e7bb70f1471a9fc8",
     "tests/r36b/test_vision.py": "10aa60231f7cf956a7a126d9a24e259f2b50c2a56fa009657f681ced495fcbb9"
   },
   "stage": "R36-B/G0"
