@@ -6,8 +6,10 @@ with reviewed evidence and pinned revisions when publishing a new research miles
 
 For R35 read [NEXT.md](NEXT.md) before writing. It defines the shared clocks,
 evidence, physical-run lock, ownership boundaries and review gates.
-- agy owns [A2-CF](docs/plans/R35A_COUNTERFACTUAL.md) on `research/r35a-agy`.
-- Codex owns [B4 timing analysis](docs/plans/R35B_TIMING.md) on `engineering/r35b-codex`.
+- agy owns [A2-CF evidence and T1-S2](docs/plans/R35A_T1_REVIEWED.md) on `research/r35a-agy`.
+  The 25-cell batch is closed. Only the revised T1-S2 prefix screen (up to 16) has conditional approval.
+  No new recovery branches are authorized.
+- Codex owns [B4 timing analysis](docs/plans/R35B_CONTACT.md) on `engineering/r35b-codex`.
   Keep `integration/r35-g3-codex` read-only. Both B3 and G3 grants are spent.
   B4 currently covers archived data, CPU experiments and a proposal for a new run.
 - GPT-Chat audits both SHAs and reports, maintains the shared index and issues

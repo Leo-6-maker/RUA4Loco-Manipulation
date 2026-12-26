@@ -4,7 +4,7 @@
 
 ## R35 · Independent review and next experiments
 
-**[B3 and G3 results review](reports/SYS0_R35_B_RESULTS.md)** · [Joint gate](NEXT.md) · [A · agy](docs/plans/R35A_COUNTERFACTUAL.md) · [B · Codex](docs/plans/R35B_TIMING.md)
+**[A2-CF review](reports/SYS0_R35_A2_RESULTS.md)** · [B3 and G3 review](reports/SYS0_R35_B_RESULTS.md) · [Joint gate](NEXT.md) · [A · agy](docs/plans/R35A_T1_REVIEWED.md) · [B · Codex](docs/plans/R35B_CONTACT.md)
 
 In 12 asynchronous simulation pairs, pre-write arbitration increased full acceptance
 from 9/12 to 12/12. All three gains occurred on XR with 40 ms of added delay.
@@ -17,8 +17,12 @@ retain their original scores.
 
 At 15 selected late decisions, neither of the tested recovery routes delivered
 on time. Holding preserved table support in all 15. [A2 screening](reports/SYS0_R35_A2_REVIEW.md) selected seven states from 36 prefixes.
-Up to 25 simulated branches are conditionally authorized after the state, scoring and
-runtime checks. Both 10.8 to under 12 second strata remain empty. Implementations remain on separate branches.
+Across four states within the arm envelope, arm-first recovery reached the physical
+deadline in 4/4 cases versus 3/4 for base-first recovery. Timely credible delivery was
+3/4 versus 2/4. The gains came from different states. Base-first recovery missed
+the deadline in all three tested states outside the envelope. These are selected
+simulation cases. The review calls for archived command checks and a separate
+prefix screen near the time threshold. Implementations remain on separate branches.
 
 ## Audited research baseline · SYS0-R34
 

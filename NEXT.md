@@ -1,16 +1,16 @@
 # R35 · RUA 与 System0 之间的 Execution Harness
 
-2026-12-26 · [B3 与 G3 结果复审](reports/SYS0_R35_B_RESULTS.md) · [A2 主审复核](reports/SYS0_R35_A2_REVIEW.md) · [B3 与 G3 启动裁决](reports/SYS0_R35_B_LAUNCH.md) · [A1 与 B1 复核](reports/SYS0_R35_FOLLOWUP_REVIEW.md) · [G2 审计](reports/SYS0_R35_G2_AUDIT.md) · [接手指南](HANDOFF.md)
+2026-12-26 · [A2-CF 结果复审](reports/SYS0_R35_A2_RESULTS.md) · [B3 与 G3 结果复审](reports/SYS0_R35_B_RESULTS.md) · [A2 主审复核](reports/SYS0_R35_A2_REVIEW.md) · [B3 与 G3 启动裁决](reports/SYS0_R35_B_LAUNCH.md) · [A1 与 B1 复核](reports/SYS0_R35_FOLLOWUP_REVIEW.md) · [G2 审计](reports/SYS0_R35_G2_AUDIT.md) · [接手指南](HANDOFF.md)
 
-**当前裁决**　G3 同步 R0 保真通过。B3.1 在 XR +40 ms 的完整验收从 0/3 到 3/3，物理交付和按时可信声明均无增加。跨通路机制判据未通过。两份 B 许可已消费，不再启动。Codex 立即开展[原始轨迹复核与时序研究](docs/plans/R35B_TIMING.md)。新闭环试验需另审。A2-S 复算入选 7 个状态。按[新任务书](docs/plans/R35A_COUNTERFACTUAL.md)有条件批准 A2-CF 最多 25 格。满足同态、评分与原机条件后可直接运行。不得补采或启动 42 格全表。main 保留 R34 运行基线。
+**当前裁决**　[A2-CF 限定通过](reports/SYS0_R35_A2_RESULTS.md)。原 25 格结束，禁止补跑。4 个域内状态中，ARM 在 13 号赢物理交付，在 04 号赢可信声明。3 个域外 BASE 均未交付。按新计划先查旧档与时序。仅有条件批准 agy 的 T1-S2 修订版 16 条前缀筛查。Codex 继续 B4 原始轨迹与离线研究。G3 同步通过，B3 改善限于 XR +40 ms 的可信验收，两个启动许可均已消费。禁止将 A2-CF、原 T1 纸面表或 B4.3 设计作为启动许可。main 保留 R34 运行基线。
 
 | 负责人 | 当前任务 | 工作分支与起点 | 停止点 |
 |---|---|---|---|
-| agy | [A2-CF 同状态恢复](docs/plans/R35A_COUNTERFACTUAL.md) | research/r35a-agy · [910eb2bf](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/blob/910eb2bfd4cbdab61d5c1b09548ab648e8bec5fc/reports/r35a/a2_screen/A2_SCREEN_REPORT.md) | [固定 25 格](reports/audit_r35/A2_CF_MATRIX.json)，7 个状态，零补跑。分开报告 3 个拒绝和 4 个放行，提交结果后停审。T1 只做独立方案 |
-| Codex | [B4 闭爪与写前时序](docs/plans/R35B_TIMING.md) | engineering/r35b-codex · `267bfecf`，只读 G3 `f4f7237a` | 原始 24 次闭爪、F2 重抓三路、原前缀离线检验。提交结果和新试验方案，新增仿真 0 格 |
-| GPT-Chat | [B3 与 G3 复核](reports/SYS0_R35_B_RESULTS.md) · [A2 反例](reports/audit_r35/A2_PROBES.md) | 复核 A2 反事实及 B4 原始轨迹 | 先查失败、分歧和物理影响，再决定新执行版本与合并范围 |
+| agy | [恢复预算与 T1-S2](docs/plans/R35A_T1_REVIEWED.md) | research/r35a-agy · `ade9330d` | A0 原件补证、A1 历史截点。满足新条件才可一次执行[最多 16 条前缀](reports/audit_r35/T1_S2_MATRIX.json)。新恢复分支 0 格 |
+| Codex | [B4 抓取接触与相位](docs/plans/R35B_CONTACT.md) | engineering/r35b-codex · `267bfecf`，只读 G3 `f4f7237a` | B4.1 物理补证、B4.2 离线干预。[B4.3 同一份 12 格方案](reports/audit_r35/B4_CONTACT_DESIGN.json)提交固定版本后停审，新增物理 0 格 |
+| GPT-Chat | [A2-CF 反例](reports/audit_r35/A2CF_RECOUNT.md) · [B3 与 G3 复核](reports/SYS0_R35_B_RESULTS.md) | 查两个分支的实际 SHA 和原始证据 | 复核真实物理与声明端点是否翻转，分别决定 T1 反事实与新 B4 仿真版本 |
 
-各自在现有工作树执行 `git fetch origin`，再用 `git show origin/main:NEXT.md` 和 `git show origin/main:docs/plans/R35A_COUNTERFACTUAL.md` 或 `git show origin/main:docs/plans/R35B_TIMING.md` 读取任务书。无需合并 main。共同研究基线仍为 [f56f27d4](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/blob/f56f27d4dbbbdd56c860f34ba8a39629f308632b/NEXT.md)。保留现有分支、工作树、原始封存和协议。
+各自在现有工作树执行 `git fetch origin`，再用 `git show origin/main:NEXT.md` 和 `git show origin/main:docs/plans/R35A_T1_REVIEWED.md` 或 `git show origin/main:docs/plans/R35B_CONTACT.md` 读取任务书。无需合并 main。共同研究基线仍为 [f56f27d4](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/blob/f56f27d4dbbbdd56c860f34ba8a39629f308632b/NEXT.md)。保留现有分支、工作树、原始封存和协议。
 
 <a id="joint-g3"></a>
 

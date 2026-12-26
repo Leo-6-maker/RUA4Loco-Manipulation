@@ -6,9 +6,9 @@ main 包含 R34 的完整公开研究树和历史 CPU 回归。R33 已在专用�
 
 ## R35 结果复核与下一步
 
-[B3 和 G3 独立复算](../reports/SYS0_R35_B_RESULTS.md) · [联合条件](../NEXT.md#joint-g3) · [agy](plans/R35A_COUNTERFACTUAL.md) · [Codex](plans/R35B_TIMING.md)
+[B3 和 G3 独立复算](../reports/SYS0_R35_B_RESULTS.md) · [联合条件](../NEXT.md#joint-g3) · [agy](plans/R35A_T1_REVIEWED.md) · [Codex](plans/R35B_CONTACT.md)
 
-A 的自然恢复 0/15，桌面 HOLD 保持支撑 15/15，平均少走 0.186 m。F3 s5 的机身系真值横向偏移为 +168.0412 mm，已撤回噪声跨界解释。[最新 A2 筛查](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/blob/910eb2bfd4cbdab61d5c1b09548ab648e8bec5fc/reports/r35a/a2_screen/A2_SCREEN_REPORT.md)提交了 36 条前缀，入选 7/12，T1 两层均为空，[主审](../reports/SYS0_R35_A2_REVIEW.md)有条件批准最多 25 格，检验 3 个拒绝与 4 个放行，尚无新分支结果。
+A 的自然恢复 0/15，桌面 HOLD 保持支撑 15/15，平均少走 0.186 m。F3 s5 的机身系真值横向偏移为 +168.0412 mm，已撤回噪声跨界解释。[最新 A2 筛查](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/blob/910eb2bfd4cbdab61d5c1b09548ab648e8bec5fc/reports/r35a/a2_screen/A2_SCREEN_REPORT.md)提交了 36 条前缀，入选 7/12，T1 两层均为空。后续 [A2-CF 25 格复审](../reports/SYS0_R35_A2_RESULTS.md)限定通过。3 例域外 BASE 均未达标，4 例域内 ARM 和 BASE 分别物理达标 4/4 与 3/4、按时可信交付 3/4 与 2/4。原始事件、截止应用与声明还需补核。修订版 T1-S2 仅有条件放行 16 条前缀。
 
 B 的[历史公共接口](../reports/SYS0_R35_FOLLOWUP_REVIEW.md)双窗达标 8/8，完整验收 6/8，原始分数不变。B3.1 新实验物理交付和按时可信声明均为两组 12/12，完整验收从 9/12 到 12/12，改善仅在 XR +40 ms。Direct 未出现基线冲突。G3 的 12 项分配目标、8 个公共格和 84 项规范化比较均通过。旧许可均已消费。B4 从 24 次闭爪与 F2 重抓的原始轨迹开始，暂不启动新仿真。各技术分支未合并。
 
