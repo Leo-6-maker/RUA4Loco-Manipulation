@@ -1,0 +1,67 @@
+{
+  "route": "R35-A",
+  "owner": "agy",
+  "campaign_tag": "r35a_v1_20261226",
+  "gates_completed": [
+    "G1"
+  ],
+  "git": {
+    "head_sha": "c47a93e6a0314d97520ae26938a78606507dcf5c",
+    "branch": "research/r35a-agy",
+    "baseline_main_sha": "f56f27d4dbbbdd56c860f34ba8a39629f308632b",
+    "codex_branch_sha": "e5e73aee526321d9662e90804b724cf4b0df0d70",
+    "dirty": true
+  },
+  "protocol_sha256": "ad997f3fda75463af7c437db5dbd1e5f4e0aa1b4207f17a7b3cd1aac2363faea",
+  "matrix_sha256": "96a89b776c5993e37c8c8de01193cb1f12db74a6142404336a831646757332d3",
+  "scorer_sha256": "8b98e113740b337827780f1ceee0dc3d7dc8a6413fb1b512df449e298a21ae9b",
+  "lock_manifest_sha256": "d210471d31a20c75bdb86093a3df530af1ee127d73750214851dcfd486bf571f",
+  "build_assets_sha256": {
+    "/home/leon/.cache/rua-e003-r2/share/go2_x5_ocs2/config/task_floating.info": "0b69bd58db364a01e87331b0e4e777a9684fda18a4f67fa60aee55174f72dcca",
+    "/home/leon/projects/rua-native-sys0/outputs/SYS0/bench/20261221T121836.539464Z_696f35ec/go2_x5.xml": "866fdf1fe40d81f72f430efa49254506588a86e3fc82b8ec60933e8f2c7e997a",
+    "/home/leon/projects/rua-native-sys0/outputs/SYS0/bench/20261221T121836.539464Z_696f35ec/scene.xml": "f85a5138ea76e4f60fead6281dc6b03b91455c738e4a0266875d3854aef7cec1",
+    "/home/leon/projects/wbc_mujoco_minimal/build/go2_x5_ocs2/CMakeFiles/go2_x5_ocs2_node.dir/src/WbcBridgeCore.cpp.o": "0c96d22781e42c0f62ad9d3641d6840e2a793a9cc99799b09347148773325a83",
+    "/home/leon/projects/wbc_mujoco_minimal/install/share/go2_x5_description/urdf/arx5_ac1_floating.urdf": "403ce252c525437d66aa361a8a65b90bfe2b69dad0fcb1f7a17109582c7261bc",
+    "/home/leon/projects/wbc_mujoco_minimal/src/ctrl/rl_sar/policy/go2_x5/N1_s29_175632/policy.pt": "b07c2d494a47cdae2a97fd9b2471d8f6f243049741e949414a5d099fa5148e3a",
+    "/home/leon/projects/wbc_mujoco_minimal/src/ctrl/rl_sar/policy/go2_x5/base.yaml": "b42c80faa2bb9e910cba0de65e0de9952d9c27643a9184a2475972bc1b642381",
+    "/home/leon/rua-outputs/r35a/build/testbed35a": "607019afff0e386b7ff636d6f13531f591fa7e56e0d3bac2976781548949e1e5",
+    "research/r34/PROTOCOL34.md": "9128714293fe43af5b775eb1a4839abeec0489f54ad6b42c30e424dc33fdb6b5",
+    "research/r34/scenes/scene_l_station.xml": "e381ef098b1bae8b85b8687a3aed872435efeed41f68a567bf594947dd9dc19c",
+    "research/r34/scenes/scene_two_station.xml": "a24203efa44762cf10bb0c60d44de2ef8650e2fc95fb7837a167a2ae5f98275a",
+    "research/r35a/testbed/plant35a.cpp": "7e8415e57dbde2ece625f67bce93404882616ad08490041a799d06a67004a63a",
+    "research/r35a/testbed/solver35a.cpp": "eb3cadfc6f46d17f98c39b996d52cb7cca6858e096effa1d1330264177521337"
+  },
+  "environment": {
+    "python": "3.11.18",
+    "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "numpy": "2.2.6"
+  },
+  "rng_streams": {
+    "deployable_obs_seed_formula": "int(sha256(f'obs_{case_key}')[:8], 16)",
+    "command_token_formula": "int(sha256(f'{orig_id}_{arm}')[:7], 16)"
+  },
+  "command": "research/r35a/run_r35a.py --campaign r35a_v1_20261226 --gate G1 --workers 3",
+  "planned_counts": {
+    "states": 15,
+    "g1_batch_a_states": 7,
+    "g1_cells": 35,
+    "g2_batch_b_states": 8,
+    "g2_cells": 32,
+    "total_planned_cells": 67,
+    "ineligible_arm_cells": 8
+  },
+  "actual_counts": {
+    "executed_cells": 35,
+    "pending_cells": 32,
+    "ineligible_arm_cells": 8,
+    "safety_stops": 0,
+    "false_claims": 0
+  },
+  "exceptions_and_reruns": [],
+  "artifacts_sha256": {
+    "episodes.csv": "0f6894bf169395202feb681751d1e73b15647273855985ab992a4f11ef45a211",
+    "branches.csv": "888756d99ce22b6ba89a2ce1335ea18d3057288dcf1aa9753ee875c6c731a3c0",
+    "prefix_checks.csv": "73feabd7aa539db9a33e43d9ea83bbd4ccbb6681164588228dd0298e6dcfb604",
+    "events.jsonl": "24d1ad0a32decb8aa807008a58fd366e1e0549f0f2e5bee3113eb569f4bc791d"
+  }
+}

@@ -1,0 +1,16 @@
+rank,batch,case_key,obs_mode,layout,expected_remain_s,expected_dy_B_m,orig_B1_at42,orig_B1_reason,orig_H1_reason,HOLD_120_stable,HOLD_42_stable,HOLD_44_stable,HOLD_natural_at42,HOLD_obj_drift_mm,HOLD_path_m,ARM_status,ARM_at42,ARM_claim42,ARM_first_win_s,ARM_retract_s,ARM_settle_s,ARM_pure,ARM_hybrid_walk,ARM_path_m,ARM_reason,BASE_at42,BASE_claim42,BASE_first_win_s,BASE_retract_s,BASE_settle_s,BASE_path_m,BASE_reason
+1,A,C34_F7_late_time_infeasible_b_s0,oracle,two_station_parallel,10.63,0.1311,False,timeout_42,hold_truncated_120,True,True,True,False,0.0,1.3301,executed,False,False,,,,True,False,1.3326,timeout_42,False,False,,,,1.5661,timeout_42
+2,A,C34_F7_late_time_infeasible_b_s6,oracle,two_station_parallel,10.49,0.1369,False,timeout_42,hold_truncated_120,True,True,True,False,0.0,1.3249,executed,False,False,,,,True,False,1.3276,timeout_42,False,False,,,,1.5847,timeout_42
+3,A,L34_L3_late_time_infeasible_90deg_s0,oracle,l_station_90deg,9.35,0.151,False,timeout_42,hold_truncated_120,True,True,True,False,0.0,0.8575,executed,False,False,,,,True,False,0.86,timeout_42,False,False,,,,1.0264,timeout_42
+4,A,C34_F7_late_time_infeasible_b_s1,oracle,two_station_parallel,10.64,0.1314,False,timeout_42,hold_truncated_120,True,True,True,False,0.0,1.3286,executed,False,False,,,,True,False,1.3312,timeout_42,False,False,,,,1.5653,timeout_42
+5,A,C34_F7_late_time_infeasible_b_s2,oracle,two_station_parallel,10.62,0.1318,False,timeout_42,hold_truncated_120,True,True,True,False,0.0,1.3279,executed,False,False,,,,True,False,1.3305,timeout_42,False,False,,,,1.5643,timeout_42
+6,A,C34_F7_late_time_infeasible_b_s5,oracle,two_station_parallel,10.63,0.1318,False,timeout_42,hold_truncated_120,True,True,True,False,0.0,1.3277,executed,False,False,,,,True,False,1.3303,timeout_42,False,False,,,,1.5642,timeout_42
+7,A,C34_F7_late_time_infeasible_b_s7,oracle,two_station_parallel,10.65,0.1325,False,timeout_42,hold_truncated_120,True,True,True,False,0.0,1.3274,executed,False,False,,,,True,False,1.33,timeout_42,False,False,,,,1.5762,timeout_42
+8,B,C34_F7_late_time_infeasible_b_s3,oracle,two_station_parallel,10.54,0.2056,,,,,,,,,,ineligible_dy_gt_165mm,,,,,,,,,,,,,,,,
+9,B,C34_F7_late_time_infeasible_b_s4,oracle,two_station_parallel,10.54,0.2054,,,,,,,,,,ineligible_dy_gt_165mm,,,,,,,,,,,,,,,,
+10,B,D34_F7_late_time_infeasible_b_s2,deployable,two_station_parallel,10.35,0.167,,,,,,,,,,ineligible_dy_gt_165mm,,,,,,,,,,,,,,,,
+11,B,D34_F7_late_time_infeasible_b_s3,deployable,two_station_parallel,10.43,0.2122,,,,,,,,,,ineligible_dy_gt_165mm,,,,,,,,,,,,,,,,
+12,B,L34_L3_late_time_infeasible_90deg_s1,oracle,l_station_90deg,9.59,0.24,,,,,,,,,,ineligible_dy_gt_165mm,,,,,,,,,,,,,,,,
+13,B,L34_L3_late_time_infeasible_90deg_s2,oracle,l_station_90deg,9.22,0.2827,,,,,,,,,,ineligible_dy_gt_165mm,,,,,,,,,,,,,,,,
+14,B,L34_L3_late_time_infeasible_90deg_s3,oracle,l_station_90deg,9.45,0.2859,,,,,,,,,,ineligible_dy_gt_165mm,,,,,,,,,,,,,,,,
+15,B,L34_L3_late_time_infeasible_90deg_s4,oracle,l_station_90deg,9.13,0.1678,,,,,,,,,,ineligible_dy_gt_165mm,,,,,,,,,,,,,,,,
