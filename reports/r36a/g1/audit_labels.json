@@ -1,0 +1,33 @@
+{
+  "schema_version": "r36a_g1_audit_labels_v2",
+  "inputs_sha256": "32699ec03a0f23bf96ab06ada08ce0e471ee8dea6717671ccc80f087bc5b1d33",
+  "v1_fixture_reference_sha256": "458749b8f15ed82bc5d15760520aaf2d976b2217263ebcea54b76d35b062fc9d",
+  "v1_role": "negative_controls_only",
+  "cases": {
+    "FX01": {
+      "original_v1_id": "FX01_d2_table_contact_vertical_stall",
+      "mechanism": "Sustained B-table support (6 consecutive distinct usable sources, obj_spd < 25 mm/s) with verified applied descent progress 0.30 mm < 2.0 mm and ee_z=0.5448 m > PLACE_Z+6.5 mm.",
+      "semantic_distinction": "B1/H1/H2_D3_only emit MOVE_ARM 1005 at tick 2628; H2_D2_only/H2_full switch to RELEASE at tick 2628 (NOOP) and emit GRIP(0.044) 1005 at tick 2629."
+    },
+    "FX02": {
+      "original_v1_id": "FX02_d2_first_touch_unsettled_wait",
+      "mechanism": "First B-table touch at tick 2049 with only 1 distinct B-support source (prior frame 2048 was airborne sup=0); subsequent frames 2050..2054 build 6 consecutive distinct stable sources.",
+      "semantic_distinction": "B1 emits MOVE_ARM 1003 at tick 2049 (joint error > 7 mm); H1/H2_D3_only enter RELEASE at tick 2049 (NOOP) and emit GRIP(0.044) 1003 at tick 2050; H2_D2_only/H2_full WAIT ticks 2049..2053, inherit H1 RELEASE at tick 2054, and emit GRIP(0.044) 1003 at tick 2055."
+    },
+    "FX03": {
+      "original_v1_id": "FX03_d2_dropped_obs_bounded_wait",
+      "mechanism": "Dropped/repeated vision frame at tick 2300 (src=2294, upd=2297 -> total_age=6, repeat_age=3) while proprioception stays live (sim_t==obs_t); fresh usable frame arrives at tick 2301.",
+      "semantic_distinction": "B1/H1/H2_D3_only enter RELEASE at tick 2300 (NOOP) and emit GRIP(0.044) 1004 at tick 2301; H2_D2_only/H2_full WAIT at tick 2300 (stale_wait=1), inherit H1 RELEASE at tick 2301 on fresh source, and emit GRIP(0.044) 1004 at tick 2302."
+    },
+    "FX04": {
+      "original_v1_id": "FX04_d3_borderline_obs_age_fallback_to_base",
+      "mechanism": "Borderline lateral offset dy=+0.150 m at t_rem=14.60 s with 5 consecutive dropped frames (src=2732, upd=2735 -> 3+5, repeat_age=5).",
+      "semantic_distinction": "B1 enters WALK_EXEC at 2740 (NOOP) -> WALK 1011 at 2741; H1/H2_D2_only enter REGRASP_B_OPEN at 2740 (NOOP) -> GRIP 1011 at 2741; H2_D3_only/H2_full contract ARM reach by 20 mm (eff_dy=0.145 < 0.150) and reject 3wp BASE (15.0+0.5=15.5 > 14.60 s) -> OP_RELEASE (HOLD) 1011 at 2740."
+    },
+    "FX05": {
+      "original_v1_id": "FX05_d3_out_of_domain_time_infeasible_safe_hold",
+      "mechanism": "Out-of-domain dy=+0.220 m at t_rem=12.00 s under nominal vision (src=2997, upd=3000 -> 3+0).",
+      "semantic_distinction": "B1 enters WALK_EXEC at 3000 (NOOP) -> WALK 1013 at 3001; H1/H2_D2_only/H2_D3_only/H2_full all emit OP_RELEASE (control handover HOLD, NOT gripper open) 1013 at tick 3000."
+    }
+  }
+}
