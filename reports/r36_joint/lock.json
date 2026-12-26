@@ -1,6 +1,8 @@
 {
   "allocation_sha256": "3c9645d101abcf4723275553931923121a49c2ebae4189edd638267dd582218e",
   "approval_path": "reports/audit_r36/J1_APPROVAL.json",
+  "conditional_path": "origin/main:reports/audit_r36/J1_CONDITIONAL.json",
+  "conditional_runner": "scripts/r36_j1_gate.py",
   "count": 160,
   "deadline": 4200,
   "environment_sha256": "97c438312914e9091c19c0d0def95589499abe2c4853796e658f48bb64855958",
@@ -168,14 +170,20 @@
     }
   },
   "modules": {
+    "research/r36_joint/closeout.py": "b6f9a6a090963654f2855402dac2f063ee8aa622cb5e966f9d414ee8d5d3cb0b",
+    "research/r36_joint/collect.py": "ba4d1881e8c118f517de7d2aa260ca958e72ff2831533ed16025e04b570fa4cb",
     "research/r36_joint/fx.py": "d310cee351c265681f10029f0bf8f80d668eea8ab68c374384f66a931ee35f0a",
+    "research/r36_joint/host.py": "f95ee1526c7e28e363d600e4dd79ea2549bf74c423cc8623e12a516a49e97f70",
     "research/r36_joint/island.py": "4db5c2ec7dd54b6bc856dc11b07a4beda94f53e4a4a6e84f337b7116ad10778e",
-    "research/r36_joint/launch.py": "38db432e95215e05b28ede7da1cc8083d22192c13aa14fc1b5c3696358fb2704",
-    "research/r36_joint/lock.py": "127280ef21a516075a1a1e57b917097a7fbdc6a8521d0dd471b5de8eb7d27e41",
+    "research/r36_joint/launch.py": "0f3046f0fe3897f722da0fdeb56450d33c39ee12b5af2131e15c2e2eebdbc2e8",
+    "research/r36_joint/lock.py": "78fd7c4fe69c12ce1e0e063577c5c586d1a6f49b7948a2aa5b162a46eb6d9ce2",
+    "research/r36_joint/night.py": "0b06a158c5a562b95284bb5aa77485517514407b5a41e9d2824597f452991840",
+    "research/r36_joint/proof.py": "59fdaf966f7870602b4c27587f1652c2ae4ba5a3bad5167da20dc63a004f88b9",
     "research/r36_joint/recount.py": "476a4f26fa5797be14772a74d4a7367256903e84c3487839d7eba722f77e9f53",
     "research/r36_joint/sdk.py": "ea67e924cd311d3796e5a62419416e7c4d51bed31813b6423311f59d35d7ab82",
     "research/r36_joint/stress.py": "987464a53ad8d80ceb5f30c374792ce7eb022dd951660601e5d22a488c85c808",
-    "research/r36_joint/tapes.py": "db951d8e08287fd57ab05e4d1964349a111b6ee69cbf774914624148885081f2"
+    "research/r36_joint/tapes.py": "db951d8e08287fd57ab05e4d1964349a111b6ee69cbf774914624148885081f2",
+    "research/r36_joint/watch.py": "50b991c3f0a353ccfb4b357db6f5f471702b0fa382021f75a8aff1a7d00242be"
   },
   "origin": "(2300+shift)*5//2",
   "policy": {

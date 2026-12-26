@@ -164,6 +164,8 @@ def describe():
         origin="(2300+shift)*5//2",
         primary_steps=[20900, 21000],
         approval_path="reports/audit_r36/J1_APPROVAL.json",
+        conditional_runner="scripts/r36_j1_gate.py",
+        conditional_path="origin/main:reports/audit_r36/J1_CONDITIONAL.json",
         grant_included=False,
     )
 

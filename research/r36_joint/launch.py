@@ -1,7 +1,7 @@
 """Default closed. Only one future jointly approved, ordered pilot can run.
 
 No per-cell CLI, approval file argument, worker command or resume mode.
-The only plant spawn is a closure created inside authority.guard.
+The v1 and conditional gates share one in-lock dispatch implementation.
 """
 
 import argparse
@@ -22,7 +22,7 @@ from research.r36b.allocation import ROOT, allocations
 from research.r36b.g1 import authority, grade, join
 from research.r36b.g1.port import public_xr
 
-from . import island
+from . import closeout, island
 from .lock import plugin, verify
 
 
@@ -48,11 +48,11 @@ def _ready(run, future):
     )
 
 
-def _exchange(run, child, spawn, key, folder, state):
+def _exchange(run, child, spawn, key, folder, state, monitor=None):
     # PublicRun owns opening/closing XR. Do not duplicate its policy/session loop.
     process = None
     with ThreadPoolExecutor(max_workers=1) as pool:
-        future = pool.submit(run.run)
+        future = pool.submit(run.run, cancel_when=monitor.cancelled if monitor else None)
         try:
             _ready(run, future)
             process = spawn(child.fileno(), key)
@@ -84,6 +84,7 @@ def _finish(folder, cell, state, run, supervisor, h2):
             evidence.archive(run)
     except Exception as e:
         state["archive_error"] = type(e).__name__
+        state["archive_detail"] = str(e)[:240]
         grade._write(folder / "archive-error.json", dict(state))
     try:
         report = grade.finish(
@@ -92,10 +93,11 @@ def _finish(folder, cell, state, run, supervisor, h2):
     finally:
         if run is not None:
             run.s.close()
-    return not report["stop_review"] and not any(k.endswith("error") for k in state)
+    clean = not any(k.endswith("error") for k in state)
+    return clean and (not report["stop_review"] or closeout.checked_refusal(folder, report))
 
 
-def _episode(folder, cell, spawn):
+def _episode(folder, cell, spawn, monitor=None):
     h2 = run = supervisor = None
     state = dict(exit_code=None)
     try:
@@ -105,9 +107,10 @@ def _episode(folder, cell, spawn):
         with channel, child:
             run = public_xr(cell, channel, key, folder, h2=h2)
             supervisor = grade.Supervisor(folder, cell, run.task, run.s.session_id)
-            _exchange(run, child, spawn, key, folder, state)
+            _exchange(run, child, spawn, key, folder, state, monitor)
     except Exception as exc:
         state["execution_error"] = type(exc).__name__
+        state["detail"] = str(exc)[:240]
     return _finish(folder, cell, state, run, supervisor, h2)
 
 
@@ -192,7 +195,9 @@ def _seal(folder, cell, ok):
         )
         session = load(folder / "binding.json")["session_id"]
         grade.reconcile(folder, folder.name, session)
-    return row, ok is True and report["stop_review"] is False
+    return row, ok is True and (
+        report["stop_review"] is False or closeout.checked_refusal(folder, report)
+    )
 
 
 def _record(folder, cell, ok, rows):
@@ -230,6 +235,112 @@ def _reviews():
     return grant, version, main
 
 
+class _Batch:
+    """Only constructed by a preflight bound to a gate. No output before consumption."""
+
+    def __init__(self, root, grant, main, lock, options, *, monitor=None, checks=None):
+        self.root, self.grant, self.main, self.lock, self.options = root, grant, main, lock, options
+        self.monitor, self.checks = monitor, checks
+        self.rows = []
+        self.begun = self.closed = False
+
+    def close(self):
+        if not self.begun or self.closed:
+            return
+        self.closed = True
+        root, rows = self.root, self.rows
+        grade._write(root / "rows.json", rows)
+        grade._write(root / "aggregate.json", grade.aggregate(rows))
+        grade._write(
+            root / "batch-seal.json",
+            {p.name: digest(p) for p in sorted(root.iterdir()) if p.is_file()},
+        )
+
+    def dispatch(self, cell, fd):
+        root, grant, main, lock, options = self.root, self.grant, self.main, self.lock, self.options
+        rows, monitor = self.rows, self.monitor
+        require(
+            not self.closed and (self.begun or cell["order"] == 1), "closed or wrong first cell"
+        )
+        if monitor:
+            monitor.progress("begin", cell["order"], fd)
+        if not self.begun:
+            root.mkdir(mode=0o700)
+            self.begun = True
+            grade._sync(root.parent)
+            grade.assign(root, allocations())
+            grade._write(root / "authority.json", dict(grant=grant, review_sha=main))
+            if self.checks is not None:
+                grade._write(root / "preflight.json", self.checks)
+        require(cell == allocations()[len(rows)], "unexpected allocation")
+        require(len(rows) + 1 == cell["order"] and verify() == lock, "order or lock changed")
+        folder = grade.begin(root, cell)
+
+        def work(check):
+            check()
+            grade._check(folder, cell)
+            require(verify() == lock, "isolated host drift")
+            cmd, assets = island.prepare(folder, cell)
+            grade._write(
+                folder / "inputs.json",
+                dict(cell=cell, assets=assets, review_sha=main, **options),
+            )
+
+            def spawn(channel, key):
+                # No independent bootstrap or replay path. This capability
+                # dies with its fork, whose descendants never inherit it.
+                check()
+                grade._check(folder, cell)
+                require(
+                    digest(Path(cmd[0])) == assets["testbed34"]
+                    and digest(folder / "disturbances.txt") == cell["script_sha256"],
+                    "changed plant or script",
+                )
+                grade._write(
+                    folder / "dispatch.json",
+                    dict(
+                        run_id=folder.name,
+                        ns=time.monotonic_ns(),
+                        inputs=digest(folder / "inputs.json"),
+                    ),
+                )
+                env = dict(
+                    os.environ,
+                    R34_ISLAND="1",
+                    CHANNEL=str(channel),
+                    TOKEN=str(key),
+                    OCS2_CODEGEN_DIR=str(folder / "cache"),
+                    ASYNC_REALTIME="1",
+                )
+                with (folder / "plant.log").open("xb") as log:
+                    if monitor:
+                        monitor.progress("spawn", cell["order"], fd)
+                    return subprocess.Popen(
+                        cmd,
+                        cwd=folder,
+                        pass_fds=[channel],
+                        env=env,
+                        stdin=subprocess.DEVNULL,
+                        stdout=log,
+                        stderr=subprocess.STDOUT,
+                    )
+
+            return _episode(folder, cell, spawn, monitor)
+
+        try:
+            ok = island.isolate(folder, fd, grant, main, work)
+        except BaseException as interrupted:
+            try:
+                _record(folder, cell, False, rows)
+            except Exception as exc:
+                interrupted.add_note(f"secondary seal failure: {exc}")
+            raise
+        proceed = _record(folder, cell, ok, rows)
+        if monitor:
+            monitor.progress("sealed", cell["order"], fd)
+        return proceed
+
+
 def launch(root):
     grant, version, main = _reviews()
     lock = verify()
@@ -241,85 +352,13 @@ def launch(root):
         return island.preflight(root)
 
     with authority.guard(grant, **options, review_sha=main, preflight=preflight) as ticket:
-        root.mkdir(mode=0o700)
-        grade.assign(root, allocations())
-        grade._write(root / "authority.json", dict(grant=grant, review_sha=main))
-        rows = []
-
-        def dispatch(cell, fd):
-            require(len(rows) + 1 == cell["order"] and verify() == lock, "order or lock changed")
-            folder = grade.begin(root, cell)
-
-            def work(check):
-                check()
-                grade._check(folder, cell)
-                require(verify() == lock, "isolated host drift")
-                cmd, assets = island.prepare(folder, cell)
-                grade._write(
-                    folder / "inputs.json",
-                    dict(cell=cell, assets=assets, review_sha=main, **options),
-                )
-
-                def spawn(channel, key):
-                    # No independent bootstrap or replay path. This capability
-                    # dies with its fork, whose descendants never inherit it.
-                    check()
-                    grade._check(folder, cell)
-                    require(
-                        digest(Path(cmd[0])) == assets["testbed34"]
-                        and digest(folder / "disturbances.txt") == cell["script_sha256"],
-                        "changed plant or script",
-                    )
-                    grade._write(
-                        folder / "dispatch.json",
-                        dict(
-                            run_id=folder.name,
-                            ns=time.monotonic_ns(),
-                            inputs=digest(folder / "inputs.json"),
-                        ),
-                    )
-                    env = dict(
-                        os.environ,
-                        R34_ISLAND="1",
-                        CHANNEL=str(channel),
-                        TOKEN=str(key),
-                        OCS2_CODEGEN_DIR=str(folder / "cache"),
-                        ASYNC_REALTIME="1",
-                    )
-                    with (folder / "plant.log").open("xb") as log:
-                        return subprocess.Popen(
-                            cmd,
-                            cwd=folder,
-                            pass_fds=[channel],
-                            env=env,
-                            stdin=subprocess.DEVNULL,
-                            stdout=log,
-                            stderr=subprocess.STDOUT,
-                        )
-
-                return _episode(folder, cell, spawn)
-
-            try:
-                ok = island.isolate(folder, fd, grant, main, work)
-            except BaseException as interrupted:
-                try:
-                    _record(folder, cell, False, rows)
-                except Exception as exc:
-                    interrupted.add_note(f"secondary seal failure: {exc}")
-                raise
-            return _record(folder, cell, ok, rows)
-
+        batch = _Batch(root, grant, main, lock, options)
         try:
-            count = ticket.run(dispatch)
-            require(count == len(rows) == 160, "incomplete ordered matrix")
+            count = ticket.run(batch.dispatch)
+            require(count == len(batch.rows) == 160, "incomplete ordered matrix")
+            return count
         finally:
-            grade._write(root / "rows.json", rows)
-            grade._write(root / "aggregate.json", grade.aggregate(rows))
-            grade._write(
-                root / "batch-seal.json",
-                {p.name: digest(p) for p in sorted(root.iterdir()) if p.is_file()},
-            )
-        return count
+            batch.close()
 
 
 def main(argv=None):
