@@ -6,8 +6,8 @@ with reviewed evidence and pinned revisions when publishing a new research miles
 
 For R35 read [NEXT.md](NEXT.md) before writing. It defines the shared clocks,
 evidence, physical-run lock, ownership boundaries and review gates.
-- agy owns [A](docs/plans/R35A_AGY.md) on `research/r35a-agy`.
-- Codex owns [B](docs/plans/R35B_CODEX.md) on `engineering/r35b-codex`.
+- agy owns [A](docs/plans/R35A_FOLLOWUP.md) on `research/r35a-agy`.
+- Codex owns [B](docs/plans/R35B_FOLLOWUP.md) on `engineering/r35b-codex`.
 - GPT-Chat audits both SHAs and reports, maintains the shared index and issues
   the next plans. Keep separate worktrees and outputs. Never rerun legacy
   launchers against an existing directory.

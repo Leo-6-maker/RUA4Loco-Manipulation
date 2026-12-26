@@ -2,13 +2,13 @@
 
 [研究交接](../HANDOFF.md) · [C01 独立审计](../reports/SYS0_R34_AUDIT.md) · [历史记录](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/blob/48f2bcd61ce0501f36fcba111f06e30bff68a679/docs/CURRENT_STATUS.md)
 
-main 包含 R34 的完整公开研究树和历史 CPU 回归。R33 已在专用仿真中完成跨工位携物。R34 原协议 404 条已复核。相同 G1 技能下，平行真值 B1 与 H1 均交付 48/48。带噪严格截止 30/36 对 25/36。H1 避开了一些无效路线，尚未证明所有被拒状态物理不可恢复。未验证安装版完整双桌任务、通用 Runtime 全链交付或真机。
+main 包含 R34 的完整公开研究树和历史 CPU 回归。R33 已在专用仿真中完成跨工位携物。R34 原协议 404 条已复核。相同 G1 技能下，平行真值 B1 与 H1 均交付 48/48。带噪严格截止 30/36 对 25/36。H1 避开了一些无效路线，尚未证明所有被拒状态物理不可恢复。未验证安装版完整双桌任务、通用 Runtime 跨场景可靠性或真机。
 
-## R35 已发布任务，等待提交证据
+## R35 双路线 G2 已审，等待修订
 
-[工作树与联合审核](../NEXT.md) · [agy 的 A 线](plans/R35A_AGY.md) · [Codex 的 B 线](plans/R35B_CODEX.md)
+[裁决与独立复算](../reports/SYS0_R35_G2_AUDIT.md) · [联合条件](../NEXT.md#joint-g3) · [agy](plans/R35A_FOLLOWUP.md) · [Codex](plans/R35B_FOLLOWUP.md)
 
-A 线先验证七个真值状态，随后扩展至 15 个状态。B 线先解决 Lift 误判和接口版本差异，再按 15 格矩阵验证公共通路。进度报告放各自 reports 子目录，根索引由主审合并更新。
+A 的自然恢复 0/15，桌面 HOLD 保持支撑 15/15，相对自然路线平均节省底盘里程 0.186 m。需修复 CSV 摘要、评分、夹具。B 的公共 Direct/XR 物理交付 8/8，原验收 6/8，两格 +40 ms 为 unknown。先修结算绑定与写前检查。两条技术分支未合并。联合试验仅规划冻结 H1 的四场景三路同步复验。
 
 ## 早期 E003 基线记录
 

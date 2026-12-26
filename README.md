@@ -2,14 +2,15 @@
 
 [![CPU checks](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/actions/workflows/ci.yml)
 
-## R35 · Two parallel workstreams
+## R35 · Independent review and next experiments
 
-**[Joint review and worktree setup](NEXT.md)** · [A · agy — recovery decisions](docs/plans/R35A_AGY.md) · [B · Codex — public Runtime and XR](docs/plans/R35B_CODEX.md)
+**[Review and evidence](reports/SYS0_R35_G2_AUDIT.md)** · [Joint gate](NEXT.md) · [A · agy](docs/plans/R35A_FOLLOWUP.md) · [B · Codex](docs/plans/R35B_FOLLOWUP.md)
 
-Both plans start from the same reviewed release. A tests alternative actions at
-matched physical states. B checks whether public calls preserve execution and
-report the actual effect. The plans contain acceptance criteria. R34 remains the
-latest study with reported results.
+At 15 selected late decisions, neither of the tested recovery routes delivered
+on time. Holding preserved table support in all 15. Public Direct and XR
+reached the delivery window in 8 of 8 assigned cases. Six passed the original
+end-to-end check. Both +40 ms cases returned unknown. The reviewed development
+commits remain separate pending corrections and a joint test with frozen H1.
 
 ## Audited research baseline · SYS0-R34
 

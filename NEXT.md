@@ -1,11 +1,44 @@
 # R35 · RUA 与 System0 之间的 Execution Harness
 
-2026-12-26 发布 · 首轮实验任务书 · 尚无 R35 实验结果  
-[接手指南](HANDOFF.md) · [独立审计](reports/SYS0_R34_AUDIT.md) · [历史版本清单](docs/history/R34_REFS.md)
+2026-12-26 · [G2 联合审计](reports/SYS0_R35_G2_AUDIT.md) · [主审复算](reports/audit_r35/RECOUNT.md) · [R34 独立审计](reports/SYS0_R34_AUDIT.md) · [接手指南](HANDOFF.md)
+
+**当前裁决**　A 的反事实结果与 B 的同步接入限定通过。原始 G2 在各自 SHA 封存，main 只发布审计与任务书。G3 尚未通过。两位执行者均可立即继续修订、无物理写入的 CPU 测试、旧封存只读复核与预登记。
+
+| 负责人 | 当前任务书 | 工作分支与起点 | 首次回报 |
+|---|---|---|---|
+| agy | [A1 证据修订与 A2 余时研究](docs/plans/R35A_FOLLOWUP.md) | [research/r35a-agy](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/blob/63e3165356f6c0236a58b0e4326d15a4e66d7e21/reports/r35a/REPORT.md) · `63e31653` | 干净检出复算、勘误、v2 输入、五条历史开发记录 |
+| Codex | [B1 结算与仲裁、B2 联调、B3 时延](docs/plans/R35B_FOLLOWUP.md) | [engineering/r35b-codex](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/blob/3e1ef948f1b02eaeb658642f348551ee163fccc4/reports/r35b/REPORT.md) · `3e1ef948` | 负例回归、十个声明窗、冻结通路版本、异步独立提案 |
+| GPT-Chat | [联合验收条件](#joint-g3) | 只读审查两条提交线，维护共同计划 | 独立复核修订、锁定联合版本、决定合并范围 |
+
+先 `git fetch origin`，在各自既有工作树使用 `git show origin/main:NEXT.md` 和 `git show origin/main:docs/plans/R35A_FOLLOWUP.md` 或 `git show origin/main:docs/plans/R35B_FOLLOWUP.md` 读取新计划。两条工作线不必为读取文档合并 main。共同实验基线仍为 [f56f27d4](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/blob/f56f27d4dbbbdd56c860f34ba8a39629f308632b/NEXT.md)。保留现有分支、提交、工作树和封存。
+
+<a id="joint-g3"></a>
+
+## G3 同步联调的准入与验收
+
+**只验证冻结 H1。** A 的 ARM/BASE 是单次人为干预，未提交可在线运行的替代策略。先完成 A1 和 B1 的复核。GPT-Chat 核对两条修订 SHA、无行为改动的联合基线、v2 输入和机器可读矩阵后给出启动决定。B3 的忙闲仲裁、A2 新的余时样本、承载控制均另列。禁止直接混合成一条新策略。
+
+1. 主审锁定 A 输入与 B 运行器的完整提交及摘要。Codex 在全新独立整合工作树从已审 B 版本出发，按批准清单只读导入 A 的输入与裁判参考，记录依赖和整合 SHA。代码与结果在独立联调分支的 B 责任区提交。agy 复核 A 输入、前缀和独立评分，不写联合运行目录。共享物理锁、缓存隔离、原控制器、原保护和输出目录规则继续生效。
+2. 固定 testbed34、G1、原 H1、平行双桌真值、phase/shift 0、seed 0，研究直连、公共 Direct、公共 XR 各自独立冷启动。先验证 F1，再 F2、F8、F7。禁止将参考动作、未来状态、故障表或裁判标签送给决策者。不得用 testbed35a 的延长 HOLD 替换原版。
+
+| 条件 | 分配 | 判据 |
+|---|---:|---|
+| F1 正常 | 3 | 物理交付、按时可信声明与全程回执 |
+| F2 偏移和放手后受扰 | 3 | 保持原恢复行为，交付与声明分别计分 |
+| F8 途中落地 | 3 | 核实触地、诚实拒绝、交权与短 HOLD，禁止声明交付 |
+| C34 F7 s0 | 3 | 独立时间拒绝类。原点 5750、tick 3137、步 21435，余时 10.63 s，D3 估时 10.8 s。核实未落地、物体受 B 桌支撑、无指垫、无成功、原短 HOLD 120 步 |
+
+3. 共 12 格、每工况 3 对共 12 对。4 格研究参照与 8 格公共接口分列。三路同窗逐步比对观测、原语、ID、动作和代次、阶段、控制及状态列 0–62。预登记排除的凭据和壁钟字段，同步输出原始摘要、规范化摘要、首差步列与最大差。跨 A/B 只比较共同起点、相同截段、相同物理语义。A 的 HOLD 控制日志写实际锁存目标，R34 旧日志可能保留旧求解值，不能直接对这部分原始列判等。
+4. 以物理相对步 [20900,21000) 核 42 s 末窗。另核声明 tick t 的 [5t−100,5t) 及此前抓持、托举和保护。t ≤ 4200，tick 4200 只允许核验与必要保护，不新增任务运动。逐项记录提议、写入、接收和首次生效是否越过边界。短 HOLD 缺窗记 NA，按分配目标判定，禁止计为交付或长时静稳。
+5. 输出 6 个交付、3 个落地拒绝、3 个时间拒绝的分层证据与失败清单。通过要求完整 12 对等价、各分配目标通过且无红线问题。保真与任务验收独立判定。缺失、越权、错误成功、未知后重发、保护绕过、错误归属或首个未解释的同步分歧，暂停受影响试验并封存。不得补换种子或覆盖失败。完成后交主审，不能自行合并 main。
+
+下文保留首轮分工与通用规范。首轮原文见 [固定任务书](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/blob/f56f27d4dbbbdd56c860f34ba8a39629f308632b/NEXT.md)。本轮范围和启动条件以上文及两份后续计划为准。
+
+## 首轮任务与通用规则
 
 **共同问题**　固定机器人控制能力后，高层 Agent 如何既能可靠发起、检查和撤销操作，又能在故障后选择合理的恢复行动？A 检验决策选择，B 检验执行通路。最终用相同策略经不同通路的物理轨迹检验两者能否组合。
 
-| 负责人 | 立即执行 | 工作分支 | 本轮主要产物 |
+| 负责人 | 首轮计划 | 工作分支 | 本轮主要产物 |
 |---|---|---|---|
 | agy | [A · 同状态反事实恢复](docs/plans/R35A_AGY.md) | `research/r35a-agy` | 冻结协议、15 状态分支账本与反例 |
 | Codex | [B · 公共 Runtime 与 Direct/XR](docs/plans/R35B_CODEX.md) | `engineering/r35b-codex` | 修复协议与回执、公共接口任务、故障测试、三路对照 |

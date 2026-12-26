@@ -16,14 +16,13 @@ controller fixed when comparing these mechanisms. Preserve the original safety r
 - R34 isolates skill improvements, refusal decisions and perception sensitivity. It includes a held-out 90° layout and paired Direct/XR transport checks.
 - The [independent audit](reports/SYS0_R34_AUDIT.md) separates physical windows, declarations and task labels. [Research history](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/blob/48f2bcd61ce0501f36fcba111f06e30bff68a679/ROADMAP.md) remains pinned to the reviewed snapshot.
 
-## R35 · Evidence before policy changes
+## R35 · Review before changing policy
 
-1. [agy](docs/plans/R35A_AGY.md) tests HOLD, arm-first and base-first recovery at matched states.
-2. [Codex](docs/plans/R35B_CODEX.md) verifies the public runtime, transport and physical receipts.
-3. [Joint review](NEXT.md) compares both branches and their common physical endpoints before a new policy enters the public interface.
+1. [A · agy](docs/plans/R35A_FOLLOWUP.md) repairs evidence publication and checks the gap between physical delivery and an on-time declaration.
+2. [B · Codex](docs/plans/R35B_FOLLOWUP.md) binds evidence to requests and tests final dispatch under delay and cancellation.
+3. [Joint review](reports/SYS0_R35_G2_AUDIT.md) qualifies only frozen H1 for a future [synchronous gate](NEXT.md#joint-g3). No R35 implementation has merged into main.
 
-Keep D2/contact interventions, new layouts and uncertainty-aware decision tests
-as separate follow-ups. R35 has no measured results at publication.
+Keep the new deadline cohort, asynchronous arbitration and loaded HOLD tests separate.
 
 ## Historical baseline roadmap
 
