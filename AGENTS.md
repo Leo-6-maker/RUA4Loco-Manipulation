@@ -1,5 +1,9 @@
 # Working on RUA
 
+Start with [the research handoff](HANDOFF.md). This branch holds the CPU baseline and project index.
+Check newer research refs and local worktrees before starting another run. Update the handoff
+with reviewed evidence and pinned revisions when publishing a new research milestone.
+
 Read [current status](docs/CURRENT_STATUS.md), [start here](docs/START_HERE.md),
 [the roadmap](ROADMAP.md) and the relevant experiment protocol before changing code.
 Check Git status and the current branch. Preserve other people's work and established baselines.

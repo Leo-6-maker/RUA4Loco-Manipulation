@@ -1,7 +1,24 @@
 # RUA for Loco-Manipulation
 
 [![CPU checks](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/actions/workflows/ci.yml)
-[Start here](docs/START_HERE.md) · [Architecture](docs/ARCHITECTURE.md) · [Results](reports/E001.md) · [Roadmap](ROADMAP.md)
+
+## Research handoff · SYS0-R34
+
+**[Start here for the current research and account handoff](HANDOFF.md)** · [Review snapshot](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/tree/48f2bcd61ce0501f36fcba111f06e30bff68a679) · [R34 report](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/blob/16d58043c920a9d83d7629c7e8a712540fb0acad/reports/SYS0_R34.md) · [Development branch](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/tree/research/sys0-r34-decision)
+
+RUA studies when a robot should continue, reposition, retry or refuse a task.
+The R34 simulation study separates skill quality from execution decisions.
+With the same upgraded skills and ground-truth observations, both methods delivered
+48/48 recoverable tasks. The state-aware method correctly refused eight more infeasible
+requests. With noisy, delayed observations it delivered 25/36 versus 31/36 for the rule baseline.
+
+Use the [handoff instructions](HANDOFF.md) to inspect the 404 published records
+with Python alone. The research code lives on the linked branches. The commands
+below use the earlier CPU baseline on `main`.
+
+## CPU baseline
+
+[Setup](docs/START_HERE.md) · [Architecture](docs/ARCHITECTURE.md) · [Results](reports/E001.md) · [Roadmap](ROADMAP.md)
 
 **What should a Robot-Use Agent do when the gripper closes but the object stays on the table?**
 RUA separates command completion from observed effects. A scripted agent requests a skill,
@@ -12,7 +29,7 @@ motion skills. The skills propose end-effector, base and gripper references for 
 MPC, WBC and RL locomotion in native Go2-X5 MuJoCo simulation. GR00T, SLA, VLA and WAM
 remain optional future skill providers. No external LLM is required.
 
-**Native status** — [E003](reports/E003.md) demonstrated startup and short holds.
+**Historical E003 status** — [E003](reports/E003.md) demonstrated startup and short holds.
 Absolute tracking and directed base motion missed their thresholds. The local scene has
 fixed fingers, so [E004](docs/protocols/E004_PLAN.md) remains blocked. The
 [Expert reuse audit](docs/research/EXPERT_REUSE_AUDIT.md) distinguishes the historical
@@ -61,7 +78,7 @@ check the event stream and aggregate metrics. Run `uv run python scripts/replay.
 to check a saved run again. For a separate optional graphics probe on a working display,
 use `uv run python scripts/check_mujoco.py --render`.
 
-## Evidence so far
+## Earlier baseline results
 
 | Check | Observed result | Interpretation |
 | --- | --- | --- |

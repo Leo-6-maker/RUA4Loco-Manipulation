@@ -1,4 +1,10 @@
-# 当前状态
+# 当前状态 · 2026-12-26
+
+**已同步到 SYS0-R34 终版。** 先读 [跨账号交接指南](../HANDOFF.md)，再查看 [研究快照](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/tree/48f2bcd61ce0501f36fcba111f06e30bff68a679) 与 [原始研究报告](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/blob/16d58043c920a9d83d7629c7e8a712540fb0acad/reports/SYS0_R34.md)。`main` 维护入口和 CPU 基线。
+
+R33 已跑通 Go2-X5 双工位携物仿真。R34 的 404 条记录覆盖同技能对照、带噪观测、90° 转向、Direct/XR 托管与撤销。真值下两组交付均为 48/48，带噪后 H1 为 25/36，B1 为 31/36。应优先查清观测退化对底盘重定位与放手前纠偏的影响。
+
+## 早期 E003 基线记录
 
 **主线为原生 Go2-X5 非 VLA 参数化运动技能。** [路线图](../ROADMAP.md) · [架构](ARCHITECTURE.md) · [复现步骤](START_HERE.md) · [CI](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/actions/workflows/ci.yml)
 

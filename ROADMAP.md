@@ -8,6 +8,18 @@ The research questions are motion feasibility, physical execution monitoring, ve
 effects, failure diagnosis, local motion recovery and high-level replanning. Keep the low-level
 controller fixed when comparing these mechanisms. Preserve the original safety response.
 
+## Research progress · 2026-12-26
+
+[Version map and next steps](HANDOFF.md) · [R34 equal-skill study](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/blob/16d58043c920a9d83d7629c7e8a712540fb0acad/reports/SYS0_R34.md)
+
+- R31–R33 progressed from handoffs and recovery to simulated two-station mobile pick, carry and place.
+- R34 isolates skill improvements, refusal decisions and perception sensitivity. It includes a held-out 90° layout and paired Direct/XR transport checks.
+- The next open question is whether uncertainty-aware base repositioning can recover deliveries under noisy observations while retaining correct refusals. Check newer research branches before planning a new study.
+
+## Historical baseline roadmap
+
+The following table records the earlier E003-era plan on `main`. Use the linked studies for later results.
+
 | Phase | Status | Evidence or exit criterion |
 | --- | --- | --- |
 | P0 · Foundations | Complete | Environment, versioned protocols, tests and CI |
@@ -26,7 +38,7 @@ controller fixed when comparing these mechanisms. Preserve the original safety r
 | P6 · Matched benchmark and ablations | Later | Predeclare paired seeds, perturbations, holdout layouts, cost, failures and single-factor ablations |
 | Optional · Cross-policy evaluation | Independent | GR00T, SLA, other VLA and WAM providers can propose references through the same checks. No required model packages or training |
 
-## Immediate decision
+## Historical E003 follow-up
 
 Resolve the measured binding discontinuity and static error before extending trajectory length.
 Qualify a physically actuated gripper in a separately versioned local scene. Preserve the
