@@ -1,9 +1,9 @@
 # RUA for Loco-Manipulation — Research Handoff (`HANDOFF.md`)
 
-**Last Updated**: 2026-12-26 (SYS0-R33 Completed, Independently Verified, and Sealed Locally)
-**Active Worktree**: `/home/leon/projects/rua-sys0-r33-mobile`
-**Active Branch**: `research/sys0-r33-mobile-loco-manip` (branched from sealed R32 commit `9b9732ee7e326b70ba643551507c55b5a3cd1125`)
-**Windows Archive**: `D:\Users\NUS-courses\rua for loco-manipulation\SYS0-R33\`
+**Last Updated**: 2026-12-26 (SYS0-R34 Completed, Independently Verified across 404 Runs, Sealed Locally & Pushed to GitHub)
+**Active Worktree**: `/home/leon/projects/rua-sys0-r34-decision`
+**Active Branch**: `research/sys0-r34-decision` (pushed to `origin/research/sys0-r34-decision`)
+**Windows Archive**: `D:\Users\NUS-courses\rua for loco-manipulation\SYS0-R34\` (SHA256-verified)
 **Hardware Scope**: Hardware-free MuJoCo 3.2.7 simulation ONLY (100% frozen Go2-X5 controller; zero hardware or native I14 claims).
 
 ---
@@ -12,56 +12,39 @@
 
 | Milestone | Branch / Location | Commit / Archive | Key Scientific Result |
 |---|---|---|---|
-| **R18** | `research/sys0-r18-xr-skill-handoffs` | `82427b22` | Early XR-Harness skill handoff integration |
-| **R28** | `research/sys0-r28-static-owner` | `4fe6c29e` | Static-owner / installed ROS reference manager foundation |
 | **R30** | `research/sys0-r30-stop-reach` | `6c6261a0` | Stop-reach / safety boundary baseline |
 | **R31** | `research/sys0-r31-science-first` | `2bc203bb` | Local replica `K/T/R`; installed ROS manager `0/10` on Stage-2 reverse |
-| **R32** | `research/sys0-r32-harness-science` | `9b9732ee` (`SYS0-R32/`) | Installed ROS `P×S` (`0/4→3/4`), Direct vs XR-Harness sync (`6/6`, bit-exact, `P50=11.49 ms`), Standing Go2-X5 S1+S2 (`N=486`: S1 `84%` vs `28%`, S2 `100%` vs `55%`, `0` FS, `0` S2 self-collisions). |
-| **R33 (CURRENT)** | `research/sys0-r33-mobile-loco-manip` | Sealed locally (`SYS0-R33/`) | **Suite 3 True Mobile Loco-Manipulation (`N=400`, 6,922,128 2 ms steps, 360 bit-exact prefix pairs)**: `H_full 26/35 (74.3%)` rec, `5/5` floor refusal, `0` FS, `0` stops vs `F/V/K/T 11/35 (31.4%, +42.9pp, Holm p=0.00291; overall +50.0pp, Holm p=0.00014; F 27 FS)`; all 5 single-factor ablations strictly lower (`H_no_base_replan 18/35, -22.9pp, 7 stops`; `H_no_replan 19/35`; `H_no_diag 21/35, 0/5 ref`; `H_no_cancel 21/35`; `H_no_verify 22/35, 17 FS`). **Core `src/rua/` Unification**: stdlib-only `Go2X5SocketBackend` + 5 primitives + `726 passed` + live `testbed33` smoke pass. **Async Wall-Clock XR (`ASYNC_REALTIME=1`)**: `15/15` pass across `+0/+15/+40/+80 ms` (`P50 12.1→95.5 ms`, `0` unsafe, `0` FS). **Study I Installed ROS `N=12`**: `P3_joint_R 6/12` vs `P0 0/12` (`p=0.03125`) & `P3_joint_T 1/12` (`p=0.0625`). |
+| **R32** | `research/sys0-r32-harness-science` | `9b9732ee` (`SYS0-R32/`) | Installed ROS `P×S` (`0/4→3/4`), Direct vs XR-Harness sync (`6/6`, bit-exact), Standing Go2-X5 S1+S2 (`N=486`: S1 `84%` vs `28%`, S2 `100%` vs `55%`, `0` FS). |
+| **R33** | `research/sys0-r33-mobile-loco-manip` | `1ba3d82` (`SYS0-R33/`) | True mobile two-station pick-carry-place (`N=400`, `H_full 26/35` rec + `5/5` floor ref vs `F/V/K/T 11/35`, `p_holm=0.00014`); `src/rua/` 5-primitive unification; Async XR `15/15`; Installed ROS `N=12` (`P3_joint_R 6/12` vs `P0 0/12`, `p=0.03125`). |
+| **R34 (CURRENT)** | `research/sys0-r34-decision` | Sealed locally & on GitHub (`SYS0-R34/`) | **Stage 1 Adversarial Audit of R32/R33** (falsified tipped-cube height hypothesis; identified true R33 `M_carry_slip_table` root cause: unstable isotropic `GAIN_X=4.2 × J_-x=0.425 = 1.79` loop gain; audited `F/V/K/T` 11/35 collapse, baseline-only wins, oracle perception boundary, and 36 ROS runs). **Stage 2 Equal-Skill `2 × 2` Factorial `{B, H} × {G0, G1}` (`n=256` Oracle + `n=96` Deployable)**: (1) Manipulation skill upgrade `G1 - G0` dominates recoverable delivery (`B0 37.5%→B1 87.5%, +50.0pp, p_holm=1.40e-9`; `H0 45.3%→H1 100.0%, +54.7pp, p_holm=2.33e-10`; recoverable `33.3%/27.1%→100%`). (2) Under oracle truth, equal-skill `H1` beats strong baseline `B1` (`64/64=100%` vs `56/64=87.5%`, `+12.5pp, p_holm=0.0156`), concentrated in `F7` time-feasibility refusal (`8/8` vs `0/8`) + `-11.1%` base path (`-28.1%` on `F2`), while tying `48/48` on recoverable delivery; under unstable `G0`, `H0` did NOT beat `B0` (`+7.81pp, p=0.267`, `32` FR, `2` stops, `4` `B0_only` wins). (3) **Oracle-to-Deployable Validity Boundary (`n=96`, noise/30ms/5% drop)**: overall `B1 37/48 (77.1%)` edged out `H1 36/48 (75.0%)` (`-2.08pp, p=1.0, 0 FS`), because conservative base recentering (`B1`) outperformed `H1` on recoverable delivery (`86.1%` vs `69.4%`, `-16.7pp`, `3` vs `7` stops), while `D3` refusal transferred robustly (`91.7%` vs `50.0%`). **Stage 3A Held-Out 90° L-Station (`n=40`, zero retuning)**: `H1 20/20 (100%)` vs `B1 15/20 (75%)` (`+25.0pp, p=0.0625`, real `+88–90°` RL yaw-turn carry, `-26.5%` path, `40/40` safe). **Stage 3B Paired Direct vs Real Upstream XR-Harness (`6865484ca`, `n=12` SOLO)**: `12/12` pass, `3/3` sync bit-exact (cols `0..62`), async `+0/+40 ms` delivery parity (`p50=14.8/53.5 ms`), live mid-carry revoke `PERMISSION_DENIED → CANCEL → 4-foot settle → HOLD`. Zero-import pure-stdlib verifier passed 100% (`0/404` mismatches). |
 
-All prior worktrees (`rua-sys0-r30-stop`, `rua-sys0-r31-science`, `rua-sys0-r32-harness`), Windows archives (`SYS0-R30`, `SYS0-R31`, `SYS0-R32`), and frozen controller files (`wbc_mujoco_minimal`, `N1_s29_175632`, `task_floating.info`, `WbcBridgeCore.cpp.o`, `BENCH/go2_x5.xml`) remain untouched and SHA256-verified.
-
----
-
-## 2. Key Architecture & Files (SYS0-R33)
-
-### Core Unification (`src/rua/` & `tests/`)
-- `src/rua/backends/go2x5_socket.py` — Stdlib-only `SOCK_SEQPACKET` adapter implementing `rua.backends.base.Backend` (zero MuJoCo/ROS/WBC/NumPy imports; 48-double feed decode, 12-double command encode, epoch fencing, `cancel()`, `release_hold()`).
-- `src/rua/core/types.py`, `src/rua/harness/checks.py`, `src/rua/harness/runtime.py` — Elevated all 5 proven Execution Harness switches (`outcome_verification`, `active_cancel`, `fault_diagnosis`, `arm_replan`, `base_reposition`), freshness gating (`STALE_OBSERVATION`), 4-foot gait-settle gating (`GAIT_UNSETTLED`), unrecoverable floor classification (`UNRECOVERABLE_FAULT`), and whole-body base-vs-arm arbitration (`arbitrate_base_vs_arm`).
-- `tests/test_r33_harness_primitives.py` — Unit + loopback socket tests for all 5 primitives and AST import isolation.
-
-### Mobile Research Harness (`research/r33/` in `/home/leon/projects/rua-sys0-r33-mobile`)
-- `testbed/{solver33.cpp, plant33.cpp, build33.py}` — Frozen Go2-X5 mobile loco-manipulation plant (`OP_WALK=5`, `flag=3` body-locked world-level carry tracking initialized seamlessly from active OCS2 target `u[22..24]`, dual-state trotting/manipulation safety invariants, `ON_EVENT` relative disturbances, `ASYNC_REALTIME=1` non-blocking wall-clock mode).
-- `make_scenes33.py` → `scenes/scene_two_station.xml` — Station A (`y∈[-0.36,+0.22]`), 0.46 m open floor drop gap, Station B (`y∈[+0.68,+1.26]`), 60 g cube, all 73 robot geoms & 20 actuators matched 1-to-1 against frozen `BENCH/go2_x5.xml`.
-- `PROTOCOL33.md`, `common33.py`, `harness_mobile33.py`, `evaluator33.py`, `run_confirm33.py` — Locked 8-family × 5-seed × 10-arm = 400-episode confirmation suite.
-- `smoke_core_runtime33.py` — Live end-to-end smoke test driving `testbed33` through `src/rua/harness/runtime.py` + `Go2X5SocketBackend`.
-- `run_xr_async33.py` — Real-time `ASYNC_REALTIME=1` Direct vs pinned upstream `XR-Harness` (`6865484ca`) latency sweep (`+0/+15/+40/+80 ms`, 15 solo trials).
-- `run_installed_n12.py` — Exact installed ROS 2 `EETrajectoryManager` `N=12` solo expansion (36 solo runs, unchanged `10.00 mm` ball guard).
-- `verify_r33_independent.py` — Zero-dependency stdlib verifier across Suite 3, XR Async, and Study I `N=12`.
-- `render_keyframes33.py`, `visualize33.py` — 4 MuJoCo EGL 3D filmstrips, 4 vector SVGs, `tables_r33.tex`, `Report.html`, interactive `Review.html`.
-
-### Reports & Exports (`D:\Users\NUS-courses\rua for loco-manipulation\SYS0-R33\` & `reports/SYS0_R33.md`)
-- `SYS0_R33.md`, `PROTOCOL33.md`, `REPRODUCE.md`, `Report.html`, `Review.html`, `tables_r33.tex`
-- `Ledger.csv`, `suite3_summary.json`, `xr_async_summary.json`, `installed_n12_summary.json`, `independent_verification_r33.json`, `core_runtime_smoke.json`, `frozen_sha.json`, `SHA256SUMS`
-- `figures/fig1..fig4.svg`, `figures/filmstrip_*.png`
+All prior worktrees (`rua-sys0-r30-stop`..`rua-sys0-r33-mobile`), Windows archives (`SYS0-R30`..`SYS0-R33`), and frozen controller artifacts remain completely untouched and SHA256-verified.
 
 ---
 
-## 3. Critical Physical & Engineering Discoveries for Next Agents (R34+)
+## 2. Key R34 Files & Architecture (`/home/leon/projects/rua-sys0-r34-decision`)
 
-1. **Frozen RL Gait-Initiation Deadband & Transit Corridor**: `N1_s29_175632` has a standing deadband around `|v| < 0.11 m/s` (require minimum speed `>= 0.145 m/s` when `err_xy > tol`) and drifts `+2.5 cm` in `+X` on lateral trot start. Use a transit corridor at `x_transit = -0.075 m` and dock at `x <= 0.010 m` to stay cleanly clear of table edges (`x = 0.390 m`).
-2. **Smooth Carry-Track Initialization**: Always initialize OCS2 `carry_body_offset` from OCS2's active reference `u[22..24]` (not raw `ee` pose), eliminating the 6.3 cm backward snap caused by OCS2 floating-base lag.
-3. **3D Tumbled Rigid-Body Boundary (Top Priority for R34!)**: In `M_carry_slip_table`, a 36×36×44 mm rectangular cube that falls onto Table A tips onto its side (`z = 0.5179 m`, 8 mm shorter than upright `0.522 m`). Pure `(x, y)` replanning with fixed `GRASP_Z = 0.530 m` brushes the top edge of the tumbled cube! **R34's clearest high-value scientific next step** is adding **6-DoF object pose/orientation-aware grasp adaptation** (`grasp_z(obj_z, obj_quat)` + yaw-aligned approach) to close this exact real-physics failure mode cleanly.
-4. **Operational Discipline**:
-   - Always `export PATH="$HOME/.local/bin:$PATH"` and `set +u; source /home/leon/projects/wbc_mujoco_minimal/env.sh; set -u` before running `testbed33` or `xrenv`.
-   - Always run installed ROS 2 (`run_installed_n12.py`) and `ASYNC_REALTIME=1` XR latency trials (`run_xr_async33.py`) **strictly SOLO** (zero competing workers).
-   - Always use `MUJOCO_GL=egl` for headless 3D rendering (`osmesa` fails).
-   - Keep `build33.py` excluded from `build/sha.json` so `ruff format` never invalidates frozen runtime checksums.
+- **Audit & Pre-Registration**:
+  - `research/r34/AUDIT_R32_R33.md`, `research/r34/audit_r32_r33.py`, `research/r34/results/audit_r32_r33.json`
+  - `research/r34/PROTOCOL34.md` (locked `sha256: 9128714293fe43af5b775eb1a4839abeec0489f54ad6b42c30e424dc33fdb6b5`)
+- **Plant, Scenes & Equal-Skill `2 × 2` Harness**:
+  - `research/r34/testbed/{solver34.cpp, plant34.cpp, build34.py}` → `outputs/SYS0-R34/build/testbed34` + `sha.json` (10 frozen files)
+  - `research/r34/make_scenes34.py` → `research/r34/scenes/{scene_two_station.xml, scene_l_station.xml}` (1-to-1 geom/actuator parity with frozen `BENCH/go2_x5.xml`)
+  - `research/r34/common34.py` (`52`-double `FEED_STRUCT`, `DeployableObsFilter`, `run_cold_episode`)
+  - `research/r34/policies34.py` (`EqualSkillDecisionController`: `{B0, B1, H0, H1}`, identical skills & observation whitelist)
+  - `research/r34/evaluator34.py` (independent 2 ms ground-truth evaluator, zero imports from `policies34.py`)
+- **Runners, Verifier & Visuals**:
+  - `research/r34/dev_calibrate34.py`, `research/r34/run_confirm34.py`, `research/r34/run_lstation34.py`, `research/r34/run_xr_paired34.py`
+  - `research/r34/verify_r34_independent.py` (standalone zero-import pure-stdlib verifier across all 404 runs)
+  - `research/r34/render_keyframes34.py` (3D MuJoCo EGL filmstrips) & `research/r34/visualize34.py` (4 SVGs, `tables_r34.tex`, `Report.html`, `Review.html`)
+  - `reports/SYS0_R34.md`, `research/r34/REPRODUCE.md`, and compact GitHub-tracked ledgers/summaries/SVGs in `research/r34/results/`.
 
 ---
 
-## 4. Recommended Next Research Directions (R34+)
+## 3. Recommended Next Scientific Direction (SYS0-R35)
 
-1. **6-DoF Pose-Adaptive Recovery & Multi-Object Mobile Loco-Manipulation (R34)**: Add object-orientation / height-adaptive grasp planning (`grasp_z`, yaw alignment) to overcome the tumbled-cube failure mode discovered in `M_carry_slip_table`, and scale to multi-object sorting / obstacle avoidance across 3 stations.
-2. **LLM/VLM High-Level Planner Plugged Into the Verified Execution Harness**: Compare a frontier planning agent **with vs without** the verified 5-primitive `src/rua/` Execution Harness on open-ended multi-station mobile tasks (strictly zero-controller-modification).
-3. **Paper Manuscript Assembly**: `SYS0-R32` + `SYS0-R33` already contain 900+ cold-start frozen Go2-X5 physics episodes, LaTeX tables (`tables_r33.tex`), vector SVGs, 3D MuJoCo EGL filmstrips, sync + async real XR-Harness hosting, and `N=12` installed ROS 2 statistics (`p = 0.03125`) — ready for full CoRL / ICRA / RSS manuscript drafting.
+R34's sharpest discovery is the **Oracle-to-Deployable Validity Boundary**: under noisy/delayed/dropped perception, static oracle-calibrated borderline `arm_only` (`D1`) and fine pre-release polish (`D2`) regress `-16.7 pp` below conservative base recentering (`B1`), while time-budgeted feasibility refusal (`D3`) remains strongly positive (`+41.7 pp`).
+
+Recommended **SYS0-R35** hypothesis (continue in a new isolated worktree branched from `research/sys0-r34-decision`):
+- **Uncertainty-Aware Execution Harness (`H_unc`)**: Estimate live observation innovation / jitter & camera drop rate online (using strictly public observable residuals, zero oracle leakage), dynamically shrinking the borderline `arm_only` reach envelope toward conservative recentering (`B1`) and widening/gating the `D2` pre-release polish deadband when perception uncertainty rises, while retaining `D3` time-budgeted feasibility refusal and clean-perception `D1` path savings.
+- Pre-register a paired sweep across multiple perception noise/delay/drop regimes (`oracle`, `moderate_deployable`, `severe_deployable`) + held-out 90° L-station deployable perception!

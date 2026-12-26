@@ -1,0 +1,88 @@
+{
+  "frozen_files_verified": 10,
+  "protocol_sha256_verified": "9128714293fe43af5b775eb1a4839abeec0489f54ad6b42c30e424dc33fdb6b5",
+  "suites": {
+    "confirm34_oracle": {
+      "suite": "confirm34_oracle",
+      "n_episodes": 256,
+      "raw_vs_ledger_mismatches": 0,
+      "pre_origin_bit_exact_scenarios": "64/64",
+      "pre_origin_stops": [],
+      "contrasts": {
+        "H1_vs_B1": {
+          "both_ok": 56,
+          "H1_only": 8,
+          "B1_only": 0,
+          "both_fail": 0,
+          "mcnemar_p": 0.0078125,
+          "mcnemar_p_holm": 0.015625
+        },
+        "H0_vs_B0": {
+          "both_ok": 20,
+          "H0_only": 9,
+          "B0_only": 4,
+          "both_fail": 31,
+          "mcnemar_p": 0.266845703125,
+          "mcnemar_p_holm": 0.266845703125
+        },
+        "B1_vs_B0": {
+          "both_ok": 24,
+          "B1_only": 32,
+          "B0_only": 0,
+          "both_fail": 8,
+          "mcnemar_p": 4.656612873077393e-10,
+          "mcnemar_p_holm": 1.3969838619232178e-09
+        },
+        "H1_vs_H0": {
+          "both_ok": 29,
+          "H1_only": 35,
+          "H0_only": 0,
+          "both_fail": 0,
+          "mcnemar_p": 5.820766091346741e-11,
+          "mcnemar_p_holm": 2.3283064365386963e-10
+        }
+      }
+    },
+    "confirm34_deployable": {
+      "suite": "confirm34_deployable",
+      "n_episodes": 96,
+      "raw_vs_ledger_mismatches": 0,
+      "pre_origin_bit_exact_scenarios": "48/48",
+      "pre_origin_stops": [
+        "D34_F4_switch_plus_nudge_s5_H1"
+      ],
+      "contrasts": {
+        "H1_vs_B1": {
+          "both_ok": 30,
+          "H1_only": 6,
+          "B1_only": 7,
+          "both_fail": 5,
+          "mcnemar_p": 1.0,
+          "mcnemar_p_holm": 1.0
+        }
+      }
+    },
+    "confirm34_lstation": {
+      "suite": "confirm34_lstation",
+      "n_episodes": 40,
+      "raw_vs_ledger_mismatches": 0,
+      "pre_origin_bit_exact_scenarios": "20/20",
+      "pre_origin_stops": [],
+      "contrasts": {
+        "H1_vs_B1": {
+          "both_ok": 15,
+          "H1_only": 5,
+          "B1_only": 0,
+          "both_fail": 0,
+          "mcnemar_p": 0.0625,
+          "mcnemar_p_holm": 0.0625
+        }
+      }
+    },
+    "xr_paired34": {
+      "n_episodes": 12,
+      "sync_bit_exact_all": true,
+      "raw_vs_summary_mismatches": 0
+    }
+  }
+}

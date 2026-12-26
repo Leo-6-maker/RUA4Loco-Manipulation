@@ -126,7 +126,11 @@ def build_lstation_matrix() -> list[dict[str, Any]]:
 def _run_one(sc: dict[str, Any]) -> dict[str, Any]:
     rdir = OUT_ROOT / "confirm34_lstation" / sc["id"]
     ev_path = rdir / "eval.json"
-    if ev_path.exists() and (rdir / "states.bin").exists() and (rdir / "agent_report.json").exists():
+    if (
+        ev_path.exists()
+        and (rdir / "states.bin").exists()
+        and (rdir / "agent_report.json").exists()
+    ):
         return json.loads(ev_path.read_text())
     run_cold_episode(rdir, sc, SCENE_L_STATION, EqualSkillDecisionController)
     ev = evaluate_r34_episode(rdir)
@@ -148,7 +152,10 @@ def main() -> None:
     out_dir.mkdir(parents=True, exist_ok=True)
     matrix = build_lstation_matrix()
     t0 = time.monotonic()
-    print(f"[SYS0-R34 L-STATION 90deg] PROTOCOL34 sha={proto_sha[:12]} | running {len(matrix)} episodes (3 workers)...", flush=True)
+    print(
+        f"[SYS0-R34 L-STATION 90deg] PROTOCOL34 sha={proto_sha[:12]} | running {len(matrix)} episodes (3 workers)...",
+        flush=True,
+    )
 
     rows_by_id: dict[str, dict[str, Any]] = {}
     done_n = 0
@@ -160,7 +167,7 @@ def main() -> None:
             done_n += 1
             if done_n % 8 == 0 or done_n == len(matrix):
                 print(
-                    f"  progress {done_n:2d}/{len(matrix)} ({(time.monotonic()-t0)/60:4.1f}m) | "
+                    f"  progress {done_n:2d}/{len(matrix)} ({(time.monotonic() - t0) / 60:4.1f}m) | "
                     f"task_ok={sum(int(_task_ok(r)) for r in rows_by_id.values())}/{done_n} | "
                     f"safe={sum(int(r['safety_ok']) for r in rows_by_id.values())}/{done_n}",
                     flush=True,
@@ -208,7 +215,7 @@ def main() -> None:
     for a in ("B1", "H1"):
         s = arm_summaries[a]
         print(
-            f"  {a}: task_ok={s['task_ok']:2d}/{s['n_total']} ({s['task_ok_rate']*100:5.1f}%) | "
+            f"  {a}: task_ok={s['task_ok']:2d}/{s['n_total']} ({s['task_ok_rate'] * 100:5.1f}%) | "
             f"deliv={s['delivery_ok']:2d}/{s['n_recoverable']} | ref={s['refusal_ok']:2d}/{s['n_unrecoverable']} | "
             f"FS={s['false_success']} FR={s['false_refusal']} stops={s['safety_stops']} viol={s['indep_phys_violations']}"
         )

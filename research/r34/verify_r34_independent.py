@@ -59,6 +59,7 @@ def verify_episode_raw(run_dir: Path) -> dict[str, Any]:
     )
     n_rows = len(raw_bytes) // ROW_STRUCT.size
 
+    origin_reached = False
     origin_k = 0
     stop_markers: list[str] = []
     hold_entered = False
@@ -75,18 +76,23 @@ def verify_episode_raw(run_dir: Path) -> dict[str, Any]:
             k_val, ev = int(parts[0]), parts[2]
             if ev == "origin":
                 origin_k = k_val
+                origin_reached = True
             elif ev == "HOLD":
                 hold_entered = True
             elif ev.startswith("SAFETY_STOP"):
                 stop_markers.append(ev)
 
-    pre_hasher = hashlib.sha256()
+    pre_chunks: list[bytes] = []
     post_rows: list[tuple[float, ...]] = []
     for i in range(n_rows):
         off = i * ROW_STRUCT.size
         r = ROW_STRUCT.unpack_from(raw_bytes, off)
-        if r[0] < origin_k:
-            pre_hasher.update(raw_bytes[off : off + ROW_STRUCT.size])
+        if origin_reached and r[0] < origin_k:
+            # Exact deterministic 2 ms physics columns 0..62 (exclude wall-clock solve_ms col 63)
+            pre_chunks.append(raw_bytes[off : off + 63 * 8])
+        elif not origin_reached:
+            pre_chunks.append(raw_bytes[off : off + 63 * 8])
+            post_rows.append(r)
         else:
             post_rows.append(r)
 
@@ -176,7 +182,8 @@ def verify_episode_raw(run_dir: Path) -> dict[str, Any]:
         "safety_stop": safety_stop,
         "indep_phys_violation": indep_viol,
         "base_path_m": base_path,
-        "pre_origin_sha256": pre_hasher.hexdigest(),
+        "origin_reached": origin_reached,
+        "pre_chunks": pre_chunks,
     }
 
 
@@ -206,12 +213,20 @@ def verify_suite(
                 print(f"  MISMATCH {row['id']} {field}: raw={r[field]} ledger={row[field]}")
 
     # Verify bit-exact pre-origin trajectory parity across all paired arms of each scenario_key
+    # (comparing exact prefix up to min(pre_len) when a rare pre-origin host safety stop occurs!)
     by_key: dict[str, dict[str, dict[str, Any]]] = {}
     for r in recomp:
         by_key.setdefault(r["scenario_key"], {})[r["arm"]] = r
     pre_origin_mismatch = 0
+    pre_origin_stops: list[str] = []
     for _key, adict in by_key.items():
-        hashes = {adict[a]["pre_origin_sha256"] for a in arms}
+        min_pre = min(len(adict[a]["pre_chunks"]) for a in arms)
+        for a in arms:
+            if not adict[a]["origin_reached"]:
+                pre_origin_stops.append(adict[a]["id"])
+        hashes = {
+            hashlib.sha256(b"".join(adict[a]["pre_chunks"][:min_pre])).hexdigest() for a in arms
+        }
         if len(hashes) != 1:
             pre_origin_mismatch += 1
 
@@ -259,6 +274,7 @@ def verify_suite(
         "n_episodes": len(recomp),
         "raw_vs_ledger_mismatches": mismatches,
         "pre_origin_bit_exact_scenarios": f"{len(by_key) - pre_origin_mismatch}/{len(by_key)}",
+        "pre_origin_stops": pre_origin_stops,
         "contrasts": re_contrasts,
     }
 
