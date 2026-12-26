@@ -1,0 +1,471 @@
+{
+  "matrix_sha256": "e4ad9d8377bc24e6de0845c5321f9d1c7b0208d80e466e9e4a17acae696e21fe",
+  "focus_sha256": "47523a6967fb7d47ace165720d8c17f4550a21d6bce3d2eac00c1915d2793d29",
+  "arms": 438,
+  "focus": 29,
+  "rejected_previous": 9,
+  "adjacent": 414,
+  "gap7": {
+    "n": 20,
+    "events": {
+      "busy": 10,
+      "withdrawn": 10
+    },
+    "phases": {
+      "DESCEND_GRASP": 7,
+      "RETRACT": 3,
+      "PRE_PLACE": 3,
+      "DESCEND_PLACE": 5,
+      "LIFT": 2
+    },
+    "descend": 7,
+    "same_tick_rx": 20,
+    "first_selection_next": 20,
+    "r1_veto": 20
+  },
+  "actual": {
+    "n": 427,
+    "excluded": 11,
+    "opinions": {
+      "common": {
+        "allow_drive": 417,
+        "miss_busy": 10,
+        "veto_drive": 0,
+        "catch_busy": 0
+      },
+      "busy": {
+        "allow_drive": 417,
+        "miss_busy": 0,
+        "veto_drive": 0,
+        "catch_busy": 10
+      },
+      "id_changed": {
+        "allow_drive": 417,
+        "miss_busy": 0,
+        "veto_drive": 0,
+        "catch_busy": 10
+      },
+      "r1": {
+        "allow_drive": 408,
+        "miss_busy": 0,
+        "veto_drive": 9,
+        "catch_busy": 10
+      }
+    }
+  },
+  "xr40_r0": {
+    "n": 62,
+    "excluded": 0,
+    "opinions": {
+      "common": {
+        "allow_drive": 52,
+        "miss_busy": 10,
+        "veto_drive": 0,
+        "catch_busy": 0
+      },
+      "busy": {
+        "allow_drive": 52,
+        "miss_busy": 0,
+        "veto_drive": 0,
+        "catch_busy": 10
+      },
+      "id_changed": {
+        "allow_drive": 52,
+        "miss_busy": 0,
+        "veto_drive": 0,
+        "catch_busy": 10
+      },
+      "r1": {
+        "allow_drive": 43,
+        "miss_busy": 0,
+        "veto_drive": 9,
+        "catch_busy": 10
+      }
+    }
+  },
+  "first_differences": 6,
+  "after_decision": {
+    "n": 1811,
+    "combinations": {
+      "busy0_changed0_unseen0": {
+        "n": 1632,
+        "arms": 409,
+        "first": {
+          "run_id": "b3_direct_0_1_R0",
+          "request_id": 1002,
+          "proposal": 2,
+          "cut_tick": 2,
+          "from_decision_ns": 0,
+          "to_decision_ns": 5993290,
+          "permit_overlap": 1,
+          "callback_overlap": 1,
+          "actual": 1,
+          "busy_bit": 0,
+          "changed_bit": 0,
+          "unconfirmed": 0,
+          "common": "allow",
+          "busy": "allow",
+          "id_changed": "allow",
+          "r1": "allow"
+        }
+      },
+      "busy0_changed0_unseen1": {
+        "n": 77,
+        "arms": 29,
+        "first": {
+          "run_id": "b3_xr_40_1_R0",
+          "request_id": 1007,
+          "proposal": 439,
+          "cut_tick": 439,
+          "from_decision_ns": 0,
+          "to_decision_ns": 8581387,
+          "permit_overlap": 1,
+          "callback_overlap": 0,
+          "actual": 0,
+          "busy_bit": 0,
+          "changed_bit": 0,
+          "unconfirmed": 1,
+          "common": "allow",
+          "busy": "allow",
+          "id_changed": "allow",
+          "r1": "selection_unobserved"
+        }
+      },
+      "busy0_changed1_unseen0": {
+        "n": 0,
+        "arms": 0,
+        "first": null
+      },
+      "busy0_changed1_unseen1": {
+        "n": 0,
+        "arms": 0,
+        "first": null
+      },
+      "busy1_changed0_unseen0": {
+        "n": 0,
+        "arms": 0,
+        "first": null
+      },
+      "busy1_changed0_unseen1": {
+        "n": 0,
+        "arms": 0,
+        "first": null
+      },
+      "busy1_changed1_unseen0": {
+        "n": 102,
+        "arms": 20,
+        "first": {
+          "run_id": "b3_xr_40_1_R0",
+          "request_id": 1007,
+          "proposal": 439,
+          "cut_tick": 440,
+          "from_decision_ns": 8581388,
+          "to_decision_ns": 18588586,
+          "permit_overlap": 1,
+          "callback_overlap": 1,
+          "actual": 0,
+          "busy_bit": 1,
+          "changed_bit": 1,
+          "unconfirmed": 0,
+          "common": "allow",
+          "busy": "arm_busy",
+          "id_changed": "changed",
+          "r1": "arm_busy"
+        }
+      },
+      "busy1_changed1_unseen1": {
+        "n": 0,
+        "arms": 0,
+        "first": null
+      }
+    }
+  },
+  "after_permit": {
+    "n": 1487,
+    "combinations": {
+      "busy0_changed0_unseen0": {
+        "n": 1322,
+        "arms": 409,
+        "first": {
+          "run_id": "b3_direct_0_1_R0",
+          "request_id": 1002,
+          "proposal": 2,
+          "cut_tick": 2,
+          "from_decision_ns": 0,
+          "to_decision_ns": 5993290,
+          "permit_overlap": 1,
+          "callback_overlap": 1,
+          "actual": 1,
+          "busy_bit": 0,
+          "changed_bit": 0,
+          "unconfirmed": 0,
+          "common": "allow",
+          "busy": "allow",
+          "id_changed": "allow",
+          "r1": "allow"
+        }
+      },
+      "busy0_changed0_unseen1": {
+        "n": 63,
+        "arms": 22,
+        "first": {
+          "run_id": "b3_xr_40_1_R0",
+          "request_id": 1007,
+          "proposal": 439,
+          "cut_tick": 439,
+          "from_decision_ns": 0,
+          "to_decision_ns": 8581387,
+          "permit_overlap": 1,
+          "callback_overlap": 0,
+          "actual": 0,
+          "busy_bit": 0,
+          "changed_bit": 0,
+          "unconfirmed": 1,
+          "common": "allow",
+          "busy": "allow",
+          "id_changed": "allow",
+          "r1": "selection_unobserved"
+        }
+      },
+      "busy0_changed1_unseen0": {
+        "n": 0,
+        "arms": 0,
+        "first": null
+      },
+      "busy0_changed1_unseen1": {
+        "n": 0,
+        "arms": 0,
+        "first": null
+      },
+      "busy1_changed0_unseen0": {
+        "n": 0,
+        "arms": 0,
+        "first": null
+      },
+      "busy1_changed0_unseen1": {
+        "n": 0,
+        "arms": 0,
+        "first": null
+      },
+      "busy1_changed1_unseen0": {
+        "n": 102,
+        "arms": 20,
+        "first": {
+          "run_id": "b3_xr_40_1_R0",
+          "request_id": 1007,
+          "proposal": 439,
+          "cut_tick": 440,
+          "from_decision_ns": 8581388,
+          "to_decision_ns": 18588586,
+          "permit_overlap": 1,
+          "callback_overlap": 1,
+          "actual": 0,
+          "busy_bit": 1,
+          "changed_bit": 1,
+          "unconfirmed": 0,
+          "common": "allow",
+          "busy": "arm_busy",
+          "id_changed": "changed",
+          "r1": "arm_busy"
+        }
+      },
+      "busy1_changed1_unseen1": {
+        "n": 0,
+        "arms": 0,
+        "first": null
+      }
+    }
+  },
+  "after_callback": {
+    "n": 1379,
+    "combinations": {
+      "busy0_changed0_unseen0": {
+        "n": 1234,
+        "arms": 409,
+        "first": {
+          "run_id": "b3_direct_0_1_R0",
+          "request_id": 1002,
+          "proposal": 2,
+          "cut_tick": 2,
+          "from_decision_ns": 0,
+          "to_decision_ns": 5993290,
+          "permit_overlap": 1,
+          "callback_overlap": 1,
+          "actual": 1,
+          "busy_bit": 0,
+          "changed_bit": 0,
+          "unconfirmed": 0,
+          "common": "allow",
+          "busy": "allow",
+          "id_changed": "allow",
+          "r1": "allow"
+        }
+      },
+      "busy0_changed0_unseen1": {
+        "n": 45,
+        "arms": 9,
+        "first": {
+          "run_id": "b3_xr_40_1_R0",
+          "request_id": 1008,
+          "proposal": 484,
+          "cut_tick": 486,
+          "from_decision_ns": 19485327,
+          "to_decision_ns": 29647004,
+          "permit_overlap": 1,
+          "callback_overlap": 1,
+          "actual": 0,
+          "busy_bit": 0,
+          "changed_bit": 0,
+          "unconfirmed": 1,
+          "common": "allow",
+          "busy": "allow",
+          "id_changed": "allow",
+          "r1": "selection_unobserved"
+        }
+      },
+      "busy0_changed1_unseen0": {
+        "n": 0,
+        "arms": 0,
+        "first": null
+      },
+      "busy0_changed1_unseen1": {
+        "n": 0,
+        "arms": 0,
+        "first": null
+      },
+      "busy1_changed0_unseen0": {
+        "n": 0,
+        "arms": 0,
+        "first": null
+      },
+      "busy1_changed0_unseen1": {
+        "n": 0,
+        "arms": 0,
+        "first": null
+      },
+      "busy1_changed1_unseen0": {
+        "n": 100,
+        "arms": 20,
+        "first": {
+          "run_id": "b3_xr_40_1_R0",
+          "request_id": 1007,
+          "proposal": 439,
+          "cut_tick": 440,
+          "from_decision_ns": 8581388,
+          "to_decision_ns": 18588586,
+          "permit_overlap": 1,
+          "callback_overlap": 1,
+          "actual": 0,
+          "busy_bit": 1,
+          "changed_bit": 1,
+          "unconfirmed": 0,
+          "common": "allow",
+          "busy": "arm_busy",
+          "id_changed": "changed",
+          "r1": "arm_busy"
+        }
+      },
+      "busy1_changed1_unseen1": {
+        "n": 0,
+        "arms": 0,
+        "first": null
+      }
+    }
+  },
+  "at_gate": {
+    "n": 438,
+    "combinations": {
+      "busy0_changed0_unseen0": {
+        "n": 409,
+        "arms": 409,
+        "first": {
+          "run_id": "b3_direct_0_1_R0",
+          "request_id": 1002,
+          "proposal": 2,
+          "cut_tick": 2,
+          "from_decision_ns": 0,
+          "to_decision_ns": 5993290,
+          "permit_overlap": 1,
+          "callback_overlap": 1,
+          "actual": 1,
+          "busy_bit": 0,
+          "changed_bit": 0,
+          "unconfirmed": 0,
+          "common": "allow",
+          "busy": "allow",
+          "id_changed": "allow",
+          "r1": "allow"
+        }
+      },
+      "busy0_changed0_unseen1": {
+        "n": 9,
+        "arms": 9,
+        "first": {
+          "run_id": "b3_xr_40_1_R0",
+          "request_id": 1008,
+          "proposal": 484,
+          "cut_tick": 490,
+          "from_decision_ns": 59529107,
+          "to_decision_ns": 59946952,
+          "permit_overlap": 1,
+          "callback_overlap": 1,
+          "actual": 1,
+          "busy_bit": 0,
+          "changed_bit": 0,
+          "unconfirmed": 1,
+          "common": "allow",
+          "busy": "allow",
+          "id_changed": "allow",
+          "r1": "selection_unobserved"
+        }
+      },
+      "busy0_changed1_unseen0": {
+        "n": 0,
+        "arms": 0,
+        "first": null
+      },
+      "busy0_changed1_unseen1": {
+        "n": 0,
+        "arms": 0,
+        "first": null
+      },
+      "busy1_changed0_unseen0": {
+        "n": 0,
+        "arms": 0,
+        "first": null
+      },
+      "busy1_changed0_unseen1": {
+        "n": 0,
+        "arms": 0,
+        "first": null
+      },
+      "busy1_changed1_unseen0": {
+        "n": 20,
+        "arms": 20,
+        "first": {
+          "run_id": "b3_xr_40_1_R0",
+          "request_id": 1007,
+          "proposal": 439,
+          "cut_tick": 444,
+          "from_decision_ns": 48615573,
+          "to_decision_ns": 51054955,
+          "permit_overlap": 1,
+          "callback_overlap": 1,
+          "actual": 1,
+          "busy_bit": 1,
+          "changed_bit": 1,
+          "unconfirmed": 0,
+          "common": "allow",
+          "busy": "arm_busy",
+          "id_changed": "changed",
+          "r1": "arm_busy"
+        }
+      },
+      "busy1_changed1_unseen1": {
+        "n": 0,
+        "arms": 0,
+        "first": null
+      }
+    }
+  }
+}

@@ -1,0 +1,4 @@
+pair_id,vote_proposal_R0,vote_snapshot_R0,vote_proposal_R1,vote_snapshot_R1,decision_ordinal,decision_tick_R0,decision_phase_R0,decision_tick_R1,decision_phase_R1,rx_ordinal,rx_tick_R0,rx_event_R0,rx_id_R0,rx_tick_R1,rx_event_R1,rx_id_R1,tcp_step,tcp_ms,max_abs_axis_um
+b3_xr_40_1,439,444,1609,1614,300,327,DESCEND_GRASP,328,DESCEND_GRASP,1,9,grip,1001,8,grip,1001,7942,4384,9.211373484974139
+b3_xr_40_2,540,545,498,503,133,150,PRE_GRASP,149,PRE_GRASP,4,274,submit,1004,283,submit,1004,7122,2744,4.473228707835286
+b3_xr_40_3,489,494,592,597,2,8,PRE_GRASP,9,PRE_GRASP,1,7,grip,1001,8,grip,1001,5827,154,1.5472655401360669

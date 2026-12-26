@@ -1,0 +1,57 @@
+{
+  "source": "artificial CPU only",
+  "proposal_active": 101,
+  "proposal_busy": 0,
+  "cases": {
+    "busy_unchanged": {
+      "active": 101,
+      "busy_bit": 1,
+      "prior": 101,
+      "seen": true,
+      "common": "allow",
+      "busy": "arm_busy",
+      "id_changed": "allow",
+      "r1": "arm_busy"
+    },
+    "changed_idle": {
+      "active": 102,
+      "busy_bit": 0,
+      "prior": 102,
+      "seen": true,
+      "common": "allow",
+      "busy": "allow",
+      "id_changed": "changed",
+      "r1": "allow"
+    },
+    "unseen_idle": {
+      "active": 101,
+      "busy_bit": 0,
+      "prior": 102,
+      "seen": false,
+      "common": "allow",
+      "busy": "allow",
+      "id_changed": "allow",
+      "r1": "selection_unobserved"
+    }
+  },
+  "settlement": {
+    "busy_record": {
+      "local": "sent",
+      "session_fenced": false,
+      "offline": "rejected",
+      "diagnostic_r1": "selection_unobserved"
+    },
+    "no_record": {
+      "local": "sent",
+      "session_fenced": false,
+      "offline": "unknown",
+      "diagnostic_r1": "selection_unobserved"
+    },
+    "rpc_lost": {
+      "local": "unknown",
+      "session_fenced": true,
+      "offline": "unknown",
+      "diagnostic_r1": "selection_unobserved"
+    }
+  }
+}
