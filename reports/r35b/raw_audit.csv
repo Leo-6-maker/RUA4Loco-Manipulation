@@ -1,0 +1,4 @@
+run_id,origin_step,physical_samples,at42,task_path_m,first_dual_contact,first_carried,carried_frames,base_path_while_held_high_m,first_B_no_pads,min_last_100_tcp_gap_mm,hold_object_dz_mm,hold_last_pads,hold_last_support,checked_oracle_frames,max_absolute_channel_delta,physical_sha256
+sync_F1_reference,5750,21000,True,1.034441961293926,8761,9322,4993,1.011177227121829,15252,107.76688511361152,,,,4260,0.0,799e91c15ef6c6909a9f8ac71c7cb10ba8582c7730a4846c5a3c4624d9a3728a
+sync_F1_direct,5750,21000,True,1.034441961293926,8761,9322,4993,1.011177227121829,15252,107.76688511361152,,,,4260,0.0,799e91c15ef6c6909a9f8ac71c7cb10ba8582c7730a4846c5a3c4624d9a3728a
+sync_F1_xr,5750,21000,True,1.034441961293926,8761,9322,4993,1.011177227121829,15252,107.76688511361152,,,,4260,0.0,799e91c15ef6c6909a9f8ac71c7cb10ba8582c7730a4846c5a3c4624d9a3728a

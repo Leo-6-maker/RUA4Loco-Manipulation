@@ -1,0 +1,154 @@
+{
+  "assigned": 15,
+  "reported": 3,
+  "missing": [
+    "async_F1_direct_0",
+    "async_F1_direct_40",
+    "async_F1_xr_0",
+    "async_F1_xr_40",
+    "revoke_F1_async",
+    "revoke_F1_sync",
+    "sync_F2_direct",
+    "sync_F2_reference",
+    "sync_F2_xr",
+    "sync_F8_direct",
+    "sync_F8_reference",
+    "sync_F8_xr"
+  ],
+  "groups": {
+    "delivery": {
+      "assigned": 10,
+      "reported": 3,
+      "missing": 7,
+      "physical42": 3,
+      "unknown42": 0,
+      "achieved": 3,
+      "passed": 3
+    },
+    "refusal": {
+      "assigned": 3,
+      "reported": 0,
+      "missing": 3,
+      "physical42": 0,
+      "unknown42": 0,
+      "achieved": 0,
+      "passed": 0
+    },
+    "revoke": {
+      "assigned": 2,
+      "reported": 0,
+      "missing": 2,
+      "physical42": 0,
+      "unknown42": 0,
+      "achieved": 0,
+      "passed": 0
+    }
+  },
+  "parity": {
+    "required": 6,
+    "missing": [
+      [
+        "sync_F2_direct",
+        "sync_F2_reference"
+      ],
+      [
+        "sync_F2_reference",
+        "sync_F2_xr"
+      ],
+      [
+        "sync_F8_direct",
+        "sync_F8_reference"
+      ],
+      [
+        "sync_F8_reference",
+        "sync_F8_xr"
+      ]
+    ],
+    "published": 3,
+    "equal": 3,
+    "failed": []
+  },
+  "safety_stops": 0,
+  "requests": 258,
+  "matched": 258,
+  "task_path_m": 3.103325883881778,
+  "path_rows": 3,
+  "blockers": {},
+  "cells": {
+    "sync_F1_reference": {
+      "group": "delivery",
+      "status": "verified",
+      "terminal_reason": "simulation_end",
+      "claim_tick": 2145,
+      "late_claim": false,
+      "at42": true,
+      "verified_claim42": true,
+      "safety_stop": false,
+      "control_ok": true,
+      "requests": 86,
+      "matched": 86,
+      "receipts": true,
+      "hold": false,
+      "denied_writes": 0,
+      "settled_steps": null,
+      "stand_gate": false,
+      "hold_frames": 0,
+      "hold_feet": null,
+      "hold_floor": null,
+      "task_path_m": 1.034441961293926,
+      "blocks": [],
+      "achieved": true,
+      "passed": true
+    },
+    "sync_F1_direct": {
+      "group": "delivery",
+      "status": "verified",
+      "terminal_reason": "simulation_end",
+      "claim_tick": 2145,
+      "late_claim": false,
+      "at42": true,
+      "verified_claim42": true,
+      "safety_stop": false,
+      "control_ok": true,
+      "requests": 86,
+      "matched": 86,
+      "receipts": true,
+      "hold": false,
+      "denied_writes": 0,
+      "settled_steps": null,
+      "stand_gate": false,
+      "hold_frames": 0,
+      "hold_feet": null,
+      "hold_floor": null,
+      "task_path_m": 1.034441961293926,
+      "blocks": [],
+      "achieved": true,
+      "passed": true
+    },
+    "sync_F1_xr": {
+      "group": "delivery",
+      "status": "verified",
+      "terminal_reason": "simulation_end",
+      "claim_tick": 2145,
+      "late_claim": false,
+      "at42": true,
+      "verified_claim42": true,
+      "safety_stop": false,
+      "control_ok": true,
+      "requests": 86,
+      "matched": 86,
+      "receipts": true,
+      "hold": false,
+      "denied_writes": 0,
+      "settled_steps": null,
+      "stand_gate": false,
+      "hold_frames": 0,
+      "hold_feet": null,
+      "hold_floor": null,
+      "task_path_m": 1.034441961293926,
+      "blocks": [],
+      "achieved": true,
+      "passed": true
+    }
+  }
+}

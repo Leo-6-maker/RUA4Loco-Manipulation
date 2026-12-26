@@ -1,0 +1,16 @@
+component,scope,evidence,limit
+versioned receiving,CPU and isolated R33 R34,test_socket.py and test_lift.py and feed.bin,malformed and cross-version frames injected on CPU only
+station and pose,CPU,test_socket.py and test_mobile.py,SE2 conversions and factory limits only
+single skill effects,R33 public Direct,lift_regression.md,single smoke after setup failure and loss of height in HOLD
+authorization,CPU,test_payload.py,actual C++ guard block compiled in isolation without driving the plant
+dedup and restart,CPU,test_mobile.py,pending or unknown fenced without automatic recovery
+response and loss,CPU,test_xr.py and test_mobile.py,transport errors and lost ACK simulated without plant
+negative dispatch,upstream loopback,probe.json,negative sink in XR only
+revoked owner,upstream loopback,probe.json,old session denied and new owner permitted
+module identity,source and upstream loopback,xr_provenance.json and manifest.json,18 files and two descriptors without full upstream history
+E001 and demo,mock,REPRODUCE.md,not robot evidence
+task lifecycle,public Direct and public XR,episodes.csv and events.jsonl,one validated task template
+motion and decision,research reference and public Direct and upstream XR,parity.csv and raw_audit.csv and archive_parity.csv,sync families only
+actuation,isolated R34,events.jsonl,arm target and PD checked but jaw and RL use inferred evidence
+independent scoring,offline raw and published aggregate,trace_audit.py and recount.py,post-run scoring without reintegration
+hardware native ROS external LLM and G3,not run,no evidence,out of scope

@@ -1,0 +1,295 @@
+{
+  "branch": "engineering/r35b-codex",
+  "stage": "G1",
+  "base_sha": "f56f27d4dbbbdd56c860f34ba8a39629f308632b",
+  "protocol_sha": "179c33b24641f12be976e880647a2eefe9a1d13d",
+  "execution_sha": {
+    "sync_F1_reference": "a81af6aaaa058a5342f8c23b06f1872283d17c41",
+    "sync_F1_direct": "a81af6aaaa058a5342f8c23b06f1872283d17c41",
+    "sync_F1_xr": "a81af6aaaa058a5342f8c23b06f1872283d17c41"
+  },
+  "dirty": false,
+  "sha256": {
+    "research/r35b/PROTOCOL.md": "cafb9399e577610f73b8d8086bf301cf1a5b842dd9faade8e4263c23d8b9974e",
+    "research/r35b/matrix.json": "da600610ceb4f169071eeea8520dc6713f2df3924950aa51cd2765715c8fbb10",
+    "research/r35b/inputs.sha256": "7d4abd619942ceb7924fbe1cbdf0326b206c3871536aac5bdb38ad1e5e5304d8",
+    "research/r35b/judge.py": "3829bed5f124bdf5555a54621b3caff5a40d69e5a81c2045b1d4b478e1876758",
+    "research/r35b/run.py": "04c2b7ce974d207e9c1b4a473225c88745c48bb6e3835e3bb2799a1e819728f5",
+    "research/r35b/payload.py": "d8a345fb3fade5eddb80ec66223bd2c2108f00863bd9f5ad61ddf3bd23f247a8",
+    "research/r35b/island.sh": "d28425e1750280ec4de49a1c625e4fb3fd144f7239494e0779326c693008cab4",
+    "research/r35b/export.py": "8b25372b2e00dfa081cc31f94f861fafa8e43a8a1f5b5f5ff44f73fb4f1c7ecc",
+    "research/r35b/recount.py": "c2d33a95020bb37ad2d9ffd153382b9f101f1560fb8939b150d2813dc1304669",
+    "uv.lock": "44ad6bd4b61bc428be9076f853017bfc56273629f21821348f59ec982ab7285f"
+  },
+  "physics_assets": {
+    "testbed34": "0d555f7018d9fa3fbcfabefd4835b76a63a52766384650cc385eaa91c26a7464",
+    "solver34.cpp": "f2eb427fe39125df5240f04eec5da537cd2ec942dd5d6fb1da3830a69691956d",
+    "plant34.cpp": "3547caaed83b9a923369532c35c6fa919f1f563570a0fd8ad4653064afb7a8ba",
+    "WbcBridgeCore.cpp.o": "0c96d22781e42c0f62ad9d3641d6840e2a793a9cc99799b09347148773325a83",
+    "go2_x5.xml": "866fdf1fe40d81f72f430efa49254506588a86e3fc82b8ec60933e8f2c7e997a",
+    "scene.xml": "f85a5138ea76e4f60fead6281dc6b03b91455c738e4a0266875d3854aef7cec1",
+    "task_floating.info": "0b69bd58db364a01e87331b0e4e777a9684fda18a4f67fa60aee55174f72dcca",
+    "arx5_ac1_floating.urdf": "403ce252c525437d66aa361a8a65b90bfe2b69dad0fcb1f7a17109582c7261bc",
+    "policy.pt": "b07c2d494a47cdae2a97fd9b2471d8f6f243049741e949414a5d099fa5148e3a",
+    "base.yaml": "b42c80faa2bb9e910cba0de65e0de9952d9c27643a9184a2475972bc1b642381",
+    "scene_two_station.xml": "a24203efa44762cf10bb0c60d44de2ef8650e2fc95fb7837a167a2ae5f98275a"
+  },
+  "private_cache_before_launch": {
+    "dynamics_guard_surfaces/cppad_generated/dynamics_guard_surfaces_jacobian_sparsity.c": "7b2c6fd97d1c986cef4b7f8d05040fa331d685753bdf000077b9f7820c29607b",
+    "dynamics_guard_surfaces/cppad_generated/dynamics_guard_surfaces_lib.so": "577ae7dbf64361eaf79f8009ad9037990b959ddd94a69744c82f98c400c7ccda",
+    "dynamics_guard_surfaces/cppad_generated/cppad_cg_on_close.c": "693ee95a1204d74842687de0e692ad071c3d7551b24e443a99054fab70dd2119",
+    "dynamics_guard_surfaces/cppad_generated/thread_pool_access.c": "79a01b3007fa4a6510ff9a39332b73ea45445cc7191703efe71769b4d0528666",
+    "dynamics_guard_surfaces/cppad_generated/cppad_cg_models.c": "4e73ef3fc0485f97afe365c0ae05d69c142662d9ce4161a67d949c3988ea0e7e",
+    "dynamics_guard_surfaces/cppad_generated/dynamics_guard_surfaces_sparse_jacobian.c": "f72f0436ea7378d90a411f03a9dea4d3f569b2fe1b7ddd861b60013e689e92fe",
+    "dynamics_guard_surfaces/cppad_generated/cppad_cg_version.c": "7bb70c95100e508d6d2c10bd3626d65d961b82ce1ffb19009bf625a4ad0bc8ac",
+    "dynamics_guard_surfaces/cppad_generated/dynamics_guard_surfaces_forward_zero.c": "f78a8a19e12789c1d8b26e096d7d95195c9ab09c469e2db4c56c4b8b7181dcbe",
+    "dynamics_guard_surfaces/cppad_generated/dynamics_guard_surfaces_atomic_functions.c": "a3c8edfcc82ee5e350cdf199334a634cbe620ff86479b68bb150f301d61e438d",
+    "dynamics_guard_surfaces/cppad_generated/dynamics_guard_surfaces_info.c": "3aa384bc52a127d021a2b5108d9b2aeed45847f4f17629a1c7f804c34c0bff6d",
+    "dynamics_flow_map/cppad_generated/dynamics_flow_map_forward_zero.c": "bf8c718f7307f2433efbfc1f68b13dccca73bb0c92c9be5724be6febef8b252f",
+    "dynamics_flow_map/cppad_generated/dynamics_flow_map_atomic_functions.c": "39aae2456013bafa282b388451283f612a80166288044eb583510e3f48ef121b",
+    "dynamics_flow_map/cppad_generated/dynamics_flow_map_lib.so": "940ffdcd9311698d3f4fd4a6d3fb93c1e02b1ae9bdf5b0b8edaf590b575338be",
+    "dynamics_flow_map/cppad_generated/cppad_cg_on_close.c": "693ee95a1204d74842687de0e692ad071c3d7551b24e443a99054fab70dd2119",
+    "dynamics_flow_map/cppad_generated/dynamics_flow_map_info.c": "726d5b674c20932a1364f2796614f4bc05a93c1841f47827e72a9688306291a0",
+    "dynamics_flow_map/cppad_generated/thread_pool_access.c": "79a01b3007fa4a6510ff9a39332b73ea45445cc7191703efe71769b4d0528666",
+    "dynamics_flow_map/cppad_generated/cppad_cg_models.c": "f1d851d60756bd215d8f33a2ddd45529f8b2cda1dbddce58114fc38c811b01bd",
+    "dynamics_flow_map/cppad_generated/cppad_cg_version.c": "7bb70c95100e508d6d2c10bd3626d65d961b82ce1ffb19009bf625a4ad0bc8ac",
+    "dynamics_flow_map/cppad_generated/dynamics_flow_map_jacobian_sparsity.c": "e6a2032ba9ad83798e5c262b216983238212d79fbe1c6034e2c9717be28d5977",
+    "dynamics_flow_map/cppad_generated/dynamics_flow_map_sparse_jacobian.c": "bd4982d32ee25208c32af26402d94c477dcdce2438752719712989b128f69ff9",
+    "dynamics_jump_map/cppad_generated/dynamics_jump_map_atomic_functions.c": "ce626c8a9e941a6f53ed4b5ae779319fa1bbd2a959dc35877f229555c2c75105",
+    "dynamics_jump_map/cppad_generated/dynamics_jump_map_forward_zero.c": "402f03350dfb775e3fbe7cfc0336350a9388a3652e9dd3413faf4c7dd8b086d1",
+    "dynamics_jump_map/cppad_generated/cppad_cg_on_close.c": "693ee95a1204d74842687de0e692ad071c3d7551b24e443a99054fab70dd2119",
+    "dynamics_jump_map/cppad_generated/dynamics_jump_map_sparse_jacobian.c": "b69e97a75f36fdb2ef68075dceb1e850bd1efa60c92662bca1c7a7a7e7b4adc8",
+    "dynamics_jump_map/cppad_generated/dynamics_jump_map_info.c": "2c7a58f4a90341c1af009eafb605df02aaf7a8e1c2a3ace1b7c043e6e1c9dc0e",
+    "dynamics_jump_map/cppad_generated/dynamics_jump_map_lib.so": "f69711b0fbb45f05eebf0720292e193c491f624a1d0926818e61306c3d98995f",
+    "dynamics_jump_map/cppad_generated/thread_pool_access.c": "79a01b3007fa4a6510ff9a39332b73ea45445cc7191703efe71769b4d0528666",
+    "dynamics_jump_map/cppad_generated/cppad_cg_models.c": "3fc3b0309f67af0098c610dc69fa7e0fe5ef8d575c1ebecb8d98f58d24a19323",
+    "dynamics_jump_map/cppad_generated/cppad_cg_version.c": "7bb70c95100e508d6d2c10bd3626d65d961b82ce1ffb19009bf625a4ad0bc8ac",
+    "dynamics_jump_map/cppad_generated/dynamics_jump_map_jacobian_sparsity.c": "7925f269d4788450b29bc48bf3b1255edd35f08f7f5b2ef38a20ee4e347bf6bd"
+  },
+  "packages": {
+    "numpy": "2.2.6",
+    "pydantic": "2.14.4",
+    "mujoco": "3.2.7",
+    "pytest": "9.2.0",
+    "ruff": "0.17.8"
+  },
+  "python": "3.11.18",
+  "kernel": "6.18.33.2-microsoft-standard-WSL2",
+  "arch": "x86_64",
+  "xr": {
+    "revision_claim": "6865484ca739228f814a6a1485e0d66db23846c5",
+    "sparse_sha256": "0caf81ea6931dc8dbb6611bca34296f0698f37a0d687cf17985a4e354c884a68",
+    "files": 1123,
+    "revision_proof": "R18/R32 fingerprints and sparse archive; Git history not attested",
+    "modules": {
+      "execution.gateway": "672d6df58370c7dce12c2bee9a3354856f5b5b99b1752a7b0ecf5815fe5fb520",
+      "execution.ipc": "6a087827faeb659dc1daae6c5cdea8048876c7e7b27577e39e7cdbd647024e59",
+      "rap.runtime": "7250f19c7ca3fd35658ec46b77e89ad4e07721e8453d5f0e99d76ac9ed389032",
+      "rap.adapters.mock": "5410cb9c9cc80af1369f447f1ab683ede60a1f34b02374b46a1c66980f8dba85",
+      "cerebellum_robot.gateway_pb2": "4d5ec7abd1a1b98193f902efbec5d7075982e7556c23d05acb0819c339d97103",
+      "rap.model": "7dfe3b018320570c4950fe6b236d140210e3a67b032a271257fd1cb89d0a7018",
+      "rap.server": "ccdc19864c7efbc36fe1cfe0d2cd1dd4d6aa33dafc002808929324ca48336a78",
+      "rap.client": "9bad052e7513bf2197c4b17d96288e57457040ff4efa0cdb8c5923b01c7902cb",
+      "rap.protocol.rap_pb2": "4ccf6f084504535437c306be4be3c62dd9a6eb9e7000f28597df2338ca26193b",
+      "cerebellum_robot.gateway_pb2_grpc": "3bcada7c01588c4c708f532abd421c1fc576c5c1afb66dbbbb862b7f2f1298da",
+      "cerebellum_robot.rap_bindings": "8ebc0df2074a517e6385ce4f58e182566ff17626ef30244433f33f47137fa7a6"
+    },
+    "descriptors": [
+      "459b88260a0773f09fcd1b628616c93664d79f397fa97a2ae11739cf0d9aa434",
+      "cc394844a090d06d172555e6ca2ea1aefd0426224435f1e9b2165e48b096603b"
+    ],
+    "python": "3.12.3",
+    "versions": {
+      "grpcio": "1.86.1",
+      "protobuf": "6.33.6",
+      "numpy": "2.5.5"
+    }
+  },
+  "protocol": "R34 Stage 3B parallel oracle, H1+G1, [0,42), 500 Hz physics, 100 Hz decisions, 15 mm inclusive XY, <15 mm/s, last 100 frames",
+  "random_streams": "R34 seed index 0, phase 0, shift 0. Fixed per-family disturbance. No noise. Session UUID, local credential and wall scheduling not seeded.",
+  "allocation": [
+    {
+      "run_id": "sync_F1_reference",
+      "family": "F1",
+      "transport": "reference",
+      "async_rt": false,
+      "delay_ms": 0,
+      "revoke": false
+    },
+    {
+      "run_id": "sync_F1_direct",
+      "family": "F1",
+      "transport": "direct",
+      "async_rt": false,
+      "delay_ms": 0,
+      "revoke": false
+    },
+    {
+      "run_id": "sync_F1_xr",
+      "family": "F1",
+      "transport": "xr",
+      "async_rt": false,
+      "delay_ms": 0,
+      "revoke": false
+    },
+    {
+      "run_id": "sync_F2_reference",
+      "family": "F2",
+      "transport": "reference",
+      "async_rt": false,
+      "delay_ms": 0,
+      "revoke": false
+    },
+    {
+      "run_id": "sync_F2_direct",
+      "family": "F2",
+      "transport": "direct",
+      "async_rt": false,
+      "delay_ms": 0,
+      "revoke": false
+    },
+    {
+      "run_id": "sync_F2_xr",
+      "family": "F2",
+      "transport": "xr",
+      "async_rt": false,
+      "delay_ms": 0,
+      "revoke": false
+    },
+    {
+      "run_id": "sync_F8_reference",
+      "family": "F8",
+      "transport": "reference",
+      "async_rt": false,
+      "delay_ms": 0,
+      "revoke": false
+    },
+    {
+      "run_id": "sync_F8_direct",
+      "family": "F8",
+      "transport": "direct",
+      "async_rt": false,
+      "delay_ms": 0,
+      "revoke": false
+    },
+    {
+      "run_id": "sync_F8_xr",
+      "family": "F8",
+      "transport": "xr",
+      "async_rt": false,
+      "delay_ms": 0,
+      "revoke": false
+    },
+    {
+      "run_id": "async_F1_direct_0",
+      "family": "F1",
+      "transport": "direct",
+      "async_rt": true,
+      "delay_ms": 0,
+      "revoke": false
+    },
+    {
+      "run_id": "async_F1_xr_0",
+      "family": "F1",
+      "transport": "xr",
+      "async_rt": true,
+      "delay_ms": 0,
+      "revoke": false
+    },
+    {
+      "run_id": "async_F1_direct_40",
+      "family": "F1",
+      "transport": "direct",
+      "async_rt": true,
+      "delay_ms": 40,
+      "revoke": false
+    },
+    {
+      "run_id": "async_F1_xr_40",
+      "family": "F1",
+      "transport": "xr",
+      "async_rt": true,
+      "delay_ms": 40,
+      "revoke": false
+    },
+    {
+      "run_id": "revoke_F1_sync",
+      "family": "F1",
+      "transport": "xr",
+      "async_rt": false,
+      "delay_ms": 0,
+      "revoke": true
+    },
+    {
+      "run_id": "revoke_F1_async",
+      "family": "F1",
+      "transport": "xr",
+      "async_rt": true,
+      "delay_ms": 0,
+      "revoke": true
+    }
+  ],
+  "assigned": 15,
+  "starts": 3,
+  "completed": 3,
+  "missing": [
+    "sync_F2_reference",
+    "sync_F2_direct",
+    "sync_F2_xr",
+    "sync_F8_reference",
+    "sync_F8_direct",
+    "sync_F8_xr",
+    "async_F1_direct_0",
+    "async_F1_xr_0",
+    "async_F1_direct_40",
+    "async_F1_xr_40",
+    "revoke_F1_sync",
+    "revoke_F1_async"
+  ],
+  "retries": [],
+  "safety_stops": 0,
+  "exceptions": {},
+  "diagnostics_excluded": [
+    {
+      "sha": "e5e73aee526321d9662e90804b724cf4b0df0d70",
+      "xr_probe": "969668cc6bc158492018e51d67d5924eca00789c77543108309428024ad1176e",
+      "lift": "46bacbe926ef60e175fa97ce9a522c8607b743226a5525dff818b6e06b52437e",
+      "outcome": "XR sink dispatched once; adapter rejected repeated progress, no retry in session. testbed33 exited 1 before origin, missing package path.",
+      "plant_log": "77d26744be36e1750466dbeffc71caf47b66c82c670082c449920b21e01fd121"
+    },
+    {
+      "sha": "a81af6aaaa058a5342f8c23b06f1872283d17c41",
+      "xr_probe": "967a3c1f6db291b06c6dd6599fcf47c17ccef0c0af4e1f646bc9a99df87ebb54",
+      "lift": "be8496717cded2d45fbcc68be7723effe1c29f1a3d50ef7ba781f1aabc062b6c",
+      "outcome": "Fresh sessions. XR positive, denial and dispatch-false passed. testbed33 exit 0. Short HOLD loses lift height.",
+      "assets": {
+        "testbed33": "2fc2351df1312b88c84f6710a8224a424d949127399369ea8998c89d937ce496",
+        "scene_two_station.xml": "d0e61078310dd212abdce9b77257a2ea3844c4fea3934fe0c7cf3604efa02299",
+        "task_floating.info": "0b69bd58db364a01e87331b0e4e777a9684fda18a4f67fa60aee55174f72dcca",
+        "arx5_ac1_floating.urdf": "403ce252c525437d66aa361a8a65b90bfe2b69dad0fcb1f7a17109582c7261bc",
+        "policy.pt": "b07c2d494a47cdae2a97fd9b2471d8f6f243049741e949414a5d099fa5148e3a",
+        "base.yaml": "b42c80faa2bb9e910cba0de65e0de9952d9c27643a9184a2475972bc1b642381"
+      }
+    }
+  ],
+  "commands": [
+    "uv sync --locked",
+    "uv run --locked pytest -q tests/r35b",
+    "bash research/r35b/island.sh check",
+    "bash research/r35b/island.sh xr_probe",
+    "bash research/r35b/island.sh lift",
+    "bash research/r35b/island.sh <run_id>",
+    "python -m research.r35b.export <sealed-root> <new-export>",
+    "python3 -I -B research/r35b/recount.py"
+  ],
+  "summaries": {
+    "archive_parity.csv": "b269d05bca15b9be1a0564fa3266ea9e378c428208938b5a971d5d5f14400a50",
+    "episodes.csv": "ac59cbb658ad06378c3c068a128d0b108d73ea46bd4c5932d9675445761fa42f",
+    "events.jsonl": "79186b9c7b544c815f80f6dd38c6584469aef167a1fc9d252da1c38c5eed83bb",
+    "evidence.csv": "02f3479c2e876606388008eaabe08352b25b250a17e2ad82fd885a0332d5dc3e",
+    "parity.csv": "4d0e3872d08d15cf98bbd5794d6fff21c7f96551e70d6261853cf297f2cfb860",
+    "raw_audit.csv": "fc3ea04cda2e552baa9ce1ed9f8142894ba3b27343e060fb6f20073eff4bdad6",
+    "recount.json": "a5fae693abecce4a885df69630dc3bd0d26c20838e916c6766b35c62228e7b4a",
+    "windows.csv": "3971b7fbb589a8dec6894c6e6f6b700b7f8e2c293727829ceccea3c3cf88854f"
+  }
+}

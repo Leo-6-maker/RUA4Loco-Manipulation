@@ -1,0 +1,4 @@
+left,right,states_equal,ticks_equal,events_equal,equal,first_step,first_col,max_abs,propagation,differing_states,wall_solve_max_delta_ms,first_tick_step,first_tick_col,tick_max_abs,tick_propagation,differing_ticks,wall_drive_max_delta_ns,first_event_step,first_event_index,left_frames,right_frames,left_events,right_events,feed_equal,feed_first_tick,feed_col,feed_max,feed_lengths,policy_equal,policy_first_tick,policy_col,policy_max,policy_lengths,phases_equal
+sync_F1_reference,sync_F1_direct,1,1,1,1,,,0.0,{},0,11.606182,,,0.0,{},0,11606182.0,,,21300,21300,86,86,1,,,0.0,"[4260,4260]",1,,,0.0,"[4260,4260]",1
+sync_F1_reference,sync_F1_xr,1,1,1,1,,,0.0,{},0,13.218424,,,0.0,{},0,13218424.0,,,21300,21300,86,86,1,,,0.0,"[4260,4260]",1,,,0.0,"[4260,4260]",1
+sync_F1_direct,sync_F1_xr,1,1,1,1,,,0.0,{},0,13.173285,,,0.0,{},0,13173285.0,,,21300,21300,86,86,1,,,0.0,"[4260,4260]",1,,,0.0,"[4260,4260]",1

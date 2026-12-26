@@ -1,0 +1,47 @@
+scope,component,test,cases,stimulus,assertion,test_result
+CPU,runtime,tests/r35b/test_runtime.py::test_frozen_sensor_does_not_verify,1,capture repeated while simulator advances,stale_observation; no effect credit,PASS
+CPU,runtime,tests/r35b/test_runtime.py::test_completed_is_not_effect_evidence,1,verification disabled,legacy ok; effect unknown,PASS
+CPU,socket,tests/r35b/test_socket.py::test_r33_rejects_r34_packet,1,416 bytes on version 33,reject cross-version record before action,PASS
+CPU,socket,tests/r35b/test_socket.py::test_reject_previous_run_before_launch,1,existing run directory,no deletion or launch,PASS
+CPU,socket,tests/r35b/test_socket.py::test_exact_mapping,2,R33 and R34 wire layouts,correct fields and wxyz to xyzw; opposite version rejected,PASS
+CPU,socket,tests/r35b/test_socket.py::test_truncated_oversize_or_invalid_packet,2,"short, oversized, wrong version, invalid pose, NaN, inf and EOF",FrameError or EOFError; no valid record,PASS
+CPU,socket,tests/r35b/test_socket.py::test_priority_and_latch,2,native stop with zero attitude and nonfinite payload,safety_stop dominates invalid pose; later writes blocked,PASS
+CPU,socket,tests/r35b/test_socket.py::test_no_writes_after_wire_failure,7,"closed socket, timeout, EOF, repeated or skipped tick, cross-version, NaN","backend_error; block cancel, release and next command",PASS
+CPU,socket,tests/r35b/test_socket.py::test_directory_fence,1,"missing parent authority, aliases, traversal and collisions",fail closed; historical evidence intact,PASS
+CPU,socket,tests/r35b/test_socket.py::test_nonzero_global_goal_and_body_velocity,4,"world/body offsets at zero, right angle, negative and wrapped headings",inverse displacement and body velocity signs correct,PASS
+CPU,socket,tests/r35b/test_socket.py::test_wire_rejects_invalid_command_or_version,1,invalid version or nonfinite velocity,reject before send,PASS
+CPU,socket,tests/r35b/test_socket.py::test_sync_hold_drains_exact_tail_no_motion_after_release,4,"0, 2, 23 or 24 subsequent HOLD feedback packets",only 23 accepted with EOF; NOOP only after release,PASS
+CPU,lift,tests/r35b/test_lift.py::test_historical_false_smoke,1,R33 failed lift counted as passed historically,reproduced historical contradiction and object error,PASS
+CPU,lift,tests/r35b/test_lift.py::test_lift_keeps_correcting_before_backend_completion,1,TCP inside legacy threshold but object outside 15 mm,measured object correction; incomplete,PASS
+CPU,lift,tests/r35b/test_lift.py::test_object_not_tcp_and_slip_on_confirmation,3,"empty, slip on confirmation, held at goal","grasp_failed, object_slipped, verified respectively",PASS
+CPU,lift,tests/r35b/test_lift.py::test_score_independently_reconstructs_lift_target,3,"target reached, short, or solver guard",only held in-tolerance clean run passes synthetic truth score,PASS
+CPU,xr,tests/r35b/test_xr.py::test_r34_endpoint_claims_commands_sent_after_failed_socket_write,1,R34 historical dispatch_pkt=False,reproduced false commands_sent on extracted original endpoint,PASS
+CPU,xr,tests/r35b/test_xr.py::test_r34_async_loop_discards_transport_failure,1,R34 historical async deadline error,reproduced discarded RPC result on extracted expression,PASS
+CPU,xr,tests/r35b/test_xr.py::test_two_stage_receipt_does_not_expose_plant_credentials,1,repeated request after successful send,one write; credential redacted; replay rejected,PASS
+CPU,xr,tests/r35b/test_xr.py::test_failed_dispatch_rejects_even_a_successful_rpc,3,"dispatch False, None or exception",terminal success insufficient; sent=false,PASS
+CPU,xr,tests/r35b/test_xr.py::test_uncertain_or_failed_rpc_fences_dispatch,9,"deadline, unavailable, missing or failed terminal, cancellation, incomplete, bad correlation, ID or terminal",one prior write retained; successor fenced,PASS
+CPU,xr,tests/r35b/test_xr.py::test_disallow_mismatched_request_or_missing_send,2,wrong owner or missing dispatch,reject with no local write,PASS
+CPU,xr,tests/r35b/test_xr.py::test_denied_rpc_does_not_send,1,revoked owner permission denied,no attempt recorded,PASS
+CPU,judge,tests/r35b/test_judge.py::test_historical_terminal_window_can_accept_late_stability,1,velocity at cutoff-1 is exactly 15 mm/s,legacy tail passes; strict cutoff fails,PASS
+CPU,judge,tests/r35b/test_judge.py::test_historical_label_overrides_physics,1,refusal label flips on unchanged physical trace,legacy changed verdict; independent physical verdict preserved,PASS
+CPU,judge,tests/r35b/test_judge.py::test_goal_bound_label_blind_and_half_open_at_42,1,poisoned scenario and agent metadata; boundary sample perturbations,fixed goal digest; final 100 pre-cutoff samples only,PASS
+CPU,judge,tests/r35b/test_judge.py::test_guard_even_after_placement_and_missing_end,1,missing END or solve guard after physical success,unknown without END; explicit safety failure despite valid window,PASS
+CPU,judge,tests/r35b/test_judge.py::test_early_safety_and_incomplete_trace,1,"incomplete trace, lost foot or early table collision",unavailable window; explicit guard retained,PASS
+CPU,judge,tests/r35b/test_judge.py::test_bad_data_not_coerced_to_delivery,1,"partial row, duplicate sample, NaN",invalid evidence rejected,PASS
+CPU,judge,tests/r35b/test_judge.py::test_walk_actor_cancel_hold_and_settle,1,"synthetic walk, cancel, release, settle disturbance",55 steps accepted; 52 rejected; finite 120-frame tail,PASS
+CPU,judge,tests/r35b/test_judge.py::test_receipt_and_jaw_inference_are_distinct,1,"wrong epoch, overlapping jaw writes, jaw PD fit or slip","rejected, unknown, inferred or unknown per application",PASS
+CPU,judge,tests/r35b/test_judge.py::test_sync_parity_includes_signed_zero_and_ignores_wall,1,"wall solve variation, signed zero and control differences",wall time separated; byte-level mismatch localized,PASS
+CPU,runtime,tests/r35b/test_mobile.py::test_journal_lost_ack_restart,1,timeout and reconnect,no replay and read-only reconciliation,PASS
+CPU,runtime,tests/r35b/test_mobile.py::test_duplicate_conflict_wrong_epoch_or_false_send,1,conflict and bad epoch,no duplicate writes or false ACK,PASS
+CPU,runtime,tests/r35b/test_mobile.py::test_no_motion_on_bad_input,4,EOF protection feet stale,zero writes explicit status,PASS
+CPU,runtime,tests/r35b/test_mobile.py::test_simultaneous_cancel_single_write_then_settle,1,concurrent cancellation and 54 then 55 steps,single cancel and gated release,PASS
+CPU,runtime,tests/r35b/test_mobile.py::test_expired_callback_cannot_write,1,no pending intent,rejected,PASS
+CPU,runtime,tests/r35b/test_mobile.py::test_unvalidated_contract_rejected,4,invalid station goal retries deadline ID,rejected,PASS
+CPU,payload,tests/r35b/test_payload.py::test_payload_guard,3,wrong arm grip or velocity parameter,refuse mismatch,PASS
+CPU,plant,tests/r35b/test_payload.py::test_plant_epoch_guard,1,hash-checked C++ authorization block only,wrong_generation and replayed events,PASS
+CPU,xr,tests/r35b/test_xr.py::test_progress_is_not_a_second_terminal,3,repeated progress vs duplicate terminal,one success terminal only,PASS
+loopback,xr,xr_probe.py@e5e73ae,1,repeated running state,unconfirmed despite one dispatch,FAIL
+isolated33,startup,lift.py@e5e73ae,1,missing mesh search path,EOF before origin exit 1,FAIL
+loopback,xr,xr_probe.py@a81af6a,1,old owner walk,permission denied and no dispatch,PASS
+loopback,xr,xr_probe.py@a81af6a,1,dispatch false,failed terminal sent false,PASS
+isolated33,lift,lift.py@a81af6a,1,object target and fresh evidence,4 of 4 skills verified at completion,PASS
