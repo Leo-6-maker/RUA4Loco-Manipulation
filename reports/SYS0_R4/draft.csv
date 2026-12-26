@@ -1,0 +1,7 @@
+case,start_mm,path_mm,travel_mm,old,draft_geometry,online
+same_plus,-4,"[0, 10]",10,True,True,False
+same_minus,-4,"[0, -10]",10,False,False,False
+ideal,0,"[0, 5, 10, 15, 20, 25, 30]",30,False,True,False
+jump,0,"[0, 20]",20,False,False,False
+beyond,0,"[0, 5, 10, 15, 20, 25, 30, 35]",35,False,False,False
+gap,-19,"[0, 5]",5,False,False,False

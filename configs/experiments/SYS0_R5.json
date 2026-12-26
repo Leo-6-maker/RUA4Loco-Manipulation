@@ -1,0 +1,13 @@
+{
+ "plan":"1f737d0e1124690051042fc1219de69039859ad0",
+ "plan_digest":"c7848185bdd9a6be2538163b6fafd775d571865ff1db5710b9f17bc4c60134c7",
+ "baseline":"d70ca88898c2f8bdead494557e6c9cbf23bee55a",
+ "branch":"research/sys0-r5-native-grasp-first",
+ "model":"866fdf1fe40d81f72f430efa49254506588a86e3fc82b8ec60933e8f2c7e997a",
+ "seed":null,"ros_domain":72,"scene":"unloaded",
+ "B":{"keys":"01342","settle_before_getup_s":0.12,"stand_s":4,"locomotion_s":1,"home_s":4,"ready_s":1,"hold_wall_s":4,"exit_wall_s":1.6,
+ "heartbeat_s":0.1,"max_gap_s":0.02,"policy_s":0.25,"step_m":0.005,"max_m_s":0.025,"max_rad_s":1,"max_rad_s2":3,"watchdog_s":0.5,"scale_m":0.15,"damping":0.003,"condition":150,"axis_rad":0.034906585,"tcp_m":0.002,"settle_s":0.2,"clearance_m":0.003,"station":1,"face_dx_m":-0.004,
+ "q2":{"dz":0.01,"ramp_s":2.5,"sample_s":0.05,"settle_s":1,"progress_m":0.004,"rms_m":0.01,"peak_m":0.02}},
+ "A":{"running":20,"terminal":[10,20],"max_angle_deg_change":0.0,"margin_change_m":0.0,"report_precision_m":0.0001},
+ "cohort":["Q0","Q1a","Q1b","Q1c","Q2","Q3-hand","Q3-cancel","L1","L2","L12a","L12b","L12c","L345"]
+}

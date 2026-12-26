@@ -1,6 +1,7 @@
 """Local JSON-lines pipe. Live is read-only, playback never steps a simulator."""
 
 import json
+import os
 import sys
 import time
 import traceback
@@ -8,7 +9,8 @@ from pathlib import Path
 from threading import Condition, Lock, Thread
 
 from rua.evaluation.record import encode
-from rua.studio.archive import catalogue, replay
+from rua.studio.archive import catalogue, inspect_run, native_demo, replay
+from rua.studio.feed import Follow, annotate, busy, statuses
 from rua.studio.session import Session
 
 OUTPUT = Lock()
@@ -58,45 +60,48 @@ class Clock:
 
 class Live:
     def __init__(self):
-        self.last = 0
-        self.external = None
-        self.stamp = 0
-
-    def display(self, frame):
-        now = time.monotonic()
-        if now - self.last < 0.033 and frame["state"] == "running":
-            return
-        self.last = now
-        paths = Path("outputs/live")
-        if self.external is None or now - self.stamp > 0.2:
-            self.stamp = now
-            self.external = max(
-                (p for p in paths.glob("*.json") if time.time() - p.stat().st_mtime < 3),
-                default=False,
-            )
-        if self.external:
-            try:
-                age = time.time() - self.external.stat().st_mtime
-                if age < 3:
-                    live = json.loads(self.external.read_text())
-                    if age < 1 or live["state"] != "running":
-                        send("live", live)
-                        return
-            except (ValueError, OSError, KeyError):
-                self.external = None
-        send("live", frame)
+        self.follow = Follow()
+        self.simplified = False
 
     def loop(self):
-        seed = 42
+        records = []
+        last = None
+        due = 0
         try:
             while True:
-                demo = Session(seed=seed)
-                clock = Clock()
-                demo.execute("pick_place", source="demo", emit=self.display, gate=clock.tick)
-                for _ in range(16):
-                    time.sleep(0.04)
-                    self.display(demo.frame("done"))
-                seed = 42 + (seed - 41) % 5
+                now = time.monotonic()
+                refresh = now >= due
+                if refresh:
+                    records = statuses()
+                    due = now + 0.25
+                info, frame = (None, None) if self.simplified else self.follow.read(records, now)
+                if refresh:
+                    send("status", [info, [s["run_id"] for s in records], busy()])
+                if frame:
+                    stamp = (frame["run"], frame["frame_seq"])
+                    if stamp != last:
+                        send("live", frame)
+                        last = stamp
+                elif not info and not self.follow.fixed:
+                    for path in sorted(
+                        Path("outputs/live").glob("*.json"),
+                        key=lambda p: p.stat().st_mtime,
+                        reverse=True,
+                    ):
+                        try:
+                            stamp = path.stat().st_mtime
+                            if time.time() - stamp >= 1:
+                                break
+                            legacy = json.loads(path.read_text())
+                            if legacy["source"] != ("headless" if self.simplified else "native"):
+                                continue
+                            if last != (legacy["run"], stamp):
+                                send("live", legacy)
+                                last = (legacy["run"], stamp)
+                            break
+                        except (KeyError, ValueError, OSError):
+                            continue
+                time.sleep(0.034)
         except BrokenPipeError:
             return
         except Exception as exc:
@@ -105,7 +110,7 @@ class Live:
 
 class Sandbox:
     def __init__(self):
-        self.session = Session()
+        self.session = None
         self.thread = None
         self.clock = Clock()
 
@@ -145,9 +150,14 @@ class Sandbox:
 
     def command(self, cmd):
         op = cmd["op"]
-        if op == "reset":
+        if op == "sandbox":
+            if self.session is None:
+                self.reset({})
+        elif op == "reset":
             self.reset(cmd)
         elif op == "run":
+            if self.session is None:
+                self.reset({})
             if self.thread and self.thread.is_alive():
                 raise RuntimeError("A skill is running")
             self.clock = Clock()
@@ -160,21 +170,73 @@ class Sandbox:
 
 def main():
     sandbox = Sandbox()
-    sandbox.reset({})
-    Thread(target=Live().loop, daemon=True).start()
+    live = Live()
+    Thread(target=live.loop, daemon=True).start()
     index = {}
     try:
         for line in sys.stdin:
             try:
                 cmd = json.loads(line)
-                if cmd["op"] == "preview":
-                    send("preview", json.loads(Path("outputs/native_preview.json").read_text()))
+                if cmd["op"] == "follow":
+                    live.simplified = cmd["run"] == "simple"
+                    live.follow.fixed = "" if live.simplified else cmd["run"]
+                    if not live.follow.fixed:
+                        live.follow.active = ""
+                        live.follow.last = None
+                elif cmd["op"] == "demo":
+                    try:
+                        index = catalogue()
+                        key, frames = native_demo(index, cmd["model"])
+                        send("demo", [cmd["request"], index, key, frames])
+                    except (KeyError, OSError, ValueError) as exc:
+                        send("demo_error", [cmd["request"], str(exc)])
+                elif cmd["op"] == "note":
+                    send(
+                        "note",
+                        annotate(
+                            Path("outputs"),
+                            Path(cmd["key"]).name,
+                            cmd["time"],
+                            cmd["event"],
+                            cmd["text"],
+                            cmd["status"],
+                        ),
+                    )
+                elif cmd["op"] == "review":
+                    key = cmd["key"]
+                    if index[key][1].startswith("E003"):
+                        send("review", [key, inspect_run(Path(key))])
+                elif cmd["op"] == "run" and busy():
+                    send("idle", True)
+                    raise RuntimeError("Native experiment active")
+                elif cmd["op"] == "preview":
+                    path = Path("outputs/native_preview.json")
+                    if path.exists():
+                        send("preview", json.loads(path.read_text()))
+                    else:
+                        from rua.studio.native import SCENE, NativeModel
+                        from rua.studio.native_stream import snapshot
+
+                        scene = Path(os.getenv("RUA_SIM_ROOT", "../wbc_mujoco_minimal")) / SCENE
+                        if scene.exists():
+                            model = NativeModel(scene)
+                            frame = snapshot(
+                                model, model.model.qpos0, 0.0, 0.0, {}, "MJCF", "PREVIEW", "MODEL"
+                            )
+                            send("preview", dict(frame, state="ready"))
                 elif cmd["op"] == "catalogue":
                     index = catalogue()
                     send("catalogue", index)
                 elif cmd["op"] == "load":
                     key = cmd["key"]
-                    send("replay", [key, replay(key, index[key][1])])
+                    start = time.perf_counter()
+                    frames = replay(key, index[key][1])
+                    loaded = time.perf_counter()
+                    line = encode(["replay", [key, frames]])
+                    encoded = time.perf_counter()
+                    with OUTPUT:
+                        print(line, flush=True)
+                    send("replay_cost", [key, 1000 * (loaded - start), 1000 * (encoded - loaded)])
                 else:
                     sandbox.command(cmd)
             except Exception as exc:

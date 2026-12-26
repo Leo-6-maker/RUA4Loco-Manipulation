@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="440" viewBox="0 0 980 440" style="background:#0f172a;font-family:Inter,Segoe UI,Arial,sans-serif">
+<text x="28" y="34" fill="#f8fafc" font-size="18" font-weight="700">SYS0-R34 Core 2x2 Factorial: Skill Upgrade (G1 - G0) vs. Equal-Skill Decision (H - B)</text>
+<text x="28" y="54" fill="#94a3b8" font-size="12">Oracle Simulation Truth | n = 256 cold-start episodes (64 pairs across 8 families x 8 fresh seeds) | Uniform 42.0 s deadline, 15.0 mm spec</text>
+<rect x="56" y="90" width="470" height="275" fill="#1e293b" rx="8"/>
+<line x1="92" y1="339.0" x2="510" y2="339.0" stroke="#334155" stroke-dasharray="3,3"/>
+<text x="86" y="343.0" fill="#94a3b8" font-size="10" text-anchor="end">0%</text>
+<line x1="92" y1="283.2" x2="510" y2="283.2" stroke="#334155" stroke-dasharray="3,3"/>
+<text x="86" y="287.2" fill="#94a3b8" font-size="10" text-anchor="end">25%</text>
+<line x1="92" y1="227.5" x2="510" y2="227.5" stroke="#334155" stroke-dasharray="3,3"/>
+<text x="86" y="231.5" fill="#94a3b8" font-size="10" text-anchor="end">50%</text>
+<line x1="92" y1="171.8" x2="510" y2="171.8" stroke="#334155" stroke-dasharray="3,3"/>
+<text x="86" y="175.8" fill="#94a3b8" font-size="10" text-anchor="end">75%</text>
+<line x1="92" y1="116.0" x2="510" y2="116.0" stroke="#334155" stroke-dasharray="3,3"/>
+<text x="86" y="120.0" fill="#94a3b8" font-size="10" text-anchor="end">100%</text>
+<rect x="108" y="255.4" width="21" height="83.6" fill="#38bdf8" rx="3"/>
+<text x="118.5" y="251.4" fill="#e2e8f0" font-size="9" text-anchor="middle">38</text>
+<rect x="133" y="264.7" width="21" height="74.3" fill="#10b981" rx="3"/>
+<text x="143.5" y="260.7" fill="#e2e8f0" font-size="9" text-anchor="middle">33</text>
+<rect x="158" y="227.5" width="21" height="111.5" fill="#f59e0b" rx="3"/>
+<text x="168.5" y="223.5" fill="#e2e8f0" font-size="9" text-anchor="middle">50</text>
+<text x="143" y="357" fill="#cbd5e1" font-size="10.5" font-weight="600" text-anchor="middle">B0 (Rule+G0)</text>
+<rect x="210" y="238.0" width="21" height="101.0" fill="#38bdf8" rx="3"/>
+<text x="220.5" y="234.0" fill="#e2e8f0" font-size="9" text-anchor="middle">45</text>
+<rect x="235" y="278.6" width="21" height="60.4" fill="#10b981" rx="3"/>
+<text x="245.5" y="274.6" fill="#e2e8f0" font-size="9" text-anchor="middle">27</text>
+<rect x="260" y="116.0" width="21" height="223.0" fill="#f59e0b" rx="3"/>
+<text x="270.5" y="112.0" fill="#e2e8f0" font-size="9" text-anchor="middle">100</text>
+<text x="245" y="357" fill="#cbd5e1" font-size="10.5" font-weight="600" text-anchor="middle">H0 (Feas+G0)</text>
+<rect x="312" y="143.9" width="21" height="195.1" fill="#38bdf8" rx="3"/>
+<text x="322.5" y="139.9" fill="#e2e8f0" font-size="9" text-anchor="middle">88</text>
+<rect x="337" y="116.0" width="21" height="223.0" fill="#10b981" rx="3"/>
+<text x="347.5" y="112.0" fill="#e2e8f0" font-size="9" text-anchor="middle">100</text>
+<rect x="362" y="227.5" width="21" height="111.5" fill="#f59e0b" rx="3"/>
+<text x="372.5" y="223.5" fill="#e2e8f0" font-size="9" text-anchor="middle">50</text>
+<text x="347" y="357" fill="#cbd5e1" font-size="10.5" font-weight="600" text-anchor="middle">B1 (Rule+G1)</text>
+<rect x="414" y="116.0" width="21" height="223.0" fill="#38bdf8" rx="3"/>
+<text x="424.5" y="112.0" fill="#e2e8f0" font-size="9" text-anchor="middle">100</text>
+<rect x="439" y="116.0" width="21" height="223.0" fill="#10b981" rx="3"/>
+<text x="449.5" y="112.0" fill="#e2e8f0" font-size="9" text-anchor="middle">100</text>
+<rect x="464" y="116.0" width="21" height="223.0" fill="#f59e0b" rx="3"/>
+<text x="474.5" y="112.0" fill="#e2e8f0" font-size="9" text-anchor="middle">100</text>
+<text x="449" y="357" fill="#cbd5e1" font-size="10.5" font-weight="600" text-anchor="middle">H1 (Feas+G1)</text>
+<rect x="106" y="98" width="11" height="11" fill="#38bdf8" rx="2"/>
+<text x="122" y="107" fill="#e2e8f0" font-size="10.5">Task OK (n=64)</text>
+<rect x="251" y="98" width="11" height="11" fill="#10b981" rx="2"/>
+<text x="267" y="107" fill="#e2e8f0" font-size="10.5">Delivery (n=48)</text>
+<rect x="396" y="98" width="11" height="11" fill="#f59e0b" rx="2"/>
+<text x="412" y="107" fill="#e2e8f0" font-size="10.5">Refusal (n=16)</text>
+<rect x="550" y="90" width="404" height="275" fill="#1e293b" rx="8"/>
+<text x="566" y="114" fill="#f8fafc" font-size="13" font-weight="700">Effect Decomposition (Percentage Points)</text>
+<line x1="756.0" y1="130" x2="756.0" y2="339" stroke="#64748b" stroke-dasharray="4,3"/>
+<text x="722" y="156" fill="#e2e8f0" font-size="10.5" text-anchor="end">Skill (G1-G0) under H</text>
+<rect x="756.0" y="144" width="142.2" height="16" fill="#10b981" rx="3"/>
+<text x="906.2" y="150" fill="#f8fafc" font-size="10" font-weight="700">+54.7 pp</text>
+<text x="906.2" y="163" fill="#94a3b8" font-size="9">p_holm < 1e-10</text>
+<text x="722" y="198" fill="#e2e8f0" font-size="10.5" text-anchor="end">Skill (G1-G0) under B</text>
+<rect x="756.0" y="186" width="130.0" height="16" fill="#34d399" rx="3"/>
+<text x="894.0" y="192" fill="#f8fafc" font-size="10" font-weight="700">+50.0 pp</text>
+<text x="894.0" y="205" fill="#94a3b8" font-size="9">p_holm < 1e-9</text>
+<text x="722" y="240" fill="#e2e8f0" font-size="10.5" text-anchor="end">Decision (H1-B1) under G1</text>
+<rect x="756.0" y="228" width="32.5" height="16" fill="#38bdf8" rx="3"/>
+<text x="796.5" y="234" fill="#f8fafc" font-size="10" font-weight="700">+12.5 pp</text>
+<text x="796.5" y="247" fill="#94a3b8" font-size="9">p_holm = 0.0156</text>
+<text x="722" y="282" fill="#e2e8f0" font-size="10.5" text-anchor="end">Decision (H0-B0) under G0</text>
+<rect x="756.0" y="270" width="20.3" height="16" fill="#f59e0b" rx="3"/>
+<text x="784.3" y="276" fill="#f8fafc" font-size="10" font-weight="700">+7.8 pp</text>
+<text x="784.3" y="289" fill="#94a3b8" font-size="9">p_holm = 0.267 (NS)</text>
+<text x="722" y="324" fill="#e2e8f0" font-size="10.5" text-anchor="end">Interaction DiD</text>
+<line x1="751.9" y1="320" x2="784.4" y2="320" stroke="#a78bfa" stroke-width="3"/>
+<circle cx="768.2" cy="320" r="5.5" fill="#a78bfa"/>
+<text x="776.2" y="318" fill="#f8fafc" font-size="10" font-weight="700">+4.7 pp</text>
+<text x="776.2" y="331" fill="#94a3b8" font-size="9">95% CI [-1.6, +10.9]</text>
+<rect x="56" y="380" width="898" height="44" fill="#172554" rx="6"/>
+<text x="72" y="399" fill="#bfdbfe" font-size="11" font-weight="600">Finding: Skill upgrade (G1-G0 = +50.0 to +54.7 pp) drives 100% of recoverable delivery gains (B1=H1=48/48). Equal-skill decision H1 adds +12.5 pp</text>
+<text x="72" y="415" fill="#93c5fd" font-size="11">(8/8 vs 0/8 honest time-infeasible refusals on F7, p_holm=0.0156) and cuts base path -11.1%, whereas H0 under unstable G0 causes 32 false refusals &amp; 2 stops.</text>
+</svg>

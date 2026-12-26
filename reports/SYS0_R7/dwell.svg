@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="430" viewBox="0 0 1000 430"><rect width="1000" height="430" fill="#fff"/><g font-family="Segoe UI,Microsoft YaHei,sans-serif" fill="#162540">
+<text x="29" y="38" font-size="23" text-anchor="start" font-weight="600" fill="#233144">三次闭合都在 200 ms 之前被下一条命令截断</text>
+<text x="29" y="66" font-size="15" text-anchor="start" font-weight="400" fill="#4c5e78">独立物理复核  ·  从首次符合条件到共同终点的末段连续时长（仿真毫秒）  ·  每行是一次历史启动</text>
+<line x1="146.0" x2="146.0" y1="113" y2="347" stroke="#DBE5EB" stroke-width="1"/>
+<text x="146.0" y="104" font-size="13" text-anchor="middle" font-weight="400" fill="#4D6676">0</text>
+<line x1="241.0" x2="241.0" y1="113" y2="347" stroke="#DBE5EB" stroke-width="1"/>
+<text x="241.0" y="104" font-size="13" text-anchor="middle" font-weight="400" fill="#4D6676">100</text>
+<line x1="336.0" x2="336.0" y1="113" y2="347" stroke="#173950" stroke-width="2"/>
+<text x="336.0" y="104" font-size="13" text-anchor="middle" font-weight="600" fill="#173950">200</text>
+<line x1="431.0" x2="431.0" y1="113" y2="347" stroke="#DBE5EB" stroke-width="1"/>
+<text x="431.0" y="104" font-size="13" text-anchor="middle" font-weight="400" fill="#4D6676">300</text>
+<line x1="526.0" x2="526.0" y1="113" y2="347" stroke="#DBE5EB" stroke-width="1"/>
+<text x="526.0" y="104" font-size="13" text-anchor="middle" font-weight="400" fill="#4D6676">400</text>
+<line x1="621.0" x2="621.0" y1="113" y2="347" stroke="#DBE5EB" stroke-width="1"/>
+<text x="621.0" y="104" font-size="13" text-anchor="middle" font-weight="400" fill="#4D6676">500</text>
+<line x1="716.0" x2="716.0" y1="113" y2="347" stroke="#DBE5EB" stroke-width="1"/>
+<text x="716.0" y="104" font-size="13" text-anchor="middle" font-weight="400" fill="#4D6676">600</text>
+<line x1="811.0" x2="811.0" y1="113" y2="347" stroke="#DBE5EB" stroke-width="1"/>
+<text x="811.0" y="104" font-size="13" text-anchor="middle" font-weight="400" fill="#4D6676">700</text>
+<line x1="906.0" x2="906.0" y1="113" y2="347" stroke="#DBE5EB" stroke-width="1"/>
+<text x="906.0" y="104" font-size="13" text-anchor="middle" font-weight="400" fill="#4D6676">800</text>
+<text x="32" y="146" font-size="16" text-anchor="start" font-weight="600" fill="#173950">W0-02</text>
+<text x="32" y="166" font-size="13" text-anchor="start" font-weight="400" fill="#4D6676">9b4a5c2a</text>
+<rect x="146" y="125" width="144.4" height="17" rx="3" fill="#A84321"/>
+<text x="297.4" y="139" font-size="14" text-anchor="start" font-weight="600" fill="#A84321">152</text>
+<rect x="146" y="151" width="703.0" height="17" rx="3" fill="#007D73"/>
+<text x="856.0" y="165" font-size="14" text-anchor="start" font-weight="600" fill="#007D73">740</text>
+<text x="32" y="224" font-size="16" text-anchor="start" font-weight="600" fill="#173950">W0-03</text>
+<text x="32" y="244" font-size="13" text-anchor="start" font-weight="400" fill="#4D6676">bfcefdba</text>
+<rect x="146" y="203" width="144.4" height="17" rx="3" fill="#A84321"/>
+<text x="297.4" y="217" font-size="14" text-anchor="start" font-weight="600" fill="#A84321">152</text>
+<rect x="146" y="229" width="708.6999999999999" height="17" rx="3" fill="#007D73"/>
+<text x="861.6999999999999" y="243" font-size="14" text-anchor="start" font-weight="600" fill="#007D73">746</text>
+<text x="32" y="302" font-size="16" text-anchor="start" font-weight="600" fill="#173950">W0-04</text>
+<text x="32" y="322" font-size="13" text-anchor="start" font-weight="400" fill="#4D6676">6486784b</text>
+<rect x="146" y="281" width="148.2" height="17" rx="3" fill="#A84321"/>
+<text x="301.2" y="295" font-size="14" text-anchor="start" font-weight="600" fill="#A84321">156</text>
+<rect x="146" y="307" width="703.0" height="17" rx="3" fill="#007D73"/>
+<text x="856.0" y="321" font-size="14" text-anchor="start" font-weight="600" fill="#007D73">740</text>
+<rect x="36" y="372" width="16" height="16" rx="3" fill="#A84321"/>
+<text x="60" y="386" font-size="15" text-anchor="start" font-weight="400" fill="#A84321">闭合（截断）</text>
+<rect x="244" y="372" width="16" height="16" rx="3" fill="#007D73"/>
+<text x="269" y="386" font-size="15" text-anchor="start" font-weight="400" fill="#007D73">再开（采样窗满足）</text>
+<text x="960" y="386" font-size="15" text-anchor="end" font-weight="400" fill="#4D6676">200 ms 是研究附加要求，原服务约定 150 ms</text>
+<text x="36" y="413" font-size="14" text-anchor="start" font-weight="400" fill="#4D6676">没有连续 100 个 2 ms 区间。逐物理步的稳定性仍不可判定。</text>
+</g></svg>

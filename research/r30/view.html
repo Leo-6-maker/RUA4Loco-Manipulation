@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Go2-X5 · 停机证据</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#153338;background:#f2f3ee;font:15px/1.58 system-ui,'Microsoft Yahei',sans-serif;font-variant-numeric:tabular-nums}main,header>div{width:min(1180px,94%);margin:auto}header{background:#123839;color:#fcf6e8;padding:26px 0 34px}h1{font-size:clamp(25px,3.3vw,42px);letter-spacing:.02em;margin:13px 0}h2{font-size:21px;margin:0 0 10px}header p{color:#d1e3d9;max-width:800px;margin:0}nav, .flex{display:flex;flex-wrap:wrap;align-items:center;gap:14px}nav{font-size:13px;color:#a1d6c3}nav b{margin-right:auto;letter-spacing:.14em}a{color:inherit}section{background:#fff;margin:20px 0;padding:22px;border:1px solid #d8dfd9;border-radius:9px}small,.note{font-size:13px;color:#53696c}canvas{width:100%;display:block;touch-action:pan-y}select,button{border-radius:5px;border:1px solid #aec3ba;background:white;color:#164848;font:inherit;padding:5px 12px;cursor:pointer;max-width:100%}button:hover{background:#f5f6ee}input{accent-color:#086759;cursor:pointer;min-width:0;width:100%}.grid{display:grid;grid-template-columns:1.1fr 1fr;gap:22px}.bar{display:flex;align-items:center;gap:10px}.bar input{flex:1}.cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.card{padding:14px;background:#f3f7f5;border-radius:7px;border-top:4px solid #1c786b}.card b{font-size:17px}.card strong{display:block;font-size:24px}.label{color:#496961;font-size:13px}.warn{color:#ab492a}#model{background:#11383a;border-radius:8px}#band{cursor:crosshair}.key{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px}table{border-collapse:collapse;width:100%;font-size:14px}th,td{border-bottom:1px solid #e2e8e3;text-align:right;padding:8px;white-space:nowrap}td:first-child,th:first-child{text-align:left}footer{margin:20px 0 35px;color:#596c67}output{font-weight:600;color:#0b695f}.figure{border:1px solid #dde5df;border-radius:7px;padding:10px}#wread{min-height:88px}p{margin:9px 0}.n{color:#285f9d}.i{color:#007e6d}h3{font-size:16px;margin:8px 0}#reason{padding:11px;background:#fff5ea;border-left:4px solid #c66f38}label{display:flex;gap:8px;align-items:center}@media(max-width:720px){.grid{grid-template-columns:1fr}section{padding:13px}.card{padding:9px;overflow-wrap:anywhere}.card b{font-size:14px}.card strong{font-size:19px}.flex{gap:8px}nav b{width:100%}}
+</style>
+<header><div><nav><b>RUA　/　SYS0 R30　 ·　GO2-X5</b><a href="Report.html">中文报告</a><a href="Ledger.csv">实验账本</a><a href="Reproduce.html">复算</a></nav>
+<h1>HOLD 之后，机器人还会走多远？</h1><p>逐个查看切换时刻、实际扫掠和保护事件。再对照电机输出持续时的第一处接触。仅限 MuJoCo，所有时间轴都以物理步换算，原生墙钟另计。</p></div></header>
+<main><section><div class="grid"><div><h2>原生 N　·　保护触发后的最后 13 步</h2><p class="warn">臂反馈龄 103.874 ms　/　底座 55.304 ms</p>
+<p>模式在停止发布后 5.517 ms 切换。此后 6 帧电机输出与锁存位置的 HOLD 控制律一致。拖动查看有记录的位移，时间零点取首次核实的 HOLD 电机帧。</p>
+<p class="note">回执后只记录了 23.04 ms 墙钟时间。记录结束时仍有运动，无法确定完整停止距离。原生 I14 及配对均未启动。</p></div>
+<div><h3>世界 TCP 位移 · mm　/　仿真 ms</h3><canvas id="real"></canvas><div class="bar"><input type="range" id="native" min="0" max="13" value="13" aria-label="原生停止尾段"><output id="nread"></output></div></div></div></section><section>
+<div class="flex"><h2>01　切换窗口</h2><select aria-label="起始历史" id="session"><option value="0">主对照 · N0 / I14 P0</option><option value="2">复验 · N2 / I14 P2</option><option value="3">复验 · N3 / I14 P3</option><option>B0Y</option><option>B1Y</option><option>B3Y</option></select></div>
+<div class="flex note"><span><i class="key" style="background:#17846d"></i>跑完观察窗</span><span><i class="key" style="background:#d87b3c"></i>B 漂移拒绝</span><span><i class="key" style="background:#9a4162"></i>力矩限幅诊断</span><span id="legend"></span></div>
+<canvas id="band"></canvas>
+<div class="bar"><button id="prev" aria-label="上一个">−</button><input aria-label="切换索引" type="range" id="idx" min="0" max="1002" value="28"><button id="next" aria-label="下一个">＋</button><output id="label"></output></div>
+<div class="grid"><div><div id="read" class="cards"></div><p class="note">卡片用 HOLD 生效时的物理位姿作起点。B 拒绝只计算已记录段。完整尾段也需另查静稳。复验只画实际测过的索引，横轴按样本等距显示。</p></div>
+<div><h3>从切换帧起的传感器 TCP 位移 · mm</h3><canvas id="sweep"></canvas>
+<small>横轴为切换后仿真 ms。传感器在积分前更新，与卡片的同步物理位姿相差一帧。曲线抽样并保留峰值。</small></div></div>
+</section>
+<section><div class="flex"><h2>02　持续输出的离线反例</h2><select aria-label="反例" id="case"></select></div>
+<p id="reason"></p><div class="grid"><div><canvas id="model"></canvas><div class="bar"><button id="play">播放</button><input type="range" aria-label="反例物理步" id="frame" min="0"><output id="time"></output></div><label class="note">旋转视角 <input type="range" aria-label="视角" min="-90" max="90" id="yaw" value="0"></label></div><div>
+<h3>两段胶囊体的净空 · mm</h3><canvas id="gap"></canvas><div id="wread"></div>
+<p class="note">胶囊体来自冻结模型的轴线和半径，采用正交投影，屏幕重叠不代表接触。判定取三维最短距离并与物理引擎逐帧复核。刻度为仿真 ms。</p></div></div></section>
+<section><div class="grid"><div><h2>03　下一次更新的力矩需求</h2>
+<div class="note"><span class="n">● N</span>　<span class="i">● I14</span>　横轴为两次更新间的积分步数，1 步 = 2 ms</div><canvas id="demand"></canvas><small>纵轴为预计会限幅的切换点个数。每个假设间隔都从同一条 HOLD 首拍独立推算，仅评估第二拍。跟随上方历史选择。</small></div><div>
+<h2>04　已记录的控制间隔</h2><div style="overflow:auto"><table><thead><tr><th>历史</th><th>最大步数</th><th>实测最小净空 mm</th><th>反例 ms</th></tr></thead><tbody id="history"></tbody></table></div>
+<p class="note">R30 为本轮独立自然保持，A1 属于 R28，其他为 R25。最右列为离线延长非零间隔后的最早禁碰接触。失败历史不与正常站立合并。</p></div></div>
+<p class="note" id="proof"></p></section><footer>本地只读　·　无控制通道　·　封存重放不授予写入权限</footer></main>
+<script>
+const D=/*DATA*/, $=s=>document.getElementById(s), colors=['#315f9b','#007d67'],status={complete:'跑完观察窗',limit:'首拍限幅',B:'B 拒绝'},fill={complete:'#17846d',limit:'#9a4162',B:'#d87b3c'};
+let keys=[],timer=null,limit=0;
+function ctx(id,h){let e=$(id),w=e.clientWidth,r=Math.min(2,devicePixelRatio);e.width=w*r;e.height=h*r;e.style.height=h+'px';let c=e.getContext('2d');c.scale(r,r);c.font='12px system-ui';return [c,w]}
+function plot(id,series,at=null,zero=false){let[c,w]=ctx(id,192),values=series.flat(),xmax=Math.max(1,...values.map(x=>x[0])),ymin=Math.min(0,...values.map(x=>x[1])),ymax=Math.max(1,...values.map(x=>x[1])),X=x=>40+(w-60)*x/xmax,Y=y=>162-142*(y-ymin)/(ymax-ymin);
+ c.fillStyle='#516b68';c.textAlign='right';for(let j=0;j<5;j++){let y=ymin+(ymax-ymin)*j/4;c.fillText(y.toFixed(1),35,Y(y)+4);c.fillStyle='#e2e9e6';c.fillRect(40,Y(y),w-60,1);c.fillStyle='#516b68'}
+ c.textAlign='center';for(let j=0;j<5;j++){let x=Math.round(xmax*j/4);c.fillText(x,X(x),182)}
+ if(zero){c.fillStyle='#b95735';c.fillRect(40,Y(0),w-60,1.5)}
+ series.forEach((s,i)=>{c.strokeStyle=colors[((id=='sweep'||id=='demand')&&keys.length==1)?1:i];c.lineWidth=2;c.beginPath();s.forEach(([x,y])=>c.lineTo(X(x),Y(y)));c.stroke()});
+ if(!values.length)c.fillText('没有可评分的尾段',w/2,90);
+ if(at!==null){c.fillStyle='#d2743c';c.fillRect(X(at)-1,11,2,151)}
+}
+function choose(){let k=$('session').value;keys=k.length==1?['N'+k,'P'+k]:[k];limit=D.trials[keys[0]].length-1;$('idx').max=limit;$('idx').value=limit>40?28:14;render()}
+function real(){let i=+$('native').value;plot('real',[D.tail.reached_mm.map((x,k)=>[k*2,x])],i*2);$('nread').textContent=(i*2)+' ms · '+D.tail.reached_mm[i].toFixed(3)+' mm'}$('native').oninput=real;function render(){real();let j=+$('idx').value,[c,w]=ctx('band',keys.length*30+12),b=(w-59)/(limit+1);
+ $('legend').textContent=(limit+1)+' 个时刻 / 历史';let rows=keys.map(k=>D.trials[k][j]);$('label').textContent='#'+rows[0][0]+' · '+rows[0][7]+' ms';
+ keys.forEach((k,t)=>{let y=t*30+6;c.fillStyle=colors[t];c.fillText(k,5,y+15);D.trials[k].forEach((r,a)=>{c.fillStyle=fill[r[1]];c.fillRect(54+a*b,y,b+.3,22)})});c.strokeStyle='#122d31';c.lineWidth=2;c.strokeRect(54+j*b-1,2,b+2,keys.length*30)
+ $('read').innerHTML=rows.map((r,t)=>'<div class="card" style="border-color:'+colors[t]+'"><b>'+keys[t]+' · '+status[r[1]]+'</b><strong>'+(r[2]==null?'—':r[2].toFixed(2)+' mm')+'</strong><div class="label">TCP 最大扫掠</div>J2 '+r[4].toFixed(2)+' N·m<br>净空 '+(r[3]==null?'—':r[3].toFixed(4)+' mm')+(r[8]==null?'':'<br>B 漂移 '+r[8].toFixed(2)+' mm')+'</div>').join('');
+ plot('sweep',rows.map(r=>r[9]));plot('demand',keys.map(k=>D.curves[k].map((v,i)=>[i,v])))
+}
+$('session').onchange=choose;$('idx').oninput=render;for(let [id,x] of [['prev',-1],['next',1]])$(id).onclick=()=>{$('idx').value=+$('idx').value+x;render()};
+$('band').onclick=e=>{$('idx').value=Math.floor((e.offsetX-54)/($('band').clientWidth-59)*(limit+1));render()};
+const kinds={active:'运行中',released:'实际 HOLD 后',switch:'切换 HOLD 首拍'};
+for(let [id,r] of Object.entries(D.w))$('case').add(new Option((r.key=='A1'?'R28 A1':r.key)+' · '+kinds[r.kind]+' #'+r.index,id));
+function stop(){clearInterval(timer);timer=null;$('play').textContent='播放'}
+function select(){stop();let r=D.w[$('case').value];$('frame').max=r.ticks;$('frame').value=r.ticks;
+ $('reason').textContent='相同起点，原记录在 '+2*r.actual+' ms 后刷新。离线保持首拍电机输出，'+2*r.ticks+' ms 时几何 '+r.pair.join(' / ')+' 首次接触。原控制间隔内未出现这次接触，超出记录的部分仅为离线推演。';draw()}
+function draw(){let r=D.w[$('case').value],i=+$('frame').value,x=r.frames[i],[c,w]=ctx('model',280),a=+$('yaw').value*Math.PI/180;
+ let pts=r.frames.flatMap(x=>x.s),center=[0,1,2].map(k=>(Math.max(...pts.map(p=>p[k]))+Math.min(...pts.map(p=>p[k])))/2),s=Math.min(w-60,215)/(.09+Math.max(...pts.map(p=>2*Math.hypot(...p.map((v,j)=>v-center[j]))))),xy=p=>[w/2+s*((p[0]-center[0])*Math.cos(a)+(p[1]-center[1])*Math.sin(a)),141-s*(p[2]-center[2])];
+ c.lineCap='round';for(let j of [0,1]){let p=xy(x.s[2*j]),q=xy(x.s[2*j+1]);c.beginPath();c.moveTo(...p);c.lineTo(...q);c.strokeStyle=j?'#ffae68cc':'#67d3bacc';c.lineWidth=s*2*r.radii[j];c.stroke();c.lineWidth=1;c.strokeStyle='#fff';c.stroke()}
+ c.fillStyle='#e3f4ec';c.fillText('模型投影　·　'+r.pair.join(' / '),14,22);c.fillText('50 mm',15,244);c.fillRect(15,251,.05*s,2);$('time').textContent=i*2+' ms';
+ plot('gap',[r.frames.map(x=>[x.t*2,x.g])],i*2,true);$('wread').innerHTML='<b class="'+(x.g<=0?'warn':'')+'">'+x.g.toFixed(4)+' mm　'+(x.g<=0?'禁碰接触':x.u.length?'已离开证明范围':'处于条件范围')+'</b><p>首次离开条件范围 '+r.exit*2+' ms　·　首次接触 '+r.ticks*2+' ms</p>'}
+$('case').onchange=select;$('frame').oninput=()=>{stop();draw()};$('yaw').oninput=draw;
+$('play').onclick=()=>{if(timer)return stop();if(+$('frame').value>=+$('frame').max)$('frame').value=0;$('play').textContent='暂停';timer=setInterval(()=>{$('frame').stepUp();draw();if(+$('frame').value>=+$('frame').max)stop()},55)};
+$('history').innerHTML=Object.entries(D.archive).filter(([k])=>!['N0','P0'].includes(k)).sort().map(([k,v])=>'<tr><td>'+k+'</td><td>'+v.max_gap+'</td><td>'+v.min_clearance.toFixed(4)+'</td><td>'+v.first_contact*2+'</td></tr>').join('');
+$('proof').textContent='受限构型域内 '+D.proof.positive+' 对几何均有严格正余量，保守下界 '+D.proof.worst_mm.toFixed(4)+' mm。实际异步停机时能否始终保持在域内仍未证实。';
+$('case').value='P0-switch';choose();select();window.onresize=()=>{render();draw()};
+</script></html>

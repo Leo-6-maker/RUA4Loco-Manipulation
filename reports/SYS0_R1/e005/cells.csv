@@ -1,0 +1,7 @@
+arm,n,task_success,reported,false_success,false_failure,safety_stop,terminal_started,terminal_opportunity,unknown,events,planned,triggered,exposed
+A0,216,158,170,12,0,12,0,0,0,300,252,252,204
+A1,216,158,157,0,1,12,0,0,0,300,252,252,204
+A2,216,170,170,0,0,12,13,13,0,300,252,252,204
+R0,216,156,168,12,0,12,0,0,0,300,252,252,204
+R1,216,156,155,0,1,12,0,0,0,300,252,252,204
+R2,216,168,168,0,0,12,13,13,0,300,252,252,204

@@ -1,0 +1,114 @@
+<!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>R28 · 世界坐标回放</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f4ef;color:#152f35;font:15px/1.6 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1230px;margin:auto;padding:22px 3% 48px}
+nav,.flex,.controls,header{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+nav{border-bottom:1px solid #cbd7d0;padding-bottom:13px;letter-spacing:1px;font-size:13px}
+nav b{margin-right:auto}a{color:#00685f;text-decoration:none}
+header{justify-content:space-between;padding:18px 0}h1{margin:0;font-size:clamp(23px,3vw,34px);letter-spacing:-1px}h2{font-size:17px;margin:0 0 9px}p{margin:4px 0;color:#4e686a;font-size:14px}
+select,button{font:inherit;border:1px solid #bcceca;background:white;color:#134546;border-radius:7px;padding:6px 10px;max-width:100%;cursor:pointer}
+button:hover,button:focus,select:focus{border-color:#007c6e}#play{background:#155856;color:white;min-width:80px;border-color:#155856}
+section{background:white;border:1px solid #d9e1da;border-radius:14px;margin:12px 0;padding:16px;min-width:0}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);border-radius:12px;background:#183f43;color:#c8dddd;padding:12px;gap:6px}
+.metrics div{padding:3px 12px;font-size:13px}.metrics strong{font-weight:550;display:block;color:white;font-size:clamp(21px,2.4vw,29px)}
+.plots{display:grid;grid-template-columns:1.6fr 1fr;gap:15px}
+article{min-width:0}canvas{display:block;width:100%;height:295px;touch-action:pan-y}
+.controls{border-top:1px solid #e3eae5;padding-top:12px;margin:7px 0}
+input{flex:auto;width:38%;accent-color:#008478}
+small{color:#556d71}#key{margin-right:auto}.tag{background:#f1f6f3;border-radius:5px;font-size:13px;padding:4px 9px}
+table{border-collapse:collapse;text-align:right;width:100%;font-size:14px;white-space:nowrap}td,th{padding:8px;border-bottom:1px solid #e5ede9}th{background:#eff5f2;font-weight:580}td:first-child,th:first-child{text-align:left}td button{padding:2px 7px;font-size:13px}tr.active td{background:#fff3dd}.scroll{overflow:auto}#events{display:flex;gap:5px;overflow:auto;padding:6px 0}#events button{white-space:nowrap;font-size:13px}#events b{padding-left:3px;color:#557271;font-weight:450}#live{margin-top:7px;font:13px/1.5 Consolas,monospace}#note{max-width:860px}
+@media(max-width:800px){.plots{grid-template-columns:1fr}.metrics{grid-template-columns:1fr 1fr}main{padding:13px 10px}.metrics div{padding:4px}section{padding:11px}canvas{height:240px}header{padding:10px 0}.flex{gap:6px}input{min-width:120px}#run{width:100%}}
+</style>
+<main><nav><b>RUA　 /　 SYS0–R28</b><a href="Report.html">研究报告</a><a href="Reproduce.html">复算</a><a href="Ledger.csv">账本</a></nav>
+<header><div><h1>末端能否回到起点？</h1><p>Go2-X5　·　MuJoCo 仿真　·　首次 reset 的世界位置固定为原点</p></div>
+<select id=run aria-label=选择实验></select></header>
+<div class=metrics><div>时间 / s<strong id=clock></strong></div><div>距最初位置 / mm<strong id=gap></strong></div><div>距指令路径 / mm<strong id=ref></strong></div><div>当前阶段<strong id=stage></strong></div></div>
+<section><div class=flex><h2 id=key></h2><select id=axis aria-label=时间图坐标><option value=0>三维位置误差</option><option value=3>世界 Z</option><option value=2>世界 Y</option><option value=1>世界 X</option></select><select id=plane aria-label=轨迹投影><option value=1>X–Z 投影</option><option value=2>Y–Z 投影</option></select></div>
+<div class=plots><article><canvas id=chart aria-label="误差和时间" role=img></canvas></article><article><canvas id=space aria-label="末端运动投影" role=img></canvas></article></div>
+<div class=controls><button id=play>播放</button><input type=range id=time min=0 step=1 aria-label=时间轴><select id=speed aria-label=倍速><option>1</option><option selected>2</option><option>5</option></select><button id=end>末次 HOLD 前</button></div>
+<div id=events></div><div id=live></div><p id=note></p>
+<p>时间图可点选。切换分量或投影坐标可分解误差。阴影表示锁存 HOLD。轨迹投影虚线为请求路径，圆为 10 mm 球的投影，是否过线按三维距离判定。HOLD 后不再显示活动指令误差。图形按约 20 ms 抽样，统计使用全量记录。</p></section>
+<section><h2>安装版 ROS 闭环 · 返回首个世界位置</h2><p>独立仿真消费端，底座只站立。峰值取末次 HOLD 前完整一秒，保留一切超过 10 mm 的帧。换姿态的结果只评价位置。位置反馈单独使用时 2/4 达标，加入一次小偏航后 4/4 达标。HOLD 后两者都离开目标。</p>
+<div class=scroll><table><thead><tr><th>方法 / 相位</th><th>执行段</th><th>开始 mm</th><th>末帧 mm</th><th>峰值 mm</th><th>≤10 mm</th><th>姿态差 °</th><th>停止后 mm</th></tr></thead><tbody id=routes></tbody></table></div></section>
+<section><h2>等时对照 · 实际 Z 轴位移</h2><p>按独立启动配对。净位移取运动组减去等时零增量组。拒绝样本没有运动得分。单位均为毫米。</p>
+<div class=scroll><table><thead><tr><th>后端</th><th>运动组</th><th>零增量组</th><th>净位移</th><th>运动 RMS</th><th>零增量 RMS</th><th>两组跟踪</th></tr></thead><tbody id=pairs></tbody></table></div></section>
+<p>原生整机 A1 只做自然保持。安装版 ROS 闭环与数值副本分别记录，均没有真实硬件。表内按钮可切换上方回放。</p></main>
+<script>
+const model=__MODEL__;
+const $=id=>document.getElementById(id),fmt=(v,n=2)=>v==null?'—':v.toFixed(n);
+const labels={native:'原生整机',lab:'定时与灵敏度副本',transfer:'交接副本',loop:'安装版 ROS 静态',line:'安装版 ROS 轨迹'};
+const label=k=>({R:'位置反馈',Q:'首段后等待',Z:'仅 Z',Y:'位置反馈 + 偏航',C:'抬升',H:'零增量'})[k.split('_')[5]]+' · φ'+k.split('_')[3];
+const norm=x=>Math.hypot(x[1],x[2],x[3]),diff=x=>Math.hypot(x[1]-x[4],x[2]-x[5],x[3]-x[6]);
+const teal='#00796c',amber='#c16625',ink='#243e48',violet='#6965b5';
+let run,rows,id,playing=false,offset,started;
+for(const g of ['native','line','loop','transfer','lab']){
+ const group=document.createElement('optgroup');group.label=labels[g];$('run').append(group);
+ for(const [k,v] of Object.entries(model.traces))if(v.type===g)group.append(new Option(g==='line'?label(k)+'  /  '+k:labels[g]+'  /  '+k,k));
+}
+const btn=(k,s)=>'<button data-k="'+k+'">'+s+'</button>';
+for(const [k,z] of Object.entries(model.scores)){
+ if(['C','H'].includes(k.split('_')[5]))continue;
+ $('routes').insertAdjacentHTML('beforeend','<tr data-id="'+k+'"><td>'+btn(k,label(k))+'</td>'+[z.moves.length,fmt(z.first_gap),fmt(z.end_gap.last),fmt(z.end_gap.max,3),z.end_gap.under+'/500',fmt(z.angle_deg,1),fmt(z.post_gap)].map(x=>'<td>'+x+'</td>').join('')+'</tr>');
+}
+for(const r of model.pairs){
+ $('pairs').insertAdjacentHTML('beforeend','<tr data-id="'+r.active+'"><td>'+(r.active.startsWith('14_')?'ROS φ'+r.active.split('_')[3]:r.active+' 副本')+'</td><td>'+btn(r.active,fmt(r.C?.dz))+'</td><td>'+btn(r.control,fmt(r.H?.dz))+'</td>'+[fmt(r.net),fmt(r.C?.rms,3),fmt(r.H?.rms,3),!r.C?'拒绝':r.both_track?'通过':'未通过'].map(x=>'<td>'+x+'</td>').join('')+'</tr>');
+}
+const jump=t=>{let i=rows.findIndex(r=>r[0]>=t-.00005);$('time').value=i<0?rows.length-1:i;draw()};
+function stop(){playing=false;$('play').textContent='播放'}
+function choose(k){
+ stop();id=k;run=model.traces[k];rows=run.data;$('run').value=k;$('time').max=rows.length-1;
+ $('key').textContent=labels[run.type]+'  /  '+k;
+ $('note').textContent=run.type==='native'?'墙上单调时钟，以首帧有策略记录为零点。原生主动任务写入为零。':'仿真时间，以首次进入 OCS2 为零点。请求曲线用于对照，策略实收和命令时序另存于证据包。';
+ $('events').replaceChildren();for(const [t,l] of run.events){let b=document.createElement('button');b.innerHTML=l+' <b>'+fmt(t)+'s</b>';b.onclick=()=>{stop();jump(t)};$('events').append(b)}
+ for(const r of document.querySelectorAll('tr[data-id]'))r.classList.toggle('active',r.dataset.id===k);
+ jump(run.t0);
+}
+function panel(key){
+ const c=$(key),w=c.clientWidth,h=c.clientHeight,ratio=devicePixelRatio||1;c.width=w*ratio;c.height=h*ratio;
+ const ctx=c.getContext('2d');ctx.scale(ratio,ratio);ctx.lineWidth=1.6;ctx.font='12px system-ui';
+ const line=(pts,color,dash=[],width=1.7)=>{ctx.lineWidth=width;ctx.beginPath();ctx.setLineDash(dash);ctx.strokeStyle=color;for(const [x,y] of pts)ctx.lineTo(x,y);ctx.stroke();ctx.setLineDash([])};
+ const text=(s,x,y,color=ink)=>{ctx.fillStyle=color;ctx.fillText(s,x,y)};
+ const dot=(x,y,color,r=4)=>{ctx.beginPath();ctx.fillStyle=color;ctx.arc(x,y,r,0,2*Math.PI);ctx.fill()};
+ return {ctx,w,h,line,text,dot};
+}
+function draw(){
+ const i=+$('time').value,p=rows[i],a=+$('axis').value,b=+$('plane').value,hold=p[7]===3;
+ $('clock').textContent=fmt(p[0]);$('gap').textContent=fmt(norm(p),3);$('ref').textContent=hold?'—':fmt(diff(p),3);
+ $('stage').textContent=hold?'HOLD':run.events.filter(e=>e[0]<=p[0]&&e[1]!='HOLD').at(-1)?.[1]||'保持';
+ $('live').textContent=['X','Y','Z'].map((l,j)=>l+' '+fmt(p[j+1],3)+' mm').join('　');
+ {
+ const {ctx,w,h,line,text,dot}=panel('chart'),val=x=>a?x[a]:norm(x),other=x=>a?x[a+3]:diff(x);
+ const vals=rows.flatMap(x=>x[7]===3?[val(x)]:[val(x),other(x)]);
+ const lo=Math.floor(Math.min(0,...vals)/5)*5,hi=Math.ceil(Math.max(10,...vals)/5)*5;
+ const X=t=>42+(w-64)*t/rows.at(-1)[0],Y=v=>h-30-(h-72)*(v-lo)/(hi-lo);
+ ctx.fillStyle='#f0f3f2';for(let n=1;n<rows.length;n++)if(rows[n][7]===3)ctx.fillRect(X(rows[n-1][0]),35,X(rows[n][0])-X(rows[n-1][0])+1,h-65);
+ for(let n=0;n<=4;n++){let v=lo+(hi-lo)*n/4,t=rows.at(-1)[0]*n/4;line([[42,Y(v)],[w-22,Y(v)]],'#dae2df',[],1);text(fmt(v,1),2,Y(v)+4);text(fmt(t,1),X(t)-10,h-10)}
+ text('s',w-9,h-10);text(a?'实测 mm':'距原点 mm',42,18,teal);text(a?'指令 mm':'距指令 mm',138,18,amber);
+ if(!a)line([[42,Y(10)],[w-22,Y(10)]],violet,[4,3]);
+ line(rows.map(x=>[X(x[0]),Y(val(x))]),teal);
+ let path=[];for(const x of rows){if(x[7]!==3)path.push([X(x[0]),Y(other(x))]);else if(path.length){line(path,amber,[5,3]);path=[]}}line(path,amber,[5,3]);
+ line([[X(p[0]),35],[X(p[0]),h-30]],ink,[],1);dot(X(p[0]),Y(val(p)),teal);if(!hold)dot(X(p[0]),Y(other(p)),amber);
+ }
+ {
+ const {ctx,w,h,line,text,dot}=panel('space');
+ const u=rows.flatMap(x=>[x[b],x[b+3]]),v=rows.flatMap(x=>[x[3],x[6]]);
+ const l=Math.min(-12,...u),r=Math.max(12,...u),lo=Math.min(-12,...v),hi=Math.max(12,...v);
+ const scale=Math.min((w-54)/(r-l),(h-67)/(hi-lo)),X=x=>w/2+(x-(r+l)/2)*scale,Y=y=>h/2+7-(y-(hi+lo)/2)*scale;
+ text('世界 '+(b===1?'X':'Y')+' / Z  ·  mm',16,18);text('● 当前位置',w-100,18,amber);
+ ctx.beginPath();ctx.fillStyle='#dcefe8';ctx.arc(X(0),Y(0),10*scale,0,2*Math.PI);ctx.fill();
+ line([[X(l),Y(0)],[X(r),Y(0)]],'#acbfbd',[],1);line([[X(0),Y(lo)],[X(0),Y(hi)]],'#acbfbd',[],1);
+ const trace=rows.map(x=>[X(x[b]),Y(x[3])]);line(trace,'#d1dcd8');line(trace.slice(0,i+1),teal,[],2.3);
+ line(rows.filter(x=>x[7]!=3).map(x=>[X(x[b+3]),Y(x[6])]),violet,[4,3]);dot(X(0),Y(0),ink,3);dot(...trace[i],amber,5);
+ text('0',X(0)+6,Y(0)-5);line([[16,h-16],[16+scale*10,h-16]],ink);text('10 mm',22+scale*10,h-12);
+ }
+}
+$('run').onchange=e=>choose(e.target.value);
+document.addEventListener('click',e=>{if(e.target.dataset.k){choose(e.target.dataset.k);scrollTo({top:0,behavior:'smooth'})}});
+$('axis').onchange=$('plane').onchange=draw;$('time').oninput=()=>{stop();draw()};$('end').onclick=()=>{stop();jump(run.t0)};
+$('chart').onclick=e=>{stop();jump(Math.max(0,(e.offsetX-42)/(e.target.clientWidth-64))*rows.at(-1)[0])};
+$('play').onclick=()=>{if(playing){stop();return}if(+$('time').value>=rows.length-2||rows[+$('time').value][0]>=run.t0-.01)jump(0);
+ playing=true;$('play').textContent='暂停';offset=rows[+$('time').value][0];started=performance.now();
+ function tick(now){if(!playing)return;offset+=(now-started)*.001*+$('speed').value;started=now;jump(offset);if(offset>=rows.at(-1)[0])stop();else requestAnimationFrame(tick)}requestAnimationFrame(tick)};
+window.onresize=draw;choose('14_37_2_1_8_Y');
+</script></html>

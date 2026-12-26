@@ -1,0 +1,150 @@
+[
+    {
+        "capability": "cancel_reference",
+        "reason": "Static WBC only, no active trajectory",
+        "records": [
+            "7c72fb80",
+            "720eb79d",
+            "fd87d381",
+            "16da75fe",
+            "ab941055"
+        ],
+        "scope": {
+            "effectors": [
+                "x5_ee"
+            ],
+            "frame": "world",
+            "load": "unladen",
+            "phase": "H0 stationary transition, seconds from observed ACK",
+            "robot": "Go2-X5",
+            "support": "stationary locomotion",
+            "tolerance": [
+                [
+                    "deadline_s",
+                    2.0
+                ],
+                [
+                    "new_applications",
+                    0
+                ]
+            ],
+            "version": "7ebf8d6f5216"
+        },
+        "start_s": 0,
+        "until_s": 1.5,
+        "verdict": "verified"
+    },
+    {
+        "capability": "hold_joints",
+        "reason": "Final second only, excludes entry transient",
+        "records": [
+            "7c72fb80",
+            "720eb79d",
+            "fd87d381",
+            "16da75fe",
+            "ab941055"
+        ],
+        "scope": {
+            "effectors": [
+                "x5_ee"
+            ],
+            "frame": "arm joints",
+            "load": "unladen",
+            "phase": "H0 stationary transition, seconds from observed ACK",
+            "robot": "Go2-X5",
+            "support": "stationary locomotion",
+            "tolerance": [
+                [
+                    "tail_arm_rad",
+                    0.05
+                ],
+                [
+                    "tail_s",
+                    1.0
+                ]
+            ],
+            "version": "7ebf8d6f5216"
+        },
+        "start_s": 0.6,
+        "until_s": 1.6,
+        "verdict": "verified"
+    },
+    {
+        "capability": "maintain_world_pose",
+        "reason": "No task anchor or qualified angle limit",
+        "records": [
+            "7c72fb80",
+            "720eb79d",
+            "fd87d381",
+            "16da75fe",
+            "ab941055"
+        ],
+        "scope": {
+            "effectors": [
+                "x5_ee"
+            ],
+            "frame": "world",
+            "load": "unladen",
+            "phase": "H0 stationary transition, seconds from observed ACK",
+            "robot": "Go2-X5",
+            "support": "stationary locomotion",
+            "tolerance": [],
+            "version": "7ebf8d6f5216"
+        },
+        "start_s": 0,
+        "until_s": 1.5,
+        "verdict": "unknown"
+    },
+    {
+        "capability": "maintain_task_state",
+        "reason": "No load or task predicate",
+        "records": [
+            "7c72fb80",
+            "720eb79d",
+            "fd87d381",
+            "16da75fe",
+            "ab941055"
+        ],
+        "scope": {
+            "effectors": [
+                "x5_ee"
+            ],
+            "frame": "world",
+            "load": "unladen",
+            "phase": "H0 stationary transition, seconds from observed ACK",
+            "robot": "Go2-X5",
+            "support": "stationary locomotion",
+            "tolerance": [],
+            "version": "7ebf8d6f5216"
+        },
+        "start_s": 0,
+        "until_s": 1.5,
+        "verdict": "unknown"
+    },
+    {
+        "capability": "resume",
+        "reason": "No qualified continuation",
+        "records": [
+            "7c72fb80",
+            "720eb79d",
+            "fd87d381",
+            "16da75fe",
+            "ab941055"
+        ],
+        "scope": {
+            "effectors": [
+                "x5_ee"
+            ],
+            "frame": "world",
+            "load": "unladen",
+            "phase": "H0 stationary transition, seconds from observed ACK",
+            "robot": "Go2-X5",
+            "support": "stationary locomotion",
+            "tolerance": [],
+            "version": "7ebf8d6f5216"
+        },
+        "start_s": 0,
+        "until_s": 1.5,
+        "verdict": "unknown"
+    }
+]

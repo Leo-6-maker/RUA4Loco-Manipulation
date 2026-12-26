@@ -1,0 +1,11 @@
+{
+ "scope":"offline only",
+ "sites":[[0.30,0.01,0.53,0.25],[0.34,0.01,0.51,0.30],[0.38,0.01,0.51,0.30],[0.42,-0.02,0.50,0.35],[0.49,0.04,0.50,0.30]],
+ "table_half":[0.09,0.09,0.01],"front":0.028,"pre":0.04,"lift":0.03,
+ "jacobian_m_per_rad":0.15,"lambda":0.003,"condition_max":150,
+ "joint_margin_rad":0.02,"clearance_m":0.003,"pad_depth_m":0.002,
+ "finger_travel_open":0.04,"mass_kg":0.05,"mu":0.8,"g":9.81,
+ "force_floor_N":0.31,"noise_max_N":0.01,"support_max_N":0.01,
+ "feedback":{"position_m":0.002,"rotation_rad":0.034906585,"speed_m_s":0.002,"settle_s":0.2,"no_progress_m":0.0005,"stall_actions":3,"step_m":0.005,"actions":100,"timeout_s":180,"max_path_m":0.45},
+ "loaded_stop_certified":false,"orientation_certified":false
+}

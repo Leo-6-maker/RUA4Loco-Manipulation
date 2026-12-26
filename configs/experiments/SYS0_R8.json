@@ -1,0 +1,38 @@
+{
+  "campaign": "v01", "schema": "rua.sys0.r8.verified-handoff.v1",
+  "base": "72bde55134f615802d9f134813a55bd6af03cb72",
+  "plan": "5ff6505e95faaafcdfc54431b4a87ac67b4beb8f",
+  "native": {
+    "boundary": "MACRO", "scope": "one whole isolated batch episode with sys0.stage=fingers",
+    "external": ["fingers"], "physical_followup": null, "independent_steps": false,
+    "actual_dispatch_allowed": false, "exit": "X0_BLOCKED",
+    "owner": "Trial.exercise owns Trial.action and its two-drive mailbox",
+    "provider": "6c74fb7494c581260e8dec214f8936a1b528837c1fae8243351111a08950216d",
+    "sequence_m": [0.04, 0.003, 0.04], "aperture_m": [0.081048, 0.007048, 0.081048],
+    "tolerance_m": 0.002, "min_travel_m": 0.030, "max_skew_m": 0.001,
+    "max_speed_m_s": 0.1, "drive_ramp_m_s": 0.04, "max_effort_N": 8,
+    "provider_dwell_s": 0.150, "shadow_s": 0.200, "follow_s": 0.100, "step_s": 0.002,
+    "max_gap_s": 0.020, "max_age_s": 0.100, "policy_age_s": 0.250, "segment_wall_s": 2.2,
+    "max_added_wait_s": 0, "decision": "before macro invocation only", "batch_wall_s": 210,
+    "initial": "empty, isolated cold start 0/1/3/5, B four seconds, all original guards",
+    "physical_source": "hand.map qpos[25:27], sites, qvel, effort, support, contacts",
+    "public": "readback 16 doubles, instantaneous velocity and force missing",
+    "audit": "intent.json, ros.jsonl, hand.map, launch.log and all required exits",
+    "safety": "retain key 2 static exit and native error handling, no retry or extra HOLD",
+    "basis": ["docs/protocols/NATIVE_SYS0.md", "docs/protocols/SYS0_R6_WBC.md", "docs/protocols/SYS0_R7.md", "scripts/native/sys0_probe.py"]
+  },
+  "fixtures": {
+    "only": "inert receiver and synthetic measurements, no transport",
+    "STEP": ["close", "reopen"], "MACRO": ["fingers", "observe"],
+    "initial": "empty, supported, protection clear, exclusive control, verified predecessor",
+    "max_attempts": 1, "max_refresh": 1, "total_s": 0.5, "permit_s": 0.050,
+    "fresh_s": 0.100, "gap_s": 0.020, "dwell_s": 0.150,
+    "signal": "two measured finger slides plus same-source aperture and receipt",
+    "complete": "all internal stages in order for macro, closed for step, validated at submission",
+    "decision": "after report within remaining budget, no waiting on actuator",
+    "exception": "no motion, latch uncertain delivery and exit independently",
+    "basis": "R8 L0 fixture only. Additional 50 ms token limit for testing expiry, no native wait extension."
+  },
+  "pair_seed": 82026, "primary": "dispatch attribution and refusal at the external boundary",
+  "confirmation": "not qualified", "exclusions": "no failures dropped, preflight and history separate"
+}

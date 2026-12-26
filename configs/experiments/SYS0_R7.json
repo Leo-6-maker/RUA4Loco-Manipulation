@@ -1,0 +1,29 @@
+{
+  "schema": "rua.sys0.r7.effect.v1",
+  "campaign": "g01",
+  "plan_sha256": "5730d4d76a81c4072d526494aeb5f94ce012087b2ca8e9da06230d4d511696ee",
+  "r6_base": "1036b36e1e03ec8dbab53d4f31f373993a25db99",
+  "r6_sha256sums": "ace33a85a4307ab9038595b1a12840f929903b789a149612d63d86efc167b385",
+  "r6_archive": "20261222T123939.861101Z_ce9373a6",
+  "r6_index_sha256": "1ae8c6c576b571579bd78f1c38a2b1a2808225c9577bd116c1b3b10dbbf2ce1d",
+  "max_starts": {"X0": 2, "Q0": 2, "V1": 6, "R1": 8, "W2": 2},
+  "pair_seed": 72026,
+  "pair_order": ["BA", "AB", "AB", "BA"],
+  "action": {
+    "targets_m": [0.040, 0.003, 0.040],
+    "per_command_s": 2.2,
+    "base_aperture_m": 0.001048,
+    "tolerance_m": 0.002,
+    "symmetry_m": 0.001,
+    "max_speed_m_s": 0.1,
+    "max_effort_N": 8.0,
+    "min_excursion_m": 0.030,
+    "fresh_s": 0.1,
+    "max_sample_gap_s": 0.020,
+    "provider_dwell_s": 0.15,
+    "study_dwell_s": 0.2,
+    "follow_s": 0.1,
+    "tick_s": 0.002,
+    "old_age_s": 0.35
+  }
+}

@@ -1,8 +1,8 @@
 # 当前状态 · 2026-12-26
 
-**已同步到 SYS0-R34 终版。** 先读 [跨账号交接指南](../HANDOFF.md)，再查看 [研究快照](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/tree/48f2bcd61ce0501f36fcba111f06e30bff68a679) 与 [原始研究报告](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/blob/16d58043c920a9d83d7629c7e8a712540fb0acad/reports/SYS0_R34.md)。`main` 维护入口和 CPU 基线。
+[研究交接](../HANDOFF.md) · [C01 独立审计](../reports/SYS0_R34_AUDIT.md) · [历史记录](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/blob/48f2bcd61ce0501f36fcba111f06e30bff68a679/docs/CURRENT_STATUS.md)
 
-R33 已跑通 Go2-X5 双工位携物仿真。R34 的 404 条记录覆盖同技能对照、带噪观测、90° 转向、Direct/XR 托管与撤销。真值下两组交付均为 48/48，带噪后 H1 为 25/36，B1 为 31/36。应优先查清观测退化对底盘重定位与放手前纠偏的影响。
+main 包含 R34 的完整公开研究树和历史 CPU 回归。R33 已在专用仿真中完成跨工位携物。R34 原协议 404 条已复核。相同 G1 技能下，平行真值 B1 与 H1 均交付 48/48。带噪严格截止 30/36 对 25/36。H1 避开了一些无效路线，尚未证明所有被拒状态物理不可恢复。未验证安装版完整双桌任务、通用 Runtime 全链交付或真机。
 
 ## 早期 E003 基线记录
 

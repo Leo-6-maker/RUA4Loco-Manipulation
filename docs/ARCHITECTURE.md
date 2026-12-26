@@ -21,6 +21,12 @@ flowchart TD
   E --> T
 ```
 
+## R34 实际接入边界
+
+[研究控制器](../research/r34/policies34.py)通过 [R34 socket](../research/r34/common34.py) 以 52 个 double 接收反馈，发送 12 个 double 指令。腿部由冻结 RL 运动策略驱动，机械臂由 [OCS2/MRT 与 WBC 控制桥](../research/r34/testbed/solver34.cpp) 生成关节目标，在[物理副本](../research/r34/testbed/plant34.cpp)中以 PD 和独立夹爪控制执行。安装版 ROS 微动与专用副本双桌任务分列。
+
+[R34 XR 对照](../research/r34/run_xr_paired34.py)将 H1 非空操作通过 Worker、Gateway、RAP 的 robot.submit_skill 和本方端点送入同一 socket。感知反馈和物理评分在 XR 外。主实验直连，公共 Runtime 的 R33 冒烟验证有 Lift 状态缺口，详见[审计](../reports/SYS0_R34_AUDIT.md)。
+
 ## 早期基线实现及边界
 
 - [核心类型](../src/rua/core/types.py)、[后端协议](../src/rua/backends/base.py)与[执行层](../src/rua/harness/runtime.py)不导入 ROS、MuJoCo 或模型包。每个实例只接收一个在途命令。已有 E001 Mock 与 E002 简化模型保留。Studio 独立测试只操作简化实例。

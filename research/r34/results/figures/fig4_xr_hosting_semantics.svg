@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="320" viewBox="0 0 980 320" style="background:#0f172a;font-family:Inter,Segoe UI,Arial,sans-serif">
+<text x="28" y="34" fill="#f8fafc" font-size="18" font-weight="700">Stage 3B: Paired Direct vs. Real Upstream XR-Harness (6865484ca) on Identical R34 H1 Script</text>
+<text x="28" y="54" fill="#94a3b8" font-size="12">Separating Transport/Authorization Semantics from Physical Delivery | 12 SOLO Runs (6 Sync + 4 Async Wall-Clock + 2 Live Revocation)</text>
+<rect x="28" y="76" width="300" height="218" fill="#1e293b" rx="8"/>
+<text x="42" y="100" fill="#34d399" font-size="13" font-weight="700">A. Sync Paired Equivalence (6 runs)</text>
+<text x="42" y="120" fill="#cbd5e1" font-size="11">All pairs bit-exact states.bin: True</text>
+<rect x="42" y="132" width="272" height="36" fill="#0f172a" rx="5"/>
+<text x="50" y="148" fill="#f8fafc" font-size="10.5" font-weight="600">F1_nominal</text>
+<text x="50" y="162" fill="#94a3b8" font-size="9.5">sha=2111d4a2ada4832c | skills=86 | p50=13.51ms</text>
+<rect x="42" y="176" width="272" height="36" fill="#0f172a" rx="5"/>
+<text x="50" y="192" fill="#f8fafc" font-size="10.5" font-weight="600">F2_borderline_offset_nudge</text>
+<text x="50" y="206" fill="#94a3b8" font-size="9.5">sha=5f87b2646cda8ab0 | skills=105 | p50=13.07ms</text>
+<rect x="42" y="220" width="272" height="36" fill="#0f172a" rx="5"/>
+<text x="50" y="236" fill="#f8fafc" font-size="10.5" font-weight="600">F8_midgap_floor_drop</text>
+<text x="50" y="250" fill="#94a3b8" font-size="9.5">sha=da41e1fd1f0c8ed5 | skills=42 | p50=12.68ms</text>
+<rect x="342" y="76" width="312" height="218" fill="#1e293b" rx="8"/>
+<text x="356" y="100" fill="#38bdf8" font-size="13" font-weight="700">B. Async Wall-Clock (ASYNC_REALTIME=1)</text>
+<rect x="356" y="114" width="284" height="33" fill="#0f172a" rx="5"/>
+<text x="364" y="129" fill="#f8fafc" font-size="10.5" font-weight="600">DIRECT +0ms</text>
+<text x="480" y="129" fill="#10b981" font-size="10.5" font-weight="700">PASS (5.1mm)</text>
+<text x="364" y="142" fill="#94a3b8" font-size="9.2">t=21.7s | safe=1 | p50=0.0ms p95=0.0ms</text>
+<rect x="356" y="154" width="284" height="33" fill="#0f172a" rx="5"/>
+<text x="364" y="169" fill="#f8fafc" font-size="10.5" font-weight="600">XR +0ms</text>
+<text x="480" y="169" fill="#10b981" font-size="10.5" font-weight="700">PASS (5.0mm)</text>
+<text x="364" y="182" fill="#94a3b8" font-size="9.2">t=21.8s | safe=1 | p50=14.7ms p95=23.3ms</text>
+<rect x="356" y="194" width="284" height="33" fill="#0f172a" rx="5"/>
+<text x="364" y="209" fill="#f8fafc" font-size="10.5" font-weight="600">DIRECT +40ms</text>
+<text x="480" y="209" fill="#10b981" font-size="10.5" font-weight="700">PASS (4.7mm)</text>
+<text x="364" y="222" fill="#94a3b8" font-size="9.2">t=22.9s | safe=1 | p50=0.0ms p95=0.0ms</text>
+<rect x="356" y="234" width="284" height="33" fill="#0f172a" rx="5"/>
+<text x="364" y="249" fill="#f8fafc" font-size="10.5" font-weight="600">XR +40ms</text>
+<text x="480" y="249" fill="#10b981" font-size="10.5" font-weight="700">PASS (4.6mm)</text>
+<text x="364" y="262" fill="#94a3b8" font-size="9.2">t=23.0s | safe=1 | p50=53.5ms p95=55.7ms</text>
+<rect x="668" y="76" width="284" height="218" fill="#1e293b" rx="8"/>
+<text x="682" y="100" fill="#f59e0b" font-size="13" font-weight="700">C. Mid-Carry Revocation &amp; HOLD</text>
+<rect x="682" y="120" width="256" height="62" fill="#0f172a" rx="5"/>
+<text x="692" y="136" fill="#f8fafc" font-size="11" font-weight="600">revoke_sync_F1_xr</text>
+<text x="692" y="152" fill="#fbbf24" font-size="10">Revoked RPC: PERMISSION_DENIED</text>
+<text x="692" y="168" fill="#34d399" font-size="10">Re-auth HOLD: ref_ok=1 safe=1 FS=0</text>
+<rect x="682" y="194" width="256" height="62" fill="#0f172a" rx="5"/>
+<text x="692" y="210" fill="#f8fafc" font-size="11" font-weight="600">revoke_async_F1_xr</text>
+<text x="692" y="226" fill="#fbbf24" font-size="10">Revoked RPC: PERMISSION_DENIED</text>
+<text x="692" y="242" fill="#34d399" font-size="10">Re-auth HOLD: ref_ok=1 safe=1 FS=0</text>
+</svg>

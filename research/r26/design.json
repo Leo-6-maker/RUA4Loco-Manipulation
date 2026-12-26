@@ -1,0 +1,12 @@
+{
+"base":"9f0b8af4b5cf874fb663bc600e6e7f0a86b1b209",
+"plan":"85a2e32e44e511c1aa5b31a2b9deb93e21f2e2b2",
+"native":"up to three new isolated A1 A2 A3 cold starts, original 01342, natural only. Same build, previous pass required. Terminate this series at first protection or failed qualification.",
+"pre":"last stored curve done at least 30 ms before request, source no more than 300 ms before it, verify file completed before request. Assume HOLD at predicted state. No feedback to supervisor.",
+"methods":["stay","gravity equilibrium","fixed base inertia + gains, initial measured velocity, corrected gravity"],
+"score":"From first sample after mode acknowledgement through last supervised frame, physical seconds. Compare time series by elapsed simulation seconds. Also report transition and end times, link extrema and pad heights.",
+"virtual_pad_planes_mm":[500,512,515,535,565],
+"empirical_corridor_mm":[1,3,5,10],
+"task_tolerance_mm":0.5,
+"guard":"unchanged R25 W1, no application command; no extension of incomplete tails; replicas are separate non-ROS processes"
+}

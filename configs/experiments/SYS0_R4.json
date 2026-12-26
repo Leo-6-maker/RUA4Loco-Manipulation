@@ -1,0 +1,15 @@
+{
+  "plan": "3a8686cba43a814e249665f99583fc3f978d19a6",
+  "plan_sha256": "97b598dd510a550749a060a0444539565f178483ee0e60f45ed25dda00a9b260",
+  "parent": "5505498aedac99836022eeeb5abda591553ef26d",
+  "audit": "20261222T053558.327024Z_480b8cc3",
+  "variant": "A",
+  "confirm": ["d05d4d47", "f7371d60", "0d261cfb"],
+  "snapshots": ["revision", "stable"],
+  "multipliers": [1, 2, 4, 8],
+  "task_sha": "0b69bd58db364a01e87331b0e4e777a9684fda18a4f67fa60aee55174f72dcca",
+  "screen": {"end_m":0.010,"max_angle_increase_deg":0.1,"hold_drift_m":0.03,"timeout_s":120},
+  "domain":72,
+  "seed":null,
+  "native_angle_limit":null
+}

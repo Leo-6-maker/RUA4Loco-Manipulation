@@ -1,6 +1,6 @@
 # Working on RUA
 
-Start with [the research handoff](HANDOFF.md). This branch holds the CPU baseline and project index.
+Start with [the research handoff](HANDOFF.md). Main holds the integrated research tree and CPU baseline.
 Check newer research refs and local worktrees before starting another run. Update the handoff
 with reviewed evidence and pinned revisions when publishing a new research milestone.
 

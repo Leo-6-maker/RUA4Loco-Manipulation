@@ -1,0 +1,60 @@
+{
+  "schema": "e003-r1.1",
+  "baseline": "abd684d94997dad15f330d47db4d2ee83645e955",
+  "limits_sha256": "c5c46bdc4ae21f08d1f9f2ccb16a5400f2025d5be4b386bdcdb0350fc6134f9b",
+  "domain": 72,
+  "boot": [
+    "0",
+    "1",
+    "3",
+    "5"
+  ],
+  "feedback_s": 0.1,
+  "policy_s": 0.25,
+  "window_s": 2,
+  "dt_s": 0.05,
+  "observe_s": 3.9,
+  "confirm_blocks": [
+    [
+      "H0",
+      "M0",
+      "C2",
+      "E2"
+    ],
+    [
+      "M0",
+      "E2",
+      "H0",
+      "C2"
+    ],
+    [
+      "E2",
+      "C2",
+      "M0",
+      "H0"
+    ]
+  ],
+  "base_blocks": [
+    [
+      "G0",
+      "G+",
+      "G-"
+    ],
+    [
+      "G+",
+      "G-",
+      "G0"
+    ],
+    [
+      "G-",
+      "G0",
+      "G+"
+    ]
+  ],
+  "planner": {
+    "install/lib/python3.12/site-packages/go2_x5_planning/ee_trajectory.py": "3fd59ca29b257a4fec2a66409d33099d0cc0befe4ef6a5039d80b44d03dadf90",
+    "install/lib/python3.12/site-packages/go2_x5_planning/ee_trajectory_node.py": "29a905d66a221c0efa504f0b6ccaef94ebe6290a9fbbb5b767667beb0f5199e5",
+    "install/share/go2_x5_ocs2/launch/go2_x5_ros_mpc.launch.py": "9ebd8ac9bdcc1b674f12f6bee3721a2d45e98ba08b8b008402c512e31e2f6b0f",
+    "install/lib/go2_x5_planning/ee_trajectory_node": "6c11fad5116138f004b85389ba8829b1f8711a65cbd1e276c1dd3c1624c8ad18"
+  }
+}

@@ -1,0 +1,79 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>停止之后 · Go2-X5 物理回放</title>
+<style>
+*{box-sizing:border-box}body{--ink:#142f38;--teal:#04766b;--coral:#b34c29;margin:0;background:#f5f6f1;color:var(--ink);font:15px/1.6 "Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1170px;margin:auto;padding:24px 30px}nav,.flex,.tabs,.ctrl,header{display:flex;align-items:center;flex-wrap:wrap;gap:12px}nav,header,.flex{justify-content:space-between}nav{padding-bottom:16px;border-bottom:1px solid #c5ceca;font:600 13px monospace;letter-spacing:.06em}
+a{color:var(--teal);text-decoration:none;margin-left:14px}a:hover{text-decoration:underline}header{padding:23px 0 19px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(26px,3.2vw,42px);line-height:1.35;letter-spacing:-.03em}h2{font-size:21px}h3{font-size:16px}small,.note{color:#576c70;font-size:13px}header p{margin-top:6px;color:#455f65}
+.badge{font-size:13px;letter-spacing:.07em;color:#943b20;padding:6px 11px;background:#ffeadc;border:1px solid #e0b9a4;border-radius:4px}
+.stats{background:#153941;color:#fff;display:grid;grid-template-columns:repeat(4,1fr);border-radius:10px;padding:20px 0;margin-bottom:18px}
+.stats div{padding:0 24px;border-left:1px solid #547076}.stats div:first-child{border:none}.stats b{display:block;font:500 31px/1.4 "Segoe UI",sans-serif;letter-spacing:.01em}.stats span{color:#c6dddc;font-size:13px}.stats em{color:#ffce9f;font-style:normal}
+.panel{border:1px solid #d4dedb;background:white;padding:22px 24px;border-radius:10px;margin-bottom:16px}
+.layout{display:grid;grid-template-columns:minmax(0,2.6fr) minmax(220px,1fr);gap:28px;margin-top:17px}
+aside{border-left:1px solid #d6dfda;padding-left:22px}aside p{font-size:14px;line-height:1.85;margin:9px 0 15px}
+button,select{background:#fff;color:var(--ink);border:1px solid #bccdca;padding:8px 13px;font:600 14px inherit;font-family:inherit;font-size:14px;border-radius:6px;cursor:pointer}
+button[aria-pressed=true],button.active{background:#106d67;color:white;border-color:#106d67}
+button:disabled{opacity:.4;cursor:default}button:not(:disabled):hover{border-color:#11665e} .tabs{gap:6px}.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;margin-bottom:5px;color:#50666a}
+.legend b{color:var(--teal)}.legend i{font-style:normal;color:var(--coral)}
+#chart{width:100%;display:block;cursor:crosshair;touch-action:pan-y}
+.ctrl{margin:10px 0;gap:12px}input{flex:1;min-width:50px;accent-color:var(--teal)}output{font-size:13px;min-width:95px;text-align:right}
+#read{min-height:41px;border-top:1px solid #d9e1dc;padding:10px 0;font-size:14px;font-weight:600}
+#stamp{font-size:13px;color:#567076}.metric{padding:13px 14px;background:#f0f6f3;border-left:3px solid var(--teal);margin-top:16px}
+.tbl{overflow:auto}table{border-spacing:0;white-space:nowrap;text-align:right;font-size:14px;width:100%;margin-top:11px}
+td,th{border-bottom:1px solid #e2e7e3;padding:9px 12px}td:nth-child(-n+2),th:nth-child(-n+2){text-align:left}th{font-size:13px;color:#4e6668;background:#f5f7f6}tr.hl{background:#e4f3ed}td button{padding:3px 10px;font-weight:600}
+footer{font-size:13px;color:#567076;padding:5px 0 14px}
+@media(max-width:760px){main{padding:14px}.layout{grid-template-columns:minmax(0,1fr);gap:9px}.panel{padding:15px}.stats{grid-template-columns:1fr 1fr;padding:0}.stats div{padding:12px 15px;border:none}.stats b{font-size:25px}header{padding:17px 0}aside{border:none;padding:0}a{margin:0 12px 0 0}button,select{padding:7px 9px}h2{font-size:18px}.tabs{gap:5px}.legend{gap:11px}}
+</style>
+<main>
+<nav>RUA　/　SYS0–R25　 ·　GO2-X5 <span><a href="Report.html">研究报告</a><a href="Ledger.csv">实验账本</a><a href="Reproduce.html">复现说明</a></span></nav>
+<header><div><h1>收到 HOLD 后，末端仍在移动</h1><p>独立 MuJoCo 仿真　·　原生 OCS2 仅控臂　·　世界坐标系 TCP 实测回放</p></div><span class="badge">完整通过 1 次　/　未复现</span></header>
+<div class="stats"><div><span>冷启动 / 进入 OCS2</span><b>7 / 5</b></div><div><span>V1 · HOLD 回执</span><b>3.77 ms</b></div><div><span>V1 · 回执后位移</span><b><em>51.33 mm</em></b></div><div><span>原生任务参考写入</span><b>0</b></div></div>
+<section class="panel">
+<div class="flex"><h2 id="title"></h2><div class="tabs"><select id="run" aria-label="冷启动"></select><button id="hold">停止尾段</button><button id="gap">运动入口</button></div></div>
+<div class="layout"><div>
+<div class="legend" id="legend"></div>
+<svg id="chart" role="img" aria-label="按单调时钟绘制的实际位移或误差"></svg>
+<div class="ctrl"><button id="play">播放</button><input id="seek" type="range" min="0" value="0" aria-label="逐帧查看"><output id="time"></output></div>
+<div id="read"></div><div class="note" id="note"></div>
+</div><aside><div id="stamp"></div><h2 id="status"></h2><p id="reason"></p><div class="metric" id="extra"></div></aside></div>
+</section>
+<section class="panel"><div class="flex"><h2>全部启动记录</h2><small>选取编号查看该次记录　·　“—” 表示未获得</small></div><div class="tbl"><table><thead><tr><th>启动</th><th>结果</th><th>监督帧数</th><th>B 观察 / s</th><th>最小间距 / mm</th><th>HOLD 回执 / ms</th><th>切换后旧应用</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p class="note">最小间距取自然保持观察区间中 TCP 到已知策略端点的最小距离，含提前停止的区间。收到模式回执不代表完成全部尾段。</p></section>
+<footer>SYS0-R25　·　仅读取本地封存数据　·　无 ROS 连接或控制功能</footer>
+</main>
+<script>
+const data=__R25__, by=id=>document.getElementById(id), fmt=(x,n=2)=>x==null?'—':x.toFixed(n);
+const notes={N1:['漂移观察中断','B 已完成。前台反馈超龄触发保护，独立游标仍在工作。'],S1:['起身阶段中止','前台反馈积压，未进入 OCS2。'],T1:['首键前拒绝','测时跨度 6.89 ms，超过 1 ms。'],U1:['反馈源计时超限','臂命令源端读时跨度 1.38 ms，超过 1 ms。'],V1:['自然保持与停止通过','尾段最后一秒的最大关节漂移为 0.00354 rad。切换后的完整过程中，第三关节相对锁存值偏移达 0.07728 rad。'],V2:['主机许可丢失','同版冷启动复验在 B 阶段保护停止。未确定主机许可失效的具体子条件。'],W1:['臂命令超龄','独立监督测得源龄上界 103.66 ms，超过 100 ms。后续启动取消。']};
+for(const r of data){by('run').add(new Option(r.tag,r.tag));let tr=by('rows').insertRow();tr.id='row'+r.tag;tr.innerHTML='<td><button data-id="'+r.tag+'">'+r.tag+'</button></td><td>'+notes[r.tag][0]+'</td>'+[r.frames||'—',fmt(r.B_seconds,3),fmt(r.B_gap_mm?.[0]),fmt(r.ack_ms),r.late??'—'].map(v=>'<td>'+v+'</td>').join('')}
+let mode='hold',r,series,handle=0;const svg=by('chart'),seek=by('seek');
+function stop(){cancelAnimationFrame(handle);handle=0;by('play').textContent='播放'}
+function show(id,view){stop();r=data.find(x=>x.tag===id);by('run').value=id;mode=r.steady?view:'gap';let h=mode==='hold';series=h?r.taildata:r.gap;
+by('title').textContent=id+'　'+(h?'HOLD 回执后的末端位移':series?'TCP 与原策略端点的距离':'启动保护');
+for(let x of data)by('row'+x.tag).classList.toggle('hl',x===r);
+for(let m of ['gap','hold']){by(m).setAttribute('aria-pressed',m===mode);by(m).disabled=m==='hold'?!r.steady:!series}
+by('status').textContent=notes[id][0];by('stamp').textContent='试次 '+id+'　·　'+r.revision.slice(0,8);
+by('reason').textContent=notes[id][1];
+by('extra').innerHTML=h?'<strong>末端向下 49.76 mm</strong><p>在回执后 88.61 ms 首次观测到位移超过 20 mm。仅用切换状态和冻结参数预测终点，误差 0.44 mm。</p>':series?'<strong>保持段内 0 / '+r.B_frames+' 帧达到 10 mm</strong><p>READY 后有 '+r.ready_under+' 帧达到距离条件。最后一次距键 4 约 '+Math.round(r.last_under_ms)+' ms，B 阶段在 '+Math.round(r.Bstart_ms)+' ms 才开始。</p>':'没有物理保持段，图中不补零。';
+by('legend').innerHTML=h?'<b>━ 三维位移模长</b><i>━ 向下位移</i><span>单位 mm</span>':series?'<b>━ 端点误差</b><i>┄ 10 mm 门槛</i><span>浅色区为 B 观察段</span>':'无可绘制数据';
+by('note').textContent=h?'起点为收到模式回执后的首个物理样本。横轴为距回执的实际经过时间。':'从键 4 计时，只绘制已收到策略端点且尚未请求停止的帧。';
+seek.disabled=by('play').disabled=!series;seek.max=series?series.length-1:0;seek.value=seek.max;draw()}
+function draw(){
+if(!series){svg.setAttribute('viewBox','0 0 540 185');svg.innerHTML='<text x="270" y="94" text-anchor="middle" fill="#617879">未进入 OCS2</text>';by('read').textContent=by('time').textContent=by('note').textContent='';return}
+const w=Math.max(svg.clientWidth,260),height=w<410?214:265,L=31,R=w-17,T=18,B=height-30,H=mode==='hold',end=series.at(-1)[0],Y=Math.max(60,Math.ceil(Math.max(...series.map(a=>a[1]))/10)*10),X=t=>L+t/end*(R-L),P=y=>B-(B-T)*y/Y,k=+seek.value,s=series[k];
+svg.setAttribute('viewBox','0 0 '+w+' '+height);
+function text(x,y,a,anchor='end',c='#60777a'){return '<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" font-size="12" fill="'+c+'">'+a+'</text>'}
+function line(x,y,u,v,c,d=''){return '<path d="M'+x+' '+y+' L'+u+' '+v+'" fill="none" stroke="'+c+'" stroke-dasharray="'+d+'"/>'}
+let f='';if(!H){let x=X(r.b),u=X(Math.min(end,r.b+r.B_seconds));f+='<rect x="'+x+'" y="'+T+'" width="'+(u-x)+'" height="'+(B-T)+'" fill="#eaf4ef"/>'}
+for(let y=0;y<=Y;y+=10)f+=line(L,P(y),R,P(y),'#dce7e3')+text(L-7,P(y)+4,y);
+let steps=w<430?3:5;for(let j=0;j<=steps;j++){let t=end*j/steps;f+=text(X(t),B+21,fmt(t,1)+'s',j===steps?'end':'middle')}
+if(!H)f+=line(L,P(10),R,P(10),'#b34c29','5 4');
+for(let i of H?[2,1]:[1]){let c=i===1?'#04766b':'#b34c29';f+='<polyline fill="none" stroke="'+c+'" stroke-width="2.5" points="'+series.map(v=>X(v[0])+','+P(v[i])).join(' ')+'"/>'}
+f+=line(X(s[0]),T,X(s[0]),B,'#33565c','3 3')+'<circle cx="'+X(s[0])+'" cy="'+P(s[1])+'" r="5" fill="#04766b" stroke="white" stroke-width="2"/>';
+svg.innerHTML=f;by('time').textContent=fmt(s[0]*1000,1)+' ms';by('read').textContent='帧 '+s[3]+'　'+(H?'位移 ':'误差 ')+fmt(s[1])+' mm　'+(H?'向下 ':'世界 Z ')+fmt(s[2])+' mm'}
+by('run').onchange=e=>show(e.target.value,mode);by('rows').onclick=e=>{if(e.target.dataset.id)show(e.target.dataset.id,mode)};
+for(let m of ['gap','hold'])by(m).onclick=()=>show(r.tag,m);
+seek.oninput=()=>{stop();draw()};svg.onclick=e=>{if(!series)return;stop();let t=(e.offsetX-31)/(svg.clientWidth-48)*series.at(-1)[0],k=series.findIndex(x=>x[0]>=t);seek.value=k<0?seek.max:k;draw()};
+by('play').onclick=()=>{if(handle)return stop();if(+seek.value===series.length-1)seek.value=0;let start=performance.now(),offset=series[+seek.value][0];by('play').textContent='暂停';function tick(now){let t=offset+(now-start)/1000;while(+seek.value<series.length-1&&series[+seek.value+1][0]<=t)seek.value=+seek.value+1;draw();if(+seek.value===series.length-1)stop();else handle=requestAnimationFrame(tick)}handle=requestAnimationFrame(tick)};
+window.onresize=draw;show('V1','hold');
+</script></html>

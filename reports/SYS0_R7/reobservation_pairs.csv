@@ -1,0 +1,5 @@
+pair,seed,condition,order,attempted,complete,comparable,reason,B_slot,B_state,B_reread,B_latency_ms,B_dispatch,B_physical,B_task,B_exit,B_cost_ms,A_slot,A_state,A_reread,A_latency_ms,A_dispatch,A_physical,A_task,A_exit,A_cost_ms
+1,72026,nominal,BA,0,False,False,no X0/Q0 or frozen confirmation build,R1-01,NA,NA,NA,NA,NA,NA,NA,NA,R1-02,NA,NA,NA,NA,NA,NA,NA,NA
+2,72026,nominal,AB,0,False,False,no X0/Q0 or frozen confirmation build,R1-04,NA,NA,NA,NA,NA,NA,NA,NA,R1-03,NA,NA,NA,NA,NA,NA,NA,NA
+3,72026,stale,AB,0,False,False,no X0/Q0 or frozen confirmation build,R1-06,NA,NA,NA,NA,NA,NA,NA,NA,R1-05,NA,NA,NA,NA,NA,NA,NA,NA
+4,72026,stale,BA,0,False,False,no X0/Q0 or frozen confirmation build,R1-07,NA,NA,NA,NA,NA,NA,NA,NA,R1-08,NA,NA,NA,NA,NA,NA,NA,NA

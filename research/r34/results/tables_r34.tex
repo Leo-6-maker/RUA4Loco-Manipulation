@@ -1,0 +1,46 @@
+% Auto-generated publication-ready LaTeX tables for SYS0-R34
+\begin{table}[t]
+\centering
+\caption{SYS0-R34 Equal-Skill $2 \times 2$ Factorial ($\{B, H\} \times \{G_0, G_1\}$) on Parallel Two-Station Oracle Truth ($n=256$), Matched Deployable Perception ($n=96$), and Held-Out $90^\circ$ L-Station ($n=40$). All arms share identical skills, safety guards, 42.0\,s deadline, and 15.0\,mm tolerance.}
+\label{tab:r34_main}
+\small
+\begin{tabular}{lcccccccccc}
+\toprule
+Suite / Arm & Task OK & Deliv. & Refusal & FS & FR & Stops & Viol. & Time (s) & Path (m) & Err (mm) \\
+\midrule
+Oracle $B_0$ (Rule+$G_0$) & 24/64 (37.5\%) & 16/48 (33.3\%) & 8/16 (50.0\%) & 0 & 1 & 0 & 0 & 35.5 & 0.99 & 6.2 \\
+Oracle $H_0$ (Feas+$G_0$) & 29/64 (45.3\%) & 13/48 (27.1\%) & 16/16 (100.0\%) & 0 & 32 & 2 & 0 & 29.9 & 0.88 & 7.6 \\
+Oracle $B_1$ (Rule+$G_1$) & 56/64 (87.5\%) & 48/48 (100.0\%) & 8/16 (50.0\%) & 0 & 0 & 0 & 0 & 31.7 & 1.30 & 3.7 \\
+Oracle $H_1$ (Feas+$G_1$) & 64/64 (100.0\%) & 48/48 (100.0\%) & 16/16 (100.0\%) & 0 & 0 & 0 & 0 & 30.0 & 1.16 & 4.4 \\
+\midrule
+Deployable $B_1$ (Noise/30ms/5\%) & 37/48 (77.1\%) & 31/36 (86.1\%) & 6/12 (50.0\%) & 0 & 3 & 3 & 0 & 29.9 & 1.21 & 4.3 \\
+Deployable $H_1$ (Noise/30ms/5\%) & 36/48 (75.0\%) & 25/36 (69.4\%) & 11/12 (91.7\%) & 0 & 5 & 7 & 1 & 27.2 & 1.08 & 4.6 \\
+Held-Out $90^\circ$ L-Stn $B_1$ & 15/20 (75.0\%) & 10/10 (100.0\%) & 5/10 (50.0\%) & 0 & 0 & 0 & 0 & 28.8 & 0.74 & 4.2 \\
+Held-Out $90^\circ$ L-Stn $H_1$ & 20/20 (100.0\%) & 10/10 (100.0\%) & 10/10 (100.0\%) & 0 & 0 & 0 & 0 & 26.4 & 0.55 & 5.3 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Exact Paired $2 \times 2$ Contingencies, McNemar / Holm Tests, and Skill$\times$Decision DiD Decomposition.}
+\label{tab:r34_paired}
+\small
+\begin{tabular}{lccccccc}
+\toprule
+Paired Contrast & $n$ & Both OK & A Only & B Only & Both Fail & $\Delta$ (pp) & Exact $p$ ($p_{\text{Holm}}$) \\
+\midrule
+Oracle $H_1$ vs $B_1$ (All) & 64 & 56 & 8 & 0 & 0 & +12.50 & 0.007812 (0.01562) \\
+Oracle $H_0$ vs $B_0$ (All) & 64 & 20 & 9 & 4 & 31 & +7.81 & 0.2668 (0.2668) \\
+Oracle $B_1$ vs $B_0$ (Skill) & 64 & 24 & 32 & 0 & 8 & +50.00 & 4.657e-10 (1.397e-09) \\
+Oracle $H_1$ vs $H_0$ (Skill) & 64 & 29 & 35 & 0 & 0 & +54.69 & 5.821e-11 (2.328e-10) \\
+Deployable $H_1$ vs $B_1$ (All) & 48 & 30 & 6 & 7 & 5 & -2.08 & 1 \\
+Deployable $H_1$ vs $B_1$ (Recov.) & 36 & 24 & 1 & 7 & 4 & -16.67 & 0.07031 \\
+Deployable $H_1$ vs $B_1$ (Unrec.) & 12 & 6 & 5 & 0 & 1 & +41.67 & 0.0625 \\
+Held-Out $90^\circ$ $H_1$ vs $B_1$ & 20 & 15 & 5 & 0 & 0 & +25.00 & 0.0625 \\
+\midrule
+\multicolumn{8}{l}{Oracle Skill$\times$Decision DiD: $(+12.50) - (+7.81) = +4.69$ pp (95\% boot CI $[-1.56, +10.94]$ pp).} \\
+\multicolumn{8}{l}{Stage 3B XR-Harness (6865484ca): sync bit-exact=True (3/3 pairs), 0 unsafe dispatches, live revoke PERMISSION\_DENIED $\to$ HOLD.} \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,62 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>交接时刻 · SYS0 R31</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px/1.65 "Segoe UI","Microsoft YaHei",sans-serif;color:#1b333e;background:#f3f4ef}main,nav{max-width:1180px;margin:auto;padding:1em 3%}header{background:#12343c;color:#fff}nav{display:flex;gap:1.25em;align-items:center;flex-wrap:wrap}nav strong{margin-right:auto;letter-spacing:2px}a{color:inherit}h1{font-size:clamp(24px,3vw,36px);margin:.4em 0;line-height:1.3}h2{font-size:19px;margin:0 0 .55em}section{background:#fff;border:1px solid #d6e0dc;border-radius:10px;padding:1.2em;margin:1em 0}.muted,small{color:#526872}.split{display:grid;grid-template-columns:1fr 1fr;gap:1em}.split>section{margin:0;min-width:0}.controls{display:flex;align-items:center;flex-wrap:wrap;gap:.55em;margin:9px 0}button,select{font:inherit;font-size:14px;padding:.38em .75em;border-radius:6px;border:1px solid #c1d2ce;background:#fff;color:#164553;cursor:pointer}button:hover,button.active,#play{background:#146c65;color:white}input{accent-color:#146c65;flex:1;min-width:90px}.scroll{overflow:auto}table{border-collapse:collapse;text-align:right;width:100%;font-variant-numeric:tabular-nums;white-space:nowrap}td,th{border-bottom:1px solid #dee7e4;padding:.5em .8em}th{font-weight:500;background:#f1f5f2}td:first-child,th:first-child{text-align:left}td:nth-child(2){text-align:left}.legend{display:inline-flex;align-items:center;gap:.5em;font-weight:bold}.key{width:11px;height:11px;display:inline-block;border-radius:50%}svg{width:100%;height:auto;display:block}#chart{cursor:crosshair}svg text{font:13px "Segoe UI","Microsoft YaHei",sans-serif;fill:#46616b}.num{font:600 22px/1.2 ui-monospace,monospace}.call{border-left:4px solid #d57d37;padding-left:14px}#time{min-width:5.6em;font-variant-numeric:tabular-nums;text-align:right}#fork{font-size:14px;background:#f1f6f4;padding:12px}#read{font-variant-numeric:tabular-nums}footer{font-size:13px;padding:25px 0;color:#586a74}p{margin:.5em 0}label{font-size:14px}#ruler{background:#eef6f4;padding:7px} @media(max-width:720px){.split{grid-template-columns:1fr}section{padding:10px}body{font-size:14px}nav{gap:.7em}main{padding:10px}#chart svg{min-width:620px}}
+</style>
+<header><nav><strong>RUA　/　SYS0 · R31</strong><a href="Report.html">研究报告</a><a href="Ledger.csv">回合账本</a><a href="Divergence.csv">分叉记录</a><a href="Reproduce.html">复算</a></nav></header>
+<main><h1>交接前的纠偏，能让整条任务完成吗？</h1><p class="muted">Go2-X5 · 隔离 MuJoCo 物理副本 · 脚本 Agent · 相对世界坐标 · 原生整机启动 0 次</p>
+<section><h2>主确认 · 全部 12 个独立前缀</h2><div id="summary"></div>
+<p class="call">R 比固定纠偏 K 少完成一条。唯一不一致来自 R 首次求解超时。短时和长时压力组单独计分，不能并入主确认。</p>
+<small>F 固定顺序　V 交接复核　R 按残差恢复　K 固定纠偏　S 无后继　X 固定远距补偿　T 按等待时长选补偿</small></section>
+<section><h2>实测轨迹回放</h2><div class="controls"><select id="set" aria-label="研究分组"></select><select id="sample" aria-label="独立前缀"></select><select id="axis" aria-label="显示量"><option value="2">世界 Z 位移</option><option value="5">距第一目标</option><option value="6">距第二目标</option><option value="0">世界 X 位移</option><option value="1">世界 Y 位移</option></select><label><input type="checkbox" id="post">含放权尾段</label></div>
+<div class="controls"><button id="win">24.6 s · R 完成而 K 受限</button><button id="cost">3.96 s · 纠偏成本</button><button id="late">2.75 s · 错过窗口</button><button id="via">两点后撤离</button><button id="timer">只看等待时长</button></div>
+<div id="info" class="muted"></div><div id="legend" class="controls"></div><div class="scroll" id="chart"></div>
+<div class="controls"><button id="play">播放</button><button id="boundary">跳到交接</button><input type="range" id="seek" min="0" value="0" aria-label="物理步"><span id="time"></span></div><div id="read"></div>
+<p id="ruler">绿色阴影为完整 1 秒验收窗。曲线每 10 ms 取一帧，表内峰值按 2 ms 全部物理步复算。末端数值达标仍须有后继被消费。</p>
+<div class="scroll"><table><thead><tr><th>策略</th><th>整链</th><th>首段 mm</th><th>交接 mm</th><th>第二段 mm</th><th>角度峰值 °</th><th>参考行程 mm</th><th>放权扫掠 mm</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div id="fork"></div></section>
+<div class="split"><section><h2>原生迁移旁证 · 首拍后的更新间隔</h2><div id="torque"></div><p>固定关节角，重新计算 PD。2 ms 与 10 ms 都越过 ±27 Nm，只有最大间隔约束不足以保证安全。</p><small>取自 P0 第 15 个切换索引，离线同前缀，非在线故障注入。</small></section>
+<section><h2>R30 · 逐索引停止结果</h2><div id="bands"></div><div class="controls"><label>切换索引</label><input type="range" id="idx" min="0" max="1002" value="180"></div><div id="switch"></div><p>绿色完整，橙色 B 漂移拒绝，红色首拍限幅。第 14 个周期前后分开，15 起才已安装。</p><a href="Switches.csv">查看全部 1,003 对</a></section></div>
+<section><h2>安装版管理器 · 独立迁移实验</h2><div class="scroll"><table><thead><tr><th>记录</th><th>判定</th><th>发布次数</th><th>首段 mm</th><th>交接 mm</th><th>第二段 mm</th></tr></thead><tbody id="ros"></tbody></table></div><small>空白表示未进入对应动作。接口和调度不同，独立展示。详细记录见 <a href="ros.json">ros.json</a>。</small></section>
+<footer>RUA4Loco-Manipulation　·　原始计分与试验摘要可由 check_export.py 独立复算。交接放行不等同于完整退出或抓取。</footer></main>
+<script>
+const D=DATA31, el=id=>document.getElementById(id), colors={F:'#b65421',V:'#6c599a',R:'#05766a',K:'#1765ac',S:'#73787a',T:'#8a6411',X:'#ba4374'},labels={primary:'主确认',challenge:'长等待压力',via:'两点和撤离',extension:'追加独立对照',wall:'异步复验',authority:'授权探针',dev:'开发 · 初始',tune:'开发 · 标定'},reason={pass:'干净完成',silent:'无后继',outside:'范围拒绝',invalid_handoff:'业务误放',refused:'阻断',first:'首段失败',window:'窗口失败',orientation:'方向失败'};
+const opt=(v,t)=>'<option value="'+v+'">'+t+'</option>', fmt=x=>x==null?'—':x.toFixed(3), svg=(w,h,s)=>'<svg viewBox="0 0 '+w+' '+h+'">'+s+'</svg>',rect=(x,y,w,h,c)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'"/>', tx=(x,y,t)=>'<text x="'+x+'" y="'+y+'">'+t+'</text>';
+el('summary').innerHTML=['F','V','K','R'].map(k=>'<div style="display:grid;grid-template-columns:30px 1fr 72px;gap:8px;align-items:center;margin:6px 0"><b>'+k+'</b><div style="background:#edf2f0;height:13px"><div style="height:100%;background:'+colors[k]+';width:'+100*D.status[k].clean/12+'%"></div></div><b>'+D.status[k].clean+' / 12</b></div>').join('');
+let runs,ref,span,axis,timer,hidden=new Set(),cursor;
+function stop(){clearInterval(timer);timer=null;el('play').textContent='播放'}
+function choose(group,index){el('set').value=group;el('sample').innerHTML=Object.entries(D.groups[group]).map(([k,arm])=>opt(k,k+'　'+Object.values(arm)[0].wait.toFixed(2)+' s')).join('');if(index)el('sample').value=index;hidden.clear();display()}
+function at(r,i){let p=r.track[i];return axis<3?p[axis]:Math.hypot(p[0],p[1],p[2]-(axis==5?5:r.task=='change'?3.5:2))}
+function display(){
+stop();runs=D.groups[el('set').value][el('sample').value];ref=Object.values(runs).find(r=>r.known);axis=+el('axis').value;
+let live=Object.values(runs).filter(r=>r.known&&!hidden.has(r.arm));
+el('info').textContent='相位 '+ref.ph+'　启动偏移 '+ref.shift+' 周期　等待 '+ref.wait.toFixed(2)+' s　交接 '+(ref.b/500).toFixed(2)+' s　'+(ref.study=='wall'?'异步重放存在前缀差异':'冷态独立重放');
+el('legend').innerHTML=Object.keys(runs).sort().map(k=>'<button data-arm="'+k+'" style="opacity:'+(hidden.has(k)?.4:1)+'"><i class="key" style="background:'+colors[k]+'"></i> '+k+'</button>').join('');
+el('legend').querySelectorAll('button').forEach(n=>n.onclick=()=>{let k=n.dataset.arm;if(hidden.has(k))hidden.delete(k);else hidden.add(k);display()});
+span=el('post').checked?ref.track.length-1:ref.end/5;
+let low=axis==2?-1:axis<2?-1.2:0,hi=axis==2?6:axis<2?1.2:1;
+for(let r of live)for(let i=0;i<=span;i++){let z=at(r,i);low=Math.min(low,Math.floor(z));hi=Math.max(hi,Math.ceil(z))}
+const X=i=>60+890*i/span,Y=v=>260-(v-low)*227/(hi-low);
+let s=tx(9,18,'mm')+tx(895,306,'时间 / s');for(const j of [360,ref.b/5,ref.b/5+360,...(ref.task=='via'?[ref.b/5+740]:[])])s+=rect(X(j-100),31,X(j)-X(j-100),230,'#e4f2ea');
+for(let i=0;i<=5;i++){let y=low+(hi-low)*i/5;s+=rect(60,Y(y),890,.8,'#cad4d5')+tx(6,Y(y)+4,y.toFixed(1))+tx(X(i*span/5)-10,282,(i*span/500).toFixed(1))}
+if(axis==2)for(let z of [2,5])s+=rect(60,Y(z),890,1,'#93a8a3');if(axis>=5)s+=rect(60,Y(.5),890,1.4,'#c84620');
+s+=rect(X(ref.b/5),29,1.4,234,'#516970')+tx(X(ref.b/5)-25,21,'交接');
+if(el('post').checked)s+=rect(X(ref.exit/5),29,1.5,234,'#c7632f')+tx(X(ref.exit/5)-19,20,'HOLD');
+for(let r of live)s+='<polyline fill="none" stroke="'+colors[r.arm]+'" stroke-width="2.1" points="'+r.track.slice(0,span+1).map((_,i)=>X(i).toFixed(2)+','+Y(at(r,i)).toFixed(2)).join(' ')+'"/>';
+el('chart').innerHTML=svg(986,310,s+'<path id="needle" stroke="#172f39" stroke-width="1.5"/>');
+el('seek').max=span;el('seek').value=ref.b/5;
+el('chart').firstChild.onclick=e=>{let a=e.currentTarget.getBoundingClientRect();el('seek').value=Math.round(((e.clientX-a.left)*986/a.width-60)*span/890);render()};
+el('rows').innerHTML=Object.keys(runs).sort().map(k=>{let r=runs[k];return '<tr><td style="color:'+colors[k]+'"><b>'+k+'</b></td><td>'+(reason[r.reason]||'求解超时')+'</td>'+[r.first,r.handoff,r.second,r.orientation,r.travel,r.release_mm].map(v=>'<td>'+fmt(v)+'</td>').join('')+'</tr>'}).join('');
+let f=D.forks[el('sample').value];el('fork').textContent=f?('K / R 分叉　'+(f.prefix?'分支前相同':'异步前缀有差异')+'　'+['decision','action','solver_target','ctrl','state','tcp'].map((k,i)=>['决策','接收','求解','驱动','物理状态','TCP'][i]+' '+(f[k]===''?'—':(Number(f[k])/500).toFixed(3)+' s')).join('　')):'未取得可比的 K / R 全对';
+render()}
+function render(){let i=+el('seek').value,x=60+890*i/span;el('needle').setAttribute('d','M'+x+' 30V263');el('time').textContent=(i/100).toFixed(2)+' s';el('read').innerHTML=Object.values(runs).filter(r=>r.known&&!hidden.has(r.arm)).map(r=>'<span style="color:'+colors[r.arm]+'"><b>'+r.arm+'</b> '+fmt(at(r,i))+' mm</span>').join('　')}
+el('set').innerHTML=Object.entries(labels).map(([k,v])=>opt(k,v)).join('');el('set').onchange=()=>choose(el('set').value);
+for(let id of ['sample','axis','post'])el(id).onchange=display;el('seek').oninput=render;el('boundary').onclick=()=>{stop();el('seek').value=ref.b/5;render()};
+el('play').onclick=()=>{if(timer)return stop();if(+el('seek').value>=span)el('seek').value=0;el('play').textContent='暂停';timer=setInterval(()=>{el('seek').value=+el('seek').value+4;render();if(+el('seek').value>=span)stop()},20)};
+for(let [id,g,p] of [['win','challenge','c01'],['cost','primary','p05'],['late','primary','p04'],['timer','extension','e4'],['via','via','v02']])el(id).onclick=()=>{el('axis').value=id=='via'?2:5;el('post').checked=false;choose(g,p)};
+let bars=rect(24,101,440,1,'#b7c7c9');for(let y of [27,-27])bars+=rect(24,101-y*2.1,440,1,'#b04f2c')+tx(0,105-y*2.1,y);
+D.tau.forEach((q,i)=>{let x=47+88*i;bars+=rect(x,101-Math.max(0,q)*2.1,38,2.1*Math.abs(q),Math.abs(q)>27?'#ae4932':'#118378')+tx(x-2,101-q*2.1+(q>0?-5:16),q.toFixed(2))+tx(x,205,2*(i+1)+' ms')});el('torque').innerHTML=svg(475,218,bars);
+function switches(){let n=+el('idx').value,s='';el('switch').innerHTML='<b>第 '+n+' 周期</b>　'+(n<15?'安装前':'安装后');['N','P'].forEach((k,i)=>{s+=tx(2,36+i*32,k+'0');D.sw.forEach((r,j)=>{let v=r[i];s+=rect(31+j*.42,20+i*32,.55,20,({B:'#d27e2d',complete:'#0b8678',limit:'#a8323f'})[v])});let r=D.sw[n];el('switch').innerHTML+='<br>'+k+'0　'+(r[i]=='complete'?'完整，扫掠 '+Number(r[i+2]).toFixed(2)+' mm':r[i]=='B'?'B 拒绝，发生于第 '+r[i+4]+' 周期':'首拍限幅')});el('bands').innerHTML=svg(475,91,s+rect(31+n*.42,6,1.5,74,'#152128'))}
+el('idx').oninput=switches;switches();
+el('ros').innerHTML=D.ros.map(r=>'<tr><td>'+r.id+'</td><td>'+(!r.done?'中断':r.clean?'完成':!r.paths.length?'入口拒绝':r.first>.5?'首段超差':r.paths.length<2?'后继阻断':'第二段超差')+'</td><td>'+(r.paths||[]).length+'</td><td>'+fmt(r.paths?.length?r.first:null)+'</td><td>'+fmt(r.paths?.length?r.handoff:null)+'</td><td>'+fmt(r.paths?.length==2?r.second:null)+'</td></tr>').join('');
+choose('primary','p07');
+</script></html>

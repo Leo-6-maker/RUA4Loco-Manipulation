@@ -1,0 +1,10 @@
+{
+ "plan":"9ddfd55f9d997fc29e30f016d357ef28f42f9792",
+ "plan_sha256":"a5e33980701495ae219bf08f33889b19b55a84083a8b3b5bf334640fceda78a0",
+ "base":"33cf1a3","mode":"batch","domain":72,"variant":"fixed",
+ "limits_sha256":"c5c46bdc4ae21f08d1f9f2ccb16a5400f2025d5be4b386bdcdb0350fc6134f9b",
+ "bench":{"offset_m":[null,0.0,0.004],"repeats":3,"hold_tail":10,"max_symmetry_m":0.001,"max_slip_m":0.002,"min_loaded_mm":36,"max_loaded_mm":42,"max_force_N":8,"max_speed_m_s":0.1},
+ "receiver":{"fresh_s":0.1,"travel_m":0.044,"rate_m_s":0.04,"open_m":0.040,"closed_m":0.003,"aperture_error_m":0.002,"settle_s":0.15,"stage_timeout_wall_s":2.2},
+ "preflight":["stand","fingers"],"confirm_slots":10,"harness_slots":0,
+ "task":{"cube_edge_m":0.04,"mass_kg":0.05,"lift_m":0.02,"hold_s":1.0,"slip_m":0.002,"release_s":1.0,"destination_radius_m":0.01,"max_speed_m_s":0.002,"max_gap_s":0.02}
+}

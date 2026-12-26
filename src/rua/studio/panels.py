@@ -177,7 +177,7 @@ class Inspector(Card):
             "   ·   ".join(
                 (
                     TASK_NAMES.get(name, SKILL_NAMES.get(name, name)),
-                    FAULT_NAMES.get(f.get("fault"), "Mock"),
+                    FAULT_NAMES.get(f.get("fault"), f.get("fault") or "Mock"),
                     "Seed " + str(f.get("seed", "—")),
                 )
             )
@@ -220,7 +220,7 @@ class Manual(Card):
         self.busy = self.paused = False
         self.launch = []
         self.status = label("就绪", "teal")
-        self.box.addLayout(row(label("独立测试", "title"), None, self.status))
+        self.box.addLayout(row(label("简化小车  ·  独立测试", "title"), None, self.status))
         self.task = combo(TASK_NAMES)
         go = button("运行任务", lambda: self.start(self.task.currentData()), "primary")
         self.launch.append(go)

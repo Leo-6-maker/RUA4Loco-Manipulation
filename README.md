@@ -2,19 +2,25 @@
 
 [![CPU checks](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/actions/workflows/ci.yml)
 
-## Research handoff · SYS0-R34
+## Audited research baseline · SYS0-R34
 
-**[Start here for the current research and account handoff](HANDOFF.md)** · [Review snapshot](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/tree/48f2bcd61ce0501f36fcba111f06e30bff68a679) · [R34 report](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/blob/16d58043c920a9d83d7629c7e8a712540fb0acad/reports/SYS0_R34.md) · [Development branch](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/tree/research/sys0-r34-decision)
+[Handoff](HANDOFF.md) · [R34 study](reports/SYS0_R34.md) · [Independent audit and tables](reports/SYS0_R34_AUDIT.md) · [Historical revisions](docs/history/R34_REFS.md)
 
-RUA studies when a robot should continue, reposition, retry or refuse a task.
-The R34 simulation study separates skill quality from execution decisions.
-With the same upgraded skills and ground-truth observations, both methods delivered
-48/48 recoverable tasks. The state-aware method correctly refused eight more infeasible
-requests. With noisy, delayed observations it delivered 25/36 versus 31/36 for the rule baseline.
+We study the execution harness between a Robot-Use Agent and System0. The Go2-X5
+simulation uses a frozen locomotion policy and arm control stack. The scripted
+controller chooses when to reposition, release, recover, cancel or stop.
+The full two-station study used a research interface. The public Runtime and
+installed ROS stack still need separate end-to-end validation.
 
-Use the [handoff instructions](HANDOFF.md) to inspect the 404 published records
-with Python alone. The research code lives on the linked branches. The commands
-below use the earlier CPU baseline on `main`.
+With equal upgraded skills, B1 and H1 both delivered 48/48 recoverable oracle tasks.
+All eight extra label credits for H1 came from F7 refusals. Two noisy B1 runs
+placed a supposedly unrecoverable object by the deadline without declaring success.
+On the 36 noisy recoverable tasks the published scores were 31 vs 25.
+The independent 42-second counts were 30 vs 25, or 27 vs 23 with timely declarations.
+
+Run `python3 -I -B scripts/check_r34_ledgers.py` to recount 404 published records.
+See the audit for the separate deadline analysis. Reintegrating the physics needs
+the original local assets.
 
 ## CPU baseline
 

@@ -1,0 +1,68 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>R24 ｜ 技能交接与运动回放</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f4f3;color:#142e37;font:15px/1.6 "Segoe UI","Microsoft YaHei",sans-serif}main{max-width:1360px;margin:auto;padding:26px 4vw}header,nav,.row,.line{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header,.row{justify-content:space-between}header{font:600 13px Consolas,monospace;letter-spacing:.9px;border-bottom:1px solid #cbd6d8;padding-bottom:15px}a{color:#106861;text-decoration:none}h1{font-size:clamp(25px,3vw,38px);letter-spacing:-.7px;margin:24px 0 4px}p{color:#546872;margin:5px 0 16px}h2{font-size:18px;margin:0}nav{gap:6px;margin:22px 0}button,select{border:1px solid #cfd9d8;color:#23404c;background:white;border-radius:7px;font:inherit;font-size:14px;padding:7px 12px;cursor:pointer;max-width:100%}button.on,#play{color:white;background:#15434b;border-color:#15434b}button:hover,select:hover{border-color:#15977f}.box{background:white;border:1px solid #dae2e1;border-radius:12px;padding:19px;min-width:0}label,small{font-size:13px;color:#536975}label select{display:block;margin-top:4px;width:100%;font-family:Consolas,monospace}label{flex:1;min-width:150px}.grid{display:grid;grid-template-columns:1.8fr 1fr;gap:14px;margin:14px 0}.values{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}.values div{background:white;border-top:3px solid #3e696e;padding:11px 16px;border-radius:7px}.values b{font:600 clamp(18px,2.1vw,29px) Consolas,monospace;display:block}.values div:nth-child(1){border-color:#028671}.values div:nth-child(2){border-color:#cc6436}canvas{width:100%;display:block;height:282px;touch-action:none}#chart{cursor:crosshair}#robot{height:228px;cursor:grab}#time{flex:1;accent-color:#027c6c;min-width:100px}#readout{min-width:110px;font:600 14px Consolas}#legend{font:13px Consolas;margin-top:10px}.teal{color:#007d6a}.amber{color:#b14f22}#events{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}#events button{font-size:12px;background:#f5f8f7;padding:4px 7px}#events button.on{color:#00614e;border-color:#12826e;background:#e3f4ee}#now{font:14px/1.8 Consolas,monospace;color:#166a61}#scope{margin:12px 0 0}#native{border-left:4px solid #b85432;margin:18px 0}#native summary{font-weight:bold;cursor:pointer}#native p{margin:9px 0}#native b{color:#ad4b26}.tag{background:#d8ebe7;padding:4px 8px;border-radius:4px}footer{font-size:13px;color:#617a80;margin:1.3em 0}#hint{font-size:14px;padding-top:10px;margin:0} @media(max-width:870px){.grid{grid-template-columns:1fr}.values{grid-template-columns:1fr 1fr}main{padding:15px}.box{padding:13px}label{min-width:100%}nav{gap:5px}button,select{font-size:13px;padding:6px 8px}canvas{height:232px}}
+</style>
+<main><header><span>RUA &nbsp;/&nbsp; SYSTEM 0 &nbsp;·&nbsp; R24</span><span class=tag>GO2–X5 &nbsp; / &nbsp; MuJoCo</span><span><a href="Report.html">研究报告</a>　<a href="Ledger.csv">实验账本 ↗</a></span></header>
+<h1>旧动作撤销后，末端还会走多远？</h1>
+<p>比较同一物理任务下的世界系 TCP 轨迹。主曲线为隔离副本实测值，原生整机的保护记录单独列在下方。</p>
+<nav id="presets"></nav>
+<section class=box><div class=line><label>方案 A　·　绿色<select id="pickA"></select></label><label>对照 B　·　橙色<select id="pickB"></select></label><label>纵轴　·　mm<select id="metric"><option value="2">世界 Z 位移</option><option value="0">世界 X 位移</option><option value="1">世界 Y 位移</option><option value="3">当前任务目标距离</option><option value="4">绝对参考距离</option></select></label></div><p id=scope></p></section>
+<div id=values class=values></div>
+<div class=grid><div class=box><div class=row><h2 id=chartTitle>世界 Z 位移</h2><small>点击曲线定位　·　虚线为 A 的任务目标</small></div><div id=legend></div><canvas id=chart aria-label="两组实测轨迹"></canvas><div class=line><button id=play>▶ 播放</button><input id=time type=range min=0 step="0.02" value="4.5" aria-label="仿真时间"><span id=readout></span></div><div id=events></div></div>
+<div class=box><div class=row><h2>方案 A　·　物理姿态</h2><small>左右拖动旋转</small></div><canvas id=robot aria-label="由重积分关节位置绘制的机器人"></canvas><div id=now></div><p id=hint></p></div></div>
+<details class=box id=native open><summary>原生 ROS 图　·　1 次启动，0 次任务参考写入，保护终止</summary><p id=seq></p><p>回放中从上电交接即逐帧核验，20 帧都能被检查。按时间戳估计的可见性不等于在线读到的时刻。HOLD 的前台确认缺失，禁止把该次记录计为原生运动成功。</p></details>
+<footer>控制与力矩按 2 ms 物理步复核。折线每 20 ms 取样，姿态示意每 100 ms 取样并取最近的已存骨架帧。显示真实尺度，微小运动请读曲线。回路与泛化图从准备动作之后开始。技术中断详见账本。自选曲线时请核对时长、目标和配对编号。</footer></main>
+<script>
+const D=/*DATA*/{},N=/*NATIVE*/{}, $=s=>document.getElementById(s),names=Object.keys(D).sort(),fmt=n=>n==null?'—':n.toFixed(3);
+const choices=[
+ ['在途中断','C0_running_XS','C0_running_XG',2,5.4,'第 4.50 秒撤销，20 ms 后到达。A 让求解器停在当前参考插值点，B 只在动作开始前复核。'],
+ ['延迟消费','C0_late_XG','C0_late_XB',2,8.6,'旧请求滞留 400 ms。B 中新动作先完成，迟到的旧动作随后覆盖它。A 在消费时拒绝旧请求。'],
+ ['晚撤销','C1_tail_XS','C1_tail_XG',2,6.25,'旧动作已进行 1.8 秒，取消传输还需 60 ms。观察中断前已经形成的越界量。'],
+ ['维持新目标','C2_late_maintain','C2_late_XS',3,10.6,'两组均拦截迟到动作。A 允许在稳定后追加一次原目标的偏差修正。'],
+ ['跨姿态 ±Z','Z0_up_online','Z0_up_bias',3,6.8,'先实际下移 4 mm，再从新起点执行两段 +5 mm。比较在线残差和 R23 方向预补偿。'],
+ ['四段回路','L0_1_adaptive','L0_1_online',1,11.2,'A 从上一段运动估算漂移，B 使用固定漂移和实时残差。途中拒绝后只继续观察。'],
+ ['独立求解线程','P1_down_worker','P1_down_sync',2,6.5,'同一冻结求解器和同一 ±Z 技能。A 由工作线程异步返回，B 同步调用。均未经过 ROS。']
+].filter(p=>D[p[1]]&&D[p[2]]);
+let theta=-.67,playing=false,last=0,mode=0;
+for(const id of ['pickA','pickB'])for(const n of names)$(id).append(new Option(n,n));
+function show(i){mode=i;const p=choices[i];$('pickA').value=p[1];$('pickB').value=p[2];$('metric').value=p[3];$('time').value=0;reset();$('time').value=p[4];paint()}
+choices.forEach((p,i)=>{const b=document.createElement('button');b.textContent=p[0];b.onclick=()=>show(i);$('presets').append(b)});
+function data(){return [D[$('pickA').value],D[$('pickB').value]]}
+const labels={old:'旧动作',new:'新目标',cancel:'撤销',maintain:'再修正',first:'第一段'},acts={command:'发起',deny_next:'窗口未过',released:'释放',consume:'执行',cut:'中断',veto:'拦截',retired:'已退役',deny:'拒绝'}
+function reset(){
+ const [a,b]=data();$('time').max=Math.max(a.duration,b.duration);$('scope').textContent=mode<0?'自选模式。曲线在各自的观测结束时停止，未进行时间伸缩。':choices[mode][5];
+ [...$('presets').children].forEach((el,i)=>el.classList.toggle('on',i===mode));
+ $('legend').innerHTML='<span class=teal>━ '+a.name+'</span>　<span class=amber>━ '+b.name+'</span>';
+ $('values').innerHTML=[[ 'A · 末秒最大误差 / mm',fmt(a.peak)],['B · 末秒最大误差 / mm',fmt(b.peak)],a.ms!=null?['A · 撤销后 Z > 8 mm / ms',a.ms]:['A · 任务参考安装次数',a.writes],a.delay!=null?['A · 后继等待 / ms',a.delay]:['A · 绝对参考 RMS / mm',fmt(a.rms)]].map(([k,v])=>'<div><small>'+k+'</small><b>'+v+'</b></div>').join('');
+ $('events').replaceChildren();for(let [t,k,v] of a.events){if(k=='released'&&v!='cancel')continue;let el=document.createElement('button');el.textContent=(t/100).toFixed(2)+' s '+(v=='cancel'?'撤销':acts[k]+(labels[v]||''));el.dataset.t=t/100;el.onclick=()=>{$('time').value=t/100;paint()};$('events').append(el)}
+ const state=e=>e.ok===null?'自然保持':e.ok?'通过':'未通过';
+ $('hint').textContent='相对任务判定　A '+state(a)+'，B '+state(b)+'。末秒上限 0.5 mm，连续任务还要求每个中间窗口通过。绝对误差另计。';paint()
+}
+function ctx(id){let el=$(id),w=el.clientWidth,h=el.clientHeight,s=devicePixelRatio||1;el.width=w*s;el.height=h*s;let c=el.getContext('2d');c.scale(s,s);c.lineJoin='round';c.lineCap='round';return [c,w,h]}
+function line(c,arr,color,width=1){c.beginPath();arr.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.strokeStyle=color;c.lineWidth=width;c.stroke()}
+function dot(c,[x,y],r,col){c.fillStyle=col;c.beginPath();c.arc(x,y,r,0,7);c.fill()}
+function paint(){const [a,b]=data(),t=+$('time').value,M=+$('time').max,m=+$('metric').value,idx=Math.round(t*50),cur=a.track[idx];$('chartTitle').textContent=$('metric').selectedOptions[0].text+' / mm';$('readout').textContent=t.toFixed(2)+' / '+M.toFixed(1)+' s';
+ let [c,w,h]=ctx('chart'),all=a.track.concat(b.track).map(z=>z[m]);if(m<3)all.push(...a.track.map(z=>z[m+5]));if(m===3)all.push(.5);let lo=Math.min(0,...all),hi=Math.max(.2,...all),pad=(hi-lo)*.09;lo-=pad;hi+=pad;let X=v=>43+(w-58)*v/M,Y=v=>h-29-(h-50)*(v-lo)/(hi-lo);
+ c.font='12px Consolas';c.fillStyle='#60727a';c.textAlign='right';for(let i=0;i<6;i++){let v=lo+(hi-lo)*i/5;line(c,[[43,Y(v)],[w-14,Y(v)]],'#dce4e3');c.fillText(v.toFixed(1),36,Y(v)+4)}
+ c.textAlign='center';for(let i=0;i<=5;i++)c.fillText((M*i/5).toFixed(1),X(M*i/5),h-8);
+ let cancel=a.events.find(z=>z[2]==='cancel');if(cancel){let x=X(cancel[0]/100);c.fillStyle='#ad57240c';c.fillRect(x,20,w-14-x,h-49);line(c,[[x,20],[x,h-29]],'#be6a3d');c.fillStyle='#b54d22';c.fillText('撤销',x,15)}
+ if(m<4){c.setLineDash([5,5]);line(c,a.track.map((z,i)=>[X(i/50),Y(m===3?.5:z[m+5])]),'#80939a',1.5);c.setLineDash([])}
+ line(c,[[X(t),20],[X(t),h-29]],'#3e5258');
+ for(let [o,col] of [[b,'#cf6736'],[a,'#007e70']]){line(c,o.track.map((z,i)=>[X(i/50),Y(z[m])]),col,2.6);if(o.track[idx])dot(c,[X(t),Y(o.track[idx][m])],4.3,col)}
+ let sel;for(const j of $('events').children){j.classList.remove('on');if(+j.dataset.t<=t)sel=j}if(sel)sel.classList.add('on');
+ $('now').innerHTML=cur?'X '+fmt(cur[0])+'　Y '+fmt(cur[1])+'　Z '+fmt(cur[2])+' mm<br>任务距离 '+fmt(cur[3])+'　绝对距离 '+fmt(cur[4])+' mm':'A 已结束';body(a,t)
+}
+function body(a,t){let [c,w,h]=ctx('robot');if(t>a.duration)return;let bones=a.bones[Math.min(a.bones.length-1,Math.round(t*10))],s=Math.min(w/1080,h/840),co=Math.cos(theta),si=Math.sin(theta);
+ function proj([x,y,z]){x-=65;return [w/2+s*(co*x-si*y),h*.825-s*(z*.89+(si*x+co*y)*.36)]}
+ let p=bones.map(proj);for(let k=-400;k<500;k+=100){for(let a of [[[k,-400,0],[k,400,0]],[[-400,k,0],[400,k,0]]])line(c,a.map(proj),'#e1e9e9')}
+ for(let i of [2,6,10,14]){line(c,[p[1],p[i],p[i+1],p[i+2],p[i+3]],i===6||i===14?'#294d5c':'#8ba4a9',6);dot(c,p[i+3],4,'#142e37');dot(c,p[i+2],4,'#143644')}
+ line(c,[p[2],p[10],p[14],p[6],p[2]],'#264754',10);line(c,[p[1],...p.slice(18,25),p[27]],'#058470',7);
+ for(let j=18;j<25;j++)dot(c,p[j],4,'#104e48');line(c,[p[25],p[24],p[26]],'#304d59',3);dot(c,p[27],6,'#db622d');c.fillStyle='#ac451f';c.font='bold 12px Consolas';c.fillText('TCP',p[27][0]+8,p[27][1]-6)}
+$('time').oninput=paint;$('metric').onchange=paint;for(const k of ['pickA','pickB'])$(k).onchange=()=>{mode=-1;reset()};
+function drag(id,fn){let x;$(id).onpointerdown=e=>{x=e.clientX;$(id).setPointerCapture(e.pointerId);fn(e.offsetX,0);paint()};$(id).onpointermove=e=>{if($(id).hasPointerCapture(e.pointerId)){fn(e.offsetX,e.clientX-x);x=e.clientX;paint()}}}
+drag('chart',x=>{$('time').value=(x-43)/($('chart').clientWidth-58)*+$('time').max});drag('robot',(_,dx)=>theta+=dx/100);
+function run(n){if(!playing)return;if(n-last>=35){let v=+$('time').value+(n-last)/1000;last=n;$('time').value=v;paint();if(v>=+$('time').max){playing=false;$('play').textContent='▶ 播放';return}}requestAnimationFrame(run)}
+$('play').onclick=()=>{playing=!playing;if(+$('time').value>=+$('time').max)$('time').value=0;$('play').textContent=playing?'暂停':'▶ 播放';last=performance.now();if(playing)requestAnimationFrame(run)};
+$('seq').innerHTML='OCS2 模式 → '+N.early_ms.toFixed(2)+' ms 双路就绪 → <b>'+N.trip_ms.toFixed(2)+' ms 触发保护</b> → HOLD 发布后 '+N.chain.ms.change.toFixed(2)+' ms 切换生效。积压首帧年龄 '+N.age_old_ms.toFixed(2)+' ms，同一时刻按记录可见的最新帧年龄 '+N.age_latest_ms.toFixed(2)+' ms。';
+window.onresize=paint;show(0)
+</script></html>

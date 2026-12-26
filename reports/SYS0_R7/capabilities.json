@@ -1,0 +1,138 @@
+{
+  "admitted_reach": false,
+  "availability": "OFFLINE_ONLY",
+  "cancel_verified": false,
+  "entries": [
+    {
+      "reason": "historical identity, scene and three binaries not established here",
+      "review": "docs/research/EXPERT_REUSE_AUDIT.md",
+      "skill": "legacy_expert",
+      "state": "HISTORY_ONLY"
+    },
+    {
+      "expiry": "no TTL, marker persists and republishes",
+      "first": "one pose at observation time",
+      "second": null,
+      "skill": "standard_pose",
+      "start": "PoseStamped in native coordinates, no TF lookup",
+      "state": "IN_SOURCE_NOT_AUTHORIZED",
+      "stop": "selection, replacement or native mode change, no demonstrated action cancel",
+      "topic": "/go2_x5/ee/goal"
+    },
+    {
+      "angular_authority": false,
+      "denied": 4,
+      "expiry": "past end stops publishing, no proof of motion stop",
+      "first": "measured",
+      "orientation": "world xyzw, measured",
+      "second": "50 ms world interpolation",
+      "selected_id": "unknown",
+      "skill": "trajectory",
+      "start": "last EE at first timer tick, observation epoch",
+      "state": "REJECTED_BEFORE_DISPATCH",
+      "stop": "no admitted active cancel",
+      "topic": "/go2_x5/ee/trajectory_json",
+      "unsent_previews": 4,
+      "sliding_windows_per_preview": 26,
+      "window_evaluations": 104
+    },
+    {
+      "independent_steps": false,
+      "reason": "mandatory trajectory node failed at exit, no R7 dispatch",
+      "skill": "empty_fingers",
+      "state": "HISTORICAL_PHYSICS_ONLY",
+      "header_width": 16,
+      "missing_from_public_header": [
+        "instantaneous velocity",
+        "actuator effort"
+      ],
+      "causal_hand_motion": "9/9 timing or censoring match",
+      "full_live_gates": "unknown"
+    },
+    {
+      "pre_dispatch": true,
+      "skill": "reobserve_once",
+      "state": "OFFLINE_DECISION_ONLY"
+    },
+    {
+      "evidence": "20261222T123801.202736Z_a995d665",
+      "skill": "exit",
+      "state": "BLOCKED"
+    },
+    {
+      "admitted": 0,
+      "configurations": 50,
+      "geoms": 30,
+      "missions": 0,
+      "physical_workstations": 0,
+      "rows": 35824,
+      "skill": "station",
+      "starts": 10,
+      "state": "GEOMETRY_ONLY",
+      "coverage_after_boundary_review": {
+        "1": "9 overlaps, 1 sample-clear",
+        "2": "10 overlaps",
+        "3": "10 sample-clear",
+        "4": "10 sample-clear",
+        "5": "10 sample-clear"
+      },
+      "envelope_per_site_initial": {
+        "1": {
+          "INSUFFICIENT": 1,
+          "OVERLAP": 9,
+          "SAMPLED_CLEAR": 0
+        },
+        "2": {
+          "INSUFFICIENT": 0,
+          "OVERLAP": 10,
+          "SAMPLED_CLEAR": 0
+        },
+        "3": {
+          "INSUFFICIENT": 0,
+          "OVERLAP": 0,
+          "SAMPLED_CLEAR": 10
+        },
+        "4": {
+          "INSUFFICIENT": 0,
+          "OVERLAP": 0,
+          "SAMPLED_CLEAR": 10
+        },
+        "5": {
+          "INSUFFICIENT": 0,
+          "OVERLAP": 0,
+          "SAMPLED_CLEAR": 10
+        }
+      }
+    }
+  ],
+  "limits": {
+    "amplitude_mm": 10,
+    "angular_permit": null,
+    "complete_from_measured_mm": 10,
+    "minimum_progress_mm": 4,
+    "old_reference_change_mm": 10,
+    "peak_mm": 20,
+    "rms_mm": 10,
+    "study_ms": 200,
+    "historical_ms": 150,
+    "follow_ms": 100
+  },
+  "new_starts": 0,
+  "origins": {
+    "WBC": "standing, frozen MPC + RL support",
+    "episode": "one fingers preflight, three internal calls",
+    "exposed_step_gate": false,
+    "fingers": "independent native two-drive mailbox"
+  },
+  "physical_success_rate": "NA",
+  "unused_W2": 2,
+  "launch_status": "NOT_STARTED",
+  "authority": "read-only development evidence, no live or replay dispatch",
+  "developer_evidence": {
+    "P150_episodes": 3,
+    "composite_200ms_scorable": 0,
+    "close_200ms_scorable": 0,
+    "final_reopen_200ms_sampled": 3,
+    "proven_500Hz_windows": 0
+  }
+}

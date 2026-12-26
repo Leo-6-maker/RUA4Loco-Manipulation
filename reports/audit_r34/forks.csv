@@ -1,0 +1,16 @@
+batch,B1,H1,origin,k,tick,remain_s,dy_B_m,H_est_s,first_close,reopened_by_42,B_reheld,B_sup_42,B_pad_42,H_120_sup_all_b,H_120_pad_all_zero
+A,C34_F7_late_time_infeasible_b_s0_B1,C34_F7_late_time_infeasible_b_s0_H1,5750,21435,3137,10.63,0.1311,10.8,24995,False,True,0.0,3.0,True,True
+A,C34_F7_late_time_infeasible_b_s1_B1,C34_F7_late_time_infeasible_b_s1_H1,5775,21455,3136,10.64,0.1314,10.8,24455,False,True,0.0,3.0,True,True
+A,C34_F7_late_time_infeasible_b_s2_B1,C34_F7_late_time_infeasible_b_s2_H1,5720,21410,3138,10.62,0.1318,10.8,24965,False,True,0.0,3.0,True,True
+A,C34_F7_late_time_infeasible_b_s5_B1,C34_F7_late_time_infeasible_b_s5_H1,5800,21485,3137,10.63,0.1318,10.8,25040,False,True,0.0,3.0,True,True
+A,C34_F7_late_time_infeasible_b_s6_B1,C34_F7_late_time_infeasible_b_s6_H1,5765,21520,3151,10.49,0.1369,10.8,25185,False,True,0.0,3.0,True,True
+A,C34_F7_late_time_infeasible_b_s7_B1,C34_F7_late_time_infeasible_b_s7_H1,5695,21370,3135,10.65,0.1325,10.8,25025,False,True,0.0,3.0,True,True
+A,L34_L3_late_time_infeasible_90deg_s0_B1,L34_L3_late_time_infeasible_90deg_s0_H1,5750,22075,3265,9.35,0.151,10.8,24665,False,True,0.0,3.0,True,True
+B,C34_F7_late_time_infeasible_b_s3_B1,C34_F7_late_time_infeasible_b_s3_H1,5785,21515,3146,10.54,0.2056,15.5,25210,False,True,0.0,3.0,True,True
+B,C34_F7_late_time_infeasible_b_s4_B1,C34_F7_late_time_infeasible_b_s4_H1,5705,21435,3146,10.54,0.2054,15.5,25125,False,True,0.0,3.0,True,True
+B,D34_F7_late_time_infeasible_b_s2_B1,D34_F7_late_time_infeasible_b_s2_H1,5720,21545,3165,10.35,0.167,15.5,25015,False,True,0.0,3.0,True,True
+B,D34_F7_late_time_infeasible_b_s3_B1,D34_F7_late_time_infeasible_b_s3_H1,5785,21570,3157,10.43,0.2122,15.5,25275,False,True,0.0,3.0,True,True
+B,L34_L3_late_time_infeasible_90deg_s1_B1,L34_L3_late_time_infeasible_90deg_s1_H1,5775,21980,3241,9.59,0.24,15.5,24825,False,True,0.0,3.0,True,True
+B,L34_L3_late_time_infeasible_90deg_s2_B1,L34_L3_late_time_infeasible_90deg_s2_H1,5720,22110,3278,9.22,0.2827,15.5,25110,False,True,0.0,3.0,True,True
+B,L34_L3_late_time_infeasible_90deg_s3_B1,L34_L3_late_time_infeasible_90deg_s3_H1,5785,22060,3255,9.45,0.2859,15.5,25055,False,True,0.0,3.0,True,True
+B,L34_L3_late_time_infeasible_90deg_s4_B1,L34_L3_late_time_infeasible_90deg_s4_H1,5705,22140,3287,9.13,0.1678,15.5,24785,False,True,0.0,3.0,True,True

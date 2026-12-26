@@ -14,7 +14,7 @@ controller fixed when comparing these mechanisms. Preserve the original safety r
 
 - R31–R33 progressed from handoffs and recovery to simulated two-station mobile pick, carry and place.
 - R34 isolates skill improvements, refusal decisions and perception sensitivity. It includes a held-out 90° layout and paired Direct/XR transport checks.
-- The next open question is whether uncertainty-aware base repositioning can recover deliveries under noisy observations while retaining correct refusals. Check newer research branches before planning a new study.
+- The [independent audit](reports/SYS0_R34_AUDIT.md) separates physical windows, declarations and task labels. [Research history](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/blob/48f2bcd61ce0501f36fcba111f06e30bff68a679/ROADMAP.md) remains pinned to the reviewed snapshot.
 
 ## Historical baseline roadmap
 

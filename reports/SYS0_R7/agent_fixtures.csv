@@ -1,0 +1,7 @@
+kind,case,rereads,fixture_requests,reason,pending,native_publications,sequence_complete,exit_clean,episode_success
+SYNTHETIC_ONLY,normal_A,0,3,OK,0,0,True,True,True
+SYNTHETIC_ONLY,normal_B,0,3,OK,0,0,True,True,True
+SYNTHETIC_ONLY,old_A,0,0,STALE_OBSERVATION,0,0,False,True,False
+SYNTHETIC_ONLY,old_B,1,3,OK,0,0,True,True,True
+SYNTHETIC_ONLY,lost_close,0,2,UNCONFIRMED,1,0,False,True,False
+SYNTHETIC_ONLY,bad_exit,0,3,OK,0,0,True,False,False

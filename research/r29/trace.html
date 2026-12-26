@@ -1,0 +1,77 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>R29 · 同一世界锚下的物理交接</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1420px;padding:22px 3%;color:#13343c;background:#f2f5f4;font:15px/1.65 "Segoe UI","Microsoft Yahei",sans-serif}header,.bar,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{justify-content:space-between;color:#3f6367;font-size:13px;letter-spacing:.08em}a{color:#067669;text-decoration:none}h1{font-size:clamp(23px,3vw,36px);margin:18px 0 4px;line-height:1.3}p{margin:6px 0 16px;color:#4b676d}button,select{border:1px solid #baccca;color:inherit;border-radius:6px;padding:8px 13px;background:white;font:inherit;cursor:pointer}button:hover,button.on{background:#173e48;color:white}label{font-size:14px}.grid{display:grid;grid-template-columns:1fr 1.45fr;gap:14px;margin:14px 0}section{background:white;border:1px solid #dce6e5;border-radius:12px;padding:16px;min-width:0}canvas{width:100%;height:351px;display:block;touch-action:none}#space{cursor:grab}#time{cursor:crosshair}h3{font-size:16px;margin:0}#note{color:#136a62;font-size:14px;margin:10px 0}#read{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}#read div{background:#e3eceb;border-radius:8px;padding:9px 15px;color:#456367;font-size:13px}b{color:#103a42}#read b{font-variant-numeric:tabular-nums;display:block;font-size:23px}input{accent-color:#117e72;flex:1;min-width:100px}summary{cursor:pointer}small{color:#537075}.tag{color:#b55a24;font-weight:bold}#events{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}#events button{font-size:13px;padding:3px 9px}footer{font-size:13px;color:#577077;margin-top:18px}@media(max-width:820px){.grid{grid-template-columns:1fr}#read{grid-template-columns:1fr 1fr}canvas{height:310px}select{max-width:170px}#read b{font-size:19px}}
+</style>
+<header><b>RUA　/　SYSTEM 0　·　R29</b><nav><a href="Report.html">研究报告</a><a href="Ledger.csv">实验账本</a><a href="Reproduce.html">独立复算</a></nav></header>
+<h1>到达目标后，松开控制会怎样？</h1>
+<p>首次 reset 位姿固定在世界系原点。拖动三维图旋转，点击时间线查看同一采样点的误差与方向。</p>
+<div class="bar" id="presets"><button data-k="B1Y">偏航返回</button><button data-k="B1R">仅位置</button><button data-k="B1D">纠正方向</button><button data-k="VCpoint">Agent 后继</button><button data-k="H-B1Y">同状态提前释放</button><button data-k="P0">单次 I14</button><button data-k="A1">原生历史</button></div>
+<div class="bar" style="margin-top:14px"><label>回合　<select id="run"></select></label><b id="label"></b><small id="note"></small></div>
+<div id="read"></div>
+<div class="grid">
+<section><h3>世界 TCP 轨迹　<span style="color:#047e74">● 活动</span>　<span class="tag">● 释放后</span></h3>
+<canvas id="space"></canvas><small>灰球为 10 mm 位置容差。蓝线表示实测工具 X 轴，灰线为初始方向。轴刻度 20 mm。</small></section>
+<section><div class="bar"><h3>距 HOLD 的时间</h3><button id="zoom">放大交接</button><button id="all">全程</button></div><canvas id="time"></canvas>
+<small>虚线为 10 mm 和 5°。第三行显示 403 对几何体的采样最小净距，未覆盖采样间的停止上界。</small></section></div>
+<section><div class="bar"><button id="play">播放</button><input id="slider" aria-label="时间" type="range" min="0" step="1"><button id="home">定位 HOLD</button><b id="status"></b></div><div id="events"></div></section>
+<footer>离线复核 · 常规副本按 20 ms 展示，HOLD 前 120 ms 至后 200 ms 显示原始 2 ms 采样。评分使用全部原始步。时间零点为末次本地 HOLD，A1 使用原生请求墙钟，原生观测间隔不等。早期分叉的主动对照见报告。P / I / N 分别表示静态 I14、I7 和自然保持。仅展示具有完整物理尾段的回合，技术中断见账本。</footer>
+<script>
+const data=__TRACES__, $=k=>document.getElementById(k),teal='#087c70',orange='#ce6531',ink='#153e49',blue='#436ac7',muted='#739196';
+let s,v,idx=0,yaw=.63,pitch=.47,zoom=false,playing=false,last=0;
+const sel=$('run'),slider=$('slider');
+for(const key of Object.keys(data))sel.add(new Option(key,key));
+function nearest(t){let lo=0,hi=v.length-1;while(lo<hi){let m=(lo+hi)>>1;if(v[m][0]<t)lo=m+1;else hi=m}return lo}
+function set(i){idx=Math.min(v.length-1,Math.max(0,i));slider.value=idx;draw()}
+function stop(){playing=false;$('play').innerText='播放'}
+function change(k){stop();sel.value=k;s=data[k];v=s.rows;slider.max=v.length-1;
+$('note').innerText=s.note;$('label').innerText=s.label;
+document.querySelectorAll('[data-k]').forEach(b=>b.classList.toggle('on',b.dataset.k===k));
+$('events').replaceChildren();for(const [t,n] of s.events.sort((a,b)=>a[0]-b[0])){let b=document.createElement('button');b.textContent=n+'  '+t.toFixed(2)+' s';b.onclick=()=>{stop();zoom=false;set(nearest(t))};$('events').append(b)}
+zoom=k.startsWith('H-');set(nearest(0)-1)}
+function context(id){let c=$(id),r=c.getBoundingClientRect(),d=devicePixelRatio||1;c.width=Math.round(r.width*d);c.height=Math.round(r.height*d);let a=c.getContext('2d');a.scale(d,d);a.lineJoin='round';a.lineCap='round';a.font='12px Segoe UI, sans-serif';return [a,r.width,r.height]}
+function line(c,x,y,t,w=1){c.beginPath();c.moveTo(...x);c.lineTo(...y);c.lineWidth=w;c.strokeStyle=t;c.stroke()}
+function point(c,p,r,t){c.beginPath();c.arc(...p,r,0,Math.PI*2);c.fillStyle=t;c.fill()}
+function text(c,p,t,col=ink){c.fillStyle=col;c.fillText(t,...p)}
+function draw(){
+const u=v[idx],on=u[0]>=0;
+$('zoom').classList.toggle('on',zoom);$('all').classList.toggle('on',!zoom);
+$('read').innerHTML=['距释放 / s','位置误差 / mm','方向误差 / °','采样净距 / mm'].map((n,i)=>'<div>'+n+'<b>'+u[[0,4,5,6][i]].toFixed(3)+'</b></div>').join('');
+$('status').innerText=(on?'HOLD　':'末次释放前　')+(u[4]>10?'位置越界':u[5]>5?'位置入带 · 方向越界':'单帧位姿入带');
+let [a,w,h]=context('space'),r=Math.max(50,...v.map(q=>q[4])),sc=.425*Math.min(w,h)/r;
+function project([x,y,z]){let l=x*Math.sin(yaw)+y*Math.cos(yaw);return [w*.5+(x*Math.cos(yaw)-y*Math.sin(yaw))*sc,h*.46+(l*Math.sin(pitch)-z*Math.cos(pitch))*sc]}
+let zero=project([0,0,0]);point(a,zero,sc*10,'#e6edee');
+for(let j=-40;j<=40;j+=10){line(a,project([j,-40,-40]),project([j,40,-40]),'#e0ebec');line(a,project([-40,j,-40]),project([40,j,-40]),'#e0ebec')}
+for(let j=0;j<3;j++){let p=[0,0,0];p[j]=20;line(a,zero,project(p),muted);p[j]=24;text(a,project(p),'XYZ'[j],muted)}
+line(a,zero,project(s.axis.map(t=>t*18)),'#65737e',2.5);
+let p=v.map(q=>project(q.slice(1,4)));
+for(let j=1;j<p.length;j++){a.globalAlpha=j<=idx?.98:.28;line(a,p[j-1],p[j],v[j][0]<0?teal:orange,1.9)}
+a.globalAlpha=1;point(a,zero,3,ink);point(a,p[idx],6,'white');point(a,p[idx],4,on?orange:teal);
+line(a,p[idx],project(u.slice(1,4).map((x,i)=>x+u[7+i]*18)),blue,2.6);
+text(a,[8,20],'Δ xyz   '+u.slice(1,4).map(v=>v.toFixed(2)).join('    ')+'   mm');
+let [c,W,H]=context('time'),[start,end]=zoom?[-.14,.2]:[v[0][0],v.at(-1)[0]],x=t=>37+(W-52)*(t-start)/(end-start);
+c.fillStyle='#fff2e9';c.fillRect(x(0),12,W-15-x(0),H-36);
+for(let j=0;j<3;j++){
+ const key=j+4,top=j*(H-27)/3+21,base=top+(H-27)/3-30,band=[10,5,null][j],max=[Math.max(65,...v.map(q=>q[4])),45,1.07][j],min=j==2?1.04:0;
+ let y=d=>base-(d-min)*(base-top)/(max-min);
+ text(c,[4,top-6],['位置 mm','方向 °','净距 mm'][j]);text(c,[W-67,top-6],u[key].toFixed(3),teal);
+ line(c,[37,base],[W-15,base],'#cbdcdd');
+ text(c,[1,base],String(min),muted);text(c,[2,top+12],max.toFixed(j==2?2:0),muted);
+ if(band){c.setLineDash([4,4]);line(c,[37,y(band)],[W-15,y(band)],'#986641');c.setLineDash([])}
+ let prev=null;for(let q of v){if(q[0]<start||q[0]>end)continue;let next=[x(q[0]),y(q[key])];if(prev)line(c,prev,next,q[0]<0?teal:orange,1.6);prev=next}
+ if(u[0]>=start&&u[0]<=end)point(c,[x(u[0]),y(u[key])],3.5,blue)
+}
+if(u[0]>=start&&u[0]<=end)line(c,[x(u[0]),6],[x(u[0]),H-23],blue);
+for(let j=0;j<=4;j++){let t=start+(end-start)*j/4;text(c,[x(t)-14,H-6],t.toFixed(zoom?3:1),muted)}
+text(c,[x(0)-32,H-23],'HOLD',orange);
+}
+$('time').onpointerdown=e=>{stop();let [a,b]=zoom?[-.14,.2]:[v[0][0],v.at(-1)[0]];set(nearest(a+(b-a)*(e.offsetX-37)/(e.target.clientWidth-52)))};
+let pos;$('space').onpointerdown=e=>{pos=[e.clientX,e.clientY];e.target.setPointerCapture(e.pointerId)};
+$('space').onpointermove=e=>{if(!pos)return;yaw+=(e.clientX-pos[0])*.01;pitch+=(e.clientY-pos[1])*.01;pos=[e.clientX,e.clientY];draw()};
+$('space').onlostpointercapture=()=>pos=null;
+function tick(t){if(!playing)return;if(t-last>28){let next=v[idx][0]+(zoom?.003:.1);last=t;set(nearest(next));if(idx>=v.length-1||zoom&&next>=.2)stop()}if(playing)requestAnimationFrame(tick)}
+$('play').onclick=()=>{if(playing)return stop();if(idx==v.length-1||zoom&&v[idx][0]>=.2)set(zoom?nearest(-.14):0);playing=true;$('play').innerText='暂停';requestAnimationFrame(tick)};
+$('zoom').onclick=()=>{zoom=true;set(nearest(0))};$('home').onclick=()=>set(nearest(0));$('all').onclick=()=>{zoom=false;draw()};
+slider.oninput=()=>{stop();if(zoom&&Math.abs(v[+slider.value][0])>.14)zoom=false;set(+slider.value)};
+document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>change(b.dataset.k));sel.onchange=()=>change(sel.value);window.onresize=draw;change('B1Y');
+</script></html>

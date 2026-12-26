@@ -1,0 +1,13 @@
+{
+ "base":"1ce15039556f0a09c97598eb6097c41040aeb857",
+ "study":"isolated offline continuation with frozen actor, fixed HOLD PD, no ROS",
+ "primary":["P0","N0"],
+ "ids":[0,1002],
+ "hold":"all integer drive positions relative to reset, 5 ms nominal (2/3 ticks), including pre-install and end. Identical archived arms to the last drive before HOLD. No state import. End at 1500 drives, keep original support/height/B veto even after HOLD.",
+ "check":["P2","P3","N2","N3","B1Y","B0Y","B3Y"],
+ "validation":[0,13,14,15,18,20,25,32,40,50,65,80,100,125,150,160,170,180,190,199,200,201,250,300,400,500,600,700,800,900,940,950,960,970,980,990,1000,1001,1002],
+ "training":"R29 P0,N0,T and historical R28 A1. Other archived starts, new sweeps and current N held out.",
+ "criteria":"Every frozen pair >0 after physical and numerical margins; no support loss, no warnings, B original, measured quiet 200ms, last 1s arm drift <=0.05 rad. Domains are sufficient not necessary. No timeout extrapolation. No pooling independent paths as reliability.",
+ "native":"Prove state enclosure through arbitrary interruption, input persistence, cleanup, with original unreduced guards and exclusive route before any I14. If eligible N/I14, I14/N matching same mode timing within 10 ms, 2 mm origin, .02 rad arm. Same 4s natural B, original T0; no fallback success.",
+ "stall":"Non-actuating offline counterfactual only, fixed previous motor values until first original fault or 250 steps. No live simulation injection. Separate timing contract from observed distribution."
+}

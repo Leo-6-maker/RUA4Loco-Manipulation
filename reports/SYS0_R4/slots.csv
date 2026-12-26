@@ -1,0 +1,13 @@
+stage,slot,status,attempted,reason
+F,1,BLOCKED,0,Exploratory 2x failed motion admission. A pairs 1/3.
+F,2,BLOCKED,0,Exploratory 2x failed motion admission. A pairs 1/3.
+F,3,BLOCKED,0,Exploratory 2x failed motion admission. A pairs 1/3.
+C,1,BLOCKED,0,Continuous path beyond 10 mm. F and angular limits missing.
+E,1,BLOCKED,0,No C. Reverse path and B safety excursion unresolved.
+D,1,BLOCKED,0,Pilot closed. Detached test cannot qualify native fingers.
+reach,1,BLOCKED,0,A-F incomplete. No certified angular limits or route budget.
+reach,2,BLOCKED,0,A-F incomplete. No certified angular limits or route budget.
+reach,3,BLOCKED,0,A-F incomplete. No certified angular limits or route budget.
+reach,4,BLOCKED,0,A-F incomplete. No certified angular limits or route budget.
+pick,1,BLOCKED,0,No native feedback confirmations or loaded stop.
+place,1,BLOCKED,0,No supported lift and controlled return.

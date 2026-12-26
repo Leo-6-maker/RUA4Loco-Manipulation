@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>R27 · 同一控制会话的交接实测</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f4ef;color:#142f36;font:15px/1.65 'Segoe UI','Microsoft YaHei',sans-serif;font-variant-numeric:tabular-nums}main{max-width:1210px;margin:auto;padding:18px 30px 55px}nav,.line,.legend{display:flex;align-items:center;gap:13px;flex-wrap:wrap}nav{padding-bottom:14px;border-bottom:1px solid #bbc9c6;font-size:14px}nav strong{margin-right:auto;letter-spacing:2px}a{color:#116c67;text-decoration:none}h1{font-size:clamp(24px,3vw,37px);margin:19px 0 3px;line-height:1.4}p{margin:5px 0 14px}h2{font-size:19px;margin:0 auto 0 0}small,footer,.sub{color:#52686a;font-size:13px}.cards,.grid,.pair{display:grid;gap:14px}.cards{grid-template-columns:repeat(4,minmax(0,1fr));margin:20px 0 14px}.card,section{background:white;border:1px solid #d6dfdc;border-radius:13px;padding:16px 19px;min-width:0}.card b{display:block;font-size:27px;line-height:1.45}.card:first-child{background:#133e41;color:white}.card:first-child small{color:#c0dfd9}.grid{grid-template-columns:minmax(0,2.25fr) minmax(0,1fr)}section{margin-bottom:14px}button,select{max-width:100%;font:inherit;color:#144f50;background:#eef5f2;border:1px solid #c9dad6;border-radius:7px;padding:6px 11px;cursor:pointer}button{background:#14645f;color:white}canvas{display:block;width:100%;height:320px;cursor:crosshair;touch-action:pan-y}#peaks{height:194px}input{min-width:55px;flex:1;accent-color:#11776d}.legend{font-size:13px;margin:10px 0}.legend i{display:inline-block;width:19px;height:3px;vertical-align:middle;margin-right:6px}.blue{background:#157d75}.gold{background:#cd6637}.muted{background:#677487}.tag{color:#126961;background:#ebf6f2;padding:4px 8px;border-radius:5px}.warn{color:#994830;background:#ffefe6;padding:4px 8px;border-radius:5px}table{width:100%;font-size:14px;border-collapse:collapse;text-align:right;white-space:nowrap}td,th{padding:6px 7px;border-bottom:1px solid #e0e6e4}td:first-child,th:first-child{text-align:left}th{font-weight:600;color:#52686a}.scroll{overflow:auto}.status{background:#f0f6f4;border-radius:7px;margin:12px 0;padding:10px;font-size:14px}.pair{grid-template-columns:1fr 1.1fr}.bar{height:7px;border-radius:3px;width:74px;background:#ead9ce;overflow:hidden}.bar div{height:100%;background:#188078}#now{font-family:Consolas,monospace;font-size:14px;min-height:24px}#events{display:flex;gap:6px;flex-wrap:wrap;margin:13px 0}#events button{font-size:13px;color:#164d4e;background:#edf4f2;padding:5px 8px}#events .bad{color:#9b4022;background:#fff0e7}footer{margin-top:15px}.key{font-weight:600;color:#11635f}.hi{background:#fff5ea}#details{min-height:40px}tr:last-child td{border:0}#note{margin-top:11px}summary{cursor:pointer}#wait tbody tr{cursor:pointer}
+@media(max-width:920px){.grid,.pair{grid-template-columns:1fr;gap:0}.cards{grid-template-columns:1fr 1fr}.card b{font-size:23px}main{padding:17px}section{padding:14px}nav strong{width:100%}}
+@media(max-width:520px){.cards{gap:9px}.card{padding:11px}.card b{font-size:20px}canvas{height:245px}.line{gap:7px}h2{width:100%;font-size:17px}nav{gap:9px}main{padding:12px}table{font-size:13px}td,th{padding:6px 5px}}
+</style>
+<main><nav><strong>RUA / SYS0　·　27</strong><a href="Report.html">研究报告</a><a href="Reproduce.html">复算方法</a><a href="Ledger.csv">实验账本 ↗</a></nav>
+<h1>等候、改意图与连续运动</h1>
+<p class="sub">Go2-X5　/　MuJoCo 隔离异步物理副本　/　站立仅控臂　·　原生整机主动配对尚未取得</p>
+<div class="cards"><div class="card">主动与静默分离<b>4 / 4 对</b><small>固定目标，末秒逐步评分</small></div><div class="card">最长完整序列<b>10 段</b><small>4 条往返链，未重设评分起点</small></div><div class="card">等待 5 秒后重算<b>0/3 → 3/3</b><small>单因素对照 · 3 组启动条件</small></div><div class="card">在途撤销后继续移动<b>51.55 mm</b><small>HOLD 生效后最大三维偏移</small></div></div>
+<div class="grid"><section><div class="line"><h2>01　轨迹回放</h2><select id="run" aria-label="实验"></select><select id="axis" aria-label="坐标"><option value="3">TCP · Z</option><option value="1">TCP · X</option><option value="2">TCP · Y</option><option value="6">安装座 · Z</option><option value="4">安装座 · X</option><option value="5">安装座 · Y</option></select></div>
+<div class="legend"><span><i class="blue"></i>实测</span><span id="silent"><i class="gold"></i>静默</span><span id="target"><i class="muted"></i>业务目标</span><span class="sub">相对各自起点 · mm</span></div>
+<canvas id="plot" aria-label="TCP 与安装座轨迹"></canvas>
+<div class="line"><button id="play">播放</button><input type="range" id="time" min="0" value="0" aria-label="时间"><span id="clock"></span></div>
+<div class="status" id="now"></div><div class="line" id="details"></div>
+</section>
+<section><h2>02　对照结果</h2><div id="facts"></div><div id="events"></div><small>点击事件可定位原始记录。时间相对首段许可时刻。浅绿为末秒评分区间，在途取消时该段窗口作废。底图每 20 ms 取样，评分使用全部 2 ms 物理步。</small></section></div>
+<div class="pair"><section><h2>03　等多久还能继续</h2><p class="sub">原标定、固定世界目标、到时重算。点击行查看解释。</p>
+<div class="scroll"><table id="wait"><thead><tr><th>等待 s</th><th>完成</th><th></th><th>漂移 mm</th><th>偏离 A</th></tr></thead><tbody id="wr"></tbody></table></div><div class="status" id="note"></div><small>漂移与偏离 A 均取两个启动中的较大值。5 s 通过时，等待期偏差曾超过 0.5 mm。10 s 修正与绕行另列实验。</small></section>
+<section><div class="line"><h2>04　逐段误差</h2><select id="chain" aria-label="链长"></select></div><p class="sub">原点固定 · 每段末秒三维峰值 mm · 虚线为 0.5 mm</p><canvas id="peaks"></canvas><div id="closure" class="status"></div><small>10 段路径依次到达 +4、+1、0、+3、0、−2、+2、−1、+2、0 mm。末端回到起点和所有段通过分开统计。</small></section></div>
+<section><div class="line"><h2>05　同一任务中，Agent 选择了什么</h2><button id="drift">评分后漂移</button><button id="change">改意图</button><button id="rescue">失准后恢复</button><button id="cancel">在途撤销</button></div>
+<div class="scroll"><table><thead><tr><th>实验 / 行为</th><th>末秒峰值 mm</th><th>工具次数</th><th>工具总耗时 ms</th><th>结果</th></tr></thead><tbody id="agent"></tbody></table></div></section>
+<footer>离线证据浏览器　·　无网络依赖　·　原生安装版的 ROS / MPC / MRT 结果见报告。脚本、XR 托管和模型格式回放分别计数。</footer></main>
+<script>
+const D=DATA_JSON,$=id=>document.getElementById(id),fmt=(v,n=3)=>v==null?'—':v.toFixed(n);
+const titles={P0010a:'100 ms · A',P0010b:'100 ms · B',P0200a:'2 秒 · A',P0200b:'2 秒 · B',K10f:'10 段复验 F',K10c:'10 段 C',Sleep_direct:'决策等待 · 直接',Sleep_xr:'决策等待 · XR',M_shorte:'评分后漂移',D_change:'用户改目标',Late_same:'同几何重授权',D_inflight:'在途撤销',D_release:'完成后释放',R_a:'失准与恢复',C_a1:'5 秒 · 固定增量',C_a2:'5 秒 · 重算',M_viaf:'10 秒 · 经 +4',M_directf:'10 秒 · 直达',P1000a:'10 秒 · 拒绝',P0050b:'500 ms · 失准',D_adaptive:'10 秒 · 重规划',XR_change:'XR 改目标'};
+const names={queued:'排队',origin:'起点',submit:'受理',verify:'评分',revoke:'撤销',revoked:'清队',outside:'越界',release:'释放',blocked:'未决拦截',replayed:'去重',wrong_generation:'旧包拦截'};
+for(let [k,v] of Object.entries(titles))if(D.series[k])$('run').add(new Option(v,k));
+for(let k in D.chains)$('chain').add(new Option(k,k));$('chain').value='K10f';
+let S,Q,A,idx,loop=0,epoch;
+function context(id){let el=$(id),w=el.clientWidth,h=el.clientHeight,r=devicePixelRatio||1;el.width=w*r;el.height=h*r;let c=el.getContext('2d');c.scale(r,r);c.font='12px Segoe UI';return [c,w,h]}
+function line(c,p,color,width=2,dash=[]){c.beginPath();c.strokeStyle=color;c.lineWidth=width;c.setLineDash(dash);p.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.stroke();c.setLineDash([])}
+function chart(){
+ const [c,w,h]=context('plot'),a=+ $('axis').value,i=+$('time').value,L=S.samples.at(-1)[0],x=t=>47+(w-57)*t/L;
+ let vals=[0,...S.samples.map(r=>r[a]),...(Q?Q.samples.map(r=>r[a]):[]),...a<=3?S.targets.map(r=>r[a]):[]];
+ let min=Math.min(...vals),max=Math.max(...vals),pad=Math.max(.02,(max-min)*.15);min-=pad;max+=pad;const y=n=>h-32-(h-45)*(n-min)/(max-min);
+ for(let t of S.targets){c.fillStyle='#edf5f2';c.fillRect(x(t[0]+2.6),10,x(t[0]+3.6)-x(t[0]+2.6),h-42)}
+ for(let j=0;j<=4;j++){let v=min+(max-min)*j/4;line(c,[[44,y(v)],[w-6,y(v)]],'#dfe6e4',1);c.fillStyle='#52686a';c.textAlign='right';c.fillText(fmt(v,max-min<2?2:1),40,y(v)+4)}
+ for(let t=0;t<=L;t+=Math.ceil(L/(w>460?8:4))){c.textAlign='center';c.fillText(t+'s',x(t),h-8)}
+ if(a<=3)S.targets.forEach((v,j)=>line(c,[[x(v[0]),y(v[a])],[x(S.targets[j+1]?.[0]??L),y(v[a])]],'#647480',1.5,[5,4]));
+ for(let q of [Q,S])if(q)line(c,q.samples.map(r=>[x(r[0]),y(r[a])]),q===S?'#107c72':'#cf6734',2.4);
+ let r=S.samples[i];line(c,[[x(r[0]),9],[x(r[0]),h-28]],'#192e3a',1);
+ c.beginPath();c.arc(x(r[0]),y(r[a]),4,0,7);c.fillStyle='#113940';c.fill();
+ $('clock').textContent=fmt(r[0],2)+' / '+fmt(L,2)+' s';$('now').textContent='TCP  '+r.slice(1,4).map(v=>fmt(v)).join(' / ')+' mm'+(Q?'　静默 '+fmt(Q.samples[i][a])+' mm':'');$('target').hidden=a>3
+}
+function select(){
+ reset();let k=$('run').value;S=D.series[k];Q=D.series[k+'S'];A=D.pairs[k];$('time').max=S.samples.length-1;$('time').value=0;$('silent').hidden=!Q;
+ let p=D.profiles[k],m=D.cases[k];$('details').innerHTML='<b>'+k+'</b> <span class="'+(p.ok?'tag':'warn')+'">'+(p.ok?'效果通过':m.outcome)+'</span> <span>末秒峰值 '+p.peaks.map(v=>fmt(v,4)).join(' · ')+' mm</span>';
+ if(D.after[k]){let a=D.after[k];$('details').innerHTML+='<span class="'+(a.maintained?'tag':'warn')+'">回复时误差 '+fmt(a.at_reply,5)+' mm　'+(a.maintained?'仍在范围内':'已漂出范围')+'</span>'}
+ let out=A?[['额外向下 Δs',A.extra_down_mm],['主动末点净 Z',A.active.net_z_mm],['静默向下',A.silent.b_down_mm],['静默对 B 峰值',A.silent.b_peak_mm],['起点差',A.initial_difference_mm]]:[['决策等待 s',m.planner_sleep_s],['工具调用',m.calls],['总工具耗时 ms',m.tools_ms?.reduce((a,b)=>a+b,0)],['撤销传播 ms',m.retirement?.delay_ms],['生效后偏移 mm',m.retirement?.after_mm],['首次静稳 s',m.retirement?.first_quiet_s],['末帧净 Z mm',m.net_mm?.[2]]];
+ $('facts').innerHTML='<p class="sub">'+(A?'主动对静默 · mm':'当前任务 / '+k)+'</p><table>'+out.filter(r=>r[1]!=null).map(([n,v])=>'<tr><td>'+n+'</td><td class="key">'+fmt(v,n=='工具调用'?0:3)+'</td></tr>').join('')+'</table>';
+ $('events').replaceChildren();for(let [e,t,id] of S.events){if(e=='origin'||e=='queued'&&t<0)continue;let b=document.createElement('button');b.textContent=fmt(t*.01,2)+'s '+(names[e]||e);if(!['queued','submit','verify'].includes(e))b.className='bad';b.onclick=()=>{reset();$('time').value=Math.round(t/2);chart()};$('events').append(b)}
+ chart()
+}
+function peaks(){let [c,w,h]=context('peaks'),r=D.chains[$('chain').value],b=(w-30)/r.peak.length,y=v=>h-26-v*(h-48)/.56;c.textAlign='center';r.peak.forEach((v,i)=>{let x=15+b*(i+.5);c.fillStyle=v>.45?'#c86b40':'#338e82';c.fillRect(x-.32*b,y(v),.64*b,y(0)-y(v));c.fillStyle='#29494b';c.fillText(i+1,x,h-7);c.fillText(fmt(v,w<440?2:3),x,y(v)-7)});line(c,[[4,y(.5)],[w-4,y(.5)]],'#9e5937',1,[4,4]);$('closure').textContent='链内最大 '+fmt(Math.max(...r.peak),5)+' mm　·　终点距原点 '+fmt(r.closure,4)+' mm'}
+for(let [t,n,d,g,wall] of D.wait){let tr=$('wr').insertRow();tr.innerHTML='<td>'+t+'</td><td>'+n+'/2</td><td><div class="bar"><div style="width:'+n*50+'%"></div></div></td><td>'+fmt(d)+'</td><td>'+fmt(g)+'</td>';tr.onclick=()=>{[...$('wr').children].forEach(r=>r.className='');tr.className='hi';$('note').textContent=t+' s　墙钟最长 '+fmt(wall,1)+' ms　·　'+(n==0?'两次都在执行端被拒。':n==1?'一条末秒峰值 0.50036 mm，按原门槛失败。':'两次均达到固定目标。')}}
+$('wr').children[2].click();
+for(let k of ['D_normal','XR_normal','D_change','XR_change','Late_same','C_a1','C_a2','R_a','M_directf','M_viaf','D_inflight']){let m=D.cases[k],p=D.profiles[k];$('agent').insertRow().innerHTML='<td>'+(titles[k]||k)+'</td><td>'+p.peaks.map(v=>fmt(v)).join(' / ')+'</td><td>'+m.calls+'</td><td>'+fmt(m.tools_ms.reduce((a,b)=>a+b),2)+'</td><td>'+(m.ok?'通过':m.outcome=='cancelled'?'撤销':'失败')+'</td>'}
+function reset(){cancelAnimationFrame(loop);loop=0;$('play').textContent='播放'}
+function animate(t){let i=Math.round((t-epoch)/20);$('time').value=i;chart();if(i>=+$('time').max)reset();else loop=requestAnimationFrame(animate)}
+$('play').onclick=()=>{if(loop)return reset();if($('time').value==$('time').max)$('time').value=0;epoch=performance.now()-$('time').value*20;$('play').textContent='暂停';loop=requestAnimationFrame(animate)};
+for(let [b,k] of [['drift','M_shorte'],['change','D_change'],['cancel','D_inflight'],['rescue','R_a']])$(b).onclick=()=>{$('run').value=k;$('axis').value=3;select();$('run').scrollIntoView({block:'center'})};
+$('time').oninput=()=>{reset();chart()};$('plot').onpointerdown=e=>{reset();$('time').value=Math.round((e.offsetX-47)/($('plot').clientWidth-57)*$('time').max);chart()};
+$('chain').onchange=peaks;$('axis').onchange=chart;$('run').onchange=select;window.onresize=()=>{chart();peaks()};select();peaks()
+</script></html>

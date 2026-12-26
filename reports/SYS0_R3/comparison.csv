@@ -1,0 +1,3 @@
+snapshot,initial_feasible,selected_cost,static_cost,delta_static,reported_sse,stop,hot
+revision,False,-619.639892578125,,,0.0,UNKNOWN,UNKNOWN
+stable,True,-619.6619873046875,-619.6211615444018,0.04082576028565654,0.0,UNKNOWN,UNKNOWN

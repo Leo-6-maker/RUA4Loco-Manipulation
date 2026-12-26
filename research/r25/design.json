@@ -1,0 +1,11 @@
+{
+ "study":"SYS0-R25",
+ "parent":"ebf81ca1795533c473c2a0b9932586cc06cac02b",
+ "native":"island only, pre-key4 through end, one existing owner, 0 1 3 4 2",
+ "observations":["N1","N2 only after qualified N1"],
+ "stop":"No reactivation or retry of a tripped native generation. Record preflight veto separately.",
+ "unchanged_units":{"B_wall_s":4,"tcp_drift_m":0.03,"imu_span_m":0.03,"height_m":[0.15,0.5],"feedback_ms":100,"policy_ms":250,"watch_blind_ms":50,"hold_ack_s":2,"hold_drift_rad":0.05,"reference_step_m":0.01,"tracking_peak_m":0.02,"tracking_rms_m":0.01},
+ "closure":"Every mailbox frame consumed before its deadline. No intervention or missing ack. One HOLD. No application after mode change. No command to base or hand. Fresh original sources and complete clean exit.",
+ "motion":"Only with qualified hold, live unchanged envelope and continuity from the actual reference, known transfer and stopping clearance, exclusive release and retirement. Evaluate geometry and physical effects separately. A natural hold cannot authorize a write.",
+ "scope":"research only, no real devices, no policy, controller or clock changes"
+}

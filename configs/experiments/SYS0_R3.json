@@ -1,0 +1,8 @@
+{
+  "plan": "fc94e0e64876d9ffc52be6341d9b20ef5c08db33",
+  "parent": "e868eca551131a34296a9703ec4e3c6348a34b70",
+  "variant": "A",
+  "native_orientation_bound": null,
+  "active_cancel_qualified": false,
+  "synthetic": {"speed": 0.006, "acceleration": 0.012, "angle": 0.01, "deadline": 6, "actions": 2}
+}

@@ -1,0 +1,14 @@
+{
+ "base":"4fe6c29e317e501f88e6e2bd1ff91ffae2500213",
+ "plan":"5e5eb2708b1676484f431a2a87b10deb7e194efe",
+ "static": [[0,-32,"NIP"],[2,30,"PIN"],[3,-8,"IPN"]],
+ "repeat":[0,-32,"NP"],
+ "aborts":[15,18,25,35,55,90,160,300,600,900],
+ "preflight": "compare same reset, exact shared history to install; time 70ms, both q2 and q3 and endpoint/window gates. B from entry +1s for 2000 ticks. N shadow same. Also compare equal length intervals beginning at common first command; raw physics tick 2ms. Require same initial sensors and common policy coverage for mechanism. 1e-6m numerical floor plus repeat noise.",
+ "native": "require whole-body conservative positive margin every interruption plus exclusive clock, original guards, same-generation authority. Conditional N/I14 then I14/N. Same startup and native R28 B event to precheck. Match at reset <2mm world, <=.02rad arm, drive offset <=10ms, command age and all prior protection in scope. No score for incomplete or unmatched pairs.",
+ "explore":"R28 closed records and shift 8 phase 1 only for route tuning. No old trial reclassified.",
+ "confirm": [[1,-28,"QRYD"],[3,36,"DYRQ"],[0,-12,"YQDR"]],
+ "pairs":"independent restarts, phase numbers modulo 4 and distinct entry shifts. Alternate method order. Match within 2 mm T0, 3 mm second B terminal tcp relative T0 and .04rad arm; declare unmatched; no resampling. All branches use same study, deadlines, up to 8 calls every 3.8s including common first +10mm. Q waits then, R xyz, Y adds world yaw -0.026 on #2, D direction correction world up to .026rad per segment. Anchor first policy reset in world, no reanchor. Primary 501 samples inclusive within 10mm, pose 5deg, tool local X axis 5deg; actual pads; HOLD +1s. Shadows never command. B static eligibility inherited 800 drives, validate full-rate after. No nonzero base commands.",
+ "agent":"predeclare point, pose, post-release. Same trajectory opportunities for shadow judgments at deadline and after release. Agent proof of physical successor on separate isolated plant. Require a full second and current valid lease, no unknown, no unresolved action. Retire at HOLD or expiry; no conflicting write. Position success is historical after release. No model API.",
+ "stop":"preserve fixed model, original safety, freshness, exclusive owner and stop path. A protective event ends that run. Unknown permits no write. No active native without all evidence. No intentional faults in native or connected plant."
+}

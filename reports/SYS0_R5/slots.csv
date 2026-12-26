@@ -1,0 +1,40 @@
+backend,stage,run,status,why
+A,Q0,,BLOCKED,terminal screen
+A,Q1a,,BLOCKED,terminal screen
+A,Q1b,,BLOCKED,terminal screen
+A,Q1c,,BLOCKED,terminal screen
+A,Q2,,BLOCKED,terminal screen
+A,Q3-hand,,BLOCKED,terminal screen
+A,Q3-cancel,,BLOCKED,terminal screen
+A,L1,,BLOCKED,terminal screen
+A,L2,,BLOCKED,terminal screen
+A,L12a,,BLOCKED,terminal screen
+A,L12b,,BLOCKED,terminal screen
+A,L12c,,BLOCKED,terminal screen
+A,L345,,BLOCKED,terminal screen
+B-v1,Q0,20261222T070344.263398Z_bc033325,FAIL,duration support timing coverage
+B-v1,Q1a,,BLOCKED,support stop
+B-v1,Q1b,,BLOCKED,support stop
+B-v1,Q1c,,BLOCKED,support stop
+B-v1,Q2,,BLOCKED,support stop
+B-v1,Q3-hand,,BLOCKED,support stop
+B-v1,Q3-cancel,,BLOCKED,support stop
+B-v1,L1,,BLOCKED,support stop
+B-v1,L2,,BLOCKED,support stop
+B-v1,L12a,,BLOCKED,support stop
+B-v1,L12b,,BLOCKED,support stop
+B-v1,L12c,,BLOCKED,support stop
+B-v1,L345,,BLOCKED,support stop
+B-v2,Q0,20261222T070532.862840Z_98fedf7c,PASS,
+B-v2,Q1a,20261222T070718.272939Z_820eb7e7,PASS,
+B-v2,Q1b,20261222T070740.935898Z_ef3c9e06,FAIL,timing
+B-v2,Q1c,20261222T070836.570893Z_b47b159f,PASS,
+B-v2,Q2,,BLOCKED,Q1b timing
+B-v2,Q3-hand,,BLOCKED,Q1b timing
+B-v2,Q3-cancel,,BLOCKED,Q1b timing
+B-v2,L1,,BLOCKED,Q1b timing
+B-v2,L2,,BLOCKED,Q1b timing
+B-v2,L12a,,BLOCKED,Q1b timing
+B-v2,L12b,,BLOCKED,Q1b timing
+B-v2,L12c,,BLOCKED,Q1b timing
+B-v2,L345,,BLOCKED,Q1b timing

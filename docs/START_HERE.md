@@ -1,6 +1,6 @@
 # 开发入口
 
-接手续研请先读 [跨账号交接指南](../HANDOFF.md)，按研究快照复算公开账本。以下步骤适用于默认分支的 CPU 基线。
+接手续研请先读 [跨账号交接指南](../HANDOFF.md)，在 main 运行 `python3 -I -B scripts/check_r34_ledgers.py`，再查看[独立审计](../reports/SYS0_R34_AUDIT.md)与[工作树分工](../NEXT.md)。以下步骤适用于默认分支的 CPU 基线。
 
 先读 [当前状态](CURRENT_STATUS.md) 和 [路线图](../ROADMAP.md)。默认在 WSL2 的 Linux 文件系统中开发。
 已经克隆时直接进入项目目录。首次使用可按 [README](../README.md) 克隆。
