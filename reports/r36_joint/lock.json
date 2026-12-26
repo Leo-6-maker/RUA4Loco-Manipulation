@@ -1,0 +1,492 @@
+{
+  "allocation_sha256": "3c9645d101abcf4723275553931923121a49c2ebae4189edd638267dd582218e",
+  "approval_path": "reports/audit_r36/J1_APPROVAL.json",
+  "count": 160,
+  "deadline": 4200,
+  "environment_sha256": "97c438312914e9091c19c0d0def95589499abe2c4853796e658f48bb64855958",
+  "grant_included": false,
+  "identities": {
+    "00": {
+      "policy": {
+        "adapter_sha256": "bf2dabdba00d4d1e47d925cf74129568ac955c33d461fbe46149a51b5a913265",
+        "base": "H1",
+        "common_sha256": "7c596c54fde214dd531349b2cfa06715e1966eaf42e2a21ef2e633e56b0a88ca",
+        "common_v2": "c19faa968040f07b36f4b38501e0fc625bde802dbd34c48633f9ba536d95a3a2",
+        "contract": "R36/common-v2",
+        "fixture": false,
+        "initial_goal_xy": [
+          0.425,
+          1.18
+        ],
+        "initial_sha256": "5cc734df2dad373dc56b8954f1362b92199aa09d939fbaa6cc3253942e982f37",
+        "kind": "H1",
+        "limits": [
+          18,
+          8,
+          6
+        ],
+        "max_recoveries": 3,
+        "policy_sha256": "79240c9e577fc33687b3334f12a983740edb2716b88a8fe653df0ceab436f854",
+        "projection": "1eacb7e0e28853f9ed7ca857856ee21443bd4665682ce2922ab7ea019243d875",
+        "request_sha256": "66a5bbf03249f1cde020ea8ed095c9cca1c0f398b543198559e486009fbf9083",
+        "selector": null,
+        "skill": "G1",
+        "task_id": "333319c3a3a05dfef0eb62a9",
+        "view": "f78cf87b1475e663592cdcb22cd4e8ef1b64d552a1f60ff6c5857c3e55b5231a"
+      },
+      "scheduler": "R0"
+    },
+    "01": {
+      "policy": {
+        "adapter_sha256": "bf2dabdba00d4d1e47d925cf74129568ac955c33d461fbe46149a51b5a913265",
+        "base": "H1",
+        "common_sha256": "7c596c54fde214dd531349b2cfa06715e1966eaf42e2a21ef2e633e56b0a88ca",
+        "common_v2": "c19faa968040f07b36f4b38501e0fc625bde802dbd34c48633f9ba536d95a3a2",
+        "contract": "R36/common-v2",
+        "fixture": false,
+        "initial_goal_xy": [
+          0.425,
+          1.18
+        ],
+        "initial_sha256": "5cc734df2dad373dc56b8954f1362b92199aa09d939fbaa6cc3253942e982f37",
+        "kind": "H1",
+        "limits": [
+          18,
+          8,
+          6
+        ],
+        "max_recoveries": 3,
+        "policy_sha256": "79240c9e577fc33687b3334f12a983740edb2716b88a8fe653df0ceab436f854",
+        "projection": "1eacb7e0e28853f9ed7ca857856ee21443bd4665682ce2922ab7ea019243d875",
+        "request_sha256": "601273a7de170cc69641559874198156ddc296d97dd9af636646fa7936b3afc2",
+        "selector": null,
+        "skill": "G1",
+        "task_id": "d1b77dae9b1e20ed52139b30",
+        "view": "f78cf87b1475e663592cdcb22cd4e8ef1b64d552a1f60ff6c5857c3e55b5231a"
+      },
+      "scheduler": "R1"
+    },
+    "10": {
+      "policy": {
+        "adapter_sha256": "bf2dabdba00d4d1e47d925cf74129568ac955c33d461fbe46149a51b5a913265",
+        "base": "H1",
+        "common_sha256": "7c596c54fde214dd531349b2cfa06715e1966eaf42e2a21ef2e633e56b0a88ca",
+        "common_v2": "c19faa968040f07b36f4b38501e0fc625bde802dbd34c48633f9ba536d95a3a2",
+        "contract": "R36/common-v2",
+        "fixture": false,
+        "initial_goal_xy": [
+          0.425,
+          1.18
+        ],
+        "initial_sha256": "5cc734df2dad373dc56b8954f1362b92199aa09d939fbaa6cc3253942e982f37",
+        "joint_selector_sha256": "ad5d953938a5489bd654554112753dab061862d68b3f9a56bd2a01f6e029ccd6",
+        "kind": "H2",
+        "limits": [
+          18,
+          8,
+          6
+        ],
+        "max_recoveries": 3,
+        "policy_sha256": "79240c9e577fc33687b3334f12a983740edb2716b88a8fe653df0ceab436f854",
+        "projection": "1eacb7e0e28853f9ed7ca857856ee21443bd4665682ce2922ab7ea019243d875",
+        "request_sha256": "41056d50fcc7d2fb15188c41003d552acee87a3e33e318ed2df7a81f89baba9b",
+        "selector": {
+          "max_wait": 18,
+          "name": "select",
+          "sha256": "2e58491096795ead520936aed01c62a668ed46299c874067f41d98b194bd85bd"
+        },
+        "skill": "G1",
+        "task_id": "dcc5d520e18616f99569e797",
+        "view": "f78cf87b1475e663592cdcb22cd4e8ef1b64d552a1f60ff6c5857c3e55b5231a"
+      },
+      "scheduler": "R0"
+    },
+    "11": {
+      "policy": {
+        "adapter_sha256": "bf2dabdba00d4d1e47d925cf74129568ac955c33d461fbe46149a51b5a913265",
+        "base": "H1",
+        "common_sha256": "7c596c54fde214dd531349b2cfa06715e1966eaf42e2a21ef2e633e56b0a88ca",
+        "common_v2": "c19faa968040f07b36f4b38501e0fc625bde802dbd34c48633f9ba536d95a3a2",
+        "contract": "R36/common-v2",
+        "fixture": false,
+        "initial_goal_xy": [
+          0.425,
+          1.18
+        ],
+        "initial_sha256": "5cc734df2dad373dc56b8954f1362b92199aa09d939fbaa6cc3253942e982f37",
+        "joint_selector_sha256": "ad5d953938a5489bd654554112753dab061862d68b3f9a56bd2a01f6e029ccd6",
+        "kind": "H2",
+        "limits": [
+          18,
+          8,
+          6
+        ],
+        "max_recoveries": 3,
+        "policy_sha256": "79240c9e577fc33687b3334f12a983740edb2716b88a8fe653df0ceab436f854",
+        "projection": "1eacb7e0e28853f9ed7ca857856ee21443bd4665682ce2922ab7ea019243d875",
+        "request_sha256": "5d8ef38752fb3dece3a79122d73355baa059be6d8639c2a49314cd300181b082",
+        "selector": {
+          "max_wait": 18,
+          "name": "select",
+          "sha256": "2e58491096795ead520936aed01c62a668ed46299c874067f41d98b194bd85bd"
+        },
+        "skill": "G1",
+        "task_id": "1b7510ed2fb9144c2f106b23",
+        "view": "f78cf87b1475e663592cdcb22cd4e8ef1b64d552a1f60ff6c5857c3e55b5231a"
+      },
+      "scheduler": "R1"
+    },
+    "S": {
+      "policy": {
+        "adapter_sha256": "bf2dabdba00d4d1e47d925cf74129568ac955c33d461fbe46149a51b5a913265",
+        "base": "B1",
+        "common_sha256": "7c596c54fde214dd531349b2cfa06715e1966eaf42e2a21ef2e633e56b0a88ca",
+        "common_v2": "c19faa968040f07b36f4b38501e0fc625bde802dbd34c48633f9ba536d95a3a2",
+        "contract": "R36/common-v2",
+        "fixture": false,
+        "initial_goal_xy": [
+          0.425,
+          1.18
+        ],
+        "initial_sha256": "dcc3a04961e769a781a08c01cf9a4f6697798b06d240a3b286d64f39ab9101fb",
+        "kind": "B1",
+        "limits": [
+          18,
+          8,
+          6
+        ],
+        "max_recoveries": 3,
+        "policy_sha256": "79240c9e577fc33687b3334f12a983740edb2716b88a8fe653df0ceab436f854",
+        "projection": "1eacb7e0e28853f9ed7ca857856ee21443bd4665682ce2922ab7ea019243d875",
+        "request_sha256": "5e51a0d9930509000448c3de9667de5f6f14642600b2bacbf8a7b825902852b0",
+        "selector": null,
+        "skill": "G1",
+        "task_id": "f22d1689eb87f9eb5c0a6326",
+        "view": "f78cf87b1475e663592cdcb22cd4e8ef1b64d552a1f60ff6c5857c3e55b5231a"
+      },
+      "scheduler": "R0"
+    }
+  },
+  "modules": {
+    "research/r36_joint/fx.py": "d310cee351c265681f10029f0bf8f80d668eea8ab68c374384f66a931ee35f0a",
+    "research/r36_joint/island.py": "4db5c2ec7dd54b6bc856dc11b07a4beda94f53e4a4a6e84f337b7116ad10778e",
+    "research/r36_joint/launch.py": "38db432e95215e05b28ede7da1cc8083d22192c13aa14fc1b5c3696358fb2704",
+    "research/r36_joint/lock.py": "127280ef21a516075a1a1e57b917097a7fbdc6a8521d0dd471b5de8eb7d27e41",
+    "research/r36_joint/recount.py": "476a4f26fa5797be14772a74d4a7367256903e84c3487839d7eba722f77e9f53",
+    "research/r36_joint/sdk.py": "ea67e924cd311d3796e5a62419416e7c4d51bed31813b6423311f59d35d7ab82",
+    "research/r36_joint/stress.py": "987464a53ad8d80ceb5f30c374792ce7eb022dd951660601e5d22a488c85c808",
+    "research/r36_joint/tapes.py": "db951d8e08287fd57ab05e4d1964349a111b6ee69cbf774914624148885081f2"
+  },
+  "origin": "(2300+shift)*5//2",
+  "policy": {
+    "commit": "a614740bacc8ec641f329bbf538db3e7d5f4ccd5",
+    "config": {
+      "contract_version": 2,
+      "d2": {
+        "h1_max_sub_iters": 8,
+        "h1_release_ee_z_err_max_mm": 6.5,
+        "h1_release_xy_err_max_mm": 9.0,
+        "max_stale_wait_ticks": 8,
+        "max_total_wait_ticks": 18,
+        "move_arm_multi_drop_wait_min_repeat_age": 2,
+        "place_z_m": 0.53,
+        "stable_distinct_consecutive_sources": 6,
+        "stable_obj_speed_max_ms": 0.025,
+        "stall_cmd_min_downward_dz_m": -0.002,
+        "stall_dz_progress_max_m": 0.002,
+        "stall_ee_z_max_m": 0.548,
+        "stall_min_sub_iters": 2,
+        "stall_xy_err_max_mm": 9.0
+      },
+      "d3": {
+        "arm_border_dx_m": [
+          0.36,
+          0.46
+        ],
+        "arm_border_dy_m": 0.165,
+        "base_dock_offset_m": 0.415,
+        "claim_budget_role": "diagnostic_only",
+        "common_max_recoveries": 3,
+        "extra_age_reach_shrink_cap_m": 0.02,
+        "extra_age_reach_shrink_m_per_tick": 0.004,
+        "extra_age_time_margin_cap_s": 0.6,
+        "extra_age_time_margin_s_per_tick": 0.1,
+        "heading_max_rad": 0.35,
+        "lstation_dock_x_bounds_m": [
+          -0.65,
+          0.35
+        ],
+        "lstation_dock_y_bounds_m": [
+          -0.25,
+          0.265
+        ],
+        "parallel_dock_x_bounds_m": [
+          -0.25,
+          0.015
+        ],
+        "parallel_dock_y_bounds_m": [
+          0.25,
+          1.35
+        ],
+        "t_arm_phys_s": 10.2,
+        "t_base_1wp_phys_s": 11.2,
+        "t_base_3wp_phys_s": 15.0,
+        "t_base_second_walk_add_s": 2.5,
+        "t_retract_verify_diag_s": 2.15,
+        "table_b_contact_z_max_m": 0.545,
+        "table_b_lstation_bounds_m": [
+          -0.46,
+          0.16,
+          0.62,
+          1.02
+        ],
+        "table_b_parallel_bounds_m": [
+          0.37,
+          0.77,
+          0.66,
+          1.28
+        ],
+        "table_b_z_bounds_m": [
+          0.49,
+          0.56
+        ]
+      },
+      "external_runtime_dependencies": [],
+      "nominal_vision_lag_ticks": 3,
+      "schema_version": "r36a_g1_params_v2",
+      "selector_dependencies": {
+        "research/r36a/g1/contract_v2.py": "9b5f214cec0d910fbe9f9c1ce7edd496fd490cf9e27fb657e65b439d540e97b5",
+        "research/r36a/g1/selector_h2_v2.py": "2e58491096795ead520936aed01c62a668ed46299c874067f41d98b194bd85bd"
+      },
+      "v2_field_table": [
+        {
+          "clock": "task_tick",
+          "field": "phase",
+          "missing": "required",
+          "notes": "Current frozen controller phase (DESCEND_PLACE or VERIFY_TERMINAL for H2 overrides).",
+          "type": "str",
+          "unit": "enum"
+        },
+        {
+          "clock": "mixed_explicit_cols",
+          "field": "row",
+          "missing": "required_len_52",
+          "notes": "Sanitized 52d observable feed; row[3]=0.0 (no wall mono_ns), row[46]=0.0 (no rel_event_flags).",
+          "type": "tuple[float, ...]",
+          "unit": "52-float observable feed"
+        },
+        {
+          "clock": "effective_intent",
+          "field": "goal_xy",
+          "missing": "required",
+          "notes": "Currently effective Station B slot (x in (0.39,0.75), y in (0.68,1.26)); future switches withheld.",
+          "type": "tuple[float, float]",
+          "unit": "m"
+        },
+        {
+          "clock": "effective_intent",
+          "field": "goal_version",
+          "missing": "required_in_{1,2}",
+          "notes": "Monotonic effective goal version; change isolates D2 history, wait window, and descent origin.",
+          "type": "int",
+          "unit": "ordinal"
+        },
+        {
+          "clock": "vision_source_s",
+          "field": "vision_source_tick",
+          "missing": "None_if_unavailable",
+          "notes": "True source feedback tick s (0 <= s <= t); total source age is t - s (nominal 3).",
+          "type": "int | None",
+          "unit": "100 Hz feedback tick"
+        },
+        {
+          "clock": "vision_publish_u",
+          "field": "vision_last_update_tick",
+          "missing": "None_if_unavailable",
+          "notes": "Most recent feedback tick u where a new usable source frame was published; repeat age is t - u (nominal 0).",
+          "type": "int | None",
+          "unit": "100 Hz feedback tick"
+        },
+        {
+          "clock": "command_ledger",
+          "field": "previous",
+          "missing": "None_before_first_cmd",
+          "notes": "Public disposition of prior command owned by common executor; selector never mutates transactions.",
+          "type": "tuple[int, int, int, str] | None",
+          "unit": "(cid, op, epoch, disposition)"
+        },
+        {
+          "clock": "proprio_feedback",
+          "field": "last_observed_active",
+          "missing": "None_if_idle",
+          "notes": "Observable active command proxy from feed[6]; explicitly marked proxy, never privileged first-drive truth.",
+          "type": "tuple[int, int, int] | None",
+          "unit": "(active_cmd_id, epoch, first_seen_tick)"
+        },
+        {
+          "clock": "task_tick",
+          "field": "remaining_ticks",
+          "missing": "required_4200_minus_t",
+          "notes": "max(0, 4200 - t); remaining_budget_s = remaining_ticks * 0.01.",
+          "type": "int",
+          "unit": "100 Hz ticks"
+        },
+        {
+          "clock": "controller_state",
+          "field": "sub_iters",
+          "missing": "required_nonneg",
+          "notes": "Frozen controller sub_iters in current phase (0..8 in DESCEND_PLACE).",
+          "type": "int",
+          "unit": "count"
+        },
+        {
+          "clock": "controller_state",
+          "field": "attempts",
+          "missing": "required_0_to_3",
+          "notes": "Frozen controller recovery_attempts under unified cap 3.",
+          "type": "int",
+          "unit": "count"
+        },
+        {
+          "clock": "d2_wait_window",
+          "field": "wait_count",
+          "missing": "required_nonneg",
+          "notes": "Committed active H2 WAIT ticks in current placement round (bounded by 18).",
+          "type": "int",
+          "unit": "count"
+        },
+        {
+          "clock": "d2_wait_window",
+          "field": "stale_wait_count",
+          "missing": "required_nonneg",
+          "notes": "Committed active H2 stale-vision WAIT ticks (cap 8, counted inside same 18-tick window).",
+          "type": "int",
+          "unit": "count"
+        },
+        {
+          "clock": "d2_wait_window",
+          "field": "first_wait_tick",
+          "missing": "None_before_first_wait",
+          "notes": "Tick of first committed active WAIT in this placement round; never reset by drops/skips/withdrawals.",
+          "type": "int | None",
+          "unit": "100 Hz feedback tick"
+        },
+        {
+          "clock": "d2_wait_window",
+          "field": "wait_elapsed_ticks",
+          "missing": "0_if_no_wait",
+          "notes": "tick - first_wait_tick when first_wait_tick is set; hard cutoff at >= 18 even across skipped ticks or busy spans.",
+          "type": "int",
+          "unit": "100 Hz ticks"
+        },
+        {
+          "clock": "supervisor_gate",
+          "field": "available",
+          "missing": "required_subset_of_ALLOWED_ACTIONS",
+          "notes": "Admissible actions supplied by common supervisor; H1 is always admissible.",
+          "type": "tuple[str, ...]",
+          "unit": "allowed action names"
+        },
+        {
+          "clock": "selected_feedback_ticks",
+          "field": "d2_history",
+          "missing": "empty_outside_D2",
+          "notes": "Causal selected D2 frames in current placement round/goal_version/epoch with source tick, EE z, obj pos/vel, support, pad contacts.",
+          "type": "tuple[D2SampleV2, ...]",
+          "unit": "causal D2 sample sequence"
+        },
+        {
+          "clock": "command_ledger",
+          "field": "last_applied_descent",
+          "missing": "None_if_no_applied_descent",
+          "notes": "Origin EE z and status of last actually accepted/applied DESCEND_PLACE command; rejected/withdrawn/unknown never count as progress.",
+          "type": "AppliedDescentRecordV2 | None",
+          "unit": "record"
+        },
+        {
+          "clock": "controller_state",
+          "field": "last_cmd_tick",
+          "missing": "-100_or_-1_if_none",
+          "notes": "Frozen controller last_cmd_tick.",
+          "type": "int",
+          "unit": "100 Hz feedback tick"
+        },
+        {
+          "clock": "controller_state",
+          "field": "phase_enter_tick",
+          "missing": "required_nonneg",
+          "notes": "Frozen controller phase_enter_tick.",
+          "type": "int",
+          "unit": "100 Hz feedback tick"
+        },
+        {
+          "clock": "supervisor_probe",
+          "field": "h1_default_action",
+          "missing": "optional_inferred_if_None",
+          "notes": "What frozen H1 chose on this opportunity (RELEASE/POLISH/ARM/BASE/HOLD); purely observable from frozen H1 on same row.",
+          "type": "str | None",
+          "unit": "enum"
+        },
+        {
+          "clock": "effective_intent",
+          "field": "station_b_yaw_rad",
+          "missing": "default_0.0",
+          "notes": "Public Station B heading (0.0 for parallel two-station).",
+          "type": "float",
+          "unit": "rad"
+        }
+      ]
+    },
+    "contract": "R36/common-v2",
+    "files": {
+      "research/r36a/g1/contract_v2.py": "9b5f214cec0d910fbe9f9c1ce7edd496fd490cf9e27fb657e65b439d540e97b5",
+      "research/r36a/g1/selector_h2_v2.py": "2e58491096795ead520936aed01c62a668ed46299c874067f41d98b194bd85bd"
+    },
+    "fixture_commit": "a614740bacc8ec641f329bbf538db3e7d5f4ccd5",
+    "manifest_sha256": "857fdeaa9f929bcf13983c3cd230819a2a1178f49747b3fb83bd9b0cad4b5266",
+    "module": "research.r36a.g1.selector_h2_v2"
+  },
+  "primary_steps": [
+    20900,
+    21000
+  ],
+  "schema": "rua.r36.j1.lock.v1",
+  "selector_sha256": "ad5d953938a5489bd654554112753dab061862d68b3f9a56bd2a01f6e029ccd6",
+  "source_map_sha256": "35e31efac8c53ba626f01133b00249f3f5c6e8a57661ec1e46f5c190ff84bfa6",
+  "sources": {
+    "A": "a614740bacc8ec641f329bbf538db3e7d5f4ccd5",
+    "B": "d98116924d6a40409aaf771e6c9e65cf9da667de",
+    "checked": 15,
+    "ci": [
+      51961161281,
+      51960201049
+    ],
+    "imports": {
+      "reports/r36a/g1/expected.json": {
+        "git_blob": "aad8073da31ef2596e0ca62de3141c57e2994957",
+        "sha256": "09d74c635f2456c86415b62f48bd5a320fbbb3dae9169117aa58f7f1ffa3abf4"
+      },
+      "reports/r36a/g1/inputs.json": {
+        "git_blob": "e3b52b6f2c20ca56bde481b3df59ceed5d6be422",
+        "sha256": "933f2041b64e1be08a934550410d8c6ffa7b70d4cc00b79195a318dc7a7f3571"
+      },
+      "reports/r36a/g1/params_v2.json": {
+        "git_blob": "080dd1b2b1b6f917c51438dddd0eb60bb7df19a4",
+        "sha256": "f37b13fd8312856ab62cb26bd168983b5473124f1147cb534d8a9c7e3735fa9b"
+      },
+      "research/r36a/g1/contract_v2.py": {
+        "git_blob": "cc09770c82039a66534da7233f29966650a934b4",
+        "sha256": "9b5f214cec0d910fbe9f9c1ce7edd496fd490cf9e27fb657e65b439d540e97b5"
+      },
+      "research/r36a/g1/selector_h2_v2.py": {
+        "git_blob": "f528ea83b6c04899f003f7d94cba4a5be0848830",
+        "sha256": "2e58491096795ead520936aed01c62a668ed46299c874067f41d98b194bd85bd"
+      }
+    },
+    "inputs_initial": "7ec92c197b47bd41699c828b6f3c361c1512c243",
+    "manifest_sha256": "857fdeaa9f929bcf13983c3cd230819a2a1178f49747b3fb83bd9b0cad4b5266",
+    "review": "041a27f22999d2f000b165526c8cb35815063980"
+  },
+  "tick_hz": 100,
+  "transport": "xr"
+}

@@ -1,0 +1,34 @@
+{
+  "A": "a614740bacc8ec641f329bbf538db3e7d5f4ccd5",
+  "B": "d98116924d6a40409aaf771e6c9e65cf9da667de",
+  "checked": 15,
+  "ci": [
+    51961161281,
+    51960201049
+  ],
+  "imports": {
+    "reports/r36a/g1/expected.json": {
+      "git_blob": "aad8073da31ef2596e0ca62de3141c57e2994957",
+      "sha256": "09d74c635f2456c86415b62f48bd5a320fbbb3dae9169117aa58f7f1ffa3abf4"
+    },
+    "reports/r36a/g1/inputs.json": {
+      "git_blob": "e3b52b6f2c20ca56bde481b3df59ceed5d6be422",
+      "sha256": "933f2041b64e1be08a934550410d8c6ffa7b70d4cc00b79195a318dc7a7f3571"
+    },
+    "reports/r36a/g1/params_v2.json": {
+      "git_blob": "080dd1b2b1b6f917c51438dddd0eb60bb7df19a4",
+      "sha256": "f37b13fd8312856ab62cb26bd168983b5473124f1147cb534d8a9c7e3735fa9b"
+    },
+    "research/r36a/g1/contract_v2.py": {
+      "git_blob": "cc09770c82039a66534da7233f29966650a934b4",
+      "sha256": "9b5f214cec0d910fbe9f9c1ce7edd496fd490cf9e27fb657e65b439d540e97b5"
+    },
+    "research/r36a/g1/selector_h2_v2.py": {
+      "git_blob": "f528ea83b6c04899f003f7d94cba4a5be0848830",
+      "sha256": "2e58491096795ead520936aed01c62a668ed46299c874067f41d98b194bd85bd"
+    }
+  },
+  "inputs_initial": "7ec92c197b47bd41699c828b6f3c361c1512c243",
+  "manifest_sha256": "857fdeaa9f929bcf13983c3cd230819a2a1178f49747b3fb83bd9b0cad4b5266",
+  "review": "041a27f22999d2f000b165526c8cb35815063980"
+}
