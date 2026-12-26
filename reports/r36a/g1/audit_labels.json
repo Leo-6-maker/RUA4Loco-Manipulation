@@ -1,6 +1,6 @@
 {
   "schema_version": "r36a_g1_audit_labels_v2",
-  "inputs_sha256": "32699ec03a0f23bf96ab06ada08ce0e471ee8dea6717671ccc80f087bc5b1d33",
+  "inputs_sha256": "933f2041b64e1be08a934550410d8c6ffa7b70d4cc00b79195a318dc7a7f3571",
   "v1_fixture_reference_sha256": "458749b8f15ed82bc5d15760520aaf2d976b2217263ebcea54b76d35b062fc9d",
   "v1_role": "negative_controls_only",
   "cases": {
@@ -17,7 +17,7 @@
     "FX03": {
       "original_v1_id": "FX03_d2_dropped_obs_bounded_wait",
       "mechanism": "Dropped/repeated vision frame at tick 2300 (src=2294, upd=2297 -> total_age=6, repeat_age=3) while proprioception stays live (sim_t==obs_t); fresh usable frame arrives at tick 2301.",
-      "semantic_distinction": "B1/H1/H2_D3_only enter RELEASE at tick 2300 (NOOP) and emit GRIP(0.044) 1004 at tick 2301; H2_D2_only/H2_full WAIT at tick 2300 (stale_wait=1), inherit H1 RELEASE at tick 2301 on fresh source, and emit GRIP(0.044) 1004 at tick 2302."
+      "semantic_distinction": "B1/H1/H2_D3_only enter RELEASE at tick 2300 (NOOP) and emit GRIP(0.044) 1004 at tick 2301; H2_D2_only/H2_full WAIT on dropped tick 2300 (stale_wait=1) then rebuild 6 consecutive distinct fresh B-support sources across ticks 2301..2306 (strict anti-padding), inherit H1 RELEASE at tick 2306, and emit GRIP(0.044) 1004 at tick 2307."
     },
     "FX04": {
       "original_v1_id": "FX04_d3_borderline_obs_age_fallback_to_base",
@@ -29,5 +29,9 @@
       "mechanism": "Out-of-domain dy=+0.220 m at t_rem=12.00 s under nominal vision (src=2997, upd=3000 -> 3+0).",
       "semantic_distinction": "B1 enters WALK_EXEC at 3000 (NOOP) -> WALK 1013 at 3001; H1/H2_D2_only/H2_D3_only/H2_full all emit OP_RELEASE (control handover HOLD, NOT gripper open) 1013 at tick 3000."
     }
+  },
+  "clock_provenance": {
+    "shift": 0,
+    "origin_step": 5750
   }
 }

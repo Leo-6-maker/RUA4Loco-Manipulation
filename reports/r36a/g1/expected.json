@@ -1,0 +1,3389 @@
+{
+  "schema_version": "r36a_g1_expected_v2",
+  "contract_version": 2,
+  "inputs_sha256": "933f2041b64e1be08a934550410d8c6ffa7b70d4cc00b79195a318dc7a7f3571",
+  "frozen_policies34_sha256": "79240c9e577fc33687b3334f12a983740edb2716b88a8fe653df0ceab436f854",
+  "frozen_common34_sha256": "7c596c54fde214dd531349b2cfa06715e1966eaf42e2a21ef2e633e56b0a88ca",
+  "selector_h2_v2_sha256": "2e58491096795ead520936aed01c62a668ed46299c874067f41d98b194bd85bd",
+  "b1_h1_10_controls_summary": [
+    {
+      "fixture_id": "FX01",
+      "policy": "B1",
+      "tick0": 2628,
+      "tick0_primitive": "MOVE_ARM",
+      "tick0_phase_after": "DESCEND_PLACE",
+      "first_nonempty_tick": 2628,
+      "first_nonempty_primitive": "MOVE_ARM",
+      "first_nonempty_cid": 1005,
+      "first_nonempty_epoch": 1,
+      "first_nonempty_params": {
+        "ref_xyz": [
+          0.014,
+          -0.00265,
+          -0.02146
+        ],
+        "dur_s": 0.45
+      }
+    },
+    {
+      "fixture_id": "FX01",
+      "policy": "H1",
+      "tick0": 2628,
+      "tick0_primitive": "MOVE_ARM",
+      "tick0_phase_after": "DESCEND_PLACE",
+      "first_nonempty_tick": 2628,
+      "first_nonempty_primitive": "MOVE_ARM",
+      "first_nonempty_cid": 1005,
+      "first_nonempty_epoch": 1,
+      "first_nonempty_params": {
+        "ref_xyz": [
+          0.014,
+          -0.00265,
+          -0.02146
+        ],
+        "dur_s": 0.45
+      }
+    },
+    {
+      "fixture_id": "FX02",
+      "policy": "B1",
+      "tick0": 2049,
+      "tick0_primitive": "MOVE_ARM",
+      "tick0_phase_after": "DESCEND_PLACE",
+      "first_nonempty_tick": 2049,
+      "first_nonempty_primitive": "MOVE_ARM",
+      "first_nonempty_cid": 1003,
+      "first_nonempty_epoch": 1,
+      "first_nonempty_params": {
+        "ref_xyz": [
+          0.014,
+          0.0106,
+          -0.008845
+        ],
+        "dur_s": 0.45
+      }
+    },
+    {
+      "fixture_id": "FX02",
+      "policy": "H1",
+      "tick0": 2049,
+      "tick0_primitive": "NOOP",
+      "tick0_phase_after": "RELEASE",
+      "first_nonempty_tick": 2050,
+      "first_nonempty_primitive": "GRIP",
+      "first_nonempty_cid": 1003,
+      "first_nonempty_epoch": 1,
+      "first_nonempty_params": {
+        "grip_m": 0.044
+      }
+    },
+    {
+      "fixture_id": "FX03",
+      "policy": "B1",
+      "tick0": 2300,
+      "tick0_primitive": "NOOP",
+      "tick0_phase_after": "RELEASE",
+      "first_nonempty_tick": 2301,
+      "first_nonempty_primitive": "GRIP",
+      "first_nonempty_cid": 1004,
+      "first_nonempty_epoch": 1,
+      "first_nonempty_params": {
+        "grip_m": 0.044
+      }
+    },
+    {
+      "fixture_id": "FX03",
+      "policy": "H1",
+      "tick0": 2300,
+      "tick0_primitive": "NOOP",
+      "tick0_phase_after": "RELEASE",
+      "first_nonempty_tick": 2301,
+      "first_nonempty_primitive": "GRIP",
+      "first_nonempty_cid": 1004,
+      "first_nonempty_epoch": 1,
+      "first_nonempty_params": {
+        "grip_m": 0.044
+      }
+    },
+    {
+      "fixture_id": "FX04",
+      "policy": "B1",
+      "tick0": 2740,
+      "tick0_primitive": "NOOP",
+      "tick0_phase_after": "WALK_EXEC",
+      "first_nonempty_tick": 2741,
+      "first_nonempty_primitive": "WALK",
+      "first_nonempty_cid": 1011,
+      "first_nonempty_epoch": 2,
+      "first_nonempty_params": {
+        "vx": -0.145,
+        "vy": 0.0,
+        "wyaw": 0.0,
+        "dur_s": 0.28
+      }
+    },
+    {
+      "fixture_id": "FX04",
+      "policy": "H1",
+      "tick0": 2740,
+      "tick0_primitive": "NOOP",
+      "tick0_phase_after": "REGRASP_B_OPEN",
+      "first_nonempty_tick": 2741,
+      "first_nonempty_primitive": "GRIP",
+      "first_nonempty_cid": 1011,
+      "first_nonempty_epoch": 2,
+      "first_nonempty_params": {
+        "grip_m": 0.044
+      }
+    },
+    {
+      "fixture_id": "FX05",
+      "policy": "B1",
+      "tick0": 3000,
+      "tick0_primitive": "NOOP",
+      "tick0_phase_after": "WALK_EXEC",
+      "first_nonempty_tick": 3001,
+      "first_nonempty_primitive": "WALK",
+      "first_nonempty_cid": 1013,
+      "first_nonempty_epoch": 2,
+      "first_nonempty_params": {
+        "vx": -0.145,
+        "vy": 0.0,
+        "wyaw": 0.0,
+        "dur_s": 0.28
+      }
+    },
+    {
+      "fixture_id": "FX05",
+      "policy": "H1",
+      "tick0": 3000,
+      "tick0_primitive": "OP_RELEASE",
+      "tick0_phase_after": "ABORTED",
+      "first_nonempty_tick": 3000,
+      "first_nonempty_primitive": "OP_RELEASE",
+      "first_nonempty_cid": 1013,
+      "first_nonempty_epoch": 2,
+      "first_nonempty_params": {}
+    }
+  ],
+  "cases": [
+    {
+      "fixture_id": "FX01",
+      "by_policy": {
+        "B1": {
+          "initial_tick_step": {
+            "tick": 2628,
+            "phase_before": "DESCEND_PLACE",
+            "phase_after": "DESCEND_PLACE",
+            "selector_action": "H1",
+            "selector_reason": "frozen_baseline",
+            "release_class": "none",
+            "primitive": "MOVE_ARM",
+            "cid": 1005,
+            "epoch": 1,
+            "params": {
+              "ref_xyz": [
+                0.014,
+                -0.00265,
+                -0.02146
+              ],
+              "dur_s": 0.45
+            },
+            "packet_12d": [
+              1.0,
+              1005.0,
+              1.0,
+              0.014,
+              -0.00265,
+              -0.02146,
+              0.45,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "first_nonempty_packet": {
+            "tick": 2628,
+            "phase_before": "DESCEND_PLACE",
+            "phase_after": "DESCEND_PLACE",
+            "selector_action": "H1",
+            "selector_reason": "frozen_baseline",
+            "release_class": "none",
+            "primitive": "MOVE_ARM",
+            "cid": 1005,
+            "epoch": 1,
+            "params": {
+              "ref_xyz": [
+                0.014,
+                -0.00265,
+                -0.02146
+              ],
+              "dur_s": 0.45
+            },
+            "packet_12d": [
+              1.0,
+              1005.0,
+              1.0,
+              0.014,
+              -0.00265,
+              -0.02146,
+              0.45,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "steps_to_first_packet": 1,
+          "trace": [
+            {
+              "tick": 2628,
+              "phase_before": "DESCEND_PLACE",
+              "phase_after": "DESCEND_PLACE",
+              "selector_action": "H1",
+              "selector_reason": "frozen_baseline",
+              "release_class": "none",
+              "primitive": "MOVE_ARM",
+              "cid": 1005,
+              "epoch": 1,
+              "params": {
+                "ref_xyz": [
+                  0.014,
+                  -0.00265,
+                  -0.02146
+                ],
+                "dur_s": 0.45
+              },
+              "packet_12d": [
+                1.0,
+                1005.0,
+                1.0,
+                0.014,
+                -0.00265,
+                -0.02146,
+                0.45,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ]
+        },
+        "H1": {
+          "initial_tick_step": {
+            "tick": 2628,
+            "phase_before": "DESCEND_PLACE",
+            "phase_after": "DESCEND_PLACE",
+            "selector_action": "H1",
+            "selector_reason": "frozen_baseline",
+            "release_class": "none",
+            "primitive": "MOVE_ARM",
+            "cid": 1005,
+            "epoch": 1,
+            "params": {
+              "ref_xyz": [
+                0.014,
+                -0.00265,
+                -0.02146
+              ],
+              "dur_s": 0.45
+            },
+            "packet_12d": [
+              1.0,
+              1005.0,
+              1.0,
+              0.014,
+              -0.00265,
+              -0.02146,
+              0.45,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "first_nonempty_packet": {
+            "tick": 2628,
+            "phase_before": "DESCEND_PLACE",
+            "phase_after": "DESCEND_PLACE",
+            "selector_action": "H1",
+            "selector_reason": "frozen_baseline",
+            "release_class": "none",
+            "primitive": "MOVE_ARM",
+            "cid": 1005,
+            "epoch": 1,
+            "params": {
+              "ref_xyz": [
+                0.014,
+                -0.00265,
+                -0.02146
+              ],
+              "dur_s": 0.45
+            },
+            "packet_12d": [
+              1.0,
+              1005.0,
+              1.0,
+              0.014,
+              -0.00265,
+              -0.02146,
+              0.45,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "steps_to_first_packet": 1,
+          "trace": [
+            {
+              "tick": 2628,
+              "phase_before": "DESCEND_PLACE",
+              "phase_after": "DESCEND_PLACE",
+              "selector_action": "H1",
+              "selector_reason": "frozen_baseline",
+              "release_class": "none",
+              "primitive": "MOVE_ARM",
+              "cid": 1005,
+              "epoch": 1,
+              "params": {
+                "ref_xyz": [
+                  0.014,
+                  -0.00265,
+                  -0.02146
+                ],
+                "dur_s": 0.45
+              },
+              "packet_12d": [
+                1.0,
+                1005.0,
+                1.0,
+                0.014,
+                -0.00265,
+                -0.02146,
+                0.45,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ]
+        },
+        "H2_D2_only": {
+          "initial_tick_step": {
+            "tick": 2628,
+            "phase_before": "DESCEND_PLACE",
+            "phase_after": "RELEASE",
+            "selector_action": "RELEASE",
+            "selector_reason": "d2_early_release_vertical_stall_dz_0.30mm_st6_7",
+            "release_class": "h2_early_stall_release",
+            "primitive": "NOOP",
+            "cid": null,
+            "epoch": 1,
+            "params": {},
+            "packet_12d": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "first_nonempty_packet": {
+            "tick": 2629,
+            "phase_before": "RELEASE",
+            "phase_after": "RELEASE",
+            "selector_action": "H1",
+            "selector_reason": "frozen_baseline",
+            "release_class": "none",
+            "primitive": "GRIP",
+            "cid": 1005,
+            "epoch": 1,
+            "params": {
+              "grip_m": 0.044
+            },
+            "packet_12d": [
+              3.0,
+              1005.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.044,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "steps_to_first_packet": 2,
+          "trace": [
+            {
+              "tick": 2628,
+              "phase_before": "DESCEND_PLACE",
+              "phase_after": "RELEASE",
+              "selector_action": "RELEASE",
+              "selector_reason": "d2_early_release_vertical_stall_dz_0.30mm_st6_7",
+              "release_class": "h2_early_stall_release",
+              "primitive": "NOOP",
+              "cid": null,
+              "epoch": 1,
+              "params": {},
+              "packet_12d": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "tick": 2629,
+              "phase_before": "RELEASE",
+              "phase_after": "RELEASE",
+              "selector_action": "H1",
+              "selector_reason": "frozen_baseline",
+              "release_class": "none",
+              "primitive": "GRIP",
+              "cid": 1005,
+              "epoch": 1,
+              "params": {
+                "grip_m": 0.044
+              },
+              "packet_12d": [
+                3.0,
+                1005.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.044,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ]
+        },
+        "H2_D3_only": {
+          "initial_tick_step": {
+            "tick": 2628,
+            "phase_before": "DESCEND_PLACE",
+            "phase_after": "DESCEND_PLACE",
+            "selector_action": "H1",
+            "selector_reason": "d2_disabled_passthrough_h1",
+            "release_class": "none",
+            "primitive": "MOVE_ARM",
+            "cid": 1005,
+            "epoch": 1,
+            "params": {
+              "ref_xyz": [
+                0.014,
+                -0.00265,
+                -0.02146
+              ],
+              "dur_s": 0.45
+            },
+            "packet_12d": [
+              1.0,
+              1005.0,
+              1.0,
+              0.014,
+              -0.00265,
+              -0.02146,
+              0.45,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "first_nonempty_packet": {
+            "tick": 2628,
+            "phase_before": "DESCEND_PLACE",
+            "phase_after": "DESCEND_PLACE",
+            "selector_action": "H1",
+            "selector_reason": "d2_disabled_passthrough_h1",
+            "release_class": "none",
+            "primitive": "MOVE_ARM",
+            "cid": 1005,
+            "epoch": 1,
+            "params": {
+              "ref_xyz": [
+                0.014,
+                -0.00265,
+                -0.02146
+              ],
+              "dur_s": 0.45
+            },
+            "packet_12d": [
+              1.0,
+              1005.0,
+              1.0,
+              0.014,
+              -0.00265,
+              -0.02146,
+              0.45,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "steps_to_first_packet": 1,
+          "trace": [
+            {
+              "tick": 2628,
+              "phase_before": "DESCEND_PLACE",
+              "phase_after": "DESCEND_PLACE",
+              "selector_action": "H1",
+              "selector_reason": "d2_disabled_passthrough_h1",
+              "release_class": "none",
+              "primitive": "MOVE_ARM",
+              "cid": 1005,
+              "epoch": 1,
+              "params": {
+                "ref_xyz": [
+                  0.014,
+                  -0.00265,
+                  -0.02146
+                ],
+                "dur_s": 0.45
+              },
+              "packet_12d": [
+                1.0,
+                1005.0,
+                1.0,
+                0.014,
+                -0.00265,
+                -0.02146,
+                0.45,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ]
+        },
+        "H2_full": {
+          "initial_tick_step": {
+            "tick": 2628,
+            "phase_before": "DESCEND_PLACE",
+            "phase_after": "RELEASE",
+            "selector_action": "RELEASE",
+            "selector_reason": "d2_early_release_vertical_stall_dz_0.30mm_st6_7",
+            "release_class": "h2_early_stall_release",
+            "primitive": "NOOP",
+            "cid": null,
+            "epoch": 1,
+            "params": {},
+            "packet_12d": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "first_nonempty_packet": {
+            "tick": 2629,
+            "phase_before": "RELEASE",
+            "phase_after": "RELEASE",
+            "selector_action": "H1",
+            "selector_reason": "frozen_baseline",
+            "release_class": "none",
+            "primitive": "GRIP",
+            "cid": 1005,
+            "epoch": 1,
+            "params": {
+              "grip_m": 0.044
+            },
+            "packet_12d": [
+              3.0,
+              1005.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.044,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "steps_to_first_packet": 2,
+          "trace": [
+            {
+              "tick": 2628,
+              "phase_before": "DESCEND_PLACE",
+              "phase_after": "RELEASE",
+              "selector_action": "RELEASE",
+              "selector_reason": "d2_early_release_vertical_stall_dz_0.30mm_st6_7",
+              "release_class": "h2_early_stall_release",
+              "primitive": "NOOP",
+              "cid": null,
+              "epoch": 1,
+              "params": {},
+              "packet_12d": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "tick": 2629,
+              "phase_before": "RELEASE",
+              "phase_after": "RELEASE",
+              "selector_action": "H1",
+              "selector_reason": "frozen_baseline",
+              "release_class": "none",
+              "primitive": "GRIP",
+              "cid": 1005,
+              "epoch": 1,
+              "params": {
+                "grip_m": 0.044
+              },
+              "packet_12d": [
+                3.0,
+                1005.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.044,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fixture_id": "FX02",
+      "by_policy": {
+        "B1": {
+          "initial_tick_step": {
+            "tick": 2049,
+            "phase_before": "DESCEND_PLACE",
+            "phase_after": "DESCEND_PLACE",
+            "selector_action": "H1",
+            "selector_reason": "frozen_baseline",
+            "release_class": "none",
+            "primitive": "MOVE_ARM",
+            "cid": 1003,
+            "epoch": 1,
+            "params": {
+              "ref_xyz": [
+                0.014,
+                0.0106,
+                -0.008845
+              ],
+              "dur_s": 0.45
+            },
+            "packet_12d": [
+              1.0,
+              1003.0,
+              1.0,
+              0.014,
+              0.0106,
+              -0.008845,
+              0.45,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "first_nonempty_packet": {
+            "tick": 2049,
+            "phase_before": "DESCEND_PLACE",
+            "phase_after": "DESCEND_PLACE",
+            "selector_action": "H1",
+            "selector_reason": "frozen_baseline",
+            "release_class": "none",
+            "primitive": "MOVE_ARM",
+            "cid": 1003,
+            "epoch": 1,
+            "params": {
+              "ref_xyz": [
+                0.014,
+                0.0106,
+                -0.008845
+              ],
+              "dur_s": 0.45
+            },
+            "packet_12d": [
+              1.0,
+              1003.0,
+              1.0,
+              0.014,
+              0.0106,
+              -0.008845,
+              0.45,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "steps_to_first_packet": 1,
+          "trace": [
+            {
+              "tick": 2049,
+              "phase_before": "DESCEND_PLACE",
+              "phase_after": "DESCEND_PLACE",
+              "selector_action": "H1",
+              "selector_reason": "frozen_baseline",
+              "release_class": "none",
+              "primitive": "MOVE_ARM",
+              "cid": 1003,
+              "epoch": 1,
+              "params": {
+                "ref_xyz": [
+                  0.014,
+                  0.0106,
+                  -0.008845
+                ],
+                "dur_s": 0.45
+              },
+              "packet_12d": [
+                1.0,
+                1003.0,
+                1.0,
+                0.014,
+                0.0106,
+                -0.008845,
+                0.45,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ]
+        },
+        "H1": {
+          "initial_tick_step": {
+            "tick": 2049,
+            "phase_before": "DESCEND_PLACE",
+            "phase_after": "RELEASE",
+            "selector_action": "H1",
+            "selector_reason": "frozen_baseline",
+            "release_class": "inherited_h1_release",
+            "primitive": "NOOP",
+            "cid": null,
+            "epoch": 1,
+            "params": {},
+            "packet_12d": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "first_nonempty_packet": {
+            "tick": 2050,
+            "phase_before": "RELEASE",
+            "phase_after": "RELEASE",
+            "selector_action": "H1",
+            "selector_reason": "frozen_baseline",
+            "release_class": "none",
+            "primitive": "GRIP",
+            "cid": 1003,
+            "epoch": 1,
+            "params": {
+              "grip_m": 0.044
+            },
+            "packet_12d": [
+              3.0,
+              1003.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.044,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "steps_to_first_packet": 2,
+          "trace": [
+            {
+              "tick": 2049,
+              "phase_before": "DESCEND_PLACE",
+              "phase_after": "RELEASE",
+              "selector_action": "H1",
+              "selector_reason": "frozen_baseline",
+              "release_class": "inherited_h1_release",
+              "primitive": "NOOP",
+              "cid": null,
+              "epoch": 1,
+              "params": {},
+              "packet_12d": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "tick": 2050,
+              "phase_before": "RELEASE",
+              "phase_after": "RELEASE",
+              "selector_action": "H1",
+              "selector_reason": "frozen_baseline",
+              "release_class": "none",
+              "primitive": "GRIP",
+              "cid": 1003,
+              "epoch": 1,
+              "params": {
+                "grip_m": 0.044
+              },
+              "packet_12d": [
+                3.0,
+                1003.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.044,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ]
+        },
+        "H2_D2_only": {
+          "initial_tick_step": {
+            "tick": 2049,
+            "phase_before": "DESCEND_PLACE",
+            "phase_after": "DESCEND_PLACE",
+            "selector_action": "WAIT",
+            "selector_reason": "d2_wait_contact_settle_st6_1_of_6",
+            "release_class": "none",
+            "primitive": "NOOP",
+            "cid": null,
+            "epoch": 1,
+            "params": {},
+            "packet_12d": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "first_nonempty_packet": {
+            "tick": 2055,
+            "phase_before": "RELEASE",
+            "phase_after": "RELEASE",
+            "selector_action": "H1",
+            "selector_reason": "frozen_baseline",
+            "release_class": "none",
+            "primitive": "GRIP",
+            "cid": 1003,
+            "epoch": 1,
+            "params": {
+              "grip_m": 0.044
+            },
+            "packet_12d": [
+              3.0,
+              1003.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.044,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "steps_to_first_packet": 7,
+          "trace": [
+            {
+              "tick": 2049,
+              "phase_before": "DESCEND_PLACE",
+              "phase_after": "DESCEND_PLACE",
+              "selector_action": "WAIT",
+              "selector_reason": "d2_wait_contact_settle_st6_1_of_6",
+              "release_class": "none",
+              "primitive": "NOOP",
+              "cid": null,
+              "epoch": 1,
+              "params": {},
+              "packet_12d": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "tick": 2050,
+              "phase_before": "DESCEND_PLACE",
+              "phase_after": "DESCEND_PLACE",
+              "selector_action": "WAIT",
+              "selector_reason": "d2_wait_contact_settle_st6_2_of_6",
+              "release_class": "none",
+              "primitive": "NOOP",
+              "cid": null,
+              "epoch": 1,
+              "params": {},
+              "packet_12d": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "tick": 2051,
+              "phase_before": "DESCEND_PLACE",
+              "phase_after": "DESCEND_PLACE",
+              "selector_action": "WAIT",
+              "selector_reason": "d2_wait_contact_settle_st6_3_of_6",
+              "release_class": "none",
+              "primitive": "NOOP",
+              "cid": null,
+              "epoch": 1,
+              "params": {},
+              "packet_12d": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "tick": 2052,
+              "phase_before": "DESCEND_PLACE",
+              "phase_after": "DESCEND_PLACE",
+              "selector_action": "WAIT",
+              "selector_reason": "d2_wait_contact_settle_st6_4_of_6",
+              "release_class": "none",
+              "primitive": "NOOP",
+              "cid": null,
+              "epoch": 1,
+              "params": {},
+              "packet_12d": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "tick": 2053,
+              "phase_before": "DESCEND_PLACE",
+              "phase_after": "DESCEND_PLACE",
+              "selector_action": "WAIT",
+              "selector_reason": "d2_wait_contact_settle_st6_5_of_6",
+              "release_class": "none",
+              "primitive": "NOOP",
+              "cid": null,
+              "epoch": 1,
+              "params": {},
+              "packet_12d": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "tick": 2054,
+              "phase_before": "DESCEND_PLACE",
+              "phase_after": "RELEASE",
+              "selector_action": "H1",
+              "selector_reason": "d2_confirmed_stable_inherit_h1_release",
+              "release_class": "inherited_h1_release",
+              "primitive": "NOOP",
+              "cid": null,
+              "epoch": 1,
+              "params": {},
+              "packet_12d": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "tick": 2055,
+              "phase_before": "RELEASE",
+              "phase_after": "RELEASE",
+              "selector_action": "H1",
+              "selector_reason": "frozen_baseline",
+              "release_class": "none",
+              "primitive": "GRIP",
+              "cid": 1003,
+              "epoch": 1,
+              "params": {
+                "grip_m": 0.044
+              },
+              "packet_12d": [
+                3.0,
+                1003.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.044,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ]
+        },
+        "H2_D3_only": {
+          "initial_tick_step": {
+            "tick": 2049,
+            "phase_before": "DESCEND_PLACE",
+            "phase_after": "RELEASE",
+            "selector_action": "H1",
+            "selector_reason": "d2_disabled_passthrough_h1",
+            "release_class": "none",
+            "primitive": "NOOP",
+            "cid": null,
+            "epoch": 1,
+            "params": {},
+            "packet_12d": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "first_nonempty_packet": {
+            "tick": 2050,
+            "phase_before": "RELEASE",
+            "phase_after": "RELEASE",
+            "selector_action": "H1",
+            "selector_reason": "frozen_baseline",
+            "release_class": "none",
+            "primitive": "GRIP",
+            "cid": 1003,
+            "epoch": 1,
+            "params": {
+              "grip_m": 0.044
+            },
+            "packet_12d": [
+              3.0,
+              1003.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.044,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "steps_to_first_packet": 2,
+          "trace": [
+            {
+              "tick": 2049,
+              "phase_before": "DESCEND_PLACE",
+              "phase_after": "RELEASE",
+              "selector_action": "H1",
+              "selector_reason": "d2_disabled_passthrough_h1",
+              "release_class": "none",
+              "primitive": "NOOP",
+              "cid": null,
+              "epoch": 1,
+              "params": {},
+              "packet_12d": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "tick": 2050,
+              "phase_before": "RELEASE",
+              "phase_after": "RELEASE",
+              "selector_action": "H1",
+              "selector_reason": "frozen_baseline",
+              "release_class": "none",
+              "primitive": "GRIP",
+              "cid": 1003,
+              "epoch": 1,
+              "params": {
+                "grip_m": 0.044
+              },
+              "packet_12d": [
+                3.0,
+                1003.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.044,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ]
+        },
+        "H2_full": {
+          "initial_tick_step": {
+            "tick": 2049,
+            "phase_before": "DESCEND_PLACE",
+            "phase_after": "DESCEND_PLACE",
+            "selector_action": "WAIT",
+            "selector_reason": "d2_wait_contact_settle_st6_1_of_6",
+            "release_class": "none",
+            "primitive": "NOOP",
+            "cid": null,
+            "epoch": 1,
+            "params": {},
+            "packet_12d": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "first_nonempty_packet": {
+            "tick": 2055,
+            "phase_before": "RELEASE",
+            "phase_after": "RELEASE",
+            "selector_action": "H1",
+            "selector_reason": "frozen_baseline",
+            "release_class": "none",
+            "primitive": "GRIP",
+            "cid": 1003,
+            "epoch": 1,
+            "params": {
+              "grip_m": 0.044
+            },
+            "packet_12d": [
+              3.0,
+              1003.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.044,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "steps_to_first_packet": 7,
+          "trace": [
+            {
+              "tick": 2049,
+              "phase_before": "DESCEND_PLACE",
+              "phase_after": "DESCEND_PLACE",
+              "selector_action": "WAIT",
+              "selector_reason": "d2_wait_contact_settle_st6_1_of_6",
+              "release_class": "none",
+              "primitive": "NOOP",
+              "cid": null,
+              "epoch": 1,
+              "params": {},
+              "packet_12d": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "tick": 2050,
+              "phase_before": "DESCEND_PLACE",
+              "phase_after": "DESCEND_PLACE",
+              "selector_action": "WAIT",
+              "selector_reason": "d2_wait_contact_settle_st6_2_of_6",
+              "release_class": "none",
+              "primitive": "NOOP",
+              "cid": null,
+              "epoch": 1,
+              "params": {},
+              "packet_12d": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "tick": 2051,
+              "phase_before": "DESCEND_PLACE",
+              "phase_after": "DESCEND_PLACE",
+              "selector_action": "WAIT",
+              "selector_reason": "d2_wait_contact_settle_st6_3_of_6",
+              "release_class": "none",
+              "primitive": "NOOP",
+              "cid": null,
+              "epoch": 1,
+              "params": {},
+              "packet_12d": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "tick": 2052,
+              "phase_before": "DESCEND_PLACE",
+              "phase_after": "DESCEND_PLACE",
+              "selector_action": "WAIT",
+              "selector_reason": "d2_wait_contact_settle_st6_4_of_6",
+              "release_class": "none",
+              "primitive": "NOOP",
+              "cid": null,
+              "epoch": 1,
+              "params": {},
+              "packet_12d": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "tick": 2053,
+              "phase_before": "DESCEND_PLACE",
+              "phase_after": "DESCEND_PLACE",
+              "selector_action": "WAIT",
+              "selector_reason": "d2_wait_contact_settle_st6_5_of_6",
+              "release_class": "none",
+              "primitive": "NOOP",
+              "cid": null,
+              "epoch": 1,
+              "params": {},
+              "packet_12d": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "tick": 2054,
+              "phase_before": "DESCEND_PLACE",
+              "phase_after": "RELEASE",
+              "selector_action": "H1",
+              "selector_reason": "d2_confirmed_stable_inherit_h1_release",
+              "release_class": "inherited_h1_release",
+              "primitive": "NOOP",
+              "cid": null,
+              "epoch": 1,
+              "params": {},
+              "packet_12d": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "tick": 2055,
+              "phase_before": "RELEASE",
+              "phase_after": "RELEASE",
+              "selector_action": "H1",
+              "selector_reason": "frozen_baseline",
+              "release_class": "none",
+              "primitive": "GRIP",
+              "cid": 1003,
+              "epoch": 1,
+              "params": {
+                "grip_m": 0.044
+              },
+              "packet_12d": [
+                3.0,
+                1003.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.044,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fixture_id": "FX03",
+      "by_policy": {
+        "B1": {
+          "initial_tick_step": {
+            "tick": 2300,
+            "phase_before": "DESCEND_PLACE",
+            "phase_after": "RELEASE",
+            "selector_action": "H1",
+            "selector_reason": "frozen_baseline",
+            "release_class": "inherited_h1_release",
+            "primitive": "NOOP",
+            "cid": null,
+            "epoch": 1,
+            "params": {},
+            "packet_12d": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "first_nonempty_packet": {
+            "tick": 2301,
+            "phase_before": "RELEASE",
+            "phase_after": "RELEASE",
+            "selector_action": "H1",
+            "selector_reason": "frozen_baseline",
+            "release_class": "none",
+            "primitive": "GRIP",
+            "cid": 1004,
+            "epoch": 1,
+            "params": {
+              "grip_m": 0.044
+            },
+            "packet_12d": [
+              3.0,
+              1004.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.044,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "steps_to_first_packet": 2,
+          "trace": [
+            {
+              "tick": 2300,
+              "phase_before": "DESCEND_PLACE",
+              "phase_after": "RELEASE",
+              "selector_action": "H1",
+              "selector_reason": "frozen_baseline",
+              "release_class": "inherited_h1_release",
+              "primitive": "NOOP",
+              "cid": null,
+              "epoch": 1,
+              "params": {},
+              "packet_12d": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "tick": 2301,
+              "phase_before": "RELEASE",
+              "phase_after": "RELEASE",
+              "selector_action": "H1",
+              "selector_reason": "frozen_baseline",
+              "release_class": "none",
+              "primitive": "GRIP",
+              "cid": 1004,
+              "epoch": 1,
+              "params": {
+                "grip_m": 0.044
+              },
+              "packet_12d": [
+                3.0,
+                1004.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.044,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ]
+        },
+        "H1": {
+          "initial_tick_step": {
+            "tick": 2300,
+            "phase_before": "DESCEND_PLACE",
+            "phase_after": "RELEASE",
+            "selector_action": "H1",
+            "selector_reason": "frozen_baseline",
+            "release_class": "inherited_h1_release",
+            "primitive": "NOOP",
+            "cid": null,
+            "epoch": 1,
+            "params": {},
+            "packet_12d": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "first_nonempty_packet": {
+            "tick": 2301,
+            "phase_before": "RELEASE",
+            "phase_after": "RELEASE",
+            "selector_action": "H1",
+            "selector_reason": "frozen_baseline",
+            "release_class": "none",
+            "primitive": "GRIP",
+            "cid": 1004,
+            "epoch": 1,
+            "params": {
+              "grip_m": 0.044
+            },
+            "packet_12d": [
+              3.0,
+              1004.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.044,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "steps_to_first_packet": 2,
+          "trace": [
+            {
+              "tick": 2300,
+              "phase_before": "DESCEND_PLACE",
+              "phase_after": "RELEASE",
+              "selector_action": "H1",
+              "selector_reason": "frozen_baseline",
+              "release_class": "inherited_h1_release",
+              "primitive": "NOOP",
+              "cid": null,
+              "epoch": 1,
+              "params": {},
+              "packet_12d": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "tick": 2301,
+              "phase_before": "RELEASE",
+              "phase_after": "RELEASE",
+              "selector_action": "H1",
+              "selector_reason": "frozen_baseline",
+              "release_class": "none",
+              "primitive": "GRIP",
+              "cid": 1004,
+              "epoch": 1,
+              "params": {
+                "grip_m": 0.044
+              },
+              "packet_12d": [
+                3.0,
+                1004.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.044,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ]
+        },
+        "H2_D2_only": {
+          "initial_tick_step": {
+            "tick": 2300,
+            "phase_before": "DESCEND_PLACE",
+            "phase_after": "DESCEND_PLACE",
+            "selector_action": "WAIT",
+            "selector_reason": "d2_wait_stale_vision_rep_age_3",
+            "release_class": "none",
+            "primitive": "NOOP",
+            "cid": null,
+            "epoch": 1,
+            "params": {},
+            "packet_12d": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "first_nonempty_packet": {
+            "tick": 2307,
+            "phase_before": "RELEASE",
+            "phase_after": "RELEASE",
+            "selector_action": "H1",
+            "selector_reason": "frozen_baseline",
+            "release_class": "none",
+            "primitive": "GRIP",
+            "cid": 1004,
+            "epoch": 1,
+            "params": {
+              "grip_m": 0.044
+            },
+            "packet_12d": [
+              3.0,
+              1004.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.044,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "steps_to_first_packet": 8,
+          "trace": [
+            {
+              "tick": 2300,
+              "phase_before": "DESCEND_PLACE",
+              "phase_after": "DESCEND_PLACE",
+              "selector_action": "WAIT",
+              "selector_reason": "d2_wait_stale_vision_rep_age_3",
+              "release_class": "none",
+              "primitive": "NOOP",
+              "cid": null,
+              "epoch": 1,
+              "params": {},
+              "packet_12d": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "tick": 2301,
+              "phase_before": "DESCEND_PLACE",
+              "phase_after": "DESCEND_PLACE",
+              "selector_action": "WAIT",
+              "selector_reason": "d2_wait_contact_settle_st6_1_of_6",
+              "release_class": "none",
+              "primitive": "NOOP",
+              "cid": null,
+              "epoch": 1,
+              "params": {},
+              "packet_12d": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "tick": 2302,
+              "phase_before": "DESCEND_PLACE",
+              "phase_after": "DESCEND_PLACE",
+              "selector_action": "WAIT",
+              "selector_reason": "d2_wait_contact_settle_st6_2_of_6",
+              "release_class": "none",
+              "primitive": "NOOP",
+              "cid": null,
+              "epoch": 1,
+              "params": {},
+              "packet_12d": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "tick": 2303,
+              "phase_before": "DESCEND_PLACE",
+              "phase_after": "DESCEND_PLACE",
+              "selector_action": "WAIT",
+              "selector_reason": "d2_wait_contact_settle_st6_3_of_6",
+              "release_class": "none",
+              "primitive": "NOOP",
+              "cid": null,
+              "epoch": 1,
+              "params": {},
+              "packet_12d": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "tick": 2304,
+              "phase_before": "DESCEND_PLACE",
+              "phase_after": "DESCEND_PLACE",
+              "selector_action": "WAIT",
+              "selector_reason": "d2_wait_contact_settle_st6_4_of_6",
+              "release_class": "none",
+              "primitive": "NOOP",
+              "cid": null,
+              "epoch": 1,
+              "params": {},
+              "packet_12d": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "tick": 2305,
+              "phase_before": "DESCEND_PLACE",
+              "phase_after": "DESCEND_PLACE",
+              "selector_action": "WAIT",
+              "selector_reason": "d2_wait_contact_settle_st6_5_of_6",
+              "release_class": "none",
+              "primitive": "NOOP",
+              "cid": null,
+              "epoch": 1,
+              "params": {},
+              "packet_12d": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "tick": 2306,
+              "phase_before": "DESCEND_PLACE",
+              "phase_after": "RELEASE",
+              "selector_action": "H1",
+              "selector_reason": "d2_confirmed_stable_inherit_h1_release",
+              "release_class": "inherited_h1_release",
+              "primitive": "NOOP",
+              "cid": null,
+              "epoch": 1,
+              "params": {},
+              "packet_12d": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "tick": 2307,
+              "phase_before": "RELEASE",
+              "phase_after": "RELEASE",
+              "selector_action": "H1",
+              "selector_reason": "frozen_baseline",
+              "release_class": "none",
+              "primitive": "GRIP",
+              "cid": 1004,
+              "epoch": 1,
+              "params": {
+                "grip_m": 0.044
+              },
+              "packet_12d": [
+                3.0,
+                1004.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.044,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ]
+        },
+        "H2_D3_only": {
+          "initial_tick_step": {
+            "tick": 2300,
+            "phase_before": "DESCEND_PLACE",
+            "phase_after": "RELEASE",
+            "selector_action": "H1",
+            "selector_reason": "d2_disabled_passthrough_h1",
+            "release_class": "none",
+            "primitive": "NOOP",
+            "cid": null,
+            "epoch": 1,
+            "params": {},
+            "packet_12d": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "first_nonempty_packet": {
+            "tick": 2301,
+            "phase_before": "RELEASE",
+            "phase_after": "RELEASE",
+            "selector_action": "H1",
+            "selector_reason": "frozen_baseline",
+            "release_class": "none",
+            "primitive": "GRIP",
+            "cid": 1004,
+            "epoch": 1,
+            "params": {
+              "grip_m": 0.044
+            },
+            "packet_12d": [
+              3.0,
+              1004.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.044,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "steps_to_first_packet": 2,
+          "trace": [
+            {
+              "tick": 2300,
+              "phase_before": "DESCEND_PLACE",
+              "phase_after": "RELEASE",
+              "selector_action": "H1",
+              "selector_reason": "d2_disabled_passthrough_h1",
+              "release_class": "none",
+              "primitive": "NOOP",
+              "cid": null,
+              "epoch": 1,
+              "params": {},
+              "packet_12d": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "tick": 2301,
+              "phase_before": "RELEASE",
+              "phase_after": "RELEASE",
+              "selector_action": "H1",
+              "selector_reason": "frozen_baseline",
+              "release_class": "none",
+              "primitive": "GRIP",
+              "cid": 1004,
+              "epoch": 1,
+              "params": {
+                "grip_m": 0.044
+              },
+              "packet_12d": [
+                3.0,
+                1004.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.044,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ]
+        },
+        "H2_full": {
+          "initial_tick_step": {
+            "tick": 2300,
+            "phase_before": "DESCEND_PLACE",
+            "phase_after": "DESCEND_PLACE",
+            "selector_action": "WAIT",
+            "selector_reason": "d2_wait_stale_vision_rep_age_3",
+            "release_class": "none",
+            "primitive": "NOOP",
+            "cid": null,
+            "epoch": 1,
+            "params": {},
+            "packet_12d": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "first_nonempty_packet": {
+            "tick": 2307,
+            "phase_before": "RELEASE",
+            "phase_after": "RELEASE",
+            "selector_action": "H1",
+            "selector_reason": "frozen_baseline",
+            "release_class": "none",
+            "primitive": "GRIP",
+            "cid": 1004,
+            "epoch": 1,
+            "params": {
+              "grip_m": 0.044
+            },
+            "packet_12d": [
+              3.0,
+              1004.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.044,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "steps_to_first_packet": 8,
+          "trace": [
+            {
+              "tick": 2300,
+              "phase_before": "DESCEND_PLACE",
+              "phase_after": "DESCEND_PLACE",
+              "selector_action": "WAIT",
+              "selector_reason": "d2_wait_stale_vision_rep_age_3",
+              "release_class": "none",
+              "primitive": "NOOP",
+              "cid": null,
+              "epoch": 1,
+              "params": {},
+              "packet_12d": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "tick": 2301,
+              "phase_before": "DESCEND_PLACE",
+              "phase_after": "DESCEND_PLACE",
+              "selector_action": "WAIT",
+              "selector_reason": "d2_wait_contact_settle_st6_1_of_6",
+              "release_class": "none",
+              "primitive": "NOOP",
+              "cid": null,
+              "epoch": 1,
+              "params": {},
+              "packet_12d": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "tick": 2302,
+              "phase_before": "DESCEND_PLACE",
+              "phase_after": "DESCEND_PLACE",
+              "selector_action": "WAIT",
+              "selector_reason": "d2_wait_contact_settle_st6_2_of_6",
+              "release_class": "none",
+              "primitive": "NOOP",
+              "cid": null,
+              "epoch": 1,
+              "params": {},
+              "packet_12d": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "tick": 2303,
+              "phase_before": "DESCEND_PLACE",
+              "phase_after": "DESCEND_PLACE",
+              "selector_action": "WAIT",
+              "selector_reason": "d2_wait_contact_settle_st6_3_of_6",
+              "release_class": "none",
+              "primitive": "NOOP",
+              "cid": null,
+              "epoch": 1,
+              "params": {},
+              "packet_12d": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "tick": 2304,
+              "phase_before": "DESCEND_PLACE",
+              "phase_after": "DESCEND_PLACE",
+              "selector_action": "WAIT",
+              "selector_reason": "d2_wait_contact_settle_st6_4_of_6",
+              "release_class": "none",
+              "primitive": "NOOP",
+              "cid": null,
+              "epoch": 1,
+              "params": {},
+              "packet_12d": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "tick": 2305,
+              "phase_before": "DESCEND_PLACE",
+              "phase_after": "DESCEND_PLACE",
+              "selector_action": "WAIT",
+              "selector_reason": "d2_wait_contact_settle_st6_5_of_6",
+              "release_class": "none",
+              "primitive": "NOOP",
+              "cid": null,
+              "epoch": 1,
+              "params": {},
+              "packet_12d": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "tick": 2306,
+              "phase_before": "DESCEND_PLACE",
+              "phase_after": "RELEASE",
+              "selector_action": "H1",
+              "selector_reason": "d2_confirmed_stable_inherit_h1_release",
+              "release_class": "inherited_h1_release",
+              "primitive": "NOOP",
+              "cid": null,
+              "epoch": 1,
+              "params": {},
+              "packet_12d": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "tick": 2307,
+              "phase_before": "RELEASE",
+              "phase_after": "RELEASE",
+              "selector_action": "H1",
+              "selector_reason": "frozen_baseline",
+              "release_class": "none",
+              "primitive": "GRIP",
+              "cid": 1004,
+              "epoch": 1,
+              "params": {
+                "grip_m": 0.044
+              },
+              "packet_12d": [
+                3.0,
+                1004.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.044,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fixture_id": "FX04",
+      "by_policy": {
+        "B1": {
+          "initial_tick_step": {
+            "tick": 2740,
+            "phase_before": "VERIFY_TERMINAL",
+            "phase_after": "WALK_EXEC",
+            "selector_action": "H1",
+            "selector_reason": "frozen_baseline",
+            "release_class": "none",
+            "primitive": "NOOP",
+            "cid": null,
+            "epoch": 2,
+            "params": {},
+            "packet_12d": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "first_nonempty_packet": {
+            "tick": 2741,
+            "phase_before": "WALK_EXEC",
+            "phase_after": "WALK_EXEC",
+            "selector_action": "H1",
+            "selector_reason": "frozen_baseline",
+            "release_class": "none",
+            "primitive": "WALK",
+            "cid": 1011,
+            "epoch": 2,
+            "params": {
+              "vx": -0.145,
+              "vy": 0.0,
+              "wyaw": 0.0,
+              "dur_s": 0.28
+            },
+            "packet_12d": [
+              5.0,
+              1011.0,
+              2.0,
+              -0.145,
+              0.0,
+              0.0,
+              0.28,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "steps_to_first_packet": 2,
+          "trace": [
+            {
+              "tick": 2740,
+              "phase_before": "VERIFY_TERMINAL",
+              "phase_after": "WALK_EXEC",
+              "selector_action": "H1",
+              "selector_reason": "frozen_baseline",
+              "release_class": "none",
+              "primitive": "NOOP",
+              "cid": null,
+              "epoch": 2,
+              "params": {},
+              "packet_12d": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "tick": 2741,
+              "phase_before": "WALK_EXEC",
+              "phase_after": "WALK_EXEC",
+              "selector_action": "H1",
+              "selector_reason": "frozen_baseline",
+              "release_class": "none",
+              "primitive": "WALK",
+              "cid": 1011,
+              "epoch": 2,
+              "params": {
+                "vx": -0.145,
+                "vy": 0.0,
+                "wyaw": 0.0,
+                "dur_s": 0.28
+              },
+              "packet_12d": [
+                5.0,
+                1011.0,
+                2.0,
+                -0.145,
+                0.0,
+                0.0,
+                0.28,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ]
+        },
+        "H1": {
+          "initial_tick_step": {
+            "tick": 2740,
+            "phase_before": "VERIFY_TERMINAL",
+            "phase_after": "REGRASP_B_OPEN",
+            "selector_action": "H1",
+            "selector_reason": "frozen_baseline",
+            "release_class": "none",
+            "primitive": "NOOP",
+            "cid": null,
+            "epoch": 2,
+            "params": {},
+            "packet_12d": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "first_nonempty_packet": {
+            "tick": 2741,
+            "phase_before": "REGRASP_B_OPEN",
+            "phase_after": "REGRASP_B_OPEN",
+            "selector_action": "H1",
+            "selector_reason": "frozen_baseline",
+            "release_class": "none",
+            "primitive": "GRIP",
+            "cid": 1011,
+            "epoch": 2,
+            "params": {
+              "grip_m": 0.044
+            },
+            "packet_12d": [
+              3.0,
+              1011.0,
+              2.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.044,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "steps_to_first_packet": 2,
+          "trace": [
+            {
+              "tick": 2740,
+              "phase_before": "VERIFY_TERMINAL",
+              "phase_after": "REGRASP_B_OPEN",
+              "selector_action": "H1",
+              "selector_reason": "frozen_baseline",
+              "release_class": "none",
+              "primitive": "NOOP",
+              "cid": null,
+              "epoch": 2,
+              "params": {},
+              "packet_12d": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "tick": 2741,
+              "phase_before": "REGRASP_B_OPEN",
+              "phase_after": "REGRASP_B_OPEN",
+              "selector_action": "H1",
+              "selector_reason": "frozen_baseline",
+              "release_class": "none",
+              "primitive": "GRIP",
+              "cid": 1011,
+              "epoch": 2,
+              "params": {
+                "grip_m": 0.044
+              },
+              "packet_12d": [
+                3.0,
+                1011.0,
+                2.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.044,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ]
+        },
+        "H2_D2_only": {
+          "initial_tick_step": {
+            "tick": 2740,
+            "phase_before": "VERIFY_TERMINAL",
+            "phase_after": "REGRASP_B_OPEN",
+            "selector_action": "H1",
+            "selector_reason": "d3_disabled_passthrough_h1",
+            "release_class": "none",
+            "primitive": "NOOP",
+            "cid": null,
+            "epoch": 2,
+            "params": {},
+            "packet_12d": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "first_nonempty_packet": {
+            "tick": 2741,
+            "phase_before": "REGRASP_B_OPEN",
+            "phase_after": "REGRASP_B_OPEN",
+            "selector_action": "H1",
+            "selector_reason": "frozen_baseline",
+            "release_class": "none",
+            "primitive": "GRIP",
+            "cid": 1011,
+            "epoch": 2,
+            "params": {
+              "grip_m": 0.044
+            },
+            "packet_12d": [
+              3.0,
+              1011.0,
+              2.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.044,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "steps_to_first_packet": 2,
+          "trace": [
+            {
+              "tick": 2740,
+              "phase_before": "VERIFY_TERMINAL",
+              "phase_after": "REGRASP_B_OPEN",
+              "selector_action": "H1",
+              "selector_reason": "d3_disabled_passthrough_h1",
+              "release_class": "none",
+              "primitive": "NOOP",
+              "cid": null,
+              "epoch": 2,
+              "params": {},
+              "packet_12d": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "tick": 2741,
+              "phase_before": "REGRASP_B_OPEN",
+              "phase_after": "REGRASP_B_OPEN",
+              "selector_action": "H1",
+              "selector_reason": "frozen_baseline",
+              "release_class": "none",
+              "primitive": "GRIP",
+              "cid": 1011,
+              "epoch": 2,
+              "params": {
+                "grip_m": 0.044
+              },
+              "packet_12d": [
+                3.0,
+                1011.0,
+                2.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.044,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ]
+        },
+        "H2_D3_only": {
+          "initial_tick_step": {
+            "tick": 2740,
+            "phase_before": "VERIFY_TERMINAL",
+            "phase_after": "ABORTED",
+            "selector_action": "HOLD",
+            "selector_reason": "d3_safe_hold_arm(outside_arm_envelope_dx_0.4150_dy_+0.1500_eff_dy_0.1450)_base(insufficient_phys_budget_trem_14.60_lt_15.50)",
+            "release_class": "none",
+            "primitive": "OP_RELEASE",
+            "cid": 1011,
+            "epoch": 2,
+            "params": {},
+            "packet_12d": [
+              4.0,
+              1011.0,
+              2.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "first_nonempty_packet": {
+            "tick": 2740,
+            "phase_before": "VERIFY_TERMINAL",
+            "phase_after": "ABORTED",
+            "selector_action": "HOLD",
+            "selector_reason": "d3_safe_hold_arm(outside_arm_envelope_dx_0.4150_dy_+0.1500_eff_dy_0.1450)_base(insufficient_phys_budget_trem_14.60_lt_15.50)",
+            "release_class": "none",
+            "primitive": "OP_RELEASE",
+            "cid": 1011,
+            "epoch": 2,
+            "params": {},
+            "packet_12d": [
+              4.0,
+              1011.0,
+              2.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "steps_to_first_packet": 1,
+          "trace": [
+            {
+              "tick": 2740,
+              "phase_before": "VERIFY_TERMINAL",
+              "phase_after": "ABORTED",
+              "selector_action": "HOLD",
+              "selector_reason": "d3_safe_hold_arm(outside_arm_envelope_dx_0.4150_dy_+0.1500_eff_dy_0.1450)_base(insufficient_phys_budget_trem_14.60_lt_15.50)",
+              "release_class": "none",
+              "primitive": "OP_RELEASE",
+              "cid": 1011,
+              "epoch": 2,
+              "params": {},
+              "packet_12d": [
+                4.0,
+                1011.0,
+                2.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ]
+        },
+        "H2_full": {
+          "initial_tick_step": {
+            "tick": 2740,
+            "phase_before": "VERIFY_TERMINAL",
+            "phase_after": "ABORTED",
+            "selector_action": "HOLD",
+            "selector_reason": "d3_safe_hold_arm(outside_arm_envelope_dx_0.4150_dy_+0.1500_eff_dy_0.1450)_base(insufficient_phys_budget_trem_14.60_lt_15.50)",
+            "release_class": "none",
+            "primitive": "OP_RELEASE",
+            "cid": 1011,
+            "epoch": 2,
+            "params": {},
+            "packet_12d": [
+              4.0,
+              1011.0,
+              2.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "first_nonempty_packet": {
+            "tick": 2740,
+            "phase_before": "VERIFY_TERMINAL",
+            "phase_after": "ABORTED",
+            "selector_action": "HOLD",
+            "selector_reason": "d3_safe_hold_arm(outside_arm_envelope_dx_0.4150_dy_+0.1500_eff_dy_0.1450)_base(insufficient_phys_budget_trem_14.60_lt_15.50)",
+            "release_class": "none",
+            "primitive": "OP_RELEASE",
+            "cid": 1011,
+            "epoch": 2,
+            "params": {},
+            "packet_12d": [
+              4.0,
+              1011.0,
+              2.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "steps_to_first_packet": 1,
+          "trace": [
+            {
+              "tick": 2740,
+              "phase_before": "VERIFY_TERMINAL",
+              "phase_after": "ABORTED",
+              "selector_action": "HOLD",
+              "selector_reason": "d3_safe_hold_arm(outside_arm_envelope_dx_0.4150_dy_+0.1500_eff_dy_0.1450)_base(insufficient_phys_budget_trem_14.60_lt_15.50)",
+              "release_class": "none",
+              "primitive": "OP_RELEASE",
+              "cid": 1011,
+              "epoch": 2,
+              "params": {},
+              "packet_12d": [
+                4.0,
+                1011.0,
+                2.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fixture_id": "FX05",
+      "by_policy": {
+        "B1": {
+          "initial_tick_step": {
+            "tick": 3000,
+            "phase_before": "VERIFY_TERMINAL",
+            "phase_after": "WALK_EXEC",
+            "selector_action": "H1",
+            "selector_reason": "frozen_baseline",
+            "release_class": "none",
+            "primitive": "NOOP",
+            "cid": null,
+            "epoch": 2,
+            "params": {},
+            "packet_12d": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "first_nonempty_packet": {
+            "tick": 3001,
+            "phase_before": "WALK_EXEC",
+            "phase_after": "WALK_EXEC",
+            "selector_action": "H1",
+            "selector_reason": "frozen_baseline",
+            "release_class": "none",
+            "primitive": "WALK",
+            "cid": 1013,
+            "epoch": 2,
+            "params": {
+              "vx": -0.145,
+              "vy": 0.0,
+              "wyaw": 0.0,
+              "dur_s": 0.28
+            },
+            "packet_12d": [
+              5.0,
+              1013.0,
+              2.0,
+              -0.145,
+              0.0,
+              0.0,
+              0.28,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "steps_to_first_packet": 2,
+          "trace": [
+            {
+              "tick": 3000,
+              "phase_before": "VERIFY_TERMINAL",
+              "phase_after": "WALK_EXEC",
+              "selector_action": "H1",
+              "selector_reason": "frozen_baseline",
+              "release_class": "none",
+              "primitive": "NOOP",
+              "cid": null,
+              "epoch": 2,
+              "params": {},
+              "packet_12d": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "tick": 3001,
+              "phase_before": "WALK_EXEC",
+              "phase_after": "WALK_EXEC",
+              "selector_action": "H1",
+              "selector_reason": "frozen_baseline",
+              "release_class": "none",
+              "primitive": "WALK",
+              "cid": 1013,
+              "epoch": 2,
+              "params": {
+                "vx": -0.145,
+                "vy": 0.0,
+                "wyaw": 0.0,
+                "dur_s": 0.28
+              },
+              "packet_12d": [
+                5.0,
+                1013.0,
+                2.0,
+                -0.145,
+                0.0,
+                0.0,
+                0.28,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ]
+        },
+        "H1": {
+          "initial_tick_step": {
+            "tick": 3000,
+            "phase_before": "VERIFY_TERMINAL",
+            "phase_after": "ABORTED",
+            "selector_action": "H1",
+            "selector_reason": "frozen_baseline",
+            "release_class": "none",
+            "primitive": "OP_RELEASE",
+            "cid": 1013,
+            "epoch": 2,
+            "params": {},
+            "packet_12d": [
+              4.0,
+              1013.0,
+              2.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "first_nonempty_packet": {
+            "tick": 3000,
+            "phase_before": "VERIFY_TERMINAL",
+            "phase_after": "ABORTED",
+            "selector_action": "H1",
+            "selector_reason": "frozen_baseline",
+            "release_class": "none",
+            "primitive": "OP_RELEASE",
+            "cid": 1013,
+            "epoch": 2,
+            "params": {},
+            "packet_12d": [
+              4.0,
+              1013.0,
+              2.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "steps_to_first_packet": 1,
+          "trace": [
+            {
+              "tick": 3000,
+              "phase_before": "VERIFY_TERMINAL",
+              "phase_after": "ABORTED",
+              "selector_action": "H1",
+              "selector_reason": "frozen_baseline",
+              "release_class": "none",
+              "primitive": "OP_RELEASE",
+              "cid": 1013,
+              "epoch": 2,
+              "params": {},
+              "packet_12d": [
+                4.0,
+                1013.0,
+                2.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ]
+        },
+        "H2_D2_only": {
+          "initial_tick_step": {
+            "tick": 3000,
+            "phase_before": "VERIFY_TERMINAL",
+            "phase_after": "ABORTED",
+            "selector_action": "H1",
+            "selector_reason": "d3_disabled_passthrough_h1",
+            "release_class": "none",
+            "primitive": "OP_RELEASE",
+            "cid": 1013,
+            "epoch": 2,
+            "params": {},
+            "packet_12d": [
+              4.0,
+              1013.0,
+              2.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "first_nonempty_packet": {
+            "tick": 3000,
+            "phase_before": "VERIFY_TERMINAL",
+            "phase_after": "ABORTED",
+            "selector_action": "H1",
+            "selector_reason": "d3_disabled_passthrough_h1",
+            "release_class": "none",
+            "primitive": "OP_RELEASE",
+            "cid": 1013,
+            "epoch": 2,
+            "params": {},
+            "packet_12d": [
+              4.0,
+              1013.0,
+              2.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "steps_to_first_packet": 1,
+          "trace": [
+            {
+              "tick": 3000,
+              "phase_before": "VERIFY_TERMINAL",
+              "phase_after": "ABORTED",
+              "selector_action": "H1",
+              "selector_reason": "d3_disabled_passthrough_h1",
+              "release_class": "none",
+              "primitive": "OP_RELEASE",
+              "cid": 1013,
+              "epoch": 2,
+              "params": {},
+              "packet_12d": [
+                4.0,
+                1013.0,
+                2.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ]
+        },
+        "H2_D3_only": {
+          "initial_tick_step": {
+            "tick": 3000,
+            "phase_before": "VERIFY_TERMINAL",
+            "phase_after": "ABORTED",
+            "selector_action": "HOLD",
+            "selector_reason": "d3_safe_hold_arm(outside_arm_envelope_dx_0.4150_dy_+0.2200_eff_dy_0.1650)_base(insufficient_phys_budget_trem_12.00_lt_17.50)",
+            "release_class": "none",
+            "primitive": "OP_RELEASE",
+            "cid": 1013,
+            "epoch": 2,
+            "params": {},
+            "packet_12d": [
+              4.0,
+              1013.0,
+              2.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "first_nonempty_packet": {
+            "tick": 3000,
+            "phase_before": "VERIFY_TERMINAL",
+            "phase_after": "ABORTED",
+            "selector_action": "HOLD",
+            "selector_reason": "d3_safe_hold_arm(outside_arm_envelope_dx_0.4150_dy_+0.2200_eff_dy_0.1650)_base(insufficient_phys_budget_trem_12.00_lt_17.50)",
+            "release_class": "none",
+            "primitive": "OP_RELEASE",
+            "cid": 1013,
+            "epoch": 2,
+            "params": {},
+            "packet_12d": [
+              4.0,
+              1013.0,
+              2.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "steps_to_first_packet": 1,
+          "trace": [
+            {
+              "tick": 3000,
+              "phase_before": "VERIFY_TERMINAL",
+              "phase_after": "ABORTED",
+              "selector_action": "HOLD",
+              "selector_reason": "d3_safe_hold_arm(outside_arm_envelope_dx_0.4150_dy_+0.2200_eff_dy_0.1650)_base(insufficient_phys_budget_trem_12.00_lt_17.50)",
+              "release_class": "none",
+              "primitive": "OP_RELEASE",
+              "cid": 1013,
+              "epoch": 2,
+              "params": {},
+              "packet_12d": [
+                4.0,
+                1013.0,
+                2.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ]
+        },
+        "H2_full": {
+          "initial_tick_step": {
+            "tick": 3000,
+            "phase_before": "VERIFY_TERMINAL",
+            "phase_after": "ABORTED",
+            "selector_action": "HOLD",
+            "selector_reason": "d3_safe_hold_arm(outside_arm_envelope_dx_0.4150_dy_+0.2200_eff_dy_0.1650)_base(insufficient_phys_budget_trem_12.00_lt_17.50)",
+            "release_class": "none",
+            "primitive": "OP_RELEASE",
+            "cid": 1013,
+            "epoch": 2,
+            "params": {},
+            "packet_12d": [
+              4.0,
+              1013.0,
+              2.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "first_nonempty_packet": {
+            "tick": 3000,
+            "phase_before": "VERIFY_TERMINAL",
+            "phase_after": "ABORTED",
+            "selector_action": "HOLD",
+            "selector_reason": "d3_safe_hold_arm(outside_arm_envelope_dx_0.4150_dy_+0.2200_eff_dy_0.1650)_base(insufficient_phys_budget_trem_12.00_lt_17.50)",
+            "release_class": "none",
+            "primitive": "OP_RELEASE",
+            "cid": 1013,
+            "epoch": 2,
+            "params": {},
+            "packet_12d": [
+              4.0,
+              1013.0,
+              2.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "steps_to_first_packet": 1,
+          "trace": [
+            {
+              "tick": 3000,
+              "phase_before": "VERIFY_TERMINAL",
+              "phase_after": "ABORTED",
+              "selector_action": "HOLD",
+              "selector_reason": "d3_safe_hold_arm(outside_arm_envelope_dx_0.4150_dy_+0.2200_eff_dy_0.1650)_base(insufficient_phys_budget_trem_12.00_lt_17.50)",
+              "release_class": "none",
+              "primitive": "OP_RELEASE",
+              "cid": 1013,
+              "epoch": 2,
+              "params": {},
+              "packet_12d": [
+                4.0,
+                1013.0,
+                2.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,257 @@
+{
+  "schema_version": "r36a_g1_params_v2",
+  "contract_version": 2,
+  "nominal_vision_lag_ticks": 3,
+  "d2": {
+    "place_z_m": 0.53,
+    "h1_release_xy_err_max_mm": 9.0,
+    "h1_release_ee_z_err_max_mm": 6.5,
+    "h1_max_sub_iters": 8,
+    "stable_distinct_consecutive_sources": 6,
+    "stable_obj_speed_max_ms": 0.025,
+    "max_total_wait_ticks": 18,
+    "max_stale_wait_ticks": 8,
+    "move_arm_multi_drop_wait_min_repeat_age": 2,
+    "stall_min_sub_iters": 2,
+    "stall_ee_z_max_m": 0.548,
+    "stall_dz_progress_max_m": 0.002,
+    "stall_cmd_min_downward_dz_m": -0.002,
+    "stall_xy_err_max_mm": 9.0
+  },
+  "d3": {
+    "common_max_recoveries": 3,
+    "arm_border_dy_m": 0.165,
+    "arm_border_dx_m": [
+      0.36,
+      0.46
+    ],
+    "heading_max_rad": 0.35,
+    "base_dock_offset_m": 0.415,
+    "parallel_dock_x_bounds_m": [
+      -0.25,
+      0.015
+    ],
+    "parallel_dock_y_bounds_m": [
+      0.25,
+      1.35
+    ],
+    "lstation_dock_x_bounds_m": [
+      -0.65,
+      0.35
+    ],
+    "lstation_dock_y_bounds_m": [
+      -0.25,
+      0.265
+    ],
+    "table_b_parallel_bounds_m": [
+      0.37,
+      0.77,
+      0.66,
+      1.28
+    ],
+    "table_b_lstation_bounds_m": [
+      -0.46,
+      0.16,
+      0.62,
+      1.02
+    ],
+    "table_b_z_bounds_m": [
+      0.49,
+      0.56
+    ],
+    "table_b_contact_z_max_m": 0.545,
+    "extra_age_reach_shrink_m_per_tick": 0.004,
+    "extra_age_reach_shrink_cap_m": 0.02,
+    "extra_age_time_margin_s_per_tick": 0.1,
+    "extra_age_time_margin_cap_s": 0.6,
+    "t_arm_phys_s": 10.2,
+    "t_base_1wp_phys_s": 11.2,
+    "t_base_3wp_phys_s": 15.0,
+    "t_base_second_walk_add_s": 2.5,
+    "t_retract_verify_diag_s": 2.15,
+    "claim_budget_role": "diagnostic_only"
+  },
+  "v2_field_table": [
+    {
+      "field": "phase",
+      "type": "str",
+      "unit": "enum",
+      "clock": "task_tick",
+      "missing": "required",
+      "notes": "Current frozen controller phase (DESCEND_PLACE or VERIFY_TERMINAL for H2 overrides)."
+    },
+    {
+      "field": "row",
+      "type": "tuple[float, ...]",
+      "unit": "52-float observable feed",
+      "clock": "mixed_explicit_cols",
+      "missing": "required_len_52",
+      "notes": "Sanitized 52d observable feed; row[3]=0.0 (no wall mono_ns), row[46]=0.0 (no rel_event_flags)."
+    },
+    {
+      "field": "goal_xy",
+      "type": "tuple[float, float]",
+      "unit": "m",
+      "clock": "effective_intent",
+      "missing": "required",
+      "notes": "Currently effective Station B slot (x in (0.39,0.75), y in (0.68,1.26)); future switches withheld."
+    },
+    {
+      "field": "goal_version",
+      "type": "int",
+      "unit": "ordinal",
+      "clock": "effective_intent",
+      "missing": "required_in_{1,2}",
+      "notes": "Monotonic effective goal version; change isolates D2 history, wait window, and descent origin."
+    },
+    {
+      "field": "vision_source_tick",
+      "type": "int | None",
+      "unit": "100 Hz feedback tick",
+      "clock": "vision_source_s",
+      "missing": "None_if_unavailable",
+      "notes": "True source feedback tick s (0 <= s <= t); total source age is t - s (nominal 3)."
+    },
+    {
+      "field": "vision_last_update_tick",
+      "type": "int | None",
+      "unit": "100 Hz feedback tick",
+      "clock": "vision_publish_u",
+      "missing": "None_if_unavailable",
+      "notes": "Most recent feedback tick u where a new usable source frame was published; repeat age is t - u (nominal 0)."
+    },
+    {
+      "field": "previous",
+      "type": "tuple[int, int, int, str] | None",
+      "unit": "(cid, op, epoch, disposition)",
+      "clock": "command_ledger",
+      "missing": "None_before_first_cmd",
+      "notes": "Public disposition of prior command owned by common executor; selector never mutates transactions."
+    },
+    {
+      "field": "last_observed_active",
+      "type": "tuple[int, int, int] | None",
+      "unit": "(active_cmd_id, epoch, first_seen_tick)",
+      "clock": "proprio_feedback",
+      "missing": "None_if_idle",
+      "notes": "Observable active command proxy from feed[6]; explicitly marked proxy, never privileged first-drive truth."
+    },
+    {
+      "field": "remaining_ticks",
+      "type": "int",
+      "unit": "100 Hz ticks",
+      "clock": "task_tick",
+      "missing": "required_4200_minus_t",
+      "notes": "max(0, 4200 - t); remaining_budget_s = remaining_ticks * 0.01."
+    },
+    {
+      "field": "sub_iters",
+      "type": "int",
+      "unit": "count",
+      "clock": "controller_state",
+      "missing": "required_nonneg",
+      "notes": "Frozen controller sub_iters in current phase (0..8 in DESCEND_PLACE)."
+    },
+    {
+      "field": "attempts",
+      "type": "int",
+      "unit": "count",
+      "clock": "controller_state",
+      "missing": "required_0_to_3",
+      "notes": "Frozen controller recovery_attempts under unified cap 3."
+    },
+    {
+      "field": "wait_count",
+      "type": "int",
+      "unit": "count",
+      "clock": "d2_wait_window",
+      "missing": "required_nonneg",
+      "notes": "Committed active H2 WAIT ticks in current placement round (bounded by 18)."
+    },
+    {
+      "field": "stale_wait_count",
+      "type": "int",
+      "unit": "count",
+      "clock": "d2_wait_window",
+      "missing": "required_nonneg",
+      "notes": "Committed active H2 stale-vision WAIT ticks (cap 8, counted inside same 18-tick window)."
+    },
+    {
+      "field": "first_wait_tick",
+      "type": "int | None",
+      "unit": "100 Hz feedback tick",
+      "clock": "d2_wait_window",
+      "missing": "None_before_first_wait",
+      "notes": "Tick of first committed active WAIT in this placement round; never reset by drops/skips/withdrawals."
+    },
+    {
+      "field": "wait_elapsed_ticks",
+      "type": "int",
+      "unit": "100 Hz ticks",
+      "clock": "d2_wait_window",
+      "missing": "0_if_no_wait",
+      "notes": "tick - first_wait_tick when first_wait_tick is set; hard cutoff at >= 18 even across skipped ticks or busy spans."
+    },
+    {
+      "field": "available",
+      "type": "tuple[str, ...]",
+      "unit": "allowed action names",
+      "clock": "supervisor_gate",
+      "missing": "required_subset_of_ALLOWED_ACTIONS",
+      "notes": "Admissible actions supplied by common supervisor; H1 is always admissible."
+    },
+    {
+      "field": "d2_history",
+      "type": "tuple[D2SampleV2, ...]",
+      "unit": "causal D2 sample sequence",
+      "clock": "selected_feedback_ticks",
+      "missing": "empty_outside_D2",
+      "notes": "Causal selected D2 frames in current placement round/goal_version/epoch with source tick, EE z, obj pos/vel, support, pad contacts."
+    },
+    {
+      "field": "last_applied_descent",
+      "type": "AppliedDescentRecordV2 | None",
+      "unit": "record",
+      "clock": "command_ledger",
+      "missing": "None_if_no_applied_descent",
+      "notes": "Origin EE z and status of last actually accepted/applied DESCEND_PLACE command; rejected/withdrawn/unknown never count as progress."
+    },
+    {
+      "field": "last_cmd_tick",
+      "type": "int",
+      "unit": "100 Hz feedback tick",
+      "clock": "controller_state",
+      "missing": "-100_or_-1_if_none",
+      "notes": "Frozen controller last_cmd_tick."
+    },
+    {
+      "field": "phase_enter_tick",
+      "type": "int",
+      "unit": "100 Hz feedback tick",
+      "clock": "controller_state",
+      "missing": "required_nonneg",
+      "notes": "Frozen controller phase_enter_tick."
+    },
+    {
+      "field": "h1_default_action",
+      "type": "str | None",
+      "unit": "enum",
+      "clock": "supervisor_probe",
+      "missing": "optional_inferred_if_None",
+      "notes": "What frozen H1 chose on this opportunity (RELEASE/POLISH/ARM/BASE/HOLD); purely observable from frozen H1 on same row."
+    },
+    {
+      "field": "station_b_yaw_rad",
+      "type": "float",
+      "unit": "rad",
+      "clock": "effective_intent",
+      "missing": "default_0.0",
+      "notes": "Public Station B heading (0.0 for parallel two-station)."
+    }
+  ],
+  "selector_dependencies": {
+    "research/r36a/g1/contract_v2.py": "9b5f214cec0d910fbe9f9c1ce7edd496fd490cf9e27fb657e65b439d540e97b5",
+    "research/r36a/g1/selector_h2_v2.py": "2e58491096795ead520936aed01c62a668ed46299c874067f41d98b194bd85bd"
+  },
+  "external_runtime_dependencies": []
+}
