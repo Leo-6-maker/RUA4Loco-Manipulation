@@ -1,0 +1,41 @@
+{
+  "schema_version": "r35a_a2_screen_manifest_v1",
+  "campaign_tag": "v3_20261226",
+  "a_pre_code_sha": "fcc0a317958cc7c9dd819b96e0663c3927c7cc31",
+  "a2_screen_lock_manifest_sha256": "4ab78474b245a7460c3652a8ab70b8dc25f8647b138d300c5836bc869d245ab8",
+  "a2_proposal_lock_manifest_sha256": "5165e4058d22230e8f6ccb7253fb5cf2bc16d974c618d0227c405401c1ba43d9",
+  "binary_sha256": "c5a5650126cb86e8fe176da6ff91e82351b71b2de8ccbc9fee5f707485dc236a",
+  "frozen_assets_sha256": {
+    "frozen:N1_s29_175632/policy.pt": "b07c2d494a47cdae2a97fd9b2471d8f6f243049741e949414a5d099fa5148e3a",
+    "frozen:WbcBridgeCore.cpp.o": "0c96d22781e42c0f62ad9d3641d6840e2a793a9cc99799b09347148773325a83",
+    "frozen:arx5_ac1_floating.urdf": "403ce252c525437d66aa361a8a65b90bfe2b69dad0fcb1f7a17109582c7261bc",
+    "frozen:base.yaml": "b42c80faa2bb9e910cba0de65e0de9952d9c27643a9184a2475972bc1b642381",
+    "frozen:go2_x5.xml": "866fdf1fe40d81f72f430efa49254506588a86e3fc82b8ec60933e8f2c7e997a",
+    "frozen:scene.xml": "f85a5138ea76e4f60fead6281dc6b03b91455c738e4a0266875d3854aef7cec1",
+    "frozen:task_floating.info": "0b69bd58db364a01e87331b0e4e777a9684fda18a4f67fa60aee55174f72dcca",
+    "research/r34/PROTOCOL34.md": "9128714293fe43af5b775eb1a4839abeec0489f54ad6b42c30e424dc33fdb6b5",
+    "research/r34/scenes/scene_l_station.xml": "e381ef098b1bae8b85b8687a3aed872435efeed41f68a567bf594947dd9dc19c",
+    "research/r34/scenes/scene_two_station.xml": "a24203efa44762cf10bb0c60d44de2ef8650e2fc95fb7837a167a2ae5f98275a"
+  },
+  "scanned_count": 36,
+  "admitted_count": 7,
+  "cell_quotas": {
+    "T1_in": 0,
+    "T1_out": 0,
+    "T2_in": 2,
+    "T2_out": 2,
+    "T3_in": 2,
+    "T3_out": 1
+  },
+  "safety_stops": 0,
+  "yaw_only_mismatch_count": 0,
+  "cancel_caused_walk_stop_b_count": 22,
+  "grip_slip_zero_offset_count": 14,
+  "counterfactual_42_cells_executed": false,
+  "files_sha256": {
+    "a2_prefix_screen.csv": "fee3179bfee465ce99cd555af306775062610a22fba523f25b2c26f7a54dc47a",
+    "a2_disturbance_telemetry.csv": "2d0214d19b0de91707ef512c743ea5777f30866797e2847cb658245e740e8aff",
+    "a2_admitted_states.json": "543a724a1e6fb060094bb2fddeb27d96e8f0ed5e0c98aaf4a7de01daf9aefcac",
+    "A2_SCREEN_REPORT.md": "e1108210f5ad641977a0c44a130607a6d3968f590f8ac6693b4d9ae8ec557e87"
+  }
+}
