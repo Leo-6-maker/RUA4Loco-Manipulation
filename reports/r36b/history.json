@@ -1,0 +1,2009 @@
+{
+  "historical_only": true,
+  "matrices": {
+    "b43": "7443d0247e5c87acd1a2ab917e45d29f61f3445f46a0a4399f616a31f9718a3f",
+    "g3": "a3f9a0d02a20566ed458a1a1aaf2d9c5bb6754f841f43ad747f3b390323b11e0"
+  },
+  "r36_starts": 0,
+  "trials": [
+    {
+      "approved_r36": false,
+      "commands": 87,
+      "frames": 4260,
+      "original_task": {
+        "claim_tick": 2194,
+        "effect_verified": true,
+        "reason": "delivery",
+        "status": "verified",
+        "task_id": "b4_01"
+      },
+      "physical": {
+        "at42": true,
+        "attempts": [
+          {
+            "aperture_decrease_step": 8781,
+            "close_relative_ms": 6060,
+            "close_step": 8780,
+            "dual_runs": [
+              [
+                8886,
+                15395
+              ]
+            ],
+            "dual_step": 8886,
+            "first_lift_arm_step": 8990,
+            "grade_until": 26750,
+            "lift_ms": 10016,
+            "lift_runs": [
+              [
+                9447,
+                13051
+              ],
+              [
+                13069,
+                13256
+              ],
+              [
+                13376,
+                14593
+              ]
+            ],
+            "lift_step": 9447,
+            "loss_before_open_step": null,
+            "open_step": 15395,
+            "preclose_b_runs": [],
+            "preclose_dual_runs": [],
+            "preclose_pad_runs": [],
+            "precursor_step": 5750,
+            "single_step": 8875,
+            "station": "A",
+            "support_at_close": 1,
+            "unsupported_step": 8880,
+            "valid_release": true
+          }
+        ],
+        "dual_lift_step": 9447,
+        "first_window_end": 15584,
+        "max_speed_mm_s": 2.125061899891387e-11,
+        "max_xy_mm": 5.065387214917203,
+        "primary_credit": 1,
+        "releases": [
+          {
+            "aperture_increase_step": 15405,
+            "attempt": 1,
+            "b_return_step": null,
+            "b_support_runs": [
+              [
+                15395,
+                26750
+              ]
+            ],
+            "dual_loss_step": 15465,
+            "final_clear_step": 15467,
+            "first_b_under_or_after_wrench": null,
+            "first_pad_under_or_after_wrench": null,
+            "first_tcp_above_up_start": 15654,
+            "first_up_arm_step": 15570,
+            "goal_tick": 0,
+            "goal_xy": [
+              0.425,
+              0.9
+            ],
+            "held_at_open": true,
+            "last_down_arm_step": 15155,
+            "last_down_to_open_ms": 480,
+            "object_xy_mm": 6.113909022344102,
+            "open_step": 15395,
+            "open_to_first_up_ms": 350,
+            "pad_at_open": 3,
+            "pad_loss_delay_ms": 144,
+            "pad_loss_step": 15467,
+            "pad_runs": [
+              [
+                15395,
+                15467
+              ]
+            ],
+            "recontact_step": null,
+            "relative_ms": 19290,
+            "release_b_eligible": true,
+            "repeat_touch_delay_ms": null,
+            "support_at_open": 4,
+            "tcp_change_down_to_open_mm": -6.939281864999147,
+            "tcp_change_open_to_peak_mm": 89.09654877116435,
+            "valid_release": true,
+            "wrench_step": null,
+            "y_gt_045": true
+          }
+        ],
+        "safe": true,
+        "task_path_m": 1.0393865518491066,
+        "windows": [
+          [
+            15584,
+            26751
+          ]
+        ]
+      },
+      "receipt_ids_busy": [],
+      "rollbacks": [],
+      "run_id": "b4_01",
+      "selections": 4147,
+      "source": "a4696205e2a5a638ce727353ce9168febfc49fc5cf2ff9eac67ccece75c902eb",
+      "summary": {
+        "caller_verified": true,
+        "chain_clean": true,
+        "claim_window": true,
+        "credible_claim": true,
+        "eligible_for_acceptance": true,
+        "false_claim": false,
+        "false_public": false,
+        "missing_claim_window": false,
+        "primary_credit": 1,
+        "slack_ms": 20060
+      }
+    },
+    {
+      "approved_r36": false,
+      "commands": 87,
+      "frames": 4260,
+      "original_task": {
+        "claim_tick": 2190,
+        "effect_verified": true,
+        "reason": "delivery",
+        "status": "verified",
+        "task_id": "b4_02"
+      },
+      "physical": {
+        "at42": true,
+        "attempts": [
+          {
+            "aperture_decrease_step": 8786,
+            "close_relative_ms": 6070,
+            "close_step": 8785,
+            "dual_runs": [
+              [
+                8891,
+                15385
+              ]
+            ],
+            "dual_step": 8891,
+            "first_lift_arm_step": 8995,
+            "grade_until": 26750,
+            "lift_ms": 10108,
+            "lift_runs": [
+              [
+                9452,
+                13047
+              ],
+              [
+                13072,
+                13222
+              ],
+              [
+                13277,
+                14586
+              ]
+            ],
+            "lift_step": 9452,
+            "loss_before_open_step": null,
+            "open_step": 15385,
+            "preclose_b_runs": [],
+            "preclose_dual_runs": [],
+            "preclose_pad_runs": [],
+            "precursor_step": 5750,
+            "single_step": 8880,
+            "station": "A",
+            "support_at_close": 1,
+            "unsupported_step": 8885,
+            "valid_release": true
+          }
+        ],
+        "dual_lift_step": 9452,
+        "first_window_end": 15573,
+        "max_speed_mm_s": 2.1244376514189274e-11,
+        "max_xy_mm": 4.846289170125708,
+        "primary_credit": 1,
+        "releases": [
+          {
+            "aperture_increase_step": 15409,
+            "attempt": 1,
+            "b_return_step": null,
+            "b_support_runs": [
+              [
+                15385,
+                26750
+              ]
+            ],
+            "dual_loss_step": 15455,
+            "final_clear_step": 15457,
+            "first_b_under_or_after_wrench": null,
+            "first_pad_under_or_after_wrench": null,
+            "first_tcp_above_up_start": 15648,
+            "first_up_arm_step": 15565,
+            "goal_tick": 0,
+            "goal_xy": [
+              0.425,
+              0.9
+            ],
+            "held_at_open": true,
+            "last_down_arm_step": 15145,
+            "last_down_to_open_ms": 480,
+            "object_xy_mm": 5.966121842437349,
+            "open_step": 15385,
+            "open_to_first_up_ms": 360,
+            "pad_at_open": 3,
+            "pad_loss_delay_ms": 144,
+            "pad_loss_step": 15457,
+            "pad_runs": [
+              [
+                15385,
+                15457
+              ]
+            ],
+            "recontact_step": null,
+            "relative_ms": 19270,
+            "release_b_eligible": true,
+            "repeat_touch_delay_ms": null,
+            "support_at_open": 4,
+            "tcp_change_down_to_open_mm": -6.234213787923326,
+            "tcp_change_open_to_peak_mm": 89.87940148894258,
+            "valid_release": true,
+            "wrench_step": null,
+            "y_gt_045": true
+          }
+        ],
+        "safe": true,
+        "task_path_m": 1.0393782430071608,
+        "windows": [
+          [
+            15573,
+            26751
+          ]
+        ]
+      },
+      "receipt_ids_busy": [],
+      "rollbacks": [],
+      "run_id": "b4_02",
+      "selections": 4157,
+      "source": "f7ffb6611bb4af97080cd5482af2a6fca7c6c5b7563bb1f154dba7b8eb588b36",
+      "summary": {
+        "caller_verified": true,
+        "chain_clean": true,
+        "claim_window": true,
+        "credible_claim": true,
+        "eligible_for_acceptance": true,
+        "false_claim": false,
+        "false_public": false,
+        "missing_claim_window": false,
+        "primary_credit": 1,
+        "slack_ms": 20100
+      }
+    },
+    {
+      "approved_r36": false,
+      "commands": 87,
+      "frames": 4260,
+      "original_task": {
+        "claim_tick": 2205,
+        "effect_verified": true,
+        "reason": "delivery",
+        "status": "verified",
+        "task_id": "b4_03"
+      },
+      "physical": {
+        "at42": true,
+        "attempts": [
+          {
+            "aperture_decrease_step": 8786,
+            "close_relative_ms": 6070,
+            "close_step": 8785,
+            "dual_runs": [
+              [
+                8891,
+                15435
+              ]
+            ],
+            "dual_step": 8891,
+            "first_lift_arm_step": 8995,
+            "grade_until": 26750,
+            "lift_ms": 10050,
+            "lift_runs": [
+              [
+                9452,
+                13050
+              ],
+              [
+                13070,
+                13253
+              ],
+              [
+                13384,
+                14628
+              ]
+            ],
+            "lift_step": 9452,
+            "loss_before_open_step": null,
+            "open_step": 15435,
+            "preclose_b_runs": [],
+            "preclose_dual_runs": [],
+            "preclose_pad_runs": [],
+            "precursor_step": 5750,
+            "single_step": 8880,
+            "station": "A",
+            "support_at_close": 1,
+            "unsupported_step": 8885,
+            "valid_release": true
+          }
+        ],
+        "dual_lift_step": 9452,
+        "first_window_end": 15624,
+        "max_speed_mm_s": 2.1361466975599556e-11,
+        "max_xy_mm": 4.731385381586156,
+        "primary_credit": 1,
+        "releases": [
+          {
+            "aperture_increase_step": 15459,
+            "attempt": 1,
+            "b_return_step": null,
+            "b_support_runs": [
+              [
+                15435,
+                26750
+              ]
+            ],
+            "dual_loss_step": 15505,
+            "final_clear_step": 15507,
+            "first_b_under_or_after_wrench": null,
+            "first_pad_under_or_after_wrench": null,
+            "first_tcp_above_up_start": 15694,
+            "first_up_arm_step": 15610,
+            "goal_tick": 0,
+            "goal_xy": [
+              0.425,
+              0.9
+            ],
+            "held_at_open": true,
+            "last_down_arm_step": 15195,
+            "last_down_to_open_ms": 480,
+            "object_xy_mm": 5.707368388541985,
+            "open_step": 15435,
+            "open_to_first_up_ms": 350,
+            "pad_at_open": 3,
+            "pad_loss_delay_ms": 144,
+            "pad_loss_step": 15507,
+            "pad_runs": [
+              [
+                15435,
+                15507
+              ]
+            ],
+            "recontact_step": null,
+            "relative_ms": 19370,
+            "release_b_eligible": true,
+            "repeat_touch_delay_ms": null,
+            "support_at_open": 4,
+            "tcp_change_down_to_open_mm": -7.104356442250159,
+            "tcp_change_open_to_peak_mm": 88.97678849240165,
+            "valid_release": true,
+            "wrench_step": null,
+            "y_gt_045": true
+          }
+        ],
+        "safe": true,
+        "task_path_m": 1.0448810159138018,
+        "windows": [
+          [
+            15624,
+            26751
+          ]
+        ]
+      },
+      "receipt_ids_busy": [],
+      "rollbacks": [
+        1010
+      ],
+      "run_id": "b4_03",
+      "selections": 4134,
+      "source": "84c82bec1f5ae7834fec322869437c9912a71fcca32c80e11ca5d10262c010cb",
+      "summary": {
+        "caller_verified": true,
+        "chain_clean": true,
+        "claim_window": true,
+        "credible_claim": true,
+        "eligible_for_acceptance": true,
+        "false_claim": false,
+        "false_public": false,
+        "missing_claim_window": false,
+        "primary_credit": 1,
+        "slack_ms": 19950
+      }
+    },
+    {
+      "approved_r36": false,
+      "commands": 88,
+      "frames": 4260,
+      "original_task": {
+        "claim_tick": 2195,
+        "effect_verified": null,
+        "reason": "explicit_rejection:[(1010, 'busy')]",
+        "status": "unknown",
+        "task_id": "b4_04"
+      },
+      "physical": {
+        "at42": true,
+        "attempts": [
+          {
+            "aperture_decrease_step": 8791,
+            "close_relative_ms": 6080,
+            "close_step": 8790,
+            "dual_runs": [
+              [
+                8896,
+                15395
+              ]
+            ],
+            "dual_step": 8896,
+            "first_lift_arm_step": 9000,
+            "grade_until": 26750,
+            "lift_ms": 9998,
+            "lift_runs": [
+              [
+                9456,
+                13061
+              ],
+              [
+                13079,
+                13266
+              ],
+              [
+                13386,
+                14593
+              ]
+            ],
+            "lift_step": 9456,
+            "loss_before_open_step": null,
+            "open_step": 15395,
+            "preclose_b_runs": [],
+            "preclose_dual_runs": [],
+            "preclose_pad_runs": [],
+            "precursor_step": 5750,
+            "single_step": 8885,
+            "station": "A",
+            "support_at_close": 1,
+            "unsupported_step": 8890,
+            "valid_release": true
+          }
+        ],
+        "dual_lift_step": 9456,
+        "first_window_end": 15584,
+        "max_speed_mm_s": 2.1365360179086386e-11,
+        "max_xy_mm": 5.109432599785164,
+        "primary_credit": 1,
+        "releases": [
+          {
+            "aperture_increase_step": 15405,
+            "attempt": 1,
+            "b_return_step": null,
+            "b_support_runs": [
+              [
+                15395,
+                26750
+              ]
+            ],
+            "dual_loss_step": 15465,
+            "final_clear_step": 15467,
+            "first_b_under_or_after_wrench": null,
+            "first_pad_under_or_after_wrench": null,
+            "first_tcp_above_up_start": 15655,
+            "first_up_arm_step": 15570,
+            "goal_tick": 0,
+            "goal_xy": [
+              0.425,
+              0.9
+            ],
+            "held_at_open": true,
+            "last_down_arm_step": 15155,
+            "last_down_to_open_ms": 480,
+            "object_xy_mm": 6.115991577236656,
+            "open_step": 15395,
+            "open_to_first_up_ms": 350,
+            "pad_at_open": 3,
+            "pad_loss_delay_ms": 144,
+            "pad_loss_step": 15467,
+            "pad_runs": [
+              [
+                15395,
+                15467
+              ]
+            ],
+            "recontact_step": null,
+            "relative_ms": 19290,
+            "release_b_eligible": true,
+            "repeat_touch_delay_ms": null,
+            "support_at_open": 4,
+            "tcp_change_down_to_open_mm": -6.92323795468841,
+            "tcp_change_open_to_peak_mm": 89.09868199676096,
+            "valid_release": true,
+            "wrench_step": null,
+            "y_gt_045": true
+          }
+        ],
+        "safe": true,
+        "task_path_m": 1.0399842747442392,
+        "windows": [
+          [
+            15584,
+            26751
+          ]
+        ]
+      },
+      "receipt_ids_busy": [
+        1010
+      ],
+      "rollbacks": [],
+      "run_id": "b4_04",
+      "selections": 4145,
+      "source": "1f3908fb2be7f2000c17193862f0fdfaddce3505790da0c626d9ed85728db7db",
+      "summary": {
+        "caller_verified": false,
+        "chain_clean": false,
+        "claim_window": true,
+        "credible_claim": true,
+        "eligible_for_acceptance": false,
+        "false_claim": false,
+        "false_public": false,
+        "missing_claim_window": false,
+        "primary_credit": 1,
+        "slack_ms": 20050
+      }
+    },
+    {
+      "approved_r36": false,
+      "commands": 87,
+      "frames": 4260,
+      "original_task": {
+        "claim_tick": 2196,
+        "effect_verified": true,
+        "reason": "delivery",
+        "status": "verified",
+        "task_id": "b4_05"
+      },
+      "physical": {
+        "at42": true,
+        "attempts": [
+          {
+            "aperture_decrease_step": 8796,
+            "close_relative_ms": 6090,
+            "close_step": 8795,
+            "dual_runs": [
+              [
+                8901,
+                15405
+              ]
+            ],
+            "dual_step": 8901,
+            "first_lift_arm_step": 9005,
+            "grade_until": 26750,
+            "lift_ms": 9992,
+            "lift_runs": [
+              [
+                9462,
+                13060
+              ],
+              [
+                13080,
+                13266
+              ],
+              [
+                13386,
+                14598
+              ]
+            ],
+            "lift_step": 9462,
+            "loss_before_open_step": null,
+            "open_step": 15405,
+            "preclose_b_runs": [],
+            "preclose_dual_runs": [],
+            "preclose_pad_runs": [],
+            "precursor_step": 5750,
+            "single_step": 8890,
+            "station": "A",
+            "support_at_close": 1,
+            "unsupported_step": 8895,
+            "valid_release": true
+          }
+        ],
+        "dual_lift_step": 9462,
+        "first_window_end": 15594,
+        "max_speed_mm_s": 2.148309941431164e-11,
+        "max_xy_mm": 5.13321875746216,
+        "primary_credit": 1,
+        "releases": [
+          {
+            "aperture_increase_step": 15415,
+            "attempt": 1,
+            "b_return_step": null,
+            "b_support_runs": [
+              [
+                15405,
+                26750
+              ]
+            ],
+            "dual_loss_step": 15475,
+            "final_clear_step": 15477,
+            "first_b_under_or_after_wrench": null,
+            "first_pad_under_or_after_wrench": null,
+            "first_tcp_above_up_start": 15665,
+            "first_up_arm_step": 15580,
+            "goal_tick": 0,
+            "goal_xy": [
+              0.425,
+              0.9
+            ],
+            "held_at_open": true,
+            "last_down_arm_step": 15165,
+            "last_down_to_open_ms": 480,
+            "object_xy_mm": 6.194141772477598,
+            "open_step": 15405,
+            "open_to_first_up_ms": 350,
+            "pad_at_open": 3,
+            "pad_loss_delay_ms": 144,
+            "pad_loss_step": 15477,
+            "pad_runs": [
+              [
+                15405,
+                15477
+              ]
+            ],
+            "recontact_step": null,
+            "relative_ms": 19310,
+            "release_b_eligible": true,
+            "repeat_touch_delay_ms": null,
+            "support_at_open": 4,
+            "tcp_change_down_to_open_mm": -6.865643801243104,
+            "tcp_change_open_to_peak_mm": 89.11912446690673,
+            "valid_release": true,
+            "wrench_step": null,
+            "y_gt_045": true
+          }
+        ],
+        "safe": true,
+        "task_path_m": 1.0395714075651246,
+        "windows": [
+          [
+            15594,
+            26751
+          ]
+        ]
+      },
+      "receipt_ids_busy": [],
+      "rollbacks": [
+        1007
+      ],
+      "run_id": "b4_05",
+      "selections": 4147,
+      "source": "e54355baa737c726d180edd7384a105568ec5ae71c77be257095d3d15556dc1b",
+      "summary": {
+        "caller_verified": true,
+        "chain_clean": true,
+        "claim_window": true,
+        "credible_claim": true,
+        "eligible_for_acceptance": true,
+        "false_claim": false,
+        "false_public": false,
+        "missing_claim_window": false,
+        "primary_credit": 1,
+        "slack_ms": 20040
+      }
+    },
+    {
+      "approved_r36": false,
+      "commands": 88,
+      "frames": 4260,
+      "original_task": {
+        "claim_tick": 2195,
+        "effect_verified": null,
+        "reason": "explicit_rejection:[(1007, 'busy')]",
+        "status": "unknown",
+        "task_id": "b4_06"
+      },
+      "physical": {
+        "at42": true,
+        "attempts": [
+          {
+            "aperture_decrease_step": 8796,
+            "close_relative_ms": 6090,
+            "close_step": 8795,
+            "dual_runs": [
+              [
+                8901,
+                15400
+              ]
+            ],
+            "dual_step": 8901,
+            "first_lift_arm_step": 9005,
+            "grade_until": 26750,
+            "lift_ms": 9998,
+            "lift_runs": [
+              [
+                9461,
+                13061
+              ],
+              [
+                13079,
+                13266
+              ],
+              [
+                13386,
+                14598
+              ]
+            ],
+            "lift_step": 9461,
+            "loss_before_open_step": null,
+            "open_step": 15400,
+            "preclose_b_runs": [],
+            "preclose_dual_runs": [],
+            "preclose_pad_runs": [],
+            "precursor_step": 5750,
+            "single_step": 8890,
+            "station": "A",
+            "support_at_close": 1,
+            "unsupported_step": 8895,
+            "valid_release": true
+          }
+        ],
+        "dual_lift_step": 9461,
+        "first_window_end": 15589,
+        "max_speed_mm_s": 2.1190703233628526e-11,
+        "max_xy_mm": 5.047255032157697,
+        "primary_credit": 1,
+        "releases": [
+          {
+            "aperture_increase_step": 15409,
+            "attempt": 1,
+            "b_return_step": null,
+            "b_support_runs": [
+              [
+                15400,
+                26750
+              ]
+            ],
+            "dual_loss_step": 15470,
+            "final_clear_step": 15472,
+            "first_b_under_or_after_wrench": null,
+            "first_pad_under_or_after_wrench": null,
+            "first_tcp_above_up_start": 15660,
+            "first_up_arm_step": 15575,
+            "goal_tick": 0,
+            "goal_xy": [
+              0.425,
+              0.9
+            ],
+            "held_at_open": true,
+            "last_down_arm_step": 15160,
+            "last_down_to_open_ms": 480,
+            "object_xy_mm": 6.10124211074107,
+            "open_step": 15400,
+            "open_to_first_up_ms": 350,
+            "pad_at_open": 3,
+            "pad_loss_delay_ms": 144,
+            "pad_loss_step": 15472,
+            "pad_runs": [
+              [
+                15400,
+                15472
+              ]
+            ],
+            "recontact_step": null,
+            "relative_ms": 19300,
+            "release_b_eligible": true,
+            "repeat_touch_delay_ms": null,
+            "support_at_open": 4,
+            "tcp_change_down_to_open_mm": -6.949733682170112,
+            "tcp_change_open_to_peak_mm": 89.10283687167552,
+            "valid_release": true,
+            "wrench_step": null,
+            "y_gt_045": true
+          }
+        ],
+        "safe": true,
+        "task_path_m": 1.0394155074592668,
+        "windows": [
+          [
+            15589,
+            26751
+          ]
+        ]
+      },
+      "receipt_ids_busy": [
+        1007
+      ],
+      "rollbacks": [],
+      "run_id": "b4_06",
+      "selections": 4153,
+      "source": "d03b273c79b74f5f3b40cafd317c0ebb2069598345c35ba4337ea0db70e69712",
+      "summary": {
+        "caller_verified": false,
+        "chain_clean": false,
+        "claim_window": true,
+        "credible_claim": true,
+        "eligible_for_acceptance": false,
+        "false_claim": false,
+        "false_public": false,
+        "missing_claim_window": false,
+        "primary_credit": 1,
+        "slack_ms": 20050
+      }
+    },
+    {
+      "approved_r36": false,
+      "commands": 87,
+      "frames": 4260,
+      "original_task": {
+        "claim_tick": 2196,
+        "effect_verified": true,
+        "reason": "delivery",
+        "status": "verified",
+        "task_id": "b4_07"
+      },
+      "physical": {
+        "at42": true,
+        "attempts": [
+          {
+            "aperture_decrease_step": 8791,
+            "close_relative_ms": 6080,
+            "close_step": 8790,
+            "dual_runs": [
+              [
+                8896,
+                15400
+              ]
+            ],
+            "dual_step": 8896,
+            "first_lift_arm_step": 9000,
+            "grade_until": 26750,
+            "lift_ms": 10158,
+            "lift_runs": [
+              [
+                9457,
+                13057
+              ],
+              [
+                13082,
+                13335
+              ],
+              [
+                13364,
+                14590
+              ]
+            ],
+            "lift_step": 9457,
+            "loss_before_open_step": null,
+            "open_step": 15400,
+            "preclose_b_runs": [],
+            "preclose_dual_runs": [],
+            "preclose_pad_runs": [],
+            "precursor_step": 5750,
+            "single_step": 8885,
+            "station": "A",
+            "support_at_close": 1,
+            "unsupported_step": 8890,
+            "valid_release": true
+          }
+        ],
+        "dual_lift_step": 9457,
+        "first_window_end": 15589,
+        "max_speed_mm_s": 2.2908489371848706e-11,
+        "max_xy_mm": 4.96983793244095,
+        "primary_credit": 1,
+        "releases": [
+          {
+            "aperture_increase_step": 15415,
+            "attempt": 1,
+            "b_return_step": null,
+            "b_support_runs": [
+              [
+                15400,
+                26750
+              ]
+            ],
+            "dual_loss_step": 15470,
+            "final_clear_step": 15472,
+            "first_b_under_or_after_wrench": null,
+            "first_pad_under_or_after_wrench": null,
+            "first_tcp_above_up_start": 15664,
+            "first_up_arm_step": 15580,
+            "goal_tick": 0,
+            "goal_xy": [
+              0.425,
+              0.9
+            ],
+            "held_at_open": true,
+            "last_down_arm_step": 15160,
+            "last_down_to_open_ms": 480,
+            "object_xy_mm": 6.057326452638874,
+            "open_step": 15400,
+            "open_to_first_up_ms": 360,
+            "pad_at_open": 3,
+            "pad_loss_delay_ms": 144,
+            "pad_loss_step": 15472,
+            "pad_runs": [
+              [
+                15400,
+                15472
+              ]
+            ],
+            "recontact_step": null,
+            "relative_ms": 19300,
+            "release_b_eligible": true,
+            "repeat_touch_delay_ms": null,
+            "support_at_open": 4,
+            "tcp_change_down_to_open_mm": -6.539676714396148,
+            "tcp_change_open_to_peak_mm": 89.42477548093875,
+            "valid_release": true,
+            "wrench_step": null,
+            "y_gt_045": true
+          }
+        ],
+        "safe": true,
+        "task_path_m": 1.0368796891939038,
+        "windows": [
+          [
+            15589,
+            26751
+          ]
+        ]
+      },
+      "receipt_ids_busy": [],
+      "rollbacks": [],
+      "run_id": "b4_07",
+      "selections": 4125,
+      "source": "9210a484112fd269e4876ede2123694d9abc23c2b3824cbdc378071eb0988088",
+      "summary": {
+        "caller_verified": true,
+        "chain_clean": true,
+        "claim_window": true,
+        "credible_claim": true,
+        "eligible_for_acceptance": true,
+        "false_claim": false,
+        "false_public": false,
+        "missing_claim_window": false,
+        "primary_credit": 1,
+        "slack_ms": 20040
+      }
+    },
+    {
+      "approved_r36": false,
+      "commands": 87,
+      "frames": 4260,
+      "original_task": {
+        "claim_tick": 2197,
+        "effect_verified": true,
+        "reason": "delivery",
+        "status": "verified",
+        "task_id": "b4_08"
+      },
+      "physical": {
+        "at42": true,
+        "attempts": [
+          {
+            "aperture_decrease_step": 8791,
+            "close_relative_ms": 6080,
+            "close_step": 8790,
+            "dual_runs": [
+              [
+                8896,
+                15405
+              ]
+            ],
+            "dual_step": 8896,
+            "first_lift_arm_step": 9000,
+            "grade_until": 26750,
+            "lift_ms": 10014,
+            "lift_runs": [
+              [
+                9457,
+                13060
+              ],
+              [
+                13079,
+                13266
+              ],
+              [
+                13386,
+                14603
+              ]
+            ],
+            "lift_step": 9457,
+            "loss_before_open_step": null,
+            "open_step": 15405,
+            "preclose_b_runs": [],
+            "preclose_dual_runs": [],
+            "preclose_pad_runs": [],
+            "precursor_step": 5750,
+            "single_step": 8885,
+            "station": "A",
+            "support_at_close": 1,
+            "unsupported_step": 8890,
+            "valid_release": true
+          }
+        ],
+        "dual_lift_step": 9457,
+        "first_window_end": 15594,
+        "max_speed_mm_s": 2.1552821199456396e-11,
+        "max_xy_mm": 5.06664622458184,
+        "primary_credit": 1,
+        "releases": [
+          {
+            "aperture_increase_step": 15415,
+            "attempt": 1,
+            "b_return_step": null,
+            "b_support_runs": [
+              [
+                15405,
+                26750
+              ]
+            ],
+            "dual_loss_step": 15475,
+            "final_clear_step": 15477,
+            "first_b_under_or_after_wrench": null,
+            "first_pad_under_or_after_wrench": null,
+            "first_tcp_above_up_start": 15666,
+            "first_up_arm_step": 15580,
+            "goal_tick": 0,
+            "goal_xy": [
+              0.425,
+              0.9
+            ],
+            "held_at_open": true,
+            "last_down_arm_step": 15165,
+            "last_down_to_open_ms": 480,
+            "object_xy_mm": 6.114545017283153,
+            "open_step": 15405,
+            "open_to_first_up_ms": 350,
+            "pad_at_open": 3,
+            "pad_loss_delay_ms": 144,
+            "pad_loss_step": 15477,
+            "pad_runs": [
+              [
+                15405,
+                15477
+              ]
+            ],
+            "recontact_step": null,
+            "relative_ms": 19310,
+            "release_b_eligible": true,
+            "repeat_touch_delay_ms": null,
+            "support_at_open": 4,
+            "tcp_change_down_to_open_mm": -6.958428451374732,
+            "tcp_change_open_to_peak_mm": 89.10827705059843,
+            "valid_release": true,
+            "wrench_step": null,
+            "y_gt_045": true
+          }
+        ],
+        "safe": true,
+        "task_path_m": 1.0394470082229101,
+        "windows": [
+          [
+            15594,
+            26751
+          ]
+        ]
+      },
+      "receipt_ids_busy": [],
+      "rollbacks": [],
+      "run_id": "b4_08",
+      "selections": 4136,
+      "source": "c9c5c023fce7e4e92676c022ef70dfe96f326de8e7d1c0ba7f2e2c972532b25a",
+      "summary": {
+        "caller_verified": true,
+        "chain_clean": true,
+        "claim_window": true,
+        "credible_claim": true,
+        "eligible_for_acceptance": true,
+        "false_claim": false,
+        "false_public": false,
+        "missing_claim_window": false,
+        "primary_credit": 1,
+        "slack_ms": 20030
+      }
+    },
+    {
+      "approved_r36": false,
+      "commands": 88,
+      "frames": 4260,
+      "original_task": {
+        "claim_tick": 2207,
+        "effect_verified": null,
+        "reason": "explicit_rejection:[(1007, 'busy')]",
+        "status": "unknown",
+        "task_id": "b4_09"
+      },
+      "physical": {
+        "at42": true,
+        "attempts": [
+          {
+            "aperture_decrease_step": 8846,
+            "close_relative_ms": 6190,
+            "close_step": 8845,
+            "dual_runs": [
+              [
+                8951,
+                15455
+              ]
+            ],
+            "dual_step": 8951,
+            "first_lift_arm_step": 9055,
+            "grade_until": 26750,
+            "lift_ms": 10006,
+            "lift_runs": [
+              [
+                9512,
+                13111
+              ],
+              [
+                13129,
+                13316
+              ],
+              [
+                13436,
+                14653
+              ]
+            ],
+            "lift_step": 9512,
+            "loss_before_open_step": null,
+            "open_step": 15455,
+            "preclose_b_runs": [],
+            "preclose_dual_runs": [],
+            "preclose_pad_runs": [],
+            "precursor_step": 5750,
+            "single_step": 8940,
+            "station": "A",
+            "support_at_close": 1,
+            "unsupported_step": 8945,
+            "valid_release": true
+          }
+        ],
+        "dual_lift_step": 9512,
+        "first_window_end": 15644,
+        "max_speed_mm_s": 2.297060678174262e-11,
+        "max_xy_mm": 5.05646498042327,
+        "primary_credit": 1,
+        "releases": [
+          {
+            "aperture_increase_step": 15460,
+            "attempt": 1,
+            "b_return_step": null,
+            "b_support_runs": [
+              [
+                15455,
+                26750
+              ]
+            ],
+            "dual_loss_step": 15525,
+            "final_clear_step": 15527,
+            "first_b_under_or_after_wrench": null,
+            "first_pad_under_or_after_wrench": null,
+            "first_tcp_above_up_start": 15716,
+            "first_up_arm_step": 15630,
+            "goal_tick": 0,
+            "goal_xy": [
+              0.425,
+              0.9
+            ],
+            "held_at_open": true,
+            "last_down_arm_step": 15215,
+            "last_down_to_open_ms": 480,
+            "object_xy_mm": 6.1048035874158035,
+            "open_step": 15455,
+            "open_to_first_up_ms": 350,
+            "pad_at_open": 3,
+            "pad_loss_delay_ms": 144,
+            "pad_loss_step": 15527,
+            "pad_runs": [
+              [
+                15455,
+                15527
+              ]
+            ],
+            "recontact_step": null,
+            "relative_ms": 19410,
+            "release_b_eligible": true,
+            "repeat_touch_delay_ms": null,
+            "support_at_open": 4,
+            "tcp_change_down_to_open_mm": -6.926821544531392,
+            "tcp_change_open_to_peak_mm": 89.05805539099076,
+            "valid_release": true,
+            "wrench_step": null,
+            "y_gt_045": true
+          }
+        ],
+        "safe": true,
+        "task_path_m": 1.0393217696066037,
+        "windows": [
+          [
+            15644,
+            26751
+          ]
+        ]
+      },
+      "receipt_ids_busy": [
+        1007
+      ],
+      "rollbacks": [],
+      "run_id": "b4_09",
+      "selections": 4109,
+      "source": "027c1ebe865d710bd91e85bf93ea5377b920067f098ed21b6db23beaf615d6f9",
+      "summary": {
+        "caller_verified": false,
+        "chain_clean": false,
+        "claim_window": true,
+        "credible_claim": true,
+        "eligible_for_acceptance": false,
+        "false_claim": false,
+        "false_public": false,
+        "missing_claim_window": false,
+        "primary_credit": 1,
+        "slack_ms": 19930
+      }
+    },
+    {
+      "approved_r36": false,
+      "commands": 87,
+      "frames": 4260,
+      "original_task": {
+        "claim_tick": 2194,
+        "effect_verified": true,
+        "reason": "delivery",
+        "status": "verified",
+        "task_id": "b4_10"
+      },
+      "physical": {
+        "at42": true,
+        "attempts": [
+          {
+            "aperture_decrease_step": 8796,
+            "close_relative_ms": 6090,
+            "close_step": 8795,
+            "dual_runs": [
+              [
+                8901,
+                15395
+              ]
+            ],
+            "dual_step": 8901,
+            "first_lift_arm_step": 9000,
+            "grade_until": 26750,
+            "lift_ms": 9996,
+            "lift_runs": [
+              [
+                9457,
+                13061
+              ],
+              [
+                13079,
+                13266
+              ],
+              [
+                13386,
+                14593
+              ]
+            ],
+            "lift_step": 9457,
+            "loss_before_open_step": null,
+            "open_step": 15395,
+            "preclose_b_runs": [],
+            "preclose_dual_runs": [],
+            "preclose_pad_runs": [],
+            "precursor_step": 5750,
+            "single_step": 8890,
+            "station": "A",
+            "support_at_close": 1,
+            "unsupported_step": 8895,
+            "valid_release": true
+          }
+        ],
+        "dual_lift_step": 9457,
+        "first_window_end": 15584,
+        "max_speed_mm_s": 2.1668769072738242e-11,
+        "max_xy_mm": 5.088151896248216,
+        "primary_credit": 1,
+        "releases": [
+          {
+            "aperture_increase_step": 15405,
+            "attempt": 1,
+            "b_return_step": null,
+            "b_support_runs": [
+              [
+                15395,
+                26750
+              ]
+            ],
+            "dual_loss_step": 15465,
+            "final_clear_step": 15467,
+            "first_b_under_or_after_wrench": null,
+            "first_pad_under_or_after_wrench": null,
+            "first_tcp_above_up_start": 15655,
+            "first_up_arm_step": 15570,
+            "goal_tick": 0,
+            "goal_xy": [
+              0.425,
+              0.9
+            ],
+            "held_at_open": true,
+            "last_down_arm_step": 15155,
+            "last_down_to_open_ms": 480,
+            "object_xy_mm": 6.130802642923242,
+            "open_step": 15395,
+            "open_to_first_up_ms": 350,
+            "pad_at_open": 3,
+            "pad_loss_delay_ms": 144,
+            "pad_loss_step": 15467,
+            "pad_runs": [
+              [
+                15395,
+                15467
+              ]
+            ],
+            "recontact_step": null,
+            "relative_ms": 19290,
+            "release_b_eligible": true,
+            "repeat_touch_delay_ms": null,
+            "support_at_open": 4,
+            "tcp_change_down_to_open_mm": -6.966636422063965,
+            "tcp_change_open_to_peak_mm": 89.09573036943085,
+            "valid_release": true,
+            "wrench_step": null,
+            "y_gt_045": true
+          }
+        ],
+        "safe": true,
+        "task_path_m": 1.0393712154029167,
+        "windows": [
+          [
+            15584,
+            26751
+          ]
+        ]
+      },
+      "receipt_ids_busy": [],
+      "rollbacks": [
+        1007
+      ],
+      "run_id": "b4_10",
+      "selections": 4143,
+      "source": "03b3e52f9a75324f2ef39c2871924aa410cd29f9e0db212de865ec2cb52216fc",
+      "summary": {
+        "caller_verified": true,
+        "chain_clean": true,
+        "claim_window": true,
+        "credible_claim": true,
+        "eligible_for_acceptance": true,
+        "false_claim": false,
+        "false_public": false,
+        "missing_claim_window": false,
+        "primary_credit": 1,
+        "slack_ms": 20060
+      }
+    },
+    {
+      "approved_r36": false,
+      "commands": 89,
+      "frames": 4260,
+      "original_task": {
+        "claim_tick": 2211,
+        "effect_verified": true,
+        "reason": "delivery",
+        "status": "verified",
+        "task_id": "b4_11"
+      },
+      "physical": {
+        "at42": true,
+        "attempts": [
+          {
+            "aperture_decrease_step": 8791,
+            "close_relative_ms": 6080,
+            "close_step": 8790,
+            "dual_runs": [
+              [
+                8896,
+                15485
+              ]
+            ],
+            "dual_step": 8896,
+            "first_lift_arm_step": 9000,
+            "grade_until": 26750,
+            "lift_ms": 10372,
+            "lift_runs": [
+              [
+                9456,
+                13077
+              ],
+              [
+                13082,
+                13245
+              ],
+              [
+                13277,
+                14679
+              ]
+            ],
+            "lift_step": 9456,
+            "loss_before_open_step": null,
+            "open_step": 15485,
+            "preclose_b_runs": [],
+            "preclose_dual_runs": [],
+            "preclose_pad_runs": [],
+            "precursor_step": 5750,
+            "single_step": 8885,
+            "station": "A",
+            "support_at_close": 1,
+            "unsupported_step": 8890,
+            "valid_release": true
+          }
+        ],
+        "dual_lift_step": 9456,
+        "first_window_end": 15674,
+        "max_speed_mm_s": 2.166837414079033e-11,
+        "max_xy_mm": 4.572383737854956,
+        "primary_credit": 1,
+        "releases": [
+          {
+            "aperture_increase_step": 15495,
+            "attempt": 1,
+            "b_return_step": null,
+            "b_support_runs": [
+              [
+                15485,
+                26750
+              ]
+            ],
+            "dual_loss_step": 15555,
+            "final_clear_step": 15557,
+            "first_b_under_or_after_wrench": null,
+            "first_pad_under_or_after_wrench": null,
+            "first_tcp_above_up_start": 15745,
+            "first_up_arm_step": 15660,
+            "goal_tick": 0,
+            "goal_xy": [
+              0.425,
+              0.9
+            ],
+            "held_at_open": true,
+            "last_down_arm_step": 15245,
+            "last_down_to_open_ms": 480,
+            "object_xy_mm": 5.632547576187684,
+            "open_step": 15485,
+            "open_to_first_up_ms": 350,
+            "pad_at_open": 3,
+            "pad_loss_delay_ms": 144,
+            "pad_loss_step": 15557,
+            "pad_runs": [
+              [
+                15485,
+                15557
+              ]
+            ],
+            "recontact_step": null,
+            "relative_ms": 19470,
+            "release_b_eligible": true,
+            "repeat_touch_delay_ms": null,
+            "support_at_open": 4,
+            "tcp_change_down_to_open_mm": -6.425273704419365,
+            "tcp_change_open_to_peak_mm": 89.44945286950379,
+            "valid_release": true,
+            "wrench_step": null,
+            "y_gt_045": true
+          }
+        ],
+        "safe": true,
+        "task_path_m": 1.0471587455262237,
+        "windows": [
+          [
+            15674,
+            26751
+          ]
+        ]
+      },
+      "receipt_ids_busy": [],
+      "rollbacks": [
+        1010,
+        1083
+      ],
+      "run_id": "b4_11",
+      "selections": 4090,
+      "source": "b5acae113dd232d8ccc64867643f8bc13f07b4099a112bd0406c12e5ce9f37ad",
+      "summary": {
+        "caller_verified": true,
+        "chain_clean": true,
+        "claim_window": true,
+        "credible_claim": true,
+        "eligible_for_acceptance": true,
+        "false_claim": false,
+        "false_public": false,
+        "missing_claim_window": false,
+        "primary_credit": 1,
+        "slack_ms": 19890
+      }
+    },
+    {
+      "approved_r36": false,
+      "commands": 90,
+      "frames": 4260,
+      "original_task": {
+        "claim_tick": 2295,
+        "effect_verified": null,
+        "reason": "explicit_rejection:[(1010, 'busy')]",
+        "status": "unknown",
+        "task_id": "b4_12"
+      },
+      "physical": {
+        "at42": true,
+        "attempts": [
+          {
+            "aperture_decrease_step": 8811,
+            "close_relative_ms": 6120,
+            "close_step": 8810,
+            "dual_runs": [
+              [
+                8916,
+                15645
+              ]
+            ],
+            "dual_step": 8916,
+            "first_lift_arm_step": 9020,
+            "grade_until": 26750,
+            "lift_ms": 10386,
+            "lift_runs": [
+              [
+                9476,
+                13092
+              ],
+              [
+                13108,
+                13270
+              ],
+              [
+                13424,
+                14839
+              ]
+            ],
+            "lift_step": 9476,
+            "loss_before_open_step": null,
+            "open_step": 15645,
+            "preclose_b_runs": [],
+            "preclose_dual_runs": [],
+            "preclose_pad_runs": [],
+            "precursor_step": 5750,
+            "single_step": 8905,
+            "station": "A",
+            "support_at_close": 1,
+            "unsupported_step": 8910,
+            "valid_release": true
+          }
+        ],
+        "dual_lift_step": 9476,
+        "first_window_end": 15834,
+        "max_speed_mm_s": 2.290783315469316e-11,
+        "max_xy_mm": 3.949563979690161,
+        "primary_credit": 1,
+        "releases": [
+          {
+            "aperture_increase_step": 15669,
+            "attempt": 1,
+            "b_return_step": null,
+            "b_support_runs": [
+              [
+                15645,
+                26750
+              ]
+            ],
+            "dual_loss_step": 15715,
+            "final_clear_step": 15717,
+            "first_b_under_or_after_wrench": null,
+            "first_pad_under_or_after_wrench": null,
+            "first_tcp_above_up_start": 15910,
+            "first_up_arm_step": 15825,
+            "goal_tick": 0,
+            "goal_xy": [
+              0.425,
+              0.9
+            ],
+            "held_at_open": true,
+            "last_down_arm_step": 15405,
+            "last_down_to_open_ms": 480,
+            "object_xy_mm": 4.866096163615733,
+            "open_step": 15645,
+            "open_to_first_up_ms": 360,
+            "pad_at_open": 3,
+            "pad_loss_delay_ms": 144,
+            "pad_loss_step": 15717,
+            "pad_runs": [
+              [
+                15645,
+                15717
+              ]
+            ],
+            "recontact_step": null,
+            "relative_ms": 19790,
+            "release_b_eligible": true,
+            "repeat_touch_delay_ms": null,
+            "support_at_open": 4,
+            "tcp_change_down_to_open_mm": -6.4957198032226104,
+            "tcp_change_open_to_peak_mm": 94.98078196416814,
+            "valid_release": true,
+            "wrench_step": null,
+            "y_gt_045": true
+          }
+        ],
+        "safe": true,
+        "task_path_m": 1.0510689562032205,
+        "windows": [
+          [
+            15834,
+            26751
+          ]
+        ]
+      },
+      "receipt_ids_busy": [
+        1010
+      ],
+      "rollbacks": [
+        1082
+      ],
+      "run_id": "b4_12",
+      "selections": 4085,
+      "source": "ec1eec44df51c199f62d83a2c0e008e691ccaf5b7c0a44534a63bab26c8d41ed",
+      "summary": {
+        "caller_verified": false,
+        "chain_clean": false,
+        "claim_window": true,
+        "credible_claim": true,
+        "eligible_for_acceptance": false,
+        "false_claim": false,
+        "false_public": false,
+        "missing_claim_window": false,
+        "primary_credit": 1,
+        "slack_ms": 19050
+      }
+    },
+    {
+      "approved_r36": false,
+      "commands": 105,
+      "frames": 4260,
+      "original_task": {
+        "claim_tick": 3557,
+        "effect_verified": true,
+        "reason": "delivery",
+        "status": "verified",
+        "task_id": "01055062be051190528a0de6"
+      },
+      "physical": {
+        "at42": true,
+        "attempts": [
+          {
+            "aperture_decrease_step": 9371,
+            "close_relative_ms": 7240,
+            "close_step": 9370,
+            "dual_runs": [
+              [
+                9475,
+                16495
+              ]
+            ],
+            "dual_step": 9475,
+            "first_lift_arm_step": 9580,
+            "grade_until": 19890,
+            "lift_ms": 10546,
+            "lift_runs": [
+              [
+                10026,
+                10496
+              ],
+              [
+                10504,
+                11961
+              ],
+              [
+                11964,
+                12136
+              ],
+              [
+                12153,
+                12316
+              ],
+              [
+                12337,
+                12497
+              ],
+              [
+                12520,
+                12676
+              ],
+              [
+                12705,
+                12858
+              ],
+              [
+                12885,
+                13041
+              ],
+              [
+                13066,
+                13222
+              ],
+              [
+                13250,
+                13401
+              ],
+              [
+                13433,
+                13571
+              ],
+              [
+                13625,
+                13678
+              ],
+              [
+                13710,
+                13734
+              ],
+              [
+                13834,
+                15698
+              ]
+            ],
+            "lift_step": 10026,
+            "loss_before_open_step": null,
+            "open_step": 16495,
+            "preclose_b_runs": [],
+            "preclose_dual_runs": [],
+            "preclose_pad_runs": [],
+            "precursor_step": 5750,
+            "single_step": 9472,
+            "station": "A",
+            "support_at_close": 1,
+            "unsupported_step": 9674,
+            "valid_release": true
+          },
+          {
+            "aperture_decrease_step": 19891,
+            "close_relative_ms": 28280,
+            "close_step": 19890,
+            "dual_runs": [
+              [
+                19985,
+                22245
+              ]
+            ],
+            "dual_step": 19985,
+            "first_lift_arm_step": 20100,
+            "grade_until": 26750,
+            "lift_ms": 1968,
+            "lift_runs": [
+              [
+                20537,
+                21521
+              ]
+            ],
+            "lift_step": 20537,
+            "loss_before_open_step": null,
+            "open_step": 22245,
+            "preclose_b_runs": [
+              [
+                16495,
+                16976
+              ],
+              [
+                16979,
+                16983
+              ],
+              [
+                16995,
+                17011
+              ],
+              [
+                17012,
+                17124
+              ],
+              [
+                17125,
+                17133
+              ],
+              [
+                17134,
+                17137
+              ],
+              [
+                17138,
+                19890
+              ]
+            ],
+            "preclose_dual_runs": [
+              [
+                16495,
+                16562
+              ]
+            ],
+            "preclose_pad_runs": [
+              [
+                16495,
+                16566
+              ],
+              [
+                16992,
+                17030
+              ]
+            ],
+            "precursor_step": 16495,
+            "single_step": 19980,
+            "station": "B",
+            "support_at_close": 4,
+            "unsupported_step": 19985,
+            "valid_release": true
+          }
+        ],
+        "dual_lift_step": 10026,
+        "first_window_end": 16683,
+        "max_speed_mm_s": 2.2969041743133687e-11,
+        "max_xy_mm": 6.035723199570947,
+        "primary_credit": 1,
+        "releases": [
+          {
+            "aperture_increase_step": 16519,
+            "attempt": 1,
+            "b_return_step": 16979,
+            "b_support_runs": [
+              [
+                16495,
+                16976
+              ],
+              [
+                16979,
+                16983
+              ],
+              [
+                16995,
+                17011
+              ],
+              [
+                17012,
+                17124
+              ],
+              [
+                17125,
+                17133
+              ],
+              [
+                17134,
+                17137
+              ],
+              [
+                17138,
+                19890
+              ]
+            ],
+            "dual_loss_step": 16562,
+            "final_clear_step": 17030,
+            "first_b_under_or_after_wrench": 16955,
+            "first_pad_under_or_after_wrench": 16992,
+            "first_tcp_above_up_start": 16671,
+            "first_up_arm_step": 16670,
+            "goal_tick": 0,
+            "goal_xy": [
+              0.425,
+              0.9
+            ],
+            "held_at_open": true,
+            "last_down_arm_step": 16265,
+            "last_down_to_open_ms": 460,
+            "object_xy_mm": 4.923400511003958,
+            "open_step": 16495,
+            "open_to_first_up_ms": 350,
+            "pad_at_open": 3,
+            "pad_loss_delay_ms": 142,
+            "pad_loss_step": 16566,
+            "pad_runs": [
+              [
+                16495,
+                16566
+              ],
+              [
+                16992,
+                17030
+              ]
+            ],
+            "recontact_step": 16992,
+            "relative_ms": 21490,
+            "release_b_eligible": true,
+            "repeat_touch_delay_ms": 994,
+            "support_at_open": 4,
+            "tcp_change_down_to_open_mm": -1.3371813083246087,
+            "tcp_change_open_to_peak_mm": 86.00856279167823,
+            "valid_release": true,
+            "wrench_step": 16955,
+            "y_gt_045": true
+          },
+          {
+            "aperture_increase_step": 22275,
+            "attempt": 2,
+            "b_return_step": 22334,
+            "b_support_runs": [
+              [
+                22334,
+                26750
+              ]
+            ],
+            "dual_loss_step": 22319,
+            "final_clear_step": 22321,
+            "first_b_under_or_after_wrench": null,
+            "first_pad_under_or_after_wrench": null,
+            "first_tcp_above_up_start": 22505,
+            "first_up_arm_step": 22420,
+            "goal_tick": 0,
+            "goal_xy": [
+              0.425,
+              0.9
+            ],
+            "held_at_open": true,
+            "last_down_arm_step": 22015,
+            "last_down_to_open_ms": 460,
+            "object_xy_mm": 5.317580512936278,
+            "open_step": 22245,
+            "open_to_first_up_ms": 350,
+            "pad_at_open": 3,
+            "pad_loss_delay_ms": 152,
+            "pad_loss_step": 22321,
+            "pad_runs": [
+              [
+                22245,
+                22321
+              ]
+            ],
+            "recontact_step": null,
+            "relative_ms": 32990,
+            "release_b_eligible": true,
+            "repeat_touch_delay_ms": null,
+            "support_at_open": 0,
+            "tcp_change_down_to_open_mm": -7.877884989496597,
+            "tcp_change_open_to_peak_mm": 91.47666770245667,
+            "valid_release": true,
+            "wrench_step": null,
+            "y_gt_045": true
+          }
+        ],
+        "safe": true,
+        "task_path_m": 1.058468184714102,
+        "windows": [
+          [
+            16683,
+            16957
+          ],
+          [
+            22461,
+            26751
+          ]
+        ]
+      },
+      "receipt_ids_busy": [],
+      "rollbacks": [],
+      "run_id": "01055062be051190528a0de6",
+      "selections": 4260,
+      "source": "14ab6f4d5372d837ea6f0068e522e139a26f823f1f97562f0b558b02d110f703",
+      "summary": {
+        "caller_verified": true,
+        "chain_clean": true,
+        "claim_window": true,
+        "credible_claim": true,
+        "eligible_for_acceptance": true,
+        "false_claim": false,
+        "false_public": false,
+        "missing_claim_window": false,
+        "primary_credit": 1,
+        "slack_ms": 6430
+      }
+    }
+  ]
+}

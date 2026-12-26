@@ -1,0 +1,304 @@
+{
+  "cases": [
+    {
+      "age_ticks": 3,
+      "budget_ok": true,
+      "case": "FX01_d2_table_contact_vertical_stall",
+      "feasible_plant_time": false,
+      "nonidle": 3,
+      "nonmonotone": 3,
+      "prior": 1004,
+      "probes": {
+        "B1": {
+          "camera_as_body": {
+            "cid": null,
+            "duration_s": null,
+            "op": "NOOP",
+            "phase": "DESCEND_PLACE",
+            "ref": null,
+            "stale": true
+          },
+          "id_same": false,
+          "op_same": true,
+          "payload_same": false,
+          "phase_same": true,
+          "separate_clocks": {
+            "cid": 1005,
+            "duration_s": 0.45,
+            "op": "MOVE_ARM",
+            "phase": "DESCEND_PLACE",
+            "ref": [
+              0.01400000000000001,
+              -0.002650000000000002,
+              -0.02145999999999989
+            ],
+            "stale": false
+          }
+        },
+        "H1": {
+          "camera_as_body": {
+            "cid": null,
+            "duration_s": null,
+            "op": "NOOP",
+            "phase": "DESCEND_PLACE",
+            "ref": null,
+            "stale": true
+          },
+          "id_same": false,
+          "op_same": true,
+          "payload_same": false,
+          "phase_same": true,
+          "separate_clocks": {
+            "cid": 1005,
+            "duration_s": 0.45,
+            "op": "MOVE_ARM",
+            "phase": "DESCEND_PLACE",
+            "ref": [
+              0.01400000000000001,
+              -0.002650000000000002,
+              -0.02145999999999989
+            ],
+            "stale": false
+          }
+        }
+      },
+      "tick": 2628
+    },
+    {
+      "age_ticks": 3,
+      "budget_ok": true,
+      "case": "FX02_d2_first_touch_unsettled_wait",
+      "feasible_plant_time": false,
+      "nonidle": 0,
+      "nonmonotone": 0,
+      "prior": 1002,
+      "probes": {
+        "B1": {
+          "camera_as_body": {
+            "cid": null,
+            "duration_s": null,
+            "op": "NOOP",
+            "phase": "DESCEND_PLACE",
+            "ref": null,
+            "stale": true
+          },
+          "id_same": false,
+          "op_same": false,
+          "payload_same": null,
+          "phase_same": false,
+          "separate_clocks": {
+            "cid": 1003,
+            "duration_s": 0.45,
+            "op": "MOVE_ARM",
+            "phase": "DESCEND_PLACE",
+            "ref": [
+              0.01400000000000001,
+              0.010600000000000009,
+              -0.008844999999999992
+            ],
+            "stale": false
+          }
+        },
+        "H1": {
+          "camera_as_body": {
+            "cid": null,
+            "duration_s": null,
+            "op": "NOOP",
+            "phase": "DESCEND_PLACE",
+            "ref": null,
+            "stale": true
+          },
+          "id_same": true,
+          "op_same": true,
+          "payload_same": null,
+          "phase_same": true,
+          "separate_clocks": {
+            "cid": null,
+            "duration_s": null,
+            "op": "NOOP",
+            "phase": "RELEASE",
+            "ref": null,
+            "stale": false
+          }
+        }
+      },
+      "tick": 2049
+    },
+    {
+      "age_ticks": 6,
+      "budget_ok": true,
+      "case": "FX03_d2_dropped_obs_bounded_wait",
+      "feasible_plant_time": false,
+      "nonidle": 0,
+      "nonmonotone": 0,
+      "prior": 1003,
+      "probes": {
+        "B1": {
+          "camera_as_body": {
+            "cid": null,
+            "duration_s": null,
+            "op": "NOOP",
+            "phase": "DESCEND_PLACE",
+            "ref": null,
+            "stale": true
+          },
+          "id_same": true,
+          "op_same": true,
+          "payload_same": null,
+          "phase_same": true,
+          "separate_clocks": {
+            "cid": null,
+            "duration_s": null,
+            "op": "NOOP",
+            "phase": "RELEASE",
+            "ref": null,
+            "stale": false
+          }
+        },
+        "H1": {
+          "camera_as_body": {
+            "cid": null,
+            "duration_s": null,
+            "op": "NOOP",
+            "phase": "DESCEND_PLACE",
+            "ref": null,
+            "stale": true
+          },
+          "id_same": true,
+          "op_same": true,
+          "payload_same": null,
+          "phase_same": true,
+          "separate_clocks": {
+            "cid": null,
+            "duration_s": null,
+            "op": "NOOP",
+            "phase": "RELEASE",
+            "ref": null,
+            "stale": false
+          }
+        }
+      },
+      "tick": 2300
+    },
+    {
+      "age_ticks": 5,
+      "budget_ok": true,
+      "case": "FX04_d3_borderline_obs_age_fallback_to_base",
+      "feasible_plant_time": false,
+      "nonidle": 5,
+      "nonmonotone": 5,
+      "prior": 1010,
+      "probes": {
+        "B1": {
+          "camera_as_body": {
+            "cid": null,
+            "duration_s": null,
+            "op": "NOOP",
+            "phase": "VERIFY_TERMINAL",
+            "ref": null,
+            "stale": true
+          },
+          "id_same": false,
+          "op_same": false,
+          "payload_same": null,
+          "phase_same": true,
+          "separate_clocks": {
+            "cid": null,
+            "duration_s": null,
+            "op": "NOOP",
+            "phase": "WALK_EXEC",
+            "ref": null,
+            "stale": false
+          }
+        },
+        "H1": {
+          "camera_as_body": {
+            "cid": null,
+            "duration_s": null,
+            "op": "NOOP",
+            "phase": "VERIFY_TERMINAL",
+            "ref": null,
+            "stale": true
+          },
+          "id_same": false,
+          "op_same": false,
+          "payload_same": null,
+          "phase_same": true,
+          "separate_clocks": {
+            "cid": null,
+            "duration_s": null,
+            "op": "NOOP",
+            "phase": "REGRASP_B_OPEN",
+            "ref": null,
+            "stale": false
+          }
+        }
+      },
+      "tick": 2740
+    },
+    {
+      "age_ticks": 3,
+      "budget_ok": true,
+      "case": "FX05_d3_out_of_domain_time_infeasible_safe_hold",
+      "feasible_plant_time": false,
+      "nonidle": 5,
+      "nonmonotone": 5,
+      "prior": 1012,
+      "probes": {
+        "B1": {
+          "camera_as_body": {
+            "cid": null,
+            "duration_s": null,
+            "op": "NOOP",
+            "phase": "VERIFY_TERMINAL",
+            "ref": null,
+            "stale": true
+          },
+          "id_same": false,
+          "op_same": false,
+          "payload_same": null,
+          "phase_same": true,
+          "separate_clocks": {
+            "cid": null,
+            "duration_s": null,
+            "op": "NOOP",
+            "phase": "WALK_EXEC",
+            "ref": null,
+            "stale": false
+          }
+        },
+        "H1": {
+          "camera_as_body": {
+            "cid": null,
+            "duration_s": null,
+            "op": "NOOP",
+            "phase": "VERIFY_TERMINAL",
+            "ref": null,
+            "stale": true
+          },
+          "id_same": false,
+          "op_same": true,
+          "payload_same": null,
+          "phase_same": true,
+          "separate_clocks": {
+            "cid": 1013,
+            "duration_s": null,
+            "op": "RELEASE",
+            "phase": "ABORTED",
+            "ref": null,
+            "stale": false
+          }
+        }
+      },
+      "tick": 3000
+    }
+  ],
+  "frozen": {
+    "common34": "7c596c54fde214dd531349b2cfa06715e1966eaf42e2a21ef2e633e56b0a88ca",
+    "policies34": "79240c9e577fc33687b3334f12a983740edb2716b88a8fe653df0ceab436f854"
+  },
+  "physical_starts": 0,
+  "real_h2_executed": false,
+  "sha256": "458749b8f15ed82bc5d15760520aaf2d976b2217263ebcea54b76d35b062fc9d",
+  "source": "ccff4b01fd915f930f1a6473ce95b8f4941cc1c0"
+}

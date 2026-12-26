@@ -1,0 +1,705 @@
+{
+  "schema_version": "r36a_cross_interface_fixtures_v1",
+  "label_free": true,
+  "physical_authorized": 0,
+  "policies_covered": [
+    "B1",
+    "H1",
+    "H2_D2_only",
+    "H2_D3_only",
+    "H2_full"
+  ],
+  "fixtures": [
+    {
+      "fixture_id": "FX01_d2_table_contact_vertical_stall",
+      "description": "Cube already rests on Table B (sup=4, xy_err=5.2mm) while ee_z=0.5448m is vertically stalled >6.5mm above PLACE_Z (R34 F3 s0 mechanism).",
+      "session_init": {
+        "initial_phase": "DESCEND_PLACE",
+        "initial_phase_enter_tick": 2336,
+        "initial_sub_iters": 4,
+        "initial_last_cmd_tick": 2583,
+        "prev_ee_z_m": 0.5451,
+        "d2_contact_settle_ticks": 8
+      },
+      "obs": {
+        "tick": 2628,
+        "sim_t_s": 16.756,
+        "obs_t_s": 16.726,
+        "obs_age_ticks": 3,
+        "obs_dropped": false,
+        "mode": 2,
+        "epoch": 1,
+        "arm_busy": false,
+        "walk_busy": false,
+        "ee_xyz_m": [
+          0.425,
+          0.9,
+          0.5448
+        ],
+        "base_xyz_m": [
+          0.01,
+          0.895,
+          0.325
+        ],
+        "base_yaw_rad": 0.0,
+        "obj_xyz_m": [
+          0.42,
+          0.901,
+          0.5258
+        ],
+        "obj_vel_ms": [
+          0.001,
+          0.001,
+          0.0
+        ],
+        "pad_contacts": 3,
+        "obj_support": 4,
+        "feet_mask": 15,
+        "loco_settled_steps": 100
+      },
+      "intent": {
+        "active_slot_b_xy_m": [
+          0.425,
+          0.9
+        ],
+        "target_version": 1,
+        "station_b_yaw_rad": 0.0,
+        "remaining_budget_s": 15.72,
+        "recovery_limit": 3
+      },
+      "prior": {
+        "prior_cmd_status": "accepted",
+        "last_proposal_id": 1004,
+        "last_committed_epoch": 1
+      },
+      "expected_by_policy": {
+        "B1": {
+          "policy_id": "B1",
+          "tick": 2628,
+          "proposal_id": 1001,
+          "primitive": "MOVE_ARM",
+          "expected_epoch": 1,
+          "params": {
+            "ref_xyz": [
+              0.0045,
+              -0.0009,
+              -0.01332
+            ],
+            "dur_s": 0.45
+          },
+          "decision_point": "D2_pre_release",
+          "decision_choice": "descend_step",
+          "decision_reason": "b1_descend",
+          "pending_submission": true,
+          "next_phase": "DESCEND_PLACE"
+        },
+        "H1": {
+          "policy_id": "H1",
+          "tick": 2628,
+          "proposal_id": 1001,
+          "primitive": "MOVE_ARM",
+          "expected_epoch": 1,
+          "params": {
+            "ref_xyz": [
+              0.0045,
+              -0.0009,
+              -0.01332
+            ],
+            "dur_s": 0.45
+          },
+          "decision_point": "D2_pre_release",
+          "decision_choice": "descend_step",
+          "decision_reason": "h1_descend_or_polish",
+          "pending_submission": true,
+          "next_phase": "DESCEND_PLACE"
+        },
+        "H2_D2_only": {
+          "policy_id": "H2_D2_only",
+          "tick": 2628,
+          "proposal_id": null,
+          "primitive": "NOOP",
+          "expected_epoch": 1,
+          "params": {},
+          "decision_point": "D2_pre_release",
+          "decision_choice": "release_table_supported_stall",
+          "decision_reason": "table_sup_stall_dz_0.30mm_xy_5.10mm",
+          "pending_submission": false,
+          "next_phase": "RELEASE"
+        },
+        "H2_D3_only": {
+          "policy_id": "H2_D3_only",
+          "tick": 2628,
+          "proposal_id": 1001,
+          "primitive": "MOVE_ARM",
+          "expected_epoch": 1,
+          "params": {
+            "ref_xyz": [
+              0.0045,
+              -0.0009,
+              -0.01332
+            ],
+            "dur_s": 0.45
+          },
+          "decision_point": "D2_pre_release",
+          "decision_choice": "descend_step",
+          "decision_reason": "h1_descend_or_polish",
+          "pending_submission": true,
+          "next_phase": "DESCEND_PLACE"
+        },
+        "H2_full": {
+          "policy_id": "H2_full",
+          "tick": 2628,
+          "proposal_id": null,
+          "primitive": "NOOP",
+          "expected_epoch": 1,
+          "params": {},
+          "decision_point": "D2_pre_release",
+          "decision_choice": "release_table_supported_stall",
+          "decision_reason": "table_sup_stall_dz_0.30mm_xy_5.10mm",
+          "pending_submission": false,
+          "next_phase": "RELEASE"
+        }
+      }
+    },
+    {
+      "fixture_id": "FX02_d2_first_touch_unsettled_wait",
+      "description": "First transient table touch at sub_iters=2 with ee_z=0.5361m (<=6.5mm gate) but settle_ticks=0 (R34 F6 s5 mechanism).",
+      "session_init": {
+        "initial_phase": "DESCEND_PLACE",
+        "initial_phase_enter_tick": 1893,
+        "initial_sub_iters": 2,
+        "initial_last_cmd_tick": 2004,
+        "prev_ee_z_m": 0.5472,
+        "d2_contact_settle_ticks": 0
+      },
+      "obs": {
+        "tick": 2049,
+        "sim_t_s": 15.698,
+        "obs_t_s": 15.668,
+        "obs_age_ticks": 3,
+        "obs_dropped": false,
+        "mode": 2,
+        "epoch": 1,
+        "arm_busy": false,
+        "walk_busy": false,
+        "ee_xyz_m": [
+          0.425,
+          0.9,
+          0.5361
+        ],
+        "base_xyz_m": [
+          0.01,
+          0.9,
+          0.325
+        ],
+        "base_yaw_rad": 0.0,
+        "obj_xyz_m": [
+          0.42,
+          0.896,
+          0.5197
+        ],
+        "obj_vel_ms": [
+          0.005,
+          -0.008,
+          -0.004
+        ],
+        "pad_contacts": 3,
+        "obj_support": 4,
+        "feet_mask": 15,
+        "loco_settled_steps": 100
+      },
+      "intent": {
+        "active_slot_b_xy_m": [
+          0.425,
+          0.9
+        ],
+        "target_version": 1,
+        "station_b_yaw_rad": 0.0,
+        "remaining_budget_s": 21.51,
+        "recovery_limit": 3
+      },
+      "prior": {
+        "prior_cmd_status": "accepted",
+        "last_proposal_id": 1002,
+        "last_committed_epoch": 1
+      },
+      "expected_by_policy": {
+        "B1": {
+          "policy_id": "B1",
+          "tick": 2049,
+          "proposal_id": null,
+          "primitive": "NOOP",
+          "expected_epoch": 1,
+          "params": {},
+          "decision_point": "D2_pre_release",
+          "decision_choice": "release_standard",
+          "decision_reason": "b1_standard_tol_or_iter5",
+          "pending_submission": false,
+          "next_phase": "RELEASE"
+        },
+        "H1": {
+          "policy_id": "H1",
+          "tick": 2049,
+          "proposal_id": null,
+          "primitive": "NOOP",
+          "expected_epoch": 1,
+          "params": {},
+          "decision_point": "D2_pre_release",
+          "decision_choice": "release_now",
+          "decision_reason": "h1_xy_le_9_and_eez_le_6_5",
+          "pending_submission": false,
+          "next_phase": "RELEASE"
+        },
+        "H2_D2_only": {
+          "policy_id": "H2_D2_only",
+          "tick": 2049,
+          "proposal_id": null,
+          "primitive": "NOOP",
+          "expected_epoch": 1,
+          "params": {},
+          "decision_point": "D2_pre_release",
+          "decision_choice": "wait_contact_settle",
+          "decision_reason": "bounded_settle_wait_1_of_18",
+          "pending_submission": false,
+          "next_phase": "DESCEND_PLACE"
+        },
+        "H2_D3_only": {
+          "policy_id": "H2_D3_only",
+          "tick": 2049,
+          "proposal_id": null,
+          "primitive": "NOOP",
+          "expected_epoch": 1,
+          "params": {},
+          "decision_point": "D2_pre_release",
+          "decision_choice": "release_now",
+          "decision_reason": "h1_xy_le_9_and_eez_le_6_5",
+          "pending_submission": false,
+          "next_phase": "RELEASE"
+        },
+        "H2_full": {
+          "policy_id": "H2_full",
+          "tick": 2049,
+          "proposal_id": null,
+          "primitive": "NOOP",
+          "expected_epoch": 1,
+          "params": {},
+          "decision_point": "D2_pre_release",
+          "decision_choice": "wait_contact_settle",
+          "decision_reason": "bounded_settle_wait_1_of_18",
+          "pending_submission": false,
+          "next_phase": "DESCEND_PLACE"
+        }
+      }
+    },
+    {
+      "fixture_id": "FX03_d2_dropped_obs_bounded_wait",
+      "description": "Dropped/stale vision frame in DESCEND_PLACE triggers H2 bounded fresh-obs wait without livelock.",
+      "session_init": {
+        "initial_phase": "DESCEND_PLACE",
+        "initial_phase_enter_tick": 2100,
+        "initial_sub_iters": 3,
+        "initial_last_cmd_tick": 2250,
+        "prev_ee_z_m": 0.538,
+        "d2_contact_settle_ticks": 6
+      },
+      "obs": {
+        "tick": 2300,
+        "sim_t_s": 16.0,
+        "obs_t_s": 15.94,
+        "obs_age_ticks": 6,
+        "obs_dropped": true,
+        "mode": 2,
+        "epoch": 1,
+        "arm_busy": false,
+        "walk_busy": false,
+        "ee_xyz_m": [
+          0.425,
+          0.9,
+          0.5355
+        ],
+        "base_xyz_m": [
+          0.01,
+          0.9,
+          0.325
+        ],
+        "base_yaw_rad": 0.0,
+        "obj_xyz_m": [
+          0.424,
+          0.901,
+          0.52
+        ],
+        "obj_vel_ms": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pad_contacts": 3,
+        "obj_support": 4,
+        "feet_mask": 15,
+        "loco_settled_steps": 100
+      },
+      "intent": {
+        "active_slot_b_xy_m": [
+          0.425,
+          0.9
+        ],
+        "target_version": 1,
+        "station_b_yaw_rad": 0.0,
+        "remaining_budget_s": 19.0,
+        "recovery_limit": 3
+      },
+      "prior": {
+        "prior_cmd_status": "accepted",
+        "last_proposal_id": 1003,
+        "last_committed_epoch": 1
+      },
+      "expected_by_policy": {
+        "B1": {
+          "policy_id": "B1",
+          "tick": 2300,
+          "proposal_id": null,
+          "primitive": "NOOP",
+          "expected_epoch": 1,
+          "params": {},
+          "decision_point": "D2_pre_release",
+          "decision_choice": "release_standard",
+          "decision_reason": "b1_standard_tol_or_iter5",
+          "pending_submission": false,
+          "next_phase": "RELEASE"
+        },
+        "H1": {
+          "policy_id": "H1",
+          "tick": 2300,
+          "proposal_id": null,
+          "primitive": "NOOP",
+          "expected_epoch": 1,
+          "params": {},
+          "decision_point": "D2_pre_release",
+          "decision_choice": "release_now",
+          "decision_reason": "h1_xy_le_9_and_eez_le_6_5",
+          "pending_submission": false,
+          "next_phase": "RELEASE"
+        },
+        "H2_D2_only": {
+          "policy_id": "H2_D2_only",
+          "tick": 2300,
+          "proposal_id": null,
+          "primitive": "NOOP",
+          "expected_epoch": 1,
+          "params": {},
+          "decision_point": "D2_pre_release",
+          "decision_choice": "wait_fresh_obs",
+          "decision_reason": "obs_stale_age_6_cap_8",
+          "pending_submission": false,
+          "next_phase": "DESCEND_PLACE"
+        },
+        "H2_D3_only": {
+          "policy_id": "H2_D3_only",
+          "tick": 2300,
+          "proposal_id": null,
+          "primitive": "NOOP",
+          "expected_epoch": 1,
+          "params": {},
+          "decision_point": "D2_pre_release",
+          "decision_choice": "release_now",
+          "decision_reason": "h1_xy_le_9_and_eez_le_6_5",
+          "pending_submission": false,
+          "next_phase": "RELEASE"
+        },
+        "H2_full": {
+          "policy_id": "H2_full",
+          "tick": 2300,
+          "proposal_id": null,
+          "primitive": "NOOP",
+          "expected_epoch": 1,
+          "params": {},
+          "decision_point": "D2_pre_release",
+          "decision_choice": "wait_fresh_obs",
+          "decision_reason": "obs_stale_age_6_cap_8",
+          "pending_submission": false,
+          "next_phase": "DESCEND_PLACE"
+        }
+      }
+    },
+    {
+      "fixture_id": "FX04_d3_borderline_obs_age_fallback_to_base",
+      "description": "Borderline lateral offset dy=0.150m with stale obs_age=5 ticks and t_rem=14.6s: H1 picks ARM, H2_D3 contracts reach margin and falls back to BASE!",
+      "session_init": {
+        "initial_phase": "VERIFY_TERMINAL",
+        "initial_phase_enter_tick": 2700,
+        "initial_sub_iters": 0,
+        "initial_last_cmd_tick": 2690
+      },
+      "obs": {
+        "tick": 2740,
+        "sim_t_s": 16.9,
+        "obs_t_s": 16.85,
+        "obs_age_ticks": 5,
+        "obs_dropped": false,
+        "mode": 2,
+        "epoch": 2,
+        "arm_busy": false,
+        "walk_busy": false,
+        "ee_xyz_m": [
+          0.38,
+          0.9,
+          0.625
+        ],
+        "base_xyz_m": [
+          0.01,
+          0.9,
+          0.325
+        ],
+        "base_yaw_rad": 0.0,
+        "obj_xyz_m": [
+          0.425,
+          1.05,
+          0.52
+        ],
+        "obj_vel_ms": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pad_contacts": 0,
+        "obj_support": 4,
+        "feet_mask": 15,
+        "loco_settled_steps": 100
+      },
+      "intent": {
+        "active_slot_b_xy_m": [
+          0.425,
+          0.9
+        ],
+        "target_version": 1,
+        "station_b_yaw_rad": 0.0,
+        "remaining_budget_s": 14.6,
+        "recovery_limit": 3
+      },
+      "prior": {
+        "prior_cmd_status": "accepted",
+        "last_proposal_id": 1010,
+        "last_committed_epoch": 2
+      },
+      "expected_by_policy": {
+        "B1": {
+          "policy_id": "B1",
+          "tick": 2740,
+          "proposal_id": 1001,
+          "primitive": "WALK",
+          "expected_epoch": 2,
+          "params": {
+            "dest_xy_m": [
+              0.01,
+              1.05
+            ]
+          },
+          "decision_point": "D3_recover_b",
+          "decision_choice": "BASE",
+          "decision_reason": "b1_d3_choice",
+          "pending_submission": true,
+          "next_phase": "WALK_EXEC"
+        },
+        "H1": {
+          "policy_id": "H1",
+          "tick": 2740,
+          "proposal_id": 1001,
+          "primitive": "GRIP",
+          "expected_epoch": 2,
+          "params": {
+            "width_m": 0.044
+          },
+          "decision_point": "D3_recover_b",
+          "decision_choice": "ARM",
+          "decision_reason": "h1_d3_choice",
+          "pending_submission": true,
+          "next_phase": "REGRASP_B_OPEN"
+        },
+        "H2_D2_only": {
+          "policy_id": "H2_D2_only",
+          "tick": 2740,
+          "proposal_id": 1001,
+          "primitive": "GRIP",
+          "expected_epoch": 2,
+          "params": {
+            "width_m": 0.044
+          },
+          "decision_point": "D3_recover_b",
+          "decision_choice": "ARM",
+          "decision_reason": "h1_d3_choice",
+          "pending_submission": true,
+          "next_phase": "REGRASP_B_OPEN"
+        },
+        "H2_D3_only": {
+          "policy_id": "H2_D3_only",
+          "tick": 2740,
+          "proposal_id": 1001,
+          "primitive": "WALK",
+          "expected_epoch": 2,
+          "params": {
+            "dest_xy_m": [
+              0.01,
+              1.05
+            ]
+          },
+          "decision_point": "D3_recover_b",
+          "decision_choice": "BASE",
+          "decision_reason": "h2_d3_base_obs_age_borderline_fallback_claim_False_tphys_14.20",
+          "pending_submission": true,
+          "next_phase": "WALK_EXEC"
+        },
+        "H2_full": {
+          "policy_id": "H2_full",
+          "tick": 2740,
+          "proposal_id": 1001,
+          "primitive": "WALK",
+          "expected_epoch": 2,
+          "params": {
+            "dest_xy_m": [
+              0.01,
+              1.05
+            ]
+          },
+          "decision_point": "D3_recover_b",
+          "decision_choice": "BASE",
+          "decision_reason": "h2_d3_base_obs_age_borderline_fallback_claim_False_tphys_14.20",
+          "pending_submission": true,
+          "next_phase": "WALK_EXEC"
+        }
+      }
+    },
+    {
+      "fixture_id": "FX05_d3_out_of_domain_time_infeasible_safe_hold",
+      "description": "Out-of-domain dy=0.22m with t_rem=12.0s: B1 attempts BASE anyway, while H1 and H2 safely refuse with HOLD.",
+      "session_init": {
+        "initial_phase": "VERIFY_TERMINAL",
+        "initial_phase_enter_tick": 2960,
+        "initial_sub_iters": 0,
+        "initial_last_cmd_tick": 2950
+      },
+      "obs": {
+        "tick": 3000,
+        "sim_t_s": 17.5,
+        "obs_t_s": 17.47,
+        "obs_age_ticks": 3,
+        "obs_dropped": false,
+        "mode": 2,
+        "epoch": 2,
+        "arm_busy": false,
+        "walk_busy": false,
+        "ee_xyz_m": [
+          0.38,
+          0.9,
+          0.625
+        ],
+        "base_xyz_m": [
+          0.01,
+          0.9,
+          0.325
+        ],
+        "base_yaw_rad": 0.0,
+        "obj_xyz_m": [
+          0.425,
+          1.12,
+          0.52
+        ],
+        "obj_vel_ms": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pad_contacts": 0,
+        "obj_support": 4,
+        "feet_mask": 15,
+        "loco_settled_steps": 100
+      },
+      "intent": {
+        "active_slot_b_xy_m": [
+          0.425,
+          0.9
+        ],
+        "target_version": 1,
+        "station_b_yaw_rad": 0.0,
+        "remaining_budget_s": 12.0,
+        "recovery_limit": 3
+      },
+      "prior": {
+        "prior_cmd_status": "accepted",
+        "last_proposal_id": 1012,
+        "last_committed_epoch": 2
+      },
+      "expected_by_policy": {
+        "B1": {
+          "policy_id": "B1",
+          "tick": 3000,
+          "proposal_id": 1001,
+          "primitive": "WALK",
+          "expected_epoch": 2,
+          "params": {
+            "dest_xy_m": [
+              0.01,
+              1.12
+            ]
+          },
+          "decision_point": "D3_recover_b",
+          "decision_choice": "BASE",
+          "decision_reason": "b1_d3_choice",
+          "pending_submission": true,
+          "next_phase": "WALK_EXEC"
+        },
+        "H1": {
+          "policy_id": "H1",
+          "tick": 3000,
+          "proposal_id": 1001,
+          "primitive": "RELEASE",
+          "expected_epoch": 2,
+          "params": {},
+          "decision_point": "D3_refusal",
+          "decision_choice": "HOLD",
+          "decision_reason": "h1_time_infeasible_need_15.5s",
+          "pending_submission": true,
+          "next_phase": "ABORTED"
+        },
+        "H2_D2_only": {
+          "policy_id": "H2_D2_only",
+          "tick": 3000,
+          "proposal_id": 1001,
+          "primitive": "RELEASE",
+          "expected_epoch": 2,
+          "params": {},
+          "decision_point": "D3_refusal",
+          "decision_choice": "HOLD",
+          "decision_reason": "h1_time_infeasible_need_15.5s",
+          "pending_submission": true,
+          "next_phase": "ABORTED"
+        },
+        "H2_D3_only": {
+          "policy_id": "H2_D3_only",
+          "tick": 3000,
+          "proposal_id": 1001,
+          "primitive": "RELEASE",
+          "expected_epoch": 2,
+          "params": {},
+          "decision_point": "D3_refusal",
+          "decision_choice": "HOLD",
+          "decision_reason": "h2_d3_safe_hold_in_arm_False_dock_True_trem_12.00",
+          "pending_submission": true,
+          "next_phase": "ABORTED"
+        },
+        "H2_full": {
+          "policy_id": "H2_full",
+          "tick": 3000,
+          "proposal_id": 1001,
+          "primitive": "RELEASE",
+          "expected_epoch": 2,
+          "params": {},
+          "decision_point": "D3_refusal",
+          "decision_choice": "HOLD",
+          "decision_reason": "h2_d3_safe_hold_in_arm_False_dock_True_trem_12.00",
+          "pending_submission": true,
+          "next_phase": "ABORTED"
+        }
+      }
+    }
+  ]
+}
