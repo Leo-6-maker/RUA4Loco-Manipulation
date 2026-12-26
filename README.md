@@ -2,9 +2,14 @@
 
 [![CPU checks](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/actions/workflows/ci.yml)
 
-## R35 · Independent review and next experiments
+## R35 closeout and R36 joint study
 
-**[A2-CF review](reports/SYS0_R35_A2_RESULTS.md)** · [B3 and G3 review](reports/SYS0_R35_B_RESULTS.md) · [Joint gate](NEXT.md) · [A · agy](docs/plans/R35A_T1_REVIEWED.md) · [B · Codex](docs/plans/R35B_CONTACT.md)
+[Latest review](reports/SYS0_R35_CLOSEOUT_REVIEW.md) · [Active plans and grants](NEXT.md) · [A3 · agy](docs/plans/R35A_CLOSEOUT.md) · [B4.3 · Codex](docs/plans/R35B_CLOSEOUT.md) · [R36 design](docs/plans/R36_JOINT.md)
+
+The latest screen found 14 eligible in-envelope prefixes in four blocks.
+Two states were selected before observing recovery outcomes. The next simulation
+batches cover eight conditional recovery runs and twelve XR timing runs.
+The joint five-arm pilot is in offline development.
 
 In 12 asynchronous simulation pairs, pre-write arbitration increased full acceptance
 from 9/12 to 12/12. All three gains occurred on XR with 40 ms of added delay.
@@ -21,8 +26,7 @@ Across four states within the arm envelope, arm-first recovery reached the physi
 deadline in 4/4 cases versus 3/4 for base-first recovery. Timely credible delivery was
 3/4 versus 2/4. The gains came from different states. Base-first recovery missed
 the deadline in all three tested states outside the envelope. These are selected
-simulation cases. The review calls for archived command checks and a separate
-prefix screen near the time threshold. Implementations remain on separate branches.
+simulation cases. The [A2-CF review](reports/SYS0_R35_A2_RESULTS.md) separates physical outcomes from claims. Implementations remain on separate branches.
 
 ## Audited research baseline · SYS0-R34
 
@@ -31,8 +35,8 @@ prefix screen near the time threshold. Implementations remain on separate branch
 We study the execution harness between a Robot-Use Agent and System0. The Go2-X5
 simulation uses a frozen locomotion policy and arm control stack. The scripted
 controller chooses when to reposition, release, recover, cancel or stop.
-The full two-station study used a research interface. The public Runtime and
-installed ROS stack still need separate end-to-end validation.
+The full two-station study used a research interface. The public Runtime has passed the [synchronous simulation checks](reports/SYS0_R35_B_RESULTS.md).
+Full installed ROS and hardware validation remain open.
 
 With equal upgraded skills, B1 and H1 both delivered 48/48 recoverable oracle tasks.
 All eight extra label credits for H1 came from F7 refusals. Two noisy B1 runs

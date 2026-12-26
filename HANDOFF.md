@@ -2,7 +2,7 @@
 
 更新于 2026-12-26 · [R34 研究终版](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/blob/16d58043c920a9d83d7629c7e8a712540fb0acad/reports/SYS0_R34.md) · [交接快照](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/tree/48f2bcd61ce0501f36fcba111f06e30bff68a679) · [独立审计](reports/SYS0_R34_AUDIT.md) · [R35 分工](NEXT.md) · [全部分支](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/branches)
 
-**R35 进度**　[B3 与 G3 结果复审](reports/SYS0_R35_B_RESULTS.md)已完成。B3.1 的物理交付与可信声明均为两组 12/12，完整验收从 9/12 提高到 12/12，差异仅见于 XR +40 ms。G3 同步三路规范化比较 84/84 一致。两项许可已消费。[Codex](docs/plans/R35B_CONTACT.md)下一步查原始夹持与反馈时序，暂不启动新仿真。[agy](docs/plans/R35A_T1_REVIEWED.md) 的 [A2-CF 结果限定通过](reports/SYS0_R35_A2_RESULTS.md)。域内 ARM 与 BASE 物理交付 4/4 对 3/4，可信声明 3/4 对 2/4。域外 BASE 0/3。原 25 格结束，先补原始记录，修订版 T1-S2 最多 16 条前缀有条件获批，未批准新恢复分支。main 保留 R34 运行基线。详见 [当前分工](NEXT.md)。
+**R35 进度**　[末轮审计](reports/SYS0_R35_CLOSEOUT_REVIEW.md)已发布。T1-S2 已完成，16 条前缀中 14 条进入 T1 域内。按[agy 任务书](docs/plans/R35A_CLOSEOUT.md)有条件放行两个状态 8 格。按[Codex 任务书](docs/plans/R35B_CLOSEOUT.md)一次放行 B4.3 原 12 格。两个入口内部持同一把物理锁。旧授权均已消费。[R36 五组对照](docs/plans/R36_JOINT.md)立即开展离线研发。main 仍为 R34 运行基线，详见[当前分工](NEXT.md)。
 
 **科学问题**　在 Go2-X5 移动抓放中，固定底层控制器和可用技能后，执行层何时应该继续、退回底盘重定位、重试或拒绝？分别衡量物理交付、正确拒绝、虚假成功、安全事件与代价。当前实证来自 MuJoCo 仿真。
 

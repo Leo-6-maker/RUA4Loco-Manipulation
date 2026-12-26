@@ -1,0 +1,134 @@
+{
+  "stage": "R35-A3",
+  "decision": "APPROVE_CONDITIONAL_ONCE",
+  "simulation_only": true,
+  "plan": "docs/plans/R35A_CLOSEOUT.md",
+  "branch": "research/r35a-agy",
+  "base_sha": "b51db13c5cb7a3ead4ec42137d5cb2811cf00643",
+  "screen_execution_sha": "7d81b20d3c0bcfbe1c373b44d685e769b88c0e90",
+  "screen_matrix_sha256": "c583c9c17699e915842444fab33fd3333af7c0e0aab6322869f4a2360fb75fef",
+  "screen_lock_sha256": "a9a53993a5fb551de90bc412330700310a0fc398bdf3f362bbd2d6ac693f71fd",
+  "screen_selection_sha256": "ffd283eb8cbaa172cc88c1edd6dc3e2d7147dc0525c1d9d66f45304aa9a5a0a9",
+  "screen_ledger_sha256": "6880d17c2ba65d35c83a82c0096eb5e9b36e9afb0dbfbcc03929091a60571d09",
+  "testbed35a_a2_sha256": "c5a5650126cb86e8fe176da6ff91e82351b71b2de8ccbc9fee5f707485dc236a",
+  "requires_locked_implementation_ci_before_launch": true,
+  "grant_id": "r35-a3-t1-03-05-v1",
+  "count": 8,
+  "reruns": 0,
+  "additional_screens": 0,
+  "obs_mode": "oracle",
+  "deadline_tick": 4200,
+  "read_only_until_tick": 4400,
+  "states": [
+    {
+      "rank": 3,
+      "candidate_id": "T1S2_03",
+      "block": 1,
+      "phase": 0,
+      "shift": -24,
+      "relative_rl_phase": 0,
+      "origin_step": 5690,
+      "public_task": {
+        "slot_b_xy": [
+          0.425,
+          1.18
+        ]
+      },
+      "disturbances": [
+        "CUBE_INIT 0.435 0.000 0.522",
+        "ON_EVENT carry_walk_start 0 210 GRIP_SLIP 0.044",
+        "ON_EVENT carry_walk_start 210 35 WRENCH target_cube 0.0 -0.60 0.0 0 0 0",
+        "ON_EVENT release_b 460 60 WRENCH target_cube 0.0 -1.55 0.0 0 0 0"
+      ],
+      "nominal_release_Jy_Ns": -0.186,
+      "fork_tick": 3028,
+      "fork_k": 20830,
+      "remaining_ticks": 1172,
+      "screen_evidence_sha256": "24ee8cce6bc9ad114a0d7eb7db88f5419935999f6a5b9fc9cd173d5756944a9d",
+      "prefix_sha256": "4b1a070df3ad9cc2883c8e601c62bc7d4dcb080a98087b3450517fd25aa7b2eb",
+      "fsm_snapshot_sha256": "1de7c242dc0f3c7948f801da286552c9dfceeeec2024ae05532a34b512af13ac",
+      "screen_plant_sha256": "38bccdced335d8285349600b8b1cf25fd70fc2a4ef0be49b5b3a692cdc36c556",
+      "screen_stream_projection_sha256": "6746fb4d73fe64983061f37403925e0ef2ae157399b24944d4b06189145880de"
+    },
+    {
+      "rank": 5,
+      "candidate_id": "T1S2_05",
+      "block": 2,
+      "phase": 1,
+      "shift": 28,
+      "relative_rl_phase": 1,
+      "origin_step": 5820,
+      "public_task": {
+        "slot_b_xy": [
+          0.425,
+          1.12
+        ]
+      },
+      "disturbances": [
+        "CUBE_INIT 0.435 0.000 0.522",
+        "ON_EVENT carry_walk_start 0 210 GRIP_SLIP 0.044",
+        "ON_EVENT carry_walk_start 210 35 WRENCH target_cube 0.0 -0.60 0.0 0 0 0",
+        "ON_EVENT release_b 460 60 WRENCH target_cube 0.0 -1.55 0.0 0 0 0"
+      ],
+      "nominal_release_Jy_Ns": -0.186,
+      "fork_tick": 3022,
+      "fork_k": 20930,
+      "remaining_ticks": 1178,
+      "screen_evidence_sha256": "c571f6fbcd87ecc3abc8c20312d2afcf99a09a0dce21139bffbced8926ea22ca",
+      "prefix_sha256": "816e2ed2c0160bb4ce4cc3e869b3b6a5888fd776b746121f56b62e240aacbbf1",
+      "fsm_snapshot_sha256": "f67a8e060a3b7b0accd6d990ae0af288fa0c9cc5875828d7c98e58bfd505d70f",
+      "screen_plant_sha256": "57976254be0adbf50dd4d349a60b119bd319a231ffcb1d882528687770ac658d",
+      "screen_stream_projection_sha256": "48d0f4440d63f199d106d8a7ebd257b1e1763dfb7ec23cc9d550e82cae3d62e0"
+    }
+  ],
+  "cells": [
+    {
+      "order": 1,
+      "candidate_id": "T1S2_03",
+      "branch": "orig_H1",
+      "cell_id": "A3_T1S2_03_orig_H1"
+    },
+    {
+      "order": 2,
+      "candidate_id": "T1S2_03",
+      "branch": "ARM",
+      "cell_id": "A3_T1S2_03_ARM"
+    },
+    {
+      "order": 3,
+      "candidate_id": "T1S2_03",
+      "branch": "BASE",
+      "cell_id": "A3_T1S2_03_BASE"
+    },
+    {
+      "order": 4,
+      "candidate_id": "T1S2_03",
+      "branch": "HOLD",
+      "cell_id": "A3_T1S2_03_HOLD"
+    },
+    {
+      "order": 5,
+      "candidate_id": "T1S2_05",
+      "branch": "orig_H1",
+      "cell_id": "A3_T1S2_05_orig_H1"
+    },
+    {
+      "order": 6,
+      "candidate_id": "T1S2_05",
+      "branch": "ARM",
+      "cell_id": "A3_T1S2_05_ARM"
+    },
+    {
+      "order": 7,
+      "candidate_id": "T1S2_05",
+      "branch": "BASE",
+      "cell_id": "A3_T1S2_05_BASE"
+    },
+    {
+      "order": 8,
+      "candidate_id": "T1S2_05",
+      "branch": "HOLD",
+      "cell_id": "A3_T1S2_05_HOLD"
+    }
+  ]
+}

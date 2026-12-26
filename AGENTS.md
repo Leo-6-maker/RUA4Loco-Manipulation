@@ -6,12 +6,12 @@ with reviewed evidence and pinned revisions when publishing a new research miles
 
 For R35 read [NEXT.md](NEXT.md) before writing. It defines the shared clocks,
 evidence, physical-run lock, ownership boundaries and review gates.
-- agy owns [A2-CF evidence and T1-S2](docs/plans/R35A_T1_REVIEWED.md) on `research/r35a-agy`.
-  The 25-cell batch is closed. Only the revised T1-S2 prefix screen (up to 16) has conditional approval.
-  No new recovery branches are authorized.
-- Codex owns [B4 timing analysis](docs/plans/R35B_CONTACT.md) on `engineering/r35b-codex`.
-  Keep `integration/r35-g3-codex` read-only. Both B3 and G3 grants are spent.
-  B4 currently covers archived data, CPU experiments and a proposal for a new run.
+- agy owns [A3](docs/plans/R35A_CLOSEOUT.md) from b51db13c. The screen is spent.
+  Use the conditional one-batch grant for eight A3 simulation cells only after the specified fixes and CI.
+- Codex owns [B4.3](docs/plans/R35B_CLOSEOUT.md). Use only 2c52ee9c and the separate
+  main grant for twelve simulation cells. Keep G3 read-only. No reruns.
+- [R36 G0](docs/plans/R36_JOINT.md) starts offline in separate route directories.
+  The 32-block pilot design grants zero physical starts.
 - GPT-Chat audits both SHAs and reports, maintains the shared index and issues
   the next plans. Keep separate worktrees and outputs. Never rerun legacy
   launchers against an existing directory.
