@@ -129,13 +129,13 @@ def _write_synth_run(
         sk = origin_k + stop_rel
         markers.append(f"{sk},{sk // 2},SAFETY_STOP:tilt")
     markers.append("END,0,simulation_end" if not stop_marker_only else "END,0,safety_stop")
-    (run_dir / "markers.csv").write_text("\n".join(markers) + "\n", encoding="utf-8")
+    (run_dir / "markers.csv").write_bytes(("\n".join(markers) + "\n").encode("utf-8"))
 
     # events.csv
     ev_lines = ["tick,step,sim_time,mono_ns,event,id,epoch,dx,dy,dz,dur,grip"]
     for t, s, ev, cid, ep, grip in events_rows or []:
         ev_lines.append(f"{t},{s},{s * 0.002:.6f},1000,{ev},{cid},{ep},0,0,0,0,{grip}")
-    (run_dir / "events.csv").write_text("\n".join(ev_lines) + "\n", encoding="utf-8")
+    (run_dir / "events.csv").write_bytes(("\n".join(ev_lines) + "\n").encode("utf-8"))
 
     # ticks.bin (write when hold_rel is set)
     if hold_rel is not None:

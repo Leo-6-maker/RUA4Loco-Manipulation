@@ -50,7 +50,7 @@ def _rehash_artifact(rep_dir: Path, rel_name: str) -> None:
     m2["artifacts"][rel_name]["runtime_export_sha256"] = sha
     m2["artifacts"][rel_name]["git_published_sha256"] = sha
     m2["artifacts"][rel_name]["byte_length"] = len(raw)
-    m2_p.write_text(json.dumps(m2, indent=2) + "\n", encoding="utf-8")
+    m2_p.write_bytes((json.dumps(m2, indent=2) + "\n").encode("utf-8"))
 
 
 def _write_csv(path: Path, fieldnames: list[str], rows: list[dict[str, str]]) -> None:
@@ -198,13 +198,13 @@ def test_g1_partial_mode_prints_partial_and_does_not_claim_g2(
         for ln in (rep / "events.jsonl").read_text(encoding="utf-8").splitlines()
         if json.loads(ln)["run_id"] in g1_ids
     ]
-    (rep / "events.jsonl").write_text("\n".join(ev_lines) + "\n", encoding="utf-8")
+    (rep / "events.jsonl").write_bytes(("\n".join(ev_lines) + "\n").encode("utf-8"))
 
     m2_p = rep / "manifest_v2.json"
     m2 = json.loads(m2_p.read_text(encoding="utf-8"))
     m2["gates_completed"] = ["G1"]
     m2["actual_counts"]["executed_cells"] = 35
-    m2_p.write_text(json.dumps(m2, indent=2) + "\n", encoding="utf-8")
+    m2_p.write_bytes((json.dumps(m2, indent=2) + "\n").encode("utf-8"))
     _rehash_artifact(rep, "episodes.csv")
     _rehash_artifact(rep, "events.jsonl")
 

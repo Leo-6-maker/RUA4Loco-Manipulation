@@ -1,0 +1,31 @@
+{
+  "schema_version": "r35a_errata_v2_manifest",
+  "based_on_audit_main": "b3763674f077208a6e34db5df762e8b18a51eb81",
+  "summary": {
+    "outcome_diffs_vs_g2": [],
+    "natural_arm_sum_m": 0.01785672571133816,
+    "natural_base_sum_m": 2.766967911786323,
+    "natural_total_sum_m": 2.7848246374976613,
+    "natural_mean_mm": 185.65497583317742,
+    "natural_base_share_pct": 99.35878455429841,
+    "forced_base_sum_m": 4.389823359121145,
+    "orig_b1_post4200_total_cmds": 44
+  },
+  "hidden_state_partition": {
+    "matched_hex_64": 522,
+    "oracle_na": 33,
+    "total": 555
+  },
+  "fsm_reconstruction": {
+    "total": 52,
+    "reconstructed": 52,
+    "unknown": 0
+  },
+  "files_sha256": {
+    "a2_historical_body_frame.csv": "abcafa8ca763c5c5df13aff17ded9caaf8ee3e0970d0e1494dc7c588958c3f6f",
+    "fsm_snapshot_audit.csv": "0ef3adfda56fc4f4e789b8f5d6ca709f9434ec5125d50072f3805f20d00e208d",
+    "unrounded_paths_and_hold_z.csv": "08e407c78087dd214b65cf9d29cbcaf0e8dd3f85d5fc30903a24341962fe4cf6",
+    "rescore_v3.csv": "19e5f8817c30a254459f2ac4eff7e634e4d02d5ff4f317258488fa00637a8407",
+    "ERRATA_V2.md": "9e95a3e1582952dc8e324b13a39ecc01a789e79d8b158e2477e261ad9db126ba"
+  }
+}
