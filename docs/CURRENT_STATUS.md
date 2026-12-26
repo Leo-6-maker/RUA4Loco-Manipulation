@@ -6,9 +6,9 @@ main 包含 R34 的完整公开研究树和历史 CPU 回归。R33 已在专用�
 
 ## R35 双路线后续复核已发布
 
-[裁决与独立复算](../reports/SYS0_R35_FOLLOWUP_REVIEW.md) · [联合条件](../NEXT.md#joint-g3) · [agy](plans/R35A_SCREEN.md) · [Codex](plans/R35B_PHYSICS.md)
+[裁决与独立复算](../reports/SYS0_R35_FOLLOWUP_REVIEW.md) · [联合条件](../NEXT.md#joint-g3) · [agy](plans/R35A_COUNTERFACTUAL.md) · [Codex](plans/R35B_PHYSICS.md)
 
-A 的自然恢复 0/15，桌面 HOLD 保持支撑 15/15，平均少走 0.186 m。F3 s5 的横向坐标需转换到机身系。[最新 A2 筛查](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/blob/910eb2bfd4cbdab61d5c1b09548ab648e8bec5fc/reports/r35a/a2_screen/A2_SCREEN_REPORT.md)提交了 36 条前缀，入选 7/12，T1 两层均为空，保持停止待另审。B 的公共 Direct/XR 双窗达标 8/8，完整验收 6/8。两格 +40 ms 仍为 unknown。仲裁仅有历史回放证据。G3 已接收 A 的 F7 v2.1 四文件。B1.3 已复审，[两项隔离仿真分别获批](../reports/SYS0_R35_B_LAUNCH.md)。发布时 B3 为 0/24，G3 为 0/12。优先检验写前仲裁能否恢复可信验收。各技术分支未合并。
+A 的自然恢复 0/15，桌面 HOLD 保持支撑 15/15，平均少走 0.186 m。F3 s5 的机身系真值横向偏移为 +168.0412 mm，已撤回噪声跨界解释。[最新 A2 筛查](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/blob/910eb2bfd4cbdab61d5c1b09548ab648e8bec5fc/reports/r35a/a2_screen/A2_SCREEN_REPORT.md)提交了 36 条前缀，入选 7/12，T1 两层均为空，[主审](../reports/SYS0_R35_A2_REVIEW.md)有条件批准最多 25 格，检验 3 个拒绝与 4 个放行，尚无新分支结果。B 的公共 Direct/XR 双窗达标 8/8，完整验收 6/8。两格 +40 ms 仍为 unknown。仲裁仅有历史回放证据。G3 已接收 A 的 F7 v2.1 四文件。B1.3 已复审，[两项隔离仿真分别获批](../reports/SYS0_R35_B_LAUNCH.md)。发布时 B3 为 0/24，G3 为 0/12。优先检验写前仲裁能否恢复可信验收。各技术分支未合并。
 
 ## 早期 E003 基线记录
 

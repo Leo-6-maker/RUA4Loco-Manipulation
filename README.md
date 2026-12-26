@@ -4,7 +4,7 @@
 
 ## R35 · Independent review and next experiments
 
-**[Simulation decisions and timing analysis](reports/SYS0_R35_B_LAUNCH.md)** · [Joint gate](NEXT.md) · [A · agy](docs/plans/R35A_SCREEN.md) · [B · Codex](docs/plans/R35B_PHYSICS.md)
+**[Simulation decisions and timing analysis](reports/SYS0_R35_B_LAUNCH.md)** · [Joint gate](NEXT.md) · [A · agy](docs/plans/R35A_COUNTERFACTUAL.md) · [B · Codex](docs/plans/R35B_PHYSICS.md)
 
 At 15 selected late decisions, neither of the tested recovery routes delivered
 on time. Holding preserved table support in all 15. Public Direct and XR
@@ -13,8 +13,9 @@ end-to-end check. Both +40 ms cases returned unknown. The reviewer authorized on
 simulation batch per pinned runner. B3 tests whether pre-write arbitration improves
 verified completion in 12 pairs. G3 checks three execution paths across four conditions.
 These are pending experiments. [Earlier evidence](reports/SYS0_R35_FOLLOWUP_REVIEW.md)
-remains unchanged. A2 reports partial coverage after screening. Counterfactual
-branches still require review. Implementations remain on separate branches.
+remains unchanged. [A2 screening](reports/SYS0_R35_A2_REVIEW.md) selected seven states from 36 prefixes.
+Up to 25 simulated branches are conditionally authorized after the state, scoring and
+runtime checks. Both 10.8 to under 12 second strata remain empty. Implementations remain on separate branches.
 
 ## Audited research baseline · SYS0-R34
 

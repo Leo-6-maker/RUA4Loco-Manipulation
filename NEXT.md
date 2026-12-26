@@ -1,17 +1,17 @@
 # R35 · RUA 与 System0 之间的 Execution Harness
 
-2026-12-26 · [B3 与 G3 启动裁决](reports/SYS0_R35_B_LAUNCH.md) · [A1 与 B1 复核](reports/SYS0_R35_FOLLOWUP_REVIEW.md) · [G2 审计](reports/SYS0_R35_G2_AUDIT.md) · [接手指南](HANDOFF.md)
+2026-12-26 · [A2 主审复核](reports/SYS0_R35_A2_REVIEW.md) · [B3 与 G3 启动裁决](reports/SYS0_R35_B_LAUNCH.md) · [A1 与 B1 复核](reports/SYS0_R35_FOLLOWUP_REVIEW.md) · [G2 审计](reports/SYS0_R35_G2_AUDIT.md) · [接手指南](HANDOFF.md)
 
-**当前裁决**　Codex 已通过 B1.3 准入复核。分别批准 [B3.1 异步 24 格](reports/audit_r35/B3_APPROVAL.json)和 [G3 同步 12 格](reports/audit_r35/G3_APPROVAL.json)，每项仅限原机隔离仿真一次，零补跑。建议优先验证 B3 的实际调度收益。两项独立，按[物理实验任务书](docs/plans/R35B_PHYSICS.md)串行执行。发布时 B 路线尚无新物理结果。A2 前缀已提交，待另审。main 保留 R34 运行基线。
+**当前裁决**　Codex 已通过 B1.3 准入复核。分别批准 [B3.1 异步 24 格](reports/audit_r35/B3_APPROVAL.json)和 [G3 同步 12 格](reports/audit_r35/G3_APPROVAL.json)，每项仅限原机隔离仿真一次，零补跑。建议优先验证 B3 的实际调度收益。两项独立，按[物理实验任务书](docs/plans/R35B_PHYSICS.md)串行执行。发布时 B 路线尚无新物理结果。A2-S 复算入选 7 个状态。按[新任务书](docs/plans/R35A_COUNTERFACTUAL.md)有条件批准 A2-CF 最多 25 格。满足同态、评分与原机条件后可直接运行。不得补采或启动 42 格全表。main 保留 R34 运行基线。
 
 | 负责人 | 当前任务 | 工作分支与起点 | 停止点 |
 |---|---|---|---|
-| agy | [A1 修订和 A2 前缀筛查](docs/plans/R35A_SCREEN.md) | research/r35a-agy · [7dd82090](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/blob/7dd82090c3b2f60eaffe75afd3d980e63d745fce/research/r35a/PROTOCOL_A2.md) | F7 v2.1 四文件已接收。[最新筛查](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/blob/910eb2bfd4cbdab61d5c1b09548ab648e8bec5fc/reports/r35a/a2_screen/A2_SCREEN_REPORT.md) 36 条已交，入选 7/12，保持停止。未授权展开分支 |
+| agy | [A2-CF 同状态恢复](docs/plans/R35A_COUNTERFACTUAL.md) | research/r35a-agy · [910eb2bf](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/blob/910eb2bfd4cbdab61d5c1b09548ab648e8bec5fc/reports/r35a/a2_screen/A2_SCREEN_REPORT.md) | [固定 25 格](reports/audit_r35/A2_CF_MATRIX.json)，7 个状态，零补跑。分开报告 3 个拒绝和 4 个放行，提交结果后停审。T1 只做独立方案 |
 | Codex | [B3.1 写前仲裁](docs/plans/R35B_PHYSICS.md) | engineering/r35b-codex · 执行 `4ef62d77` | 24 格 12 对。按通路和延时报告物理交付、声明、可信验收及实际冲突和替代证据 |
 | Codex | [G3 同步保真](#joint-g3) | integration/r35-g3-codex · 执行 `30a1d361` | 12 格 12 对。分别报告 7 流保真、任务验收和 F7 三段核验 |
-| GPT-Chat | [启动裁决与历史对照](reports/SYS0_R35_B_LAUNCH.md) | 复核两项独立结果及 A2 覆盖 | 复算分配和有效配对。先核查损失与反例，再决定下一步 |
+| GPT-Chat | [A2 反例](reports/audit_r35/A2_PROBES.md) · [B3 历史对照](reports/SYS0_R35_B_LAUNCH.md) | 复核 A2 反事实及两项 B 结果 | 复算分配和有效配对。先核查损失与反例，再决定下一步 |
 
-各自在现有工作树执行 `git fetch origin`，再用 `git show origin/main:NEXT.md` 和 `git show origin/main:docs/plans/R35A_SCREEN.md` 或 `git show origin/main:docs/plans/R35B_PHYSICS.md` 读取任务书。无需合并 main。共同研究基线仍为 [f56f27d4](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/blob/f56f27d4dbbbdd56c860f34ba8a39629f308632b/NEXT.md)。保留现有分支、工作树、原始封存和协议。
+各自在现有工作树执行 `git fetch origin`，再用 `git show origin/main:NEXT.md` 和 `git show origin/main:docs/plans/R35A_COUNTERFACTUAL.md` 或 `git show origin/main:docs/plans/R35B_PHYSICS.md` 读取任务书。无需合并 main。共同研究基线仍为 [f56f27d4](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/blob/f56f27d4dbbbdd56c860f34ba8a39629f308632b/NEXT.md)。保留现有分支、工作树、原始封存和协议。
 
 <a id="joint-g3"></a>
 
@@ -86,7 +86,7 @@ python3 -I -B scripts/check_r34_ledgers.py
 - **B 独占** `src/rua/`、`research/r35b/`、`tests/r35b/`、`reports/r35b/`。在适配层实现 R34 协议，维持公共核心无 ROS、MuJoCo、Torch 和 XR 依赖。
 - **共同只读** R31–R34、全部历史报告、控制资产、基准、审计摘要、CI、锁文件、根目录索引、两份已发布任务书。新增协议与变更提案放在各自路线目录。跨路线需求由审核者统一协调。遇到旧程序硬编码路径或自动清目录，先在各自入口隔离或拒绝启动。
 - 每个工作树使用独立虚拟环境、编译与缓存、socket、临时目录、日志和唯一运行目录。完整输出存放在仓库外，不提交私有路径、密钥、权重、绝对本机配置或大轨迹。只读使用经核验的相同冻结资产。任何既有输出目录都不可复用。
-- 可同时开发、跑轻量单测和离线分析。同一台机的物理实验、时延测试与重负载构建串行。两条新路线在同一 WSL 用户下共用 `$HOME/.cache/rua/r35-physics.lock`，**B3.1 与 G3 的固定入口在内部取得此锁，不得外套同名 flock。** 其他没有内置锁的入口先 `mkdir -p "$HOME/.cache/rua"`，再用 `flock -n "$HOME/.cache/rua/r35-physics.lock" <本轮命令及参数>` 包住整个运行进程树。锁忙就先做离线工作。旧任务不一定使用该锁，另查正在运行的实验，绝不代停。多用户或多机先约定等价独占方式。
+- 可同时开发、跑轻量单测和离线分析。同一台机的物理实验、时延测试与重负载构建串行。两条新路线在同一 WSL 用户下共用 `$HOME/.cache/rua/r35-physics.lock`，**B3.1 与 G3 的固定入口在内部取得此锁，不得外套同名 flock。** A2-CF 入口自行持有独占锁或核实继承的同一锁描述符，仅探测锁忙无效。 其他没有内置锁的入口先 `mkdir -p "$HOME/.cache/rua"`，再用 `flock -n "$HOME/.cache/rua/r35-physics.lock" <本轮命令及参数>` 包住整个运行进程树。锁忙就先做离线工作。旧任务不一定使用该锁，另查正在运行的实验，绝不代停。多用户或多机先约定等价独占方式。
 - 两边从同一发布提交出发。实验期只向本人工作分支普通推送，不强推、不自行合入 main、不直接拉取另一方未审代码。运行前登记代码与协议，形成单独提交并保存锁定摘要。结果放第二个提交。若协议变化，作废相应批次的确认性口径并附变更理由，保留旧证据。
 
 ## 2　双方都要提供的证据

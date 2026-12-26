@@ -6,7 +6,7 @@ with reviewed evidence and pinned revisions when publishing a new research miles
 
 For R35 read [NEXT.md](NEXT.md) before writing. It defines the shared clocks,
 evidence, physical-run lock, ownership boundaries and review gates.
-- agy owns [A](docs/plans/R35A_SCREEN.md) on `research/r35a-agy`.
+- agy owns [A2-CF](docs/plans/R35A_COUNTERFACTUAL.md) on `research/r35a-agy`.
 - Codex owns [B3 and G3](docs/plans/R35B_PHYSICS.md) on `engineering/r35b-codex`
   and `integration/r35-g3-codex`. Only the pinned execution commits have single-use simulation approval.
 - GPT-Chat audits both SHAs and reports, maintains the shared index and issues
