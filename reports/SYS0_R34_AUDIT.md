@@ -52,9 +52,11 @@
 import csv
 from pathlib import Path
 
+
 def read(p):
     with Path(p).open(encoding="utf-8-sig", newline="") as stream:
         return list(csv.DictReader(stream))
+
 
 root = Path("reports/audit_r34")
 noisy = read(root / "noisy42.csv")
@@ -71,9 +73,9 @@ for r in noisy:
     assert (r["claim_strict"] == "True") == (reported and r["at42"] == "True")
 for arm in ("B1", "H1"):
     sub = [r for r in noisy if r["label_ref"] == "False" and refs[r["id"]]["arm"] == arm]
-    print(arm, len(sub), [sum(r[k] == "True" for r in sub)
-                         for k in ("published", "at42", "claim_strict")],
-          round(sum(float(r["task_path_m"]) for r in sub), 3))
+    keys = ("published", "at42", "claim_strict")
+    counts = [sum(r[k] == "True" for r in sub) for k in keys]
+    print(arm, len(sub), counts, round(sum(float(r["task_path_m"]) for r in sub), 3))
 forks = read(root / "forks.csv")
 assert len(forks) == len({r["B1"] for r in forks}) == 15
 assert all(int(r["k"]) == int(r["origin"]) + 5 * int(r["tick"]) for r in forks)
