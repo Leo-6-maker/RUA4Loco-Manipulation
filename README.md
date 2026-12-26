@@ -2,9 +2,9 @@
 
 [![CPU checks](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/actions/workflows/ci.yml/badge.svg?branch=handoff%2Fsys0-r34)](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/actions/workflows/ci.yml)
 
-**SYS0-R34 Stage 2 snapshot** · [Research handoff](HANDOFF.md) · [Stage 2 report](reports/SYS0_R34_PRELIMINARY.md) · [Current project index](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/blob/main/HANDOFF.md)
+**SYS0-R34 final snapshot** · [Research handoff](HANDOFF.md) · [R34 report](reports/SYS0_R34.md) · [Current project index](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/blob/main/HANDOFF.md)
 
-Run `python3 -I -B scripts/check_r34_ledgers.py` to recount the 352 recorded simulation episodes offline. Stage 3 is outside this snapshot. The CPU examples and E003 results below describe earlier baselines.
+Run `python3 -I -B scripts/check_r34_ledgers.py` to recount the 404 simulation records offline. The CPU examples and E003 results below describe earlier baselines.
 
 [Start here](docs/START_HERE.md) · [Architecture](docs/ARCHITECTURE.md) · [Results](reports/E001.md) · [Roadmap](ROADMAP.md)
 
@@ -66,7 +66,7 @@ check the event stream and aggregate metrics. Run `uv run python scripts/replay.
 to check a saved run again. For a separate optional graphics probe on a working display,
 use `uv run python scripts/check_mujoco.py --render`.
 
-## Evidence so far
+## Earlier CPU and E003 evidence
 
 | Check | Observed result | Interpretation |
 | --- | --- | --- |

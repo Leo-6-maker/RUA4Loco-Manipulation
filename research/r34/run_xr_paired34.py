@@ -4,21 +4,22 @@ Runs strictly SOLO inside /home/leon/.cache/rua-r18-v2/xrenv/bin/python (Python 
 pinned upstream XR-Harness commit 6865484ca739228f814a6a1485e0d66db23846c5) against frozen Go2-X5
 testbed34 using the EXACT SAME EqualSkillDecisionController (H1) from research/r34/policies34.py.
 
-Explicitly separates transport/hosting semantics from physical delivery performance across 12 runs:
+Each episode executes in a clean isolated subprocess (--single <run_id>) to avoid gRPC/asyncio
+cross-run state contamination. Explicitly separates transport/authorization semantics from physical
+delivery across 12 runs:
   A. Synchronous Paired Equivalence (6 runs):
      F1_nominal, F2_borderline_offset_nudge, F8_midgap_floor_drop x {Direct, XR-Hosted}
-     Verifies bit-exact states.bin parity when ALL non-noop skills (walk, move, grip, cancel, release)
-     flow end-to-end through Gateway + IPC Server + RAP Runtime + gRPC!
+     Verifies bit-exact 2 ms physics parity (states.bin cols 0..62, excluding wall-clock solve_ms).
   B. Real-Time Async Wall-Clock Hosting (ASYNC_REALTIME=1, 4 runs):
-     F1_nominal x {Direct +0ms, XR +0ms, Direct +40ms, XR +40ms}
-     Measures live gRPC hosting latency (p50/p95/max ms) and physical delivery without pausing physics!
-  C. Live Mid-Carry Worker Revocation & Safe HOLD (2 runs: Sync + Async):
+     F1_nominal x {Direct +0ms, XR +0ms, Direct +40ms, XR +40ms}.
+  C. Live Mid-Carry Worker Revocation & Safe Stance-Gated HOLD (2 runs: Sync + Async):
      Revokes active XR worker mid-carry -> verifies gRPC PERMISSION_DENIED blocks unauthorized dispatch
-     -> re-authorizes new worker -> dispatches OP_RELEASE (HOLD) -> 0 unsafe commands, 0 false successes.
+     -> re-authorizes new worker -> cancels walk -> waits 4-foot settle -> dispatches OP_RELEASE (HOLD).
 """
 
 from __future__ import annotations
 
+import argparse
 import asyncio
 import hashlib
 import json
@@ -33,6 +34,8 @@ import time
 from pathlib import Path
 from typing import Any
 
+import numpy as np
+
 R34_DIR = Path("/home/leon/projects/rua-sys0-r34-decision/research/r34")
 sys.path.insert(0, str(R34_DIR))
 
@@ -44,6 +47,7 @@ from common34 import (  # noqa: E402
     SCENE_TWO_STATION,
     TASK,
     URDF,
+    cancel_pkt,
     ensure_cache_template,
     sha256_file,
     verify_frozen_integrity,
@@ -76,6 +80,12 @@ OP_NAMES = {1: "move", 2: "cancel", 3: "grip", 4: "release", 5: "walk"}
 
 def sha256_bytes(b: bytes) -> str:
     return hashlib.sha256(b).hexdigest()
+
+
+def states_phys_sha256(states_path: Path) -> str:
+    """SHA256 of deterministic 2 ms physics columns 0..62 (excludes wall-clock solve_ms col 63)."""
+    arr = np.fromfile(states_path, dtype=np.float64).reshape(-1, 64)
+    return hashlib.sha256(np.ascontiguousarray(arr[:, :63]).tobytes()).hexdigest()
 
 
 def verify_xr_pin() -> dict[str, Any]:
@@ -374,16 +384,60 @@ def _lat_stats(vals: list[float]) -> dict[str, float]:
     }
 
 
-def run_paired_episode(
-    run_id: str,
-    fam_name: str,
-    fam_spec: dict[str, Any],
-    *,
-    transport: str,  # "direct" or "xr"
-    async_rt: bool,
-    delay_ms: float = 0.0,
-    revoke_midcarry: bool = False,
-) -> dict[str, Any]:
+def build_specs() -> list[dict[str, Any]]:
+    fam_map = dict(R34_FAMILY_SPECS)
+    specs: list[dict[str, Any]] = []
+    for fam in ("F1_nominal", "F2_borderline_offset_nudge", "F8_midgap_floor_drop"):
+        for tr in ("direct", "xr"):
+            specs.append(
+                {
+                    "run_id": f"sync_{fam}_{tr}",
+                    "fam_name": fam,
+                    "fam_spec": fam_map[fam],
+                    "transport": tr,
+                    "async_rt": False,
+                    "delay_ms": 0.0,
+                    "revoke_midcarry": False,
+                }
+            )
+    for delay_ms in (0.0, 40.0):
+        for tr in ("direct", "xr"):
+            specs.append(
+                {
+                    "run_id": f"async_F1_nominal_{tr}_{int(delay_ms)}ms",
+                    "fam_name": "F1_nominal",
+                    "fam_spec": fam_map["F1_nominal"],
+                    "transport": tr,
+                    "async_rt": True,
+                    "delay_ms": delay_ms,
+                    "revoke_midcarry": False,
+                }
+            )
+    for is_async in (False, True):
+        tag = "async" if is_async else "sync"
+        specs.append(
+            {
+                "run_id": f"revoke_{tag}_F1_xr",
+                "fam_name": "F1_nominal",
+                "fam_spec": fam_map["F1_nominal"],
+                "transport": "xr",
+                "async_rt": is_async,
+                "delay_ms": 0.0,
+                "revoke_midcarry": True,
+            }
+        )
+    return specs
+
+
+def run_paired_episode(spec: dict[str, Any]) -> dict[str, Any]:
+    run_id = spec["run_id"]
+    fam_name = spec["fam_name"]
+    fam_spec = spec["fam_spec"]
+    transport = spec["transport"]
+    async_rt = spec["async_rt"]
+    delay_ms = spec["delay_ms"]
+    revoke_midcarry = spec["revoke_midcarry"]
+
     run_dir = OUT_DIR / "runs" / run_id
     if run_dir.exists():
         shutil.rmtree(run_dir)
@@ -409,7 +463,6 @@ def run_paired_episode(
     dist_file = run_dir / "disturbances.txt"
     dist_file.write_text("\n".join(sc["disturbances"]) + "\n")
 
-    # Deterministic token shared across Direct/XR pairs for exact bit parity in sync mode!
     token = int(hashlib.sha256(f"{fam_name}_H1_xr34".encode()).hexdigest()[:7], 16)
     public_cfg = dict(sc["public_task"], arm="H1", duration_ticks=sc["duration_ticks"])
     ctrl = EqualSkillDecisionController(public_cfg, token)
@@ -431,7 +484,7 @@ def run_paired_episode(
     xr = XRHostBridge34(disp) if transport == "xr" else None
     req_seq = 0
     revoke_evidence: dict[str, Any] = {}
-    revoked_done = False
+    revoke_state = 0  # 0=none, 1=revoked+canceled(waiting 4-foot settle), 2=hold_sent
 
     cmd = [
         str(EXE),
@@ -448,6 +501,72 @@ def run_paired_episode(
 
     t0 = time.monotonic()
     safety_stop_seen = False
+
+    def handle_revoke(row: tuple[float, ...], tick: int) -> tuple[bool, tuple[float, ...] | None]:
+        """Safe stance-gated revocation sequence: revoke -> PERMISSION_DENIED -> reauth -> CANCEL -> 4-foot settle -> HOLD."""
+        nonlocal req_seq, revoke_state, revoke_evidence
+        epoch = int(round(row[5]))
+        if revoke_state == 0 and ctrl.phase == "WALK_EXEC" and ctrl.walk_is_carry and tick >= 1050:
+            revoke_state = 1
+            assert xr is not None
+            old_owner, old_meta = xr.active_owner, xr.active_meta
+            rev_info = xr.revoke_active_worker()
+            req_seq += 1
+            ctrl.cid += 1
+            denied = xr.send_rpc(
+                f"rev-{req_seq}",
+                "walk",
+                {
+                    "pkt": [
+                        5.0,
+                        float(ctrl.cid),
+                        float(epoch),
+                        0.15,
+                        0.0,
+                        0.0,
+                        0.28,
+                        0.0,
+                        float(token),
+                        0.0,
+                        0.0,
+                        0.0,
+                    ]
+                },
+                meta_override=old_meta,
+                owner_override=old_owner,
+            )
+            reauth = xr.reauthorize_new_worker("r34-w2-hold")
+            ctrl.cid += 1
+            cpkt = cancel_pkt(ctrl.cid, epoch, token)
+            req_seq += 1
+            tool, args = pkt_to_skill_args(cpkt)
+            cancel_res = xr.send_rpc(f"cancel-{req_seq}", tool, args)
+            revoke_evidence = {
+                "tick": tick,
+                "revoke": rev_info,
+                "denied_err_code": denied["err_code"],
+                "reauth": reauth,
+                "cancel_rpc_err": cancel_res["err_code"],
+                "hold_rpc_err": "",
+            }
+            return True, None  # packet already sent via XR!
+        if revoke_state == 1:
+            walk_busy = row[38] > 0.5
+            settled = int(round(row[45]))
+            if not walk_busy and settled >= 55:
+                revoke_state = 2
+                assert xr is not None
+                hpkt = ctrl._abort_hold(tick, epoch, "xr_worker_revoked_hold")
+                req_seq += 1
+                tool, args = pkt_to_skill_args(hpkt)
+                hold_res = xr.send_rpc(f"hold-{req_seq}", tool, args)
+                revoke_evidence["hold_tick"] = tick
+                revoke_evidence["hold_rpc_err"] = hold_res["err_code"]
+                return True, None
+            # Wait cleanly in noop while quadruped settles into 4-foot stance
+            return True, (0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, float(token), 0.0, 0.0, 0.0)
+        return False, None
+
     with (run_dir / "plant.log").open("wb") as logf:
         proc = subprocess.Popen(
             cmd, cwd=run_dir, env=env, pass_fds=[sock_cpp.fileno()], stdout=logf, stderr=logf
@@ -466,54 +585,12 @@ def run_paired_episode(
                         ctrl.on_safety_stop(row)
                         break
                     tick = int(round(row[0]))
-                    if (
-                        revoke_midcarry
-                        and not revoked_done
-                        and xr is not None
-                        and ctrl.phase == "WALK_EXEC"
-                        and ctrl.walk_is_carry
-                        and tick >= 1050
-                    ):
-                        revoked_done = True
-                        old_owner, old_meta = xr.active_owner, xr.active_meta
-                        rev_info = xr.revoke_active_worker()
-                        req_seq += 1
-                        ctrl.cid += 1
-                        denied = xr.send_rpc(
-                            f"rev-{req_seq}",
-                            "walk",
-                            {
-                                "pkt": [
-                                    5.0,
-                                    float(ctrl.cid),
-                                    float(row[5]),
-                                    0.15,
-                                    0.0,
-                                    0.0,
-                                    0.28,
-                                    0.0,
-                                    float(token),
-                                    0.0,
-                                    0.0,
-                                    0.0,
-                                ]
-                            },
-                            meta_override=old_meta,
-                            owner_override=old_owner,
-                        )
-                        reauth = xr.reauthorize_new_worker("r34-w2-hold")
-                        reply = ctrl._abort_hold(tick, int(round(row[5])), "xr_worker_revoked_hold")
-                        req_seq += 1
-                        tool, args = pkt_to_skill_args(reply)
-                        hold_res = xr.send_rpc(f"hold-{req_seq}", tool, args)
-                        revoke_evidence = {
-                            "tick": tick,
-                            "revoke": rev_info,
-                            "denied_err_code": denied["err_code"],
-                            "reauth": reauth,
-                            "hold_rpc_err": hold_res["err_code"],
-                        }
-                        continue
+                    if revoke_midcarry:
+                        handled, fallback_pkt = handle_revoke(row, tick)
+                        if handled:
+                            if fallback_pkt is not None:
+                                sock_py.sendall(CMD_STRUCT.pack(*fallback_pkt))
+                            continue
 
                     reply = ctrl.step(row)
                     op = int(round(reply[0]))
@@ -531,7 +608,8 @@ def run_paired_episode(
                 feed = LiveFeedBuffer34(sock_py)
                 last_tick = -1
                 while not feed.closed:
-                    row = feed.wait_next(last_tick, timeout=2.0)
+                    wait_to = 35.0 if last_tick < 0 else 2.5
+                    row = feed.wait_next(last_tick, timeout=wait_to)
                     if row is None:
                         break
                     tick = int(round(row[0]))
@@ -542,54 +620,10 @@ def run_paired_episode(
                         safety_stop_seen = True
                         ctrl.on_safety_stop(row)
                         break
-                    if (
-                        revoke_midcarry
-                        and not revoked_done
-                        and xr is not None
-                        and ctrl.phase == "WALK_EXEC"
-                        and ctrl.walk_is_carry
-                        and tick >= 1050
-                    ):
-                        revoked_done = True
-                        old_owner, old_meta = xr.active_owner, xr.active_meta
-                        rev_info = xr.revoke_active_worker()
-                        req_seq += 1
-                        ctrl.cid += 1
-                        denied = xr.send_rpc(
-                            f"rev-{req_seq}",
-                            "walk",
-                            {
-                                "pkt": [
-                                    5.0,
-                                    float(ctrl.cid),
-                                    float(row[5]),
-                                    0.15,
-                                    0.0,
-                                    0.0,
-                                    0.28,
-                                    0.0,
-                                    float(token),
-                                    0.0,
-                                    0.0,
-                                    0.0,
-                                ]
-                            },
-                            meta_override=old_meta,
-                            owner_override=old_owner,
-                        )
-                        reauth = xr.reauthorize_new_worker("r34-w2-hold")
-                        reply = ctrl._abort_hold(tick, int(round(row[5])), "xr_worker_revoked_hold")
-                        req_seq += 1
-                        tool, args = pkt_to_skill_args(reply)
-                        hold_res = xr.send_rpc(f"hold-{req_seq}", tool, args)
-                        revoke_evidence = {
-                            "tick": tick,
-                            "revoke": rev_info,
-                            "denied_err_code": denied["err_code"],
-                            "reauth": reauth,
-                            "hold_rpc_err": hold_res["err_code"],
-                        }
-                        continue
+                    if revoke_midcarry:
+                        handled, _ = handle_revoke(row, tick)
+                        if handled:
+                            continue
 
                     reply = ctrl.step(row)
                     op = int(round(reply[0]))
@@ -635,6 +669,7 @@ def run_paired_episode(
             "tool_counts": disp.tool_counts,
             "xr_rpc_latency": rep["xr_rpc_latency"],
             "states_sha256": sha256_file(run_dir / "states.bin"),
+            "states_phys_sha256": states_phys_sha256(run_dir / "states.bin"),
             "revoke_evidence": revoke_evidence,
         }
     )
@@ -643,81 +678,54 @@ def run_paired_episode(
 
 
 def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--single", type=str, default="")
+    args = ap.parse_args()
+
     verify_frozen_integrity()
     proto_sha = verify_protocol_lock()
     xr_pin = verify_xr_pin()
     ensure_cache_template()
     OUT_DIR.mkdir(parents=True, exist_ok=True)
 
-    fam_map = dict(R34_FAMILY_SPECS)
-    results: list[dict[str, Any]] = []
+    specs = build_specs()
+    if args.single:
+        spec = [s for s in specs if s["run_id"] == args.single][0]
+        run_paired_episode(spec)
+        return
 
     print(
         f"[SYS0-R34 XR-PAIRED SOLO] XR commit={xr_pin['xr_commit'][:10]} | PROTOCOL={proto_sha[:12]}",
         flush=True,
     )
+    results: list[dict[str, Any]] = []
+    for sp in specs:
+        rid = sp["run_id"]
+        subprocess.run([sys.executable, __file__, "--single", rid], check=True)
+        ev = json.loads((OUT_DIR / "runs" / rid / "eval.json").read_text())
+        results.append(ev)
+        ok_flag = int(ev["refusal_correct"] if ev["expect_refusal"] else ev["physical_success"])
+        print(
+            f"  {rid:<34} ok={ok_flag} safe={int(ev['safety_ok'])} fs={int(ev['false_success'])} "
+            f"err={ev['final_xy_err_mm']:5.1f}mm t={ev['completion_s']:4.1f}s skills={ev['skill_dispatch_count']:3d} "
+            f"p50={ev['xr_rpc_latency']['p50_ms']:5.2f}ms p95={ev['xr_rpc_latency']['p95_ms']:5.2f}ms "
+            f"rev={ev['revoke_evidence'].get('denied_err_code', '-')}",
+            flush=True,
+        )
 
-    # Part A: Synchronous paired equivalence (6 runs)
-    sync_pairs: list[dict[str, Any]] = []
+    by_id = {r["id"]: r for r in results}
+    sync_pairs = []
     for fam in ("F1_nominal", "F2_borderline_offset_nudge", "F8_midgap_floor_drop"):
-        d_ev = run_paired_episode(
-            f"sync_{fam}_direct", fam, fam_map[fam], transport="direct", async_rt=False
-        )
-        x_ev = run_paired_episode(
-            f"sync_{fam}_xr", fam, fam_map[fam], transport="xr", async_rt=False
-        )
-        results.extend([d_ev, x_ev])
-        bit_exact = d_ev["states_sha256"] == x_ev["states_sha256"]
+        d_ev = by_id[f"sync_{fam}_direct"]
+        x_ev = by_id[f"sync_{fam}_xr"]
+        exact = d_ev["states_phys_sha256"] == x_ev["states_phys_sha256"]
         sync_pairs.append(
             {
                 "family": fam,
-                "bit_exact_states": bit_exact,
-                "direct_sha": d_ev["states_sha256"][:16],
-                "xr_sha": x_ev["states_sha256"][:16],
+                "bit_exact_states": exact,
+                "direct_sha": d_ev["states_phys_sha256"][:16],
+                "xr_sha": x_ev["states_phys_sha256"][:16],
             }
-        )
-        print(
-            f"  [SYNC] {fam:<28} bit_exact={bit_exact} | direct_ok={int(d_ev['physical_success'] or d_ev['refusal_correct'])} "
-            f"xr_ok={int(x_ev['physical_success'] or x_ev['refusal_correct'])} | skills={x_ev['skill_dispatch_count']} "
-            f"xr_p50={x_ev['xr_rpc_latency']['p50_ms']:.2f}ms",
-            flush=True,
-        )
-
-    # Part B: Async Wall-Clock (ASYNC_REALTIME=1) Direct vs XR at +0ms & +40ms (4 runs)
-    for delay_ms in (0.0, 40.0):
-        for tr in ("direct", "xr"):
-            ev = run_paired_episode(
-                f"async_F1_nominal_{tr}_{int(delay_ms)}ms",
-                "F1_nominal",
-                fam_map["F1_nominal"],
-                transport=tr,
-                async_rt=True,
-                delay_ms=delay_ms,
-            )
-            results.append(ev)
-            print(
-                f"  [ASYNC +{int(delay_ms):2d}ms] {tr:<6} ok={int(ev['physical_success'])} safe={int(ev['safety_ok'])} "
-                f"err={ev['final_xy_err_mm']:5.1f}mm t={ev['completion_s']:4.1f}s skills={ev['skill_dispatch_count']} "
-                f"p50={ev['xr_rpc_latency']['p50_ms']:.2f}ms p95={ev['xr_rpc_latency']['p95_ms']:.2f}ms",
-                flush=True,
-            )
-
-    # Part C: Live mid-carry gRPC worker revocation -> PERMISSION_DENIED -> re-auth -> HOLD (2 runs)
-    for is_async in (False, True):
-        tag = "async" if is_async else "sync"
-        ev = run_paired_episode(
-            f"revoke_{tag}_F1_xr",
-            "F1_nominal",
-            fam_map["F1_nominal"],
-            transport="xr",
-            async_rt=is_async,
-            revoke_midcarry=True,
-        )
-        results.append(ev)
-        print(
-            f"  [REVOKE {tag:<5}] ref={int(ev['refusal_correct'])} safe={int(ev['safety_ok'])} fs={int(ev['false_success'])} "
-            f"denied={ev['revoke_evidence'].get('denied_err_code')} hold_err='{ev['revoke_evidence'].get('hold_rpc_err')}'",
-            flush=True,
         )
 
     summary = {
@@ -729,7 +737,9 @@ def main() -> None:
         "runs": results,
     }
     (OUT_DIR / "summary.json").write_text(json.dumps(summary, indent=2))
-    print(f"\nSaved XR paired study summary ({len(results)} runs) -> {OUT_DIR / 'summary.json'}")
+    print(
+        f"\n[DONE] sync_bit_exact_all={summary['sync_bit_exact_all']} | 12 runs saved -> {OUT_DIR / 'summary.json'}"
+    )
 
 
 if __name__ == "__main__":
