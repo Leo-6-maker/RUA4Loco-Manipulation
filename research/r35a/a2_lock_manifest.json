@@ -1,0 +1,14 @@
+{
+  "schema_version": "r35a_a2_lock_manifest_v1",
+  "status": "PROPOSAL_LOCKED_AWAITING_GPT_CHAT_APPROVAL",
+  "physics_executed": false,
+  "locked_files_sha256": {
+    "reports/r35a/a2_historical_audit.csv": "a8b5beec1f7b199b33e1d1f9b8b62b8a1b32e6cc8f5ea0daafe795f9f31f0ba1",
+    "research/r34/PROTOCOL34.md": "9128714293fe43af5b775eb1a4839abeec0489f54ad6b42c30e424dc33fdb6b5",
+    "research/r34/scenes/scene_two_station.xml": "a24203efa44762cf10bb0c60d44de2ef8650e2fc95fb7837a167a2ae5f98275a",
+    "research/r35a/PROTOCOL_A2.md": "716100b893458a04694e2032487b39d11e10dddc2cf6f4434187e7dfaee5afb4",
+    "research/r35a/a2_candidates.json": "489afa7eae2564b8836ce96772695717f1dfe8caa839775fb02a581b1cf55f08",
+    "research/r35a/build_a2_candidates.py": "fb8556ae3313177bc120ec333c90c809993417b10bd3ab6ded0f68ade4c2a900",
+    "research/r35a/scoring35a_v2.py": "6f81e2276a7e70ee0e06321bee1d2152a3e625f113b51478332f1b693037961d"
+  }
+}
