@@ -1,4 +1,10 @@
-# Current Status (Updated 2026-12-26 — SYS0-R33 Sealed Locally)
+# R34 Stage 2 交接快照
+
+[从这里接手](../HANDOFF.md) · [R34 初步报告](../reports/SYS0_R34_PRELIMINARY.md) · [上轮复核](../research/r34/AUDIT_R32_R33.md)
+
+以下为 R33 及更早的历史状态。新结论优先查阅上面的审计与配对账本。
+
+## Historical status (Updated 2026-12-26 — SYS0-R33 Sealed Locally)
 
 **[SYS0-R33](reports/SYS0_R33.md)**　完成冻结 Go2-X5 真实四足主动行进跨工位移动抓放确认（400 次冷启动，6,922,128 步：H_full 26/35=74.3% 可恢复 + 5/5 坠地拒绝、0 FS、0 安全停机，对比 F/V/K/T 11/35=31.4% 提升 +42.9pp [Holm p=0.00291]，综合 +50.0pp [Holm p=0.00014]；新增底盘-机械臂恢复仲裁消融 H_no_base_replan 跌至 18/35 [-22.9pp] 且 7 次安全停机）、核心 `src/rua/` 五原语与纯标准库 `Go2X5SocketBackend` 统一（726 pytest + 实机仿真冒烟通过）、真实异步壁钟 XR-Harness 延迟曲线（ASYNC_REALTIME=1，15/15，P50 12.1→95.5 ms，0 不安全命令）及安装版 ROS 2 管理器 N=12 统计扩张（P3_joint_R 6/12 vs P0 0/12，McNemar p=0.03125）。下一项（R34）聚焦侧翻刚体 6-DoF 姿态自适应重抓与多物体长程移动操作。
 

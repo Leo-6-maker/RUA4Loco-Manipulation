@@ -1,5 +1,7 @@
 # Working on RUA
 
+Start with [the R34 snapshot handoff](HANDOFF.md). Check the working branch before editing. Keep this snapshot reproducible and use a separate working branch for research.
+
 Read [current status](docs/CURRENT_STATUS.md), [start here](docs/START_HERE.md),
 [the roadmap](ROADMAP.md) and the relevant experiment protocol before changing code.
 Check Git status and the current branch. Preserve other people's work and established baselines.

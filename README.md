@@ -1,6 +1,11 @@
 # RUA for Loco-Manipulation
 
-[![CPU checks](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/actions/workflows/ci.yml)
+[![CPU checks](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/actions/workflows/ci.yml/badge.svg?branch=handoff%2Fsys0-r34)](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/actions/workflows/ci.yml)
+
+**SYS0-R34 Stage 2 snapshot** · [Research handoff](HANDOFF.md) · [Stage 2 report](reports/SYS0_R34_PRELIMINARY.md) · [Current project index](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/blob/main/HANDOFF.md)
+
+Run `python3 -I -B scripts/check_r34_ledgers.py` to recount the 352 recorded simulation episodes offline. Stage 3 is outside this snapshot. The CPU examples and E003 results below describe earlier baselines.
+
 [Start here](docs/START_HERE.md) · [Architecture](docs/ARCHITECTURE.md) · [Results](reports/E001.md) · [Roadmap](ROADMAP.md)
 
 **What should a Robot-Use Agent do when the gripper closes but the object stays on the table?**
@@ -12,8 +17,8 @@ motion skills. The skills propose end-effector, base and gripper references for 
 MPC, WBC and RL locomotion in native Go2-X5 MuJoCo simulation. GR00T, SLA, VLA and WAM
 remain optional future skill providers. No external LLM is required.
 
-**Native status** — [E003](reports/E003.md) demonstrated startup and short holds.
-Absolute tracking and directed base motion missed their thresholds. The local scene has
+**Historical E003 status** — [E003](reports/E003.md) demonstrated startup and short holds.
+Absolute tracking and directed base motion missed their thresholds. The E003 scene has
 fixed fingers, so [E004](docs/protocols/E004_PLAN.md) remains blocked. The
 [Expert reuse audit](docs/research/EXPERT_REUSE_AUDIT.md) distinguishes the historical
 teacher from the available local stack.
