@@ -1,0 +1,49 @@
+{
+  "schema_version": "r35a_a0_a1_audit_manifest_v1",
+  "base_code_sha": "ade9330dd27391d9af9612379387613add78d67a",
+  "new_physics_runs": 0,
+  "a0_episodes_audited": 25,
+  "a0_v5_vs_v4_flip_count": 0,
+  "a0_v5_vs_v3_short_hold_at42_diffs": [
+    "A2CF_01_orig_H1",
+    "A2CF_07_orig_H1",
+    "A2CF_22_orig_H1"
+  ],
+  "a0_true_wall_s_range": [
+    17.453,
+    28.05
+  ],
+  "a0_reconstructed_decisions": 80,
+  "a0_all_25_raw_prefix_exact": true,
+  "a0_all_7_raw_parity_exact": true,
+  "a1_dedup_active_runs": 11,
+  "a1_denominator_states": 7,
+  "a1_in_domain_pairs": 4,
+  "a1_out_of_domain_states": 3,
+  "a1_cutoff_rows": 1320,
+  "a1_budget_range_ticks": [
+    1080,
+    1199
+  ],
+  "scorer_v5_sha256": "f70f47e8c589371628816cc8ba2691cfbb3086dca3d0085ecf6626a5fabfade2",
+  "verifier_sha256": "bd4a810120391bcc272768bb5aaaa9b0d353366341d99054a49637187b7b2402",
+  "source_a2_cf_files_sha256": {
+    "episodes_a2_cf.csv": "769f2986e0e422f93729da938c3109d1ce2fd7e4baf8cd38daa75ab81d1b4f22",
+    "paired_7state_summary.csv": "b96d06ae222f02fed5e3e0e5b907f8164ab50e1507edb89cd313d7bdea9a8f12",
+    "homology_and_parity_audit.csv": "0240e1af5adf34dcdcc2590840af66b95212fb0b43fd555396b5f5a6ddf2bbc5",
+    "events_a2_cf.jsonl": "41a535c66ee5c038a4f017f6a94539a6f0b57f4e85e39106ea9952839cd878f1",
+    "a2_cf_manifest.json": "a59126c3256d16752bdf211f780232311bb90bc4b8637a9ca8ea018f782500df"
+  },
+  "files_sha256": {
+    "a0_episodes_errata.csv": "d92fb0c1045c7eb60fea67982d688318f885dae8e79590e60a91e8b5d8e5442b",
+    "a0_events_reconstructed.jsonl": "19b538324a7eccadb9da35671e6bc3111b91f6603bdeec2e712542eda499de3e",
+    "a0_events_summary.csv": "36ff26909aa1b0505e0a11043e1989287287b3f57b6cadba6d974acbe13657d7",
+    "a0_prefix_raw_audit.csv": "d901832d6a504787363556744042457908ad0e5aa2819b4703be669afbea0a0e",
+    "a0_prefix_raw_audit.json": "0ba21d69ba2de425579b619356f9a662e74ff7477bd6f1cb36445f9520549faf",
+    "a0_anatomy_6runs.csv": "3939c6f549e5b9ea4044312e4ae3fe1a6071a641ae77122b6b2607c1df99ac03",
+    "a1_budget_cutoffs_1320.csv": "6b78fb22ed190b7bffd71852dea3e5a6d32b66affb8008bffb0818f8f02ea5d1",
+    "a1_anchor_cutoffs.csv": "485f2553febff9146a7c69d03c2112f5931c5a1f4dafcd24d5e0a4da4aa574f3",
+    "a1_state_intervals.csv": "37c6e714bcf84571f5e998d7fcf3fa44e9d96280028607f3bc6bb88ceab75c23",
+    "A0_A1_REPORT.md": "405f864e8ed241c4a3c315cb825345aac20588cc283d3f70235137ff48279fa7"
+  }
+}

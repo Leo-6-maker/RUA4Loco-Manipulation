@@ -1,0 +1,12 @@
+run_id,case_key,domain_class,branch,actual_b_42_ticks,t1_band_ok_intervals_b,t1_band_refail_intervals_b,t1_band_recovery_intervals_b,t1_band_missing_evidence_b,t1_band_first_claim_b,full_1080_to_b42_ok_intervals_b,full_1080_to_b42_refail_intervals_b,full_1080_to_b42_recovery_intervals_b,full_1080_to_b42_missing_evidence_b,d_fork_to_close_s,d_close_to_first_100step_place_s,d_place_to_exit_RETRACT_s,d_enter_VERIFY_to_claim_s,d_fork_to_first_100step_place_s,d_fork_to_claim_s
+A2CF_01_BASE,A2C_01,out_of_domain,BASE,1415,,,,,,,,,,7.290,,,,,
+A2CF_03_ARM,A2C_03,in_domain,ARM,1534,1080..1199,,,,,1080..1534,,,,4.310,5.740,1.790,0.350,10.050,12.190
+A2CF_03_BASE,A2C_03,in_domain,BASE,1534,,,,,,1216..1231;1254..1534,1232..1253,1254..1534,,6.140,6.020,1.790,0.350,12.160,14.300
+A2CF_04_ARM,A2C_04,in_domain,ARM,1532,,,,,,1213..1532,,,,5.080,7.042,1.748,0.350,12.122,14.220
+A2CF_04_BASE,A2C_04,in_domain,BASE,1532,,,,,,1458..1532,,,,6.740,7.840,,,14.580,
+A2CF_07_BASE,A2C_07,out_of_domain,BASE,1361,,,,,,,,,,6.960,,,,,
+A2CF_13_ARM,A2C_13,in_domain,ARM,1383,,,,,,1224..1383,,,,5.640,6.600,,,12.240,
+A2CF_13_BASE,A2C_13,in_domain,BASE,1383,,,,,,,,,,6.280,,,,,
+A2CF_21_ARM,A2C_21,in_domain,ARM,1322,1080..1199,,,,1123,1080..1322,,,,3.330,5.750,1.800,0.350,9.080,11.230
+A2CF_21_BASE,A2C_21,in_domain,BASE,1322,1108..1199,,,,,1108..1322,,,,5.270,5.808,1.772,0.350,11.078,13.200
+A2CF_22_BASE,A2C_22,out_of_domain,BASE,1339,,,,,,,,,,7.390,,,,,
