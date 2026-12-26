@@ -1,0 +1,49 @@
+{
+  "version": 2,
+  "schema_version": "r35a_g3_v2_1_contract",
+  "route": "R35-A",
+  "owner": "agy",
+  "g3_policy_scope": "frozen_H1_only",
+  "g3_testbed_scope": "testbed34_original_short_120_step_HOLD_only",
+  "description": "G3 v2.1 four-file compatible integration bundle matching reports/audit_r35/G3_selectors.json and B-side b2/intake.py + b2/parity.py. Strictly separates policy-visible task inputs, simulator-only disturbance scripts, and judge-only reference expectations & raw binary hashes.",
+  "information_boundary": {
+    "policy_visible": "inputs.json#g3_online_tasks[0].policy_visible",
+    "simulator_only": "inputs.json#g3_online_tasks[0].simulator_only",
+    "judge_only": [
+      "judge.json",
+      "trace_hashes.csv"
+    ],
+    "hard_prohibitions": [
+      "Decision policy MUST NOT read simulator_only, judge.json, trace_hashes.csv, future states, fault categories, or reference actions.",
+      "Use testbed34 original short 120-step HOLD only; never substitute testbed35a extended HOLD.",
+      "CSV-transcribed events cannot substitute for raw high-precision control stream ticks.bin.",
+      "Never compare testbed35a HOLD latched ticks.bin control columns directly against legacy testbed34 retained solver columns during HOLD."
+    ]
+  },
+  "conventions": {
+    "units": {
+      "length": "m",
+      "angle": "rad",
+      "time": "s",
+      "force": "N",
+      "velocity": "m/s"
+    },
+    "clocks": {
+      "physics_hz": 500,
+      "control_ipc_hz": 100,
+      "origin_alignment": "step = origin_step + 5 * tick",
+      "strict_42s_window_rel_steps": "[20900, 21000)",
+      "claim_window_rel_steps": "[5*claim_tick - 100, 5*claim_tick)",
+      "deadline_tick": 4200
+    },
+    "binary_slices": {
+      "states": "64 IEEE-754 <f8 columns; keep cols 0:63 (mask col 63 solve_ms); half-open [start, end)",
+      "ticks": "24 IEEE-754 <f8 columns; keep cols 0:3+4:24 (mask col 3 wall/elapsed); half-open [start, end); pre-HOLD [5750, 21435) only"
+    },
+    "coordinate_frames": {
+      "world": "MuJoCo Z-up inertial frame; Parallel Station A/B normal +X (yaw=0)",
+      "base_body": "Quadruped base_link (+X forward, +Y left, +Z up); body transform (dx*cos(psi)+dy*sin(psi), -dx*sin(psi)+dy*cos(psi))",
+      "quaternions": "feed_ee_quat[11:15]=xyzw; feed_obj_quat[48:52]=wxyz; states.bin base_quat[11:15]=wxyz"
+    }
+  }
+}
