@@ -1,0 +1,51 @@
+{
+  "A": "a614740bacc8ec641f329bbf538db3e7d5f4ccd5",
+  "A_files": 15,
+  "B": "d98116924d6a40409aaf771e6c9e65cf9da667de",
+  "B_files": 44,
+  "B_result_ci": {
+    "initial": "legacy G0 CPU decision timeout",
+    "rerun": "same SHA success",
+    "run": 51960201049
+  },
+  "ci": {
+    "job": 160660017322,
+    "passed": 1599,
+    "result": "success",
+    "run": 51962905817,
+    "skipped": 9
+  },
+  "execution_sha": "72916f103516e8b4bcb3913d1faa8d3416e48c9d",
+  "focused": "176 passed in 21.46s",
+  "grant_consumed": false,
+  "granted_starts": 0,
+  "local": "1600 passed, 8 skipped in 58.90s",
+  "lock_sha256": "21246378d43b4930cc7f96463ea70dea9377b8104e1914762fa428956ce11648",
+  "physical_starts": 0,
+  "pre_freeze_sdk_development": {
+    "dual_kernel": 70,
+    "initial": 35
+  },
+  "public_XR_synthetic": {
+    "Nehalem": 35,
+    "SkylakeX": 35
+  },
+  "r34": 404,
+  "real_H2": true,
+  "robot_starts": 0,
+  "skips": [
+    "SKIPPED [1] tests/integration/test_e003.py:126: External native MJCF opt-in",
+    "SKIPPED [1] tests/r35b/b4/test_adjudicate.py:180: optional raw B3 originals",
+    "SKIPPED [1] tests/unit/test_harness_v2.py:260: got empty parameter set for (row)",
+    "SKIPPED [1] tests/unit/test_r10_expert.py:37: requires local pinned R10 numerical source and planner",
+    "SKIPPED [1] tests/unit/test_r10_expert.py:61: requires local pinned R10 numerical source and planner",
+    "SKIPPED [1] tests/unit/test_r10_expert.py:81: requires local pinned R10 numerical source and planner",
+    "SKIPPED [1] tests/unit/test_r11_handoff.py:23: requires pinned local inputs",
+    "SKIPPED [1] tests/unit/test_r11_life.py:53: local trace"
+  ],
+  "source_commits": [
+    "a614740bacc8ec641f329bbf538db3e7d5f4ccd5",
+    "d98116924d6a40409aaf771e6c9e65cf9da667de"
+  ],
+  "terminals_sha256": "afad7e425a82452068d47a45cf422aafdb57f316f974505a6bd6b0be62b9cdec"
+}
