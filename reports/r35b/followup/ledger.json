@@ -1,0 +1,117 @@
+{
+  "branch": "engineering/r35b-codex",
+  "main": "e2156d9f18ea5fc6740f3489d0185a31cc163cec",
+  "joint_base": "f56f27d4dbbbdd56c860f34ba8a39629f308632b",
+  "G2": "3e1ef948f1b02eaeb658642f348551ee163fccc4",
+  "A_g2": "63e3165356f6c0236a58b0e4326d15a4e66d7e21",
+  "A_observed_only": "7dd82090c3b2f60eaffe75afd3d980e63d745fce",
+  "review": [
+    {
+      "stage": "B1.1 counterexample",
+      "sha": "3c120621f016655cf806b036b6e688f98bd8ed9a",
+      "ci": null
+    },
+    {
+      "stage": "B1.1",
+      "sha": "4e055fd03da3a03c9c6d8fad93c0d9a869270f67",
+      "ci": "https://github.com/Leo-6-maker/RUA4Loco-Manipulation/actions/runs/51916957599"
+    },
+    {
+      "stage": "B1.2",
+      "sha": "e708328fb5c653c1195031ba929bbcaee2b68937",
+      "ci": "https://github.com/Leo-6-maker/RUA4Loco-Manipulation/actions/runs/51918472850"
+    },
+    {
+      "stage": "B2",
+      "sha": "bf873e7f02308a7a35b449bacf36a1a9031a861f",
+      "ci": "https://github.com/Leo-6-maker/RUA4Loco-Manipulation/actions/runs/51918608198"
+    },
+    {
+      "stage": "B3",
+      "sha": "891a0b5aea9fa9eb24f62bebd017108d9e5c8e9b",
+      "ci": "https://github.com/Leo-6-maker/RUA4Loco-Manipulation/actions/runs/51918646834"
+    }
+  ],
+  "scope": "CPU and offline verification only",
+  "new_physical_starts": 0,
+  "new_physical_writes": 0,
+  "authorized_to_launch": false,
+  "new_physical_trials": [
+    {
+      "stage": "G3",
+      "allocated": 12,
+      "started": 0,
+      "missing": 12,
+      "rerun": 0,
+      "protective_stops": 0,
+      "passed": null
+    },
+    {
+      "stage": "B3",
+      "allocated": 24,
+      "started": 0,
+      "missing": 24,
+      "rerun": 0,
+      "protective_stops": 0,
+      "passed": null
+    }
+  ],
+  "archive": {
+    "runs": 15,
+    "sealed_files": 192,
+    "declared_deliveries": 10,
+    "both_windows": 10,
+    "full": 8,
+    "reference": [
+      2,
+      2
+    ],
+    "direct": [
+      3,
+      4
+    ],
+    "xr": [
+      3,
+      4
+    ],
+    "public": [
+      6,
+      8
+    ],
+    "explicit_busy": 4,
+    "unknown": [
+      "async_F1_direct_40",
+      "async_F1_xr_40"
+    ],
+    "floor_refusals": 3,
+    "revocations": 2
+  },
+  "replay": {
+    "mode": "fixed historical inputs",
+    "arm": 270,
+    "allow_R0": 270,
+    "allow_R1": 266,
+    "blocked_R1": 4,
+    "blocked_accepted_R1": 0,
+    "non_arm": 862,
+    "sync_policy_frames": 9701,
+    "sync_proposals": 233,
+    "sync_legacy_commands": 699,
+    "sync_pair_checks": 9,
+    "normalized_stream_checks": 63
+  },
+  "tests": {
+    "version": "891a0b5aea9fa9eb24f62bebd017108d9e5c8e9b",
+    "clean_local_r35b": 270,
+    "ci_passed": 995,
+    "ci_skipped": 8,
+    "r34_recount": 404,
+    "mock_episodes": 90
+  },
+  "xr_loopback": {
+    "memory_only": true,
+    "failed_attempts": 1,
+    "passed_attempts": 1,
+    "physical_runs": 0
+  }
+}
