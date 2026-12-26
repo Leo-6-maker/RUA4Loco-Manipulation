@@ -1,0 +1,13 @@
+{
+  "stage": "B2",
+  "launch_allowed": false,
+  "approved": false,
+  "physics_started": 0,
+  "blocked_by": [
+    "A1/B1 review",
+    "approved v2 map and file pins",
+    "joint integration SHA",
+    "explicit G3 decision"
+  ],
+  "error": "no launch path in B2"
+}
