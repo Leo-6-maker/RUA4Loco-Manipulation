@@ -89,7 +89,7 @@ for r in paths:
         )
 print(
     "paths",
-    *[sum(float(r[k + "_minus_hold_m_unrounded"]) for r in paths) for k in ["natural", "base"]]
+    *[sum(float(r[k + "_minus_hold_m_unrounded"]) for r in paths) for k in ["natural", "base"]],
 )
 c = read("research/r35a/a2_candidates.json")["candidates"]
 led = rows(s + "a2_prefix_screen.csv")
@@ -140,9 +140,7 @@ for i, (u, r) in enumerate(zip(c, led), 1):
         for ax, m in zip("xyz", b[6:9] if b[4] == "WRENCH" else [0, 0, 0]):
             close(t["cmd_f" + ax], m)
             close(t["eff_impulse_" + ax + "_Ns"], float(m) * 0.002 * n)
-    impulse = float(
-        next(t for t in dd if t["trigger_event"] == "release_b")["eff_impulse_y_Ns"]
-    )
+    impulse = float(next(t for t in dd if t["trigger_event"] == "release_b")["eff_impulse_y_Ns"])
     ft = r["first_decision_tick"]
     cell = ""
     keep = False
@@ -205,11 +203,7 @@ for i, (u, r) in enumerate(zip(c, led), 1):
                 eq(v["fork_k"], fk)
                 eq(
                     v["planned_next_stage_branches"],
-                    (
-                        ["orig_H1", "HOLD", "ARM", "BASE"]
-                        if inside
-                        else ["orig_H1", "HOLD", "BASE"]
-                    ),
+                    (["orig_H1", "HOLD", "ARM", "BASE"] if inside else ["orig_H1", "HOLD", "BASE"]),
                 )
                 delay.append(lag)
         else:
@@ -370,9 +364,7 @@ def probe(case):
         folder = root / folder
         man = folder / "a2_screen_manifest.json"
         doc = json.loads(man.read_bytes())
-        name = (
-            "a2_admitted_states.json" if case == "out_of_domain_arm" else "a2_prefix_screen.csv"
-        )
+        name = "a2_admitted_states.json" if case == "out_of_domain_arm" else "a2_prefix_screen.csv"
         data = folder / name
         if case == "out_of_domain_arm":
             adm = json.loads(data.read_bytes())
