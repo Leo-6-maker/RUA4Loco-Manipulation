@@ -1,0 +1,925 @@
+{
+  "execution_sha": "641cb64f34b5495aa064413d1d08fbabdb8294a4",
+  "group": "independent",
+  "pass": true,
+  "records": [
+    {
+      "F4": [
+        [
+          [
+            1.0,
+            1001.0,
+            1.0,
+            0.01400000000000001,
+            -0.002649999999999708,
+            -0.02145999999999989,
+            0.45,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          [
+            1.0,
+            1001.0,
+            1.0,
+            0.01400000000000001,
+            -0.002649999999999708,
+            -0.02145999999999989,
+            0.45,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            2.0,
+            1002.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        ]
+      ],
+      "a_sha": "a614740bacc8ec641f329bbf538db3e7d5f4ccd5",
+      "actor": "joint_readonly",
+      "busy": [
+        {
+          "busy_ticks": 45,
+          "dz_mm": 0.7,
+          "end": 0.5440999999999999,
+          "expected_op": 3,
+          "op": 3.0,
+          "start": 0.5448,
+          "tick": 2647
+        },
+        {
+          "busy_ticks": 45,
+          "dz_mm": 3.1,
+          "end": 0.5417,
+          "expected_op": 1,
+          "op": 1.0,
+          "start": 0.5448,
+          "tick": 2646
+        },
+        {
+          "busy_ticks": 45,
+          "dz_mm": -2.7,
+          "end": 0.5475,
+          "expected_op": 3,
+          "op": 3.0,
+          "start": 0.5448,
+          "tick": 2647
+        }
+      ],
+      "command": "python -I -B tests/r36_joint/offline_independent.py --history-root \"$R34\" --git-source \"$REPO\" --archive-sha \"$E\"",
+      "expected": {
+        "F4": "Common packets before 1060, no switch NOOP versus switched cancel",
+        "busy": "45 busy ticks preserve start. At <2 mm signed progress release then grip, otherwise descend.",
+        "fx": [
+          [
+            2629,
+            3
+          ],
+          [
+            2055,
+            3
+          ],
+          [
+            2307,
+            3
+          ],
+          [
+            2740,
+            4
+          ],
+          [
+            3000,
+            4
+          ]
+        ],
+        "fx_check": "Frozen R34 B1/H1 12d bytes each frame and all three A projections to declared precision",
+        "geometry": "Parallel station body frame, dock, age and remaining ticks independently recomputed at additional ages 0/1/2/5; ARM, else feasible BASE, else HOLD",
+        "history": "Two F3 historical H1 prefixes match frozen 12d packets and logged .12g payloads. Test first H2 difference separately under six fresh support samples and stalled descent. Stop at difference.",
+        "missing": "at42 null, 32 assigned, zero confirmed, stop review",
+        "retired": "Withdrawn proposal cannot be committed across epoch, fresh one may be committed"
+      },
+      "fx": {
+        "FX01": {
+          "B1": [
+            2628,
+            "DESCEND_PLACE",
+            1,
+            1005,
+            [
+              1.0,
+              1005.0,
+              1.0,
+              0.01400000000000001,
+              -0.002650000000000002,
+              -0.02145999999999989,
+              0.45,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          ],
+          "H1": [
+            2628,
+            "DESCEND_PLACE",
+            1,
+            1005,
+            [
+              1.0,
+              1005.0,
+              1.0,
+              0.01400000000000001,
+              -0.002650000000000002,
+              -0.02145999999999989,
+              0.45,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          ],
+          "H2": [
+            2629,
+            "RELEASE",
+            1,
+            1005,
+            [
+              3.0,
+              1005.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.044,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          ]
+        },
+        "FX02": {
+          "B1": [
+            2049,
+            "DESCEND_PLACE",
+            1,
+            1003,
+            [
+              1.0,
+              1003.0,
+              1.0,
+              0.01400000000000001,
+              0.010600000000000009,
+              -0.008844999999999992,
+              0.45,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          ],
+          "H1": [
+            2050,
+            "RELEASE",
+            1,
+            1003,
+            [
+              3.0,
+              1003.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.044,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          ],
+          "H2": [
+            2055,
+            "RELEASE",
+            1,
+            1003,
+            [
+              3.0,
+              1003.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.044,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          ]
+        },
+        "FX03": {
+          "B1": [
+            2301,
+            "RELEASE",
+            1,
+            1004,
+            [
+              3.0,
+              1004.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.044,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          ],
+          "H1": [
+            2301,
+            "RELEASE",
+            1,
+            1004,
+            [
+              3.0,
+              1004.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.044,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          ],
+          "H2": [
+            2307,
+            "RELEASE",
+            1,
+            1004,
+            [
+              3.0,
+              1004.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.044,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          ]
+        },
+        "FX04": {
+          "B1": [
+            2741,
+            "WALK_EXEC",
+            2,
+            1011,
+            [
+              5.0,
+              1011.0,
+              2.0,
+              -0.145,
+              0.0,
+              0.0,
+              0.28,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          ],
+          "H1": [
+            2741,
+            "REGRASP_B_OPEN",
+            2,
+            1011,
+            [
+              3.0,
+              1011.0,
+              2.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.044,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          ],
+          "H2": [
+            2740,
+            "ABORTED",
+            2,
+            1011,
+            [
+              4.0,
+              1011.0,
+              2.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          ]
+        },
+        "FX05": {
+          "B1": [
+            3001,
+            "WALK_EXEC",
+            2,
+            1013,
+            [
+              5.0,
+              1013.0,
+              2.0,
+              -0.145,
+              0.0,
+              0.0,
+              0.28,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          ],
+          "H1": [
+            3000,
+            "ABORTED",
+            2,
+            1013,
+            [
+              4.0,
+              1013.0,
+              2.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          ],
+          "H2": [
+            3000,
+            "ABORTED",
+            2,
+            1013,
+            [
+              4.0,
+              1013.0,
+              2.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          ]
+        }
+      },
+      "fx_prefix_hash": {
+        "FX01": {
+          "B1": "9ca121831ca678b6418977d87d48da28b47f145b3ef89a00bbd0ff18808a4d91",
+          "H1": "9ca121831ca678b6418977d87d48da28b47f145b3ef89a00bbd0ff18808a4d91",
+          "H2": "9815cbaebdf955760be3ad8b75d42b2d89084f067ccf6ce43d65aa07894fc31a"
+        },
+        "FX02": {
+          "B1": "bdb1d778cb13269d79409a72901eba4ce4d3109c4ae87f64785ff66de23c822b",
+          "H1": "2b7a30e728348a5f07ed322e29bad77150f394e5b8fce69826f5e23c4f5ebab0",
+          "H2": "f542c4d42a8edfba08bfc206f25d730ae0630850243302a672896186e3f5def2"
+        },
+        "FX03": {
+          "B1": "4ea4f501baef975fc981727171503526e42eadd34248220569169311e8ac64ba",
+          "H1": "4ea4f501baef975fc981727171503526e42eadd34248220569169311e8ac64ba",
+          "H2": "2db5c69389ebae206ad134629423be0f5f15d26e16438f4e9a13b0364bae403a"
+        },
+        "FX04": {
+          "B1": "84641b84c62625c8c8419cc4fbbeee7eb44a6ae536f945ba8c376332fc5663d1",
+          "H1": "9c771d53b5820a4d04a9e961511b66a6bffa03c25f6cd00f05572b7916d1b5dd",
+          "H2": "90efa035fd63508cff5ce9a653c02949f57380c19e8e919b2ef3abe14c7f7fe9"
+        },
+        "FX05": {
+          "B1": "cb68ea8843c11f0cbfabad325f9ecddbceb235636425d0e776491ca42f9ebe8a",
+          "H1": "36d134c77d0f603c096dc6f483d49d7e78b9cb643edaadadf676e0a0e7029955",
+          "H2": "36d134c77d0f603c096dc6f483d49d7e78b9cb643edaadadf676e0a0e7029955"
+        }
+      },
+      "fx_ticks": {
+        "FX01": {
+          "B1": 1,
+          "H1": 1,
+          "H2": 2
+        },
+        "FX02": {
+          "B1": 1,
+          "H1": 2,
+          "H2": 7
+        },
+        "FX03": {
+          "B1": 2,
+          "H1": 2,
+          "H2": 8
+        },
+        "FX04": {
+          "B1": 2,
+          "H1": 2,
+          "H2": 1
+        },
+        "FX05": {
+          "B1": 2,
+          "H1": 1,
+          "H2": 1
+        }
+      },
+      "geometry": {
+        "A2C_01": [
+          "HOLD",
+          "HOLD",
+          "HOLD",
+          "HOLD"
+        ],
+        "A2C_03": [
+          "ARM",
+          "ARM",
+          "ARM",
+          "ARM"
+        ],
+        "A2C_04": [
+          "ARM",
+          "ARM",
+          "ARM",
+          "HOLD"
+        ],
+        "A2C_07": [
+          "HOLD",
+          "HOLD",
+          "HOLD",
+          "HOLD"
+        ],
+        "A2C_13": [
+          "ARM",
+          "ARM",
+          "ARM",
+          "HOLD"
+        ],
+        "A2C_21": [
+          "ARM",
+          "ARM",
+          "ARM",
+          "ARM"
+        ],
+        "A2C_22": [
+          "HOLD",
+          "HOLD",
+          "HOLD",
+          "HOLD"
+        ]
+      },
+      "geometry_sha256": "f996ff7cce142e05f764010e838501cff0e2e46c776e8f78d6d5d38e5db8e762",
+      "geometry_source": "18a96c3b30bb6414b680cab144f81f42b4324f35:reports/r35a/a2_cf/prelaunch_7state_table.csv",
+      "history": [
+        {
+          "frames": 2539,
+          "h1": [
+            1.0,
+            1135.0,
+            3.0,
+            -0.012230086518019009,
+            -0.00981313136890196,
+            -0.02177160450277908,
+            0.45,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "h2": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "id": "D34_F3_far_misalign_A_gust_s0_H1",
+          "matched_H1_commands": 135,
+          "matches_before": 2538,
+          "observation": [
+            2538.0,
+            36.87999999999911,
+            36.87999999999911,
+            26380000000.0,
+            2.0,
+            3.0,
+            1134.0,
+            0.0,
+            0.4432657544614274,
+            0.9035504830306221,
+            0.545014899657089,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0024560629008740843,
+            0.868991704232489,
+            0.32980091533140615,
+            0.15536261686106292,
+            1.4451249314889987,
+            0.48572892568170156,
+            0.5891714516726189,
+            0.08733662023660685,
+            0.07702744598283498,
+            0.01719005192525112,
+            0.016631067745925945,
+            -8.0,
+            -8.0,
+            15.0,
+            0.0,
+            0.4317630405280098,
+            0.9036652533522748,
+            0.5274721085614292,
+            0.0019053208363767008,
+            -0.003299452861009157,
+            -0.0024840553450346864,
+            3.0,
+            4.0,
+            0.0,
+            0.0,
+            0.0,
+            0.003937112724505317,
+            -0.017603679974624857,
+            0.004206011135919674,
+            15.806298126958023,
+            1698.0,
+            0.0,
+            1.423215592173047,
+            0.9587652330204898,
+            -0.026026070059928852,
+            0.28250076626744874,
+            0.016887530509403906
+          ],
+          "origin_step": 5750,
+          "peak_saved_error": 2.7271518376892345e-12,
+          "phase": [
+            "DESCEND_PLACE",
+            "RELEASE"
+          ],
+          "prefix_packet_sha256": "044c98e86688122f83a8877093c8f5fa0338c18cf065ca7805e9f624135d4722",
+          "previous": {
+            "ack_tick": null,
+            "cmd_id": 1134,
+            "epoch": 3,
+            "goal_version": 1,
+            "sent_tick": 2493,
+            "start_ee_z_m": 0.5466834212159963,
+            "status": "accepted",
+            "target_ref_dz_m": -0.024190960763194647
+          },
+          "progress_mm": 1.6685215589072877,
+          "projection": "Pre-write estimated 52d. Unused and unarchived EE quaternion, base velocity XY and flags masked; wall time synthetic. No actual H2 packet, GRIP, receipt, drive or physical outcome inferred.",
+          "raw_sha256": {
+            "agent_report.json": "deaa60ef26fc9182b8c93574616b720a8f0140f41481c090ecf11da058b988d8",
+            "events.csv": "d7a8385fcdcec553f60ebf9f9fb36e9a2cbc400d134b40ba599681a093bb0ca5",
+            "markers.csv": "28b2d2c09fb0a69a1971a68e0eb6fb7166c5d9f91268f419fccaec9dfca72df1",
+            "scenario.json": "33473fb08d4c9cc52313e1070b44025cb8a6bee0bab9ba237f529db9d030e4e3",
+            "states.bin": "bcc74bf3610c94deac9cf570dcd10364c5cfbe53340912373f88b77a252956b2",
+            "ticks.bin": "c6ee640106638b3280335739cf92d04a00d8cbf9a8f00b6ccf11bca148b2d10a"
+          },
+          "seed": 3535202535,
+          "source": 2535,
+          "support": [
+            [
+              2533,
+              2530,
+              4.0,
+              0.0033143054991641952
+            ],
+            [
+              2534,
+              2531,
+              4.0,
+              0.007765931208506662
+            ],
+            [
+              2535,
+              2532,
+              4.0,
+              0.005418885301503247
+            ],
+            [
+              2536,
+              2533,
+              4.0,
+              0.006375694653853843
+            ],
+            [
+              2537,
+              2534,
+              4.0,
+              0.006899106929519055
+            ],
+            [
+              2538,
+              2535,
+              4.0,
+              0.004548314811965869
+            ]
+          ],
+          "tick": 2538,
+          "visible_sha256": "6ab13959f15b99f5d67e1b4ee2d191c460a7b4406840f1665fb6398ebbc0dc4e"
+        },
+        {
+          "frames": 2289,
+          "h1": [
+            1.0,
+            1132.0,
+            3.0,
+            -0.01141207905496529,
+            -0.0035510469824295773,
+            -0.011570296820271596,
+            0.45,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "h2": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "id": "D34_F3_far_misalign_A_gust_s1_H1",
+          "matched_H1_commands": 132,
+          "matches_before": 2288,
+          "observation": [
+            2288.0,
+            34.42999999999611,
+            34.42999999999611,
+            23880000000.0,
+            2.0,
+            3.0,
+            1131.0,
+            0.0,
+            0.4348186209554005,
+            0.9002280088242387,
+            0.5379795150484632,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.009102634388603821,
+            0.8522034491300912,
+            0.32856112970329665,
+            0.2082957991008673,
+            1.394456306209213,
+            0.440377198490846,
+            0.5666522494332401,
+            0.09843104585033072,
+            0.08732663479983191,
+            0.017125103058937684,
+            0.01652043797375086,
+            -8.0,
+            -8.0,
+            15.0,
+            0.0,
+            0.4313219247807789,
+            0.9012867848624438,
+            0.5251738159086013,
+            0.004602062252087707,
+            0.003008625843921849,
+            -0.0014442927676413606,
+            3.0,
+            4.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0018578973218679482,
+            -0.026405867330711832,
+            0.0026257210665897902,
+            16.057637949264368,
+            2022.0,
+            0.0,
+            1.162929321418204,
+            0.999121503312015,
+            0.03604847601064038,
+            -0.007851568726550509,
+            0.019876666354838205
+          ],
+          "origin_step": 5775,
+          "peak_saved_error": 2.8206326163626727e-12,
+          "phase": [
+            "DESCEND_PLACE",
+            "RELEASE"
+          ],
+          "prefix_packet_sha256": "54c96510acceeb306097862163d1f5d80714c08bd0a5722f87c81cf50fe5369e",
+          "previous": {
+            "ack_tick": null,
+            "cmd_id": 1131,
+            "epoch": 3,
+            "goal_version": 1,
+            "sent_tick": 2243,
+            "start_ee_z_m": 0.5384612028340398,
+            "status": "accepted",
+            "target_ref_dz_m": -0.012268744109357604
+          },
+          "progress_mm": 0.48168778557655667,
+          "projection": "Pre-write estimated 52d. Unused and unarchived EE quaternion, base velocity XY and flags masked; wall time synthetic. No actual H2 packet, GRIP, receipt, drive or physical outcome inferred.",
+          "raw_sha256": {
+            "agent_report.json": "760974caef368bd820f25c4019248ae86703272d205e81e82809edae4e40122a",
+            "events.csv": "8a140739195044a6339ebbac6934a2dce0ad2c1c71a48328ff14c349de342ed5",
+            "markers.csv": "d42e601a95b5e9fd74e0dafee5d7441910905f55676506952a8e47117ff64a44",
+            "scenario.json": "f125d875d6b18c0832214fc3f931a6619186d9de683b3291afb67eea0799722a",
+            "states.bin": "6f755de4ee95510d0dc4df65f0a4b4bedf16b646b092b39ce8c7e704180e003a",
+            "ticks.bin": "611e2b51c6d99409b3ef4ce45a04e13455987fc3ba6ce1e6e831769a05a89d60"
+          },
+          "seed": 3788572708,
+          "source": 2285,
+          "support": [
+            [
+              2283,
+              2280,
+              4.0,
+              0.005791968821764828
+            ],
+            [
+              2284,
+              2281,
+              4.0,
+              0.007592999519426763
+            ],
+            [
+              2285,
+              2282,
+              4.0,
+              0.006724206125499474
+            ],
+            [
+              2286,
+              2283,
+              4.0,
+              0.002745098368296926
+            ],
+            [
+              2287,
+              2284,
+              4.0,
+              0.002831518849346647
+            ],
+            [
+              2288,
+              2285,
+              4.0,
+              0.005684785663458754
+            ]
+          ],
+          "tick": 2288,
+          "visible_sha256": "c19ee1167a1e0ff1e20cc34ed2f14b27f07b444f843cf8a2042d65a089b674b5"
+        }
+      ],
+      "identity": "independent read-only Codex subagent joint_readonly, no role in the execution implementation",
+      "missing": [
+        null,
+        32,
+        0,
+        true
+      ],
+      "new_starts": 0,
+      "retired": {
+        "error": "foreign or retired proposal",
+        "new": [
+          2,
+          1002
+        ],
+        "old": [
+          1,
+          1001
+        ]
+      },
+      "scope": "independent CPU, FX, synthetic transactions, A2CF geometry and archived R34 prefix",
+      "script_sha256": "9c9eed3eb4576eae43389b6f00f67307a3e0889d3e527182e4d015228454d550",
+      "snapshot": "full archive byte verification",
+      "source": {
+        "reports/r36_joint/selector.json": "ad5d953938a5489bd654554112753dab061862d68b3f9a56bd2a01f6e029ccd6",
+        "reports/r36a/g1/expected.json": "09d74c635f2456c86415b62f48bd5a320fbbb3dae9169117aa58f7f1ffa3abf4",
+        "reports/r36a/g1/inputs.json": "933f2041b64e1be08a934550410d8c6ffa7b70d4cc00b79195a318dc7a7f3571",
+        "reports/r36a/g1/params_v2.json": "f37b13fd8312856ab62cb26bd168983b5473124f1147cb534d8a9c7e3735fa9b",
+        "research/r34/common34.py": "7c596c54fde214dd531349b2cfa06715e1966eaf42e2a21ef2e633e56b0a88ca",
+        "research/r34/policies34.py": "79240c9e577fc33687b3334f12a983740edb2716b88a8fe653df0ceab436f854",
+        "research/r36a/g1/contract_v2.py": "9b5f214cec0d910fbe9f9c1ce7edd496fd490cf9e27fb657e65b439d540e97b5",
+        "research/r36a/g1/selector_h2_v2.py": "2e58491096795ead520936aed01c62a668ed46299c874067f41d98b194bd85bd",
+        "research/r36b/g1/grade.py": "ae45650f4502dbb1b4b918f31da7db0d4c43f05994c0250c89eb0a65dedc807b",
+        "research/r36b/g1/provider.py": "c19faa968040f07b36f4b38501e0fc625bde802dbd34c48633f9ba536d95a3a2",
+        "research/r36b/vision.py": "c45bb54f1e312ea05ec18db57416d64281db00d9fb454c254af8e8135c844181"
+      }
+    }
+  ]
+}

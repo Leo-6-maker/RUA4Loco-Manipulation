@@ -1,0 +1,353 @@
+{
+  "execution_sha": "641cb64f34b5495aa064413d1d08fbabdb8294a4",
+  "group": "h2",
+  "pass": true,
+  "records": [
+    {
+      "actual": [
+        {
+          "H1": {
+            "cid": 1135,
+            "epoch": 3,
+            "goal_version": 1,
+            "goal_xy": [
+              0.425,
+              0.9
+            ],
+            "packet": [
+              1.0,
+              1135.0,
+              3.0,
+              -0.012230086518019009,
+              -0.00981313136890196,
+              -0.02177160450277908,
+              0.45,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "phase": "DESCEND_PLACE",
+            "reason": "move",
+            "state_sha256": "c32facf8791197dcd1252984b0280bf35e1b6f4e63974f0e858f34dab559e96a",
+            "tick": 2538
+          },
+          "H2": {
+            "cid": null,
+            "epoch": 3,
+            "goal_version": 1,
+            "goal_xy": [
+              0.425,
+              0.9
+            ],
+            "packet": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "phase": "RELEASE",
+            "reason": "H2_RELEASE",
+            "state_sha256": "78ae80173fdc2e3a9572f4fcb2adfa3d576c414b1734f1b21280786f1a35bb17",
+            "tick": 2538
+          },
+          "alternative_outcome": null,
+          "checked_events_inclusive": 135,
+          "first_tick": 2538,
+          "raw_sha256": {
+            "events.csv": "d7a8385fcdcec553f60ebf9f9fb36e9a2cbc400d134b40ba599681a093bb0ca5",
+            "markers.csv": "28b2d2c09fb0a69a1971a68e0eb6fb7166c5d9f91268f419fccaec9dfca72df1",
+            "scenario.json": "33473fb08d4c9cc52313e1070b44025cb8a6bee0bab9ba237f529db9d030e4e3",
+            "states.bin": "bcc74bf3610c94deac9cf570dcd10364c5cfbe53340912373f88b77a252956b2",
+            "ticks.bin": "c6ee640106638b3280335739cf92d04a00d8cbf9a8f00b6ccf11bca148b2d10a"
+          },
+          "run_id": "D34_F3_far_misalign_A_gust_s0_H1"
+        },
+        {
+          "H1": {
+            "cid": 1106,
+            "epoch": 2,
+            "goal_version": 1,
+            "goal_xy": [
+              0.425,
+              0.9
+            ],
+            "packet": [
+              1.0,
+              1106.0,
+              2.0,
+              -0.00042313876747673216,
+              -0.001010804776201866,
+              -0.01092144973634282,
+              0.45,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "phase": "DESCEND_PLACE",
+            "reason": "move",
+            "state_sha256": "f38ede92473da96f431f37110e6a39140e7fb58a9e7d14abfba5fc92071398a4",
+            "tick": 3706
+          },
+          "H2": {
+            "cid": null,
+            "epoch": 2,
+            "goal_version": 1,
+            "goal_xy": [
+              0.425,
+              0.9
+            ],
+            "packet": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "phase": "RELEASE",
+            "reason": "H2_RELEASE",
+            "state_sha256": "49e6da956cf9fbf166330449eb239b7f1c7dc457d262633c8ef4b424979105b8",
+            "tick": 3706
+          },
+          "alternative_outcome": null,
+          "checked_events_inclusive": 106,
+          "first_tick": 3706,
+          "raw_sha256": {
+            "events.csv": "d9d1bbc6cbd4021bc28fb1e4046f11a27eb0bc4f99ed164fab86bcdab5e17d10",
+            "markers.csv": "dc31c0c3bd226ce676f81aae82f6c556f139e281f141261cc01b0f2be35e6b37",
+            "scenario.json": "8640b172412142ffe6334aaf7c22c9fceec813c09263d494fdb1b7d6139b0836",
+            "states.bin": "41c2f2bdb3a15c35b56310722e94ebd597ebbe6391ea76020756f83be655e9b4",
+            "ticks.bin": "dbf56317583c42116df864a606c6b5557b1e1e7a4487d5c9dd16daa8f85c68e1"
+          },
+          "run_id": "D34_F6_sideways_cube_nudge_s1_H1"
+        },
+        {
+          "H1": {
+            "cid": 1131,
+            "epoch": 3,
+            "goal_version": 1,
+            "goal_xy": [
+              0.425,
+              0.9
+            ],
+            "packet": [
+              1.0,
+              1131.0,
+              3.0,
+              -0.013834313053842388,
+              -0.005485715198275319,
+              -0.010582357677948401,
+              0.45,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "phase": "DESCEND_PLACE",
+            "reason": "move",
+            "state_sha256": "cf6c1d53709b02e85dabbe232a2a7516012faf7045f0becd21811e875d240555",
+            "tick": 2237
+          },
+          "H2": {
+            "cid": null,
+            "epoch": 3,
+            "goal_version": 1,
+            "goal_xy": [
+              0.425,
+              0.9
+            ],
+            "packet": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "phase": "RELEASE",
+            "reason": "H2_RELEASE",
+            "state_sha256": "1a0ad1f9ac56eca91565b6857c689cd07161b756737f2278adb479b9badf3eed",
+            "tick": 2237
+          },
+          "alternative_outcome": null,
+          "checked_events_inclusive": 131,
+          "first_tick": 2237,
+          "raw_sha256": {
+            "events.csv": "cc5127c93a616feed723fe262f37456f2313748473f97f2b13c345cbe8ce0b66",
+            "markers.csv": "54bed3cbffdff74d00f8aa116454bd0ca0da9a1c20286ead4ca2f02e4a6068fc",
+            "scenario.json": "ff5595694b3ce2a5de949ee651f158fd004aec3debf73fabe0bd504d2077ecca",
+            "states.bin": "34829aa92a7e36ad66236e00514a556dca1c0a5f6f43e7b2c880fcf4f40a73ba",
+            "ticks.bin": "fc10b988c850a83752c22d02682007d532fc4a7dc862b6ceab66783f8a5f4e1e"
+          },
+          "run_id": "D34_F3_far_misalign_A_gust_s2_H1"
+        },
+        {
+          "H1": {
+            "cid": 1084,
+            "epoch": 2,
+            "goal_version": 1,
+            "goal_xy": [
+              0.425,
+              0.9
+            ],
+            "packet": [
+              3.0,
+              1084.0,
+              2.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.044,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "phase": "RELEASE",
+            "reason": "grip",
+            "state_sha256": "69ee16bdcd897ff2a22a01e77666e5b65ce73816cb13a370498278749ec74b30",
+            "tick": 1840
+          },
+          "H2": {
+            "cid": 1084,
+            "epoch": 2,
+            "goal_version": 1,
+            "goal_xy": [
+              0.425,
+              0.9
+            ],
+            "packet": [
+              1.0,
+              1084.0,
+              2.0,
+              -0.024912715782134023,
+              0.01187367176191167,
+              -0.0019317051725023515,
+              0.45,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "phase": "DESCEND_PLACE",
+            "reason": "D2_pre_release=inhand_polish",
+            "state_sha256": "17432dd56d9d64bcf87d7e7e4d9a5ecf784d010113278f029e3705646b50b2b0",
+            "tick": 1840
+          },
+          "alternative_outcome": null,
+          "checked_events_inclusive": 84,
+          "first_tick": 1840,
+          "raw_sha256": {
+            "events.csv": "bb00a188f5abb56461cd2a4bcfdb803577e9a813a6dc14143067de9d7b6025c8",
+            "markers.csv": "431ff72df841f1e5a791c9d3b157b9ab4f4249dcc992e326e851c32627c258aa",
+            "scenario.json": "4ef84bea15294a4f7ce3cfdee177712c2a2b515b81c39f9db0b929a409336551",
+            "states.bin": "284f511b92425ff078df34f7b1782085b79c4d8288303fd115d8f551b0285a3d",
+            "ticks.bin": "f6470356972a8105be90283dcb41328aa3b6c831cc3f91d5c0ee257ba68a99af"
+          },
+          "run_id": "D34_F1_nominal_s2_H1"
+        }
+      ],
+      "expected": "first changed packet or tick; stop at divergence",
+      "projection": {
+        "match": "regenerated byte for byte",
+        "path": "reports/r36_joint/prefixes.json",
+        "sha256": "cb0e2c943d2b008df51ee7fc4ef39eb6bee4849383c56ce0ab261272e6e5953e"
+      },
+      "run": {
+        "command": "python -B tests/r36_joint/history_prefix.py",
+        "elapsed_ms": 10860.292652,
+        "exit": 0,
+        "sha256": "cb0e2c943d2b008df51ee7fc4ef39eb6bee4849383c56ce0ab261272e6e5953e",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "projection": {
+        "match": "regenerated byte for byte",
+        "path": "reports/r36_joint/stress.json",
+        "sha256": "71a521a1e5e32e75091c64dc0c22ac63757555b5ed2cc43ede0926ef68e72252"
+      },
+      "run": {
+        "command": "python -B -m research.r36_joint.stress",
+        "elapsed_ms": 1069.059359,
+        "exit": 0,
+        "sha256": "71a521a1e5e32e75091c64dc0c22ac63757555b5ed2cc43ede0926ef68e72252",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "sdk_choices": {
+        "arm": [
+          "H1",
+          "ARM"
+        ],
+        "base": [
+          "H1",
+          "BASE"
+        ],
+        "extended": [
+          "WAIT",
+          "WAIT",
+          "WAIT",
+          "WAIT",
+          "WAIT",
+          "WAIT",
+          "WAIT",
+          "WAIT",
+          "WAIT",
+          "WAIT",
+          "WAIT",
+          "WAIT",
+          "WAIT",
+          "WAIT",
+          "WAIT",
+          "WAIT",
+          "WAIT",
+          "WAIT",
+          "H1"
+        ],
+        "hold": [
+          "H1",
+          "HOLD"
+        ],
+        "late_arm": [
+          "H1",
+          "ARM"
+        ],
+        "neutral": [
+          "H1"
+        ],
+        "stall": [
+          "H1",
+          "H1",
+          "RELEASE"
+        ]
+      }
+    }
+  ]
+}

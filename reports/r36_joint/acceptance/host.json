@@ -1,0 +1,274 @@
+{
+  "execution_sha": "641cb64f34b5495aa064413d1d08fbabdb8294a4",
+  "group": "host",
+  "pass": true,
+  "records": [
+    {
+      "ci_at_e": {
+        "A": {
+          "conclusion": "success",
+          "event": "push",
+          "head_branch": "research/r36a-agy",
+          "head_sha": "a614740bacc8ec641f329bbf538db3e7d5f4ccd5",
+          "html_url": "https://github.com/Leo-6-maker/RUA4Loco-Manipulation/actions/runs/51961161281",
+          "id": 51961161281,
+          "path": ".github/workflows/ci.yml",
+          "rtt_s": 0.789417,
+          "run_attempt": 1,
+          "server_date": "2026-12-26T15:32:33+00:00",
+          "status": "completed",
+          "utc": "2026-12-26T15:32:34.534803+00:00",
+          "workflow_id": 461982507
+        },
+        "B": {
+          "conclusion": "success",
+          "event": "push",
+          "head_branch": "engineering/r36b-codex",
+          "head_sha": "d98116924d6a40409aaf771e6c9e65cf9da667de",
+          "html_url": "https://github.com/Leo-6-maker/RUA4Loco-Manipulation/actions/runs/51960201049",
+          "id": 51960201049,
+          "path": ".github/workflows/ci.yml",
+          "rtt_s": 4.125133,
+          "run_attempt": 2,
+          "server_date": "2026-12-26T15:32:37+00:00",
+          "status": "completed",
+          "utc": "2026-12-26T15:32:38.660065+00:00",
+          "workflow_id": 461982507
+        },
+        "E": {
+          "conclusion": "success",
+          "event": "push",
+          "head_branch": "integration/r36-joint",
+          "head_sha": "641cb64f34b5495aa064413d1d08fbabdb8294a4",
+          "html_url": "https://github.com/Leo-6-maker/RUA4Loco-Manipulation/actions/runs/51968582820",
+          "id": 51968582820,
+          "path": ".github/workflows/ci.yml",
+          "rtt_s": 0.716375,
+          "run_attempt": 1,
+          "server_date": "2026-12-26T15:32:38+00:00",
+          "status": "completed",
+          "utc": "2026-12-26T15:32:39.376597+00:00",
+          "workflow_id": 461982507
+        },
+        "M": {
+          "conclusion": "success",
+          "event": "push",
+          "head_branch": "main",
+          "head_sha": "34134040553ef248398bae335af6165c7078a038",
+          "html_url": "https://github.com/Leo-6-maker/RUA4Loco-Manipulation/actions/runs/51963292972",
+          "id": 51963292972,
+          "path": ".github/workflows/ci.yml",
+          "rtt_s": 2.163661,
+          "run_attempt": 1,
+          "server_date": "2026-12-26T15:32:32+00:00",
+          "status": "completed",
+          "utc": "2026-12-26T15:32:33.745210+00:00",
+          "workflow_id": 461982507
+        }
+      },
+      "commands": {
+        "a.log": {
+          "command": "python -B -m pytest -q -rs -p no:cacheprovider tests/r36a/g1",
+          "elapsed_ms": 767.79958,
+          "exit": 0,
+          "sha256": "4a3740b682df952dc3a0434b69721ae92a3136c299026f88a1c92d557ac4da46",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "working_tree": "git archive a614740bacc8ec641f329bbf538db3e7d5f4ccd5"
+        },
+        "all.log": {
+          "command": "uv run --locked pytest -q -rs",
+          "elapsed_ms": 73081.757451,
+          "exit": 0,
+          "sha256": "9992ee00c251f372dd2f83dac0d3a6913f13b70c4bc66573826282b042a2440a",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "allocation.log": {
+          "command": "python -B -m research.r36b.allocation",
+          "elapsed_ms": 65.074459,
+          "exit": 0,
+          "sha256": "8316bfa588abcdeea7b946d27e1b682515ae2957b1eebbd85d3b6b2366ae3f78",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "e001.log": {
+          "command": "uv run --locked python scripts/run_eval.py --config configs/experiments/E001.yaml",
+          "elapsed_ms": 1219.911426,
+          "exit": 0,
+          "sha256": "304c3219d4079be5525514da9c0854f81e7791f26e24d132f853ad05282c4c30",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "format.log": {
+          "command": "uv run --locked ruff format --check .",
+          "elapsed_ms": 32.850707,
+          "exit": 0,
+          "sha256": "5335a3d0bb5688044405fa2f0a8c0c32570d0691f124106d877665b1b712d140",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "fx.json": {
+          "command": "python -B -m research.r36_joint.fx",
+          "elapsed_ms": 667.647746,
+          "exit": 0,
+          "sha256": "9cf35c294d8c5d88c923907fa049085be43c2d454c82bf6fab4e903f146637fa",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "headless.log": {
+          "command": "uv run --locked python scripts/check_mujoco.py",
+          "elapsed_ms": 617.70552,
+          "exit": 0,
+          "sha256": "c63f061e359f131a3b3f094e3fb806a9d105e8db6ebad453dc8a719cca63bafc",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "history.json": {
+          "command": "python -B tests/r36_joint/history_night.py",
+          "elapsed_ms": 24724.004287,
+          "exit": 0,
+          "sha256": "ae94a33ef20f4c968cc1870dae84fde7fb33fd20422969145e883f9cb7021bfc",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "island.json": {
+          "command": "python -B tests/r36_joint/isolation_night.py",
+          "elapsed_ms": 2273.795192,
+          "exit": 0,
+          "sha256": "84aa59c75e9755c9628954d27fbfa10ae9d6f129227b62ddeacfb4e5f19b44b1",
+          "stderr_sha256": "ad9aac352d6ab365ac44933a7f72773ae7ebfd89893ae7431757e936e3263582"
+        },
+        "ledger.log": {
+          "command": "python -I -B scripts/check_r34_ledgers.py",
+          "elapsed_ms": 32.789518,
+          "exit": 0,
+          "sha256": "2f9b6e7838ce6587e26da1cadc4692fcab9f45746730aa7018134da9dceae9b0",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "matrix.json": {
+          "command": "python -B -m research.r36_joint.recount",
+          "elapsed_ms": 7094.319834,
+          "exit": 0,
+          "sha256": "6fe9b71cc41e7bb1d0e06e955b3756ca8c8202d538999c2f3ab7dad8730bfc65",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "negative.log": {
+          "command": "python -B -m pytest -q -rs tests/r36_joint tests/r36b/g1",
+          "elapsed_ms": 20398.959054,
+          "exit": 0,
+          "sha256": "6e0ff5888d774db10b8e72416d18873c41468a4814fdd92eacc331ea62a5923f",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "portable.json": {
+          "command": "python -B research/r36_joint/sdk.py --portable-cpu",
+          "elapsed_ms": 26776.555503,
+          "exit": 0,
+          "sha256": "e082f839fe3b91c47c69bc4e4ac34a8109c2d039268ec877def997dc203f07e2",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "prefixes.json": {
+          "command": "python -B tests/r36_joint/history_prefix.py",
+          "elapsed_ms": 10860.292652,
+          "exit": 0,
+          "sha256": "cb0e2c943d2b008df51ee7fc4ef39eb6bee4849383c56ce0ab261272e6e5953e",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "ruff.log": {
+          "command": "uv run --locked ruff check .",
+          "elapsed_ms": 65.030993,
+          "exit": 0,
+          "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "sdk.json": {
+          "command": "python -B research/r36_joint/sdk.py",
+          "elapsed_ms": 26725.616479,
+          "exit": 0,
+          "sha256": "a58ddfa51c07e20cd22f17a9fc57e0b16c80d2eab6039cd8d968815167da4a99",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stress.json": {
+          "command": "python -B -m research.r36_joint.stress",
+          "elapsed_ms": 1069.059359,
+          "exit": 0,
+          "sha256": "71a521a1e5e32e75091c64dc0c22ac63757555b5ed2cc43ede0926ef68e72252",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "sync.log": {
+          "command": "uv sync --locked",
+          "elapsed_ms": 115.368704,
+          "exit": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_sha256": "04bda94f19041e48aa6812b49fcaac8736d7118714f140ad86f143dff8eed406"
+        },
+        "terminals.csv": {
+          "command": "python -I -B tests/r36b/g1/emit_cases.py",
+          "elapsed_ms": 11614.282472,
+          "exit": 0,
+          "sha256": "afad7e425a82452068d47a45cf422aafdb57f316f974505a6bd6b0be62b9cdec",
+          "stderr_sha256": "fd3548300d77d89f30fe3ad7eaeeac069e6a59220f3e1c39b666d0dd9d79a6ec"
+        }
+      },
+      "host": {
+        "analysis_s": 2700,
+        "available_cpus": 8,
+        "cache_bytes": 63084,
+        "collection_s": 9600,
+        "copies": 2,
+        "free_bytes": 947487281152,
+        "history": {
+          "B3": {
+            "n": 24,
+            "peak_bytes": 19613253
+          },
+          "B43": {
+            "n": 12,
+            "peak_bytes": 19651352
+          }
+        },
+        "host": "original WSL2",
+        "load_1m": 0.23974609375,
+        "mem_available": 20133294080,
+        "min_backing_free": 106744156160,
+        "per_cell_bytes": 100663296,
+        "required_bytes": 40802189312,
+        "reserve_bytes": 8589934592
+      },
+      "scope": "E CPU and isolated SDK only; zero Go2 starts",
+      "tests": {
+        "a.log": {
+          "passed": 24,
+          "skips": []
+        },
+        "all.log": {
+          "passed": 1610,
+          "skips": [
+            "SKIPPED [1] tests/integration/test_e003.py:126: External native MJCF opt-in",
+            "SKIPPED [1] tests/unit/test_harness_v2.py:260: got empty parameter set for (row)",
+            "SKIPPED [1] tests/unit/test_r10_expert.py:37: requires local pinned R10 numerical source and planner",
+            "SKIPPED [1] tests/unit/test_r10_expert.py:61: requires local pinned R10 numerical source and planner",
+            "SKIPPED [1] tests/unit/test_r10_expert.py:81: requires local pinned R10 numerical source and planner",
+            "SKIPPED [1] tests/unit/test_r11_handoff.py:23: requires pinned local inputs",
+            "SKIPPED [1] tests/unit/test_r11_life.py:53: local trace"
+          ]
+        },
+        "negative.log": {
+          "passed": 185,
+          "skips": []
+        }
+      }
+    },
+    {
+      "actual": {
+        "grant": "temporary test only",
+        "isolation": true,
+        "lock": "daa6e268c20bd24d7b43d6426e5afac2611640be91ff53a1307bd299e1362dc0",
+        "physical_starts": 0,
+        "pid_one": true,
+        "replay": true,
+        "sink": [
+          1001,
+          1002,
+          1003,
+          1004,
+          1005
+        ],
+        "xr_revision": "6865484ca739228f814a6a1485e0d66db23846c5"
+      },
+      "expected": "temporary proof only, PID 1, isolated real SDK, no plant"
+    }
+  ]
+}
