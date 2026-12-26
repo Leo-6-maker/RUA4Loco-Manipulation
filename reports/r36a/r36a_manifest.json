@@ -1,0 +1,23 @@
+{
+  "schema_version": "r36a_g0_manifest_v1",
+  "base_main_sha": "1062d79f5798dec73450c3deec13bd92ff2090ca",
+  "physical_authorized": 0,
+  "r36_physics_runs_executed": 0,
+  "pilot32_sha256": "41bd1cb3ed5723501b179b250c60b34d1888dfdbd8ed01329e54f8934efdc06a",
+  "t1_s2_pairs_analyzed": 8,
+  "r34_counterexamples_analyzed": 4,
+  "cross_interface_fixtures_count": 5,
+  "code_sha256": {
+    "research/r36a/PROTOCOL_R36A.md": "5f1578aab53a08aeb71267373fc7b854ea9e0d8b3cae821d5a09aacc653b9eff",
+    "research/r36a/interface_r36a.py": "ef7209eb61438a71ea7a48955fda84c01ff217f9125fcd6f46e17b141e6532c7",
+    "research/r36a/policy_h2.py": "1642b54ab4bc386940888028ede0648c4ec7b5e3884e7ab74f8fd984fc72d395",
+    "research/r36a/verify_r36a.py": "94a7f4cb337beec4f8b8e6656f3d9414bf902f81840a55680d636fa2d4ba863b"
+  },
+  "files_sha256": {
+    "t1_s2_8pair_contact_analysis.csv": "613920834ca6cadf48e74f22b5decb6e9599e9f0b82366e971be6ef82f81a6e7",
+    "r34_counterexamples_first_divergence.csv": "94b9f5144775e6db1bd15de3a36fb6c0aca97a483fd7dfc8b0ab0cde0ee83a62",
+    "pilot32_expansion_audit.csv": "4aa88bd5a0d8770fce1c4bfccec0714d0bb8d74a3761d8e12518d964b43bb56a",
+    "fixtures/r36a_cross_interface_fixtures.json": "458749b8f15ed82bc5d15760520aaf2d976b2217263ebcea54b76d35b062fc9d",
+    "R36A_METHOD_AND_ANALYSIS.md": "cf0c398628512c70d922375deb43be66eacc6cfe24817f80cfdeb89d9ddd4912"
+  }
+}
