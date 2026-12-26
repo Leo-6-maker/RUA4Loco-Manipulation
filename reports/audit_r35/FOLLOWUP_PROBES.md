@@ -15,9 +15,7 @@ import sys, tempfile, json, hashlib
 import numpy as np
 from pathlib import Path
 
-sys.path[:0] = [
-    str(Path(p).resolve()) for p in ("tests/r35a", "research/r35a", "research/r34")
-]
+sys.path[:0] = [str(Path(p).resolve()) for p in ("tests/r35a", "research/r35a", "research/r34")]
 import test_scoring35a_v2 as t
 
 with tempfile.TemporaryDirectory(dir=".") as root:
@@ -47,7 +45,7 @@ with tempfile.TemporaryDirectory(dir=".") as root:
                 "claimed_success": True,
                 "done_tick": 40 if name == "future" else 3500 if name == "slip" else 4000,
             },
-            **({"fork_tick": 2000, "branch": "ARM"} if name == "slip" else {})
+            **({"fork_tick": 2000, "branch": "ARM"} if name == "slip" else {}),
         )
         print(
             name,
@@ -188,9 +186,7 @@ with tempfile.TemporaryDirectory(dir=".") as root:
     task.run()
     result = supervisor.finish()
     logged = json.loads((s.folder / "settlement.json").read_bytes())
-    print(
-        "disk", logged["status"], logged["reason"], "returned", result.status, result.reason
-    )
+    print("disk", logged["status"], logged["reason"], "returned", result.status, result.reason)
 
 from research.r35b.b2 import audit as u
 from dataclasses import asdict
@@ -228,16 +224,13 @@ src = dict.fromkeys(
 src["decisions"] = u.canonical([])
 final = dict(binding=binding, exit_code=0, sources=src, receipt_digest="r", **task)
 data = dict(task=task, xr=None)
-with patch.object(
-    u, "load", side_effect=lambda f: binding if f.name == "binding.json" else final
-), patch.object(u, "digest", return_value="h"), patch.object(
-    u, "synchronous_gate"
-), patch.object(
-    u, "receipt_hash", return_value="r"
-), patch.object(
-    u.judge, "_read_csv", return_value=[]
-), patch.object(
-    u.judge, "_rows", return_value=[]
+with (
+    patch.object(u, "load", side_effect=lambda f: binding if f.name == "binding.json" else final),
+    patch.object(u, "digest", return_value="h"),
+    patch.object(u, "synchronous_gate"),
+    patch.object(u, "receipt_hash", return_value="r"),
+    patch.object(u.judge, "_read_csv", return_value=[]),
+    patch.object(u.judge, "_rows", return_value=[]),
 ):
     for key, status in [
         ("fixture", "verified"),
