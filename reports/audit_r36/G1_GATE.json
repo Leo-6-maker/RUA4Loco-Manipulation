@@ -1,0 +1,118 @@
+{
+  "schema": "rua.r36.joint_review.v1",
+  "stage": "R36-G1",
+  "decision": "APPROVE_OFFLINE_ONLY",
+  "reviewed_main": "1062d79f5798dec73450c3deec13bd92ff2090ca",
+  "evidence_class": [
+    "github_source",
+    "public_projection",
+    "cpu_synthetic"
+  ],
+  "new_simulation_starts": 0,
+  "physical_authorized": 0,
+  "robot_starts": 0,
+  "reruns": 0,
+  "execution_sha": null,
+  "physical_grant": null,
+  "permitted": [
+    "offline_replay",
+    "readonly_archive_audit",
+    "cpu_tests",
+    "isolated_xr_loopback_no_plant",
+    "joint_worktree_integration"
+  ],
+  "r35_closed": [
+    {
+      "branch": "research/r35a-agy",
+      "stage": "R35-A3",
+      "decision": "CONSUMED",
+      "original_ref": "1062d79f5798dec73450c3deec13bd92ff2090ca",
+      "original_path": "reports/audit_r35/A3_APPROVAL.json",
+      "original_sha256": "b513785bd7af2ea9e286e698cacea89175092e896ac30d1b5e70219dfc2760b9",
+      "execution_sha": "16bd249fe1731d9f055b414cc6d33dd229ad19da",
+      "result_sha": "18a96c3b30bb6414b680cab144f81f42b4324f35",
+      "completed": 8,
+      "count": 0,
+      "reruns": 0,
+      "physical_authorized": 0,
+      "grant_id": "r35-a3-t1-03-05-v1"
+    },
+    {
+      "branch": "engineering/r35b-codex",
+      "stage": "B4.3",
+      "decision": "CONSUMED",
+      "original_ref": "1062d79f5798dec73450c3deec13bd92ff2090ca",
+      "original_path": "reports/audit_r35/B4_APPROVAL.json",
+      "original_sha256": "68c9101476664aea88a6c19e26ea1f3af37e656bea321f818f8174d34fe485f6",
+      "execution_sha": "2c52ee9cc497a9d0621127186257e615303c8f1a",
+      "result_sha": "66535bf893020c097ef88bd358cf08e5e0f4ebc1",
+      "completed": 12,
+      "count": 0,
+      "reruns": 0,
+      "physical_authorized": 0,
+      "canonical_sha256": "efc67d85bbc47cfc37d7f1eb18207119d9d802636987be2cf5f10bb231bdca76"
+    }
+  ],
+  "g0_reviewed": [
+    {
+      "owner": "agy",
+      "branch": "research/r36a-agy",
+      "sha": "ccff4b01fd915f930f1a6473ce95b8f4941cc1c0",
+      "ci": 51952127115,
+      "plan": "docs/plans/R36A_G1.md"
+    },
+    {
+      "owner": "Codex",
+      "branch": "engineering/r36b-codex",
+      "sha": "5c7bd5f664e4b6970acee6ce42d3ed64b269e1ef",
+      "ci": 51953972491,
+      "plan": "docs/plans/R36B_G1.md"
+    }
+  ],
+  "integration": {
+    "branch": "integration/r36-joint",
+    "writer": "Codex",
+    "source_review": "agy",
+    "approval": "GPT-Chat",
+    "requires": [
+      "pinned_real_h2",
+      "frozen_baseline_parity",
+      "counterexample_regression",
+      "independent_physical_scoring_all_statuses",
+      "joint_ci",
+      "separate_one_use_physical_grant"
+    ]
+  },
+  "allocation": {
+    "file": "reports/audit_r36/PILOT32.csv",
+    "sha256": "41bd1cb3ed5723501b179b250c60b34d1888dfdbd8ed01329e54f8934efdc06a",
+    "blocks": 32,
+    "design_cells": 160,
+    "primary": "independent_safe_physical_delivery_by_42s",
+    "arms": {
+      "10": "H2/R0",
+      "11": "H2/R1",
+      "S": "B1/R0",
+      "00": "H1/R0",
+      "01": "H1/R1"
+    }
+  },
+  "contract": {
+    "version": 2,
+    "document": "docs/plans/R36_JOINT.md#joint-v2",
+    "fixture_v1_sha256": "458749b8f15ed82bc5d15760520aaf2d976b2217263ebcea54b76d35b062fc9d",
+    "v1_role": "negative_controls_only",
+    "nominal_vision_lag_ticks": 3,
+    "h2_extra_age": "ticks_since_last_usable_vision_update",
+    "max_extra_wait_ticks": 18,
+    "includes_stale_wait_ticks": 8,
+    "stable_distinct_consecutive_sources": 6,
+    "feedback_hz": 100,
+    "physics_hz": 500,
+    "deadline_tick": 4200,
+    "final_window_relative_steps_half_open": [
+      20900,
+      21000
+    ]
+  }
+}

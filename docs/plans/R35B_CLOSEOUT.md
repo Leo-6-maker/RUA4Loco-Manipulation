@@ -1,6 +1,8 @@
 # Codex ｜ R35-B4.3 单条收包相位干预
 
-2026-12-26 · [主审复核](../../reports/SYS0_R35_CLOSEOUT_REVIEW.md) · [唯一许可](../../reports/audit_r35/B4_APPROVAL.json) · [已锁设计](../../reports/audit_r35/B4_CONTACT_DESIGN.json) · [R36](R36_JOINT.md)
+> **历史任务已结束，许可已消费。** 以下为原计划，不能据此再运行。[原授权快照](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/blob/1062d79f5798dec73450c3deec13bd92ff2090ca/reports/audit_r35/B4_APPROVAL.json) · [结果复核](../../reports/SYS0_R35_RESULTS_R36_G0.md) · [当前任务](../../NEXT.md)
+
+2026-12-26 · [主审复核](../../reports/SYS0_R35_CLOSEOUT_REVIEW.md) · [唯一许可](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/blob/1062d79f5798dec73450c3deec13bd92ff2090ca/reports/audit_r35/B4_APPROVAL.json) · [已锁设计](../../reports/audit_r35/B4_CONTACT_DESIGN.json) · [R36](R36_JOINT.md)
 
 **授权一次原机隔离仿真，12 格、6 对、零补跑。** 优先使用空闲物理锁。A3 尚在实施时可直接开始。只运行固定 SHA 的原执行器，不更新配置、门禁或实验设计。G3、B3 和旧 A 批次许可不可复用。只读历史和 CPU 设计可同时进行。
 

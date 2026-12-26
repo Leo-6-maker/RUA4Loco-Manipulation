@@ -1,12 +1,14 @@
 {
   "stage": "B4.3",
-  "decision": "APPROVE_PHYSICAL",
-  "simulation_only": true,
+  "decision": "CONSUMED",
+  "original_ref": "1062d79f5798dec73450c3deec13bd92ff2090ca",
+  "original_path": "reports/audit_r35/B4_APPROVAL.json",
+  "original_sha256": "68c9101476664aea88a6c19e26ea1f3af37e656bea321f818f8174d34fe485f6",
   "execution_sha": "2c52ee9cc497a9d0621127186257e615303c8f1a",
-  "b13": "e1aaff4fc8bcf55d8fc74968e1f4d0f0225ea898",
-  "config_sha256": "96e98d755945994dee6abd392f80214eb6d50647644292363b963f5c9c46371a",
-  "matrix_sha256": "f9863b5e9f3e2fa6696604606be54efaa079392660401c3e61e1fd45432047a9",
-  "review_sha256": "ff58131e7d372425634adb0e209fafd67c0b0399ed38f7900be33e7ec9b64b5d",
-  "count": 12,
-  "reruns": 0
+  "result_sha": "66535bf893020c097ef88bd358cf08e5e0f4ebc1",
+  "completed": 12,
+  "count": 0,
+  "reruns": 0,
+  "physical_authorized": 0,
+  "canonical_sha256": "efc67d85bbc47cfc37d7f1eb18207119d9d802636987be2cf5f10bb231bdca76"
 }

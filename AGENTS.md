@@ -4,14 +4,13 @@ Start with [the research handoff](HANDOFF.md). Main holds the integrated researc
 Check newer research refs and local worktrees before starting another run. Update the handoff
 with reviewed evidence and pinned revisions when publishing a new research milestone.
 
-For R35 read [NEXT.md](NEXT.md) before writing. It defines the shared clocks,
-evidence, physical-run lock, ownership boundaries and review gates.
-- agy owns [A3](docs/plans/R35A_CLOSEOUT.md) from b51db13c. The screen is spent.
-  Use the conditional one-batch grant for eight A3 simulation cells only after the specified fixes and CI.
-- Codex owns [B4.3](docs/plans/R35B_CLOSEOUT.md). Use only 2c52ee9c and the separate
-  main grant for twelve simulation cells. Keep G3 read-only. No reruns.
-- [R36 G0](docs/plans/R36_JOINT.md) starts offline in separate route directories.
-  The 32-block pilot design grants zero physical starts.
+Read [NEXT.md](NEXT.md) from the current origin/main before writing.
+Both R35 closeout grants have been consumed. Preserve historical runs.
+- agy owns [R36-A G1](docs/plans/R36A_G1.md) on research/r36a-agy.
+- Codex owns [R36-B G1](docs/plans/R36B_G1.md) and the separate
+  integration/r36-joint worktree once both source versions are pinned.
+- [The active gate](reports/audit_r36/G1_GATE.json) permits offline work
+  and isolated XR loopback only. The five-arm design grants zero starts.
 - GPT-Chat audits both SHAs and reports, maintains the shared index and issues
   the next plans. Keep separate worktrees and outputs. Never rerun legacy
   launchers against an existing directory.

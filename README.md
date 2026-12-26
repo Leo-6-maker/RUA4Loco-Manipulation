@@ -2,14 +2,16 @@
 
 [![CPU checks](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/actions/workflows/ci.yml)
 
-## R35 closeout and R36 joint study
+## R35 results and R36 joint study
 
-[Latest review](reports/SYS0_R35_CLOSEOUT_REVIEW.md) · [Active plans and grants](NEXT.md) · [A3 · agy](docs/plans/R35A_CLOSEOUT.md) · [B4.3 · Codex](docs/plans/R35B_CLOSEOUT.md) · [R36 design](docs/plans/R36_JOINT.md)
+[Latest audit](reports/SYS0_R35_RESULTS_R36_G0.md) · [Active plans](NEXT.md) · [agy](docs/plans/R36A_G1.md) · [Codex](docs/plans/R36B_G1.md) · [Five-arm design](docs/plans/R36_JOINT.md)
 
-The latest screen found 14 eligible in-envelope prefixes in four blocks.
-Two states were selected before observing recovery outcomes. The next simulation
-batches cover eight conditional recovery runs and twelve XR timing runs.
-The joint five-arm pilot is in offline development.
+In two time-critical simulation states, both arm-first and base-first recovery
+delivered twice. Only one arm-first run made a timely supported claim.
+In six additional XR timing pairs, full acceptance rose from 2/6 to 6/6.
+Both groups delivered 6/6. The R35 batches are closed.
+The next R36 gate tests the actual H2 module on the shared path offline.
+The 32-block pilot awaits a separate physical-run decision.
 
 In 12 asynchronous simulation pairs, pre-write arbitration increased full acceptance
 from 9/12 to 12/12. All three gains occurred on XR with 40 ms of added delay.

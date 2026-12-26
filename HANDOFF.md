@@ -1,8 +1,8 @@
 # RUA 跨账号接手指南
 
-更新于 2026-12-26 · [R34 研究终版](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/blob/16d58043c920a9d83d7629c7e8a712540fb0acad/reports/SYS0_R34.md) · [交接快照](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/tree/48f2bcd61ce0501f36fcba111f06e30bff68a679) · [独立审计](reports/SYS0_R34_AUDIT.md) · [R35 分工](NEXT.md) · [全部分支](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/branches)
+更新于 2026-12-26 · [R34 研究终版](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/blob/16d58043c920a9d83d7629c7e8a712540fb0acad/reports/SYS0_R34.md) · [交接快照](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/tree/48f2bcd61ce0501f36fcba111f06e30bff68a679) · [独立审计](reports/SYS0_R34_AUDIT.md) · [当前分工](NEXT.md) · [全部分支](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/branches)
 
-**R35 进度**　[末轮审计](reports/SYS0_R35_CLOSEOUT_REVIEW.md)已发布。T1-S2 已完成，16 条前缀中 14 条进入 T1 域内。按[agy 任务书](docs/plans/R35A_CLOSEOUT.md)有条件放行两个状态 8 格。按[Codex 任务书](docs/plans/R35B_CLOSEOUT.md)一次放行 B4.3 原 12 格。两个入口内部持同一把物理锁。旧授权均已消费。[R36 五组对照](docs/plans/R36_JOINT.md)立即开展离线研发。main 仍为 R34 运行基线，详见[当前分工](NEXT.md)。
+**R35 已结项。** [主审复核](reports/SYS0_R35_RESULTS_R36_G0.md)记录了两状态的恢复用时、XR 验收与物理结局的区别。A3、B4.3 的授权均已消费。main 保留 R34 运行基线。[R36 当前任务](NEXT.md)允许 H2 与公共执行通路离线整合。试点新启动为零。
 
 **科学问题**　在 Go2-X5 移动抓放中，固定底层控制器和可用技能后，执行层何时应该继续、退回底盘重定位、重试或拒绝？分别衡量物理交付、正确拒绝、虚假成功、安全事件与代价。当前实证来自 MuJoCo 仿真。
 
@@ -61,7 +61,7 @@ B 表示规则基线，H 表示状态与时间决策。0 和 1 区分原技能�
 
 - 真值两组的综合净胜都来自时间不足时拒绝。带噪组 H1 的安全停机为 7 次，B1 为 3 次。H1 另有一条独立物理违规标记，先核查原始记录再解释。
 - [Direct/XR 12 条](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/blob/16d58043c920a9d83d7629c7e8a712540fb0acad/research/r34/results/xr_paired34_summary.json) 包括三对同步、两对异步及两次撤销。同步对比仅指记录的物理状态摘要相同。与上述 256、96、40 条合计 404 条，实验目的和分母不同。
-- **下一轮**　先验证同状态的恢复机会及通用接口的实际行为。带噪退化与放手接触另立对照，保留不确定性感知作为后续候选。
+- **现阶段**　同状态恢复与公共通路已有局部证据。R36 需要在相同冻结技能下按全任务分配检验物理净收益。
 
 ## 4　交给新账号的首条指令
 

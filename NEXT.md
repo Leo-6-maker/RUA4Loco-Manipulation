@@ -1,18 +1,21 @@
-# R35 收尾与 R36 联合对照
+# R35 结项与 R36 联合对照
 
-2026-12-26 · [本轮复核](reports/SYS0_R35_CLOSEOUT_REVIEW.md) · [A3 任务书](docs/plans/R35A_CLOSEOUT.md) · [B4.3 任务书](docs/plans/R35B_CLOSEOUT.md) · [R36 联合试点](docs/plans/R36_JOINT.md) · [通用规则](#review)
+2026-12-26 · [独立复核与结论边界](reports/SYS0_R35_RESULTS_R36_G0.md) · [可运行反例](reports/audit_r36/G0_PROBES.md) · [当前授权](reports/audit_r36/G1_GATE.json) · [五臂协议](docs/plans/R36_JOINT.md) · [交接格式](#review)
 
-**当前有效裁决**　A0/A1、T1-S2 与 B4.1/B4.2 的限定结果已接收。只放行原机专用隔离仿真的两个独立批次。最多 20 格，零补跑。B4.3 可先使用空闲物理锁，A3 在修订条件通过后直接启动，不需重复申请。两边可以立即并行开展 R36 G0 的离线工作。禁止真机和安装版运行，禁止将 R36 设计表当作启动许可。
+**R36 G1 立即启动离线联合实验。** R35 A3 的 8 格和 B4.3 的 12 格已结束。两次单批许可均已消费，零补跑。R36 尚无物理许可。现有试点表只用于配置检查。禁止新仿真试跑、安装版启动或真机操作。
 
-| 负责人 | 立即执行 | 启动凭据与停止点 |
+| 负责人 | 从固定版本立即开展 | 交付与停止点 |
 |---|---|---|
-| Codex | [B4.3 单条收包相位](docs/plans/R35B_CLOSEOUT.md)。交接 e7181168，唯一执行版本 2c52ee9c。另起 R36-B 公共入口和盲评 | [B4_APPROVAL.json](reports/audit_r35/B4_APPROVAL.json) 固定 12 格、6 对，仅一次，封存即停 |
-| agy | [A3 两状态反事实](docs/plans/R35A_CLOSEOUT.md)。从 b51db13c 继续，先补命令核验和锁内消费。另做 R36-A 放手与恢复方法 | [A3_APPROVAL.json](reports/audit_r35/A3_APPROVAL.json) 有条件一次，03、05 各 4 格。无新筛查、无替补 |
-| GPT-Chat | 复核两批结果、H2 与执行器的实际版本和策略身份 | [R36 五臂 32 区组设计](reports/audit_r36/PILOT32.csv)仅限离线。正式物理许可另发 |
+| agy | [R36-A G1 任务书](docs/plans/R36A_G1.md) · research/r36a-agy @ ccff4b01 | 先交 v2 接口和真实 H2 局部选择器，再交可见历史、正反例与 A3 只读勘误。最后从联合 SHA 只读抽验 |
+| Codex | [R36-B G1 与 J1 任务书](docs/plans/R36B_G1.md) · engineering/r36b-codex @ 5c7bd5f6 | 先交公共历史与盲评。A 候选锁定后由 Codex 在独立 integration/r36-joint 树做真实 H2 与 XR 无 plant 回环，冻结候选即停 |
+| GPT-Chat | 核验两份交接、联合执行 SHA、真实策略差异、失败计分和 CI | 仅在通过后另签一次性物理许可。原 [32 块 × 5 臂](reports/audit_r36/PILOT32.csv) 顺序不变 |
 
-先在各自现有工作树运行 `git fetch origin`，再读 `git show origin/main:NEXT.md` 和表内新计划。以 origin/main 新计划与对应许可为准。旧 A2-CF、T1-S2、B3.1、G3 的许可全部已消费，历史方案保留。工作树独立，R35 共有物理锁由两个入口在进程内取得，不外套同名 flock。禁止强推、清旧输出或合并对方分支。main 保留 R34 运行基线。
+各自在自己的工作树先运行 `git fetch origin`，从 `git show origin/main:NEXT.md` 与对应任务书读取现行裁决。新旧分支提交历史不同，不要将 main 或对方整棵树覆盖进当前开发树。保留原档、冻结资源和所有失败。旧任务书、旧许可及下方 G0–G3 表均为 R35 历史记录。本轮只沿用通用证据规则和末尾交接格式。
 
 ## 历次审计索引
+
+[R35 末轮启动前审核](reports/SYS0_R35_CLOSEOUT_REVIEW.md) · [原 A3 计划](docs/plans/R35A_CLOSEOUT.md) · [原 B4.3 计划](docs/plans/R35B_CLOSEOUT.md) · [旧授权快照](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/tree/1062d79f5798dec73450c3deec13bd92ff2090ca/reports/audit_r35)
+
 
 2026-12-26 · [A2-CF 结果复审](reports/SYS0_R35_A2_RESULTS.md) · [B3 与 G3 结果复审](reports/SYS0_R35_B_RESULTS.md) · [A2 主审复核](reports/SYS0_R35_A2_REVIEW.md) · [B3 与 G3 启动裁决](reports/SYS0_R35_B_LAUNCH.md) · [A1 与 B1 复核](reports/SYS0_R35_FOLLOWUP_REVIEW.md) · [G2 审计](reports/SYS0_R35_G2_AUDIT.md) · [接手指南](HANDOFF.md)
 

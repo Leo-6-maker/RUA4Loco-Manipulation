@@ -1,8 +1,10 @@
 # agy ｜ R35-A3 临界余时反事实与 R36 决策交付
 
-2026-12-26 · [主审复核](../../reports/SYS0_R35_CLOSEOUT_REVIEW.md) · [一次性许可与固定顺序](../../reports/audit_r35/A3_APPROVAL.json) · [共同规则](../../NEXT.md) · [R36](R36_JOINT.md)
+> **历史任务已结束，许可已消费。** 以下为原计划，不能据此再运行。[原授权快照](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/blob/1062d79f5798dec73450c3deec13bd92ff2090ca/reports/audit_r35/A3_APPROVAL.json) · [结果复核](../../reports/SYS0_R35_RESULTS_R36_G0.md) · [当前任务](../../NEXT.md)
 
-**现在开始 A3 实施。下列启动条件全部通过后，直接执行一次 8 格隔离仿真，无需再次请求相同许可。** 已完成的 T1-S2 不再执行。允许同步做 R36-A 的离线方法研究。禁止新增筛查、补样、训练或真机执行。
+2026-12-26 · [主审复核](../../reports/SYS0_R35_CLOSEOUT_REVIEW.md) · [一次性许可与固定顺序](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/blob/1062d79f5798dec73450c3deec13bd92ff2090ca/reports/audit_r35/A3_APPROVAL.json) · [共同规则](../../NEXT.md) · [R36](R36_JOINT.md)
+
+**历史指令（已失效）　现在开始 A3 实施。下列启动条件全部通过后，直接执行一次 8 格隔离仿真，无需再次请求相同许可。** 已完成的 T1-S2 不再执行。允许同步做 R36-A 的离线方法研究。禁止新增筛查、补样、训练或真机执行。
 
 ## 1　要回答的问题
 

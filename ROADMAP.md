@@ -16,13 +16,11 @@ controller fixed when comparing these mechanisms. Preserve the original safety r
 - R34 isolates skill improvements, refusal decisions and perception sensitivity. It includes a held-out 90° layout and paired Direct/XR transport checks.
 - The [independent audit](reports/SYS0_R34_AUDIT.md) separates physical windows, declarations and task labels. [Research history](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/blob/48f2bcd61ce0501f36fcba111f06e30bff68a679/ROADMAP.md) remains pinned to the reviewed snapshot.
 
-## R35 closeout and R36 joint study
+## R35 results and R36 joint study
 
-1. [A3](docs/plans/R35A_CLOSEOUT.md) tests two naturally admitted time-critical recoveries. The conditional single batch covers eight simulation cells.
-2. [B4.3](docs/plans/R35B_CLOSEOUT.md) tests one arm command's timing in six XR pairs. The grant binds one execution revision.
-3. [R36](docs/plans/R36_JOINT.md) starts offline. Compare H1 and H2 under both schedulers and add the B1 strong rule on the same public path. The primary endpoint is independently verified physical delivery at 42 s. The pilot needs a separate reviewed implementation and grant.
-
-[Review and limitations](reports/SYS0_R35_CLOSEOUT_REVIEW.md). Earlier runs stay closed. Keep the loaded HOLD question separate.
+1. [R35 closeout](reports/SYS0_R35_RESULTS_R36_G0.md) found differences in recovery time and acceptance. Net physical improvement remains open.
+2. [agy](docs/plans/R36A_G1.md) tests release timing, recovery decisions and possible losses on observable prefixes. [Codex](docs/plans/R36B_G1.md) integrates the pinned H2 module and verifies independent evidence for interrupted runs.
+3. [R36](docs/plans/R36_JOINT.md) retains the five-arm design. Only offline integration is authorized. The primary endpoint is independently verified safe physical delivery at 42 s. A later held-out comparison is needed for confirmation.
 
 ## Historical baseline roadmap
 
