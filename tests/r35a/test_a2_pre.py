@@ -64,7 +64,11 @@ from policy_a2 import (  # noqa: E402
     classify_a2_time_bin,
     reconstruct_effective_slot_b_xy,
 )
-from screen_a2 import LaunchGuardError, check_a_pre_launch_guards  # noqa: E402
+from screen_a2 import (  # noqa: E402
+    LaunchGuardError,
+    _run_single_prefix_candidate,
+    check_a_pre_launch_guards,
+)
 from verify_a2_screen import verify_a2_screen_reports, verify_a_pre_lock  # noqa: E402
 
 CANDIDATES_DOC = json.loads((R35A_DIR / "a2_candidates.json").read_text(encoding="utf-8"))
@@ -993,3 +997,68 @@ def test_verify_a_pre_lock_passes_and_catches_tampering(tmp_path: Path) -> None:
     (rdir / "a2_screen_manifest.json").write_bytes((json.dumps(man) + "\n").encode("utf-8"))
     with pytest.raises(AssertionError, match="counterfactual_42_cells_executed"):
         verify_a2_screen_reports(syn, lm)
+
+
+def test_single_prefix_runner_ipc_socketpair_mock(tmp_path: Path) -> None:
+    """Verify _run_single_prefix_candidate IPC (AF_UNIX/SOCK_SEQPACKET + CHANNEL/TOKEN) without physics."""
+    if fcntl is None:
+        pytest.skip("POSIX AF_UNIX SOCK_SEQPACKET test runs on Linux/WSL")
+
+    # Tiny executable Python mock mimicking testbed35a_a2's CHANNEL/TOKEN env & outputs
+    mock_bin = tmp_path / "mock_plant.py"
+    mock_bin.write_bytes(
+        (
+            f"#!{sys.executable}\n"
+            "import json, os, socket, struct, sys\n"
+            "from pathlib import Path\n"
+            "import numpy as np\n"
+            "assert os.environ.get('R35A_ISLAND') == '1'\n"
+            "assert os.environ.get('R35A_FREEZE_TASK_TICK') == '4200'\n"
+            "assert os.environ.get('R35A_PREFIX_SCREEN_STOP') == '1'\n"
+            "assert os.environ.get('OCS2_CODEGEN_DIR')\n"
+            "fd = int(os.environ['CHANNEL'])\n"
+            "tok = int(os.environ['TOKEN'])\n"
+            "assert tok > 0 and len(sys.argv) >= 10\n"
+            "sock = socket.fromfd(fd, socket.AF_UNIX, socket.SOCK_SEQPACKET)\n"
+            "os.close(fd)\n"
+            "FEED = struct.Struct('<52d')\n"
+            "CMD = struct.Struct('<12d')\n"
+            "feed = [0.0]*52\n"
+            "feed[0], feed[1], feed[2], feed[4], feed[5] = 0.0, 0.0, 0.0, 2.0, 1.0\n"
+            "feed[15:18] = [0.0, 0.0, 0.34]\n"
+            "feed[28] = 15.0\n"
+            "feed[30:33] = [0.435, 0.0, 0.522]\n"
+            "feed[37] = 1.0\n"
+            "feed[45] = 100.0\n"
+            "feed[48:52] = [1.0, 0.0, 0.0, 0.0]\n"
+            "sock.sendall(FEED.pack(*feed))\n"
+            "reply = CMD.unpack(sock.recv(CMD.size))\n"
+            "assert int(round(reply[8])) == tok\n"
+            "sock.close()\n"
+            "Path('markers.csv').write_bytes(b'step,sim_time,event\\n500,1.0,origin\\n')\n"
+            "st = np.zeros((10, 64), dtype='<f8')\n"
+            "st[:, 0] = np.arange(500, 510, dtype='<f8')\n"
+            "Path('states.bin').write_bytes(st.tobytes())\n"
+            "Path('disturbance_log.csv').write_bytes(\n"
+            "    b'rule_idx,kind,trigger_event,trigger_cause,target_body,fired,offset_steps,dur_steps,'\n"
+            "    b'trigger_rel_step,trigger_abs_step,first_active_abs_step,last_active_abs_step,'\n"
+            "    b'actual_active_steps,cmd_fx,cmd_fy,cmd_fz,eff_impulse_x_Ns,eff_impulse_y_Ns,eff_impulse_z_Ns\\n'\n"
+            "    b'0,GRIP_SLIP,carry_walk_start,op_walk_carry,gripper,1,0,230,100,600,601,829,229,0,0,0,0,0,0\\n'\n"
+            ")\n"
+        ).encode()
+    )
+    mock_bin.chmod(0o755)
+    fake_cache = tmp_path / "cache_tpl"
+    fake_cache.mkdir()
+    (fake_cache / "dummy").write_bytes(b"ok")
+
+    res = _run_single_prefix_candidate(
+        ALL_CANDIDATES[0],
+        run_dir=tmp_path / "run_mock",
+        binary_path=mock_bin,
+        cache_template=fake_cache,
+    )
+    assert res["plant_rc"] == 0
+    assert res["origin_step"] == 500
+    assert len(res["prefix_sha256"]) == 64
+    assert res["grip_slip_zero_offset_check"] == "offset0_active=229/230"

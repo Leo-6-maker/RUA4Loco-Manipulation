@@ -35,7 +35,6 @@ import shutil
 import socket
 import subprocess
 import sys
-import tempfile
 import time
 from pathlib import Path
 from typing import Any
@@ -59,6 +58,7 @@ from common35a import (  # noqa: E402
     FEED_STRUCT,
     TASK,
     URDF,
+    compute_plant_checkpoint_digests,
     ensure_isolated_cache_template,
 )
 
@@ -186,24 +186,9 @@ def check_a_pre_launch_guards(
 
 
 def _parse_plant_checkpoint_digests(run_dir: Path) -> dict[str, Any] | None:
-    bin_p = run_dir / "fork_checkpoint_plant.bin"
-    meta_p = run_dir / "fork_checkpoint_plant.json"
-    if not (bin_p.is_file() and meta_p.is_file()):
+    out = compute_plant_checkpoint_digests(run_dir)
+    if out is None:
         return None
-    raw = bin_p.read_bytes()
-    meta = json.loads(meta_p.read_text(encoding="utf-8"))
-    block_shas = {}
-    for bname, info in meta["blocks"].items():
-        off, nb = int(info["offset"]), int(info["nbytes"])
-        block_shas[bname] = sha256_bytes(raw[off : off + nb])
-    out = {
-        "k": int(meta["k"]),
-        "origin_step": int(meta["origin_step"]),
-        "tick": int(meta["tick"]),
-        "block_sha256": block_shas,
-        "all_blocks_sha256": sha256_bytes(raw),
-        "total_bytes": len(raw),
-    }
     (run_dir / "fork_checkpoint_plant_digests.json").write_bytes(
         (json.dumps(out, indent=2) + "\n").encode("utf-8")
     )
@@ -229,7 +214,8 @@ def _run_single_prefix_candidate(
         raise FileExistsError(f"Refusing to overwrite existing run_dir: {run_dir}")
     run_dir.mkdir(parents=True, exist_ok=False)
 
-    shutil.copytree(cache_template, run_dir / "cache")
+    cache_dir = run_dir / "cache"
+    shutil.copytree(cache_template, cache_dir)
     dist_file = run_dir / "disturbances.txt"
     dist_file.write_bytes(("\n".join(cand["disturbances"]) + "\n").encode("utf-8"))
     (run_dir / "candidate.json").write_bytes((json.dumps(cand, indent=2) + "\n").encode("utf-8"))
@@ -246,19 +232,16 @@ def _run_single_prefix_candidate(
     }
     ctrl = A2PrefixScreenController(ctrl_cfg, token)
 
-    sock_dir = Path(tempfile.mkdtemp(prefix="r35a_a2s_"))
-    sock_path = sock_dir / "ipc.sock"
-    srv = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
-    srv.bind(str(sock_path))
-    srv.listen(1)
-    srv.settimeout(90.0)
-
+    sock_py, sock_cpp = socket.socketpair(socket.AF_UNIX, socket.SOCK_SEQPACKET)
     env = dict(os.environ)
     env.update(
         {
             "R35A_ISLAND": "1",
-            "R35A_SOCK": str(sock_path),
-            "R35A_TOKEN": str(token),
+            "CHANNEL": str(sock_cpp.fileno()),
+            "TOKEN": str(token),
+            "OCS2_CODEGEN_DIR": str(cache_dir),
+            "R35A_EXTEND_HOLD": "0",
+            "R35A_EXTRA_CYCLES": "0",
             "R35A_FREEZE_TASK_TICK": "4200",
             "R35A_PREFIX_SCREEN_STOP": "1",
             "OMP_NUM_THREADS": "1",
@@ -270,7 +253,7 @@ def _run_single_prefix_candidate(
         str(binary_path),
         str(SCENE_TWO_STATION),
         str(TASK),
-        str(run_dir / "cache"),
+        str(cache_dir),
         str(URDF),
         str(int(cand["phase"])),
         str(int(cand["shift"])),
@@ -281,34 +264,37 @@ def _run_single_prefix_candidate(
 
     t0 = time.monotonic()
     with (run_dir / "plant.log").open("wb") as logf:
-        proc = subprocess.Popen(cmd, cwd=run_dir, env=env, stdout=logf, stderr=subprocess.STDOUT)
+        proc = subprocess.Popen(
+            cmd,
+            cwd=run_dir,
+            env=env,
+            pass_fds=[sock_cpp.fileno()],
+            stdout=logf,
+            stderr=subprocess.STDOUT,
+        )
+        sock_cpp.close()
+        sock_py.settimeout(90.0)
         try:
-            conn, _ = srv.accept()
-            conn.settimeout(30.0)
-            with conn:
-                while True:
-                    buf = b""
-                    while len(buf) < FEED_STRUCT.size:
-                        chunk = conn.recv(FEED_STRUCT.size - len(buf))
-                        if not chunk:
-                            break
-                        buf += chunk
-                    if len(buf) < FEED_STRUCT.size:
-                        break
-                    row = FEED_STRUCT.unpack(buf)
-                    if row[29] > 0.5:
-                        ctrl.on_safety_stop(row)
-                        break
-                    pkt = ctrl.step(row)
-                    try:
-                        conn.sendall(CMD_STRUCT.pack(*pkt))
-                    except BrokenPipeError:
-                        break
+            while True:
+                raw = sock_py.recv(FEED_STRUCT.size)
+                if not raw:
+                    break
+                row = FEED_STRUCT.unpack(raw)
+                if row[29] > 0.5:
+                    ctrl.on_safety_stop(row)
+                    break
+                pkt = ctrl.step(row)
+                sock_py.sendall(CMD_STRUCT.pack(*pkt))
+        except (EOFError, ConnectionResetError, BrokenPipeError):
+            pass
         finally:
-            srv.close()
-            shutil.rmtree(sock_dir, ignore_errors=True)
+            sock_py.close()
         rc = proc.wait(timeout=30.0)
     wall_s = time.monotonic() - t0
+    if rc != 0:
+        raise RuntimeError(
+            f"testbed35a_a2 exited with rc={rc} on {cand['candidate_id']} (see {run_dir / 'plant.log'})"
+        )
 
     # Save immutable FSM snapshot bytes & verify reload SHA-256 immediately
     if ctrl.fork_snapshot_bytes is not None:
