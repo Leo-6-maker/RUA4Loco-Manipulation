@@ -1,0 +1,3515 @@
+{
+  "cells": [
+    {
+      "arm": "S",
+      "block": "P08",
+      "checked": {
+        "claim_tick": null,
+        "commands": 1,
+        "decisions": 4,
+        "open_command_proposals": [],
+        "release_proposals": [],
+        "rollbacks": [],
+        "source_frames": 4,
+        "stages": [
+          [
+            0,
+            "WALK_EXEC"
+          ]
+        ],
+        "terminal": "EOFError",
+        "unresolved": false,
+        "verify_ticks": []
+      },
+      "choices": [],
+      "delay_ms": 0,
+      "durable_replay": true,
+      "fixture": false,
+      "gate_sha256": "ce6a4a7d77b074328cb36ab74a086f0a787e8a93551a4f1fd8f4f5d420406adf",
+      "gates": [
+        {
+          "arm_busy": 0.0,
+          "cid": 1001,
+          "epoch": 1,
+          "gate_ns": 21050571292985,
+          "latest_tick": 1,
+          "latest_wall_age_ms": 21.218025,
+          "op": 5,
+          "prior_id": null,
+          "prior_seen": null,
+          "proposal_tick": 1,
+          "r0": "allow",
+          "r1": "allow",
+          "reason": "allow",
+          "sensor_age_ms": 0.0,
+          "state": "sent",
+          "visible_ns": 21050550079581,
+          "wait_end_ns": 21050571282899,
+          "wait_start_ns": 21050571281457
+        }
+      ],
+      "policy": "B1",
+      "policy_identity": {
+        "adapter_sha256": "bf2dabdba00d4d1e47d925cf74129568ac955c33d461fbe46149a51b5a913265",
+        "base": "B1",
+        "common_sha256": "7c596c54fde214dd531349b2cfa06715e1966eaf42e2a21ef2e633e56b0a88ca",
+        "common_v2": "c19faa968040f07b36f4b38501e0fc625bde802dbd34c48633f9ba536d95a3a2",
+        "contract": "R36/common-v2",
+        "fixture": false,
+        "initial_goal_xy": [
+          0.425,
+          0.9
+        ],
+        "initial_sha256": "026c9298b9ee0b70b887794099480e81fb22628d8c0bdbfabcfe111e555d1de3",
+        "kind": "B1",
+        "limits": [
+          18,
+          8,
+          6
+        ],
+        "max_recoveries": 3,
+        "policy_sha256": "79240c9e577fc33687b3334f12a983740edb2716b88a8fe653df0ceab436f854",
+        "projection": "1eacb7e0e28853f9ed7ca857856ee21443bd4665682ce2922ab7ea019243d875",
+        "request_sha256": "df89189cbb3bc78493095b10b9550a9cf162613855ac3fdefa14398bc1e09628",
+        "selector": null,
+        "skill": "G1",
+        "task_id": "b54a3cad7faff086db57ce88",
+        "view": "f78cf87b1475e663592cdcb22cd4e8ef1b64d552a1f60ff6c5857c3e55b5231a"
+      },
+      "proposals": [
+        {
+          "cid": null,
+          "epoch": 1,
+          "goal_version": 1,
+          "goal_xy": [
+            0.425,
+            0.9
+          ],
+          "packet": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "phase": "WALK_EXEC",
+          "reason": "D1_station_a=base_reposition|walk:reposition_a=execute_walk",
+          "state_sha256": "6f8f4d7499594577a1159803a63ff71c4ee954b01eed43989aa7475e0f354d35",
+          "tick": 0
+        },
+        {
+          "cid": 1001,
+          "epoch": 1,
+          "goal_version": 1,
+          "goal_xy": [
+            0.425,
+            0.9
+          ],
+          "packet": [
+            5.0,
+            1001.0,
+            1.0,
+            -0.145,
+            0.0,
+            0.0,
+            0.28,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "phase": "WALK_EXEC",
+          "reason": "walk",
+          "state_sha256": "8d3c9488c0b803b96565df55878d0fcd049ad2bb557318d06aaef461eda83eb0",
+          "tick": 1
+        },
+        {
+          "cid": null,
+          "epoch": 1,
+          "goal_version": 1,
+          "goal_xy": [
+            0.425,
+            0.9
+          ],
+          "packet": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "phase": "WALK_EXEC",
+          "reason": "idle",
+          "state_sha256": "fcfcaebb340d2a8309e6ee6a9bf6c77800bd4d4fc965dbca3cfaff81e17f478b",
+          "tick": 2
+        },
+        {
+          "cid": null,
+          "epoch": 1,
+          "goal_version": 1,
+          "goal_xy": [
+            0.425,
+            0.9
+          ],
+          "packet": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "phase": "WALK_EXEC",
+          "reason": "idle",
+          "state_sha256": "d0de679e4f909f0e77a4f8af6016b238deeffe65c5948ddb7ce1382f833572ad",
+          "tick": 3
+        }
+      ],
+      "rejected_mutations": [
+        "origin_step",
+        "task_id",
+        "scheduler",
+        "wrong_target",
+        "wrong_policy",
+        "early_claim",
+        "phantom_success",
+        "vision_timestamp",
+        "changed_history",
+        "changed_choice",
+        "altered_terminal",
+        "deleted_proposal"
+      ],
+      "revoked": null,
+      "scenario": "start",
+      "scheduler": "R0",
+      "sink": [
+        1001
+      ],
+      "terminal": "eof_pending_evidence",
+      "vision": [
+        "4e021d706757306956a760003333be0711f24b408ea7f9edaf6646610ebab307",
+        "d7f3516fea89a09b5931dc48030a4f1b3b10188d370823120652c4129ffe3bd6",
+        "5ceca98a54d52c3caa3ca44fd61a7a00409adaa2fd0bb1ef13fa8f2ca3928707",
+        "c08934c1c5099e56c3c02a8bc07fafe2595c3b2ca5e1045194d7361839363832"
+      ],
+      "xr": [
+        {
+          "attempted": true,
+          "cid": 1001,
+          "completion": "commands_sent",
+          "correlated": true,
+          "payload_sha256": "e17a4b04ad6ae7c5fd0a5b03ac9ff33939eeb228cc53ba17365b920dc39f4a94",
+          "sent": true,
+          "terminal": "succeeded"
+        }
+      ],
+      "xr_revision": "6865484ca739228f814a6a1485e0d66db23846c5"
+    },
+    {
+      "arm": "00",
+      "block": "P08",
+      "checked": {
+        "claim_tick": null,
+        "commands": 2,
+        "decisions": 4,
+        "open_command_proposals": [
+          0
+        ],
+        "release_proposals": [],
+        "rollbacks": [],
+        "source_frames": 4,
+        "stages": [
+          [
+            0,
+            "OPEN_GRIP"
+          ],
+          [
+            1,
+            "PRE_GRASP"
+          ]
+        ],
+        "terminal": "EOFError",
+        "unresolved": false,
+        "verify_ticks": []
+      },
+      "choices": [],
+      "delay_ms": 0,
+      "durable_replay": true,
+      "fixture": false,
+      "gate_sha256": "85c084de55e099a739fa2ff3a48985853e370fcd42a6a9f3602cf865b539561e",
+      "gates": [
+        {
+          "arm_busy": 0.0,
+          "cid": 1001,
+          "epoch": 1,
+          "gate_ns": 21051038896433,
+          "latest_tick": 0,
+          "latest_wall_age_ms": 21.109263,
+          "op": 3,
+          "prior_id": null,
+          "prior_seen": null,
+          "proposal_tick": 0,
+          "r0": "allow",
+          "r1": "allow",
+          "reason": "allow",
+          "sensor_age_ms": 0.0,
+          "state": "sent",
+          "visible_ns": 21051017806358,
+          "wait_end_ns": 21051038888344,
+          "wait_start_ns": 21051038886467
+        },
+        {
+          "arm_busy": 0.0,
+          "cid": 1002,
+          "epoch": 1,
+          "gate_ns": 21051051246296,
+          "latest_tick": 2,
+          "latest_wall_age_ms": 6.252623,
+          "op": 1,
+          "prior_id": null,
+          "prior_seen": null,
+          "proposal_tick": 2,
+          "r0": "allow",
+          "r1": "allow",
+          "reason": "allow",
+          "sensor_age_ms": 0.0,
+          "state": "sent",
+          "visible_ns": 21051044999613,
+          "wait_end_ns": 21051051238092,
+          "wait_start_ns": 21051051236111
+        }
+      ],
+      "policy": "H1",
+      "policy_identity": {
+        "adapter_sha256": "bf2dabdba00d4d1e47d925cf74129568ac955c33d461fbe46149a51b5a913265",
+        "base": "H1",
+        "common_sha256": "7c596c54fde214dd531349b2cfa06715e1966eaf42e2a21ef2e633e56b0a88ca",
+        "common_v2": "c19faa968040f07b36f4b38501e0fc625bde802dbd34c48633f9ba536d95a3a2",
+        "contract": "R36/common-v2",
+        "fixture": false,
+        "initial_goal_xy": [
+          0.425,
+          0.9
+        ],
+        "initial_sha256": "75386fb13f3688f24be959091ac7c5bbd61be56a258b2b4ba632cac57f541ebe",
+        "kind": "H1",
+        "limits": [
+          18,
+          8,
+          6
+        ],
+        "max_recoveries": 3,
+        "policy_sha256": "79240c9e577fc33687b3334f12a983740edb2716b88a8fe653df0ceab436f854",
+        "projection": "1eacb7e0e28853f9ed7ca857856ee21443bd4665682ce2922ab7ea019243d875",
+        "request_sha256": "828b1af4cb6dfe7afc02d2d4c0a167ca6d533db93fcfe973d0ff60a75887fb29",
+        "selector": null,
+        "skill": "G1",
+        "task_id": "7f8121c153579fb3cb7aa481",
+        "view": "f78cf87b1475e663592cdcb22cd4e8ef1b64d552a1f60ff6c5857c3e55b5231a"
+      },
+      "proposals": [
+        {
+          "cid": 1001,
+          "epoch": 1,
+          "goal_version": 1,
+          "goal_xy": [
+            0.425,
+            0.9
+          ],
+          "packet": [
+            3.0,
+            1001.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.044,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "phase": "OPEN_GRIP",
+          "reason": "D1_station_a=arm_only",
+          "state_sha256": "ac226854567ca7baed5f590014a3c2a390fc4c8447506049baad45b77940a616",
+          "tick": 0
+        },
+        {
+          "cid": null,
+          "epoch": 1,
+          "goal_version": 1,
+          "goal_xy": [
+            0.425,
+            0.9
+          ],
+          "packet": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "phase": "PRE_GRASP",
+          "reason": "OPEN_GRIP->PRE_GRASP",
+          "state_sha256": "b1fea2335b111310906d089e0f1049948e875973f89248bc1f3b50416beca63e",
+          "tick": 1
+        },
+        {
+          "cid": 1002,
+          "epoch": 1,
+          "goal_version": 1,
+          "goal_xy": [
+            0.425,
+            0.9
+          ],
+          "packet": [
+            1.0,
+            1002.0,
+            1.0,
+            -0.005239891558627058,
+            -0.1397441721987645,
+            0.006641526401052994,
+            1.272727272727273,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "phase": "PRE_GRASP",
+          "reason": "move",
+          "state_sha256": "aa75e7fcd3fc15630c6ad545f7936e912b4efd68603b7ce7396629494ce2ab19",
+          "tick": 2
+        },
+        {
+          "cid": null,
+          "epoch": 1,
+          "goal_version": 1,
+          "goal_xy": [
+            0.425,
+            0.9
+          ],
+          "packet": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "phase": "PRE_GRASP",
+          "reason": "idle",
+          "state_sha256": "7f1d90ec17e492600a8f5749dc7730ebbd03530e7e56d0ff5e0ba876d316028d",
+          "tick": 3
+        }
+      ],
+      "rejected_mutations": [
+        "origin_step",
+        "task_id",
+        "scheduler",
+        "wrong_target",
+        "wrong_policy",
+        "early_claim",
+        "phantom_success",
+        "vision_timestamp",
+        "changed_history",
+        "changed_choice",
+        "altered_terminal",
+        "deleted_proposal"
+      ],
+      "revoked": null,
+      "scenario": "start",
+      "scheduler": "R0",
+      "sink": [
+        1001,
+        1002
+      ],
+      "terminal": "eof_pending_evidence",
+      "vision": [
+        "4e021d706757306956a760003333be0711f24b408ea7f9edaf6646610ebab307",
+        "d7f3516fea89a09b5931dc48030a4f1b3b10188d370823120652c4129ffe3bd6",
+        "5ceca98a54d52c3caa3ca44fd61a7a00409adaa2fd0bb1ef13fa8f2ca3928707",
+        "c08934c1c5099e56c3c02a8bc07fafe2595c3b2ca5e1045194d7361839363832"
+      ],
+      "xr": [
+        {
+          "attempted": true,
+          "cid": 1001,
+          "completion": "commands_sent",
+          "correlated": true,
+          "payload_sha256": "ea1e0878c6f847f6d69a9be9c577fa40db351a8fb0d8a46854d62832931fe9d7",
+          "sent": true,
+          "terminal": "succeeded"
+        },
+        {
+          "attempted": true,
+          "cid": 1002,
+          "completion": "commands_sent",
+          "correlated": true,
+          "payload_sha256": "94318d756722232e0fd1dadc58142c8c86ed461b111f5db027c44039758d9a77",
+          "sent": true,
+          "terminal": "succeeded"
+        }
+      ],
+      "xr_revision": "6865484ca739228f814a6a1485e0d66db23846c5"
+    },
+    {
+      "arm": "01",
+      "block": "P08",
+      "checked": {
+        "claim_tick": null,
+        "commands": 2,
+        "decisions": 4,
+        "open_command_proposals": [
+          0
+        ],
+        "release_proposals": [],
+        "rollbacks": [],
+        "source_frames": 4,
+        "stages": [
+          [
+            0,
+            "OPEN_GRIP"
+          ],
+          [
+            1,
+            "PRE_GRASP"
+          ]
+        ],
+        "terminal": "EOFError",
+        "unresolved": false,
+        "verify_ticks": []
+      },
+      "choices": [],
+      "delay_ms": 0,
+      "durable_replay": true,
+      "fixture": false,
+      "gate_sha256": "87d0bd03961dbc31f6c73c6eeacfa61e8218c51e53522d3ff39872d3d8c02c20",
+      "gates": [
+        {
+          "arm_busy": 0.0,
+          "cid": 1001,
+          "epoch": 1,
+          "gate_ns": 21051508946153,
+          "latest_tick": 0,
+          "latest_wall_age_ms": 21.667018,
+          "op": 3,
+          "prior_id": null,
+          "prior_seen": null,
+          "proposal_tick": 0,
+          "r0": "allow",
+          "r1": "allow",
+          "reason": "allow",
+          "sensor_age_ms": 0.0,
+          "state": "sent",
+          "visible_ns": 21051487284839,
+          "wait_end_ns": 21051508937552,
+          "wait_start_ns": 21051508935433
+        },
+        {
+          "arm_busy": 0.0,
+          "cid": 1002,
+          "epoch": 1,
+          "gate_ns": 21051521114504,
+          "latest_tick": 2,
+          "latest_wall_age_ms": 5.678311,
+          "op": 1,
+          "prior_id": null,
+          "prior_seen": null,
+          "proposal_tick": 2,
+          "r0": "allow",
+          "r1": "allow",
+          "reason": "allow",
+          "sensor_age_ms": 0.0,
+          "state": "sent",
+          "visible_ns": 21051515442687,
+          "wait_end_ns": 21051521109517,
+          "wait_start_ns": 21051521107953
+        }
+      ],
+      "policy": "H1",
+      "policy_identity": {
+        "adapter_sha256": "bf2dabdba00d4d1e47d925cf74129568ac955c33d461fbe46149a51b5a913265",
+        "base": "H1",
+        "common_sha256": "7c596c54fde214dd531349b2cfa06715e1966eaf42e2a21ef2e633e56b0a88ca",
+        "common_v2": "c19faa968040f07b36f4b38501e0fc625bde802dbd34c48633f9ba536d95a3a2",
+        "contract": "R36/common-v2",
+        "fixture": false,
+        "initial_goal_xy": [
+          0.425,
+          0.9
+        ],
+        "initial_sha256": "75386fb13f3688f24be959091ac7c5bbd61be56a258b2b4ba632cac57f541ebe",
+        "kind": "H1",
+        "limits": [
+          18,
+          8,
+          6
+        ],
+        "max_recoveries": 3,
+        "policy_sha256": "79240c9e577fc33687b3334f12a983740edb2716b88a8fe653df0ceab436f854",
+        "projection": "1eacb7e0e28853f9ed7ca857856ee21443bd4665682ce2922ab7ea019243d875",
+        "request_sha256": "2b89487d02fa8ecf56dc94d2b08a1d68d9027142aef5ca3f1b418527dc0f5198",
+        "selector": null,
+        "skill": "G1",
+        "task_id": "47fb2ff25c6dac738829e3bb",
+        "view": "f78cf87b1475e663592cdcb22cd4e8ef1b64d552a1f60ff6c5857c3e55b5231a"
+      },
+      "proposals": [
+        {
+          "cid": 1001,
+          "epoch": 1,
+          "goal_version": 1,
+          "goal_xy": [
+            0.425,
+            0.9
+          ],
+          "packet": [
+            3.0,
+            1001.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.044,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "phase": "OPEN_GRIP",
+          "reason": "D1_station_a=arm_only",
+          "state_sha256": "ac226854567ca7baed5f590014a3c2a390fc4c8447506049baad45b77940a616",
+          "tick": 0
+        },
+        {
+          "cid": null,
+          "epoch": 1,
+          "goal_version": 1,
+          "goal_xy": [
+            0.425,
+            0.9
+          ],
+          "packet": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "phase": "PRE_GRASP",
+          "reason": "OPEN_GRIP->PRE_GRASP",
+          "state_sha256": "b1fea2335b111310906d089e0f1049948e875973f89248bc1f3b50416beca63e",
+          "tick": 1
+        },
+        {
+          "cid": 1002,
+          "epoch": 1,
+          "goal_version": 1,
+          "goal_xy": [
+            0.425,
+            0.9
+          ],
+          "packet": [
+            1.0,
+            1002.0,
+            1.0,
+            -0.005239891558627058,
+            -0.1397441721987645,
+            0.006641526401052994,
+            1.272727272727273,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "phase": "PRE_GRASP",
+          "reason": "move",
+          "state_sha256": "aa75e7fcd3fc15630c6ad545f7936e912b4efd68603b7ce7396629494ce2ab19",
+          "tick": 2
+        },
+        {
+          "cid": null,
+          "epoch": 1,
+          "goal_version": 1,
+          "goal_xy": [
+            0.425,
+            0.9
+          ],
+          "packet": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "phase": "PRE_GRASP",
+          "reason": "idle",
+          "state_sha256": "7f1d90ec17e492600a8f5749dc7730ebbd03530e7e56d0ff5e0ba876d316028d",
+          "tick": 3
+        }
+      ],
+      "rejected_mutations": [
+        "origin_step",
+        "task_id",
+        "scheduler",
+        "wrong_target",
+        "wrong_policy",
+        "early_claim",
+        "phantom_success",
+        "vision_timestamp",
+        "changed_history",
+        "changed_choice",
+        "altered_terminal",
+        "deleted_proposal"
+      ],
+      "revoked": null,
+      "scenario": "start",
+      "scheduler": "R1",
+      "sink": [
+        1001,
+        1002
+      ],
+      "terminal": "eof_pending_evidence",
+      "vision": [
+        "4e021d706757306956a760003333be0711f24b408ea7f9edaf6646610ebab307",
+        "d7f3516fea89a09b5931dc48030a4f1b3b10188d370823120652c4129ffe3bd6",
+        "5ceca98a54d52c3caa3ca44fd61a7a00409adaa2fd0bb1ef13fa8f2ca3928707",
+        "c08934c1c5099e56c3c02a8bc07fafe2595c3b2ca5e1045194d7361839363832"
+      ],
+      "xr": [
+        {
+          "attempted": true,
+          "cid": 1001,
+          "completion": "commands_sent",
+          "correlated": true,
+          "payload_sha256": "ea1e0878c6f847f6d69a9be9c577fa40db351a8fb0d8a46854d62832931fe9d7",
+          "sent": true,
+          "terminal": "succeeded"
+        },
+        {
+          "attempted": true,
+          "cid": 1002,
+          "completion": "commands_sent",
+          "correlated": true,
+          "payload_sha256": "94318d756722232e0fd1dadc58142c8c86ed461b111f5db027c44039758d9a77",
+          "sent": true,
+          "terminal": "succeeded"
+        }
+      ],
+      "xr_revision": "6865484ca739228f814a6a1485e0d66db23846c5"
+    },
+    {
+      "arm": "S",
+      "block": "P02",
+      "checked": {
+        "claim_tick": null,
+        "commands": 1,
+        "decisions": 4,
+        "open_command_proposals": [],
+        "release_proposals": [],
+        "rollbacks": [],
+        "source_frames": 4,
+        "stages": [
+          [
+            0,
+            "WALK_EXEC"
+          ]
+        ],
+        "terminal": "EOFError",
+        "unresolved": false,
+        "verify_ticks": []
+      },
+      "choices": [],
+      "delay_ms": 40,
+      "durable_replay": true,
+      "fixture": false,
+      "gate_sha256": "57394b8b444698c2bdca3c2c33a4aa176c166c34463f52bdae63cc4f156e54c7",
+      "gates": [
+        {
+          "arm_busy": 0.0,
+          "cid": 1001,
+          "epoch": 1,
+          "gate_ns": 21052053171133,
+          "latest_tick": 1,
+          "latest_wall_age_ms": 64.365248,
+          "op": 5,
+          "prior_id": null,
+          "prior_seen": null,
+          "proposal_tick": 1,
+          "r0": "allow",
+          "r1": "allow",
+          "reason": "allow",
+          "sensor_age_ms": 0.0,
+          "state": "sent",
+          "visible_ns": 21051988810131,
+          "wait_end_ns": 21052053150639,
+          "wait_start_ns": 21052012826287
+        }
+      ],
+      "policy": "B1",
+      "policy_identity": {
+        "adapter_sha256": "bf2dabdba00d4d1e47d925cf74129568ac955c33d461fbe46149a51b5a913265",
+        "base": "B1",
+        "common_sha256": "7c596c54fde214dd531349b2cfa06715e1966eaf42e2a21ef2e633e56b0a88ca",
+        "common_v2": "c19faa968040f07b36f4b38501e0fc625bde802dbd34c48633f9ba536d95a3a2",
+        "contract": "R36/common-v2",
+        "fixture": false,
+        "initial_goal_xy": [
+          0.425,
+          0.9
+        ],
+        "initial_sha256": "026c9298b9ee0b70b887794099480e81fb22628d8c0bdbfabcfe111e555d1de3",
+        "kind": "B1",
+        "limits": [
+          18,
+          8,
+          6
+        ],
+        "max_recoveries": 3,
+        "policy_sha256": "79240c9e577fc33687b3334f12a983740edb2716b88a8fe653df0ceab436f854",
+        "projection": "1eacb7e0e28853f9ed7ca857856ee21443bd4665682ce2922ab7ea019243d875",
+        "request_sha256": "fffdcb6d8b1a01cef8ee3fa242df4fec09a734d7afbee67653568f965c7a40da",
+        "selector": null,
+        "skill": "G1",
+        "task_id": "c75160d1dfd10c0f8601eec9",
+        "view": "f78cf87b1475e663592cdcb22cd4e8ef1b64d552a1f60ff6c5857c3e55b5231a"
+      },
+      "proposals": [
+        {
+          "cid": null,
+          "epoch": 1,
+          "goal_version": 1,
+          "goal_xy": [
+            0.425,
+            0.9
+          ],
+          "packet": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "phase": "WALK_EXEC",
+          "reason": "D1_station_a=base_reposition|walk:reposition_a=execute_walk",
+          "state_sha256": "263edd3c54dadc7a35b687da29d6dc40fcd031fa1d4042b1112e693e7071a7ab",
+          "tick": 0
+        },
+        {
+          "cid": 1001,
+          "epoch": 1,
+          "goal_version": 1,
+          "goal_xy": [
+            0.425,
+            0.9
+          ],
+          "packet": [
+            5.0,
+            1001.0,
+            1.0,
+            -0.145,
+            0.0,
+            0.0,
+            0.28,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "phase": "WALK_EXEC",
+          "reason": "walk",
+          "state_sha256": "5be2ab0d095a349a53d8177807f9b1814985aacbdcbd43af5ea999ef2017998c",
+          "tick": 1
+        },
+        {
+          "cid": null,
+          "epoch": 1,
+          "goal_version": 1,
+          "goal_xy": [
+            0.425,
+            0.9
+          ],
+          "packet": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "phase": "WALK_EXEC",
+          "reason": "idle",
+          "state_sha256": "f055731d869b6c182bb77c179122611ab462e474559a4d30b1594e2d10f748f8",
+          "tick": 2
+        },
+        {
+          "cid": null,
+          "epoch": 1,
+          "goal_version": 1,
+          "goal_xy": [
+            0.425,
+            0.9
+          ],
+          "packet": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "phase": "WALK_EXEC",
+          "reason": "idle",
+          "state_sha256": "1e7663c0f40ffc95a27c1543981bf0c5d8fd4159f58dc06574296e3a5918ef36",
+          "tick": 3
+        }
+      ],
+      "rejected_mutations": [
+        "origin_step",
+        "task_id",
+        "scheduler",
+        "wrong_target",
+        "wrong_policy",
+        "early_claim",
+        "phantom_success",
+        "vision_timestamp",
+        "changed_history",
+        "changed_choice",
+        "altered_terminal",
+        "deleted_proposal"
+      ],
+      "revoked": null,
+      "scenario": "start",
+      "scheduler": "R0",
+      "sink": [
+        1001
+      ],
+      "terminal": "eof_pending_evidence",
+      "vision": [
+        "cc16aff95184e28e7fb4db8af1064a4874892cf044e92cc7191eea07d22ef390",
+        "0c751a2e161bdb4545f906189c7463f0fee9ee02007f7cd4c00baf79793f23f6",
+        "a1c230d646945f95dd944887c049fb0f3cf57d4e76da4a72774e3c49469161b6",
+        "28830ba73e4afb472fa23079c0d26fa88a3fe1dc8474b6fecad8609029d7822f"
+      ],
+      "xr": [
+        {
+          "attempted": true,
+          "cid": 1001,
+          "completion": "commands_sent",
+          "correlated": true,
+          "payload_sha256": "e17a4b04ad6ae7c5fd0a5b03ac9ff33939eeb228cc53ba17365b920dc39f4a94",
+          "sent": true,
+          "terminal": "succeeded"
+        }
+      ],
+      "xr_revision": "6865484ca739228f814a6a1485e0d66db23846c5"
+    },
+    {
+      "arm": "00",
+      "block": "P02",
+      "checked": {
+        "claim_tick": null,
+        "commands": 2,
+        "decisions": 4,
+        "open_command_proposals": [
+          0
+        ],
+        "release_proposals": [],
+        "rollbacks": [],
+        "source_frames": 4,
+        "stages": [
+          [
+            0,
+            "OPEN_GRIP"
+          ],
+          [
+            1,
+            "PRE_GRASP"
+          ]
+        ],
+        "terminal": "EOFError",
+        "unresolved": false,
+        "verify_ticks": []
+      },
+      "choices": [],
+      "delay_ms": 40,
+      "durable_replay": true,
+      "fixture": false,
+      "gate_sha256": "88c0baf6d5a357a8987c2353eccab57d6e502cd2e4043bc9080c57ba49454c53",
+      "gates": [
+        {
+          "arm_busy": 0.0,
+          "cid": 1001,
+          "epoch": 1,
+          "gate_ns": 21052547579833,
+          "latest_tick": 0,
+          "latest_wall_age_ms": 59.835059,
+          "op": 3,
+          "prior_id": null,
+          "prior_seen": null,
+          "proposal_tick": 0,
+          "r0": "allow",
+          "r1": "allow",
+          "reason": "allow",
+          "sensor_age_ms": 0.0,
+          "state": "sent",
+          "visible_ns": 21052487765576,
+          "wait_end_ns": 21052547560753,
+          "wait_start_ns": 21052507428471
+        },
+        {
+          "arm_busy": 0.0,
+          "cid": 1002,
+          "epoch": 1,
+          "gate_ns": 21052601677406,
+          "latest_tick": 2,
+          "latest_wall_age_ms": 47.438411,
+          "op": 1,
+          "prior_id": null,
+          "prior_seen": null,
+          "proposal_tick": 2,
+          "r0": "allow",
+          "r1": "allow",
+          "reason": "allow",
+          "sensor_age_ms": 0.0,
+          "state": "sent",
+          "visible_ns": 21052554243446,
+          "wait_end_ns": 21052601661028,
+          "wait_start_ns": 21052561344222
+        }
+      ],
+      "policy": "H1",
+      "policy_identity": {
+        "adapter_sha256": "bf2dabdba00d4d1e47d925cf74129568ac955c33d461fbe46149a51b5a913265",
+        "base": "H1",
+        "common_sha256": "7c596c54fde214dd531349b2cfa06715e1966eaf42e2a21ef2e633e56b0a88ca",
+        "common_v2": "c19faa968040f07b36f4b38501e0fc625bde802dbd34c48633f9ba536d95a3a2",
+        "contract": "R36/common-v2",
+        "fixture": false,
+        "initial_goal_xy": [
+          0.425,
+          0.9
+        ],
+        "initial_sha256": "75386fb13f3688f24be959091ac7c5bbd61be56a258b2b4ba632cac57f541ebe",
+        "kind": "H1",
+        "limits": [
+          18,
+          8,
+          6
+        ],
+        "max_recoveries": 3,
+        "policy_sha256": "79240c9e577fc33687b3334f12a983740edb2716b88a8fe653df0ceab436f854",
+        "projection": "1eacb7e0e28853f9ed7ca857856ee21443bd4665682ce2922ab7ea019243d875",
+        "request_sha256": "8bd4443c260f2ed01c7e2d29f03cc77120cbd3908555faf0613f5831049a0435",
+        "selector": null,
+        "skill": "G1",
+        "task_id": "f1735ec0c49b7cc839d9b022",
+        "view": "f78cf87b1475e663592cdcb22cd4e8ef1b64d552a1f60ff6c5857c3e55b5231a"
+      },
+      "proposals": [
+        {
+          "cid": 1001,
+          "epoch": 1,
+          "goal_version": 1,
+          "goal_xy": [
+            0.425,
+            0.9
+          ],
+          "packet": [
+            3.0,
+            1001.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.044,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "phase": "OPEN_GRIP",
+          "reason": "D1_station_a=arm_only",
+          "state_sha256": "17e83e7e6307e36fdd703f4552199f59db977ba7802afb4d0bd03ca71af42d63",
+          "tick": 0
+        },
+        {
+          "cid": null,
+          "epoch": 1,
+          "goal_version": 1,
+          "goal_xy": [
+            0.425,
+            0.9
+          ],
+          "packet": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "phase": "PRE_GRASP",
+          "reason": "OPEN_GRIP->PRE_GRASP",
+          "state_sha256": "d3dfa196421f44c81be32ee792c92c1323889d967b83b47788c148bdac2366fd",
+          "tick": 1
+        },
+        {
+          "cid": 1002,
+          "epoch": 1,
+          "goal_version": 1,
+          "goal_xy": [
+            0.425,
+            0.9
+          ],
+          "packet": [
+            1.0,
+            1002.0,
+            1.0,
+            -0.0010944861767788676,
+            -0.1398404779310314,
+            0.006591117661638379,
+            1.272727272727273,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "phase": "PRE_GRASP",
+          "reason": "move",
+          "state_sha256": "99c20c3e6e294626e43797142ea17176afa046496513ce4d48f0e56a29fc2e7f",
+          "tick": 2
+        },
+        {
+          "cid": null,
+          "epoch": 1,
+          "goal_version": 1,
+          "goal_xy": [
+            0.425,
+            0.9
+          ],
+          "packet": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "phase": "PRE_GRASP",
+          "reason": "idle",
+          "state_sha256": "ad0c9b42da3e679b727f21e261ff9fd061dbeee6c48d94967dcd1eff31114582",
+          "tick": 3
+        }
+      ],
+      "rejected_mutations": [
+        "origin_step",
+        "task_id",
+        "scheduler",
+        "wrong_target",
+        "wrong_policy",
+        "early_claim",
+        "phantom_success",
+        "vision_timestamp",
+        "changed_history",
+        "changed_choice",
+        "altered_terminal",
+        "deleted_proposal"
+      ],
+      "revoked": null,
+      "scenario": "start",
+      "scheduler": "R0",
+      "sink": [
+        1001,
+        1002
+      ],
+      "terminal": "eof_pending_evidence",
+      "vision": [
+        "cc16aff95184e28e7fb4db8af1064a4874892cf044e92cc7191eea07d22ef390",
+        "0c751a2e161bdb4545f906189c7463f0fee9ee02007f7cd4c00baf79793f23f6",
+        "a1c230d646945f95dd944887c049fb0f3cf57d4e76da4a72774e3c49469161b6",
+        "28830ba73e4afb472fa23079c0d26fa88a3fe1dc8474b6fecad8609029d7822f"
+      ],
+      "xr": [
+        {
+          "attempted": true,
+          "cid": 1001,
+          "completion": "commands_sent",
+          "correlated": true,
+          "payload_sha256": "ea1e0878c6f847f6d69a9be9c577fa40db351a8fb0d8a46854d62832931fe9d7",
+          "sent": true,
+          "terminal": "succeeded"
+        },
+        {
+          "attempted": true,
+          "cid": 1002,
+          "completion": "commands_sent",
+          "correlated": true,
+          "payload_sha256": "4a6986650a833b21c35c32197d5899951faeec2762cf25369772605e4de1755e",
+          "sent": true,
+          "terminal": "succeeded"
+        }
+      ],
+      "xr_revision": "6865484ca739228f814a6a1485e0d66db23846c5"
+    },
+    {
+      "arm": "01",
+      "block": "P02",
+      "checked": {
+        "claim_tick": null,
+        "commands": 2,
+        "decisions": 4,
+        "open_command_proposals": [
+          0
+        ],
+        "release_proposals": [],
+        "rollbacks": [],
+        "source_frames": 4,
+        "stages": [
+          [
+            0,
+            "OPEN_GRIP"
+          ],
+          [
+            1,
+            "PRE_GRASP"
+          ]
+        ],
+        "terminal": "EOFError",
+        "unresolved": false,
+        "verify_ticks": []
+      },
+      "choices": [],
+      "delay_ms": 40,
+      "durable_replay": true,
+      "fixture": false,
+      "gate_sha256": "8935108fcf9882f671689f0a42fc92ce319bfcb119271ca18e0ea67568149431",
+      "gates": [
+        {
+          "arm_busy": 0.0,
+          "cid": 1001,
+          "epoch": 1,
+          "gate_ns": 21053098755150,
+          "latest_tick": 0,
+          "latest_wall_age_ms": 60.350938,
+          "op": 3,
+          "prior_id": null,
+          "prior_seen": null,
+          "proposal_tick": 0,
+          "r0": "allow",
+          "r1": "allow",
+          "reason": "allow",
+          "sensor_age_ms": 0.0,
+          "state": "sent",
+          "visible_ns": 21053038423664,
+          "wait_end_ns": 21053098741988,
+          "wait_start_ns": 21053058630014
+        },
+        {
+          "arm_busy": 0.0,
+          "cid": 1002,
+          "epoch": 1,
+          "gate_ns": 21053151175759,
+          "latest_tick": 2,
+          "latest_wall_age_ms": 46.294769,
+          "op": 1,
+          "prior_id": null,
+          "prior_seen": null,
+          "proposal_tick": 2,
+          "r0": "allow",
+          "r1": "allow",
+          "reason": "allow",
+          "sensor_age_ms": 0.0,
+          "state": "sent",
+          "visible_ns": 21053104884321,
+          "wait_end_ns": 21053151152596,
+          "wait_start_ns": 21053110984546
+        }
+      ],
+      "policy": "H1",
+      "policy_identity": {
+        "adapter_sha256": "bf2dabdba00d4d1e47d925cf74129568ac955c33d461fbe46149a51b5a913265",
+        "base": "H1",
+        "common_sha256": "7c596c54fde214dd531349b2cfa06715e1966eaf42e2a21ef2e633e56b0a88ca",
+        "common_v2": "c19faa968040f07b36f4b38501e0fc625bde802dbd34c48633f9ba536d95a3a2",
+        "contract": "R36/common-v2",
+        "fixture": false,
+        "initial_goal_xy": [
+          0.425,
+          0.9
+        ],
+        "initial_sha256": "75386fb13f3688f24be959091ac7c5bbd61be56a258b2b4ba632cac57f541ebe",
+        "kind": "H1",
+        "limits": [
+          18,
+          8,
+          6
+        ],
+        "max_recoveries": 3,
+        "policy_sha256": "79240c9e577fc33687b3334f12a983740edb2716b88a8fe653df0ceab436f854",
+        "projection": "1eacb7e0e28853f9ed7ca857856ee21443bd4665682ce2922ab7ea019243d875",
+        "request_sha256": "5f2df6e939e6200a907f41da7a536e387d60f6895242072a2ec503cdfad8ed2c",
+        "selector": null,
+        "skill": "G1",
+        "task_id": "58e2bcf3f5d52a32ef919414",
+        "view": "f78cf87b1475e663592cdcb22cd4e8ef1b64d552a1f60ff6c5857c3e55b5231a"
+      },
+      "proposals": [
+        {
+          "cid": 1001,
+          "epoch": 1,
+          "goal_version": 1,
+          "goal_xy": [
+            0.425,
+            0.9
+          ],
+          "packet": [
+            3.0,
+            1001.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.044,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "phase": "OPEN_GRIP",
+          "reason": "D1_station_a=arm_only",
+          "state_sha256": "17e83e7e6307e36fdd703f4552199f59db977ba7802afb4d0bd03ca71af42d63",
+          "tick": 0
+        },
+        {
+          "cid": null,
+          "epoch": 1,
+          "goal_version": 1,
+          "goal_xy": [
+            0.425,
+            0.9
+          ],
+          "packet": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "phase": "PRE_GRASP",
+          "reason": "OPEN_GRIP->PRE_GRASP",
+          "state_sha256": "d3dfa196421f44c81be32ee792c92c1323889d967b83b47788c148bdac2366fd",
+          "tick": 1
+        },
+        {
+          "cid": 1002,
+          "epoch": 1,
+          "goal_version": 1,
+          "goal_xy": [
+            0.425,
+            0.9
+          ],
+          "packet": [
+            1.0,
+            1002.0,
+            1.0,
+            -0.0010944861767788676,
+            -0.1398404779310314,
+            0.006591117661638379,
+            1.272727272727273,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "phase": "PRE_GRASP",
+          "reason": "move",
+          "state_sha256": "99c20c3e6e294626e43797142ea17176afa046496513ce4d48f0e56a29fc2e7f",
+          "tick": 2
+        },
+        {
+          "cid": null,
+          "epoch": 1,
+          "goal_version": 1,
+          "goal_xy": [
+            0.425,
+            0.9
+          ],
+          "packet": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "phase": "PRE_GRASP",
+          "reason": "idle",
+          "state_sha256": "ad0c9b42da3e679b727f21e261ff9fd061dbeee6c48d94967dcd1eff31114582",
+          "tick": 3
+        }
+      ],
+      "rejected_mutations": [
+        "origin_step",
+        "task_id",
+        "scheduler",
+        "wrong_target",
+        "wrong_policy",
+        "early_claim",
+        "phantom_success",
+        "vision_timestamp",
+        "changed_history",
+        "changed_choice",
+        "altered_terminal",
+        "deleted_proposal"
+      ],
+      "revoked": null,
+      "scenario": "start",
+      "scheduler": "R1",
+      "sink": [
+        1001,
+        1002
+      ],
+      "terminal": "eof_pending_evidence",
+      "vision": [
+        "cc16aff95184e28e7fb4db8af1064a4874892cf044e92cc7191eea07d22ef390",
+        "0c751a2e161bdb4545f906189c7463f0fee9ee02007f7cd4c00baf79793f23f6",
+        "a1c230d646945f95dd944887c049fb0f3cf57d4e76da4a72774e3c49469161b6",
+        "28830ba73e4afb472fa23079c0d26fa88a3fe1dc8474b6fecad8609029d7822f"
+      ],
+      "xr": [
+        {
+          "attempted": true,
+          "cid": 1001,
+          "completion": "commands_sent",
+          "correlated": true,
+          "payload_sha256": "ea1e0878c6f847f6d69a9be9c577fa40db351a8fb0d8a46854d62832931fe9d7",
+          "sent": true,
+          "terminal": "succeeded"
+        },
+        {
+          "attempted": true,
+          "cid": 1002,
+          "completion": "commands_sent",
+          "correlated": true,
+          "payload_sha256": "4a6986650a833b21c35c32197d5899951faeec2762cf25369772605e4de1755e",
+          "sent": true,
+          "terminal": "succeeded"
+        }
+      ],
+      "xr_revision": "6865484ca739228f814a6a1485e0d66db23846c5"
+    }
+  ],
+  "mode": "CPU synthetic feedback only; no task acceptance",
+  "physical_starts": 0,
+  "placement": [
+    {
+      "arm": "S",
+      "block": "P02",
+      "checked": {
+        "claim_tick": null,
+        "commands": 3,
+        "decisions": 57,
+        "open_command_proposals": [
+          0,
+          53
+        ],
+        "release_proposals": [
+          53
+        ],
+        "rollbacks": [],
+        "source_frames": 57,
+        "stages": [
+          [
+            0,
+            "OPEN_GRIP"
+          ],
+          [
+            1,
+            "PRE_GRASP"
+          ],
+          [
+            2,
+            "DESCEND_GRASP"
+          ],
+          [
+            3,
+            "CLOSE_GRIP"
+          ],
+          [
+            45,
+            "LIFT"
+          ],
+          [
+            46,
+            "WALK_EXEC"
+          ],
+          [
+            50,
+            "CHECK_ALIGN_B"
+          ],
+          [
+            51,
+            "DESCEND_PLACE"
+          ],
+          [
+            52,
+            "RELEASE"
+          ]
+        ],
+        "terminal": "EOFError",
+        "unresolved": false,
+        "verify_ticks": []
+      },
+      "choices": [],
+      "delay_ms": 40,
+      "durable_replay": true,
+      "fixture": false,
+      "gate_sha256": "85aba5faed5337c186de5ce57a9646001ce23889b2ae8e9330144586322f08d8",
+      "gates": [
+        {
+          "arm_busy": 0.0,
+          "cid": 1001,
+          "epoch": 1,
+          "gate_ns": 21053642029315,
+          "latest_tick": 0,
+          "latest_wall_age_ms": 61.373612,
+          "op": 3,
+          "prior_id": null,
+          "prior_seen": null,
+          "proposal_tick": 0,
+          "r0": "allow",
+          "r1": "allow",
+          "reason": "allow",
+          "sensor_age_ms": 0.0,
+          "state": "sent",
+          "visible_ns": 21053580659620,
+          "wait_end_ns": 21053642016662,
+          "wait_start_ns": 21053601672777
+        },
+        {
+          "arm_busy": 0.0,
+          "cid": 1002,
+          "epoch": 1,
+          "gate_ns": 21053696552332,
+          "latest_tick": 4,
+          "latest_wall_age_ms": 46.213288,
+          "op": 3,
+          "prior_id": null,
+          "prior_seen": null,
+          "proposal_tick": 4,
+          "r0": "allow",
+          "r1": "allow",
+          "reason": "allow",
+          "sensor_age_ms": 0.0,
+          "state": "sent",
+          "visible_ns": 21053650345751,
+          "wait_end_ns": 21053696538536,
+          "wait_start_ns": 21053656318332
+        },
+        {
+          "arm_busy": 0.0,
+          "cid": 1003,
+          "epoch": 1,
+          "gate_ns": 21053806930457,
+          "latest_tick": 53,
+          "latest_wall_age_ms": 47.275312,
+          "op": 3,
+          "prior_id": null,
+          "prior_seen": null,
+          "proposal_tick": 53,
+          "r0": "allow",
+          "r1": "allow",
+          "reason": "allow",
+          "sensor_age_ms": 0.0,
+          "state": "sent",
+          "visible_ns": 21053759662193,
+          "wait_end_ns": 21053806915542,
+          "wait_start_ns": 21053766782070
+        }
+      ],
+      "policy": "B1",
+      "policy_identity": {
+        "adapter_sha256": "bf2dabdba00d4d1e47d925cf74129568ac955c33d461fbe46149a51b5a913265",
+        "base": "B1",
+        "common_sha256": "7c596c54fde214dd531349b2cfa06715e1966eaf42e2a21ef2e633e56b0a88ca",
+        "common_v2": "c19faa968040f07b36f4b38501e0fc625bde802dbd34c48633f9ba536d95a3a2",
+        "contract": "R36/common-v2",
+        "fixture": false,
+        "initial_goal_xy": [
+          0.425,
+          0.9
+        ],
+        "initial_sha256": "026c9298b9ee0b70b887794099480e81fb22628d8c0bdbfabcfe111e555d1de3",
+        "kind": "B1",
+        "limits": [
+          18,
+          8,
+          6
+        ],
+        "max_recoveries": 3,
+        "policy_sha256": "79240c9e577fc33687b3334f12a983740edb2716b88a8fe653df0ceab436f854",
+        "projection": "1eacb7e0e28853f9ed7ca857856ee21443bd4665682ce2922ab7ea019243d875",
+        "request_sha256": "fffdcb6d8b1a01cef8ee3fa242df4fec09a734d7afbee67653568f965c7a40da",
+        "selector": null,
+        "skill": "G1",
+        "task_id": "c75160d1dfd10c0f8601eec9",
+        "view": "f78cf87b1475e663592cdcb22cd4e8ef1b64d552a1f60ff6c5857c3e55b5231a"
+      },
+      "proposals": [
+        {
+          "cid": null,
+          "epoch": 1,
+          "goal_version": 1,
+          "goal_xy": [
+            0.425,
+            0.9
+          ],
+          "packet": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "phase": "CHECK_ALIGN_B",
+          "reason": "WALK_EXEC->CHECK_ALIGN_B",
+          "state_sha256": "d2df5f1b5a8ed08d3b6840055170e8edee5f09706cfcd2a1a248cc114d325ded",
+          "tick": 50
+        },
+        {
+          "cid": null,
+          "epoch": 1,
+          "goal_version": 1,
+          "goal_xy": [
+            0.425,
+            0.9
+          ],
+          "packet": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "phase": "DESCEND_PLACE",
+          "reason": "D1_station_b=arm_only",
+          "state_sha256": "68f7efe4957b5cb78f43842318572ea9eeb6e0b7770130c748dd6369571a01f8",
+          "tick": 51
+        },
+        {
+          "cid": null,
+          "epoch": 1,
+          "goal_version": 1,
+          "goal_xy": [
+            0.425,
+            0.9
+          ],
+          "packet": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "phase": "RELEASE",
+          "reason": "D2_pre_release=release_standard",
+          "state_sha256": "ab0da9546f8700e8f47ee4f5fa36036a5a2f9d627413fabbaa52c5f780a88dc8",
+          "tick": 52
+        },
+        {
+          "cid": 1003,
+          "epoch": 1,
+          "goal_version": 1,
+          "goal_xy": [
+            0.425,
+            0.9
+          ],
+          "packet": [
+            3.0,
+            1003.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.044,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "phase": "RELEASE",
+          "reason": "grip",
+          "state_sha256": "124c11d2bb3ebc98d19237bf8979fdee0ffba320fa3b0bbdee458f5ca991fa97",
+          "tick": 53
+        },
+        {
+          "cid": null,
+          "epoch": 1,
+          "goal_version": 1,
+          "goal_xy": [
+            0.425,
+            0.9
+          ],
+          "packet": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "phase": "RELEASE",
+          "reason": "idle",
+          "state_sha256": "8b980117f357eb430b7779a2007086f0f7be708b89eced0e79ef8f98d9f60648",
+          "tick": 54
+        },
+        {
+          "cid": null,
+          "epoch": 1,
+          "goal_version": 1,
+          "goal_xy": [
+            0.425,
+            0.9
+          ],
+          "packet": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "phase": "RELEASE",
+          "reason": "idle",
+          "state_sha256": "b1a346d98ba098933a18bbf6868c37645fd2cd3cbd52515db5e3d574cf84d643",
+          "tick": 55
+        },
+        {
+          "cid": null,
+          "epoch": 1,
+          "goal_version": 1,
+          "goal_xy": [
+            0.425,
+            0.9
+          ],
+          "packet": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "phase": "RELEASE",
+          "reason": "idle",
+          "state_sha256": "58f451f22dac0a73215302088590ee36b12fdac4ee5f96ea85974b760100ec9e",
+          "tick": 56
+        }
+      ],
+      "rejected_mutations": [
+        "origin_step",
+        "task_id",
+        "scheduler",
+        "wrong_target",
+        "wrong_policy",
+        "early_claim",
+        "phantom_success",
+        "vision_timestamp",
+        "changed_history",
+        "changed_choice",
+        "altered_terminal",
+        "deleted_proposal"
+      ],
+      "revoked": null,
+      "scenario": "D2",
+      "scheduler": "R0",
+      "sink": [
+        1001,
+        1002,
+        1003
+      ],
+      "terminal": "eof_pending_evidence",
+      "vision": [
+        "8510bc1079f0324444a1e9e1cf05d4db2927be3289d8b5ac3beccb915bef5fa3",
+        "058a7483a9a641f1f955b4cf3c7be9c7a160fd2e2b44d3f244e961e302fbe92f",
+        "87737a44b57bfa4933163533bd74f49ee3e535178d54eb98057836b80465a19e",
+        "1bcbf5f58b411689246d950464d0c7aef01efe206307986fd8214d8aada9b733",
+        "c88ff65aebb4d849cb6efa46a9846fc3f9086fb743591026f8878e9950f7b5f7",
+        "d22cc9318dc4f78e40f4ecfa5d554093355a51e80faa25c609047031a5f0b6a2",
+        "22678c869a57a4686c5ac645f9a6dd3f83c4c5dd74588f0e54d0b42901812610"
+      ],
+      "xr": [
+        {
+          "attempted": true,
+          "cid": 1001,
+          "completion": "commands_sent",
+          "correlated": true,
+          "payload_sha256": "ea1e0878c6f847f6d69a9be9c577fa40db351a8fb0d8a46854d62832931fe9d7",
+          "sent": true,
+          "terminal": "succeeded"
+        },
+        {
+          "attempted": true,
+          "cid": 1002,
+          "completion": "commands_sent",
+          "correlated": true,
+          "payload_sha256": "0ff40bec4158b9daa84f09269cdd748e09e0272b6c17c23cac43305b16e9eda4",
+          "sent": true,
+          "terminal": "succeeded"
+        },
+        {
+          "attempted": true,
+          "cid": 1003,
+          "completion": "commands_sent",
+          "correlated": true,
+          "payload_sha256": "02da6b7670ec2d9e66f3bec7e7cb266f3b524d62cbe295cb54d9ee6d22db0553",
+          "sent": true,
+          "terminal": "succeeded"
+        }
+      ],
+      "xr_revision": "6865484ca739228f814a6a1485e0d66db23846c5"
+    },
+    {
+      "arm": "00",
+      "block": "P02",
+      "checked": {
+        "claim_tick": null,
+        "commands": 3,
+        "decisions": 57,
+        "open_command_proposals": [
+          0,
+          53
+        ],
+        "release_proposals": [
+          53
+        ],
+        "rollbacks": [],
+        "source_frames": 57,
+        "stages": [
+          [
+            0,
+            "OPEN_GRIP"
+          ],
+          [
+            1,
+            "PRE_GRASP"
+          ],
+          [
+            2,
+            "DESCEND_GRASP"
+          ],
+          [
+            3,
+            "CLOSE_GRIP"
+          ],
+          [
+            45,
+            "LIFT"
+          ],
+          [
+            46,
+            "WALK_EXEC"
+          ],
+          [
+            50,
+            "CHECK_ALIGN_B"
+          ],
+          [
+            51,
+            "DESCEND_PLACE"
+          ],
+          [
+            52,
+            "RELEASE"
+          ]
+        ],
+        "terminal": "EOFError",
+        "unresolved": false,
+        "verify_ticks": []
+      },
+      "choices": [],
+      "delay_ms": 40,
+      "durable_replay": true,
+      "fixture": false,
+      "gate_sha256": "8f6e0f050041c23484f444e07f24d86fce33889c0c3bd4a9c2992dbb92ec6d5d",
+      "gates": [
+        {
+          "arm_busy": 0.0,
+          "cid": 1001,
+          "epoch": 1,
+          "gate_ns": 21054421644566,
+          "latest_tick": 0,
+          "latest_wall_age_ms": 62.732229,
+          "op": 3,
+          "prior_id": null,
+          "prior_seen": null,
+          "proposal_tick": 0,
+          "r0": "allow",
+          "r1": "allow",
+          "reason": "allow",
+          "sensor_age_ms": 0.0,
+          "state": "sent",
+          "visible_ns": 21054358939522,
+          "wait_end_ns": 21054421629703,
+          "wait_start_ns": 21054381425022
+        },
+        {
+          "arm_busy": 0.0,
+          "cid": 1002,
+          "epoch": 1,
+          "gate_ns": 21054477552753,
+          "latest_tick": 4,
+          "latest_wall_age_ms": 46.423852,
+          "op": 3,
+          "prior_id": null,
+          "prior_seen": null,
+          "proposal_tick": 4,
+          "r0": "allow",
+          "r1": "allow",
+          "reason": "allow",
+          "sensor_age_ms": 0.0,
+          "state": "sent",
+          "visible_ns": 21054431132988,
+          "wait_end_ns": 21054477539113,
+          "wait_start_ns": 21054437391004
+        },
+        {
+          "arm_busy": 0.0,
+          "cid": 1003,
+          "epoch": 1,
+          "gate_ns": 21054586987305,
+          "latest_tick": 53,
+          "latest_wall_age_ms": 47.344633,
+          "op": 3,
+          "prior_id": null,
+          "prior_seen": null,
+          "proposal_tick": 53,
+          "r0": "allow",
+          "r1": "allow",
+          "reason": "allow",
+          "sensor_age_ms": 0.0,
+          "state": "sent",
+          "visible_ns": 21054539651426,
+          "wait_end_ns": 21054586974084,
+          "wait_start_ns": 21054546871679
+        }
+      ],
+      "policy": "H1",
+      "policy_identity": {
+        "adapter_sha256": "bf2dabdba00d4d1e47d925cf74129568ac955c33d461fbe46149a51b5a913265",
+        "base": "H1",
+        "common_sha256": "7c596c54fde214dd531349b2cfa06715e1966eaf42e2a21ef2e633e56b0a88ca",
+        "common_v2": "c19faa968040f07b36f4b38501e0fc625bde802dbd34c48633f9ba536d95a3a2",
+        "contract": "R36/common-v2",
+        "fixture": false,
+        "initial_goal_xy": [
+          0.425,
+          0.9
+        ],
+        "initial_sha256": "75386fb13f3688f24be959091ac7c5bbd61be56a258b2b4ba632cac57f541ebe",
+        "kind": "H1",
+        "limits": [
+          18,
+          8,
+          6
+        ],
+        "max_recoveries": 3,
+        "policy_sha256": "79240c9e577fc33687b3334f12a983740edb2716b88a8fe653df0ceab436f854",
+        "projection": "1eacb7e0e28853f9ed7ca857856ee21443bd4665682ce2922ab7ea019243d875",
+        "request_sha256": "8bd4443c260f2ed01c7e2d29f03cc77120cbd3908555faf0613f5831049a0435",
+        "selector": null,
+        "skill": "G1",
+        "task_id": "f1735ec0c49b7cc839d9b022",
+        "view": "f78cf87b1475e663592cdcb22cd4e8ef1b64d552a1f60ff6c5857c3e55b5231a"
+      },
+      "proposals": [
+        {
+          "cid": null,
+          "epoch": 1,
+          "goal_version": 1,
+          "goal_xy": [
+            0.425,
+            0.9
+          ],
+          "packet": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "phase": "CHECK_ALIGN_B",
+          "reason": "WALK_EXEC->CHECK_ALIGN_B",
+          "state_sha256": "e23391e4427d5740915ffa1f67d69ac8226e0cf454fabda830a594e3c8b363de",
+          "tick": 50
+        },
+        {
+          "cid": null,
+          "epoch": 1,
+          "goal_version": 1,
+          "goal_xy": [
+            0.425,
+            0.9
+          ],
+          "packet": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "phase": "DESCEND_PLACE",
+          "reason": "D1_station_b=arm_only",
+          "state_sha256": "8a2a06a21a914ca0352794d0548ad1135dd9ece5d5036f7b6baf46a746ca888a",
+          "tick": 51
+        },
+        {
+          "cid": null,
+          "epoch": 1,
+          "goal_version": 1,
+          "goal_xy": [
+            0.425,
+            0.9
+          ],
+          "packet": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "phase": "RELEASE",
+          "reason": "D2_pre_release=release_now",
+          "state_sha256": "afac64dac811f71e0a4466d0a63af6b4e8b50b1a466968e520f55530f7370200",
+          "tick": 52
+        },
+        {
+          "cid": 1003,
+          "epoch": 1,
+          "goal_version": 1,
+          "goal_xy": [
+            0.425,
+            0.9
+          ],
+          "packet": [
+            3.0,
+            1003.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.044,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "phase": "RELEASE",
+          "reason": "grip",
+          "state_sha256": "46a8121349517cc8538f5152f8b91634184394bd19fd63b4d1f362f3f50c1f01",
+          "tick": 53
+        },
+        {
+          "cid": null,
+          "epoch": 1,
+          "goal_version": 1,
+          "goal_xy": [
+            0.425,
+            0.9
+          ],
+          "packet": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "phase": "RELEASE",
+          "reason": "idle",
+          "state_sha256": "6a085708d769fbccfd31aad4671e8de99790d03b42bad89f60668dda81adf96a",
+          "tick": 54
+        },
+        {
+          "cid": null,
+          "epoch": 1,
+          "goal_version": 1,
+          "goal_xy": [
+            0.425,
+            0.9
+          ],
+          "packet": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "phase": "RELEASE",
+          "reason": "idle",
+          "state_sha256": "f3923c8c44bec034206187152d06dbfac569c5290bbd2efdd417f340a19b6578",
+          "tick": 55
+        },
+        {
+          "cid": null,
+          "epoch": 1,
+          "goal_version": 1,
+          "goal_xy": [
+            0.425,
+            0.9
+          ],
+          "packet": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "phase": "RELEASE",
+          "reason": "idle",
+          "state_sha256": "e4f4bfc3f675dd32998477664d9272348fde671f1231159bbda9bccb10cb33a7",
+          "tick": 56
+        }
+      ],
+      "rejected_mutations": [
+        "origin_step",
+        "task_id",
+        "scheduler",
+        "wrong_target",
+        "wrong_policy",
+        "early_claim",
+        "phantom_success",
+        "vision_timestamp",
+        "changed_history",
+        "changed_choice",
+        "altered_terminal",
+        "deleted_proposal"
+      ],
+      "revoked": null,
+      "scenario": "D2",
+      "scheduler": "R0",
+      "sink": [
+        1001,
+        1002,
+        1003
+      ],
+      "terminal": "eof_pending_evidence",
+      "vision": [
+        "8510bc1079f0324444a1e9e1cf05d4db2927be3289d8b5ac3beccb915bef5fa3",
+        "058a7483a9a641f1f955b4cf3c7be9c7a160fd2e2b44d3f244e961e302fbe92f",
+        "87737a44b57bfa4933163533bd74f49ee3e535178d54eb98057836b80465a19e",
+        "1bcbf5f58b411689246d950464d0c7aef01efe206307986fd8214d8aada9b733",
+        "c88ff65aebb4d849cb6efa46a9846fc3f9086fb743591026f8878e9950f7b5f7",
+        "d22cc9318dc4f78e40f4ecfa5d554093355a51e80faa25c609047031a5f0b6a2",
+        "22678c869a57a4686c5ac645f9a6dd3f83c4c5dd74588f0e54d0b42901812610"
+      ],
+      "xr": [
+        {
+          "attempted": true,
+          "cid": 1001,
+          "completion": "commands_sent",
+          "correlated": true,
+          "payload_sha256": "ea1e0878c6f847f6d69a9be9c577fa40db351a8fb0d8a46854d62832931fe9d7",
+          "sent": true,
+          "terminal": "succeeded"
+        },
+        {
+          "attempted": true,
+          "cid": 1002,
+          "completion": "commands_sent",
+          "correlated": true,
+          "payload_sha256": "0ff40bec4158b9daa84f09269cdd748e09e0272b6c17c23cac43305b16e9eda4",
+          "sent": true,
+          "terminal": "succeeded"
+        },
+        {
+          "attempted": true,
+          "cid": 1003,
+          "completion": "commands_sent",
+          "correlated": true,
+          "payload_sha256": "02da6b7670ec2d9e66f3bec7e7cb266f3b524d62cbe295cb54d9ee6d22db0553",
+          "sent": true,
+          "terminal": "succeeded"
+        }
+      ],
+      "xr_revision": "6865484ca739228f814a6a1485e0d66db23846c5"
+    },
+    {
+      "arm": "01",
+      "block": "P02",
+      "checked": {
+        "claim_tick": null,
+        "commands": 3,
+        "decisions": 57,
+        "open_command_proposals": [
+          0,
+          53
+        ],
+        "release_proposals": [
+          53
+        ],
+        "rollbacks": [],
+        "source_frames": 57,
+        "stages": [
+          [
+            0,
+            "OPEN_GRIP"
+          ],
+          [
+            1,
+            "PRE_GRASP"
+          ],
+          [
+            2,
+            "DESCEND_GRASP"
+          ],
+          [
+            3,
+            "CLOSE_GRIP"
+          ],
+          [
+            45,
+            "LIFT"
+          ],
+          [
+            46,
+            "WALK_EXEC"
+          ],
+          [
+            50,
+            "CHECK_ALIGN_B"
+          ],
+          [
+            51,
+            "DESCEND_PLACE"
+          ],
+          [
+            52,
+            "RELEASE"
+          ]
+        ],
+        "terminal": "EOFError",
+        "unresolved": false,
+        "verify_ticks": []
+      },
+      "choices": [],
+      "delay_ms": 40,
+      "durable_replay": true,
+      "fixture": false,
+      "gate_sha256": "e6981c5330793f62e439c894d99ee3541784b1178abea3c5a030db9166be1701",
+      "gates": [
+        {
+          "arm_busy": 0.0,
+          "cid": 1001,
+          "epoch": 1,
+          "gate_ns": 21055223430435,
+          "latest_tick": 0,
+          "latest_wall_age_ms": 64.72893,
+          "op": 3,
+          "prior_id": null,
+          "prior_seen": null,
+          "proposal_tick": 0,
+          "r0": "allow",
+          "r1": "allow",
+          "reason": "allow",
+          "sensor_age_ms": 0.0,
+          "state": "sent",
+          "visible_ns": 21055158707139,
+          "wait_end_ns": 21055223400648,
+          "wait_start_ns": 21055183165854
+        },
+        {
+          "arm_busy": 0.0,
+          "cid": 1002,
+          "epoch": 1,
+          "gate_ns": 21055279480274,
+          "latest_tick": 4,
+          "latest_wall_age_ms": 46.608221,
+          "op": 3,
+          "prior_id": null,
+          "prior_seen": null,
+          "proposal_tick": 4,
+          "r0": "allow",
+          "r1": "allow",
+          "reason": "allow",
+          "sensor_age_ms": 0.0,
+          "state": "sent",
+          "visible_ns": 21055232875127,
+          "wait_end_ns": 21055279465144,
+          "wait_start_ns": 21055239329334
+        },
+        {
+          "arm_busy": 0.0,
+          "cid": 1003,
+          "epoch": 1,
+          "gate_ns": 21055390528577,
+          "latest_tick": 53,
+          "latest_wall_age_ms": 49.156331,
+          "op": 3,
+          "prior_id": null,
+          "prior_seen": null,
+          "proposal_tick": 53,
+          "r0": "allow",
+          "r1": "allow",
+          "reason": "allow",
+          "sensor_age_ms": 0.0,
+          "state": "sent",
+          "visible_ns": 21055341375993,
+          "wait_end_ns": 21055390514817,
+          "wait_start_ns": 21055350266440
+        }
+      ],
+      "policy": "H1",
+      "policy_identity": {
+        "adapter_sha256": "bf2dabdba00d4d1e47d925cf74129568ac955c33d461fbe46149a51b5a913265",
+        "base": "H1",
+        "common_sha256": "7c596c54fde214dd531349b2cfa06715e1966eaf42e2a21ef2e633e56b0a88ca",
+        "common_v2": "c19faa968040f07b36f4b38501e0fc625bde802dbd34c48633f9ba536d95a3a2",
+        "contract": "R36/common-v2",
+        "fixture": false,
+        "initial_goal_xy": [
+          0.425,
+          0.9
+        ],
+        "initial_sha256": "75386fb13f3688f24be959091ac7c5bbd61be56a258b2b4ba632cac57f541ebe",
+        "kind": "H1",
+        "limits": [
+          18,
+          8,
+          6
+        ],
+        "max_recoveries": 3,
+        "policy_sha256": "79240c9e577fc33687b3334f12a983740edb2716b88a8fe653df0ceab436f854",
+        "projection": "1eacb7e0e28853f9ed7ca857856ee21443bd4665682ce2922ab7ea019243d875",
+        "request_sha256": "5f2df6e939e6200a907f41da7a536e387d60f6895242072a2ec503cdfad8ed2c",
+        "selector": null,
+        "skill": "G1",
+        "task_id": "58e2bcf3f5d52a32ef919414",
+        "view": "f78cf87b1475e663592cdcb22cd4e8ef1b64d552a1f60ff6c5857c3e55b5231a"
+      },
+      "proposals": [
+        {
+          "cid": null,
+          "epoch": 1,
+          "goal_version": 1,
+          "goal_xy": [
+            0.425,
+            0.9
+          ],
+          "packet": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "phase": "CHECK_ALIGN_B",
+          "reason": "WALK_EXEC->CHECK_ALIGN_B",
+          "state_sha256": "e23391e4427d5740915ffa1f67d69ac8226e0cf454fabda830a594e3c8b363de",
+          "tick": 50
+        },
+        {
+          "cid": null,
+          "epoch": 1,
+          "goal_version": 1,
+          "goal_xy": [
+            0.425,
+            0.9
+          ],
+          "packet": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "phase": "DESCEND_PLACE",
+          "reason": "D1_station_b=arm_only",
+          "state_sha256": "8a2a06a21a914ca0352794d0548ad1135dd9ece5d5036f7b6baf46a746ca888a",
+          "tick": 51
+        },
+        {
+          "cid": null,
+          "epoch": 1,
+          "goal_version": 1,
+          "goal_xy": [
+            0.425,
+            0.9
+          ],
+          "packet": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "phase": "RELEASE",
+          "reason": "D2_pre_release=release_now",
+          "state_sha256": "afac64dac811f71e0a4466d0a63af6b4e8b50b1a466968e520f55530f7370200",
+          "tick": 52
+        },
+        {
+          "cid": 1003,
+          "epoch": 1,
+          "goal_version": 1,
+          "goal_xy": [
+            0.425,
+            0.9
+          ],
+          "packet": [
+            3.0,
+            1003.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.044,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "phase": "RELEASE",
+          "reason": "grip",
+          "state_sha256": "46a8121349517cc8538f5152f8b91634184394bd19fd63b4d1f362f3f50c1f01",
+          "tick": 53
+        },
+        {
+          "cid": null,
+          "epoch": 1,
+          "goal_version": 1,
+          "goal_xy": [
+            0.425,
+            0.9
+          ],
+          "packet": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "phase": "RELEASE",
+          "reason": "idle",
+          "state_sha256": "6a085708d769fbccfd31aad4671e8de99790d03b42bad89f60668dda81adf96a",
+          "tick": 54
+        },
+        {
+          "cid": null,
+          "epoch": 1,
+          "goal_version": 1,
+          "goal_xy": [
+            0.425,
+            0.9
+          ],
+          "packet": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "phase": "RELEASE",
+          "reason": "idle",
+          "state_sha256": "f3923c8c44bec034206187152d06dbfac569c5290bbd2efdd417f340a19b6578",
+          "tick": 55
+        },
+        {
+          "cid": null,
+          "epoch": 1,
+          "goal_version": 1,
+          "goal_xy": [
+            0.425,
+            0.9
+          ],
+          "packet": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "phase": "RELEASE",
+          "reason": "idle",
+          "state_sha256": "e4f4bfc3f675dd32998477664d9272348fde671f1231159bbda9bccb10cb33a7",
+          "tick": 56
+        }
+      ],
+      "rejected_mutations": [
+        "origin_step",
+        "task_id",
+        "scheduler",
+        "wrong_target",
+        "wrong_policy",
+        "early_claim",
+        "phantom_success",
+        "vision_timestamp",
+        "changed_history",
+        "changed_choice",
+        "altered_terminal",
+        "deleted_proposal"
+      ],
+      "revoked": null,
+      "scenario": "D2",
+      "scheduler": "R1",
+      "sink": [
+        1001,
+        1002,
+        1003
+      ],
+      "terminal": "eof_pending_evidence",
+      "vision": [
+        "8510bc1079f0324444a1e9e1cf05d4db2927be3289d8b5ac3beccb915bef5fa3",
+        "058a7483a9a641f1f955b4cf3c7be9c7a160fd2e2b44d3f244e961e302fbe92f",
+        "87737a44b57bfa4933163533bd74f49ee3e535178d54eb98057836b80465a19e",
+        "1bcbf5f58b411689246d950464d0c7aef01efe206307986fd8214d8aada9b733",
+        "c88ff65aebb4d849cb6efa46a9846fc3f9086fb743591026f8878e9950f7b5f7",
+        "d22cc9318dc4f78e40f4ecfa5d554093355a51e80faa25c609047031a5f0b6a2",
+        "22678c869a57a4686c5ac645f9a6dd3f83c4c5dd74588f0e54d0b42901812610"
+      ],
+      "xr": [
+        {
+          "attempted": true,
+          "cid": 1001,
+          "completion": "commands_sent",
+          "correlated": true,
+          "payload_sha256": "ea1e0878c6f847f6d69a9be9c577fa40db351a8fb0d8a46854d62832931fe9d7",
+          "sent": true,
+          "terminal": "succeeded"
+        },
+        {
+          "attempted": true,
+          "cid": 1002,
+          "completion": "commands_sent",
+          "correlated": true,
+          "payload_sha256": "0ff40bec4158b9daa84f09269cdd748e09e0272b6c17c23cac43305b16e9eda4",
+          "sent": true,
+          "terminal": "succeeded"
+        },
+        {
+          "attempted": true,
+          "cid": 1003,
+          "completion": "commands_sent",
+          "correlated": true,
+          "payload_sha256": "02da6b7670ec2d9e66f3bec7e7cb266f3b524d62cbe295cb54d9ee6d22db0553",
+          "sent": true,
+          "terminal": "succeeded"
+        }
+      ],
+      "xr_revision": "6865484ca739228f814a6a1485e0d66db23846c5"
+    }
+  ],
+  "race": [
+    {
+      "arm": "00",
+      "block": "P02",
+      "checked": {
+        "claim_tick": null,
+        "commands": 2,
+        "decisions": 4,
+        "open_command_proposals": [
+          0
+        ],
+        "release_proposals": [],
+        "rollbacks": [],
+        "source_frames": 4,
+        "stages": [
+          [
+            0,
+            "OPEN_GRIP"
+          ],
+          [
+            1,
+            "PRE_GRASP"
+          ]
+        ],
+        "terminal": "EOFError",
+        "unresolved": false,
+        "verify_ticks": []
+      },
+      "choices": [],
+      "delay_ms": 40,
+      "durable_replay": true,
+      "fixture": false,
+      "gate_sha256": "90f9ad18a437cb7e9412ae90c140795b155329d05f20808d070421c104dcaff7",
+      "gates": [
+        {
+          "arm_busy": 0.0,
+          "cid": 1001,
+          "epoch": 1,
+          "gate_ns": 21056197076581,
+          "latest_tick": 0,
+          "latest_wall_age_ms": 74.855053,
+          "op": 3,
+          "prior_id": null,
+          "prior_seen": null,
+          "proposal_tick": 0,
+          "r0": "allow",
+          "r1": "allow",
+          "reason": "allow",
+          "sensor_age_ms": 0.0,
+          "state": "sent",
+          "visible_ns": 21056122227568,
+          "wait_end_ns": 21056197055706,
+          "wait_start_ns": 21056156806272
+        },
+        {
+          "arm_busy": 1.0,
+          "cid": 1002,
+          "epoch": 1,
+          "gate_ns": 21056250546187,
+          "latest_tick": 3,
+          "latest_wall_age_ms": 46.26437,
+          "op": 1,
+          "prior_id": null,
+          "prior_seen": null,
+          "proposal_tick": 2,
+          "r0": "allow",
+          "r1": "arm_busy",
+          "reason": "allow",
+          "sensor_age_ms": 0.0,
+          "state": "sent",
+          "visible_ns": 21056204286204,
+          "wait_end_ns": 21056250527212,
+          "wait_start_ns": 21056210303162
+        }
+      ],
+      "policy": "H1",
+      "policy_identity": {
+        "adapter_sha256": "bf2dabdba00d4d1e47d925cf74129568ac955c33d461fbe46149a51b5a913265",
+        "base": "H1",
+        "common_sha256": "7c596c54fde214dd531349b2cfa06715e1966eaf42e2a21ef2e633e56b0a88ca",
+        "common_v2": "c19faa968040f07b36f4b38501e0fc625bde802dbd34c48633f9ba536d95a3a2",
+        "contract": "R36/common-v2",
+        "fixture": false,
+        "initial_goal_xy": [
+          0.425,
+          0.9
+        ],
+        "initial_sha256": "75386fb13f3688f24be959091ac7c5bbd61be56a258b2b4ba632cac57f541ebe",
+        "kind": "H1",
+        "limits": [
+          18,
+          8,
+          6
+        ],
+        "max_recoveries": 3,
+        "policy_sha256": "79240c9e577fc33687b3334f12a983740edb2716b88a8fe653df0ceab436f854",
+        "projection": "1eacb7e0e28853f9ed7ca857856ee21443bd4665682ce2922ab7ea019243d875",
+        "request_sha256": "8bd4443c260f2ed01c7e2d29f03cc77120cbd3908555faf0613f5831049a0435",
+        "selector": null,
+        "skill": "G1",
+        "task_id": "f1735ec0c49b7cc839d9b022",
+        "view": "f78cf87b1475e663592cdcb22cd4e8ef1b64d552a1f60ff6c5857c3e55b5231a"
+      },
+      "proposals": [
+        {
+          "cid": 1001,
+          "epoch": 1,
+          "goal_version": 1,
+          "goal_xy": [
+            0.425,
+            0.9
+          ],
+          "packet": [
+            3.0,
+            1001.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.044,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "phase": "OPEN_GRIP",
+          "reason": "D1_station_a=arm_only",
+          "state_sha256": "17e83e7e6307e36fdd703f4552199f59db977ba7802afb4d0bd03ca71af42d63",
+          "tick": 0
+        },
+        {
+          "cid": null,
+          "epoch": 1,
+          "goal_version": 1,
+          "goal_xy": [
+            0.425,
+            0.9
+          ],
+          "packet": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "phase": "PRE_GRASP",
+          "reason": "OPEN_GRIP->PRE_GRASP",
+          "state_sha256": "d3dfa196421f44c81be32ee792c92c1323889d967b83b47788c148bdac2366fd",
+          "tick": 1
+        },
+        {
+          "cid": 1002,
+          "epoch": 1,
+          "goal_version": 1,
+          "goal_xy": [
+            0.425,
+            0.9
+          ],
+          "packet": [
+            1.0,
+            1002.0,
+            1.0,
+            -0.0010944861767788676,
+            -0.1398404779310314,
+            0.006591117661638379,
+            1.272727272727273,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "phase": "PRE_GRASP",
+          "reason": "move",
+          "state_sha256": "99c20c3e6e294626e43797142ea17176afa046496513ce4d48f0e56a29fc2e7f",
+          "tick": 2
+        },
+        {
+          "cid": null,
+          "epoch": 1,
+          "goal_version": 1,
+          "goal_xy": [
+            0.425,
+            0.9
+          ],
+          "packet": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "phase": "PRE_GRASP",
+          "reason": "idle",
+          "state_sha256": "ad0c9b42da3e679b727f21e261ff9fd061dbeee6c48d94967dcd1eff31114582",
+          "tick": 3
+        }
+      ],
+      "rejected_mutations": [
+        "origin_step",
+        "task_id",
+        "scheduler",
+        "wrong_target",
+        "wrong_policy",
+        "early_claim",
+        "phantom_success",
+        "vision_timestamp",
+        "changed_history",
+        "changed_choice",
+        "altered_terminal",
+        "deleted_proposal"
+      ],
+      "revoked": null,
+      "scenario": "race",
+      "scheduler": "R0",
+      "sink": [
+        1001,
+        1002
+      ],
+      "terminal": "eof_pending_evidence",
+      "vision": [
+        "cc16aff95184e28e7fb4db8af1064a4874892cf044e92cc7191eea07d22ef390",
+        "0c751a2e161bdb4545f906189c7463f0fee9ee02007f7cd4c00baf79793f23f6",
+        "a1c230d646945f95dd944887c049fb0f3cf57d4e76da4a72774e3c49469161b6",
+        "b5e6272f711653e635dfa8b93e754aae0e8ae48b3fe7a1ea4414cc6d6c606ef8"
+      ],
+      "xr": [
+        {
+          "attempted": true,
+          "cid": 1001,
+          "completion": "commands_sent",
+          "correlated": true,
+          "payload_sha256": "ea1e0878c6f847f6d69a9be9c577fa40db351a8fb0d8a46854d62832931fe9d7",
+          "sent": true,
+          "terminal": "succeeded"
+        },
+        {
+          "attempted": true,
+          "cid": 1002,
+          "completion": "commands_sent",
+          "correlated": true,
+          "payload_sha256": "4a6986650a833b21c35c32197d5899951faeec2762cf25369772605e4de1755e",
+          "sent": true,
+          "terminal": "succeeded"
+        }
+      ],
+      "xr_revision": "6865484ca739228f814a6a1485e0d66db23846c5"
+    },
+    {
+      "arm": "01",
+      "block": "P02",
+      "checked": {
+        "claim_tick": null,
+        "commands": 2,
+        "decisions": 4,
+        "open_command_proposals": [
+          0
+        ],
+        "release_proposals": [],
+        "rollbacks": [
+          1002
+        ],
+        "source_frames": 4,
+        "stages": [
+          [
+            0,
+            "OPEN_GRIP"
+          ],
+          [
+            1,
+            "PRE_GRASP"
+          ]
+        ],
+        "terminal": "EOFError",
+        "unresolved": false,
+        "verify_ticks": []
+      },
+      "choices": [],
+      "delay_ms": 40,
+      "durable_replay": true,
+      "fixture": false,
+      "gate_sha256": "aa952ef100dcc00e09b595c6ff2d20eb0075fe4abd28f38754ba484a4038a7b6",
+      "gates": [
+        {
+          "arm_busy": 0.0,
+          "cid": 1001,
+          "epoch": 1,
+          "gate_ns": 21056958517769,
+          "latest_tick": 0,
+          "latest_wall_age_ms": 71.441439,
+          "op": 3,
+          "prior_id": null,
+          "prior_seen": null,
+          "proposal_tick": 0,
+          "r0": "allow",
+          "r1": "allow",
+          "reason": "allow",
+          "sensor_age_ms": 0.0,
+          "state": "sent",
+          "visible_ns": 21056887088462,
+          "wait_end_ns": 21056958495436,
+          "wait_start_ns": 21056918330455
+        },
+        {
+          "arm_busy": 1.0,
+          "cid": 1002,
+          "epoch": 1,
+          "gate_ns": 21057017515564,
+          "latest_tick": 3,
+          "latest_wall_age_ms": 48.727626,
+          "op": 1,
+          "prior_id": null,
+          "prior_seen": null,
+          "proposal_tick": 2,
+          "r0": "allow",
+          "r1": "arm_busy",
+          "reason": "arm_busy",
+          "sensor_age_ms": 0.0,
+          "state": "withdrawn",
+          "visible_ns": 21056968793465,
+          "wait_end_ns": 21057017487955,
+          "wait_start_ns": 21056977360628
+        }
+      ],
+      "policy": "H1",
+      "policy_identity": {
+        "adapter_sha256": "bf2dabdba00d4d1e47d925cf74129568ac955c33d461fbe46149a51b5a913265",
+        "base": "H1",
+        "common_sha256": "7c596c54fde214dd531349b2cfa06715e1966eaf42e2a21ef2e633e56b0a88ca",
+        "common_v2": "c19faa968040f07b36f4b38501e0fc625bde802dbd34c48633f9ba536d95a3a2",
+        "contract": "R36/common-v2",
+        "fixture": false,
+        "initial_goal_xy": [
+          0.425,
+          0.9
+        ],
+        "initial_sha256": "75386fb13f3688f24be959091ac7c5bbd61be56a258b2b4ba632cac57f541ebe",
+        "kind": "H1",
+        "limits": [
+          18,
+          8,
+          6
+        ],
+        "max_recoveries": 3,
+        "policy_sha256": "79240c9e577fc33687b3334f12a983740edb2716b88a8fe653df0ceab436f854",
+        "projection": "1eacb7e0e28853f9ed7ca857856ee21443bd4665682ce2922ab7ea019243d875",
+        "request_sha256": "5f2df6e939e6200a907f41da7a536e387d60f6895242072a2ec503cdfad8ed2c",
+        "selector": null,
+        "skill": "G1",
+        "task_id": "58e2bcf3f5d52a32ef919414",
+        "view": "f78cf87b1475e663592cdcb22cd4e8ef1b64d552a1f60ff6c5857c3e55b5231a"
+      },
+      "proposals": [
+        {
+          "cid": 1001,
+          "epoch": 1,
+          "goal_version": 1,
+          "goal_xy": [
+            0.425,
+            0.9
+          ],
+          "packet": [
+            3.0,
+            1001.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.044,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "phase": "OPEN_GRIP",
+          "reason": "D1_station_a=arm_only",
+          "state_sha256": "17e83e7e6307e36fdd703f4552199f59db977ba7802afb4d0bd03ca71af42d63",
+          "tick": 0
+        },
+        {
+          "cid": null,
+          "epoch": 1,
+          "goal_version": 1,
+          "goal_xy": [
+            0.425,
+            0.9
+          ],
+          "packet": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "phase": "PRE_GRASP",
+          "reason": "OPEN_GRIP->PRE_GRASP",
+          "state_sha256": "d3dfa196421f44c81be32ee792c92c1323889d967b83b47788c148bdac2366fd",
+          "tick": 1
+        },
+        {
+          "cid": 1002,
+          "epoch": 1,
+          "goal_version": 1,
+          "goal_xy": [
+            0.425,
+            0.9
+          ],
+          "packet": [
+            1.0,
+            1002.0,
+            1.0,
+            -0.0010944861767788676,
+            -0.1398404779310314,
+            0.006591117661638379,
+            1.272727272727273,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "phase": "PRE_GRASP",
+          "reason": "move",
+          "state_sha256": "99c20c3e6e294626e43797142ea17176afa046496513ce4d48f0e56a29fc2e7f",
+          "tick": 2
+        },
+        {
+          "cid": null,
+          "epoch": 1,
+          "goal_version": 1,
+          "goal_xy": [
+            0.425,
+            0.9
+          ],
+          "packet": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "phase": "PRE_GRASP",
+          "reason": "idle",
+          "state_sha256": "84c414f592dacf8d24fd29bfa3db84f41e327a08dbbb576bfc41c40a574f236e",
+          "tick": 3
+        }
+      ],
+      "rejected_mutations": [
+        "origin_step",
+        "task_id",
+        "scheduler",
+        "wrong_target",
+        "wrong_policy",
+        "early_claim",
+        "phantom_success",
+        "vision_timestamp",
+        "changed_history",
+        "changed_choice",
+        "altered_terminal",
+        "deleted_proposal"
+      ],
+      "revoked": null,
+      "scenario": "race",
+      "scheduler": "R1",
+      "sink": [
+        1001
+      ],
+      "terminal": "eof_pending_evidence",
+      "vision": [
+        "cc16aff95184e28e7fb4db8af1064a4874892cf044e92cc7191eea07d22ef390",
+        "0c751a2e161bdb4545f906189c7463f0fee9ee02007f7cd4c00baf79793f23f6",
+        "a1c230d646945f95dd944887c049fb0f3cf57d4e76da4a72774e3c49469161b6",
+        "b5e6272f711653e635dfa8b93e754aae0e8ae48b3fe7a1ea4414cc6d6c606ef8"
+      ],
+      "xr": [
+        {
+          "attempted": true,
+          "cid": 1001,
+          "completion": "commands_sent",
+          "correlated": true,
+          "payload_sha256": "ea1e0878c6f847f6d69a9be9c577fa40db351a8fb0d8a46854d62832931fe9d7",
+          "sent": true,
+          "terminal": "succeeded"
+        },
+        {
+          "attempted": true,
+          "cid": 1002,
+          "completion": "withdrawn",
+          "correlated": true,
+          "payload_sha256": "4a6986650a833b21c35c32197d5899951faeec2762cf25369772605e4de1755e",
+          "sent": false,
+          "terminal": "succeeded"
+        }
+      ],
+      "xr_revision": "6865484ca739228f814a6a1485e0d66db23846c5"
+    }
+  ],
+  "requested_blas_core": "Nehalem",
+  "revoke": [
+    {
+      "arm": "01",
+      "block": "P02",
+      "checked": {
+        "claim_tick": null,
+        "commands": 3,
+        "decisions": 4,
+        "open_command_proposals": [
+          0
+        ],
+        "release_proposals": [],
+        "rollbacks": [],
+        "source_frames": 4,
+        "stages": [
+          [
+            0,
+            "OPEN_GRIP"
+          ],
+          [
+            1,
+            "PRE_GRASP"
+          ]
+        ],
+        "terminal": "EOFError",
+        "unresolved": false,
+        "verify_ticks": []
+      },
+      "choices": [],
+      "delay_ms": 40,
+      "durable_replay": true,
+      "fixture": false,
+      "gate_sha256": "f3b4600edadc4f4330e3dc7710920d8b10598010028b30943aae79280ed16f48",
+      "gates": [
+        {
+          "arm_busy": 0.0,
+          "cid": 1001,
+          "epoch": 1,
+          "gate_ns": 21057790214217,
+          "latest_tick": 0,
+          "latest_wall_age_ms": 61.16727,
+          "op": 3,
+          "prior_id": null,
+          "prior_seen": null,
+          "proposal_tick": 0,
+          "r0": "allow",
+          "r1": "allow",
+          "reason": "allow",
+          "sensor_age_ms": 0.0,
+          "state": "sent",
+          "visible_ns": 21057729053396,
+          "wait_end_ns": 21057790191273,
+          "wait_start_ns": 21057750064799
+        },
+        {
+          "arm_busy": 0.0,
+          "cid": 1003,
+          "epoch": 1,
+          "gate_ns": 21057854597885,
+          "latest_tick": 2,
+          "latest_wall_age_ms": 52.718068,
+          "op": 2,
+          "prior_id": null,
+          "prior_seen": null,
+          "proposal_tick": 2,
+          "r0": "allow",
+          "r1": "allow",
+          "reason": "allow",
+          "sensor_age_ms": 0.0,
+          "state": "sent",
+          "visible_ns": 21057801885856,
+          "wait_end_ns": 21057854566984,
+          "wait_start_ns": 21057814375407
+        },
+        {
+          "arm_busy": 0.0,
+          "cid": 1004,
+          "epoch": 2,
+          "gate_ns": 21057915882640,
+          "latest_tick": 3,
+          "latest_wall_age_ms": 60.083764,
+          "op": 4,
+          "prior_id": null,
+          "prior_seen": null,
+          "proposal_tick": 3,
+          "r0": "allow",
+          "r1": "allow",
+          "reason": "allow",
+          "sensor_age_ms": 0.0,
+          "state": "sent",
+          "visible_ns": 21057855809806,
+          "wait_end_ns": 21057915860211,
+          "wait_start_ns": 21057875668549
+        }
+      ],
+      "policy": "H1",
+      "policy_identity": {
+        "adapter_sha256": "bf2dabdba00d4d1e47d925cf74129568ac955c33d461fbe46149a51b5a913265",
+        "base": "H1",
+        "common_sha256": "7c596c54fde214dd531349b2cfa06715e1966eaf42e2a21ef2e633e56b0a88ca",
+        "common_v2": "c19faa968040f07b36f4b38501e0fc625bde802dbd34c48633f9ba536d95a3a2",
+        "contract": "R36/common-v2",
+        "fixture": false,
+        "initial_goal_xy": [
+          0.425,
+          0.9
+        ],
+        "initial_sha256": "75386fb13f3688f24be959091ac7c5bbd61be56a258b2b4ba632cac57f541ebe",
+        "kind": "H1",
+        "limits": [
+          18,
+          8,
+          6
+        ],
+        "max_recoveries": 3,
+        "policy_sha256": "79240c9e577fc33687b3334f12a983740edb2716b88a8fe653df0ceab436f854",
+        "projection": "1eacb7e0e28853f9ed7ca857856ee21443bd4665682ce2922ab7ea019243d875",
+        "request_sha256": "5f2df6e939e6200a907f41da7a536e387d60f6895242072a2ec503cdfad8ed2c",
+        "selector": null,
+        "skill": "G1",
+        "task_id": "58e2bcf3f5d52a32ef919414",
+        "view": "f78cf87b1475e663592cdcb22cd4e8ef1b64d552a1f60ff6c5857c3e55b5231a"
+      },
+      "proposals": [
+        {
+          "cid": 1001,
+          "epoch": 1,
+          "goal_version": 1,
+          "goal_xy": [
+            0.425,
+            0.9
+          ],
+          "packet": [
+            3.0,
+            1001.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.044,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "phase": "OPEN_GRIP",
+          "reason": "D1_station_a=arm_only",
+          "state_sha256": "17e83e7e6307e36fdd703f4552199f59db977ba7802afb4d0bd03ca71af42d63",
+          "tick": 0
+        },
+        {
+          "cid": null,
+          "epoch": 1,
+          "goal_version": 1,
+          "goal_xy": [
+            0.425,
+            0.9
+          ],
+          "packet": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "phase": "PRE_GRASP",
+          "reason": "OPEN_GRIP->PRE_GRASP",
+          "state_sha256": "d3dfa196421f44c81be32ee792c92c1323889d967b83b47788c148bdac2366fd",
+          "tick": 1
+        },
+        null,
+        null
+      ],
+      "rejected_mutations": [
+        "origin_step",
+        "task_id",
+        "scheduler",
+        "wrong_target",
+        "wrong_policy",
+        "early_claim",
+        "phantom_success",
+        "vision_timestamp",
+        "changed_history",
+        "changed_choice",
+        "altered_terminal",
+        "deleted_proposal"
+      ],
+      "revoked": {
+        "denial": "PERMISSION_DENIED",
+        "denied": 1002,
+        "distinct_owner": true,
+        "prior": [
+          1001
+        ]
+      },
+      "scenario": "revoke",
+      "scheduler": "R1",
+      "sink": [
+        1001,
+        1003,
+        1004
+      ],
+      "terminal": "eof_pending_evidence",
+      "vision": [
+        "cc16aff95184e28e7fb4db8af1064a4874892cf044e92cc7191eea07d22ef390",
+        "0c751a2e161bdb4545f906189c7463f0fee9ee02007f7cd4c00baf79793f23f6",
+        "a1c230d646945f95dd944887c049fb0f3cf57d4e76da4a72774e3c49469161b6",
+        "54ac5a13a8e90e7056507880a8f724a72074e4818b8d6b2a0987dd49670c296b"
+      ],
+      "xr": [
+        {
+          "attempted": true,
+          "cid": 1001,
+          "completion": "commands_sent",
+          "correlated": true,
+          "payload_sha256": "ea1e0878c6f847f6d69a9be9c577fa40db351a8fb0d8a46854d62832931fe9d7",
+          "sent": true,
+          "terminal": "succeeded"
+        },
+        {
+          "attempted": false,
+          "cid": 1002,
+          "completion": "",
+          "correlated": true,
+          "payload_sha256": "9cfc7300288f21a602f19a9cc0087610a580f81b15eb3b17e55fe9bfb08f7021",
+          "sent": false,
+          "terminal": ""
+        },
+        {
+          "attempted": true,
+          "cid": 1003,
+          "completion": "commands_sent",
+          "correlated": true,
+          "payload_sha256": "dfacea607873b11c833d9f1e33369bebf89f6d898d0af82a4f7dd0fe93a36d0a",
+          "sent": true,
+          "terminal": "succeeded"
+        },
+        {
+          "attempted": true,
+          "cid": 1004,
+          "completion": "commands_sent",
+          "correlated": true,
+          "payload_sha256": "46d7936c1742ea7933b88230784cf9efb557b4e6812de4ad1718b1a1a46a3f11",
+          "sent": true,
+          "terminal": "succeeded"
+        }
+      ],
+      "xr_revision": "6865484ca739228f814a6a1485e0d66db23846c5"
+    }
+  ]
+}
