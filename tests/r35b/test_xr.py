@@ -184,3 +184,17 @@ def test_denied_rpc_does_not_send(monkeypatch):
         host.submit(_command())
     assert host.denied
     assert not host.evidence["requests"][0]["attempted"]
+
+
+@pytest.mark.parametrize(
+    "prefix", [["running", "running"], ["running", "succeeded"], ["failed", "running"]]
+)
+def test_progress_is_not_a_second_terminal(monkeypatch, prefix):
+    host, _, failure = _isolated_host(
+        monkeypatch, lambda _: True, receipt={"states": prefix + ["succeeded"]}
+    )
+    if set(prefix) == {"running"}:
+        assert host.submit(_command())
+    else:
+        with pytest.raises(failure):
+            host.submit(_command())

@@ -92,7 +92,9 @@ def _confirm(trace: dict) -> None:
         raise TimeoutError("XR RPC deadline exceeded")
     if (
         error
-        or trace["states"] != ["running", "succeeded"]
+        or len(trace["states"]) < 2
+        or any(s != "running" for s in trace["states"][:-1])
+        or trace["states"][-1] != "succeeded"
         or trace["terminal"] != "succeeded"
         or not trace["sent"]
     ):

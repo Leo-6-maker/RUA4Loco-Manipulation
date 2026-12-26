@@ -36,6 +36,7 @@ for tree in "$PWD" "$RUA_R33_ROOT" "$RUA_R34_ROOT" "$RUA_SIM_ROOT" "$HOME/.cache
 done
 unset DISPLAY WAYLAND_DISPLAY ROS_DOMAIN_ID ROS_MASTER_URI ROS_IP ASYNC_REALTIME PYTHONPATH TOKEN CHANNEL
 export TMPDIR=/tmp XDG_CACHE_HOME=/tmp/cache PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+export ROS_PACKAGE_PATH="$RUA_SIM_ROOT/install/share" AMENT_PREFIX_PATH="$RUA_SIM_ROOT/install"
 export RUA_OCS2_TASK_INFO="$HOME/.cache/rua-e003-r2/share/go2_x5_ocs2/config/task_floating.info"
 case "$1" in
     xr_probe) exec .venv/bin/python -m research.r35b.xr_probe ;;
