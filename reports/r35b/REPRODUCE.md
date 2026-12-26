@@ -8,11 +8,19 @@
 from rua.harness.mobile import MobileRequest
 from rua.harness.runtime import Runtime
 
+
 def scripted_agent(session, policy_provider):
     task = Runtime.mobile(
-        MobileRequest(task_id="delivery-01", station="B", object_id="target_cube",
-                      goal_xy=(0.425, 0.900), deadline_s=42, max_retries=3),
-        session, policy_provider,
+        MobileRequest(
+            task_id="delivery-01",
+            station="B",
+            object_id="target_cube",
+            goal_xy=(0.425, 0.900),
+            deadline_s=42,
+            max_retries=3,
+        ),
+        session,
+        policy_provider,
     )
     task.run()
     return task
