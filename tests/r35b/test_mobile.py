@@ -105,7 +105,7 @@ def test_no_motion_on_bad_input(tmp_path, problem):
         assert result.status == ("safety" if problem == "stop" else "unknown")
         assert not result.verified and not session.sent
         if problem == "eof":
-            assert task.reconcile(exit_code=0, score={}, receipts_ok=True).status == "unknown"
+            assert task.reconcile().status == "unknown"
         session.close()
         assert not peer.recv(96)
 
@@ -124,14 +124,10 @@ def test_simultaneous_cancel_single_write_then_settle(tmp_path):
         assert task.run() == result and not task.cancel() and not result.verified
         assert [struct.unpack("<12d", peer.recv(96))[0] for _ in range(3)] == [2, 0, 4]
         assert task.trace[-1]["steps"] == 55
-        assert (
-            task.reconcile(
-                exit_code=0,
-                score=dict(safe=True, control_ok=True, hold_step=10, hold_frames=40, cancel_step=1),
-                receipts_ok=True,
-            ).status
-            == "cancelled"
-        )
+        # Cancellation was sent, but this fake peer produced no physical evidence.
+        assert task.reconcile().status == "unknown"
+        with pytest.raises(TypeError):
+            task.reconcile(exit_code=0, score={"hold_step": 10}, receipts_ok=True)
         session.close()
 
 

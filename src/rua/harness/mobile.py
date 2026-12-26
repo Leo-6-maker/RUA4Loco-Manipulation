@@ -34,6 +34,7 @@ class MobileRequest:
         ):
             raise ValueError("outside validated two-station task contract")
         x, y = self.goal_xy
+        object.__setattr__(self, "goal_xy", (float(x), float(y)))
         if not (0.39 < x < 0.75 and 0.68 < y < 1.26):
             raise ValueError("goal outside station B")
 
@@ -89,6 +90,8 @@ class MobileTask:
         self.policy: Policy = policy_factory(request)
         self.lock = Lock()
         self.running = False
+        self._supervisor = None
+        self._observed_claim = None
         self.cancel_requested = False
         self.stop_stage = ""
         self.cid = 1000
@@ -178,6 +181,8 @@ class MobileTask:
                 proposal = IDLE
             else:
                 proposal = self.policy.step(row)
+                if getattr(self.policy, "claimed_success", False) and self._observed_claim is None:
+                    self._observed_claim = tick
             op = proposal[0]
             if op in (1, 3, 5) and row[1] - row[2] > 0.025:
                 raise ValueError("stale command")
@@ -223,32 +228,26 @@ class MobileTask:
         except (OSError, RuntimeError, ValueError) as exc:
             return self._set("unknown", type(exc).__name__)
 
-    def reconcile(self, *, exit_code: int, score: dict, receipts_ok: bool) -> TaskResult:
-        """Read-only, after plant exit. A caller cannot turn a transport ACK into an effect."""
-        if self.state.status == "safety" or score.get("safety_stop") or exit_code == 2:
-            return self._set("safety", str(score.get("terminal_reason", "plant_stop")), False)
-        if self.state.reason != "eof_pending_evidence":
-            raise Unresolved("session not awaiting final evidence")
-        if (
-            exit_code != 0
-            or not receipts_ok
-            or not score.get("safe")
-            or not score.get("control_ok")
-        ):
-            return self._set("unknown", "missing_downstream_evidence")
-        proof = self.policy.summary()
-        if self.released and score.get("hold_step") is not None and score.get("hold_frames", 0) > 0:
-            if self.stop_stage == "release" and score.get("cancel_step") is not None:
-                return self._set("cancelled", "stance_gated_hold")
-            if proof["aborted"] and not proof["claimed_success"]:
-                return self._set("refused", proof["abort_reason"])
-        if score.get("at42") is None:
-            return self._set("unknown", "missing_window")
-        if (
-            self.airborne
-            and score["at42"]
-            and proof["claimed_success"]
-            and 0 <= proof["done_tick"] <= 4200
-        ):
-            return self._set("verified", "delivery", True)
-        return self._set("failed", "unverified_delivery", False)
+    def reconcile(self) -> TaskResult:
+        """Read the supervisor's decision. An EOF by itself never grants credit."""
+        return self.query()
+
+    def _enrol(self, supervisor):
+        # The trusted supervisor lives outside the agent API. It must be bound
+        # before the first observation and may settle this object only once.
+        with self.lock:
+            if self.running or self._supervisor is not None:
+                raise Unresolved("late or duplicate supervisor")
+            self._supervisor = supervisor
+
+    def _publish(self, supervisor, result: TaskResult) -> TaskResult:
+        with self.lock:
+            if supervisor is None or supervisor is not self._supervisor:
+                raise Unresolved("unbound issuer")
+            if result.task_id != self.request.task_id:
+                raise Unresolved("foreign task")
+            if self.state.reason != "eof_pending_evidence" and result.status != "safety":
+                return self.state
+            self._supervisor = None
+            self.state = result
+            return self.state

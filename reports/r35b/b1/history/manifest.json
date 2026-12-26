@@ -1,0 +1,13 @@
+{
+  "g2": "3e1ef948f1b02eaeb658642f348551ee163fccc4",
+  "g2_manifest": "efc9922e1dbf5ea1d1adb4194be94be256ddc4f259309ceeac25d62221b09e95",
+  "world_xy_m": [
+    0.425,
+    0.9
+  ],
+  "files": {
+    "scores.csv": "05ee638e80ab484120395bf162648151cfa306d96f05c8214f87cab754583b24",
+    "frames.csv": "625e6742298c4c9d7c0926328fc41f4cd5305cf1fbe94f9d59ad09b167bf1eff",
+    "clocks.csv": "233bd19fb576e21e1c59cb37252f35d33204ac4525c699dc0097127925651f8e"
+  }
+}

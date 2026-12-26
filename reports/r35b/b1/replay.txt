@@ -1,0 +1,12 @@
+sync_F1_direct verified delivery
+sync_F1_xr verified delivery
+sync_F2_direct verified delivery
+sync_F2_xr verified delivery
+sync_F8_direct refused unrecoverable_midgap_floor_drop
+sync_F8_xr refused unrecoverable_midgap_floor_drop
+async_F1_direct_0 verified delivery
+async_F1_xr_0 verified delivery
+async_F1_direct_40 unknown explicit_rejection:[(1008, 'busy')]
+async_F1_xr_40 unknown explicit_rejection:[(1008, 'busy'), (1013, 'busy'), (1086, 'busy')]
+revoke_F1_sync cancelled stance_gated_hold
+revoke_F1_async cancelled stance_gated_hold

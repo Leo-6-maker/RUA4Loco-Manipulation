@@ -63,7 +63,6 @@ def real_score():
     return score
 
 
-@pytest.mark.xfail(strict=True, reason="G2 grants success from arbitrary caller input")
 @pytest.mark.parametrize(
     "mutation",
     [

@@ -6,6 +6,7 @@ import socket
 import struct
 import threading
 import time
+import uuid
 from pathlib import Path
 
 from rua.backends.go2x5_wire import FrameError, SafetyStop, receive_frame
@@ -23,6 +24,8 @@ class System0Session:
         self.channel = channel
         self._credential = credential
         self.folder = folder
+        self.session_id = uuid.uuid4().hex
+        self.peer_eof = False
         self.async_rt = async_rt
         self.delay_ms = delay_ms
         self.host = None
@@ -46,7 +49,10 @@ class System0Session:
         if self._bound:
             raise RuntimeError("session already assigned")
         self._bound = True
-        self.journal = Journal(self.folder / "receipts.sqlite", task_id)
+        self.task_id = task_id
+        with (self.folder / "receipts.sqlite").open("xb"):
+            pass
+        self.journal = Journal(self.folder / "receipts.sqlite", self.session_id)
         if self.journal.entries():
             raise Unresolved("existing task, reconcile first")
         if self.host:
@@ -58,6 +64,9 @@ class System0Session:
     def _read(self):
         try:
             row = receive_frame(self.channel, 34)
+        except EOFError:
+            self.peer_eof = True
+            raise
         except SafetyStop as stop:
             return stop.row, time.monotonic_ns()
         tick = int(row[0])
