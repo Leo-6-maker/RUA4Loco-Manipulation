@@ -1,0 +1,141 @@
+{
+  "role": "schema_only_not_launch_approval",
+  "based_on_a": "7dd82090c3b2f60eaffe75afd3d980e63d745fce",
+  "based_on_b": "dfd93cfb8bf8cf1d3a9a17a004f6ce6f3af23e77",
+  "target_bundle": "reports/r35a/g3_v2_1",
+  "selectors": {
+    "version": [
+      "version"
+    ],
+    "opaque_id": [
+      "g3_online_tasks",
+      0,
+      "task_slot_id"
+    ],
+    "judge_id": [
+      "task_slot_id"
+    ],
+    "script": [
+      "g3_online_tasks",
+      0,
+      "simulator_only",
+      "disturbance_lines"
+    ],
+    "goal_xy": [
+      "g3_online_tasks",
+      0,
+      "policy_visible",
+      "public_task",
+      "slot_b_xy"
+    ],
+    "phase": [
+      "g3_online_tasks",
+      0,
+      "simulator_only",
+      "phase"
+    ],
+    "shift": [
+      "g3_online_tasks",
+      0,
+      "simulator_only",
+      "shift"
+    ],
+    "seed": [
+      "g3_online_tasks",
+      0,
+      "simulator_only",
+      "seed"
+    ],
+    "layout": [
+      "g3_online_tasks",
+      0,
+      "simulator_only",
+      "layout"
+    ],
+    "obs_mode": [
+      "g3_online_tasks",
+      0,
+      "policy_visible",
+      "obs_mode"
+    ],
+    "arm": [
+      "g3_online_tasks",
+      0,
+      "simulator_only",
+      "arm"
+    ],
+    "scene_sha256": [
+      "g3_online_tasks",
+      0,
+      "simulator_only",
+      "scene_file_sha256"
+    ],
+    "reason": [
+      "expected_judge_assertions",
+      "refusal_reason"
+    ],
+    "origin_step": [
+      "expected_judge_assertions",
+      "origin_step"
+    ],
+    "tick": [
+      "expected_judge_assertions",
+      "fork_tick"
+    ],
+    "step": [
+      "expected_judge_assertions",
+      "fork_step"
+    ],
+    "hold_steps": [
+      "expected_judge_assertions",
+      "hold_steps"
+    ],
+    "remaining": [
+      "expected_judge_assertions",
+      "remaining_s"
+    ],
+    "estimate": [
+      "expected_judge_assertions",
+      "d3_t_need_s"
+    ]
+  },
+  "trace_columns": {
+    "id": "id",
+    "stream": "stream",
+    "start": "start",
+    "end": "end",
+    "columns": "columns",
+    "count": "count",
+    "order": "order",
+    "sha256": "sha256"
+  },
+  "required_values": {
+    "version": 2,
+    "seed": 0,
+    "layout": "parallel",
+    "arm": "H1"
+  },
+  "slices": {
+    "states_pre": [
+      "states",
+      5750,
+      21435,
+      "0:63",
+      15685
+    ],
+    "states_hold": [
+      "states",
+      21435,
+      21555,
+      "0:63",
+      120
+    ],
+    "ticks_pre": [
+      "ticks",
+      5750,
+      21435,
+      "0:3+4:24",
+      6274
+    ]
+  }
+}

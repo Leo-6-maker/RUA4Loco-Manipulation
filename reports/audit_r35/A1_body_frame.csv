@@ -1,0 +1,7 @@
+case_key,focus_arm,origin_step,rec_tick,rec_step,remaining_s,world_dx_m,world_dy_m,yaw_rad,approx_body_dx_mm,approx_body_dy_signed_mm,logged_abs_dy_mm,first_window_end_s,retract_s,claim_tick,verified_claim42,same_state_at_recovery
+D34_F2_borderline_offset_nudge_s5,B1,5800,2725,19425,14.75,0.40837,0.05257,-0.00556,408.071,54.840,61.5,36.986,38.636,3921,True,False
+D34_F3_far_misalign_A_gust_s2,H1,5720,2752,19480,14.48,0.43748,0.15418,-0.01951,434.389,162.685,162.3,40.038,41.6,4219,False,False
+D34_F3_far_misalign_A_gust_s5,B1,5800,2688,19240,15.12,0.39752,0.1577,-0.02614,393.262,168.036,168.0,40.222,41.734,4233,False,False
+D34_F6_sideways_cube_nudge_s1,B1,5775,2711,19330,14.89,0.421,-0.00262,-0.01109,421.003,2.049,0.4,38.25,40.12,4070,True,False
+D34_F7_late_time_infeasible_b_s1,B1,5775,3071,21130,11.29,0.41814,0.07224,-0.01413,417.078,78.141,78.7,40.688,42.272,-1,False,False
+D34_F7_late_time_infeasible_b_s0,B1,5750,3124,21370,10.76,0.41384,0.07821,-0.01345,412.751,83.769,88.8,40.828,42.302,-1,False,False

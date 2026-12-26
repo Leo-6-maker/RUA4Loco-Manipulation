@@ -1,24 +1,24 @@
 # R35 · RUA 与 System0 之间的 Execution Harness
 
-2026-12-26 · [G2 联合审计](reports/SYS0_R35_G2_AUDIT.md) · [主审复算](reports/audit_r35/RECOUNT.md) · [R34 独立审计](reports/SYS0_R34_AUDIT.md) · [接手指南](HANDOFF.md)
+2026-12-26 · [本轮主审裁决](reports/SYS0_R35_FOLLOWUP_REVIEW.md) · [CPU 反例](reports/audit_r35/FOLLOWUP_PROBES.md) · [G2 审计](reports/SYS0_R35_G2_AUDIT.md) · [接手指南](HANDOFF.md)
 
-**当前裁决**　A 的反事实结果与 B 的同步接入限定通过。原始 G2 在各自 SHA 封存，main 只发布审计与任务书。G3 尚未通过。两位执行者均可立即继续修订、无物理写入的 CPU 测试、旧封存只读复核与预登记。
+**当前裁决**　A1、B1 的历史结论限定通过。A2 支持有条件的前缀筛查。G3 与 B3 支持 CPU 整合和执行器开发，两项物理执行分别待审。main 发布复核、接口映射和两份任务书，实验实现仍在各自分支。下表取代上一轮的启动范围。原 G2 任务见 [上轮裁决](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/blob/e2156d9f18ea5fc6740f3489d0185a31cc163cec/NEXT.md)。
 
-| 负责人 | 当前任务书 | 工作分支与起点 | 首次回报 |
+| 负责人 | 当前任务 | 工作分支与起点 | 停止点 |
 |---|---|---|---|
-| agy | [A1 证据修订与 A2 余时研究](docs/plans/R35A_FOLLOWUP.md) | [research/r35a-agy](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/blob/63e3165356f6c0236a58b0e4326d15a4e66d7e21/reports/r35a/REPORT.md) · `63e31653` | 干净检出复算、勘误、v2 输入、五条历史开发记录 |
-| Codex | [B1 结算与仲裁、B2 联调、B3 时延](docs/plans/R35B_FOLLOWUP.md) | [engineering/r35b-codex](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/blob/3e1ef948f1b02eaeb658642f348551ee163fccc4/reports/r35b/REPORT.md) · `3e1ef948` | 负例回归、十个声明窗、冻结通路版本、异步独立提案 |
-| GPT-Chat | [联合验收条件](#joint-g3) | 只读审查两条提交线，维护共同计划 | 独立复核修订、锁定联合版本、决定合并范围 |
+| agy | [A1 修订和 A2 前缀筛查](docs/plans/R35A_SCREEN.md) | research/r35a-agy · [7dd82090](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/blob/7dd82090c3b2f60eaffe75afd3d980e63d745fce/research/r35a/PROTOCOL_A2.md) | 优先交 F7 四文件。A-PRE 全部通过后可筛最多 36 个前缀，停在入选清单或覆盖不足报告。不得展开 42 格 |
+| Codex | [B1.3 结算、G3 与 B3 执行器](docs/plans/R35B_EXECUTION.md) | engineering/r35b-codex · [dfd93cfb](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/blob/dfd93cfb8bf8cf1d3a9a17a004f6ce6f3af23e77/reports/r35b/FOLLOWUP.md) | 先交共同补丁，分别提交同步与异步执行 SHA 和 CPU 证据。不得启动 12 格或 24 格 |
+| GPT-Chat | [联合条件](#joint-g3) · [字段映射](reports/audit_r35/G3_selectors.json) | 核对两条线、主审例外及版本 | 分开裁决 A2 分支、G3 同步和 B3 异步。映射只规定格式 |
 
-先 `git fetch origin`，在各自既有工作树使用 `git show origin/main:NEXT.md` 和 `git show origin/main:docs/plans/R35A_FOLLOWUP.md` 或 `git show origin/main:docs/plans/R35B_FOLLOWUP.md` 读取新计划。两条工作线不必为读取文档合并 main。共同实验基线仍为 [f56f27d4](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/blob/f56f27d4dbbbdd56c860f34ba8a39629f308632b/NEXT.md)。保留现有分支、提交、工作树和封存。
+各自在现有工作树执行 `git fetch origin`，再用 `git show origin/main:NEXT.md` 和 `git show origin/main:docs/plans/R35A_SCREEN.md` 或 `git show origin/main:docs/plans/R35B_EXECUTION.md` 读取任务书。无需合并 main。共同研究基线仍为 [f56f27d4](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/blob/f56f27d4dbbbdd56c860f34ba8a39629f308632b/NEXT.md)。保留现有分支、工作树、原始封存和协议。
 
 <a id="joint-g3"></a>
 
 ## G3 同步联调的准入与验收
 
-**只验证冻结 H1。** A 的 ARM/BASE 是单次人为干预，未提交可在线运行的替代策略。先完成 A1 和 B1 的复核。GPT-Chat 核对两条修订 SHA、无行为改动的联合基线、v2 输入和机器可读矩阵后给出启动决定。B3 的忙闲仲裁、A2 新的余时样本、承载控制均另列。禁止直接混合成一条新策略。
+**只验证冻结 H1。** A 的 ARM/BASE 是单次人为干预，未提交可在线运行的替代策略。先完成 A 的 v2.1 兼容包和 B1.3。允许在独立 CPU 整合树做四文件预检。物理启动前由 GPT-Chat 核对四文件、两条修订 SHA、保留原行为的 R0 基线、整合执行版本及机器可读矩阵。B3 的忙闲仲裁、A2 新的余时样本、承载控制均另列。禁止直接混合成一条新策略。
 
-1. 主审锁定 A 输入与 B 运行器的完整提交及摘要。Codex 在全新独立整合工作树从已审 B 版本出发，按批准清单只读导入 A 的输入与裁判参考，记录依赖和整合 SHA。代码与结果在独立联调分支的 B 责任区提交。agy 复核 A 输入、前缀和独立评分，不写联合运行目录。共享物理锁、缓存隔离、原控制器、原保护和输出目录规则继续生效。
+1. 主审锁定 A 输入与 B 运行器的完整提交及摘要。Codex 在独立整合工作树从 B 版本出发，按任务书只读接收 A 的四个输入和裁判文件，记录依赖和整合 SHA。代码与结果在独立联调分支的 B 责任区提交。agy 复核 A 输入、前缀和独立评分，不写联合运行目录。共享物理锁、缓存隔离、原控制器、原保护和输出目录规则继续生效。
 2. 固定 testbed34、G1、原 H1、平行双桌真值、phase/shift 0、seed 0，研究直连、公共 Direct、公共 XR 各自独立冷启动。先验证 F1，再 F2、F8、F7。禁止将参考动作、未来状态、故障表或裁判标签送给决策者。不得用 testbed35a 的延长 HOLD 替换原版。
 
 | 条件 | 分配 | 判据 |
