@@ -18,6 +18,7 @@ import threading
 from dataclasses import asdict
 from pathlib import Path
 
+from rua.backends.admission import in_flight
 from rua.backends.system0 import COMMAND, System0Session
 from rua.harness.mobile import TaskResult
 from rua.harness.receipts import OPS, Unresolved, check_proposal
@@ -112,6 +113,7 @@ def binding(task, process):
         plant_sha256=PLANT,
         protocol="B1.1-v1/R34",
         judge_sha256=checksum(Path(judge.__file__)),
+        scheduler=session.scheduler,
         async_rt=session.async_rt,
         delay_ms=session.delay_ms,
     )
@@ -215,6 +217,34 @@ def chain(session, bind, physical, events, frames):
         )
         if entry["state"] == "withdrawn":
             require(cid not in session.sent and cid in session.withdrawn, "withdrawn_was_sent")
+            veto = session.withdrawn[cid]
+            require(
+                veto["tick"] == tick
+                and veto["owner"] == entry["owner"] == owner
+                and veto["epoch"] == epoch
+                and entry["terminal_ns"] <= veto["ns"],
+                "withdrawal_mismatch",
+            )
+            if xr:
+                attempts = [r for r in xr["requests"] if r["cid"] == cid]
+                require(
+                    (len(attempts) == 1 or (not attempts and veto["reason"] == "owner_fenced"))
+                    and all(
+                        not r["sent"]
+                        and r["attempted"]
+                        and r["request_id"] == f"r35b-{xr['session']}-{cid}"
+                        and r["owner"] == owner
+                        and r["epoch"] == epoch
+                        and r["payload_sha256"] == digest(COMMAND.pack(*p))
+                        and r.get("local_veto") == veto["reason"]
+                        and r["terminal"] == "succeeded"
+                        and r["correlated"]
+                        and r["completion"] == "withdrawn"
+                        and not r["err_code"]
+                        for r in attempts
+                    ),
+                    "withdrawn_rpc",
+                )
             continue
         require(entry["state"] == "sent", "unresolved_ack")
         send = session.sent[cid]
@@ -241,6 +271,20 @@ def chain(session, bind, physical, events, frames):
         ids.append(cid)
         writes.append((p, send, owner))
         epoch += int(p[0] in (2, 4))
+    require(
+        set(getattr(session, "withdrawn", {}))
+        == {e["request"] for e in ledger if e["state"] == "withdrawn"},
+        "withdrawal_set",
+    )
+    if rev and "requested_ns" in rev:
+        prior = [i for i, w in session.sent.items() if w["send_ns"] < rev["fence_ns"]]
+        require(
+            rev["requested_ns"] <= rev["fence_ns"]
+            and rev["prior_ids"] == prior == rev["awaiting_reconciliation"]
+            and rev["last_possible"] == max(prior, default=None)
+            and all(session.sent[i]["end_ns"] <= rev["fence_ns"] for i in prior),
+            "fence_partition",
+        )
     apps = physical["applications"]
     require(
         ids and ids == list(session.sent) == [x["id"] for x in apps] and len(events) == len(ids),
@@ -359,6 +403,7 @@ class SupervisedRun:
             f.write(self._binding)
         self.sources = {}
         self.receipt_digest = None
+        self.fence_evidence = {}
 
     def _source(self, bind):
         t, s = self.task, self.session
@@ -378,6 +423,7 @@ class SupervisedRun:
             and t.policy is self._policy
             and self._host is s.host
             and self.process is self._child
+            and s.scheduler == bind["scheduler"]
             and s.async_rt == bind["async_rt"]
             and s.delay_ms == bind["delay_ms"]
             and bind["pid"] == self.process.pid,
@@ -425,6 +471,15 @@ class SupervisedRun:
         require(not physical["post_cutoff_actions"], "tail_action")
         states, _, events = judge._records(self.root)
         frames = match_rows(states, s.rows, ORIGIN)
+        if s.revocation:
+            # Plant logs monotonic receipt, not monotonic first physical use.
+            # Never compare a simulation step number with a wall-clock fence.
+            self.fence_evidence = in_flight(
+                s.sent,
+                s.revocation["fence_ns"],
+                {a["id"]: a["mono_ns"] for a in physical["applications"]},
+                {},
+            )
         self.receipt_digest = chain(s, bind, physical, events, frames)
         result = classify(t, physical, states, frames)
         require(self.sources == self._source(bind), "source_changed")
@@ -466,6 +521,9 @@ class SupervisedRun:
                 binding=bind,
                 sources=self.sources,
                 receipt_digest=self.receipt_digest,
+                fence_evidence=self.fence_evidence,
+                admission=self.session.checks,
+                withdrawals=self.session.withdrawn,
                 exit_code=self.process.returncode,
                 **asdict(decision),
             )

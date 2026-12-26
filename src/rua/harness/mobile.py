@@ -2,12 +2,13 @@
 
 from __future__ import annotations
 
+from copy import deepcopy
 from dataclasses import dataclass
 from math import isfinite
 from threading import Lock
 from typing import Protocol
 
-from rua.harness.receipts import Unresolved
+from rua.harness.receipts import Unresolved, Withdrawn
 
 Packet = tuple[float, ...]
 IDLE = (0.0,) * 12
@@ -64,6 +65,7 @@ class Session(Protocol):
     def bind(self, task_id: str) -> None: ...
     def observe(self) -> Packet: ...
     def propose(self, frame: Packet, packet: Packet, phase: str) -> None: ...
+    def request_fence(self) -> None: ...
     def fence(self, packet: Packet) -> None: ...
 
 
@@ -90,6 +92,7 @@ class MobileTask:
         self.policy: Policy = policy_factory(request)
         self.lock = Lock()
         self.running = False
+        self._bound = False
         self._supervisor = None
         self._observed_claim = None
         self.cancel_requested = False
@@ -111,7 +114,13 @@ class MobileTask:
         with self.lock:
             if self.state.status not in ("ready", "running") or self.released:
                 return False
+            if self.cancel_requested:
+                return True
             self.cancel_requested = True
+            if self._bound:
+                # No policy, transport delay, SDK call or feedback wait holds
+                # this lock. The fence serializes with the final write only.
+                self.session.request_fence()
             return True
 
     def _set(self, status, reason, verified=None):
@@ -173,33 +182,77 @@ class MobileTask:
         self.last_tick, self.last_clock, self.epoch = tick, row[1], epoch
         self.airborne |= row[36] == 3 and row[37] == 0 and row[32] >= 0.58
         with self.lock:
-            if self.released or row[4] == 3:
-                proposal = IDLE
-            elif self.cancel_requested:
-                proposal = self._stop(row, epoch, tick)
-            elif tick >= round(self.request.deadline_s * 100):
-                proposal = IDLE
-            else:
-                proposal = self.policy.step(row)
-                if getattr(self.policy, "claimed_success", False) and self._observed_claim is None:
-                    self._observed_claim = tick
-            op = proposal[0]
-            if op in (1, 3, 5) and row[1] - row[2] > 0.025:
-                raise ValueError("stale command")
-            if op == 5:
-                self.armed = False
-            if op in (1, 3):
-                if not self.armed and not standing(row):
-                    raise ValueError("stance gate")
-                if row[28] != 15 or row[38]:
-                    raise ValueError("unsettled manipulation")
-                self.armed = True
-            if op:
-                if proposal[1] <= self.cid and not self.cancel_requested:
-                    raise ValueError("command sequence")
-                self.cid = int(proposal[1])
-            self.session.propose(row, proposal, self.stop_stage or self.policy.phase)
-            if op == 4:
+            cancelling = self.cancel_requested
+        staged = None
+        if self.released or row[4] == 3:
+            proposal = IDLE
+        elif cancelling:
+            proposal = self._stop(row, epoch, tick)
+        elif tick >= round(self.request.deadline_s * 100):
+            proposal = IDLE
+        else:
+            # The frozen H1 provider owns mutable counters, arrays and nested
+            # lists. Keep the committed instance stable for the supervisor.
+            staged = deepcopy(self.policy)
+            proposal = staged.step(row)
+        op = proposal[0]
+        if op in (1, 3, 5) and row[1] - row[2] > 0.025:
+            raise ValueError("stale command")
+        if op in (1, 3):
+            if not self.armed and not standing(row):
+                raise ValueError("stance gate")
+            if row[28] != 15 or row[38]:
+                raise ValueError("unsettled manipulation")
+        if op:
+            if proposal[1] <= self.cid and not cancelling:
+                raise ValueError("command sequence")
+            self.cid = int(proposal[1])
+        try:
+            phase = staged.phase if staged is not None else self.stop_stage or self.policy.phase
+            self.session.propose(row, proposal, phase)
+        except Withdrawn as exc:
+            if staged is not None:
+                # Only the ID and observation counters survive an unsent
+                # command. A subsequent step must use a new observation.
+                for key in ("cid", "carry_lost_ticks", "stale_wait_ticks"):
+                    if hasattr(staged, key):
+                        setattr(self.policy, key, getattr(staged, key))
+            elif self.stop_stage == "release":
+                self.stop_stage = "settling"
+                self.trace.pop()
+            self.trace.append(dict(event="withdrawn", tick=tick, request=self.cid, reason=str(exc)))
+            if str(exc) == "protected":
+                return self._set("safety", "plant_stop")
+            if str(exc) not in (
+                "arm_busy",
+                "selection_unobserved",
+                "stance",
+                "stale_capture",
+                "deadline",
+                "owner_fenced",
+            ) or (cancelling and op == 2):
+                return self._set("unknown", str(exc))
+            return None
+        except (OSError, RuntimeError) as exc:
+            # An uncertain send freezes the old policy. Only a cancellation
+            # already requested may proceed, via an independently reauthorized
+            # principal on the next observation. The journal stays unresolved.
+            if op not in (1, 3, 5) or not self.cancel_requested:
+                raise
+            self.trace.append(
+                dict(event="unresolved", tick=tick, request=self.cid, reason=type(exc).__name__)
+            )
+            return None
+        if staged is not None:
+            self.policy.__dict__ = vars(staged)
+            if getattr(self.policy, "claimed_success", False) and self._observed_claim is None:
+                self._observed_claim = tick
+        if op == 5:
+            self.armed = False
+        if op in (1, 3):
+            self.armed = True
+        if op == 4:
+            with self.lock:
                 self.released = True
         return None
 
@@ -212,6 +265,8 @@ class MobileTask:
             self._set("running", "")
         try:
             self.session.bind(self.request.task_id)
+            with self.lock:
+                self._bound = True
             while True:
                 row = self.session.observe()
                 if (

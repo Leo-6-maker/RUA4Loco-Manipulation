@@ -49,6 +49,7 @@ def example(mod, tmp_path, monkeypatch):
         policy_sha256=mod.POLICY,
         goal_sha256="target",
         async_rt=False,
+        scheduler="R0",
         delay_ms=0,
         origin_step=mod.ORIGIN,
         protocol="B1.1-v1/R34",

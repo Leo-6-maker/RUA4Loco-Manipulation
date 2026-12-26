@@ -202,6 +202,11 @@ class XRHost:
         return self._transition("reauthorize")
 
     def submit(self, packet: bytes) -> bool:
+        # Imported only by the RUA parent. The isolated SDK interpreter does
+        # not need this package.
+        from rua.harness.receipts import Withdrawn
+
+        local_veto = None
         with self._lock:
             self._require_open()
             request = _request(packet)
@@ -234,10 +239,16 @@ class XRHost:
                     trace["dispatch_ns"] = time.monotonic_ns()
                     try:
                         trace["sent"] = self._send(packet) is True
+                    except Withdrawn as exc:
+                        local_veto = exc
+                        trace["local_veto"] = str(exc)
                     except Exception as exc:
                         trace["send_error"] = type(exc).__name__
                     trace["send_end_ns"] = time.monotonic_ns()
-                    _put(self._pipe, kind="send_result", sent=trace["sent"])
+                    if local_veto:
+                        _put(self._pipe, kind="send_result", sent=False, withdrawn=True)
+                    else:
+                        _put(self._pipe, kind="send_result", sent=trace["sent"])
                     item = _get(self._pipe)
                 if item["kind"] != "result" or item["request_id"] != request_id:
                     raise XRFailure("invalid result envelope")
@@ -250,6 +261,19 @@ class XRHost:
                     "latency_ms",
                 ):
                     trace[key] = item[key]
+                if (
+                    local_veto
+                    and not trace["sent"]
+                    and not trace["err_code"]
+                    and trace["terminal"] == "succeeded"
+                    and trace["completion"] == "withdrawn"
+                    and trace["correlated"]
+                    and len(trace["states"]) >= 2
+                    and all(st == "running" for st in trace["states"][:-1])
+                    and trace["states"][-1:] == ["succeeded"]
+                ):
+                    self._failed = False
+                    raise local_veto
                 _confirm(trace)
             except PermissionError:
                 self.denied = True
@@ -441,10 +465,13 @@ async def _child(pipe: socket.socket, root: Path):
                 "action",
                 object_schema(fields, fields),
                 object_schema(
-                    dict(completion=dict(const="commands_sent"), evidence_id=dict(type="string")),
+                    dict(
+                        completion=dict(type="string", enum=["commands_sent", "withdrawn"]),
+                        evidence_id=dict(type="string"),
+                    ),
                     ["completion", "evidence_id"],
                 ),
-                supported_completions=["commands_sent"],
+                supported_completions=["commands_sent", "withdrawn"],
                 release_on_completion=False,
             )
 
@@ -471,7 +498,12 @@ async def _child(pipe: socket.socket, root: Path):
                 raise XRFailure("invalid owner, request or payload")
             _put(pipe, kind="dispatch", request=req)
             result = _get(pipe)
-            if result.get("kind") != "send_result" or result.get("sent") is not True:
+            # Completion here certifies the outcome of the dispatch RPC.
+            # A local veto must never claim a command was sent. Treating it
+            # as a backend failure would retire the entire RAP endpoint.
+            if result == dict(kind="send_result", sent=False, withdrawn=True):
+                return dict(completion="withdrawn", evidence_id=context.request_id)
+            if result != dict(kind="send_result", sent=True):
                 raise XRFailure("plant send not confirmed")
             return dict(completion="commands_sent", evidence_id=context.request_id)
 

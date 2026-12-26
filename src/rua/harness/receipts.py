@@ -18,6 +18,10 @@ class Unresolved(RuntimeError):
     """Only read-only plant reconciliation may settle a command of uncertain disposition."""
 
 
+class Withdrawn(Unresolved):
+    """A local veto BEFORE send. This ID is permanently consumed."""
+
+
 def check_proposal(packet: tuple[float, ...], epoch: int) -> int:
     if len(packet) != 12 or not all(map(math.isfinite, packet)):
         raise ValueError("malformed proposal")
@@ -67,7 +71,7 @@ class Journal:
                 )
             ]
 
-    def issue(self, packet, *, owner, epoch, tick, send: Callable[[], bool]):
+    def issue(self, packet, *, owner, epoch, tick, send: Callable[[], bool], retired_owner=None):
         cid = check_proposal(packet, epoch)
         op = OPS[int(packet[0])]
         digest = hashlib.sha256(
@@ -85,10 +89,34 @@ class Journal:
                 if old[2] == "sent":
                     return "duplicate"
                 raise Unresolved(old[2])
-            if self.db.execute(
-                "SELECT 1 FROM journal WHERE session=? AND state!='sent'", (self.session,)
-            ).fetchone():
-                raise Unresolved("session fenced")
+            unresolved = self.db.execute(
+                "SELECT owner, op, epoch, state FROM journal WHERE session=? AND state NOT IN ('sent','withdrawn')",
+                (self.session,),
+            ).fetchall()
+            if unresolved:
+                # A different, already fenced principal may still STOP. Never
+                # replay a pending stop or use recovery to issue new motion.
+                if not (
+                    retired_owner
+                    and retired_owner != owner
+                    and op in ("cancel", "release")
+                    and all(
+                        r[0] == retired_owner
+                        and r[1] in ("walk", "submit", "grip")
+                        and r[2] == epoch - int(op == "release")
+                        and r[3] == "unknown"
+                        for r in unresolved
+                    )
+                ):
+                    raise Unresolved("session fenced")
+                if (
+                    op == "release"
+                    and not self.db.execute(
+                        "SELECT 1 FROM journal WHERE session=? AND owner=? AND epoch=? AND op='cancel' AND state='sent'",
+                        (self.session, owner, epoch - 1),
+                    ).fetchone()
+                ):
+                    raise Unresolved("unconfirmed cancel")
             self.db.execute(
                 "INSERT INTO journal VALUES(?,?,?,?,?,?,?,?,?,?)",
                 (*key, owner, epoch, op, digest, tick, time.monotonic_ns(), None, "pending"),
@@ -98,6 +126,9 @@ class Journal:
             if send() is not True:
                 raise Unresolved("send not confirmed")
             state = "sent"
+        except Withdrawn:
+            state = "withdrawn"
+            raise
         finally:
             with self.lock, self.db:
                 self.db.execute(
@@ -115,17 +146,34 @@ class Journal:
         for row in self.entries():
             events = indexed.pop(row["request"], [])
             match = (
-                len(events) == 1
+                row["state"] != "withdrawn"
+                and len(events) == 1
                 and events[0]["accepted"]
                 and events[0]["event"] == row["op"]
                 and events[0]["epoch"] == row["epoch"] + int(row["op"] in ("cancel", "release"))
+            )
+            rejected = (
+                row["state"] != "withdrawn"
+                and row["op"] == "submit"
+                and len(events) == 1
+                and events[0]["accepted"] is False
+                and events[0]["event"] == "busy"
+                and events[0]["epoch"] == row["epoch"]
             )
             out.append(
                 {
                     **row,
                     "received": match,
-                    "application": events[0] if match else None,
-                    "disposition": "received" if match else "mismatch" if events else "unknown",
+                    "application": events[0] if match or rejected else None,
+                    "disposition": "received"
+                    if match
+                    else "rejected"
+                    if rejected
+                    else "mismatch"
+                    if events
+                    else "withdrawn"
+                    if row["state"] == "withdrawn"
+                    else "unknown",
                 }
             )
         return out, sorted(indexed)
