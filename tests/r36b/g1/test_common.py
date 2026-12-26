@@ -266,3 +266,42 @@ def test_two_time_bases(scheduler):
     f[5] += 1
     with pytest.raises(Unresolved, match="invalid_epoch"):
         vote(0)
+
+
+@pytest.mark.parametrize("case,default", [(0, "POLISH"), (1, "RELEASE"), (3, "ARM"), (4, "HOLD")])
+def test_selector_projection_no_side_channel(case, default):
+    m, f, t = setup(case, "H2", plugin=probes.probe_plugin())
+    step(m, f, t)
+    wire = m.choices[-1]["wire"]
+    assert wire["h1_default_action"] == default and wire["contract_version"] == 2
+    assert wire["row"][3] == wire["row"][46] == 0
+    assert "template" not in wire and "vision_seed" not in wire
+    assert wire["vision_source_tick"] == t - 3 and wire["vision_last_update_tick"] == t
+    if case < 2:
+        assert wire["d2_history"][-1]["tick"] == t - 1
+        assert wire["d2_history"][-1]["obj_vel_ms"] == tuple(f[33:36])
+    else:
+        assert not wire["d2_history"]
+
+
+def test_selection_proxy_cannot_prove_application_or_ack_time():
+    m, f, t = setup(0, "H2", plugin=probes.probe_plugin())
+    p = step(m, f, t)
+    commit(m, p)
+    f[6] = p.cid
+    step(m, f, t + 46)
+    rec = m.choices[-1]
+    assert rec["accepted_basis"] == "unique_active_id_after_send"
+    assert rec["wire"]["last_applied_descent"]["ack_tick"] is None
+    assert rec["wire"]["last_applied_descent"]["status"] == "accepted"
+    assert rec["view"]["descent"]["first_drive_step"] is None
+    assert not rec["drive_known"]
+
+
+def test_stale_count_not_elapsed():
+    m, f, t = setup(0, "H2", plugin=plugin(wait))
+    commit(m, step(m, f, t, dropped=True))
+    step(m, f, t + 7, dropped=True)
+    wire = m.choices[-1]["wire"]
+    assert wire["stale_wait_count"] == wire["wait_count"] == 1
+    assert wire["first_wait_tick"] == t and wire["wait_elapsed_ticks"] == 7

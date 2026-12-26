@@ -9,7 +9,7 @@ from research.r35b.b2.intake import require
 from rua.harness.mobile import IDLE, standing
 
 from ..policy import Policy, _sha
-from . import interface, pin
+from . import handoff, interface, pin
 from .interface import REQUIRED, STALE, TOTAL, VERSION, Descent, Sources, View
 
 
@@ -20,14 +20,19 @@ def sha(path):
 class Common(Policy):
     def __init__(self, request, kind, *, h2=None):
         super().__init__(request, kind, h2)
+        self._convert = None
         if h2:
             if not h2.fixture:
                 self._binding["joint_selector_sha256"] = pin.check(h2)
+                from research.r36a.g1.contract_v2 import choice_view_from_dict
+
+                self._convert = choice_view_from_dict
             require(h2.max_wait == TOTAL, "wrong wait contract")
         self._binding.update(
             contract=VERSION,
             common_v2=sha(__file__),
             view=sha(interface.__file__),
+            projection=sha(handoff.__file__),
             limits=[TOTAL, STALE, REQUIRED],
         )
         self.sources = Sources()
@@ -39,6 +44,8 @@ class Common(Policy):
         self.choices = []
         self.clocks = []
         self._selected_at = -1
+        self.samples = ()
+        self.stale_count = 0
         self._placement = 0
         self._writing = None
 
@@ -75,6 +82,8 @@ class Common(Policy):
                     self._previous = self._selected = None
             self.descent = self._wait_start = self._stale_start = None
             self.last_active_descent = self.sent_bound = None
+            self.samples = ()
+            self.stale_count = 0
             self._waits = 0
             self.scope = scope
         if row[6] and (not self._selected or self._selected[0] != row[6]):
@@ -97,6 +106,10 @@ class Common(Policy):
         ):
             self.last_active_descent = self.descent = replace(d, active_tick=t)
         sample = self.sources.push(frame, scope)
+        self.samples = (
+            *self.samples[-17:],
+            handoff.sample(frame, sample, self._model.last_cmd_tick),
+        )
         self.clocks.append((t, sample.source, sample.published, sample.streak))
         return sample
 
@@ -151,10 +164,13 @@ class Common(Policy):
             self._placement += 1
         if self.phase != "DESCEND_PLACE":
             self._stale_start = None
-        elif proposal.reason == "H2_WAIT" and self._stale_start is None:
+            self.stale_count = 0
+        elif proposal.reason == "H2_WAIT":
             sample = self.sources.history[-1]
             if not sample.fresh:
-                self._stale_start = proposal.tick
+                self.stale_count += 1
+                if self._stale_start is None:
+                    self._stale_start = proposal.tick
 
     def _choose(self, before, after, row, packet, source, age_ms):
         t = int(row[0])
@@ -222,7 +238,13 @@ class Common(Policy):
             tuple(options),
         )
         value = asdict(view)
-        action = self._h2.select(view) if len(options) > 1 else "H1"
+        data = handoff.project(
+            view, self.samples, self.stale_count, self._wait_start, self.sent_bound
+        )
+        arg = self._convert(data) if self._convert is not None else view
+        action = self._h2.select(arg) if len(options) > 1 or self._convert is not None else "H1"
+        if self._convert is not None:
+            require(_sha(asdict(arg)) == _sha(data), "A view drift")
         require(
             type(action) is str and action in options and value == asdict(view),
             "inadmissible selection",
@@ -231,6 +253,12 @@ class Common(Policy):
             dict(
                 view=value,
                 view_sha256=_sha(value),
+                wire=data,
+                drive_known=False,
+                accepted_basis="unique_active_id_after_send"
+                if data["last_applied_descent"]
+                and data["last_applied_descent"]["status"] == "accepted"
+                else None,
                 action=action,
                 fallback=len(options) == 1,
                 timeout=elapsed >= TOTAL or (not sample.fresh and stale >= STALE),

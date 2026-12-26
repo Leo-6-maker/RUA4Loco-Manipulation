@@ -42,7 +42,7 @@ def check(h2):
         and type(lock["config"]) is dict
         and lock["config"]
         and type(lock["files"]) is dict
-        and lock["files"],
+        and "research/r36a/g1/contract_v2.py" in lock["files"],
         "wrong selector lock",
     )
     for rel, sha in lock["files"].items():
