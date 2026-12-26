@@ -1,0 +1,19 @@
+{
+  "frozen_go2_xml": "/home/leon/projects/rua-native-sys0/outputs/SYS0/bench/20261221T121836.539464Z_696f35ec/go2_x5.xml",
+  "frozen_go2_xml_sha256": "866fdf1fe40d81f72f430efa49254506588a86e3fc82b8ec60933e8f2c7e997a",
+  "scene_xml": "/home/leon/projects/rua-sys0-r34-decision/research/r34/scenes/scene_two_station.xml",
+  "scene_xml_sha256": "a24203efa44762cf10bb0c60d44de2ef8650e2fc95fb7837a167a2ae5f98275a",
+  "verified_robot_geom_count": 73,
+  "nq": 34,
+  "nv": 32,
+  "nu": 20,
+  "layout": "two_station_parallel",
+  "station_a_xy": [
+    0.435,
+    0.0
+  ],
+  "station_b_xy": [
+    0.425,
+    0.9
+  ]
+}
