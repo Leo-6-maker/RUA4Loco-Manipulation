@@ -20,7 +20,7 @@ controller fixed when comparing these mechanisms. Preserve the original safety r
 
 1. [R35 closeout](reports/SYS0_R35_RESULTS_R36_G0.md) found differences in recovery time and acceptance. Net physical improvement remains open.
 2. [agy](docs/plans/R36A_G1.md) tests release timing, recovery decisions and possible losses on observable prefixes. [Codex](docs/plans/R36B_G1.md) integrates the pinned H2 module and verifies independent evidence for interrupted runs.
-3. [R36](docs/plans/R36_JOINT.md) retains the five-arm design. Only offline integration is authorized. The primary endpoint is independently verified safe physical delivery at 42 s. A later held-out comparison is needed for confirmation.
+3. [R36](docs/plans/R36_JOINT.md) retains the five-arm design. A [conditional permit](docs/plans/R36_NIGHT.md) covers one joint simulation batch upon acceptance. The primary endpoint is independently verified safe physical delivery at 42 s. A later held-out comparison is needed for confirmation.
 
 ## Historical baseline roadmap
 

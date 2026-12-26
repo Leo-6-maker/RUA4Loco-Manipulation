@@ -1,16 +1,16 @@
-# R35 结项与 R36 联合对照
+# R36 J1 联合试点 ｜ 一次性夜间条件许可
 
-2026-12-26 · [独立复核与结论边界](reports/SYS0_R35_RESULTS_R36_G0.md) · [可运行反例](reports/audit_r36/G0_PROBES.md) · [当前授权](reports/audit_r36/G1_GATE.json) · [五臂协议](docs/plans/R36_JOINT.md) · [交接格式](#review)
+2026-12-26 · [完整任务书](docs/plans/R36_NIGHT.md) · [条件许可 JSON](reports/audit_r36/J1_CONDITIONAL.json) · [可执行门禁](scripts/r36_j1_gate.py) · [Persistent 启动词](docs/plans/R36_PERSISTENT.md) · [五臂设计](docs/plans/R36_JOINT.md)
 
-**R36 G1 立即启动离线联合实验。** R35 A3 的 8 格和 B4.3 的 12 格已结束。两次单批许可均已消费，零补跑。R36 尚无物理许可。现有试点表只用于配置检查。禁止新仿真试跑、安装版启动或真机操作。
+**Codex 可立即接手。** agy 已提交 a614740b，Codex B 已提交 d9811692，两边 push CI 通过。已发现联合候选 72916f10，按夜间任务书接续，需在新执行 SHA 复核。只有满足夜间任务书全部条件并在原机锁内绑定唯一执行 SHA 后，才能自主运行一次原序 160 格隔离 MuJoCo。无需等主审第二次在线确认。禁止真机、安装版、抽样试跑或重启已消费批次。
 
-| 负责人 | 从固定版本立即开展 | 交付与停止点 |
-|---|---|---|
-| agy | [R36-A G1 任务书](docs/plans/R36A_G1.md) · research/r36a-agy @ ccff4b01 | 先交 v2 接口和真实 H2 局部选择器，再交可见历史、正反例与 A3 只读勘误。最后从联合 SHA 只读抽验 |
-| Codex | [R36-B G1 与 J1 任务书](docs/plans/R36B_G1.md) · engineering/r36b-codex @ 5c7bd5f6 | 先交公共历史与盲评。A 候选锁定后由 Codex 在独立 integration/r36-joint 树做真实 H2 与 XR 无 plant 回环，冻结候选即停 |
-| GPT-Chat | 核验两份交接、联合执行 SHA、真实策略差异、失败计分和 CI | 仅在通过后另签一次性物理许可。原 [32 块 × 5 臂](reports/audit_r36/PILOT32.csv) 顺序不变 |
+| 时间（北京时间 2026-12-27） | 到点执行 |
+|---|---|
+| 01:15:00 | 最晚首格。未通过则只做离线交付 |
+| 04:25 / 04:30 | 不再起新格 / 全部本批仿真已退出 |
+| 04:50 / 05:00 前 | 封存停止开发 / 完成交接并退出 |
 
-各自在自己的工作树先运行 `git fetch origin`，从 `git show origin/main:NEXT.md` 与对应任务书读取现行裁决。新旧分支提交历史不同，不要将 main 或对方整棵树覆盖进当前开发树。保留原档、冻结资源和所有失败。旧任务书、旧许可及下方 G0–G3 表均为 R35 历史记录。本轮只沿用通用证据规则和末尾交接格式。
+先 fetch origin，从 origin/main 读取任务书。单一写端 integration/r36-joint。原 [G1 离线门禁](reports/audit_r36/G1_GATE.json)继续限制独立分支。夜间许可仅适用于指定联合树和单批，过期自动结束。R35 两批均已消费。[上轮审计](reports/SYS0_R35_RESULTS_R36_G0.md) · [反例](reports/audit_r36/G0_PROBES.md) · [旧分工原文](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/blob/041a27f22999d2f000b165526c8cb35815063980/NEXT.md) · [交接格式](#review)
 
 ## 历次审计索引
 

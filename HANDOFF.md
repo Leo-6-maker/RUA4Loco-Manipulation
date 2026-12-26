@@ -2,7 +2,7 @@
 
 更新于 2026-12-26 · [R34 研究终版](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/blob/16d58043c920a9d83d7629c7e8a712540fb0acad/reports/SYS0_R34.md) · [交接快照](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/tree/48f2bcd61ce0501f36fcba111f06e30bff68a679) · [独立审计](reports/SYS0_R34_AUDIT.md) · [当前分工](NEXT.md) · [全部分支](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/branches)
 
-**R35 已结项。** [主审复核](reports/SYS0_R35_RESULTS_R36_G0.md)记录了两状态的恢复用时、XR 验收与物理结局的区别。A3、B4.3 的授权均已消费。main 保留 R34 运行基线。[R36 当前任务](NEXT.md)允许 H2 与公共执行通路离线整合。试点新启动为零。
+**R35 已结项。** [主审复核](reports/SYS0_R35_RESULTS_R36_G0.md)记录了两状态的恢复用时、XR 验收与物理结局的区别。A3、B4.3 的授权均已消费。main 保留 R34 运行基线。[R36 当前任务](NEXT.md)允许离线整合。[夜间条件授权](docs/plans/R36_NIGHT.md)仅在联合验收、执行绑定及时间条件通过后放行一次原表。
 
 **科学问题**　在 Go2-X5 移动抓放中，固定底层控制器和可用技能后，执行层何时应该继续、退回底盘重定位、重试或拒绝？分别衡量物理交付、正确拒绝、虚假成功、安全事件与代价。当前实证来自 MuJoCo 仿真。
 

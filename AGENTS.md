@@ -9,8 +9,10 @@ Both R35 closeout grants have been consumed. Preserve historical runs.
 - agy owns [R36-A G1](docs/plans/R36A_G1.md) on research/r36a-agy.
 - Codex owns [R36-B G1](docs/plans/R36B_G1.md) and the separate
   integration/r36-joint worktree once both source versions are pinned.
-- [The active gate](reports/audit_r36/G1_GATE.json) permits offline work
-  and isolated XR loopback only. The five-arm design grants zero starts.
+- [G1](reports/audit_r36/G1_GATE.json) covers offline work only.
+  [The night charter](docs/plans/R36_NIGHT.md) and [conditional permit](reports/audit_r36/J1_CONDITIONAL.json)
+  allow one isolated joint pilot after the exact execution and evidence checks.
+  The first cell must start by 2026-12-27 01:15:00 Asia/Shanghai. No retries.
 - GPT-Chat audits both SHAs and reports, maintains the shared index and issues
   the next plans. Keep separate worktrees and outputs. Never rerun legacy
   launchers against an existing directory.

@@ -11,7 +11,7 @@ delivered twice. Only one arm-first run made a timely supported claim.
 In six additional XR timing pairs, full acceptance rose from 2/6 to 6/6.
 Both groups delivered 6/6. The R35 batches are closed.
 The next R36 gate tests the actual H2 module on the shared path offline.
-The 32-block pilot awaits a separate physical-run decision.
+A [time-limited conditional permit](docs/plans/R36_NIGHT.md) covers one isolated 32-block pilot after joint verification.
 
 In 12 asynchronous simulation pairs, pre-write arbitration increased full acceptance
 from 9/12 to 12/12. All three gains occurred on XR with 40 ms of added delay.

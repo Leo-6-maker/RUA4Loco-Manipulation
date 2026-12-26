@@ -1,0 +1,102 @@
+{
+  "schema": "rua.r36.conditional.v2",
+  "stage": "R36-J1",
+  "decision": "APPROVE_CONDITIONAL_ONCE",
+  "grant_id": "r36-j1-pilot32-v1",
+  "issuer": "GPT-Chat",
+  "authorized_operator": "Codex",
+  "base_main": "041a27f22999d2f000b165526c8cb35815063980",
+  "branch": "integration/r36-joint",
+  "environment": "isolated_mujoco",
+  "host_scope": "original_WSL_research_host_only",
+  "b_base": "d98116924d6a40409aaf771e6c9e65cf9da667de",
+  "a_source": "a614740bacc8ec641f329bbf538db3e7d5f4ccd5",
+  "a_fixtures": "a614740bacc8ec641f329bbf538db3e7d5f4ccd5",
+  "a_code_sha256": {
+    "research/r36a/g1/contract_v2.py": "9b5f214cec0d910fbe9f9c1ce7edd496fd490cf9e27fb657e65b439d540e97b5",
+    "research/r36a/g1/selector_h2_v2.py": "2e58491096795ead520936aed01c62a668ed46299c874067f41d98b194bd85bd"
+  },
+  "a_fixture_sha256": {
+    "inputs.json": "933f2041b64e1be08a934550410d8c6ffa7b70d4cc00b79195a318dc7a7f3571",
+    "expected.json": "09d74c635f2456c86415b62f48bd5a320fbbb3dae9169117aa58f7f1ffa3abf4",
+    "params_v2.json": "f37b13fd8312856ab62cb26bd168983b5473124f1147cb534d8a9c7e3735fa9b"
+  },
+  "source_ci_runs": {
+    "a": 51961161281,
+    "b": 51960201049
+  },
+  "pilot": "reports/audit_r36/PILOT32.csv",
+  "pilot_sha256": "41bd1cb3ed5723501b179b250c60b34d1888dfdbd8ed01329e54f8934efdc06a",
+  "arms": {
+    "10": "H2/R0",
+    "11": "H2/R1",
+    "S": "B1/R0",
+    "00": "H1/R0",
+    "01": "H1/R1"
+  },
+  "blocks": 32,
+  "count": 160,
+  "batches": 1,
+  "reruns": 0,
+  "additional_screens": 0,
+  "smoke_starts": 0,
+  "robot_starts": 0,
+  "installed_ros_starts": 0,
+  "before_acceptance_starts": 0,
+  "after_acceptance_max_starts": 160,
+  "order": "P01..P32, arm_1..arm_5 in file order",
+  "deadline": {
+    "tz": "Asia/Shanghai",
+    "not_before": "2026-12-26T22:30:00+08:00",
+    "latest_batch_start": "2026-12-27T01:15:00+08:00",
+    "last_new_cell_before": "2026-12-27T04:25:00+08:00",
+    "simulation_stop_by": "2026-12-27T04:30:00+08:00",
+    "freeze_work_by": "2026-12-27T04:50:00+08:00",
+    "end_before": "2026-12-27T05:00:00+08:00"
+  },
+  "execution_binding": "only E matching evidence-only Q directly above E on the joint remote at first atomic consumption",
+  "execution_lock": "reports/r36_joint/execution_lock.json",
+  "selector_pin": "reports/r36_joint/selector.json",
+  "acceptance": "reports/r36_joint/acceptance/binding.json",
+  "joint_ci_required": [
+    "main_authorization",
+    "execution",
+    "evidence"
+  ],
+  "minimums": {
+    "baseline_cases": 10,
+    "real_h2_fx": 5,
+    "cpu_cells": 160,
+    "prefix_pairs": 64,
+    "xr_loopbacks": 17,
+    "terminal_cases": 22,
+    "a3_readonly": 8,
+    "b_history": 13,
+    "reachable_action_changes": 1
+  },
+  "evidence_groups": [
+    "sources",
+    "parity",
+    "h2",
+    "xr",
+    "blind",
+    "controls",
+    "host",
+    "independent"
+  ],
+  "spent_marker": "~/.local/state/rua/r36-joint-consumed-v1/r36-j1-pilot32-v1.spent",
+  "conditional_runner": "scripts/r36_j1_gate.py",
+  "task": "docs/plans/R36_NIGHT.md",
+  "stop_on": [
+    "protection",
+    "false_success",
+    "unauthorized_write",
+    "integrity_or_clock_failure",
+    "lost_lock",
+    "technical_interruption",
+    "untrusted_or_incomplete_seal",
+    "deadline"
+  ],
+  "no_auto_resume": true,
+  "a_manifest_sha256": "857fdeaa9f929bcf13983c3cd230819a2a1178f49747b3fb83bd9b0cad4b5266"
+}
