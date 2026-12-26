@@ -6,6 +6,7 @@ from pathlib import Path
 from types import SimpleNamespace
 
 from rua.harness.mobile import MobileRequest
+from rua.harness.receipts import Journal
 
 from . import judge, settle
 from .b2.intake import GOAL, digest, load, require, same
@@ -153,6 +154,8 @@ def verify_public(folder, data, physical, cell):
         db.row_factory = sqlite3.Row
         durable = [dict(r) for r in db.execute("SELECT * FROM journal ORDER BY rowid")]
     require(same(durable, s.journal.entries()), "journal mismatch")
+    joined, extra = Journal.reconcile(s.journal, physical["applications"])
+    require(not extra and same(data["ledger"], joined), "event disposition mismatch")
     gates = verify_gates(s)
     p = replay_stored(req, s, data["agent"])
     require(
@@ -189,5 +192,31 @@ def verify_public(folder, data, physical, cell):
     else:
         require(
             receipts == final["receipt_digest"] and data["receipts_ok"] is True, "receipt mismatch"
+        )
+        # Do not trust agreement among three copied status fields. The
+        # independently derived status must also be reproducible.
+        replay_task = SimpleNamespace(
+            request=req,
+            policy=SimpleNamespace(summary=lambda: data["agent"]),
+            query=lambda: SimpleNamespace(claim_tick=p["claim_tick"]),
+            _observed_claim=p["claim_tick"],
+            airborne=any(r[36] == 3 and r[37] == 0 and r[32] >= 0.58 for r, _ in s.rows),
+            released=any(d[-1][0] == 4 and int(d[-1][1]) in s.sent for d in s.decisions),
+            stop_stage="release" if s.revocation else "",
+        )
+        require(
+            physical["safe"]
+            and physical["clean_end"]
+            and physical["control_ok"]
+            and not physical["safety_stop"]
+            and not physical["post_cutoff_actions"],
+            "physical prerequisite",
+        )
+        status, why = settle.classify(replay_task, physical, states, frames)
+        require(
+            (status, why) == (logged["status"], logged["reason"])
+            and logged["effect_verified"]
+            is (True if status == "verified" else False if status == "failed" else None),
+            "false terminal",
         )
     return s, final
