@@ -424,7 +424,9 @@ def _occupied():
 def isolate(argv):
     """After separate review gates only. Return 75 on contention, never retry."""
     import fcntl
+    import pwd
 
+    _check(Path.home() == Path(pwd.getpwuid(os.getuid()).pw_dir), "noncanonical host home")
     argv = _command(argv)
     _check(Path.cwd() == ROOT, "wrong working tree")
     env = _environment()

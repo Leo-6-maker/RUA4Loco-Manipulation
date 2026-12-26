@@ -62,6 +62,7 @@ def verify_seal(folder):
             "result.json",
             "disturbances.txt",
             "binding.json",
+            "start.json",
             "settlement.json",
             "terminal.intent",
             "gate_evidence.json",
@@ -93,10 +94,14 @@ def verify_public(folder, data, physical, cell):
     req = MobileRequest(run)
     b = load(folder / "binding.json")
     final = load(folder / "settlement.json")
+    start = load(folder / "start.json")
     logged = data["task"]
     route = cell["transport"]
     require(
         same(final["binding"], b)
+        and start["run_id"] == run
+        and start["pid"] == b["pid"]
+        and same(final["forensic"]["online"], data["online"])
         and final["task_id"]
         == logged["task_id"]
         == b["run_id"]
@@ -195,12 +200,17 @@ def verify_public(folder, data, physical, cell):
         )
         # Do not trust agreement among three copied status fields. The
         # independently derived status must also be reproducible.
+        selected = {(t, a) for t, a, _ in s.observed}
         replay_task = SimpleNamespace(
             request=req,
             policy=SimpleNamespace(summary=lambda: data["agent"]),
             query=lambda: SimpleNamespace(claim_tick=p["claim_tick"]),
             _observed_claim=p["claim_tick"],
-            airborne=any(r[36] == 3 and r[37] == 0 and r[32] >= 0.58 for r, _ in s.rows),
+            airborne=any(
+                r[36] == 3 and r[37] == 0 and r[32] >= 0.58
+                for r, a in s.rows
+                if (int(r[0]), a) in selected
+            ),
             released=any(d[-1][0] == 4 and int(d[-1][1]) in s.sent for d in s.decisions),
             stop_stage="release" if s.revocation else "",
         )

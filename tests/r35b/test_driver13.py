@@ -24,7 +24,16 @@ from .test_sync_replay import frame
 
 
 @pytest.mark.parametrize(
-    "fault", ["clean", "foreign_final", "moved_gate", "late_ledger", "lost_export"]
+    "fault",
+    [
+        "clean",
+        "foreign_final",
+        "moved_gate",
+        "late_ledger",
+        "lost_export",
+        "foreign_pid",
+        "foreign_online",
+    ],
 )
 def test_control_path_on_memory_peer(tmp_path, monkeypatch, fault):
     name = tmp_path.name
@@ -138,6 +147,12 @@ def test_control_path_on_memory_peer(tmp_path, monkeypatch, fault):
         f.write_text(json.dumps(d))
     elif fault == "late_ledger":
         data["ledger"][0]["terminal_ns"] += 1
+    elif fault == "foreign_online":
+        data["online"]["task_id"] = "other"
+    driver.store(
+        tmp_path / "start.json",
+        dict(run_id=name, pid=child.pid + int(fault == "foreign_pid"), ns=1),
+    )
     driver.store(tmp_path / "result.json", data)
     driver.seal(tmp_path)
 

@@ -8,7 +8,7 @@
     "src/rua/backends/system0.py": "25a3593fb03d602c3b83fb7a415712ebc02be74ba770a6ec60a8c3d0bfeb05e7",
     "src/rua/harness/mobile.py": "1511d3615ca3fe07bf26ae9fd177b840b0a26b60659bd151986d9cd20bee30fd",
     "research/r35b/settle.py": "f64dc526587dc3bf6e0e16a7caec9d7df4197aadc3d2d663cc16a7c3bbcac72c",
-    "research/r35b/b13_evidence.py": "f7f15838c9bae9e948914ef68afbdddfddec6097d477a766c833828a03e68740",
+    "research/r35b/b13_evidence.py": "ace32efe1a35ac725cc5864458b25bd98a761f89aa21be3aabd25e740db5ea8d",
     "research/r35b/b13_gates.py": "853739f28091a7c54bfec7195df967e9b50f8d61e242584ec0b7fb845ec9391e",
     "research/r35b/b13_policy.py": "7c617358f8abf3f950e3ea64b0de6343b3403b8d7153cbb8c9a1690f3b995d8b",
     "research/r35b/b13_sdk.py": "9fd01bab4c67eb7c40e3cf1ab00ac5e6d86e0af9fc8c8dc459c785b4cc562822",

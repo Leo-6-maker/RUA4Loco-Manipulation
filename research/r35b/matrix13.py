@@ -12,7 +12,7 @@ import time
 from pathlib import Path
 
 from . import driver13, island13
-from .b2.intake import ROOT, digest, load, require, same
+from .b2.intake import ROOT, digest, load, require, same, unique
 from .settle import canonical
 from .settle import digest as sha
 
@@ -99,7 +99,7 @@ def _host(ctx, review, version):
     # Only the designated Git object is an approval. Never trust a CLI
     # flag, a local CPU_OK report, a review mapping or the other stage.
     path = f"reports/audit_r35/{ctx['stage']}_APPROVAL.json"
-    grant = json.loads(_git("show", f"{main}:{path}"))
+    grant = json.loads(_git("show", f"{main}:{path}"), object_pairs_hook=unique)
     check_decision(ctx, review, version, grant)
     require(
         same(grant, load(Path(os.environ["RUA_REVIEW_DIR"]) / "approval.json")),
