@@ -19,8 +19,8 @@ controller fixed when comparing these mechanisms. Preserve the original safety r
 ## R35 · Review before changing policy
 
 1. [A · agy](docs/plans/R35A_SCREEN.md) corrects the decision evidence and screens recovery states after the pre-run checks pass.
-2. [B · Codex](docs/plans/R35B_EXECUTION.md) checks final task status, effective policy and pre-write evidence, then prepares separate synchronous and asynchronous runners.
-3. [Joint review](reports/SYS0_R35_FOLLOWUP_REVIEW.md) qualifies only frozen H1 for a future [synchronous gate](NEXT.md#joint-g3). No R35 implementation has merged into main.
+2. [B3.1 · Codex](docs/plans/R35B_PHYSICS.md) tests whether checking arm contention before a write improves verified completion across 12 pairs. Score physical delivery separately.
+3. [G3 · Codex](NEXT.md#joint-g3) tests frozen H1 on three paths across four conditions. [Two separate simulation decisions](reports/SYS0_R35_B_LAUNCH.md) authorize one batch each. No R35 implementation has merged into main.
 
 Keep the new deadline cohort, asynchronous arbitration and loaded HOLD tests separate.
 

@@ -1,0 +1,12 @@
+{
+  "stage": "B3",
+  "decision": "APPROVE_PHYSICAL",
+  "simulation_only": true,
+  "execution_sha": "4ef62d7796009e6baebe7f2bdf54695caa9e4792",
+  "b13": "e1aaff4fc8bcf55d8fc74968e1f4d0f0225ea898",
+  "config_sha256": "47e2677a7d433090ad1512a714cc485af421cc08279157137ca6b00d8f4a8478",
+  "matrix_sha256": "6298150d621d7a8c056650776797d96ab00d07fca5075e2a74a6a494a72c88fb",
+  "review_sha256": "e2e537283cecb040be3717f5714c17cfefb79e23fba974d4501f379d9b212cca",
+  "count": 24,
+  "reruns": 0
+}

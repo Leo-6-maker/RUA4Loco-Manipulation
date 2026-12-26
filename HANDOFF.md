@@ -2,7 +2,7 @@
 
 更新于 2026-12-26 · [R34 研究终版](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/blob/16d58043c920a9d83d7629c7e8a712540fb0acad/reports/SYS0_R34.md) · [交接快照](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/tree/48f2bcd61ce0501f36fcba111f06e30bff68a679) · [独立审计](reports/SYS0_R34_AUDIT.md) · [R35 分工](NEXT.md) · [全部分支](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/branches)
 
-**R35 进度**　[A1 和 B1 独立复核](reports/SYS0_R35_FOLLOWUP_REVIEW.md)已发布。main 保留 R34 运行基线。[agy](docs/plans/R35A_SCREEN.md) 先交 F7 四文件，完成条件后可做 A2 前缀筛查。[Codex](docs/plans/R35B_EXECUTION.md) 先修结算，再分别交 G3 与 B3 的执行器。新的反事实分支、同步和异步物理运行尚未批准。详见 [当前分工](NEXT.md)。
+**R35 进度**　[主审已分项批准](reports/SYS0_R35_B_LAUNCH.md) [Codex](docs/plans/R35B_PHYSICS.md) 的 B3.1 异步 24 格及 G3 同步 12 格，各限一次隔离仿真。发布时 B 尚无新物理结果。[agy](docs/plans/R35A_SCREEN.md) 已交 F7 v2.1 四文件，A2 前缀筛查已交，待另审。main 保留 R34 运行基线。详见 [当前分工](NEXT.md)。
 
 **科学问题**　在 Go2-X5 移动抓放中，固定底层控制器和可用技能后，执行层何时应该继续、退回底盘重定位、重试或拒绝？分别衡量物理交付、正确拒绝、虚假成功、安全事件与代价。当前实证来自 MuJoCo 仿真。
 
