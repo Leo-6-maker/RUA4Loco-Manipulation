@@ -1,0 +1,316 @@
+{
+  "cache": {
+    "files": 30,
+    "sha256": "e508e8fcfdb58d3104fead0f6d553bae21a539074097347471d9ee24de2c2d5e"
+  },
+  "code": {
+    "scoring": {
+      "research/r35b/judge.py": "3829bed5f124bdf5555a54621b3caff5a40d69e5a81c2045b1d4b478e1876758",
+      "research/r36b/blind.py": "f41e9fce86b8ba6030db550c15096715c374fbee33d77228bf455a439b9a5541",
+      "research/r36b/evidence.py": "207dc0685c6efe14f9af04dcfb98972673e3601823372da740dbd1caa7fec439",
+      "research/r36b/g1/contact.py": "3705226c53b52b7212b383b2833ca4fb1af47b57ff3d8484e66e327f1296cf29",
+      "research/r36b/g1/controls.py": "2f6cdfde1dcc3af8f7acf7c6efca0d23a6dcbf01f4f04f95b97a317e90784706",
+      "research/r36b/g1/grade.py": "ae45650f4502dbb1b4b918f31da7db0d4c43f05994c0250c89eb0a65dedc807b",
+      "research/r36b/g1/join.py": "e3869d7366631625c4fe4dc500b05562b2d9d994dbd82f48ea591992fb72f8aa"
+    },
+    "trees": {
+      "research/r34": {
+        "count": 15,
+        "sha256": "b53c80ed73416e8a5418cfbce3e3718f4600215ae0ff7460bb45e037162da8a1"
+      },
+      "research/r35b": {
+        "count": 50,
+        "sha256": "e0b5265fa7cc46917d40aabd9418f6665c381de6b594d7c709c0ac0d3dbb067e"
+      },
+      "research/r36b": {
+        "count": 28,
+        "sha256": "27d717569510f31ba899e73068055898d682674a7f5058c851df3fff0056208f"
+      },
+      "src/rua": {
+        "count": 101,
+        "sha256": "782fcd77dc6e997a03d1e786f9654a10be82959a3ff69a7d5df15dbe02fd42fb"
+      }
+    },
+    "uv_lock": "44ad6bd4b61bc428be9076f853017bfc56273629f21821348f59ec982ab7285f"
+  },
+  "frozen": {
+    "WbcBridgeCore.cpp.o": "0c96d22781e42c0f62ad9d3641d6840e2a793a9cc99799b09347148773325a83",
+    "arx5_ac1_floating.urdf": "403ce252c525437d66aa361a8a65b90bfe2b69dad0fcb1f7a17109582c7261bc",
+    "base.yaml": "b42c80faa2bb9e910cba0de65e0de9952d9c27643a9184a2475972bc1b642381",
+    "go2_x5.xml": "866fdf1fe40d81f72f430efa49254506588a86e3fc82b8ec60933e8f2c7e997a",
+    "plant34.cpp": "3547caaed83b9a923369532c35c6fa919f1f563570a0fd8ad4653064afb7a8ba",
+    "policy.pt": "b07c2d494a47cdae2a97fd9b2471d8f6f243049741e949414a5d099fa5148e3a",
+    "scene.xml": "f85a5138ea76e4f60fead6281dc6b03b91455c738e4a0266875d3854aef7cec1",
+    "scene_two_station.xml": "a24203efa44762cf10bb0c60d44de2ef8650e2fc95fb7837a167a2ae5f98275a",
+    "solver34.cpp": "f2eb427fe39125df5240f04eec5da537cd2ec942dd5d6fb1da3830a69691956d",
+    "task_floating.info": "0b69bd58db364a01e87331b0e4e777a9684fda18a4f67fa60aee55174f72dcca",
+    "testbed34": "0d555f7018d9fa3fbcfabefd4835b76a63a52766384650cc385eaa91c26a7464"
+  },
+  "matrix": {
+    "cells": 160,
+    "expanded_sha256": "3c9645d101abcf4723275553931923121a49c2ebae4189edd638267dd582218e",
+    "pilot_sha256": "41bd1cb3ed5723501b179b250c60b34d1888dfdbd8ed01329e54f8934efdc06a",
+    "scripts": {
+      "F1": "fd3a360fb8a5696249cf299ffbaa3a9716a6b4fbc8da9a4eef8b9131bdbe3fcf",
+      "F2": "bffdda207d3a645d8175a85a8ef99320bfbac033c3fcb0ab29c513eb1876ebc2",
+      "F3": "d56df1ef83354923e8007e246c9a34e19a7ba5b0c0a0c48b4c3249dfbc70c52c",
+      "F4": "ee0745b630eb23dd04adccff1380e716926e0bf2960a404d4c93b0595aa52cc2",
+      "F6": "b3d154e82abd4799624407168125a7ca9ddb7a1cfb947b68b2b3a709064006ba",
+      "SL": "d48e12d416d1bf9cb46648e3255879fa1ed9673532f06ba34b6cc2c8ab1577cb"
+    }
+  },
+  "runtime": {
+    "blas": {
+      "actual_core": "SkylakeX",
+      "actual_threads": 1,
+      "build": "OpenBLAS 0.3.29  USE64BITINT DYNAMIC_ARCH NO_AFFINITY Haswell MAX_THREADS=64",
+      "name": "libscipy_openblas64_-56d6093b.so",
+      "runtime": "OpenBLAS 0.3.29  USE64BITINT DYNAMIC_ARCH NO_AFFINITY SkylakeX MAX_THREADS=64",
+      "sha256": "0bd815d04b6b54990e3cccc7528fbb696456d09569f533d0390c13f0cdc4dd4a"
+    },
+    "dot_sha256": "077c966d69ddbf342414f8e3723eaf063418263d717ec95954b7dfe58aafe18b",
+    "kernel": "6.18.33.2-microsoft-standard-WSL2",
+    "libc": "glibc 2.39",
+    "machine": "x86_64",
+    "model": "11th Gen Intel(R) Core(TM) i7-1165G7 @ 2.80GHz",
+    "numpy": "2.2.6",
+    "numpy_core_sha256": "baee53945a118d872f22f335606a7a87387ef5bab39e00d1e229a5972f8dc0f7",
+    "numpy_cpu_features": [
+      "AVX",
+      "AVX2",
+      "AVX512BITALG",
+      "AVX512BW",
+      "AVX512CD",
+      "AVX512DQ",
+      "AVX512F",
+      "AVX512IFMA",
+      "AVX512VBMI",
+      "AVX512VBMI2",
+      "AVX512VL",
+      "AVX512VNNI",
+      "AVX512VPOPCNTDQ",
+      "AVX512_CLX",
+      "AVX512_CNL",
+      "AVX512_ICL",
+      "AVX512_SKX",
+      "F16C",
+      "FMA3",
+      "MMX",
+      "POPCNT",
+      "SSE",
+      "SSE2",
+      "SSE3",
+      "SSE41",
+      "SSE42",
+      "SSSE3"
+    ],
+    "python": "3.11.18",
+    "python_sha256": "6f95b6ad5629c8976b64ef0b8d3a06d48882afea8ae812d455bd6bed772605dc",
+    "selected_float64": {
+      "absolute": {
+        "Dd": "AVX512F",
+        "dd": "SSE41"
+      },
+      "add": {
+        "ddd": "AVX2"
+      },
+      "arccos": {
+        "dd": "AVX512_SKX"
+      },
+      "arccosh": {
+        "dd": "AVX512_SKX"
+      },
+      "arcsin": {
+        "dd": "AVX512_SKX"
+      },
+      "arcsinh": {
+        "dd": "AVX512_SKX"
+      },
+      "arctan": {
+        "dd": "AVX512_SKX"
+      },
+      "arctan2": {
+        "ddd": "AVX512_SKX"
+      },
+      "arctanh": {
+        "dd": "AVX512_SKX"
+      },
+      "argmax": {
+        "d": "AVX512_SKX"
+      },
+      "argmin": {
+        "d": "AVX512_SKX"
+      },
+      "cbrt": {
+        "dd": "AVX512_SKX"
+      },
+      "ceil": {
+        "dd": "SSE41"
+      },
+      "cos": {
+        "dd": "AVX512_SKX"
+      },
+      "cosh": {
+        "dd": "AVX512_SKX"
+      },
+      "divide": {
+        "ddd": "AVX2"
+      },
+      "equal": {
+        "dd?": "AVX512_SKX"
+      },
+      "exp": {
+        "dd": "AVX512_SKX"
+      },
+      "exp2": {
+        "dd": "AVX512_SKX"
+      },
+      "expm1": {
+        "dd": "AVX512_SKX"
+      },
+      "floor": {
+        "dd": "SSE41"
+      },
+      "fmax": {
+        "ddd": "AVX512_SKX"
+      },
+      "fmin": {
+        "ddd": "AVX512_SKX"
+      },
+      "frexp": {
+        "ddi": "AVX512_SKX"
+      },
+      "greater": {
+        "dd?": "AVX512_SKX"
+      },
+      "greater_equal": {
+        "dd?": "AVX512_SKX"
+      },
+      "isfinite": {
+        "d?": "SSE41"
+      },
+      "isinf": {
+        "d?": "SSE41"
+      },
+      "isnan": {
+        "d?": "SSE41"
+      },
+      "ldexp": {
+        "did": "AVX512_SKX"
+      },
+      "less": {
+        "dd?": "AVX512_SKX"
+      },
+      "less_equal": {
+        "dd?": "AVX512_SKX"
+      },
+      "log": {
+        "dd": "AVX512_SKX"
+      },
+      "log10": {
+        "dd": "AVX512_SKX"
+      },
+      "log1p": {
+        "dd": "AVX512_SKX"
+      },
+      "log2": {
+        "dd": "AVX512_SKX"
+      },
+      "maximum": {
+        "ddd": "AVX512_SKX"
+      },
+      "minimum": {
+        "ddd": "AVX512_SKX"
+      },
+      "multiply": {
+        "ddd": "AVX2"
+      },
+      "negative": {
+        "dd": "AVX512_SKX"
+      },
+      "not_equal": {
+        "dd?": "AVX512_SKX"
+      },
+      "power": {
+        "ddd": "AVX512_SKX"
+      },
+      "reciprocal": {
+        "dd": "SSE41"
+      },
+      "rint": {
+        "dd": "SSE41"
+      },
+      "signbit": {
+        "d?": "SSE41"
+      },
+      "sin": {
+        "dd": "AVX512_SKX"
+      },
+      "sinh": {
+        "dd": "AVX512_SKX"
+      },
+      "sqrt": {
+        "dd": "SSE41"
+      },
+      "square": {
+        "dd": "SSE41"
+      },
+      "subtract": {
+        "ddd": "AVX2"
+      },
+      "tan": {
+        "dd": "AVX512_SKX"
+      },
+      "tanh": {
+        "dd": "AVX512_SKX"
+      },
+      "trunc": {
+        "dd": "SSE41"
+      }
+    },
+    "threads": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1"
+    }
+  },
+  "schema": "rua.r36b.environment.v1",
+  "scope": "B-side host inputs only",
+  "sdk": {
+    "archive": {
+      "files": 1123,
+      "revision_claim": "6865484ca739228f814a6a1485e0d66db23846c5",
+      "revision_proof": "R18/R32 fingerprints and sparse archive; Git history not attested",
+      "sparse_sha256": "0caf81ea6931dc8dbb6611bca34296f0698f37a0d687cf17985a4e354c884a68"
+    },
+    "binaries": {
+      "_message.abi3.so": "3a60308c1b67d8f21cc2cf5058a01a4e36a35c09d03d31f95a90a7c73b56ffe2",
+      "cygrpc.cpython-312-x86_64-linux-gnu.so": "7c11e0322293e20fadd0c07cd069ed5644828b5ad7fee627b35d2d033271a8d9",
+      "libscipy_openblas64_-4b78795a.so": "ad494a874a8241624183202c0313c67605d648c3b3d6807d899bd6b350347472"
+    },
+    "evidence": "archive and files only; loaded module and descriptor evidence is in XR loopback",
+    "expected_descriptors": [
+      "459b88260a0773f09fcd1b628616c93664d79f397fa97a2ae11739cf0d9aa434",
+      "cc394844a090d06d172555e6ca2ea1aefd0426224435f1e9b2165e48b096603b"
+    ],
+    "interpreter": "python3.12",
+    "modules": {
+      "cerebellum_robot.gateway_pb2": "4d5ec7abd1a1b98193f902efbec5d7075982e7556c23d05acb0819c339d97103",
+      "cerebellum_robot.gateway_pb2_grpc": "3bcada7c01588c4c708f532abd421c1fc576c5c1afb66dbbbb862b7f2f1298da",
+      "cerebellum_robot.rap_bindings": "8ebc0df2074a517e6385ce4f58e182566ff17626ef30244433f33f47137fa7a6",
+      "execution.gateway": "672d6df58370c7dce12c2bee9a3354856f5b5b99b1752a7b0ecf5815fe5fb520",
+      "execution.ipc": "6a087827faeb659dc1daae6c5cdea8048876c7e7b27577e39e7cdbd647024e59",
+      "rap.adapters.mock": "5410cb9c9cc80af1369f447f1ab683ede60a1f34b02374b46a1c66980f8dba85",
+      "rap.client": "9bad052e7513bf2197c4b17d96288e57457040ff4efa0cdb8c5923b01c7902cb",
+      "rap.model": "7dfe3b018320570c4950fe6b236d140210e3a67b032a271257fd1cb89d0a7018",
+      "rap.protocol.rap_pb2": "4ccf6f084504535437c306be4be3c62dd9a6eb9e7000f28597df2338ca26193b",
+      "rap.runtime": "7250f19c7ca3fd35658ec46b77e89ad4e07721e8453d5f0e99d76ac9ed389032",
+      "rap.server": "ccdc19864c7efbc36fe1cfe0d2cd1dd4d6aa33dafc002808929324ca48336a78"
+    },
+    "packages": {
+      "grpcio": "1.86.1",
+      "numpy": "2.5.5",
+      "protobuf": "6.33.6"
+    },
+    "python_sha256": "665275d9e92ca17f6d04903b20c235ff1071d121c0a920ce1e08b6f234c7091a"
+  }
+}
