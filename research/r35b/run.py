@@ -23,6 +23,7 @@ from rua.harness.receipts import OPS
 
 from .example import deliver
 from .judge import score
+from .payload import audit
 from .xr import XRHost
 
 HERE = Path(__file__).resolve().parent
@@ -289,12 +290,14 @@ def main(run_id):
             == ids
             and len(requests) == len(ids) + int(spec["revoke"])
         )
+        result["payload_ok"] = audit(folder, decisions)
         ok = bool(
             ids
             and not extra
             and ids == list(sent)
             and len(ids) == len(apps)
             and transport_ok
+            and result["payload_ok"]
             and all(
                 r["state"] == "sent"
                 and r["received"]
