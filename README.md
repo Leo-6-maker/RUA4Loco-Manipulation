@@ -4,16 +4,19 @@
 
 ## R35 · Independent review and next experiments
 
-**[Simulation decisions and timing analysis](reports/SYS0_R35_B_LAUNCH.md)** · [Joint gate](NEXT.md) · [A · agy](docs/plans/R35A_COUNTERFACTUAL.md) · [B · Codex](docs/plans/R35B_PHYSICS.md)
+**[B3 and G3 results review](reports/SYS0_R35_B_RESULTS.md)** · [Joint gate](NEXT.md) · [A · agy](docs/plans/R35A_COUNTERFACTUAL.md) · [B · Codex](docs/plans/R35B_TIMING.md)
+
+In 12 asynchronous simulation pairs, pre-write arbitration increased full acceptance
+from 9/12 to 12/12. All three gains occurred on XR with 40 ms of added delay.
+Physical delivery and timely supported claims stayed at 12/12 in both groups.
+Direct had no baseline conflicts in this batch, leaving the cross-transport
+mechanism unconfirmed. In a separate synchronous study, all three paths met
+their assigned goals and matched on 84/84 normalized stream comparisons.
+Both single-use runs have concluded. [Earlier results](reports/SYS0_R35_FOLLOWUP_REVIEW.md)
+retain their original scores.
 
 At 15 selected late decisions, neither of the tested recovery routes delivered
-on time. Holding preserved table support in all 15. Public Direct and XR
-reached the delivery window in 8 of 8 assigned cases. Six passed the original
-end-to-end check. Both +40 ms cases returned unknown. The reviewer authorized one isolated
-simulation batch per pinned runner. B3 tests whether pre-write arbitration improves
-verified completion in 12 pairs. G3 checks three execution paths across four conditions.
-These are pending experiments. [Earlier evidence](reports/SYS0_R35_FOLLOWUP_REVIEW.md)
-remains unchanged. [A2 screening](reports/SYS0_R35_A2_REVIEW.md) selected seven states from 36 prefixes.
+on time. Holding preserved table support in all 15. [A2 screening](reports/SYS0_R35_A2_REVIEW.md) selected seven states from 36 prefixes.
 Up to 25 simulated branches are conditionally authorized after the state, scoring and
 runtime checks. Both 10.8 to under 12 second strata remain empty. Implementations remain on separate branches.
 

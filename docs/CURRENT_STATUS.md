@@ -4,11 +4,13 @@
 
 main 包含 R34 的完整公开研究树和历史 CPU 回归。R33 已在专用仿真中完成跨工位携物。R34 原协议 404 条已复核。相同 G1 技能下，平行真值 B1 与 H1 均交付 48/48。带噪严格截止 30/36 对 25/36。H1 避开了一些无效路线，尚未证明所有被拒状态物理不可恢复。未验证安装版完整双桌任务、通用 Runtime 跨场景可靠性或真机。
 
-## R35 双路线后续复核已发布
+## R35 结果复核与下一步
 
-[裁决与独立复算](../reports/SYS0_R35_FOLLOWUP_REVIEW.md) · [联合条件](../NEXT.md#joint-g3) · [agy](plans/R35A_COUNTERFACTUAL.md) · [Codex](plans/R35B_PHYSICS.md)
+[B3 和 G3 独立复算](../reports/SYS0_R35_B_RESULTS.md) · [联合条件](../NEXT.md#joint-g3) · [agy](plans/R35A_COUNTERFACTUAL.md) · [Codex](plans/R35B_TIMING.md)
 
-A 的自然恢复 0/15，桌面 HOLD 保持支撑 15/15，平均少走 0.186 m。F3 s5 的机身系真值横向偏移为 +168.0412 mm，已撤回噪声跨界解释。[最新 A2 筛查](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/blob/910eb2bfd4cbdab61d5c1b09548ab648e8bec5fc/reports/r35a/a2_screen/A2_SCREEN_REPORT.md)提交了 36 条前缀，入选 7/12，T1 两层均为空，[主审](../reports/SYS0_R35_A2_REVIEW.md)有条件批准最多 25 格，检验 3 个拒绝与 4 个放行，尚无新分支结果。B 的公共 Direct/XR 双窗达标 8/8，完整验收 6/8。两格 +40 ms 仍为 unknown。仲裁仅有历史回放证据。G3 已接收 A 的 F7 v2.1 四文件。B1.3 已复审，[两项隔离仿真分别获批](../reports/SYS0_R35_B_LAUNCH.md)。发布时 B3 为 0/24，G3 为 0/12。优先检验写前仲裁能否恢复可信验收。各技术分支未合并。
+A 的自然恢复 0/15，桌面 HOLD 保持支撑 15/15，平均少走 0.186 m。F3 s5 的机身系真值横向偏移为 +168.0412 mm，已撤回噪声跨界解释。[最新 A2 筛查](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/blob/910eb2bfd4cbdab61d5c1b09548ab648e8bec5fc/reports/r35a/a2_screen/A2_SCREEN_REPORT.md)提交了 36 条前缀，入选 7/12，T1 两层均为空，[主审](../reports/SYS0_R35_A2_REVIEW.md)有条件批准最多 25 格，检验 3 个拒绝与 4 个放行，尚无新分支结果。
+
+B 的[历史公共接口](../reports/SYS0_R35_FOLLOWUP_REVIEW.md)双窗达标 8/8，完整验收 6/8，原始分数不变。B3.1 新实验物理交付和按时可信声明均为两组 12/12，完整验收从 9/12 到 12/12，改善仅在 XR +40 ms。Direct 未出现基线冲突。G3 的 12 项分配目标、8 个公共格和 84 项规范化比较均通过。旧许可均已消费。B4 从 24 次闭爪与 F2 重抓的原始轨迹开始，暂不启动新仿真。各技术分支未合并。
 
 ## 早期 E003 基线记录
 

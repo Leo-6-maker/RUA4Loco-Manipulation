@@ -19,8 +19,8 @@ controller fixed when comparing these mechanisms. Preserve the original safety r
 ## R35 · Review before changing policy
 
 1. [A · agy](docs/plans/R35A_COUNTERFACTUAL.md) tests seven matched states after the [screening review](reports/SYS0_R35_A2_REVIEW.md). Check whether BASE can recover any of three refusals and compare ARM with BASE on four permitted cases. Keep the 10.8 to under 12 second strata open for a separate study.
-2. [B3.1 · Codex](docs/plans/R35B_PHYSICS.md) tests whether checking arm contention before a write improves verified completion across 12 pairs. Score physical delivery separately.
-3. [G3 · Codex](NEXT.md#joint-g3) tests frozen H1 on three paths across four conditions. [Two separate simulation decisions](reports/SYS0_R35_B_LAUNCH.md) authorize one batch each. No R35 implementation has merged into main.
+2. [B3 and G3 review](reports/SYS0_R35_B_RESULTS.md) found gains in full acceptance only for XR with 40 ms of added delay. Physical delivery stayed unchanged. The three synchronous paths preserved normalized behavior in four conditions.
+3. [B4 · Codex](docs/plans/R35B_TIMING.md) tests whether the timing of arm selection changes finger contact and grasp quality. Start with archived trajectories and offline decisions. Both prior simulation grants have been consumed. No R35 implementation has merged into main.
 
 Keep the new deadline cohort, asynchronous arbitration and loaded HOLD tests separate.
 
