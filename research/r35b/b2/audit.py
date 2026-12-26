@@ -152,7 +152,6 @@ def command_evidence(folder, data, score, route, session, states):
     decisions = judge._read_csv(folder, "decisions.csv", tuple(HEADER["decisions.csv"]))
     commands = []
     expected_epoch = 1
-    armed = False
     for i, (row, p, d) in enumerate(zip(feed, policy, decisions, strict=True)):
         k = ORIGIN + 5 * i
         s = states[k]
@@ -185,16 +184,15 @@ def command_evidence(folder, data, score, route, session, states):
                 and row[1] - row[2] <= 0.025,
                 "bad proposal",
             )
-            if p[0] == 5:
-                armed = False
-            if p[0] in (1, 3):
+            if p[0] in (1, 3, 4):
                 require(
                     row[28] == 15
                     and not row[38]
-                    and (armed or (row[45] >= 55 and row[43] < 0.035 and abs(row[41]) < 0.08)),
+                    and row[45] >= 55
+                    and row[43] < 0.035
+                    and abs(row[41]) < 0.08,
                     "stance gate",
                 )
-                armed = True
             expected_epoch += int(p[0] in (2, 4))
             commands.append((i, p, int(d["decision_ns"])))
     require(
@@ -337,7 +335,8 @@ def public_binding(folder, data, score, cell):
     task = data["task"]
     require(
         same(final["binding"], binding)
-        and binding["task_id"]
+        and final["task_id"]
+        == binding["task_id"]
         == binding["run_id"]
         == task["task_id"]
         == folder.name
@@ -361,7 +360,7 @@ def public_binding(folder, data, score, cell):
         and binding["transport"] == cell["transport"]
         and binding["async_rt"] is False
         and binding["delay_ms"] == 0
-        and binding["protocol"] == "B1.1-v1/R34"
+        and binding["protocol"] == "B1.3-v1/R34"
         and binding["policy"] == "H1+G1"
         and binding["plant_sha256"]
         == "0d555f7018d9fa3fbcfabefd4835b76a63a52766384650cc385eaa91c26a7464"
@@ -445,11 +444,15 @@ def audit(folder, cell, review, reference):
     )
     result = classify(cell["family"], states, score, agent)
     session = folder.name if route == "reference" else public_binding(folder, data, score, cell)
+    if route != "reference":
+        from ..b13_evidence import verify_public
+
+        verify_public(folder, data, score, cell)
     clocks = command_evidence(folder, data, score, route, session, states)
     late = [
         c["cid"]
         for c in clocks
-        if c["op"] in (1, 3, 5) and any(c[k] for k in c if k.endswith("_late"))
+        if c["op"] in (1, 3, 4, 5) and any(c[k] for k in c if k.endswith("_late"))
     ]
     if route != "reference":
         task = data["task"]

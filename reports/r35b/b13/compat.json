@@ -1,0 +1,17 @@
+{
+  "source": "dfd93cfb8bf8cf1d3a9a17a004f6ce6f3af23e77",
+  "sha256": {
+    "research/r35b/b2/audit.py": "8b3786e72e3cca7f9f008960a393c718e39cd39ee59fa2f15ca2b68179d80e4e",
+    "research/r35b/b2/intake.py": "8cd02f6f28220b7788bb2693a629b0864d9f7b7b753f081ea348fa619ea64988",
+    "tests/r35b/test_b2_joint.py": "83d703827a53be61effdeed277b04e04fa08d99e5a51460252fee6e0ad387544",
+    "src/rua/backends/admission.py": "c698e1608acaa039e7b298f815eb27bc0f5a78d4f08637e0ccc369852e7ed92d",
+    "src/rua/backends/system0.py": "25a3593fb03d602c3b83fb7a415712ebc02be74ba770a6ec60a8c3d0bfeb05e7",
+    "src/rua/harness/mobile.py": "1511d3615ca3fe07bf26ae9fd177b840b0a26b60659bd151986d9cd20bee30fd",
+    "research/r35b/settle.py": "f64dc526587dc3bf6e0e16a7caec9d7df4197aadc3d2d663cc16a7c3bbcac72c",
+    "research/r35b/b13_evidence.py": "63490c497e433b67a2755bb62eac3169109f07b6549e333eb3e580b0d455f136",
+    "research/r35b/b13_gates.py": "853739f28091a7c54bfec7195df967e9b50f8d61e242584ec0b7fb845ec9391e",
+    "research/r35b/b13_policy.py": "7c617358f8abf3f950e3ea64b0de6343b3403b8d7153cbb8c9a1690f3b995d8b",
+    "research/r35b/b13_sdk.py": "9fd01bab4c67eb7c40e3cf1ab00ac5e6d86e0af9fc8c8dc459c785b4cc562822",
+    "research/r35b/b13_terminal.py": "c39893d4e08c0aa29caad4378ec039c71e1f38bbc4529192972cebe9ddc3974b"
+  }
+}

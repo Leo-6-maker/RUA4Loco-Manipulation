@@ -79,6 +79,45 @@ def primitive(op, cid, epoch, xyz=(0.0, 0.0, 0.0), duration=0.0):
     return (float(op), float(cid), float(epoch), *xyz, duration, 0.0, 0.0, 0.0, 0.0, 0.0)
 
 
+def decision_step(policy: Policy, row: Packet):
+    """One shared clock for raw reference, Direct and XR.
+
+    At exactly 4200 run the provider on a disposable copy. Its only
+    admissible transition is its own fresh terminal declaration without a
+    command or any change to command/retry counters. Protection and explicit
+    cancellation are independent of this policy path.
+    """
+    tick = row[0]
+    if tick > 4200 or row[29] or row[4] != 2:
+        return None, IDLE
+    if tick == 4200 and (policy.summary()["claimed_success"] or row[1] - row[2] > 0.025):
+        return None, IDLE
+    staged = deepcopy(policy)
+    packet = staged.step(row)
+    if tick == 4200:
+        info = staged.summary()
+        frozen = (
+            "cid",
+            "last_cmd_tick",
+            "sub_iters",
+            "recovery_attempts",
+            "recovery_actions",
+            "cancel_count",
+            "base_reposition_count",
+            "inhand_polish_count",
+            "walk_wp_idx",
+        )
+        if (
+            tuple(packet) != IDLE
+            or not info["claimed_success"]
+            or info["aborted"]
+            or info["done_tick"] != 4200
+            or any(getattr(policy, k, None) != getattr(staged, k, None) for k in frozen)
+        ):
+            return None, IDLE
+    return staged, packet
+
+
 class MobileTask:
     """A single writer owns policy stepping, cancellation and reconciliation.
 
@@ -188,18 +227,13 @@ class MobileTask:
             proposal = IDLE
         elif cancelling:
             proposal = self._stop(row, epoch, tick)
-        elif tick >= round(self.request.deadline_s * 100):
-            proposal = IDLE
         else:
-            # The frozen H1 provider owns mutable counters, arrays and nested
-            # lists. Keep the committed instance stable for the supervisor.
-            staged = deepcopy(self.policy)
-            proposal = staged.step(row)
+            staged, proposal = decision_step(self.policy, row)
         op = proposal[0]
         if op in (1, 3, 5) and row[1] - row[2] > 0.025:
             raise ValueError("stale command")
-        if op in (1, 3):
-            if not self.armed and not standing(row):
+        if op in (1, 3, 4):
+            if not standing(row):
                 raise ValueError("stance gate")
             if row[28] != 15 or row[38]:
                 raise ValueError("unsettled manipulation")
@@ -245,7 +279,7 @@ class MobileTask:
             return None
         if staged is not None:
             self.policy.__dict__ = vars(staged)
-            if getattr(self.policy, "claimed_success", False) and self._observed_claim is None:
+            if self._observed_claim is None and self.policy.summary()["claimed_success"]:
                 self._observed_claim = tick
         if op == 5:
             self.armed = False
@@ -301,8 +335,10 @@ class MobileTask:
                 raise Unresolved("unbound issuer")
             if result.task_id != self.request.task_id:
                 raise Unresolved("foreign task")
-            if self.state.reason != "eof_pending_evidence" and result.status != "safety":
-                return self.state
+            if result.verified and (
+                self.state.status != "unknown" or self.state.reason != "eof_pending_evidence"
+            ):
+                raise Unresolved("terminal cannot be upgraded")
             self._supervisor = None
             self.state = result
             return self.state

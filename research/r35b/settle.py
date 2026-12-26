@@ -7,7 +7,6 @@ testbed, private run directory and OS. This is not a sandbox for hostile Python.
 from __future__ import annotations
 
 import hashlib
-import inspect
 import json
 import math
 import os
@@ -23,7 +22,7 @@ from rua.backends.system0 import COMMAND, System0Session
 from rua.harness.mobile import TaskResult
 from rua.harness.receipts import OPS, Unresolved, check_proposal
 
-from . import judge
+from . import b13_terminal, judge
 from .payload import agrees
 
 POLICY = "79240c9e577fc33687b3334f12a983740edb2716b88a8fe653df0ceab436f854"
@@ -56,26 +55,29 @@ def require(value, why):
 
 
 def policy_digest(policy, request):
-    cls = type(policy)
-    source = Path(inspect.getfile(cls)).resolve()
+    from .b13_policy import policy_digest as validate
+
+    return validate(policy, request)
+
+
+def verify_runtime(request, session, policy, bind, claim):
+    from .b13_gates import verify_gates
+    from .b13_policy import replay
+
+    gates = verify_gates(session)
+    policy_proof = replay(request, session, policy)
     require(
-        cls.__name__ == "EqualSkillDecisionController"
-        and source == BASE / "r34/policies34.py"
-        and checksum(source) == POLICY
-        and checksum(source.parent / "common34.py") == COMMON,
-        "policy_version",
+        policy_proof["initial_sha256"] == bind["initial_sha256"]
+        and policy_proof["claim_tick"] == claim,
+        "unbound decision stream",
     )
-    require(
-        policy.arm == "H1"
-        and policy.skill == "G1"
-        and policy.duration_ticks == 4200
-        and policy.max_recoveries == request.max_retries
-        and tuple(policy.slot_b_xy) == request.goal_xy
-        and policy.layout == "two_station_parallel"
-        and policy.slot_shift_tick == -1,
-        "policy_configuration",
-    )
-    return POLICY
+    return dict(policy=policy_proof, gates=gates)
+
+
+def initial_digest(policy, request):
+    from .b13_policy import initial_digest as validate
+
+    return validate(policy, request)
 
 
 def binding(task, process):
@@ -109,9 +111,10 @@ def binding(task, process):
         origin_step=ORIGIN,
         policy="H1+G1",
         policy_sha256=policy_digest(task.policy, req),
+        initial_sha256=initial_digest(task.policy, req),
         common_sha256=COMMON,
         plant_sha256=PLANT,
-        protocol="B1.1-v1/R34",
+        protocol="B1.3-v1/R34",
         judge_sha256=checksum(Path(judge.__file__)),
         scheduler=session.scheduler,
         async_rt=session.async_rt,
@@ -266,8 +269,8 @@ def chain(session, bind, physical, events, frames):
         require(entry["owner"] == owner, "wrong_owner")
         if rev and owner == rev["new_owner"]:
             require(p[0] in (2, 4), "post_fence_motion")
-        if p[0] in (1, 3, 5):
-            require(latest < 4200, "late_write")
+        if p[0] in (1, 3, 4, 5):
+            require(tick < 4200 and latest < 4200, "late_write")
         ids.append(cid)
         writes.append((p, send, owner))
         epoch += int(p[0] in (2, 4))
@@ -334,7 +337,8 @@ def chain(session, bind, physical, events, frames):
             and a["apply_step"] >= a["step"],
             "missing_application",
         )
-        if p[0] in (1, 3, 5):
+        if p[0] in (1, 3, 4, 5):
+            require(a["step"] < ORIGIN + LIMIT, "late_receipt")
             require(a["apply_step"] < ORIGIN + LIMIT, "late_application")
     require(not rejected, "explicit_rejection:" + str(rejected))
     return digest(canonical([ledger, session.sent, rev, xr, apps]))
@@ -404,6 +408,8 @@ class SupervisedRun:
         self.sources = {}
         self.receipt_digest = None
         self.fence_evidence = {}
+        self.runtime_evidence = {}
+        self.applications = []
 
     def _source(self, bind):
         t, s = self.task, self.session
@@ -451,13 +457,29 @@ class SupervisedRun:
             or any(r[29] for r, _ in s.rows)
         ):
             return "safety", "protection"
-        if (self.root / "markers.csv").is_file() and judge._markers(self.root)[2]:
-            return "safety", "plant_marker"
+        if (self.root / "markers.csv").is_file():
+            try:
+                if judge._markers(self.root)[2]:
+                    return "safety", "plant_marker"
+            except (OSError, ValueError):
+                if self.process.returncode == 0:
+                    raise
         if self.process.returncode != 0:
             return "failed", "plant_exit"
-        require(s.peer_eof and t.query().reason == "eof_pending_evidence", "no_confirmed_eof")
+        require(
+            s.peer_eof
+            and t.query().status == "unknown"
+            and t.query().reason == "eof_pending_evidence",
+            "no_confirmed_eof",
+        )
+        require(
+            not (s.thread and s.thread.is_alive())
+            and (s.terminal is None or isinstance(s.terminal, EOFError)),
+            "receiver_conflict",
+        )
         self.sources = self._source(bind)
         physical = judge.score(self.root, t.request.goal_xy)
+        self.applications = physical["applications"]
         if physical["safety_stop"] or physical.get("unsafe_step") is not None:
             return "safety", "unsafe_trajectory"
         require(
@@ -468,7 +490,16 @@ class SupervisedRun:
             physical["clean_end"] and physical["safe"] and physical["control_ok"],
             "missing_terminal_or_control",
         )
-        require(not physical["post_cutoff_actions"], "tail_action")
+        # The historical counter includes safety CANCEL. A late stop may
+        # not turn an interrupted task into a successful delivery.
+        late = [a for a in self.applications if a["accepted"] and a["step"] >= ORIGIN + LIMIT]
+        require(
+            len(late) == physical["post_cutoff_actions"]
+            and all(a["event"] == "cancel" for a in late),
+            "tail_action",
+        )
+        if late:
+            require(t.cancel_requested, "unexpected_late_cancel")
         states, _, events = judge._records(self.root)
         frames = match_rows(states, s.rows, ORIGIN)
         if s.revocation:
@@ -480,6 +511,7 @@ class SupervisedRun:
                 {a["id"]: a["mono_ns"] for a in physical["applications"]},
                 {},
             )
+        self.runtime_evidence = verify_runtime(t.request, s, t.policy, bind, t.query().claim_tick)
         self.receipt_digest = chain(s, bind, physical, events, frames)
         result = classify(t, physical, states, frames)
         require(self.sources == self._source(bind), "source_changed")
@@ -517,8 +549,39 @@ class SupervisedRun:
                 t.query().claim_tick,
                 True if status == "verified" else False if status in ("safety", "failed") else None,
             )
+            decision = b13_terminal.resolve(t.query(), decision)
+            s = self.session
+            try:
+                ledger = s.journal.entries() if getattr(s, "journal", None) else []
+                rpc = s.host.evidence if s.host else {}
+                trace = dict(
+                    ledger=ledger,
+                    sent=getattr(s, "sent", {}),
+                    withdrawn=s.withdrawn,
+                    xr=rpc,
+                    revocation=getattr(s, "revocation", {}),
+                    applications=self.applications,
+                )
+                evidence = dict(
+                    sha256=digest(canonical(trace)),
+                    withdrawn=[r["request"] for r in ledger if r["state"] == "withdrawn"],
+                    pending=[
+                        r["request"] for r in ledger if r["state"] not in ("sent", "withdrawn")
+                    ],
+                    rejected=[
+                        [r["id"], r["event"]] for r in self.applications if not r["accepted"]
+                    ],
+                    eof=getattr(s, "peer_eof", False),
+                    online=asdict(t.query()),
+                )
+            except (OSError, ValueError, TypeError, KeyError, AttributeError, sqlite3.Error):
+                evidence = dict(unavailable=True)
+                if decision.verified:
+                    decision = TaskResult(bind["task_id"], "unknown", "forensic_record_missing")
             record = dict(
                 binding=bind,
+                forensic=evidence,
+                runtime=self.runtime_evidence,
                 sources=self.sources,
                 receipt_digest=self.receipt_digest,
                 fence_evidence=self.fence_evidence,
@@ -527,7 +590,9 @@ class SupervisedRun:
                 exit_code=self.process.returncode,
                 **asdict(decision),
             )
-            with (self.root / "settlement.json").open("xb") as f:
-                f.write(canonical(record))
+            try:
+                b13_terminal.archive(self.root, record, decision)
+            except (OSError, ValueError, TypeError):
+                decision = b13_terminal.fail_closed(self.root, decision)
             self._done = t._publish(self, decision)
             return self._done

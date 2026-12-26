@@ -151,7 +151,14 @@ def preflight():
         "preparation cannot grant launch authority",
     )
     require(same(load(MATRIX), allocation()), "matrix differs from frozen design")
-    files = registration["sha256"]
+    # Keep the G2 follow-up manifest immutable. Verify its identity and
+    # overlay only explicitly superseded B1.3 implementation pins.
+    require(
+        digest(MANIFEST) == "6b14017dc53762930e031366bed5c31d3538a93f95a2b4bd8345dd6ed5542256",
+        "old B2 manifest",
+    )
+    changes = load(ROOT / "reports/r35b/b13/compat.json")
+    files = {**registration["sha256"], **changes["sha256"]}
     for required in (
         "research/r35b/b2/matrix.json",
         "research/r34/policies34.py",

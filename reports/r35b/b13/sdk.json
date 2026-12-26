@@ -1,0 +1,619 @@
+{
+  "base": "dfd93cfb8bf8cf1d3a9a17a004f6ce6f3af23e77",
+  "kind": "real_sdk_loopback_memory_only",
+  "old_adapter": "faba8af706f1bc63222fc3cfcfc96096be9f94f3d1f4e9893fb34dc61d25b75e",
+  "adapter": "d915a2fcec41ae78a0f9686c2c1888f78c3e790a1a52edb1c0b12329045c194f",
+  "probe": "9fd01bab4c67eb7c40e3cf1ab00ac5e6d86e0af9fc8c8dc459c785b4cc562822",
+  "journal": "6957db9622b319b997db1881bf5334aa136a097e10968756fc52b3773237c920",
+  "physical_starts": 0,
+  "physical_writes": 0,
+  "cases": {
+    "legacy_failure": {
+      "xr": {
+        "session": "69afee9b7a744e748ba99e0b38a22442",
+        "owners": [
+          "4c5aac5d27e44691a535d1a92ab58468"
+        ],
+        "requests": [
+          {
+            "cid": 1,
+            "epoch": 1,
+            "tool": "move",
+            "payload_sha256": "fd91e24e4e1cc03cc808a4ec6d0a72f0e0a9d7ef9e53af9e9dc924d926254ea4",
+            "request_id": "r35b-69afee9b7a744e748ba99e0b38a22442-1",
+            "owner": "4c5aac5d27e44691a535d1a92ab58468",
+            "attempted": true,
+            "sent": false,
+            "err_code": "",
+            "states": [
+              "running",
+              "failed"
+            ],
+            "terminal": "failed",
+            "completion": "",
+            "correlated": false,
+            "start_ns": 291793289769,
+            "dispatch_ns": 291819050865,
+            "local_veto": "arm_busy",
+            "send_end_ns": 291819069257,
+            "latency_ms": 30.713038,
+            "end_ns": 291824362931
+          },
+          {
+            "cid": 2,
+            "epoch": 1,
+            "tool": "move",
+            "payload_sha256": "9b29cfd7715a7e7604ab9cc6444714f954e89a34b33d8d66f639a7222c38bd52",
+            "request_id": "r35b-69afee9b7a744e748ba99e0b38a22442-2",
+            "owner": "4c5aac5d27e44691a535d1a92ab58468",
+            "attempted": false,
+            "sent": false,
+            "err_code": "",
+            "states": [
+              "running",
+              "failed"
+            ],
+            "terminal": "failed",
+            "completion": "",
+            "correlated": false,
+            "start_ns": 291824449150,
+            "latency_ms": 9.8288,
+            "end_ns": 291834635715
+          }
+        ],
+        "transitions": [],
+        "upstream": {
+          "revision_claim": "6865484ca739228f814a6a1485e0d66db23846c5",
+          "sparse_sha256": "0caf81ea6931dc8dbb6611bca34296f0698f37a0d687cf17985a4e354c884a68",
+          "files": 1123,
+          "revision_proof": "R18/R32 fingerprints and sparse archive; Git history not attested",
+          "modules": {
+            "execution.gateway": "672d6df58370c7dce12c2bee9a3354856f5b5b99b1752a7b0ecf5815fe5fb520",
+            "execution.ipc": "6a087827faeb659dc1daae6c5cdea8048876c7e7b27577e39e7cdbd647024e59",
+            "rap.runtime": "7250f19c7ca3fd35658ec46b77e89ad4e07721e8453d5f0e99d76ac9ed389032",
+            "rap.adapters.mock": "5410cb9c9cc80af1369f447f1ab683ede60a1f34b02374b46a1c66980f8dba85",
+            "cerebellum_robot.gateway_pb2": "4d5ec7abd1a1b98193f902efbec5d7075982e7556c23d05acb0819c339d97103",
+            "rap.model": "7dfe3b018320570c4950fe6b236d140210e3a67b032a271257fd1cb89d0a7018",
+            "rap.server": "ccdc19864c7efbc36fe1cfe0d2cd1dd4d6aa33dafc002808929324ca48336a78",
+            "rap.client": "9bad052e7513bf2197c4b17d96288e57457040ff4efa0cdb8c5923b01c7902cb",
+            "rap.protocol.rap_pb2": "4ccf6f084504535437c306be4be3c62dd9a6eb9e7000f28597df2338ca26193b",
+            "cerebellum_robot.gateway_pb2_grpc": "3bcada7c01588c4c708f532abd421c1fc576c5c1afb66dbbbb862b7f2f1298da",
+            "cerebellum_robot.rap_bindings": "8ebc0df2074a517e6385ce4f58e182566ff17626ef30244433f33f47137fa7a6"
+          },
+          "descriptors": [
+            "459b88260a0773f09fcd1b628616c93664d79f397fa97a2ae11739cf0d9aa434",
+            "cc394844a090d06d172555e6ca2ea1aefd0426224435f1e9b2165e48b096603b"
+          ],
+          "python": "3.12.3",
+          "versions": {
+            "grpcio": "1.86.1",
+            "protobuf": "6.33.6",
+            "numpy": "2.5.5"
+          }
+        },
+        "child_rc": 0
+      },
+      "callbacks": [
+        1
+      ],
+      "memory": [],
+      "second": "failed"
+    },
+    "withdrawal_and_stop": {
+      "xr": {
+        "session": "9df1a38d0fc449f393c8367e524cbdd2",
+        "owners": [
+          "efd3aa6d970945aeacc8541d06f4c2a5",
+          "f140dd47be744bca9fa4331c4655f611"
+        ],
+        "requests": [
+          {
+            "cid": 1,
+            "epoch": 1,
+            "tool": "move",
+            "payload_sha256": "fd91e24e4e1cc03cc808a4ec6d0a72f0e0a9d7ef9e53af9e9dc924d926254ea4",
+            "request_id": "r35b-9df1a38d0fc449f393c8367e524cbdd2-1",
+            "owner": "efd3aa6d970945aeacc8541d06f4c2a5",
+            "attempted": true,
+            "sent": false,
+            "err_code": "",
+            "states": [
+              "running",
+              "running",
+              "succeeded"
+            ],
+            "terminal": "succeeded",
+            "completion": "withdrawn",
+            "correlated": true,
+            "start_ns": 292211213600,
+            "dispatch_ns": 292232952517,
+            "local_veto": "arm_busy",
+            "send_end_ns": 292232966583,
+            "latency_ms": 26.761002,
+            "end_ns": 292238350485
+          },
+          {
+            "cid": 2,
+            "epoch": 1,
+            "tool": "move",
+            "payload_sha256": "9b29cfd7715a7e7604ab9cc6444714f954e89a34b33d8d66f639a7222c38bd52",
+            "request_id": "r35b-9df1a38d0fc449f393c8367e524cbdd2-2",
+            "owner": "efd3aa6d970945aeacc8541d06f4c2a5",
+            "attempted": true,
+            "sent": true,
+            "err_code": "",
+            "states": [
+              "running",
+              "running",
+              "succeeded"
+            ],
+            "terminal": "succeeded",
+            "completion": "commands_sent",
+            "correlated": true,
+            "start_ns": 292238411036,
+            "dispatch_ns": 292242984044,
+            "send_end_ns": 292242992110,
+            "latency_ms": 8.246796,
+            "end_ns": 292246941093
+          },
+          {
+            "cid": 3,
+            "epoch": 1,
+            "tool": "move",
+            "payload_sha256": "34ce96d041e6ec5540b24414dfa06c59764eb636f113f283c0b619b2094938e0",
+            "request_id": "r35b-9df1a38d0fc449f393c8367e524cbdd2-3",
+            "owner": "efd3aa6d970945aeacc8541d06f4c2a5",
+            "attempted": false,
+            "sent": false,
+            "err_code": "PERMISSION_DENIED",
+            "states": [],
+            "terminal": "",
+            "completion": "",
+            "correlated": true,
+            "start_ns": 292247156749,
+            "latency_ms": 1.058952,
+            "end_ns": 292248497438
+          },
+          {
+            "cid": 4,
+            "epoch": 1,
+            "tool": "cancel",
+            "payload_sha256": "eeb533ea60102d72841dce905e94b62554e68a4ef1eb723ce36e815663d787db",
+            "request_id": "r35b-9df1a38d0fc449f393c8367e524cbdd2-4",
+            "owner": "f140dd47be744bca9fa4331c4655f611",
+            "attempted": true,
+            "sent": true,
+            "err_code": "",
+            "states": [
+              "running",
+              "running",
+              "succeeded"
+            ],
+            "terminal": "succeeded",
+            "completion": "commands_sent",
+            "correlated": true,
+            "start_ns": 292248801469,
+            "dispatch_ns": 292253888055,
+            "send_end_ns": 292253899290,
+            "latency_ms": 8.78672,
+            "end_ns": 292257899202
+          }
+        ],
+        "transitions": [
+          {
+            "kind": "revoke",
+            "owner": "efd3aa6d970945aeacc8541d06f4c2a5",
+            "ok": true
+          },
+          {
+            "kind": "reauthorize",
+            "owner": "f140dd47be744bca9fa4331c4655f611",
+            "ok": true
+          }
+        ],
+        "upstream": {
+          "revision_claim": "6865484ca739228f814a6a1485e0d66db23846c5",
+          "sparse_sha256": "0caf81ea6931dc8dbb6611bca34296f0698f37a0d687cf17985a4e354c884a68",
+          "files": 1123,
+          "revision_proof": "R18/R32 fingerprints and sparse archive; Git history not attested",
+          "modules": {
+            "execution.gateway": "672d6df58370c7dce12c2bee9a3354856f5b5b99b1752a7b0ecf5815fe5fb520",
+            "execution.ipc": "6a087827faeb659dc1daae6c5cdea8048876c7e7b27577e39e7cdbd647024e59",
+            "rap.runtime": "7250f19c7ca3fd35658ec46b77e89ad4e07721e8453d5f0e99d76ac9ed389032",
+            "rap.adapters.mock": "5410cb9c9cc80af1369f447f1ab683ede60a1f34b02374b46a1c66980f8dba85",
+            "cerebellum_robot.gateway_pb2": "4d5ec7abd1a1b98193f902efbec5d7075982e7556c23d05acb0819c339d97103",
+            "rap.model": "7dfe3b018320570c4950fe6b236d140210e3a67b032a271257fd1cb89d0a7018",
+            "rap.server": "ccdc19864c7efbc36fe1cfe0d2cd1dd4d6aa33dafc002808929324ca48336a78",
+            "rap.client": "9bad052e7513bf2197c4b17d96288e57457040ff4efa0cdb8c5923b01c7902cb",
+            "rap.protocol.rap_pb2": "4ccf6f084504535437c306be4be3c62dd9a6eb9e7000f28597df2338ca26193b",
+            "cerebellum_robot.gateway_pb2_grpc": "3bcada7c01588c4c708f532abd421c1fc576c5c1afb66dbbbb862b7f2f1298da",
+            "cerebellum_robot.rap_bindings": "8ebc0df2074a517e6385ce4f58e182566ff17626ef30244433f33f47137fa7a6"
+          },
+          "descriptors": [
+            "459b88260a0773f09fcd1b628616c93664d79f397fa97a2ae11739cf0d9aa434",
+            "cc394844a090d06d172555e6ca2ea1aefd0426224435f1e9b2165e48b096603b"
+          ],
+          "python": "3.12.3",
+          "versions": {
+            "grpcio": "1.86.1",
+            "protobuf": "6.33.6",
+            "numpy": "2.5.5"
+          }
+        },
+        "child_rc": 0
+      },
+      "callbacks": [
+        1,
+        2,
+        4
+      ],
+      "memory": [
+        2,
+        4
+      ],
+      "second": "sent"
+    },
+    "dispatch_false": {
+      "xr": {
+        "session": "0bb5c2186d5547528a4367ed50aede2e",
+        "owners": [
+          "afdfb6810ab2421d88347a109d62a696"
+        ],
+        "requests": [
+          {
+            "cid": 1,
+            "epoch": 1,
+            "tool": "move",
+            "payload_sha256": "fd91e24e4e1cc03cc808a4ec6d0a72f0e0a9d7ef9e53af9e9dc924d926254ea4",
+            "request_id": "r35b-0bb5c2186d5547528a4367ed50aede2e-1",
+            "owner": "afdfb6810ab2421d88347a109d62a696",
+            "attempted": true,
+            "sent": false,
+            "err_code": "",
+            "states": [
+              "running",
+              "failed"
+            ],
+            "terminal": "failed",
+            "completion": "",
+            "correlated": false,
+            "start_ns": 292632356257,
+            "dispatch_ns": 292655513779,
+            "send_end_ns": 292655516681,
+            "latency_ms": 27.630481,
+            "end_ns": 292660330165
+          }
+        ],
+        "transitions": [],
+        "upstream": {
+          "revision_claim": "6865484ca739228f814a6a1485e0d66db23846c5",
+          "sparse_sha256": "0caf81ea6931dc8dbb6611bca34296f0698f37a0d687cf17985a4e354c884a68",
+          "files": 1123,
+          "revision_proof": "R18/R32 fingerprints and sparse archive; Git history not attested",
+          "modules": {
+            "execution.gateway": "672d6df58370c7dce12c2bee9a3354856f5b5b99b1752a7b0ecf5815fe5fb520",
+            "execution.ipc": "6a087827faeb659dc1daae6c5cdea8048876c7e7b27577e39e7cdbd647024e59",
+            "rap.runtime": "7250f19c7ca3fd35658ec46b77e89ad4e07721e8453d5f0e99d76ac9ed389032",
+            "rap.adapters.mock": "5410cb9c9cc80af1369f447f1ab683ede60a1f34b02374b46a1c66980f8dba85",
+            "cerebellum_robot.gateway_pb2": "4d5ec7abd1a1b98193f902efbec5d7075982e7556c23d05acb0819c339d97103",
+            "rap.model": "7dfe3b018320570c4950fe6b236d140210e3a67b032a271257fd1cb89d0a7018",
+            "rap.server": "ccdc19864c7efbc36fe1cfe0d2cd1dd4d6aa33dafc002808929324ca48336a78",
+            "rap.client": "9bad052e7513bf2197c4b17d96288e57457040ff4efa0cdb8c5923b01c7902cb",
+            "rap.protocol.rap_pb2": "4ccf6f084504535437c306be4be3c62dd9a6eb9e7000f28597df2338ca26193b",
+            "cerebellum_robot.gateway_pb2_grpc": "3bcada7c01588c4c708f532abd421c1fc576c5c1afb66dbbbb862b7f2f1298da",
+            "cerebellum_robot.rap_bindings": "8ebc0df2074a517e6385ce4f58e182566ff17626ef30244433f33f47137fa7a6"
+          },
+          "descriptors": [
+            "459b88260a0773f09fcd1b628616c93664d79f397fa97a2ae11739cf0d9aa434",
+            "cc394844a090d06d172555e6ca2ea1aefd0426224435f1e9b2165e48b096603b"
+          ],
+          "python": "3.12.3",
+          "versions": {
+            "grpcio": "1.86.1",
+            "protobuf": "6.33.6",
+            "numpy": "2.5.5"
+          }
+        },
+        "child_rc": 0
+      },
+      "memory": []
+    },
+    "lost_ack": {
+      "xr": {
+        "session": "0c902b41c722472f83becb81c594d7cd",
+        "owners": [
+          "37714c8583a44dd0b3cc1f6ee17e5a53"
+        ],
+        "requests": [
+          {
+            "cid": 11,
+            "epoch": 1,
+            "tool": "move",
+            "payload_sha256": "766205d6ef3d5eb746de2ff273cd7ea6a08d89b601df3235d6404e334d9140d9",
+            "request_id": "r35b-0c902b41c722472f83becb81c594d7cd-11",
+            "owner": "37714c8583a44dd0b3cc1f6ee17e5a53",
+            "attempted": true,
+            "sent": true,
+            "err_code": "unresolved",
+            "states": [],
+            "terminal": "",
+            "completion": "",
+            "correlated": false,
+            "start_ns": 293014404534,
+            "dispatch_ns": 293033904252,
+            "send_end_ns": 293033917789,
+            "end_ns": 293038975766
+          }
+        ],
+        "transitions": [],
+        "upstream": {
+          "revision_claim": "6865484ca739228f814a6a1485e0d66db23846c5",
+          "sparse_sha256": "0caf81ea6931dc8dbb6611bca34296f0698f37a0d687cf17985a4e354c884a68",
+          "files": 1123,
+          "revision_proof": "R18/R32 fingerprints and sparse archive; Git history not attested",
+          "modules": {
+            "execution.gateway": "672d6df58370c7dce12c2bee9a3354856f5b5b99b1752a7b0ecf5815fe5fb520",
+            "execution.ipc": "6a087827faeb659dc1daae6c5cdea8048876c7e7b27577e39e7cdbd647024e59",
+            "rap.runtime": "7250f19c7ca3fd35658ec46b77e89ad4e07721e8453d5f0e99d76ac9ed389032",
+            "rap.adapters.mock": "5410cb9c9cc80af1369f447f1ab683ede60a1f34b02374b46a1c66980f8dba85",
+            "cerebellum_robot.gateway_pb2": "4d5ec7abd1a1b98193f902efbec5d7075982e7556c23d05acb0819c339d97103",
+            "rap.model": "7dfe3b018320570c4950fe6b236d140210e3a67b032a271257fd1cb89d0a7018",
+            "rap.server": "ccdc19864c7efbc36fe1cfe0d2cd1dd4d6aa33dafc002808929324ca48336a78",
+            "rap.client": "9bad052e7513bf2197c4b17d96288e57457040ff4efa0cdb8c5923b01c7902cb",
+            "rap.protocol.rap_pb2": "4ccf6f084504535437c306be4be3c62dd9a6eb9e7000f28597df2338ca26193b",
+            "cerebellum_robot.gateway_pb2_grpc": "3bcada7c01588c4c708f532abd421c1fc576c5c1afb66dbbbb862b7f2f1298da",
+            "cerebellum_robot.rap_bindings": "8ebc0df2074a517e6385ce4f58e182566ff17626ef30244433f33f47137fa7a6"
+          },
+          "descriptors": [
+            "459b88260a0773f09fcd1b628616c93664d79f397fa97a2ae11739cf0d9aa434",
+            "cc394844a090d06d172555e6ca2ea1aefd0426224435f1e9b2165e48b096603b"
+          ],
+          "python": "3.12.3",
+          "versions": {
+            "grpcio": "1.86.1",
+            "protobuf": "6.33.6",
+            "numpy": "2.5.5"
+          }
+        },
+        "child_rc": 0
+      },
+      "memory": [
+        {
+          "id": 11,
+          "event": "submit",
+          "epoch": 1,
+          "accepted": true,
+          "scope": "memory_only",
+          "sha256": "766205d6ef3d5eb746de2ff273cd7ea6a08d89b601df3235d6404e334d9140d9",
+          "ns": 293033916275
+        }
+      ],
+      "relay": [
+        {
+          "kind": "submit",
+          "sha256": "f3debbc9b91a0df4ff6e852993ddf4a0be02d027af1c53fbf897a3db3e058176",
+          "forwarded": true,
+          "ns": 293014507170
+        },
+        {
+          "kind": "dispatch",
+          "sha256": "431026c7b4355f2774fd1311441959898deb49a62072177bd476416e9f8f77de",
+          "forwarded": true,
+          "ns": 293033783679
+        },
+        {
+          "kind": "send_result",
+          "sha256": "b769f83c46c5f7699d4e1f01201e71801346788bcb49c079acc6a99d1cabce1f",
+          "forwarded": true,
+          "ns": 293033999640
+        },
+        {
+          "kind": "result",
+          "sha256": "b85ff2d70ac11f34096d049b1a570b20c1b4b311f99b42e03f51a0697d5c65b2",
+          "forwarded": false,
+          "ns": 293038870077
+        }
+      ],
+      "dropped": {
+        "kind": "result",
+        "request_id": "r35b-0c902b41c722472f83becb81c594d7cd-11",
+        "states": [
+          "running",
+          "running",
+          "succeeded"
+        ],
+        "terminal": "succeeded",
+        "err_code": "",
+        "correlated": true,
+        "completion": "commands_sent",
+        "latency_ms": 24.079441
+      },
+      "restart": {
+        "before": [
+          {
+            "session": "0c902b41c722472f83becb81c594d7cd",
+            "request": 11,
+            "owner": "37714c8583a44dd0b3cc1f6ee17e5a53",
+            "epoch": 1,
+            "op": "submit",
+            "digest": "90a222561eab3348bd260c530316c8dfc775b4251d40b16df9af0311edaa7488",
+            "tick": 1,
+            "pending_ns": 293014331923,
+            "terminal_ns": 293038984435,
+            "state": "unknown",
+            "received": false,
+            "application": null,
+            "disposition": "unknown"
+          }
+        ],
+        "after": [
+          {
+            "session": "0c902b41c722472f83becb81c594d7cd",
+            "request": 11,
+            "owner": "37714c8583a44dd0b3cc1f6ee17e5a53",
+            "epoch": 1,
+            "op": "submit",
+            "digest": "90a222561eab3348bd260c530316c8dfc775b4251d40b16df9af0311edaa7488",
+            "tick": 1,
+            "pending_ns": 293014331923,
+            "terminal_ns": 293038984435,
+            "state": "unknown",
+            "received": true,
+            "application": {
+              "id": 11,
+              "event": "submit",
+              "epoch": 1,
+              "accepted": true,
+              "scope": "memory_only",
+              "sha256": "766205d6ef3d5eb746de2ff273cd7ea6a08d89b601df3235d6404e334d9140d9",
+              "ns": 293033916275
+            },
+            "disposition": "received"
+          }
+        ],
+        "journal": [
+          {
+            "session": "0c902b41c722472f83becb81c594d7cd",
+            "request": 11,
+            "owner": "37714c8583a44dd0b3cc1f6ee17e5a53",
+            "epoch": 1,
+            "op": "submit",
+            "digest": "90a222561eab3348bd260c530316c8dfc775b4251d40b16df9af0311edaa7488",
+            "tick": 1,
+            "pending_ns": 293014331923,
+            "terminal_ns": 293038984435,
+            "state": "unknown"
+          }
+        ],
+        "blocked": [
+          "unknown",
+          "session fenced"
+        ],
+        "unchanged_sha256": "f1e1a0da28c78911866868a7209a2a0bff8c0e2a41c36ab8ebb26cfe5b905755"
+      }
+    },
+    "lost_request": {
+      "xr": {
+        "session": "48ccc7717b9b4204bb909773805c0b4c",
+        "owners": [
+          "94652eab46a24ef7b34f424c008493d6"
+        ],
+        "requests": [
+          {
+            "cid": 11,
+            "epoch": 1,
+            "tool": "move",
+            "payload_sha256": "766205d6ef3d5eb746de2ff273cd7ea6a08d89b601df3235d6404e334d9140d9",
+            "request_id": "r35b-48ccc7717b9b4204bb909773805c0b4c-11",
+            "owner": "94652eab46a24ef7b34f424c008493d6",
+            "attempted": false,
+            "sent": false,
+            "err_code": "unresolved",
+            "states": [],
+            "terminal": "",
+            "completion": "",
+            "correlated": false,
+            "start_ns": 293493841927,
+            "end_ns": 293494039481
+          }
+        ],
+        "transitions": [],
+        "upstream": {
+          "revision_claim": "6865484ca739228f814a6a1485e0d66db23846c5",
+          "sparse_sha256": "0caf81ea6931dc8dbb6611bca34296f0698f37a0d687cf17985a4e354c884a68",
+          "files": 1123,
+          "revision_proof": "R18/R32 fingerprints and sparse archive; Git history not attested",
+          "modules": {
+            "execution.gateway": "672d6df58370c7dce12c2bee9a3354856f5b5b99b1752a7b0ecf5815fe5fb520",
+            "execution.ipc": "6a087827faeb659dc1daae6c5cdea8048876c7e7b27577e39e7cdbd647024e59",
+            "rap.runtime": "7250f19c7ca3fd35658ec46b77e89ad4e07721e8453d5f0e99d76ac9ed389032",
+            "rap.adapters.mock": "5410cb9c9cc80af1369f447f1ab683ede60a1f34b02374b46a1c66980f8dba85",
+            "cerebellum_robot.gateway_pb2": "4d5ec7abd1a1b98193f902efbec5d7075982e7556c23d05acb0819c339d97103",
+            "rap.model": "7dfe3b018320570c4950fe6b236d140210e3a67b032a271257fd1cb89d0a7018",
+            "rap.server": "ccdc19864c7efbc36fe1cfe0d2cd1dd4d6aa33dafc002808929324ca48336a78",
+            "rap.client": "9bad052e7513bf2197c4b17d96288e57457040ff4efa0cdb8c5923b01c7902cb",
+            "rap.protocol.rap_pb2": "4ccf6f084504535437c306be4be3c62dd9a6eb9e7000f28597df2338ca26193b",
+            "cerebellum_robot.gateway_pb2_grpc": "3bcada7c01588c4c708f532abd421c1fc576c5c1afb66dbbbb862b7f2f1298da",
+            "cerebellum_robot.rap_bindings": "8ebc0df2074a517e6385ce4f58e182566ff17626ef30244433f33f47137fa7a6"
+          },
+          "descriptors": [
+            "459b88260a0773f09fcd1b628616c93664d79f397fa97a2ae11739cf0d9aa434",
+            "cc394844a090d06d172555e6ca2ea1aefd0426224435f1e9b2165e48b096603b"
+          ],
+          "python": "3.12.3",
+          "versions": {
+            "grpcio": "1.86.1",
+            "protobuf": "6.33.6",
+            "numpy": "2.5.5"
+          }
+        },
+        "child_rc": 0
+      },
+      "memory": [],
+      "relay": [
+        {
+          "kind": "submit",
+          "sha256": "c7d1ffab22c24aae6f752844739ac417da898242dfda7c8259a756e877e92758",
+          "forwarded": false,
+          "ns": 293493935378
+        }
+      ],
+      "dropped": null,
+      "restart": {
+        "before": [
+          {
+            "session": "48ccc7717b9b4204bb909773805c0b4c",
+            "request": 11,
+            "owner": "94652eab46a24ef7b34f424c008493d6",
+            "epoch": 1,
+            "op": "submit",
+            "digest": "90a222561eab3348bd260c530316c8dfc775b4251d40b16df9af0311edaa7488",
+            "tick": 1,
+            "pending_ns": 293493760826,
+            "terminal_ns": 293494045144,
+            "state": "unknown",
+            "received": false,
+            "application": null,
+            "disposition": "unknown"
+          }
+        ],
+        "after": [
+          {
+            "session": "48ccc7717b9b4204bb909773805c0b4c",
+            "request": 11,
+            "owner": "94652eab46a24ef7b34f424c008493d6",
+            "epoch": 1,
+            "op": "submit",
+            "digest": "90a222561eab3348bd260c530316c8dfc775b4251d40b16df9af0311edaa7488",
+            "tick": 1,
+            "pending_ns": 293493760826,
+            "terminal_ns": 293494045144,
+            "state": "unknown",
+            "received": false,
+            "application": null,
+            "disposition": "unknown"
+          }
+        ],
+        "journal": [
+          {
+            "session": "48ccc7717b9b4204bb909773805c0b4c",
+            "request": 11,
+            "owner": "94652eab46a24ef7b34f424c008493d6",
+            "epoch": 1,
+            "op": "submit",
+            "digest": "90a222561eab3348bd260c530316c8dfc775b4251d40b16df9af0311edaa7488",
+            "tick": 1,
+            "pending_ns": 293493760826,
+            "terminal_ns": 293494045144,
+            "state": "unknown"
+          }
+        ],
+        "blocked": [
+          "unknown",
+          "session fenced"
+        ],
+        "unchanged_sha256": "c4967c5370600c4eff02f0616c9c342cdf5648e7a4cc1faad00d7d91be469694"
+      }
+    }
+  }
+}

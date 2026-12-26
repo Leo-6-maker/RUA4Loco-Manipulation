@@ -73,4 +73,14 @@ def test_replay_report_and_optional_archive():
             assert row[f"archived_{key}_sha256"] == row[f"replay_{key}_sha256"]
     if "RUA_B1_ARCHIVE" in os.environ:
         pytest.importorskip("numpy")
-        assert replay.run(Path(os.environ["RUA_B1_ARCHIVE"])) == result
+        current = replay.run(Path(os.environ["RUA_B1_ARCHIVE"]))
+        # B1.3 changes the clock adapter. Keep the old sealed digest pinned
+        # and compare every output, including all other source digests.
+        assert current["sources"].pop("mobile.py") == replay.sha(
+            (root / "src/rua/harness/mobile.py").read_bytes()
+        )
+        assert (
+            result["sources"].pop("mobile.py")
+            == "672042739e3bd1ba53a3188a2f83a6b37d662706eb3285d37ab33b28e907455f"
+        )
+        assert current == result

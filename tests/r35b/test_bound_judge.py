@@ -58,6 +58,8 @@ def example(mod, tmp_path, monkeypatch):
     )
     monkeypatch.setattr(mod, "binding", lambda *args: rec)
     monkeypatch.setattr(mod, "policy_digest", lambda *args: mod.POLICY)
+    # The separate B1.3 replay suites test the full provider and visibility streams.
+    monkeypatch.setattr(mod, "verify_runtime", lambda *_: {"fixture": True})
     control = mod.SupervisedRun(task, proc)
     session.bind(request.task_id)
     session.peer_eof = True
@@ -260,3 +262,103 @@ def test_unauthenticated_session_cannot_enrol(mod, tmp_path):
     t = MobileTask(MobileRequest(tmp_path.name), s, Provider)
     with pytest.raises(ValueError, match="untrusted_endpoint"):
         mod.SupervisedRun(t, NS(pid=1))
+
+
+@pytest.mark.parametrize(
+    "mode,status",
+    [
+        ("normal", "verified"),
+        ("unconfirmed", "unknown"),
+        ("io", "unknown"),
+        ("exit", "failed"),
+        ("prior_failure", "failed"),
+        ("protect", "safety"),
+        ("vetoed", "unknown"),
+        ("disk", "unknown"),
+        ("lost_receipt", "unknown"),
+        ("busy", "unknown"),
+    ],
+)
+def test_b13_terminal_commit(example, monkeypatch, mode, status):
+    from research.r35b import b13_terminal as store
+
+    x = example
+    if mode == "io":
+        x.t._set("unknown", "OSError")
+    if mode == "unconfirmed":
+        x.s.peer_eof = False
+    if mode == "exit":
+        x.p.returncode = 1
+    if mode in ("prior_failure", "protect"):
+        x.t._set("failed", "earlier", False)
+    if mode == "protect":
+        x.p.returncode = 2
+    if mode == "vetoed":
+        x.entry["state"] = "withdrawn"
+        x.s.withdrawn = {1001: dict(reason="arm_busy")}
+    if mode == "lost_receipt":
+        x.entry["state"] = "unknown"
+    if mode == "busy":
+        x.app.update(event="busy", accepted=False)
+    if mode == "disk":
+        original = store._put
+
+        def deny(path, data):
+            if path.name == "settlement.json":
+                raise OSError("simulated failure before terminal commit")
+            return original(path, data)
+
+        monkeypatch.setattr(store, "_put", deny)
+    decision = x.c.finish()
+    assert decision.status == status and x.t.query() is x.c.finish() is decision
+    assert store.read_terminal(x.folder, x.t.request.task_id, x.s.session_id) == decision
+    assert not store.read_terminal(x.folder, "forged", x.s.session_id).verified
+    assert not store.read_terminal(x.folder, x.t.request.task_id, "alien").verified
+    if mode == "disk":
+        assert not (x.folder / "settlement.json").exists()
+        assert decision.reason == "archive_failure"
+    else:
+        final = json.loads((x.folder / "settlement.json").read_text())
+        assert all(final[k] == v for k, v in asdict(decision).items())
+        assert len(final["forensic"]["sha256"]) == 64
+        if mode == "lost_receipt":
+            assert final["forensic"]["pending"] == [1001]
+        if mode == "busy":
+            assert final["forensic"]["rejected"] == [[1001, "busy"]]
+        if mode == "vetoed":
+            assert final["forensic"]["withdrawn"] == [1001]
+        if mode == "normal":
+            final.update(task_id="foreign")
+            (x.folder / "settlement.json").write_text(json.dumps(final))
+            assert not store.read_terminal(x.folder, x.t.request.task_id, x.s.session_id).verified
+
+
+@pytest.mark.parametrize(
+    "receipt,application,valid", [(4199, 4199, True), (4199, 4200, False), (4200, 4200, False)]
+)
+def test_b13_late_receipt_or_physical_use(example, mod, receipt, application, valid):
+    x = example
+    r, *_ = x.s.rows[0]
+    r = list(r)
+    r[0] = 4199
+    x.s.decisions = [(4199, *x.s.decisions[0][1:])]
+    x.entry["tick"] = 4199
+    x.s.sent[1001]["latest_tick"] = 4199
+    x.app.update(
+        tick=receipt, step=mod.ORIGIN + receipt * 5, apply_step=mod.ORIGIN + application * 5
+    )
+
+    def test():
+        return mod.chain(
+            x.s,
+            json.loads(x.c._binding),
+            x.score,
+            [dict(id="1001", event="submit", dx=".02", dy="0", dz="0", dur=".45")],
+            {4199: (tuple(r), 2)},
+        )
+
+    if valid:
+        assert len(test()) == 64
+    else:
+        with pytest.raises(ValueError, match="late_"):
+            test()

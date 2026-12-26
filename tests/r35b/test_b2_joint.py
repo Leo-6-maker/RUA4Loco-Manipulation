@@ -390,6 +390,7 @@ def test_release_evidence_and_legacy_tick_bindings(tmp_path, monkeypatch):
     packet = (4.0, 101.0, 1.0) + (0.0,) * 9
     feed = [0] * 53
     feed[4], feed[5], feed[52] = 2, 1, 4
+    feed[28], feed[45] = 15, 55
     (tmp_path / "feed.bin").write_bytes(parity.BINARY["feed.bin"].pack(*feed))
     (tmp_path / "policy.bin").write_bytes(parity.BINARY["policy.bin"].pack(*packet))
     (tmp_path / "decisions.csv").write_text("tick,arrival_ns,decision_ns,phase\n0,4,5,ABORTED\n")
@@ -434,10 +435,22 @@ def test_release_evidence_and_legacy_tick_bindings(tmp_path, monkeypatch):
 
     def verify():
         return audit.command_evidence(
-            tmp_path, data, dict(applications=[app]), "direct", "fixture", [(0,) * 64]
+            tmp_path,
+            data,
+            dict(applications=[app]),
+            "direct",
+            "fixture",
+            [(0,) * 4 + (15,) + (0,) * 59],
         )
 
     assert verify()[0]["op"] == 4
+    for idx, value in ((45, 54), (43, 0.035), (41, 0.08)):
+        bad = list(feed)
+        bad[idx] = value
+        (tmp_path / "feed.bin").write_bytes(parity.BINARY["feed.bin"].pack(*bad))
+        with pytest.raises(ValueError, match="stance gate"):
+            verify()
+    (tmp_path / "feed.bin").write_bytes(parity.BINARY["feed.bin"].pack(*feed))
     for key, bad in (
         ("epoch", 2),
         ("digest", "changed"),
