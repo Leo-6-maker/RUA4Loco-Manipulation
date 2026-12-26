@@ -1,0 +1,9 @@
+block,slot_b_y_m,weak_candidate_id,strong_candidate_id,pending_release_b_diff,compare_scope,limit_abs_step_excl,limit_tick_excl,weak_release_b_first_active_step,strong_release_b_first_active_step,states_pre_exact,states_first_diff_step,states_first_diff_col,states_max_abs_diff,ticks_pre_exact,ticks_first_diff_row,ticks_max_abs_diff,events_pre_exact,used_ids_pre_set_exact,used_ids_pre_count,agent_stream_pre_exact,agent_stream_first_diff_tick,pair_prefix_all_exact
+1,1.12,T1S2_01,T1S2_02,-0.15Ns (-1.25N) vs -0.186Ns (-1.55N),pre_release_b_first_active,19860,2834,19860,19860,True,,,0.0,True,,0.0,True,True,122,True,,True
+1,1.18,T1S2_04,T1S2_03,-0.15Ns (-1.25N) vs -0.186Ns (-1.55N),pre_release_b_first_active,20045,2871,20045,20045,True,,,0.0,True,,0.0,True,True,126,True,,True
+2,1.12,T1S2_07,T1S2_05,-0.15Ns (-1.25N) vs -0.186Ns (-1.55N),pre_release_b_first_active,20145,2865,20145,20145,True,,,0.0,True,,0.0,True,True,122,True,,True
+2,1.18,T1S2_06,T1S2_08,-0.15Ns (-1.25N) vs -0.186Ns (-1.55N),pre_release_b_first_active,20370,2910,20370,20370,True,,,0.0,True,,0.0,True,True,125,True,,True
+3,1.12,T1S2_12,T1S2_11,-0.15Ns (-1.25N) vs -0.186Ns (-1.55N),pre_release_b_first_active,20285,2895,20285,20285,True,,,0.0,True,,0.0,True,True,124,True,,True
+3,1.18,T1S2_09,T1S2_10,-0.15Ns (-1.25N) vs -0.186Ns (-1.55N),pre_release_b_first_active,20435,2925,20435,20435,True,,,0.0,True,,0.0,True,True,127,True,,True
+4,1.12,T1S2_14,T1S2_16,-0.15Ns (-1.25N) vs -0.186Ns (-1.55N),pre_release_b_first_active,19985,2861,19985,19985,True,,,0.0,True,,0.0,True,True,122,True,,True
+4,1.18,T1S2_15,T1S2_13,-0.15Ns (-1.25N) vs -0.186Ns (-1.55N),pre_release_b_first_active,20200,2904,20200,20200,True,,,0.0,True,,0.0,True,True,125,True,,True

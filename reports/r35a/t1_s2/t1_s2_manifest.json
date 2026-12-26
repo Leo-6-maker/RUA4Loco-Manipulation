@@ -1,0 +1,46 @@
+{
+  "schema_version": "r35a_t1_s2_manifest_v1",
+  "campaign_tag": "v1_20261226",
+  "code_sha": "7d81b20d3c0bcfbe1c373b44d685e769b88c0e90",
+  "t1_s2_matrix_sha256": "c583c9c17699e915842444fab33fd3333af7c0e0aab6322869f4a2360fb75fef",
+  "t1_s2_lock_manifest_sha256": "a9a53993a5fb551de90bc412330700310a0fc398bdf3f362bbd2d6ac693f71fd",
+  "binary_sha256": "c5a5650126cb86e8fe176da6ff91e82351b71b2de8ccbc9fee5f707485dc236a",
+  "frozen_assets_sha256": {
+    "research/r34/PROTOCOL34.md": "9128714293fe43af5b775eb1a4839abeec0489f54ad6b42c30e424dc33fdb6b5",
+    "research/r34/scenes/scene_two_station.xml": "a24203efa44762cf10bb0c60d44de2ef8650e2fc95fb7837a167a2ae5f98275a",
+    "frozen:go2_x5.xml": "866fdf1fe40d81f72f430efa49254506588a86e3fc82b8ec60933e8f2c7e997a",
+    "research/r34/scenes/scene_l_station.xml": "e381ef098b1bae8b85b8687a3aed872435efeed41f68a567bf594947dd9dc19c",
+    "frozen:WbcBridgeCore.cpp.o": "0c96d22781e42c0f62ad9d3641d6840e2a793a9cc99799b09347148773325a83",
+    "frozen:scene.xml": "f85a5138ea76e4f60fead6281dc6b03b91455c738e4a0266875d3854aef7cec1",
+    "frozen:task_floating.info": "0b69bd58db364a01e87331b0e4e777a9684fda18a4f67fa60aee55174f72dcca",
+    "frozen:arx5_ac1_floating.urdf": "403ce252c525437d66aa361a8a65b90bfe2b69dad0fcb1f7a17109582c7261bc",
+    "frozen:N1_s29_175632/policy.pt": "b07c2d494a47cdae2a97fd9b2471d8f6f243049741e949414a5d099fa5148e3a",
+    "frozen:base.yaml": "b42c80faa2bb9e910cba0de65e0de9952d9c27643a9184a2475972bc1b642381",
+    "research/r35a/a2_candidates.json": "489afa7eae2564b8836ce96772695717f1dfe8caa839775fb02a581b1cf55f08"
+  },
+  "allocated_cells": 16,
+  "executed_cells": 16,
+  "missing_cells": 0,
+  "reruns": 0,
+  "counterfactual_starts": 0,
+  "safety_stops": 0,
+  "stop_reason": "completed_all_16_cells",
+  "first_failure": null,
+  "all_pair_prefixes_exact": true,
+  "selected_T1_in_ids": [
+    "T1S2_03",
+    "T1S2_05"
+  ],
+  "selected_T1_out_ids": [],
+  "all_qualified_T1_in_count": 14,
+  "all_qualified_T1_out_count": 0,
+  "below_10_8_watchlist_ids": [],
+  "files_sha256": {
+    "t1_s2_prefix_screen.csv": "6880d17c2ba65d35c83a82c0096eb5e9b36e9afb0dbfbcc03929091a60571d09",
+    "t1_s2_disturbance_telemetry.csv": "bcb7e90fffa8aa097e954f72e1c6a0467aa37ae9669a4cb3c208ea60b9dc8825",
+    "t1_s2_pair_prefix_audit.csv": "f0796703bad27096cf7293a5c3aba5ffc282559bf90e3e3fdc0091980acee07e",
+    "t1_s2_below10_8_watchlist.csv": "39554d662ed67b4722d70e6cdbd2100d2d6cc832eeb9ac914dd3f7986f8cd56e",
+    "t1_s2_candidates_selected.json": "ffd283eb8cbaa172cc88c1edd6dc3e2d7147dc0525c1d9d66f45304aa9a5a0a9",
+    "T1_S2_REPORT.md": "4f095f72da03b02b676543696cbad0ece495eb21432e67d5619d6ef65e1b6392"
+  }
+}
