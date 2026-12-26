@@ -1,0 +1,65 @@
+{
+  "schema_version": "r35a_g3_v2_contract",
+  "route": "R35-A",
+  "owner": "agy",
+  "g3_policy_scope": "frozen_H1_only",
+  "g3_testbed_scope": "testbed34_original_short_120_step_HOLD_only",
+  "description": "Lossless G3 v2 integration contract separating policy-visible task inputs, simulator-only disturbance scripts, and judge-only reference traces & expectations.",
+  "information_boundary": {
+    "policy_visible_file": "inputs.json#g3_online_tasks[*].policy_visible",
+    "simulator_only_file": "inputs.json#g3_online_tasks[*].simulator_only",
+    "judge_only_files": [
+      "judge.json",
+      "trace_hashes.csv"
+    ],
+    "hard_prohibitions": [
+      "Decision policy MUST NOT read simulator_only, judge.json, trace_hashes.csv, future states, fault tables, or reference action sequences.",
+      "Do NOT use testbed35a extended HOLD in place of testbed34 original short 120-step HOLD for G3 sync parity.",
+      "Do NOT compare raw ticks.bin HOLD control columns directly between testbed35a (actual latch target) and legacy testbed34 logs (stale solver value).",
+      "Do NOT treat reports/r35a/codex_g3_fixture.json (v1, 7 traces, 160-row cap, 6-decimal rounded) as a blind test or online G3 input; v1 is diagnostic-only."
+    ]
+  },
+  "conventions": {
+    "units": {
+      "length": "m",
+      "angle": "rad",
+      "time": "s",
+      "force": "N",
+      "velocity": "m/s"
+    },
+    "clocks": {
+      "physics_hz": 500,
+      "control_ipc_hz": 100,
+      "origin_alignment": "step = origin_step + 5 * tick",
+      "strict_42s_window_rel_steps": "[20900, 21000)",
+      "claim_window_rel_steps": "[5*claim_tick - 100, 5*claim_tick)",
+      "deadline_tick": 4200,
+      "tick_4200_policy": "Verification and necessary protective actions only; no new active task motion."
+    },
+    "coordinate_frames": {
+      "world": "MuJoCo Z-up inertial frame; Parallel Station A/B normal +X (yaw=0)",
+      "base_body": "Quadruped base_link (+X forward, +Y left, +Z up); OP_WALK [vx_body, vy_body, wyaw_rad_s]",
+      "ee_site": "ARX-X5 site x5_ee in world frame; OP_MOVE_ARM [dx_world, dy_world, dz_world]",
+      "cube_center": "target_cube freejoint CoM in world frame"
+    },
+    "quaternions": {
+      "feed_ee_quat_indices_11_15": "xyzw",
+      "feed_obj_quat_indices_48_52": "wxyz",
+      "note_for_public_rua_api": "Convert obj_quat wxyz -> xyzw when mapping into public rua.core.types.Pose"
+    },
+    "binary_layout": {
+      "states_bin": "64 IEEE-754 little-endian float64 (<f8) columns per 2 ms step; cols 0..62 physical state hashed; col 63 wall-clock solve_ms excluded from parity hash",
+      "credential_and_wallclock_exclusions": [
+        "events.csv:mono_ns (monotonic wall clock)",
+        "states.bin:col_63 (solve_ms wall clock)",
+        "IPC session auth token / socket path"
+      ]
+    }
+  },
+  "non_g3_exclusions": [
+    "L-station 90-deg scenarios (L34_*) are outside Codex B current parallel two-station target domain.",
+    "Deployable noisy scenarios (D34_*) are outside G3 sync oracle parity gate.",
+    "Counterfactual interventions (ARM, BASE, extended HOLD) are single-point research interventions, NOT online deployable policies.",
+    "reports/r35a/codex_g3_fixture.json (v1) is diagnostic-only and superseded for G3 by reports/r35a/g3_v2/."
+  ]
+}

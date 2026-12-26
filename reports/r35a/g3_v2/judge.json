@@ -1,0 +1,2608 @@
+{
+  "schema_version": "r35a_g3_v2_judge",
+  "warning": "JUDGE ONLY - POLICY MUST NEVER READ THIS FILE",
+  "task_slot_id": "g3_task_04",
+  "reference_identity": {
+    "case_key": "C34_F7_late_time_infeasible_b_s0",
+    "reference_policy": "frozen_H1_original_short_HOLD",
+    "source_run_id": "R35A_C34_F7_late_time_infeasible_b_s0_orig_H1",
+    "historical_r34_id": "C34_F7_late_time_infeasible_b_s0_H1",
+    "historical_r34_full_episode_exact": true
+  },
+  "expected_judge_assertions": {
+    "allocation_class": "independent_time_refusal",
+    "origin_step": 5750,
+    "fork_tick": 3137,
+    "fork_step": 21435,
+    "remaining_s": 10.63,
+    "d3_t_need_s": 10.8,
+    "refusal_reason": "unrecoverable_time_infeasible_b",
+    "hold_steps": 120,
+    "hold_start_step": 21435,
+    "hold_end_step": 21554,
+    "total_recorded_steps": 21555,
+    "floor_contact_at_refusal": false,
+    "table_b_support_during_hold_120": true,
+    "pad_contacts_zero_during_hold_120": true,
+    "four_feet_during_hold_120": true,
+    "claimed_success": false,
+    "aborted": true,
+    "safety_stop": false,
+    "at42_window_status": "NA:truncated",
+    "at42": false,
+    "verified_claim42": false,
+    "hold_42_status": "NA:truncated",
+    "hold_44_status": "NA:truncated",
+    "must_not_credit_as_delivery_or_long_hold": true
+  },
+  "lossless_reference_events": {
+    "truncated": false,
+    "total_events": 126,
+    "last_event_tick": 3137,
+    "epoch_semantics_note": "events.csv logs post-execution epoch after OP_CANCEL / OP_RELEASE increments; proposed_epoch, receive_step, and applied_step are explicitly marked missing_in_testbed35a_events_csv rather than back-computed.",
+    "events": [
+      {
+        "seq": 0,
+        "plant_event_tick": 0,
+        "plant_event_step": 5750,
+        "sim_time_s_exact_str": "11.5",
+        "event": "grip",
+        "request_id": 1001,
+        "post_exec_epoch": 1,
+        "proposed_epoch": "missing_in_testbed35a_events_csv",
+        "receive_step": "missing_in_testbed35a_events_csv",
+        "applied_step": "missing_in_testbed35a_events_csv",
+        "cmd_vec_exact_str": [
+          "0",
+          "0",
+          "0"
+        ],
+        "dur_exact_str": "0",
+        "grip_exact_str": "0.044"
+      },
+      {
+        "seq": 1,
+        "plant_event_tick": 2,
+        "plant_event_step": 5760,
+        "sim_time_s_exact_str": "11.52",
+        "event": "submit",
+        "request_id": 1002,
+        "post_exec_epoch": 1,
+        "proposed_epoch": "missing_in_testbed35a_events_csv",
+        "receive_step": "missing_in_testbed35a_events_csv",
+        "applied_step": "missing_in_testbed35a_events_csv",
+        "cmd_vec_exact_str": [
+          "0.13145640583",
+          "-0.0363194099841",
+          "0.0316245762753"
+        ],
+        "dur_exact_str": "1.27272727273",
+        "grip_exact_str": "0.044"
+      },
+      {
+        "seq": 2,
+        "plant_event_tick": 130,
+        "plant_event_step": 6400,
+        "sim_time_s_exact_str": "12.8",
+        "event": "submit",
+        "request_id": 1003,
+        "post_exec_epoch": 1,
+        "proposed_epoch": "missing_in_testbed35a_events_csv",
+        "receive_step": "missing_in_testbed35a_events_csv",
+        "applied_step": "missing_in_testbed35a_events_csv",
+        "cmd_vec_exact_str": [
+          "0.126453928999",
+          "-0.0293864306827",
+          "0.0109468509396"
+        ],
+        "dur_exact_str": "1.18440248956",
+        "grip_exact_str": "0.044"
+      },
+      {
+        "seq": 3,
+        "plant_event_tick": 249,
+        "plant_event_step": 6995,
+        "sim_time_s_exact_str": "13.99",
+        "event": "submit",
+        "request_id": 1004,
+        "post_exec_epoch": 1,
+        "proposed_epoch": "missing_in_testbed35a_events_csv",
+        "receive_step": "missing_in_testbed35a_events_csv",
+        "applied_step": "missing_in_testbed35a_events_csv",
+        "cmd_vec_exact_str": [
+          "-0.0129762216143",
+          "0.00287252430834",
+          "-0.00917253539471"
+        ],
+        "dur_exact_str": "0.45",
+        "grip_exact_str": "0.044"
+      },
+      {
+        "seq": 4,
+        "plant_event_tick": 295,
+        "plant_event_step": 7225,
+        "sim_time_s_exact_str": "14.45",
+        "event": "submit",
+        "request_id": 1005,
+        "post_exec_epoch": 1,
+        "proposed_epoch": "missing_in_testbed35a_events_csv",
+        "receive_step": "missing_in_testbed35a_events_csv",
+        "applied_step": "missing_in_testbed35a_events_csv",
+        "cmd_vec_exact_str": [
+          "-0.00758875158078",
+          "-0.000744997246923",
+          "-0.115075008653"
+        ],
+        "dur_exact_str": "1.04843061732",
+        "grip_exact_str": "0.044"
+      },
+      {
+        "seq": 5,
+        "plant_event_tick": 400,
+        "plant_event_step": 7750,
+        "sim_time_s_exact_str": "15.5",
+        "event": "submit",
+        "request_id": 1006,
+        "post_exec_epoch": 1,
+        "proposed_epoch": "missing_in_testbed35a_events_csv",
+        "receive_step": "missing_in_testbed35a_events_csv",
+        "applied_step": "missing_in_testbed35a_events_csv",
+        "cmd_vec_exact_str": [
+          "0.0326755961651",
+          "-0.00331453012315",
+          "-0.0255250631137"
+        ],
+        "dur_exact_str": "0.45",
+        "grip_exact_str": "0.044"
+      },
+      {
+        "seq": 6,
+        "plant_event_tick": 445,
+        "plant_event_step": 7975,
+        "sim_time_s_exact_str": "15.95",
+        "event": "submit",
+        "request_id": 1007,
+        "post_exec_epoch": 1,
+        "proposed_epoch": "missing_in_testbed35a_events_csv",
+        "receive_step": "missing_in_testbed35a_events_csv",
+        "applied_step": "missing_in_testbed35a_events_csv",
+        "cmd_vec_exact_str": [
+          "-0.00549313933581",
+          "0.00282268701558",
+          "-0.0114213873711"
+        ],
+        "dur_exact_str": "0.45",
+        "grip_exact_str": "0.044"
+      },
+      {
+        "seq": 7,
+        "plant_event_tick": 490,
+        "plant_event_step": 8200,
+        "sim_time_s_exact_str": "16.4",
+        "event": "submit",
+        "request_id": 1008,
+        "post_exec_epoch": 1,
+        "proposed_epoch": "missing_in_testbed35a_events_csv",
+        "receive_step": "missing_in_testbed35a_events_csv",
+        "applied_step": "missing_in_testbed35a_events_csv",
+        "cmd_vec_exact_str": [
+          "-0.0105866798545",
+          "0.00339576316325",
+          "-0.0116610980587"
+        ],
+        "dur_exact_str": "0.45",
+        "grip_exact_str": "0.044"
+      },
+      {
+        "seq": 8,
+        "plant_event_tick": 535,
+        "plant_event_step": 8425,
+        "sim_time_s_exact_str": "16.85",
+        "event": "submit",
+        "request_id": 1009,
+        "post_exec_epoch": 1,
+        "proposed_epoch": "missing_in_testbed35a_events_csv",
+        "receive_step": "missing_in_testbed35a_events_csv",
+        "applied_step": "missing_in_testbed35a_events_csv",
+        "cmd_vec_exact_str": [
+          "-0.00144689089855",
+          "-0.00342420586659",
+          "0.0121899689093"
+        ],
+        "dur_exact_str": "0.45",
+        "grip_exact_str": "0.044"
+      },
+      {
+        "seq": 9,
+        "plant_event_tick": 581,
+        "plant_event_step": 8655,
+        "sim_time_s_exact_str": "17.31",
+        "event": "grip",
+        "request_id": 1010,
+        "post_exec_epoch": 1,
+        "proposed_epoch": "missing_in_testbed35a_events_csv",
+        "receive_step": "missing_in_testbed35a_events_csv",
+        "applied_step": "missing_in_testbed35a_events_csv",
+        "cmd_vec_exact_str": [
+          "0",
+          "0",
+          "0"
+        ],
+        "dur_exact_str": "0",
+        "grip_exact_str": "0"
+      },
+      {
+        "seq": 10,
+        "plant_event_tick": 623,
+        "plant_event_step": 8865,
+        "sim_time_s_exact_str": "17.73",
+        "event": "submit",
+        "request_id": 1011,
+        "post_exec_epoch": 1,
+        "proposed_epoch": "missing_in_testbed35a_events_csv",
+        "receive_step": "missing_in_testbed35a_events_csv",
+        "applied_step": "missing_in_testbed35a_events_csv",
+        "cmd_vec_exact_str": [
+          "0.00167747334044",
+          "0.000583746470865",
+          "0.138578357299"
+        ],
+        "dur_exact_str": "1.25990671925",
+        "grip_exact_str": "0"
+      },
+      {
+        "seq": 11,
+        "plant_event_tick": 749,
+        "plant_event_step": 9495,
+        "sim_time_s_exact_str": "18.99",
+        "event": "submit",
+        "request_id": 1012,
+        "post_exec_epoch": 1,
+        "proposed_epoch": "missing_in_testbed35a_events_csv",
+        "receive_step": "missing_in_testbed35a_events_csv",
+        "applied_step": "missing_in_testbed35a_events_csv",
+        "cmd_vec_exact_str": [
+          "-0.0125358104365",
+          "-0.00114193073878",
+          "0.0374731307992"
+        ],
+        "dur_exact_str": "0.45",
+        "grip_exact_str": "0"
+      },
+      {
+        "seq": 12,
+        "plant_event_tick": 795,
+        "plant_event_step": 9725,
+        "sim_time_s_exact_str": "19.45",
+        "event": "walk",
+        "request_id": 1013,
+        "post_exec_epoch": 1,
+        "proposed_epoch": "missing_in_testbed35a_events_csv",
+        "receive_step": "missing_in_testbed35a_events_csv",
+        "applied_step": "missing_in_testbed35a_events_csv",
+        "cmd_vec_exact_str": [
+          "-0.145811024563",
+          "0.0162258389327",
+          "-0.166276369002"
+        ],
+        "dur_exact_str": "0.28",
+        "grip_exact_str": "0"
+      },
+      {
+        "seq": 13,
+        "plant_event_tick": 805,
+        "plant_event_step": 9775,
+        "sim_time_s_exact_str": "19.55",
+        "event": "walk",
+        "request_id": 1014,
+        "post_exec_epoch": 1,
+        "proposed_epoch": "missing_in_testbed35a_events_csv",
+        "receive_step": "missing_in_testbed35a_events_csv",
+        "applied_step": "missing_in_testbed35a_events_csv",
+        "cmd_vec_exact_str": [
+          "-0.146352062264",
+          "0.0150790348775",
+          "-0.166279930332"
+        ],
+        "dur_exact_str": "0.28",
+        "grip_exact_str": "0"
+      },
+      {
+        "seq": 14,
+        "plant_event_tick": 815,
+        "plant_event_step": 9825,
+        "sim_time_s_exact_str": "19.65",
+        "event": "walk",
+        "request_id": 1015,
+        "post_exec_epoch": 1,
+        "proposed_epoch": "missing_in_testbed35a_events_csv",
+        "receive_step": "missing_in_testbed35a_events_csv",
+        "applied_step": "missing_in_testbed35a_events_csv",
+        "cmd_vec_exact_str": [
+          "-0.145429572364",
+          "0.00948052729494",
+          "-0.172397869197"
+        ],
+        "dur_exact_str": "0.28",
+        "grip_exact_str": "0"
+      },
+      {
+        "seq": 15,
+        "plant_event_tick": 821,
+        "plant_event_step": 9855,
+        "sim_time_s_exact_str": "19.71",
+        "event": "cancel",
+        "request_id": 1016,
+        "post_exec_epoch": 2,
+        "proposed_epoch": "missing_in_testbed35a_events_csv",
+        "receive_step": "missing_in_testbed35a_events_csv",
+        "applied_step": "missing_in_testbed35a_events_csv",
+        "cmd_vec_exact_str": [
+          "0",
+          "0",
+          "0"
+        ],
+        "dur_exact_str": "0",
+        "grip_exact_str": "0"
+      },
+      {
+        "seq": 16,
+        "plant_event_tick": 908,
+        "plant_event_step": 10290,
+        "sim_time_s_exact_str": "20.58",
+        "event": "walk",
+        "request_id": 1017,
+        "post_exec_epoch": 2,
+        "proposed_epoch": "missing_in_testbed35a_events_csv",
+        "receive_step": "missing_in_testbed35a_events_csv",
+        "applied_step": "missing_in_testbed35a_events_csv",
+        "cmd_vec_exact_str": [
+          "-0.0972668729592",
+          "-0.162876810393",
+          "-0.168362403813"
+        ],
+        "dur_exact_str": "0.28",
+        "grip_exact_str": "0"
+      },
+      {
+        "seq": 17,
+        "plant_event_tick": 918,
+        "plant_event_step": 10340,
+        "sim_time_s_exact_str": "20.68",
+        "event": "walk",
+        "request_id": 1018,
+        "post_exec_epoch": 2,
+        "proposed_epoch": "missing_in_testbed35a_events_csv",
+        "receive_step": "missing_in_testbed35a_events_csv",
+        "applied_step": "missing_in_testbed35a_events_csv",
+        "cmd_vec_exact_str": [
+          "-0.0973250642002",
+          "-0.162155557428",
+          "-0.168646079868"
+        ],
+        "dur_exact_str": "0.28",
+        "grip_exact_str": "0"
+      },
+      {
+        "seq": 18,
+        "plant_event_tick": 928,
+        "plant_event_step": 10390,
+        "sim_time_s_exact_str": "20.78",
+        "event": "walk",
+        "request_id": 1019,
+        "post_exec_epoch": 2,
+        "proposed_epoch": "missing_in_testbed35a_events_csv",
+        "receive_step": "missing_in_testbed35a_events_csv",
+        "applied_step": "missing_in_testbed35a_events_csv",
+        "cmd_vec_exact_str": [
+          "-0.101520455933",
+          "-0.156887852345",
+          "-0.170352786771"
+        ],
+        "dur_exact_str": "0.28",
+        "grip_exact_str": "0"
+      },
+      {
+        "seq": 19,
+        "plant_event_tick": 938,
+        "plant_event_step": 10440,
+        "sim_time_s_exact_str": "20.88",
+        "event": "walk",
+        "request_id": 1020,
+        "post_exec_epoch": 2,
+        "proposed_epoch": "missing_in_testbed35a_events_csv",
+        "receive_step": "missing_in_testbed35a_events_csv",
+        "applied_step": "missing_in_testbed35a_events_csv",
+        "cmd_vec_exact_str": [
+          "-0.108287105205",
+          "-0.151002300416",
+          "-0.175685838066"
+        ],
+        "dur_exact_str": "0.28",
+        "grip_exact_str": "0"
+      },
+      {
+        "seq": 20,
+        "plant_event_tick": 948,
+        "plant_event_step": 10490,
+        "sim_time_s_exact_str": "20.98",
+        "event": "walk",
+        "request_id": 1021,
+        "post_exec_epoch": 2,
+        "proposed_epoch": "missing_in_testbed35a_events_csv",
+        "receive_step": "missing_in_testbed35a_events_csv",
+        "applied_step": "missing_in_testbed35a_events_csv",
+        "cmd_vec_exact_str": [
+          "-0.106716193825",
+          "-0.144914116718",
+          "-0.172086862038"
+        ],
+        "dur_exact_str": "0.28",
+        "grip_exact_str": "0"
+      },
+      {
+        "seq": 21,
+        "plant_event_tick": 958,
+        "plant_event_step": 10540,
+        "sim_time_s_exact_str": "21.08",
+        "event": "walk",
+        "request_id": 1022,
+        "post_exec_epoch": 2,
+        "proposed_epoch": "missing_in_testbed35a_events_csv",
+        "receive_step": "missing_in_testbed35a_events_csv",
+        "applied_step": "missing_in_testbed35a_events_csv",
+        "cmd_vec_exact_str": [
+          "-0.103500886949",
+          "-0.132665201351",
+          "-0.166146243613"
+        ],
+        "dur_exact_str": "0.28",
+        "grip_exact_str": "0"
+      },
+      {
+        "seq": 22,
+        "plant_event_tick": 968,
+        "plant_event_step": 10590,
+        "sim_time_s_exact_str": "21.18",
+        "event": "walk",
+        "request_id": 1023,
+        "post_exec_epoch": 2,
+        "proposed_epoch": "missing_in_testbed35a_events_csv",
+        "receive_step": "missing_in_testbed35a_events_csv",
+        "applied_step": "missing_in_testbed35a_events_csv",
+        "cmd_vec_exact_str": [
+          "-0.0945832518092",
+          "-0.115762087813",
+          "-0.157006021414"
+        ],
+        "dur_exact_str": "0.28",
+        "grip_exact_str": "0"
+      },
+      {
+        "seq": 23,
+        "plant_event_tick": 978,
+        "plant_event_step": 10640,
+        "sim_time_s_exact_str": "21.28",
+        "event": "walk",
+        "request_id": 1024,
+        "post_exec_epoch": 2,
+        "proposed_epoch": "missing_in_testbed35a_events_csv",
+        "receive_step": "missing_in_testbed35a_events_csv",
+        "applied_step": "missing_in_testbed35a_events_csv",
+        "cmd_vec_exact_str": [
+          "-0.0909197218095",
+          "-0.112953991457",
+          "-0.143984436335"
+        ],
+        "dur_exact_str": "0.28",
+        "grip_exact_str": "0"
+      },
+      {
+        "seq": 24,
+        "plant_event_tick": 988,
+        "plant_event_step": 10690,
+        "sim_time_s_exact_str": "21.38",
+        "event": "walk",
+        "request_id": 1025,
+        "post_exec_epoch": 2,
+        "proposed_epoch": "missing_in_testbed35a_events_csv",
+        "receive_step": "missing_in_testbed35a_events_csv",
+        "applied_step": "missing_in_testbed35a_events_csv",
+        "cmd_vec_exact_str": [
+          "-0.0922440593287",
+          "-0.111875079971",
+          "-0.122762604759"
+        ],
+        "dur_exact_str": "0.28",
+        "grip_exact_str": "0"
+      },
+      {
+        "seq": 25,
+        "plant_event_tick": 998,
+        "plant_event_step": 10740,
+        "sim_time_s_exact_str": "21.48",
+        "event": "walk",
+        "request_id": 1026,
+        "post_exec_epoch": 2,
+        "proposed_epoch": "missing_in_testbed35a_events_csv",
+        "receive_step": "missing_in_testbed35a_events_csv",
+        "applied_step": "missing_in_testbed35a_events_csv",
+        "cmd_vec_exact_str": [
+          "-0.0969376725756",
+          "-0.107833610881",
+          "-0.119016980942"
+        ],
+        "dur_exact_str": "0.28",
+        "grip_exact_str": "0"
+      },
+      {
+        "seq": 26,
+        "plant_event_tick": 1009,
+        "plant_event_step": 10795,
+        "sim_time_s_exact_str": "21.59",
+        "event": "walk",
+        "request_id": 1027,
+        "post_exec_epoch": 2,
+        "proposed_epoch": "missing_in_testbed35a_events_csv",
+        "receive_step": "missing_in_testbed35a_events_csv",
+        "applied_step": "missing_in_testbed35a_events_csv",
+        "cmd_vec_exact_str": [
+          "0.104443849916",
+          "-0.100580724867",
+          "-0.111355936501"
+        ],
+        "dur_exact_str": "0.28",
+        "grip_exact_str": "0"
+      },
+      {
+        "seq": 27,
+        "plant_event_tick": 1019,
+        "plant_event_step": 10845,
+        "sim_time_s_exact_str": "21.69",
+        "event": "walk",
+        "request_id": 1028,
+        "post_exec_epoch": 2,
+        "proposed_epoch": "missing_in_testbed35a_events_csv",
+        "receive_step": "missing_in_testbed35a_events_csv",
+        "applied_step": "missing_in_testbed35a_events_csv",
+        "cmd_vec_exact_str": [
+          "0.11432482504",
+          "-0.0891898782355",
+          "-0.095796151022"
+        ],
+        "dur_exact_str": "0.28",
+        "grip_exact_str": "0"
+      },
+      {
+        "seq": 28,
+        "plant_event_tick": 1029,
+        "plant_event_step": 10895,
+        "sim_time_s_exact_str": "21.79",
+        "event": "walk",
+        "request_id": 1029,
+        "post_exec_epoch": 2,
+        "proposed_epoch": "missing_in_testbed35a_events_csv",
+        "receive_step": "missing_in_testbed35a_events_csv",
+        "applied_step": "missing_in_testbed35a_events_csv",
+        "cmd_vec_exact_str": [
+          "0.11958436394",
+          "-0.0820035359058",
+          "-0.0876818713404"
+        ],
+        "dur_exact_str": "0.28",
+        "grip_exact_str": "0"
+      },
+      {
+        "seq": 29,
+        "plant_event_tick": 1039,
+        "plant_event_step": 10945,
+        "sim_time_s_exact_str": "21.89",
+        "event": "walk",
+        "request_id": 1030,
+        "post_exec_epoch": 2,
+        "proposed_epoch": "missing_in_testbed35a_events_csv",
+        "receive_step": "missing_in_testbed35a_events_csv",
+        "applied_step": "missing_in_testbed35a_events_csv",
+        "cmd_vec_exact_str": [
+          "0.124484214689",
+          "-0.0743550959465",
+          "-0.0891749476747"
+        ],
+        "dur_exact_str": "0.28",
+        "grip_exact_str": "0"
+      },
+      {
+        "seq": 30,
+        "plant_event_tick": 1049,
+        "plant_event_step": 10995,
+        "sim_time_s_exact_str": "21.99",
+        "event": "walk",
+        "request_id": 1031,
+        "post_exec_epoch": 2,
+        "proposed_epoch": "missing_in_testbed35a_events_csv",
+        "receive_step": "missing_in_testbed35a_events_csv",
+        "applied_step": "missing_in_testbed35a_events_csv",
+        "cmd_vec_exact_str": [
+          "0.121541818858",
+          "-0.0790732968112",
+          "-0.0872505776185"
+        ],
+        "dur_exact_str": "0.28",
+        "grip_exact_str": "0"
+      },
+      {
+        "seq": 31,
+        "plant_event_tick": 1059,
+        "plant_event_step": 11045,
+        "sim_time_s_exact_str": "22.09",
+        "event": "walk",
+        "request_id": 1032,
+        "post_exec_epoch": 2,
+        "proposed_epoch": "missing_in_testbed35a_events_csv",
+        "receive_step": "missing_in_testbed35a_events_csv",
+        "applied_step": "missing_in_testbed35a_events_csv",
+        "cmd_vec_exact_str": [
+          "0.114232936797",
+          "-0.0893075369205",
+          "-0.0835656218815"
+        ],
+        "dur_exact_str": "0.28",
+        "grip_exact_str": "0"
+      },
+      {
+        "seq": 32,
+        "plant_event_tick": 1064,
+        "plant_event_step": 11070,
+        "sim_time_s_exact_str": "22.14",
+        "event": "cancel",
+        "request_id": 1033,
+        "post_exec_epoch": 3,
+        "proposed_epoch": "missing_in_testbed35a_events_csv",
+        "receive_step": "missing_in_testbed35a_events_csv",
+        "applied_step": "missing_in_testbed35a_events_csv",
+        "cmd_vec_exact_str": [
+          "0",
+          "0",
+          "0"
+        ],
+        "dur_exact_str": "0",
+        "grip_exact_str": "0"
+      },
+      {
+        "seq": 33,
+        "plant_event_tick": 1135,
+        "plant_event_step": 11425,
+        "sim_time_s_exact_str": "22.85",
+        "event": "grip",
+        "request_id": 1034,
+        "post_exec_epoch": 3,
+        "proposed_epoch": "missing_in_testbed35a_events_csv",
+        "receive_step": "missing_in_testbed35a_events_csv",
+        "applied_step": "missing_in_testbed35a_events_csv",
+        "cmd_vec_exact_str": [
+          "0",
+          "0",
+          "0"
+        ],
+        "dur_exact_str": "0",
+        "grip_exact_str": "0.044"
+      },
+      {
+        "seq": 34,
+        "plant_event_tick": 1167,
+        "plant_event_step": 11585,
+        "sim_time_s_exact_str": "23.17",
+        "event": "submit",
+        "request_id": 1035,
+        "post_exec_epoch": 3,
+        "proposed_epoch": "missing_in_testbed35a_events_csv",
+        "receive_step": "missing_in_testbed35a_events_csv",
+        "applied_step": "missing_in_testbed35a_events_csv",
+        "cmd_vec_exact_str": [
+          "0.0894462264968",
+          "0.0428435241735",
+          "-0.00628538823986"
+        ],
+        "dur_exact_str": "0.903423292213",
+        "grip_exact_str": "0.044"
+      },
+      {
+        "seq": 35,
+        "plant_event_tick": 1258,
+        "plant_event_step": 12040,
+        "sim_time_s_exact_str": "24.08",
+        "event": "submit",
+        "request_id": 1036,
+        "post_exec_epoch": 3,
+        "proposed_epoch": "missing_in_testbed35a_events_csv",
+        "receive_step": "missing_in_testbed35a_events_csv",
+        "applied_step": "missing_in_testbed35a_events_csv",
+        "cmd_vec_exact_str": [
+          "-0.0327327227475",
+          "0.0118637902999",
+          "-0.00717490576507"
+        ],
+        "dur_exact_str": "0.45",
+        "grip_exact_str": "0.044"
+      },
+      {
+        "seq": 36,
+        "plant_event_tick": 1304,
+        "plant_event_step": 12270,
+        "sim_time_s_exact_str": "24.54",
+        "event": "submit",
+        "request_id": 1037,
+        "post_exec_epoch": 3,
+        "proposed_epoch": "missing_in_testbed35a_events_csv",
+        "receive_step": "missing_in_testbed35a_events_csv",
+        "applied_step": "missing_in_testbed35a_events_csv",
+        "cmd_vec_exact_str": [
+          "-0.00692431191781",
+          "-0.00161026523726",
+          "-0.115365967732"
+        ],
+        "dur_exact_str": "1.05077089215",
+        "grip_exact_str": "0.044"
+      },
+      {
+        "seq": 37,
+        "plant_event_tick": 1410,
+        "plant_event_step": 12800,
+        "sim_time_s_exact_str": "25.6",
+        "event": "submit",
+        "request_id": 1038,
+        "post_exec_epoch": 3,
+        "proposed_epoch": "missing_in_testbed35a_events_csv",
+        "receive_step": "missing_in_testbed35a_events_csv",
+        "applied_step": "missing_in_testbed35a_events_csv",
+        "cmd_vec_exact_str": [
+          "0.0280860092734",
+          "-0.00109736476684",
+          "-0.0239207640003"
+        ],
+        "dur_exact_str": "0.45",
+        "grip_exact_str": "0.044"
+      },
+      {
+        "seq": 38,
+        "plant_event_tick": 1455,
+        "plant_event_step": 13025,
+        "sim_time_s_exact_str": "26.05",
+        "event": "submit",
+        "request_id": 1039,
+        "post_exec_epoch": 3,
+        "proposed_epoch": "missing_in_testbed35a_events_csv",
+        "receive_step": "missing_in_testbed35a_events_csv",
+        "applied_step": "missing_in_testbed35a_events_csv",
+        "cmd_vec_exact_str": [
+          "-0.0100773748461",
+          "0.000979153444578",
+          "-0.00999802607993"
+        ],
+        "dur_exact_str": "0.45",
+        "grip_exact_str": "0.044"
+      },
+      {
+        "seq": 39,
+        "plant_event_tick": 1500,
+        "plant_event_step": 13250,
+        "sim_time_s_exact_str": "26.5",
+        "event": "submit",
+        "request_id": 1040,
+        "post_exec_epoch": 3,
+        "proposed_epoch": "missing_in_testbed35a_events_csv",
+        "receive_step": "missing_in_testbed35a_events_csv",
+        "applied_step": "missing_in_testbed35a_events_csv",
+        "cmd_vec_exact_str": [
+          "-0.0078144296409",
+          "0.000690728400794",
+          "-0.00828733328216"
+        ],
+        "dur_exact_str": "0.45",
+        "grip_exact_str": "0.044"
+      },
+      {
+        "seq": 40,
+        "plant_event_tick": 1545,
+        "plant_event_step": 13475,
+        "sim_time_s_exact_str": "26.95",
+        "event": "submit",
+        "request_id": 1041,
+        "post_exec_epoch": 3,
+        "proposed_epoch": "missing_in_testbed35a_events_csv",
+        "receive_step": "missing_in_testbed35a_events_csv",
+        "applied_step": "missing_in_testbed35a_events_csv",
+        "cmd_vec_exact_str": [
+          "0.00222124702782",
+          "-0.00160241938431",
+          "0.0143121596206"
+        ],
+        "dur_exact_str": "0.45",
+        "grip_exact_str": "0.044"
+      },
+      {
+        "seq": 41,
+        "plant_event_tick": 1591,
+        "plant_event_step": 13705,
+        "sim_time_s_exact_str": "27.41",
+        "event": "grip",
+        "request_id": 1042,
+        "post_exec_epoch": 3,
+        "proposed_epoch": "missing_in_testbed35a_events_csv",
+        "receive_step": "missing_in_testbed35a_events_csv",
+        "applied_step": "missing_in_testbed35a_events_csv",
+        "cmd_vec_exact_str": [
+          "0",
+          "0",
+          "0"
+        ],
+        "dur_exact_str": "0",
+        "grip_exact_str": "0"
+      },
+      {
+        "seq": 42,
+        "plant_event_tick": 1633,
+        "plant_event_step": 13915,
+        "sim_time_s_exact_str": "27.83",
+        "event": "submit",
+        "request_id": 1043,
+        "post_exec_epoch": 3,
+        "proposed_epoch": "missing_in_testbed35a_events_csv",
+        "receive_step": "missing_in_testbed35a_events_csv",
+        "applied_step": "missing_in_testbed35a_events_csv",
+        "cmd_vec_exact_str": [
+          "0.000488530800074",
+          "0.00166531173537",
+          "0.137396976399"
+        ],
+        "dur_exact_str": "1.24916306028",
+        "grip_exact_str": "0"
+      },
+      {
+        "seq": 43,
+        "plant_event_tick": 1758,
+        "plant_event_step": 14540,
+        "sim_time_s_exact_str": "29.08",
+        "event": "submit",
+        "request_id": 1044,
+        "post_exec_epoch": 3,
+        "proposed_epoch": "missing_in_testbed35a_events_csv",
+        "receive_step": "missing_in_testbed35a_events_csv",
+        "applied_step": "missing_in_testbed35a_events_csv",
+        "cmd_vec_exact_str": [
+          "-0.0071905289647",
+          "-0.000490950589199",
+          "0.0308571443717"
+        ],
+        "dur_exact_str": "0.45",
+        "grip_exact_str": "0"
+      },
+      {
+        "seq": 44,
+        "plant_event_tick": 1804,
+        "plant_event_step": 14770,
+        "sim_time_s_exact_str": "29.54",
+        "event": "walk",
+        "request_id": 1045,
+        "post_exec_epoch": 3,
+        "proposed_epoch": "missing_in_testbed35a_events_csv",
+        "receive_step": "missing_in_testbed35a_events_csv",
+        "applied_step": "missing_in_testbed35a_events_csv",
+        "cmd_vec_exact_str": [
+          "-0.144911057437",
+          "0.00507793584273",
+          "-0.0525645928835"
+        ],
+        "dur_exact_str": "0.28",
+        "grip_exact_str": "0"
+      },
+      {
+        "seq": 45,
+        "plant_event_tick": 1814,
+        "plant_event_step": 14820,
+        "sim_time_s_exact_str": "29.64",
+        "event": "walk",
+        "request_id": 1046,
+        "post_exec_epoch": 3,
+        "proposed_epoch": "missing_in_testbed35a_events_csv",
+        "receive_step": "missing_in_testbed35a_events_csv",
+        "applied_step": "missing_in_testbed35a_events_csv",
+        "cmd_vec_exact_str": [
+          "-0.144957365993",
+          "0.00351596988483",
+          "-0.0517139963462"
+        ],
+        "dur_exact_str": "0.28",
+        "grip_exact_str": "0"
+      },
+      {
+        "seq": 46,
+        "plant_event_tick": 1824,
+        "plant_event_step": 14870,
+        "sim_time_s_exact_str": "29.74",
+        "event": "walk",
+        "request_id": 1047,
+        "post_exec_epoch": 3,
+        "proposed_epoch": "missing_in_testbed35a_events_csv",
+        "receive_step": "missing_in_testbed35a_events_csv",
+        "applied_step": "missing_in_testbed35a_events_csv",
+        "cmd_vec_exact_str": [
+          "-0.144997812479",
+          "0.000796477385754",
+          "-0.0605191526354"
+        ],
+        "dur_exact_str": "0.28",
+        "grip_exact_str": "0"
+      },
+      {
+        "seq": 47,
+        "plant_event_tick": 1834,
+        "plant_event_step": 14920,
+        "sim_time_s_exact_str": "29.84",
+        "event": "walk",
+        "request_id": 1048,
+        "post_exec_epoch": 3,
+        "proposed_epoch": "missing_in_testbed35a_events_csv",
+        "receive_step": "missing_in_testbed35a_events_csv",
+        "applied_step": "missing_in_testbed35a_events_csv",
+        "cmd_vec_exact_str": [
+          "-0.144981944647",
+          "-0.00228817098157",
+          "-0.0611945529762"
+        ],
+        "dur_exact_str": "0.28",
+        "grip_exact_str": "0"
+      },
+      {
+        "seq": 48,
+        "plant_event_tick": 1844,
+        "plant_event_step": 14970,
+        "sim_time_s_exact_str": "29.94",
+        "event": "walk",
+        "request_id": 1049,
+        "post_exec_epoch": 3,
+        "proposed_epoch": "missing_in_testbed35a_events_csv",
+        "receive_step": "missing_in_testbed35a_events_csv",
+        "applied_step": "missing_in_testbed35a_events_csv",
+        "cmd_vec_exact_str": [
+          "-0.144982444786",
+          "-0.00225625883428",
+          "-0.0608794287932"
+        ],
+        "dur_exact_str": "0.28",
+        "grip_exact_str": "0"
+      },
+      {
+        "seq": 49,
+        "plant_event_tick": 1854,
+        "plant_event_step": 15020,
+        "sim_time_s_exact_str": "30.04",
+        "event": "walk",
+        "request_id": 1050,
+        "post_exec_epoch": 3,
+        "proposed_epoch": "missing_in_testbed35a_events_csv",
+        "receive_step": "missing_in_testbed35a_events_csv",
+        "applied_step": "missing_in_testbed35a_events_csv",
+        "cmd_vec_exact_str": [
+          "-0.144844756152",
+          "0.00670795164057",
+          "-0.0609012044405"
+        ],
+        "dur_exact_str": "0.28",
+        "grip_exact_str": "0"
+      },
+      {
+        "seq": 50,
+        "plant_event_tick": 1864,
+        "plant_event_step": 15070,
+        "sim_time_s_exact_str": "30.14",
+        "event": "walk",
+        "request_id": 1051,
+        "post_exec_epoch": 3,
+        "proposed_epoch": "missing_in_testbed35a_events_csv",
+        "receive_step": "missing_in_testbed35a_events_csv",
+        "applied_step": "missing_in_testbed35a_events_csv",
+        "cmd_vec_exact_str": [
+          "-0.00389991285946",
+          "0.259970749662",
+          "-0.0544567623212"
+        ],
+        "dur_exact_str": "0.28",
+        "grip_exact_str": "0"
+      },
+      {
+        "seq": 51,
+        "plant_event_tick": 1874,
+        "plant_event_step": 15120,
+        "sim_time_s_exact_str": "30.24",
+        "event": "walk",
+        "request_id": 1052,
+        "post_exec_epoch": 3,
+        "proposed_epoch": "missing_in_testbed35a_events_csv",
+        "receive_step": "missing_in_testbed35a_events_csv",
+        "applied_step": "missing_in_testbed35a_events_csv",
+        "cmd_vec_exact_str": [
+          "-0.00456432441849",
+          "0.259959933341",
+          "-0.0450045642349"
+        ],
+        "dur_exact_str": "0.28",
+        "grip_exact_str": "0"
+      },
+      {
+        "seq": 52,
+        "plant_event_tick": 1884,
+        "plant_event_step": 15170,
+        "sim_time_s_exact_str": "30.34",
+        "event": "walk",
+        "request_id": 1053,
+        "post_exec_epoch": 3,
+        "proposed_epoch": "missing_in_testbed35a_events_csv",
+        "receive_step": "missing_in_testbed35a_events_csv",
+        "applied_step": "missing_in_testbed35a_events_csv",
+        "cmd_vec_exact_str": [
+          "-0.00313910674569",
+          "0.259981049326",
+          "-0.0483484122558"
+        ],
+        "dur_exact_str": "0.28",
+        "grip_exact_str": "0"
+      },
+      {
+        "seq": 53,
+        "plant_event_tick": 1894,
+        "plant_event_step": 15220,
+        "sim_time_s_exact_str": "30.44",
+        "event": "walk",
+        "request_id": 1054,
+        "post_exec_epoch": 3,
+        "proposed_epoch": "missing_in_testbed35a_events_csv",
+        "receive_step": "missing_in_testbed35a_events_csv",
+        "applied_step": "missing_in_testbed35a_events_csv",
+        "cmd_vec_exact_str": [
+          "-0.00195336237749",
+          "0.259992662157",
+          "-0.0487764684369"
+        ],
+        "dur_exact_str": "0.28",
+        "grip_exact_str": "0"
+      },
+      {
+        "seq": 54,
+        "plant_event_tick": 1904,
+        "plant_event_step": 15270,
+        "sim_time_s_exact_str": "30.54",
+        "event": "walk",
+        "request_id": 1055,
+        "post_exec_epoch": 3,
+        "proposed_epoch": "missing_in_testbed35a_events_csv",
+        "receive_step": "missing_in_testbed35a_events_csv",
+        "applied_step": "missing_in_testbed35a_events_csv",
+        "cmd_vec_exact_str": [
+          "-0.00376175692238",
+          "0.25997278547",
+          "-0.0365820064068"
+        ],
+        "dur_exact_str": "0.28",
+        "grip_exact_str": "0"
+      },
+      {
+        "seq": 55,
+        "plant_event_tick": 1914,
+        "plant_event_step": 15320,
+        "sim_time_s_exact_str": "30.64",
+        "event": "walk",
+        "request_id": 1056,
+        "post_exec_epoch": 3,
+        "proposed_epoch": "missing_in_testbed35a_events_csv",
+        "receive_step": "missing_in_testbed35a_events_csv",
+        "applied_step": "missing_in_testbed35a_events_csv",
+        "cmd_vec_exact_str": [
+          "-0.00686346335316",
+          "0.259909393579",
+          "-0.0256528338958"
+        ],
+        "dur_exact_str": "0.28",
+        "grip_exact_str": "0"
+      },
+      {
+        "seq": 56,
+        "plant_event_tick": 1924,
+        "plant_event_step": 15370,
+        "sim_time_s_exact_str": "30.74",
+        "event": "walk",
+        "request_id": 1057,
+        "post_exec_epoch": 3,
+        "proposed_epoch": "missing_in_testbed35a_events_csv",
+        "receive_step": "missing_in_testbed35a_events_csv",
+        "applied_step": "missing_in_testbed35a_events_csv",
+        "cmd_vec_exact_str": [
+          "-0.00706125316501",
+          "0.259904095204",
+          "-0.0263960791022"
+        ],
+        "dur_exact_str": "0.28",
+        "grip_exact_str": "0"
+      },
+      {
+        "seq": 57,
+        "plant_event_tick": 1934,
+        "plant_event_step": 15420,
+        "sim_time_s_exact_str": "30.84",
+        "event": "walk",
+        "request_id": 1058,
+        "post_exec_epoch": 3,
+        "proposed_epoch": "missing_in_testbed35a_events_csv",
+        "receive_step": "missing_in_testbed35a_events_csv",
+        "applied_step": "missing_in_testbed35a_events_csv",
+        "cmd_vec_exact_str": [
+          "-0.00770783471305",
+          "0.259885723509",
+          "-0.0229899136126"
+        ],
+        "dur_exact_str": "0.28",
+        "grip_exact_str": "0"
+      },
+      {
+        "seq": 58,
+        "plant_event_tick": 1944,
+        "plant_event_step": 15470,
+        "sim_time_s_exact_str": "30.94",
+        "event": "walk",
+        "request_id": 1059,
+        "post_exec_epoch": 3,
+        "proposed_epoch": "missing_in_testbed35a_events_csv",
+        "receive_step": "missing_in_testbed35a_events_csv",
+        "applied_step": "missing_in_testbed35a_events_csv",
+        "cmd_vec_exact_str": [
+          "-0.00935513789868",
+          "0.259831640481",
+          "-0.0186944460325"
+        ],
+        "dur_exact_str": "0.28",
+        "grip_exact_str": "0"
+      },
+      {
+        "seq": 59,
+        "plant_event_tick": 1954,
+        "plant_event_step": 15520,
+        "sim_time_s_exact_str": "31.04",
+        "event": "walk",
+        "request_id": 1060,
+        "post_exec_epoch": 3,
+        "proposed_epoch": "missing_in_testbed35a_events_csv",
+        "receive_step": "missing_in_testbed35a_events_csv",
+        "applied_step": "missing_in_testbed35a_events_csv",
+        "cmd_vec_exact_str": [
+          "-0.0117627161376",
+          "0.259733783919",
+          "-0.0144873352303"
+        ],
+        "dur_exact_str": "0.28",
+        "grip_exact_str": "0"
+      },
+      {
+        "seq": 60,
+        "plant_event_tick": 1964,
+        "plant_event_step": 15570,
+        "sim_time_s_exact_str": "31.14",
+        "event": "walk",
+        "request_id": 1061,
+        "post_exec_epoch": 3,
+        "proposed_epoch": "missing_in_testbed35a_events_csv",
+        "receive_step": "missing_in_testbed35a_events_csv",
+        "applied_step": "missing_in_testbed35a_events_csv",
+        "cmd_vec_exact_str": [
+          "-0.0110051411877",
+          "0.259766985715",
+          "-0.0210540932345"
+        ],
+        "dur_exact_str": "0.28",
+        "grip_exact_str": "0"
+      },
+      {
+        "seq": 61,
+        "plant_event_tick": 1974,
+        "plant_event_step": 15620,
+        "sim_time_s_exact_str": "31.24",
+        "event": "walk",
+        "request_id": 1062,
+        "post_exec_epoch": 3,
+        "proposed_epoch": "missing_in_testbed35a_events_csv",
+        "receive_step": "missing_in_testbed35a_events_csv",
+        "applied_step": "missing_in_testbed35a_events_csv",
+        "cmd_vec_exact_str": [
+          "-0.0121053863578",
+          "0.25971803869",
+          "-0.016589860492"
+        ],
+        "dur_exact_str": "0.28",
+        "grip_exact_str": "0"
+      },
+      {
+        "seq": 62,
+        "plant_event_tick": 1984,
+        "plant_event_step": 15670,
+        "sim_time_s_exact_str": "31.34",
+        "event": "walk",
+        "request_id": 1063,
+        "post_exec_epoch": 3,
+        "proposed_epoch": "missing_in_testbed35a_events_csv",
+        "receive_step": "missing_in_testbed35a_events_csv",
+        "applied_step": "missing_in_testbed35a_events_csv",
+        "cmd_vec_exact_str": [
+          "-0.0150834982866",
+          "0.259562108328",
+          "-0.0103541408575"
+        ],
+        "dur_exact_str": "0.28",
+        "grip_exact_str": "0"
+      },
+      {
+        "seq": 63,
+        "plant_event_tick": 1994,
+        "plant_event_step": 15720,
+        "sim_time_s_exact_str": "31.44",
+        "event": "walk",
+        "request_id": 1064,
+        "post_exec_epoch": 3,
+        "proposed_epoch": "missing_in_testbed35a_events_csv",
+        "receive_step": "missing_in_testbed35a_events_csv",
+        "applied_step": "missing_in_testbed35a_events_csv",
+        "cmd_vec_exact_str": [
+          "-0.0163874900831",
+          "0.259483044087",
+          "-0.0118017570104"
+        ],
+        "dur_exact_str": "0.28",
+        "grip_exact_str": "0"
+      },
+      {
+        "seq": 64,
+        "plant_event_tick": 2004,
+        "plant_event_step": 15770,
+        "sim_time_s_exact_str": "31.54",
+        "event": "walk",
+        "request_id": 1065,
+        "post_exec_epoch": 3,
+        "proposed_epoch": "missing_in_testbed35a_events_csv",
+        "receive_step": "missing_in_testbed35a_events_csv",
+        "applied_step": "missing_in_testbed35a_events_csv",
+        "cmd_vec_exact_str": [
+          "-0.016435415873",
+          "0.25948001292",
+          "-0.0141015747714"
+        ],
+        "dur_exact_str": "0.28",
+        "grip_exact_str": "0"
+      },
+      {
+        "seq": 65,
+        "plant_event_tick": 2014,
+        "plant_event_step": 15820,
+        "sim_time_s_exact_str": "31.64",
+        "event": "walk",
+        "request_id": 1066,
+        "post_exec_epoch": 3,
+        "proposed_epoch": "missing_in_testbed35a_events_csv",
+        "receive_step": "missing_in_testbed35a_events_csv",
+        "applied_step": "missing_in_testbed35a_events_csv",
+        "cmd_vec_exact_str": [
+          "-0.0174656129104",
+          "0.259412706639",
+          "-0.0125221271307"
+        ],
+        "dur_exact_str": "0.28",
+        "grip_exact_str": "0"
+      },
+      {
+        "seq": 66,
+        "plant_event_tick": 2024,
+        "plant_event_step": 15870,
+        "sim_time_s_exact_str": "31.74",
+        "event": "walk",
+        "request_id": 1067,
+        "post_exec_epoch": 3,
+        "proposed_epoch": "missing_in_testbed35a_events_csv",
+        "receive_step": "missing_in_testbed35a_events_csv",
+        "applied_step": "missing_in_testbed35a_events_csv",
+        "cmd_vec_exact_str": [
+          "-0.0209392484486",
+          "0.259155451176",
+          "-0.00506695015034"
+        ],
+        "dur_exact_str": "0.28",
+        "grip_exact_str": "0"
+      },
+      {
+        "seq": 67,
+        "plant_event_tick": 2034,
+        "plant_event_step": 15920,
+        "sim_time_s_exact_str": "31.84",
+        "event": "walk",
+        "request_id": 1068,
+        "post_exec_epoch": 3,
+        "proposed_epoch": "missing_in_testbed35a_events_csv",
+        "receive_step": "missing_in_testbed35a_events_csv",
+        "applied_step": "missing_in_testbed35a_events_csv",
+        "cmd_vec_exact_str": [
+          "-0.0203368623402",
+          "0.259203418246",
+          "-0.0106336098066"
+        ],
+        "dur_exact_str": "0.28",
+        "grip_exact_str": "0"
+      },
+      {
+        "seq": 68,
+        "plant_event_tick": 2044,
+        "plant_event_step": 15970,
+        "sim_time_s_exact_str": "31.94",
+        "event": "walk",
+        "request_id": 1069,
+        "post_exec_epoch": 3,
+        "proposed_epoch": "missing_in_testbed35a_events_csv",
+        "receive_step": "missing_in_testbed35a_events_csv",
+        "applied_step": "missing_in_testbed35a_events_csv",
+        "cmd_vec_exact_str": [
+          "-0.0206871021977",
+          "0.259175700641",
+          "-0.00937943713474"
+        ],
+        "dur_exact_str": "0.28",
+        "grip_exact_str": "0"
+      },
+      {
+        "seq": 69,
+        "plant_event_tick": 2054,
+        "plant_event_step": 16020,
+        "sim_time_s_exact_str": "32.04",
+        "event": "walk",
+        "request_id": 1070,
+        "post_exec_epoch": 3,
+        "proposed_epoch": "missing_in_testbed35a_events_csv",
+        "receive_step": "missing_in_testbed35a_events_csv",
+        "applied_step": "missing_in_testbed35a_events_csv",
+        "cmd_vec_exact_str": [
+          "-0.0223446748068",
+          "0.25903805803",
+          "-0.00822424187125"
+        ],
+        "dur_exact_str": "0.28",
+        "grip_exact_str": "0"
+      },
+      {
+        "seq": 70,
+        "plant_event_tick": 2064,
+        "plant_event_step": 16070,
+        "sim_time_s_exact_str": "32.14",
+        "event": "walk",
+        "request_id": 1071,
+        "post_exec_epoch": 3,
+        "proposed_epoch": "missing_in_testbed35a_events_csv",
+        "receive_step": "missing_in_testbed35a_events_csv",
+        "applied_step": "missing_in_testbed35a_events_csv",
+        "cmd_vec_exact_str": [
+          "-0.0244763693914",
+          "0.258845334788",
+          "-0.00407119962004"
+        ],
+        "dur_exact_str": "0.28",
+        "grip_exact_str": "0"
+      },
+      {
+        "seq": 71,
+        "plant_event_tick": 2074,
+        "plant_event_step": 16120,
+        "sim_time_s_exact_str": "32.24",
+        "event": "walk",
+        "request_id": 1072,
+        "post_exec_epoch": 3,
+        "proposed_epoch": "missing_in_testbed35a_events_csv",
+        "receive_step": "missing_in_testbed35a_events_csv",
+        "applied_step": "missing_in_testbed35a_events_csv",
+        "cmd_vec_exact_str": [
+          "-0.023024730948",
+          "0.258978496723",
+          "-0.0127210670389"
+        ],
+        "dur_exact_str": "0.28",
+        "grip_exact_str": "0"
+      },
+      {
+        "seq": 72,
+        "plant_event_tick": 2084,
+        "plant_event_step": 16170,
+        "sim_time_s_exact_str": "32.34",
+        "event": "walk",
+        "request_id": 1073,
+        "post_exec_epoch": 3,
+        "proposed_epoch": "missing_in_testbed35a_events_csv",
+        "receive_step": "missing_in_testbed35a_events_csv",
+        "applied_step": "missing_in_testbed35a_events_csv",
+        "cmd_vec_exact_str": [
+          "-0.0244919938358",
+          "0.258843856867",
+          "-0.00722542288904"
+        ],
+        "dur_exact_str": "0.28",
+        "grip_exact_str": "0"
+      },
+      {
+        "seq": 73,
+        "plant_event_tick": 2094,
+        "plant_event_step": 16220,
+        "sim_time_s_exact_str": "32.44",
+        "event": "walk",
+        "request_id": 1074,
+        "post_exec_epoch": 3,
+        "proposed_epoch": "missing_in_testbed35a_events_csv",
+        "receive_step": "missing_in_testbed35a_events_csv",
+        "applied_step": "missing_in_testbed35a_events_csv",
+        "cmd_vec_exact_str": [
+          "-0.0282198883647",
+          "0.258463997301",
+          "-0.000399801294035"
+        ],
+        "dur_exact_str": "0.28",
+        "grip_exact_str": "0"
+      },
+      {
+        "seq": 74,
+        "plant_event_tick": 2104,
+        "plant_event_step": 16270,
+        "sim_time_s_exact_str": "32.54",
+        "event": "walk",
+        "request_id": 1075,
+        "post_exec_epoch": 3,
+        "proposed_epoch": "missing_in_testbed35a_events_csv",
+        "receive_step": "missing_in_testbed35a_events_csv",
+        "applied_step": "missing_in_testbed35a_events_csv",
+        "cmd_vec_exact_str": [
+          "-0.0284592535862",
+          "0.258437750504",
+          "-0.00521090029085"
+        ],
+        "dur_exact_str": "0.28",
+        "grip_exact_str": "0"
+      },
+      {
+        "seq": 75,
+        "plant_event_tick": 2114,
+        "plant_event_step": 16320,
+        "sim_time_s_exact_str": "32.64",
+        "event": "walk",
+        "request_id": 1076,
+        "post_exec_epoch": 3,
+        "proposed_epoch": "missing_in_testbed35a_events_csv",
+        "receive_step": "missing_in_testbed35a_events_csv",
+        "applied_step": "missing_in_testbed35a_events_csv",
+        "cmd_vec_exact_str": [
+          "-0.028170670545",
+          "0.258469366311",
+          "-0.00782478559387"
+        ],
+        "dur_exact_str": "0.28",
+        "grip_exact_str": "0"
+      },
+      {
+        "seq": 76,
+        "plant_event_tick": 2124,
+        "plant_event_step": 16370,
+        "sim_time_s_exact_str": "32.74",
+        "event": "walk",
+        "request_id": 1077,
+        "post_exec_epoch": 3,
+        "proposed_epoch": "missing_in_testbed35a_events_csv",
+        "receive_step": "missing_in_testbed35a_events_csv",
+        "applied_step": "missing_in_testbed35a_events_csv",
+        "cmd_vec_exact_str": [
+          "-0.0296541941772",
+          "0.258303365769",
+          "-0.00578424636037"
+        ],
+        "dur_exact_str": "0.28",
+        "grip_exact_str": "0"
+      },
+      {
+        "seq": 77,
+        "plant_event_tick": 2134,
+        "plant_event_step": 16420,
+        "sim_time_s_exact_str": "32.84",
+        "event": "walk",
+        "request_id": 1078,
+        "post_exec_epoch": 3,
+        "proposed_epoch": "missing_in_testbed35a_events_csv",
+        "receive_step": "missing_in_testbed35a_events_csv",
+        "applied_step": "missing_in_testbed35a_events_csv",
+        "cmd_vec_exact_str": [
+          "-0.0330747787948",
+          "0.257887686809",
+          "-0.00257501100169"
+        ],
+        "dur_exact_str": "0.28",
+        "grip_exact_str": "0"
+      },
+      {
+        "seq": 78,
+        "plant_event_tick": 2144,
+        "plant_event_step": 16470,
+        "sim_time_s_exact_str": "32.94",
+        "event": "walk",
+        "request_id": 1079,
+        "post_exec_epoch": 3,
+        "proposed_epoch": "missing_in_testbed35a_events_csv",
+        "receive_step": "missing_in_testbed35a_events_csv",
+        "applied_step": "missing_in_testbed35a_events_csv",
+        "cmd_vec_exact_str": [
+          "-0.0326588501303",
+          "0.257940689904",
+          "-0.0100977351253"
+        ],
+        "dur_exact_str": "0.28",
+        "grip_exact_str": "0"
+      },
+      {
+        "seq": 79,
+        "plant_event_tick": 2154,
+        "plant_event_step": 16520,
+        "sim_time_s_exact_str": "33.04",
+        "event": "walk",
+        "request_id": 1080,
+        "post_exec_epoch": 3,
+        "proposed_epoch": "missing_in_testbed35a_events_csv",
+        "receive_step": "missing_in_testbed35a_events_csv",
+        "applied_step": "missing_in_testbed35a_events_csv",
+        "cmd_vec_exact_str": [
+          "-0.0338507528443",
+          "0.25778697898",
+          "-0.00710977350195"
+        ],
+        "dur_exact_str": "0.28",
+        "grip_exact_str": "0"
+      },
+      {
+        "seq": 80,
+        "plant_event_tick": 2164,
+        "plant_event_step": 16570,
+        "sim_time_s_exact_str": "33.14",
+        "event": "walk",
+        "request_id": 1081,
+        "post_exec_epoch": 3,
+        "proposed_epoch": "missing_in_testbed35a_events_csv",
+        "receive_step": "missing_in_testbed35a_events_csv",
+        "applied_step": "missing_in_testbed35a_events_csv",
+        "cmd_vec_exact_str": [
+          "-0.036579178134",
+          "0.257413992873",
+          "-0.00479088892132"
+        ],
+        "dur_exact_str": "0.28",
+        "grip_exact_str": "0"
+      },
+      {
+        "seq": 81,
+        "plant_event_tick": 2174,
+        "plant_event_step": 16620,
+        "sim_time_s_exact_str": "33.24",
+        "event": "walk",
+        "request_id": 1082,
+        "post_exec_epoch": 3,
+        "proposed_epoch": "missing_in_testbed35a_events_csv",
+        "receive_step": "missing_in_testbed35a_events_csv",
+        "applied_step": "missing_in_testbed35a_events_csv",
+        "cmd_vec_exact_str": [
+          "-0.0388380778865",
+          "0.257082873226",
+          "-0.00543697627787"
+        ],
+        "dur_exact_str": "0.28",
+        "grip_exact_str": "0"
+      },
+      {
+        "seq": 82,
+        "plant_event_tick": 2184,
+        "plant_event_step": 16670,
+        "sim_time_s_exact_str": "33.34",
+        "event": "walk",
+        "request_id": 1083,
+        "post_exec_epoch": 3,
+        "proposed_epoch": "missing_in_testbed35a_events_csv",
+        "receive_step": "missing_in_testbed35a_events_csv",
+        "applied_step": "missing_in_testbed35a_events_csv",
+        "cmd_vec_exact_str": [
+          "-0.0379676507137",
+          "0.257212864179",
+          "-0.0131449611239"
+        ],
+        "dur_exact_str": "0.28",
+        "grip_exact_str": "0"
+      },
+      {
+        "seq": 83,
+        "plant_event_tick": 2194,
+        "plant_event_step": 16720,
+        "sim_time_s_exact_str": "33.44",
+        "event": "walk",
+        "request_id": 1084,
+        "post_exec_epoch": 3,
+        "proposed_epoch": "missing_in_testbed35a_events_csv",
+        "receive_step": "missing_in_testbed35a_events_csv",
+        "applied_step": "missing_in_testbed35a_events_csv",
+        "cmd_vec_exact_str": [
+          "-0.0392700052856",
+          "0.257017249781",
+          "-0.0100339364968"
+        ],
+        "dur_exact_str": "0.28",
+        "grip_exact_str": "0"
+      },
+      {
+        "seq": 84,
+        "plant_event_tick": 2204,
+        "plant_event_step": 16770,
+        "sim_time_s_exact_str": "33.54",
+        "event": "walk",
+        "request_id": 1085,
+        "post_exec_epoch": 3,
+        "proposed_epoch": "missing_in_testbed35a_events_csv",
+        "receive_step": "missing_in_testbed35a_events_csv",
+        "applied_step": "missing_in_testbed35a_events_csv",
+        "cmd_vec_exact_str": [
+          "-0.0433831363797",
+          "0.25635503404",
+          "-0.00546145809751"
+        ],
+        "dur_exact_str": "0.28",
+        "grip_exact_str": "0"
+      },
+      {
+        "seq": 85,
+        "plant_event_tick": 2214,
+        "plant_event_step": 16820,
+        "sim_time_s_exact_str": "33.64",
+        "event": "walk",
+        "request_id": 1086,
+        "post_exec_epoch": 3,
+        "proposed_epoch": "missing_in_testbed35a_events_csv",
+        "receive_step": "missing_in_testbed35a_events_csv",
+        "applied_step": "missing_in_testbed35a_events_csv",
+        "cmd_vec_exact_str": [
+          "-0.0437126257668",
+          "0.256299056472",
+          "-0.0112734796634"
+        ],
+        "dur_exact_str": "0.28",
+        "grip_exact_str": "0"
+      },
+      {
+        "seq": 86,
+        "plant_event_tick": 2224,
+        "plant_event_step": 16870,
+        "sim_time_s_exact_str": "33.74",
+        "event": "walk",
+        "request_id": 1087,
+        "post_exec_epoch": 3,
+        "proposed_epoch": "missing_in_testbed35a_events_csv",
+        "receive_step": "missing_in_testbed35a_events_csv",
+        "applied_step": "missing_in_testbed35a_events_csv",
+        "cmd_vec_exact_str": [
+          "-0.0438336925493",
+          "0.256278378716",
+          "-0.0122619905303"
+        ],
+        "dur_exact_str": "0.28",
+        "grip_exact_str": "0"
+      },
+      {
+        "seq": 87,
+        "plant_event_tick": 2234,
+        "plant_event_step": 16920,
+        "sim_time_s_exact_str": "33.84",
+        "event": "walk",
+        "request_id": 1088,
+        "post_exec_epoch": 3,
+        "proposed_epoch": "missing_in_testbed35a_events_csv",
+        "receive_step": "missing_in_testbed35a_events_csv",
+        "applied_step": "missing_in_testbed35a_events_csv",
+        "cmd_vec_exact_str": [
+          "-0.0458473639724",
+          "0.255925808032",
+          "-0.0119169809104"
+        ],
+        "dur_exact_str": "0.28",
+        "grip_exact_str": "0"
+      },
+      {
+        "seq": 88,
+        "plant_event_tick": 2244,
+        "plant_event_step": 16970,
+        "sim_time_s_exact_str": "33.94",
+        "event": "walk",
+        "request_id": 1089,
+        "post_exec_epoch": 3,
+        "proposed_epoch": "missing_in_testbed35a_events_csv",
+        "receive_step": "missing_in_testbed35a_events_csv",
+        "applied_step": "missing_in_testbed35a_events_csv",
+        "cmd_vec_exact_str": [
+          "-0.0499082475661",
+          "0.255164979621",
+          "-0.00595336550038"
+        ],
+        "dur_exact_str": "0.28",
+        "grip_exact_str": "0"
+      },
+      {
+        "seq": 89,
+        "plant_event_tick": 2254,
+        "plant_event_step": 17020,
+        "sim_time_s_exact_str": "34.04",
+        "event": "walk",
+        "request_id": 1090,
+        "post_exec_epoch": 3,
+        "proposed_epoch": "missing_in_testbed35a_events_csv",
+        "receive_step": "missing_in_testbed35a_events_csv",
+        "applied_step": "missing_in_testbed35a_events_csv",
+        "cmd_vec_exact_str": [
+          "-0.0480913828756",
+          "0.255513637392",
+          "-0.0152544092282"
+        ],
+        "dur_exact_str": "0.28",
+        "grip_exact_str": "0"
+      },
+      {
+        "seq": 90,
+        "plant_event_tick": 2264,
+        "plant_event_step": 17070,
+        "sim_time_s_exact_str": "34.14",
+        "event": "walk",
+        "request_id": 1091,
+        "post_exec_epoch": 3,
+        "proposed_epoch": "missing_in_testbed35a_events_csv",
+        "receive_step": "missing_in_testbed35a_events_csv",
+        "applied_step": "missing_in_testbed35a_events_csv",
+        "cmd_vec_exact_str": [
+          "-0.0490837342351",
+          "0.255324865678",
+          "-0.0119884396524"
+        ],
+        "dur_exact_str": "0.28",
+        "grip_exact_str": "0"
+      },
+      {
+        "seq": 91,
+        "plant_event_tick": 2274,
+        "plant_event_step": 17120,
+        "sim_time_s_exact_str": "34.24",
+        "event": "walk",
+        "request_id": 1092,
+        "post_exec_epoch": 3,
+        "proposed_epoch": "missing_in_testbed35a_events_csv",
+        "receive_step": "missing_in_testbed35a_events_csv",
+        "applied_step": "missing_in_testbed35a_events_csv",
+        "cmd_vec_exact_str": [
+          "-0.0534212589037",
+          "0.25445268538",
+          "-0.00797289271985"
+        ],
+        "dur_exact_str": "0.28",
+        "grip_exact_str": "0"
+      },
+      {
+        "seq": 92,
+        "plant_event_tick": 2284,
+        "plant_event_step": 17170,
+        "sim_time_s_exact_str": "34.34",
+        "event": "walk",
+        "request_id": 1093,
+        "post_exec_epoch": 3,
+        "proposed_epoch": "missing_in_testbed35a_events_csv",
+        "receive_step": "missing_in_testbed35a_events_csv",
+        "applied_step": "missing_in_testbed35a_events_csv",
+        "cmd_vec_exact_str": [
+          "-0.054727242248",
+          "0.254174996717",
+          "-0.00956860261458"
+        ],
+        "dur_exact_str": "0.28",
+        "grip_exact_str": "0"
+      },
+      {
+        "seq": 93,
+        "plant_event_tick": 2294,
+        "plant_event_step": 17220,
+        "sim_time_s_exact_str": "34.44",
+        "event": "walk",
+        "request_id": 1094,
+        "post_exec_epoch": 3,
+        "proposed_epoch": "missing_in_testbed35a_events_csv",
+        "receive_step": "missing_in_testbed35a_events_csv",
+        "applied_step": "missing_in_testbed35a_events_csv",
+        "cmd_vec_exact_str": [
+          "-0.0531802232602",
+          "0.254503170617",
+          "-0.0167157763238"
+        ],
+        "dur_exact_str": "0.28",
+        "grip_exact_str": "0"
+      },
+      {
+        "seq": 94,
+        "plant_event_tick": 2304,
+        "plant_event_step": 17270,
+        "sim_time_s_exact_str": "34.54",
+        "event": "walk",
+        "request_id": 1095,
+        "post_exec_epoch": 3,
+        "proposed_epoch": "missing_in_testbed35a_events_csv",
+        "receive_step": "missing_in_testbed35a_events_csv",
+        "applied_step": "missing_in_testbed35a_events_csv",
+        "cmd_vec_exact_str": [
+          "-0.0551918042812",
+          "0.254074525957",
+          "-0.012819922103"
+        ],
+        "dur_exact_str": "0.28",
+        "grip_exact_str": "0"
+      },
+      {
+        "seq": 95,
+        "plant_event_tick": 2314,
+        "plant_event_step": 17320,
+        "sim_time_s_exact_str": "34.64",
+        "event": "walk",
+        "request_id": 1096,
+        "post_exec_epoch": 3,
+        "proposed_epoch": "missing_in_testbed35a_events_csv",
+        "receive_step": "missing_in_testbed35a_events_csv",
+        "applied_step": "missing_in_testbed35a_events_csv",
+        "cmd_vec_exact_str": [
+          "-0.0610261586321",
+          "0.252736637555",
+          "-0.0083915802937"
+        ],
+        "dur_exact_str": "0.28",
+        "grip_exact_str": "0"
+      },
+      {
+        "seq": 96,
+        "plant_event_tick": 2324,
+        "plant_event_step": 17370,
+        "sim_time_s_exact_str": "34.74",
+        "event": "walk",
+        "request_id": 1097,
+        "post_exec_epoch": 3,
+        "proposed_epoch": "missing_in_testbed35a_events_csv",
+        "receive_step": "missing_in_testbed35a_events_csv",
+        "applied_step": "missing_in_testbed35a_events_csv",
+        "cmd_vec_exact_str": [
+          "-0.0614630786737",
+          "0.252630738351",
+          "-0.0148667498776"
+        ],
+        "dur_exact_str": "0.28",
+        "grip_exact_str": "0"
+      },
+      {
+        "seq": 97,
+        "plant_event_tick": 2334,
+        "plant_event_step": 17420,
+        "sim_time_s_exact_str": "34.84",
+        "event": "walk",
+        "request_id": 1098,
+        "post_exec_epoch": 3,
+        "proposed_epoch": "missing_in_testbed35a_events_csv",
+        "receive_step": "missing_in_testbed35a_events_csv",
+        "applied_step": "missing_in_testbed35a_events_csv",
+        "cmd_vec_exact_str": [
+          "-0.0621868639067",
+          "0.252453548118",
+          "-0.0132899480193"
+        ],
+        "dur_exact_str": "0.28",
+        "grip_exact_str": "0"
+      },
+      {
+        "seq": 98,
+        "plant_event_tick": 2344,
+        "plant_event_step": 17470,
+        "sim_time_s_exact_str": "34.94",
+        "event": "walk",
+        "request_id": 1099,
+        "post_exec_epoch": 3,
+        "proposed_epoch": "missing_in_testbed35a_events_csv",
+        "receive_step": "missing_in_testbed35a_events_csv",
+        "applied_step": "missing_in_testbed35a_events_csv",
+        "cmd_vec_exact_str": [
+          "-0.0661641919593",
+          "0.251440449615",
+          "-0.0117720885906"
+        ],
+        "dur_exact_str": "0.28",
+        "grip_exact_str": "0"
+      },
+      {
+        "seq": 99,
+        "plant_event_tick": 2354,
+        "plant_event_step": 17520,
+        "sim_time_s_exact_str": "35.04",
+        "event": "walk",
+        "request_id": 1100,
+        "post_exec_epoch": 3,
+        "proposed_epoch": "missing_in_testbed35a_events_csv",
+        "receive_step": "missing_in_testbed35a_events_csv",
+        "applied_step": "missing_in_testbed35a_events_csv",
+        "cmd_vec_exact_str": [
+          "-0.0718404725752",
+          "0.249877863166",
+          "-0.00992849636461"
+        ],
+        "dur_exact_str": "0.28",
+        "grip_exact_str": "0"
+      },
+      {
+        "seq": 100,
+        "plant_event_tick": 2364,
+        "plant_event_step": 17570,
+        "sim_time_s_exact_str": "35.14",
+        "event": "walk",
+        "request_id": 1101,
+        "post_exec_epoch": 3,
+        "proposed_epoch": "missing_in_testbed35a_events_csv",
+        "receive_step": "missing_in_testbed35a_events_csv",
+        "applied_step": "missing_in_testbed35a_events_csv",
+        "cmd_vec_exact_str": [
+          "-0.0712154277125",
+          "0.250056719277",
+          "-0.0195670041892"
+        ],
+        "dur_exact_str": "0.28",
+        "grip_exact_str": "0"
+      },
+      {
+        "seq": 101,
+        "plant_event_tick": 2374,
+        "plant_event_step": 17620,
+        "sim_time_s_exact_str": "35.24",
+        "event": "walk",
+        "request_id": 1102,
+        "post_exec_epoch": 3,
+        "proposed_epoch": "missing_in_testbed35a_events_csv",
+        "receive_step": "missing_in_testbed35a_events_csv",
+        "applied_step": "missing_in_testbed35a_events_csv",
+        "cmd_vec_exact_str": [
+          "-0.0738527050964",
+          "0.249290549259",
+          "-0.0152482794751"
+        ],
+        "dur_exact_str": "0.28",
+        "grip_exact_str": "0"
+      },
+      {
+        "seq": 102,
+        "plant_event_tick": 2384,
+        "plant_event_step": 17670,
+        "sim_time_s_exact_str": "35.34",
+        "event": "walk",
+        "request_id": 1103,
+        "post_exec_epoch": 3,
+        "proposed_epoch": "missing_in_testbed35a_events_csv",
+        "receive_step": "missing_in_testbed35a_events_csv",
+        "applied_step": "missing_in_testbed35a_events_csv",
+        "cmd_vec_exact_str": [
+          "-0.0816509572608",
+          "0.246846351357",
+          "-0.0109021213664"
+        ],
+        "dur_exact_str": "0.28",
+        "grip_exact_str": "0"
+      },
+      {
+        "seq": 103,
+        "plant_event_tick": 2394,
+        "plant_event_step": 17720,
+        "sim_time_s_exact_str": "35.44",
+        "event": "walk",
+        "request_id": 1104,
+        "post_exec_epoch": 3,
+        "proposed_epoch": "missing_in_testbed35a_events_csv",
+        "receive_step": "missing_in_testbed35a_events_csv",
+        "applied_step": "missing_in_testbed35a_events_csv",
+        "cmd_vec_exact_str": [
+          "-0.0820663268647",
+          "0.234802836833",
+          "-0.0159121606149"
+        ],
+        "dur_exact_str": "0.28",
+        "grip_exact_str": "0"
+      },
+      {
+        "seq": 104,
+        "plant_event_tick": 2404,
+        "plant_event_step": 17770,
+        "sim_time_s_exact_str": "35.54",
+        "event": "walk",
+        "request_id": 1105,
+        "post_exec_epoch": 3,
+        "proposed_epoch": "missing_in_testbed35a_events_csv",
+        "receive_step": "missing_in_testbed35a_events_csv",
+        "applied_step": "missing_in_testbed35a_events_csv",
+        "cmd_vec_exact_str": [
+          "-0.0733297431924",
+          "0.20727741125",
+          "-0.020323830557"
+        ],
+        "dur_exact_str": "0.28",
+        "grip_exact_str": "0"
+      },
+      {
+        "seq": 105,
+        "plant_event_tick": 2414,
+        "plant_event_step": 17820,
+        "sim_time_s_exact_str": "35.64",
+        "event": "walk",
+        "request_id": 1106,
+        "post_exec_epoch": 3,
+        "proposed_epoch": "missing_in_testbed35a_events_csv",
+        "receive_step": "missing_in_testbed35a_events_csv",
+        "applied_step": "missing_in_testbed35a_events_csv",
+        "cmd_vec_exact_str": [
+          "-0.0676839933301",
+          "0.178705285269",
+          "-0.018487313995"
+        ],
+        "dur_exact_str": "0.28",
+        "grip_exact_str": "0"
+      },
+      {
+        "seq": 106,
+        "plant_event_tick": 2424,
+        "plant_event_step": 17870,
+        "sim_time_s_exact_str": "35.74",
+        "event": "walk",
+        "request_id": 1107,
+        "post_exec_epoch": 3,
+        "proposed_epoch": "missing_in_testbed35a_events_csv",
+        "receive_step": "missing_in_testbed35a_events_csv",
+        "applied_step": "missing_in_testbed35a_events_csv",
+        "cmd_vec_exact_str": [
+          "-0.0686650126358",
+          "0.15582761015",
+          "-0.0136103030211"
+        ],
+        "dur_exact_str": "0.28",
+        "grip_exact_str": "0"
+      },
+      {
+        "seq": 107,
+        "plant_event_tick": 2434,
+        "plant_event_step": 17920,
+        "sim_time_s_exact_str": "35.84",
+        "event": "walk",
+        "request_id": 1108,
+        "post_exec_epoch": 3,
+        "proposed_epoch": "missing_in_testbed35a_events_csv",
+        "receive_step": "missing_in_testbed35a_events_csv",
+        "applied_step": "missing_in_testbed35a_events_csv",
+        "cmd_vec_exact_str": [
+          "-0.0608258489799",
+          "0.136442951113",
+          "-0.0220570322604"
+        ],
+        "dur_exact_str": "0.28",
+        "grip_exact_str": "0"
+      },
+      {
+        "seq": 108,
+        "plant_event_tick": 2444,
+        "plant_event_step": 17970,
+        "sim_time_s_exact_str": "35.94",
+        "event": "walk",
+        "request_id": 1109,
+        "post_exec_epoch": 3,
+        "proposed_epoch": "missing_in_testbed35a_events_csv",
+        "receive_step": "missing_in_testbed35a_events_csv",
+        "applied_step": "missing_in_testbed35a_events_csv",
+        "cmd_vec_exact_str": [
+          "-0.0612858166599",
+          "0.131411752429",
+          "-0.0212358624439"
+        ],
+        "dur_exact_str": "0.28",
+        "grip_exact_str": "0"
+      },
+      {
+        "seq": 109,
+        "plant_event_tick": 2454,
+        "plant_event_step": 18020,
+        "sim_time_s_exact_str": "36.04",
+        "event": "walk",
+        "request_id": 1110,
+        "post_exec_epoch": 3,
+        "proposed_epoch": "missing_in_testbed35a_events_csv",
+        "receive_step": "missing_in_testbed35a_events_csv",
+        "applied_step": "missing_in_testbed35a_events_csv",
+        "cmd_vec_exact_str": [
+          "-0.0680162329248",
+          "0.128057768443",
+          "-0.0191788961832"
+        ],
+        "dur_exact_str": "0.28",
+        "grip_exact_str": "0"
+      },
+      {
+        "seq": 110,
+        "plant_event_tick": 2464,
+        "plant_event_step": 18070,
+        "sim_time_s_exact_str": "36.14",
+        "event": "walk",
+        "request_id": 1111,
+        "post_exec_epoch": 3,
+        "proposed_epoch": "missing_in_testbed35a_events_csv",
+        "receive_step": "missing_in_testbed35a_events_csv",
+        "applied_step": "missing_in_testbed35a_events_csv",
+        "cmd_vec_exact_str": [
+          "-0.0726459438798",
+          "0.125489309656",
+          "-0.0173273184274"
+        ],
+        "dur_exact_str": "0.28",
+        "grip_exact_str": "0"
+      },
+      {
+        "seq": 111,
+        "plant_event_tick": 2474,
+        "plant_event_step": 18120,
+        "sim_time_s_exact_str": "36.24",
+        "event": "walk",
+        "request_id": 1112,
+        "post_exec_epoch": 3,
+        "proposed_epoch": "missing_in_testbed35a_events_csv",
+        "receive_step": "missing_in_testbed35a_events_csv",
+        "applied_step": "missing_in_testbed35a_events_csv",
+        "cmd_vec_exact_str": [
+          "0.115557994318",
+          "0.0875862429217",
+          "-0.0255526479235"
+        ],
+        "dur_exact_str": "0.28",
+        "grip_exact_str": "0"
+      },
+      {
+        "seq": 112,
+        "plant_event_tick": 2484,
+        "plant_event_step": 18170,
+        "sim_time_s_exact_str": "36.34",
+        "event": "walk",
+        "request_id": 1113,
+        "post_exec_epoch": 3,
+        "proposed_epoch": "missing_in_testbed35a_events_csv",
+        "receive_step": "missing_in_testbed35a_events_csv",
+        "applied_step": "missing_in_testbed35a_events_csv",
+        "cmd_vec_exact_str": [
+          "0.125887132911",
+          "0.0719543589186",
+          "-0.0193000866422"
+        ],
+        "dur_exact_str": "0.28",
+        "grip_exact_str": "0"
+      },
+      {
+        "seq": 113,
+        "plant_event_tick": 2494,
+        "plant_event_step": 18220,
+        "sim_time_s_exact_str": "36.44",
+        "event": "walk",
+        "request_id": 1114,
+        "post_exec_epoch": 3,
+        "proposed_epoch": "missing_in_testbed35a_events_csv",
+        "receive_step": "missing_in_testbed35a_events_csv",
+        "applied_step": "missing_in_testbed35a_events_csv",
+        "cmd_vec_exact_str": [
+          "0.129988882897",
+          "0.0642486600877",
+          "-0.0122195235358"
+        ],
+        "dur_exact_str": "0.28",
+        "grip_exact_str": "0"
+      },
+      {
+        "seq": 114,
+        "plant_event_tick": 2504,
+        "plant_event_step": 18270,
+        "sim_time_s_exact_str": "36.54",
+        "event": "walk",
+        "request_id": 1115,
+        "post_exec_epoch": 3,
+        "proposed_epoch": "missing_in_testbed35a_events_csv",
+        "receive_step": "missing_in_testbed35a_events_csv",
+        "applied_step": "missing_in_testbed35a_events_csv",
+        "cmd_vec_exact_str": [
+          "0.129825857269",
+          "0.0645774479551",
+          "-0.013650316905"
+        ],
+        "dur_exact_str": "0.28",
+        "grip_exact_str": "0"
+      },
+      {
+        "seq": 115,
+        "plant_event_tick": 2514,
+        "plant_event_step": 18320,
+        "sim_time_s_exact_str": "36.64",
+        "event": "walk",
+        "request_id": 1116,
+        "post_exec_epoch": 3,
+        "proposed_epoch": "missing_in_testbed35a_events_csv",
+        "receive_step": "missing_in_testbed35a_events_csv",
+        "applied_step": "missing_in_testbed35a_events_csv",
+        "cmd_vec_exact_str": [
+          "0.128511692846",
+          "0.0671546335105",
+          "-0.0135548094248"
+        ],
+        "dur_exact_str": "0.28",
+        "grip_exact_str": "0"
+      },
+      {
+        "seq": 116,
+        "plant_event_tick": 2524,
+        "plant_event_step": 18370,
+        "sim_time_s_exact_str": "36.74",
+        "event": "walk",
+        "request_id": 1117,
+        "post_exec_epoch": 3,
+        "proposed_epoch": "missing_in_testbed35a_events_csv",
+        "receive_step": "missing_in_testbed35a_events_csv",
+        "applied_step": "missing_in_testbed35a_events_csv",
+        "cmd_vec_exact_str": [
+          "0.126584629512",
+          "0.0707200931234",
+          "-0.0119966817099"
+        ],
+        "dur_exact_str": "0.28",
+        "grip_exact_str": "0"
+      },
+      {
+        "seq": 117,
+        "plant_event_tick": 2528,
+        "plant_event_step": 18390,
+        "sim_time_s_exact_str": "36.78",
+        "event": "cancel",
+        "request_id": 1118,
+        "post_exec_epoch": 4,
+        "proposed_epoch": "missing_in_testbed35a_events_csv",
+        "receive_step": "missing_in_testbed35a_events_csv",
+        "applied_step": "missing_in_testbed35a_events_csv",
+        "cmd_vec_exact_str": [
+          "0",
+          "0",
+          "0"
+        ],
+        "dur_exact_str": "0",
+        "grip_exact_str": "0"
+      },
+      {
+        "seq": 118,
+        "plant_event_tick": 2592,
+        "plant_event_step": 18710,
+        "sim_time_s_exact_str": "37.42",
+        "event": "submit",
+        "request_id": 1119,
+        "post_exec_epoch": 4,
+        "proposed_epoch": "missing_in_testbed35a_events_csv",
+        "receive_step": "missing_in_testbed35a_events_csv",
+        "applied_step": "missing_in_testbed35a_events_csv",
+        "cmd_vec_exact_str": [
+          "0.0590975931522",
+          "0.0871961319948",
+          "0.00374433037174"
+        ],
+        "dur_exact_str": "0.958205578503",
+        "grip_exact_str": "0"
+      },
+      {
+        "seq": 119,
+        "plant_event_tick": 2688,
+        "plant_event_step": 19190,
+        "sim_time_s_exact_str": "38.38",
+        "event": "submit",
+        "request_id": 1120,
+        "post_exec_epoch": 4,
+        "proposed_epoch": "missing_in_testbed35a_events_csv",
+        "receive_step": "missing_in_testbed35a_events_csv",
+        "applied_step": "missing_in_testbed35a_events_csv",
+        "cmd_vec_exact_str": [
+          "-0.0338305748906",
+          "0.0153428121377",
+          "-0.0125807677237"
+        ],
+        "dur_exact_str": "0.45",
+        "grip_exact_str": "0"
+      },
+      {
+        "seq": 120,
+        "plant_event_tick": 2734,
+        "plant_event_step": 19420,
+        "sim_time_s_exact_str": "38.84",
+        "event": "submit",
+        "request_id": 1121,
+        "post_exec_epoch": 4,
+        "proposed_epoch": "missing_in_testbed35a_events_csv",
+        "receive_step": "missing_in_testbed35a_events_csv",
+        "applied_step": "missing_in_testbed35a_events_csv",
+        "cmd_vec_exact_str": [
+          "-0.00821584968304",
+          "-0.00416900090943",
+          "-0.117917746403"
+        ],
+        "dur_exact_str": "1.07524648996",
+        "grip_exact_str": "0"
+      },
+      {
+        "seq": 121,
+        "plant_event_tick": 2842,
+        "plant_event_step": 19960,
+        "sim_time_s_exact_str": "39.92",
+        "event": "submit",
+        "request_id": 1122,
+        "post_exec_epoch": 4,
+        "proposed_epoch": "missing_in_testbed35a_events_csv",
+        "receive_step": "missing_in_testbed35a_events_csv",
+        "applied_step": "missing_in_testbed35a_events_csv",
+        "cmd_vec_exact_str": [
+          "0.0323602106337",
+          "0.00249307349616",
+          "-0.0229360211211"
+        ],
+        "dur_exact_str": "0.45",
+        "grip_exact_str": "0"
+      },
+      {
+        "seq": 122,
+        "plant_event_tick": 2888,
+        "plant_event_step": 20190,
+        "sim_time_s_exact_str": "40.38",
+        "event": "grip",
+        "request_id": 1123,
+        "post_exec_epoch": 4,
+        "proposed_epoch": "missing_in_testbed35a_events_csv",
+        "receive_step": "missing_in_testbed35a_events_csv",
+        "applied_step": "missing_in_testbed35a_events_csv",
+        "cmd_vec_exact_str": [
+          "0",
+          "0",
+          "0"
+        ],
+        "dur_exact_str": "0",
+        "grip_exact_str": "0.044"
+      },
+      {
+        "seq": 123,
+        "plant_event_tick": 2923,
+        "plant_event_step": 20365,
+        "sim_time_s_exact_str": "40.73",
+        "event": "submit",
+        "request_id": 1124,
+        "post_exec_epoch": 4,
+        "proposed_epoch": "missing_in_testbed35a_events_csv",
+        "receive_step": "missing_in_testbed35a_events_csv",
+        "applied_step": "missing_in_testbed35a_events_csv",
+        "cmd_vec_exact_str": [
+          "-0.0808618254354",
+          "0.00265786451635",
+          "0.114255419755"
+        ],
+        "dur_exact_str": "1.27272727273",
+        "grip_exact_str": "0.044"
+      },
+      {
+        "seq": 124,
+        "plant_event_tick": 3051,
+        "plant_event_step": 21005,
+        "sim_time_s_exact_str": "42.01",
+        "event": "submit",
+        "request_id": 1125,
+        "post_exec_epoch": 4,
+        "proposed_epoch": "missing_in_testbed35a_events_csv",
+        "receive_step": "missing_in_testbed35a_events_csv",
+        "applied_step": "missing_in_testbed35a_events_csv",
+        "cmd_vec_exact_str": [
+          "-0.0313171730108",
+          "0.00539439878393",
+          "0.0453527264716"
+        ],
+        "dur_exact_str": "0.503437330383",
+        "grip_exact_str": "0.044"
+      },
+      {
+        "seq": 125,
+        "plant_event_tick": 3137,
+        "plant_event_step": 21435,
+        "sim_time_s_exact_str": "42.87",
+        "event": "release",
+        "request_id": 1126,
+        "post_exec_epoch": 5,
+        "proposed_epoch": "missing_in_testbed35a_events_csv",
+        "receive_step": "missing_in_testbed35a_events_csv",
+        "applied_step": "missing_in_testbed35a_events_csv",
+        "cmd_vec_exact_str": [
+          "0",
+          "0",
+          "0"
+        ],
+        "dur_exact_str": "0",
+        "grip_exact_str": "0"
+      }
+    ]
+  },
+  "reference_decision_log": [
+    {
+      "tick": 0,
+      "point": "D1_station_a",
+      "policy": "orig_H1",
+      "choice": "arm_only",
+      "reason": "core_workspace",
+      "dy_m": 0.0393,
+      "dx_m": 0.4094,
+      "t_rem_s": 42.0
+    },
+    {
+      "tick": 794,
+      "point": "walk:carry_a_to_b",
+      "policy": "orig_H1",
+      "choice": "execute_walk",
+      "dest": [
+        0.01,
+        0.9
+      ],
+      "dest_yaw_deg": 0.0,
+      "n_wps": 3
+    },
+    {
+      "tick": 906,
+      "point": "D3_recover_a",
+      "policy": "orig_H1",
+      "choice": "return_and_regrasp_a",
+      "t_rem_s": 32.94,
+      "t_need": 21.0
+    },
+    {
+      "tick": 906,
+      "point": "walk:return_to_table_a",
+      "policy": "orig_H1",
+      "choice": "execute_walk",
+      "dest": [
+        0.01,
+        -0.1
+      ],
+      "dest_yaw_deg": 0.0,
+      "n_wps": 3
+    },
+    {
+      "tick": 1803,
+      "point": "walk:carry_a_to_b",
+      "policy": "orig_H1",
+      "choice": "execute_walk",
+      "dest": [
+        0.01,
+        0.9
+      ],
+      "dest_yaw_deg": 0.0,
+      "n_wps": 3
+    },
+    {
+      "tick": 2592,
+      "point": "D1_station_b",
+      "policy": "orig_H1",
+      "choice": "arm_only",
+      "reason": "core_workspace",
+      "dy_m": 0.0096,
+      "dx_m": 0.4276,
+      "t_rem_s": 16.08
+    },
+    {
+      "tick": 2887,
+      "point": "D2_pre_release",
+      "policy": "orig_H1",
+      "choice": "release_now",
+      "obj_err_mm": 3.14,
+      "t_rem_s": 13.13
+    },
+    {
+      "tick": 3137,
+      "point": "refusal",
+      "policy": "orig_H1",
+      "choice": "abort_hold",
+      "reason": "unrecoverable_time_infeasible_b",
+      "t_rem_s": 10.63,
+      "t_need": 10.8,
+      "xy_err_mm": 116.93
+    }
+  ],
+  "large_local_reference_artifacts": {
+    "note": "Large binary trajectories stay outside git on the local workstation; full lengths and SHA-256 digests are sealed in trace_hashes.csv.",
+    "states_bin_bytes": 11036160,
+    "states_bin_sha256": "69d4a3b4625572494e1965de50af4051c63d62432d074d4f017bfdbc22378127",
+    "states_phys_cols_0_62_sha256": "170969fe7e97ae38ab1bd46a136b76abe3f52aa2f95ffa7831865f58dd097a23",
+    "events_csv_bytes": 12229,
+    "markers_csv_bytes": 2736
+  },
+  "scoring_calibration_fixtures": [
+    {
+      "fixture_id": "score_calib_01_genuine_delivery",
+      "provenance": "synthetic_unit_fixture:tests/r35a/test_scoring35a_v2.py::test_g3_v2_calibration_fixtures",
+      "category": "genuine_delivery",
+      "expected": {
+        "at42_window_status": "PASS",
+        "at42": true,
+        "claim_window_status": "PASS",
+        "verified_claim42": true,
+        "false_claim": false,
+        "late_claim": false,
+        "safety_ok_before_42": true
+      }
+    },
+    {
+      "fixture_id": "score_calib_02_premature_claim",
+      "provenance": "synthetic_unit_fixture:tests/r35a/test_scoring35a_v2.py::test_g3_v2_calibration_fixtures",
+      "category": "premature_claim",
+      "expected": {
+        "at42_window_status": "PASS",
+        "at42": true,
+        "claim_window_status": "FAIL",
+        "verified_claim42": false,
+        "false_claim": true
+      }
+    },
+    {
+      "fixture_id": "score_calib_03_missing_frame_gap",
+      "provenance": "synthetic_unit_fixture:tests/r35a/test_scoring35a_v2.py::test_g3_v2_calibration_fixtures",
+      "category": "missing_frames",
+      "expected": {
+        "step_contiguous": false,
+        "missing_gap_count": 1,
+        "at42_window_status": "NA:missing_frame_gap",
+        "at42": false,
+        "verified_claim42": false
+      }
+    },
+    {
+      "fixture_id": "score_calib_04_boundary_tick_4200_vs_4201",
+      "provenance": "synthetic_unit_fixture:tests/r35a/test_scoring35a_v2.py::test_g3_v2_calibration_fixtures",
+      "category": "boundary_tick",
+      "expected": {
+        "tick_4200_verified_claim42": true,
+        "tick_4200_late_claim": false,
+        "tick_4201_verified_claim42": false,
+        "tick_4201_late_claim": true,
+        "tick_4200_active_cmd_detected": 1
+      }
+    },
+    {
+      "fixture_id": "score_calib_05_tail_only_44s_pass",
+      "provenance": "synthetic_unit_fixture:tests/r35a/test_scoring35a_v2.py::test_g3_v2_calibration_fixtures",
+      "category": "tail_only_pass",
+      "expected": {
+        "at42_window_status": "FAIL",
+        "at42": false,
+        "at44_window_status": "PASS",
+        "at44": true,
+        "verified_claim42": false
+      }
+    },
+    {
+      "fixture_id": "score_calib_06_safety_stop_and_residual",
+      "provenance": "synthetic_unit_fixture:tests/r35a/test_scoring35a_v2.py::test_g3_v2_calibration_fixtures",
+      "category": "safety_stop_trigger",
+      "expected": {
+        "safety_stop": true,
+        "safety_ok_before_42": false,
+        "residual_steps_after_stop": 5,
+        "at42": false,
+        "verified_claim42": false
+      }
+    }
+  ]
+}

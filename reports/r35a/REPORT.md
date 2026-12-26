@@ -1,3 +1,6 @@
+> [!IMPORTANT]
+> **A1 Audit Revision & Errata Notice (`origin/main` `e2156d9f`)**: This original G2 report (`63e31653`) is preserved verbatim below for audit traceability. Before citing summary tables or integrating G3 fixtures, read [`REPORT_ERRATA.md`](REPORT_ERRATA.md) (exact stratum means, natural vs. forced `BASE` travel accounting, unrounded `HOLD` target vs. actual arm-sag audit, `tick == 4200` boundary check, and withdrawal of unverified time-shortfall extrapolations), [`manifest_v2.json`](manifest_v2.json) (clean LF byte digests), [`g3_v2/README.md`](g3_v2/README.md) (lossless G3 v2 package superseding diagnostic-only v1 `codex_g3_fixture.json`), and [`A2_HISTORICAL_AUDIT.md`](A2_HISTORICAL_AUDIT.md).
+
 # SYS0-R35-A Report: Same-State Counterfactual Recovery Decision Study
 
 **Route**: `R35-A` (agy) · **Branch**: `research/r35a-agy` · **Common Baseline**: `f56f27d4dbbbdd56c860f34ba8a39629f308632b` (`origin/main`)  

@@ -476,7 +476,7 @@ def export_reports(
             }
         )
     with (REPORTS_DIR / "episodes.csv").open("w", encoding="utf-8", newline="") as cf:
-        w = csv.DictWriter(cf, fieldnames=ep_cols)
+        w = csv.DictWriter(cf, fieldnames=ep_cols, lineterminator="\n")
         w.writeheader()
         w.writerows(ep_rows)
 
@@ -565,14 +565,14 @@ def export_reports(
             }
         )
     with (REPORTS_DIR / "branches.csv").open("w", encoding="utf-8", newline="") as cf:
-        w = csv.DictWriter(cf, fieldnames=br_cols)
+        w = csv.DictWriter(cf, fieldnames=br_cols, lineterminator="\n")
         w.writeheader()
         w.writerows(br_rows)
 
     # 3. prefix_checks.csv
     if prefix_rows:
         with (REPORTS_DIR / "prefix_checks.csv").open("w", encoding="utf-8", newline="") as cf:
-            w = csv.DictWriter(cf, fieldnames=list(prefix_rows[0].keys()))
+            w = csv.DictWriter(cf, fieldnames=list(prefix_rows[0].keys()), lineterminator="\n")
             w.writeheader()
             w.writerows(prefix_rows)
 

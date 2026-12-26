@@ -1,0 +1,63 @@
+{
+  "schema_version": "r35a_hidden_state_coverage_v2",
+  "total_counterfactual_pairs": 37,
+  "plant_checkpoint_total_bytes": 29208,
+  "plant_blocks_included": {
+    "mujoco_qpos": {
+      "offset": 0,
+      "nbytes": 272
+    },
+    "mujoco_qvel": {
+      "offset": 272,
+      "nbytes": 256
+    },
+    "mujoco_ctrl": {
+      "offset": 528,
+      "nbytes": 160
+    },
+    "ocs2_u": {
+      "offset": 688,
+      "nbytes": 256
+    },
+    "ref7_step_latch": {
+      "offset": 944,
+      "nbytes": 56
+    },
+    "step_cmd": {
+      "offset": 1000,
+      "nbytes": 48
+    },
+    "latch": {
+      "offset": 1048,
+      "nbytes": 48
+    },
+    "ocs2_solver_and_policy": {
+      "offset": 1096,
+      "nbytes": 5952
+    },
+    "rl_history_and_phase": {
+      "offset": 7048,
+      "nbytes": 21440
+    },
+    "plant_exec_and_disturbances": {
+      "offset": 28488,
+      "nbytes": 304
+    },
+    "feed_pre_cmd": {
+      "offset": 28792,
+      "nbytes": 416
+    }
+  },
+  "agent_components_included": [
+    "controller_fsm_snapshot (phase, phase_enter_tick, phase_cmd_sent, sub_iters, cid, last_cmd_tick, grasp_xy/z, place_xy, active_slot_b_xy, slot_shifted, recovery_attempts/actions, base_reposition_count, inhand_polish_count, cancel_count, carry_lost_ticks, stale_wait_ticks, trace)",
+    "deployable_obs_filter_queue_and_rng (delay FIFO queue, last_obs, drop_count, NumPy PCG64 bit_generator.state on D34 deployable runs; explicit null on oracle runs)"
+  ],
+  "not_captured_or_missing": [
+    "MuJoCo internal transient solver workspace arena (mjData->arena / efc_* temporary scratch) not serialized in fork_checkpoint_plant.bin; indirectly verified via exact 0.0 trajectory equality through k-1 and deterministic cold-start replay.",
+    "C++ heap pointers, OS thread IDs, and LibTorch internal scratch allocators (non-portable across processes).",
+    "Legacy R34 archive runs (30 historical anchor references) did not write fork_checkpoint_plant.bin; parity against historical R34 is verified via full-episode 500 Hz states.bin cols 0..62 canonical SHA-256 (30/30 exact) and events.csv prefix SHA-256 (30/30 exact).",
+    "states.bin column 63 (wall-clock solver time solve_ms) is excluded from physical state SHA-256 because wall-clock timing is non-deterministic.",
+    "On oracle runs (13/15 states, 33/37 counterfactuals), obs_filter is null by design (no perception noise filter instantiated).",
+    "orig_B1_vs_orig_H1 (15 rows) compares distinct policies (B1 vs H1) whose pre-fork physical trajectory and 11-block plant checkpoint match identically, while agent FSM policy tags differ by design."
+  ]
+}
