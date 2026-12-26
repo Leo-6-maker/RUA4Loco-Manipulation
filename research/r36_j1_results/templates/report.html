@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>撤臂时发生了什么 · RUA / R36 J1</title>
+<style>{{STYLE}}</style>
+</head>
+<body>
+<header><div class="wrap top">
+  <div class="brand"><svg width="34" height="32" viewBox="0 0 36 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3.5"><path d="M3 24h8L23 6h10M3 14h6l9 12h15"/><circle cx="19" cy="12" r="2.5" fill="currentColor"/></g></svg>RUA <span>/ System0</span></div>
+  <nav aria-label="研究视图">
+    <button data-view="overview" aria-pressed="true">研究总览</button>
+    <button data-view="replay">三维回放</button>
+    <button data-view="mechanism">机制对照</button>
+    <button data-view="ledger">逐格账本</button>
+  </nav>
+  <div class="meta"><i></i>已停止 · 许可已消费</div>
+</div></header>
+<main class="wrap">
+<section id="overview">
+  <div class="intro"><div><div class="kicker">R36 · J1 &nbsp;/&nbsp; GO2-X5 &nbsp;·&nbsp; 异步 XR 仿真试点</div>
+    <h1>撤臂时发生了什么？</h1>
+    <p class="lead">前四个完整区组全部交付。第 22 格重抓后，向上请求的参考终点仍低于实测末端，撤臂期间触发桌碰保护。批次已按协议终止。</p></div>
+    <button class="strong" data-jump="replay">对齐两次撤臂 <span>↗</span></button>
+  </div>
+  <div class="numbers">
+    <article><small>实际启动 / 分配</small><strong>22<em> / 160</em></strong><span>4 个完整区组 + 2 格</span></article>
+    <article><small>抓持、抬升、携物到站</small><strong>22<em> / 22</em></strong><span>原始接触与状态逐步复核</span></article>
+    <article><small>42 秒安全物理交付</small><strong>21<em> / 22</em></strong><span>全分配获证 21 / 160 · 未启动 138</span></article>
+    <article><small>执行器完整验收</small><strong>18<em> / 21 已知</em></strong><span>3 次未通过 · 1 次结算未知</span></article>
+  </div>
+  <div class="two introGrid">
+    <article class="paper">
+      <div class="cap"><div><b>01</b> 原始分配与结局</div><button class="link" data-jump="ledger">检查账本 ↗</button></div>
+      <p class="sub">每列是一个区组。图按臂对齐，执行顺序见账本。选择方格可查记录。</p>
+      <div class="scroll"><div id="matrix"></div></div>
+      <div class="key"><span class="sq ok">交付且验收</span><span class="sq split">交付未验收</span><span class="sq bad">保护</span><span class="sq na">未启动</span></div>
+      <div id="readout" class="readout" aria-live="polite"></div>
+    </article>
+    <article class="paper">
+      <div class="cap"><div><b>02</b> 最后一次撤臂</div><span class="micro">P05 · F2 · 0 ms</span></div>
+      <p class="sub">同区组、同 R1。横轴从重抓后首条撤臂指令生效起算，纵轴为 TCP 高度。</p>
+      <canvas id="hero" role="img" aria-label="第22格的末端在154毫秒内下降21.79毫米，对照下降0.45毫米"></canvas>
+      <div class="key"><span class="line orange">01 · 保护</span><span class="line green">11 · 交付</span></div>
+    </article>
+  </div>
+  <article class="paper mt">
+    <div class="cap"><div><b>03</b> 各臂获证数</div><span class="micro">每臂 32 格 · 已知结局单列</span></div>
+    <div class="scroll"><table id="credits"></table></div>
+    <p class="sub">安全交付取独立物理证据。区间两端分别假设所有未知格均未交付或均交付。可信声明按任务时限验证，签收计入如实收到的失败。第 22 格的交付确定失败，声明与签收未知。</p>
+  </article>
+  <article class="paper mt">
+    <div class="cap"><div><b>04</b> 主要终点的配对结果</div><span class="micro">单位 · 百分点</span></div>
+    <div class="scroll"><table id="comparisons"></table></div>
+    <p class="sub">只把结局齐全的区组计入胜平负。绿点为已知配对净差。灰线表示全部 32 区组的缺失上下界，非置信区间。交互项取有符号差，不进行二元检验。区组太少，无法据此确认收益。</p>
+  </article>
+  <div class="two notes">
+    <div><h3>R1 改变了哪些结果？</h3><p>唯一完成的 40 ms 额外时延区组 P02 中，R0 发出后遇到 10 次 busy。R1 写前撤回 9 项。R1 的两臂通过完整验收，R0 的三臂未通过。五臂的物理交付均成功。</p></div>
+    <div><h3>为什么不能把 P05 归功于 H2？</h3><p>两次执行在 70 ms 已出现首次驱动差异。H2 在 21.87 秒才出现首个不同选择。真实动作、重抓姿态与终点均有差异，当前证据不能单独识别 H2 的因果贡献。</p></div>
+  </div>
+</section>
+<section id="replay" hidden>
+  <div class="stagehead"><div><div class="kicker">01 / TELEMETRY &nbsp;·&nbsp; 原件关键帧</div><h2>重抓、放置与撤离</h2></div>
+    <div class="inline"><label>右侧对照 <select id="peer"><option value="1">#21 · P05 / 11</option><option value="2">#19 · P04 / 01</option></select></label>
+    <div class="seg"><button id="syncRet" aria-pressed="true">按撤臂对齐</button><button id="syncTask">按任务时间</button></div></div>
+  </div>
+  <div class="stage">
+    <div class="stagebar"><div class="inline"><button id="closeup" aria-pressed="true">桌边</button><button id="wide">全程</button><button id="overhead">俯视</button><button id="trails" aria-pressed="true">轨迹线</button></div>
+      <div class="inline"><small>拖动旋转 · 滚轮缩放</small><button id="reset">重置视角</button></div></div>
+    <div class="scenes">
+      <div class="scene"><div id="name0" class="name"></div><canvas id="v0" tabindex="0" aria-label="第22格三维关键帧，可用方向键旋转"></canvas><div class="stats" id="stats0"></div></div>
+      <div class="scene"><div id="name1" class="name"></div><canvas id="v1" tabindex="0" aria-label="对照格三维关键帧，可用方向键旋转"></canvas><div class="stats" id="stats1"></div></div>
+    </div>
+    <div class="stagebar footkey"><div class="key"><span class="line sky">TCP 路径</span><span class="line amber">物体中心</span><span class="line mint">B 桌目标</span><span class="line rose">腕部包络</span></div><span id="align"></span></div>
+  </div>
+  <div class="transport paper">
+    <div class="inline timebar"><button id="play" class="strong">▶ 播放</button><button id="prev" aria-label="上一关键帧">‹</button>
+    <input type="range" id="time" aria-label="第22格的任务时间" min="0" max="37764" value="37764" step="2">
+    <button id="next" aria-label="下一关键帧">›</button><output id="stamp"></output>
+    <select id="speed" aria-label="回放速度"><option value=".05">0.05×</option><option value=".25" selected>0.25×</option><option value="1">1×</option><option value="3">3×</option></select></div>
+    <div id="events"></div>
+    <div class="cap"><div>双垫、支撑与外力</div><div class="seg"><button id="fullBand" aria-pressed="true">完整时段</button><button id="onBand">外力附近</button><button id="offBand">撤臂附近</button></div></div>
+    <canvas id="bands" role="img" aria-label="按物理步重建的双垫、附着、B桌支撑、外力时间带。点击时间带定位"></canvas>
+    <p id="annotation"></p>
+  </div>
+  <p class="sub">三维图使用静态几何与实测姿态，按关键帧保持。显示躯干碰撞盒、X5 关节、腕部、指垫与物体。未记录的四足腿姿和报警当步不补画。侧视数值按各自任务时钟，净空仅指第六连杆胶囊至 B 桌的间距。横向时带按 2 ms 原步计算，灰区无记录。</p>
+</section>
+<section id="mechanism" hidden>
+  <div class="stagehead"><div><div class="kicker">02 / DIAGNOSTICS &nbsp;·&nbsp; 事后探索</div><h2>指令上移，末端为何下探？</h2></div>
+  <button class="strong" data-jump="replay">查看实测姿态 ↗</button></div>
+  <div class="two">
+    <article class="paper"><div class="cap"><div><b>A</b> 参考与实测高度</div><select id="profilePick" aria-label="选择高度对照"><option value="0">#22 · 01</option><option value="1">#21 · 11</option><option value="2">#19 · 01</option></select></div>
+      <canvas id="height" class="fig" role="img" aria-label="放置阶段参考高度、实测TCP、物心高度"></canvas>
+      <div class="key"><span class="line orange">参考结点</span><span class="line blue">实测 TCP</span><span class="line green">物心</span></div>
+      <p id="profileNote" class="sub"></p></article>
+    <article class="paper"><div class="cap"><div><b>B</b> 首次放手后被动回触</div><span class="micro">P05 · 指垫法向力</span></div>
+      <canvas id="forces" class="fig" role="img" aria-label="相对于扰动开始时刻的接触力时序"></canvas>
+      <div class="key"><span class="line orange">#22 · 01</span><span class="line green">#21 · 11</span><span class="sq tint">外力持续 128 ms</span></div>
+      <p class="sub">两臂均有被动回触。这里显示两垫法向合力，独立于外加 +Y 向力。下一次主动闭爪在图外。不能从峰值直接推断切向冲量。</p></article>
+  </div>
+  <article class="paper mt"><div class="cap"><div><b>C</b> 向上请求在绑定时的终点余量</div><div class="seg"><button id="pilot" aria-pressed="true">J1 · 39 次</button><button id="prior">旧档 · 474 次</button></div></div>
+    <p class="sub">横轴为求解器目标终点减去当前 TCP 高度。纵轴为绑定后至下一动作或记录末尾前，腕部到 B 桌的最小几何间距。移动指针查看单点。</p>
+    <canvas id="scatter" role="img" aria-label="撤离目标余量对腕部最小间距的散点图"></canvas>
+    <div id="point" class="readout" aria-live="polite"></div>
+    <p id="scatterNote" class="sub"></p>
+  </article>
+  <article class="paper mt">
+    <div class="cap"><div><b>D</b> 视觉稳定与真实支撑</div><span class="micro">最后六个图像源拍 · 以 500 Hz 物理接触独立复核</span></div>
+    <div class="scroll"><div style="min-width:940px">{{SUPPORT}}</div></div>
+    <p class="sub">39 次进入放手阶段时，视觉支撑估计全部为是。决定拍只在 24 次记录到桌面接触。用同一带噪位姿估算物体最低点，源拍误报从 15 次降至 4 次，也新增 4 次漏报。这是事后诊断，未改变任一动作。</p>
+  </article>
+  <article class="paper mt probeCard">
+    <div class="cap"><div><b>E</b> 什么时候能看出撤臂余量不足？</div><span class="micro">#22 · 二次放置 · 只用当拍及更早的写端信息</span></div>
+    <p class="sub">点选一条下降指令，查看假定这一步生效、随后向上走满 140 mm 时，参考终点相对写前 TCP 的高度估计。零线对应等高。按钮按指令顺序排列，间隔不代表用时。</p>
+    <div class="proofgrid"><div><div id="downsteps" aria-label="八条下降指令"></div>
+    <div id="proofrow" class="readout" aria-live="polite"></div></div>
+    <div class="answer"><span class="micro">距离桌碰保护</span><strong id="toAlarm"></strong>
+      <button id="toFrame" class="strong">看此刻三维姿态 ↗</button></div></div>
+    <p class="sub">第六条写前已可见风险。下一次复查时，前六条的活动 ID 已出现，即使不再下降，估计余量仍为负。估计采用首次下降时的观测高度，含初始偏差。没有实施拦截，不能推断拦截必能避免碰撞。</p>
+    <div class="cap"><div>同一回合的反例</div><span class="micro">点选指令号查看绑定时刻</span></div>
+    <div class="scroll"><table id="upcheck"></table></div>
+    <p class="sub">两条上行参考的实际终点都低于当时 TCP。1098 仍夹着物体，后续再次抬升成功。1110 已脱垫，记录在保护前中断。负余量不能独立判定碰撞。表内时长截止于下一动作前或最后实测帧。</p>
+  </article>
+  <article class="paper mt"><div class="cap"><div><b>F</b> 把撤回和未选用的命令当成参考会怎样？</div><span class="micro">相同 39 次首撤臂</span></div>
+    <div class="scroll"><table id="signals"></table></div>
+    <p class="sub">用首次下降提议时的 TCP 高度近似初始参考，累计不同口径的下降增量，再加撤臂增量、减写前 TCP。方向真值来自求解器目标。唯一负方向样本用于发现假设，无法据此估计独立安全性能。</p>
+  </article>
+  <article class="paper mt"><div class="cap"><div><b>G</b> P02 · 写前仲裁分歧</div><span class="micro">额外 40 ms</span></div>
+    <div id="r1vis"></div><div class="key"><span class="sq bad">送达后 busy</span><span class="sq split">R1 写前撤回</span><span class="sq ok">实际受理，影子 R1 会拦截</span></div>
+    <p class="sub">同一原始前缀下逐票重算。R0 的 10 个 busy 会被拦截，另有 9 个实际受理的命令遇到“前一命令尚未看见被选用”。一旦改变历史，后面的机会也可能改变。图中计数不可直接相减为净收益。</p>
+  </article>
+</section>
+<section id="ledger" hidden>
+  <div class="stagehead"><div><div class="kicker">03 / LEDGER &nbsp;·&nbsp; 按原表顺序</div><h2>160 格逐项记录</h2></div>
+    <div class="inline"><select id="scope" aria-label="按状态筛选"><option value="all">全部分配</option><option value="run">已启动</option><option value="na">未启动</option><option value="review">保护或未通过验收</option></select>
+    <select id="arm" aria-label="按实验臂筛选"><option value="all">所有臂</option><option>S</option><option>00</option><option>10</option><option>01</option><option>11</option></select>
+    <input type="search" id="search" aria-label="查找区组或任务" placeholder="查找 P05 或 F2"></div>
+  </div>
+  <article class="paper"><div class="cap"><div id="count"></div><button class="link" id="download">导出筛选 CSV ↓</button></div>
+  <p class="sub">时间为相对任务起点的秒数。稳定至末指末段连续达标的第一个合格窗结束时刻。签收包括收到未通过的结算。空缺记为 NA。</p>
+  <div class="scroll ledger"><table id="details"></table></div>
+  </article>
+</section>
+<footer>
+  <strong>R36 J1 · STOPPED</strong> &nbsp; 2026.12.26 &nbsp;·&nbsp; UTC+8 &nbsp;·&nbsp; E 641cb64f &nbsp;·&nbsp; Q 686c2040
+  <span>冻结 G1 / 独立物理裁判 / 仅仿真</span>
+</footer></main>
+<noscript>仅需本地浏览器启用 JavaScript，无网络依赖。完整结论见 REPORT.md。</noscript>
+<script id="raw" type="application/json">{{PAYLOAD}}</script>
+<script>{{SCRIPT}}</script></body></html>

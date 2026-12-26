@@ -1,0 +1,163 @@
+{
+  "batch_sha256": "50d28865b8b9d7a49d84d2edb9e30b01ef2695ef7166002128fe2ca35c442182",
+  "binding_sha256": "ada4770b58e159644df220db9a630bdd0442d1ffdde9106e84d4cce66fb925ee",
+  "checks": {
+    "binding": "ada4770b58e159644df220db9a630bdd0442d1ffdde9106e84d4cce66fb925ee",
+    "blind": "5b152a904d1c7c8e8bf3a2516f9ab8d34f45271989d33be9416381760f332b24",
+    "controls": "f6adccc63b1a9e4404b3e6e1cbf3b89bf0f933246de47991f056c803a8b3dfa4",
+    "h2": "6b2333c546ecba59f308910c105d03593372a15a73e2b2240950a5a19288bfdb",
+    "host": "4c45ead2713203c23679e7982be61d6e02c1002056ac99223dfdcdb7acd49c8a",
+    "independent": "0f94e5f69e7955b68859977cbc150d611f4cd6c630eb03165afef057c6272e88",
+    "parity": "9780407f54a70386245cd574fc3538bff9bccd997c5f2244aec79468436f8318",
+    "sources": "a298e1f98af7a38baa6718a0b0210a46e3fe4a102f9b99905e7df6792b216cde",
+    "xr": "467f5cd2c1a356b0352d0df4a29e19c943a63263c67d62f9f2967b1dfa8a0923"
+  },
+  "ci": {
+    "A": {
+      "conclusion": "success",
+      "event": "push",
+      "head_branch": "research/r36a-agy",
+      "head_sha": "a614740bacc8ec641f329bbf538db3e7d5f4ccd5",
+      "html_url": "https://github.com/Leo-6-maker/RUA4Loco-Manipulation/actions/runs/51961161281",
+      "id": 51961161281,
+      "path": ".github/workflows/ci.yml",
+      "rtt_s": 0.727158,
+      "run_attempt": 1,
+      "server_date": "2026-12-26T15:40:10+00:00",
+      "status": "completed",
+      "utc": "2026-12-26T15:40:11.255718+00:00",
+      "workflow_id": 461982507
+    },
+    "B": {
+      "conclusion": "success",
+      "event": "push",
+      "head_branch": "engineering/r36b-codex",
+      "head_sha": "d98116924d6a40409aaf771e6c9e65cf9da667de",
+      "html_url": "https://github.com/Leo-6-maker/RUA4Loco-Manipulation/actions/runs/51960201049",
+      "id": 51960201049,
+      "path": ".github/workflows/ci.yml",
+      "rtt_s": 6.287978,
+      "run_attempt": 2,
+      "server_date": "2026-12-26T15:40:15+00:00",
+      "status": "completed",
+      "utc": "2026-12-26T15:40:17.543856+00:00",
+      "workflow_id": 461982507
+    },
+    "E": {
+      "conclusion": "success",
+      "event": "push",
+      "head_branch": "integration/r36-joint",
+      "head_sha": "641cb64f34b5495aa064413d1d08fbabdb8294a4",
+      "html_url": "https://github.com/Leo-6-maker/RUA4Loco-Manipulation/actions/runs/51968582820",
+      "id": 51968582820,
+      "path": ".github/workflows/ci.yml",
+      "rtt_s": 0.86163,
+      "run_attempt": 1,
+      "server_date": "2026-12-26T15:40:17+00:00",
+      "status": "completed",
+      "utc": "2026-12-26T15:40:18.405593+00:00",
+      "workflow_id": 461982507
+    },
+    "M": {
+      "conclusion": "success",
+      "event": "push",
+      "head_branch": "main",
+      "head_sha": "34134040553ef248398bae335af6165c7078a038",
+      "html_url": "https://github.com/Leo-6-maker/RUA4Loco-Manipulation/actions/runs/51963292972",
+      "id": 51963292972,
+      "path": ".github/workflows/ci.yml",
+      "rtt_s": 0.781539,
+      "run_attempt": 1,
+      "server_date": "2026-12-26T15:40:09+00:00",
+      "status": "completed",
+      "utc": "2026-12-26T15:40:10.528319+00:00",
+      "workflow_id": 461982507
+    },
+    "Q": {
+      "conclusion": "success",
+      "event": "push",
+      "head_branch": "integration/r36-joint",
+      "head_sha": "686c2040e73bca95d0be435ac08a90ee9d55b1c9",
+      "html_url": "https://github.com/Leo-6-maker/RUA4Loco-Manipulation/actions/runs/51969367452",
+      "id": 51969367452,
+      "path": ".github/workflows/ci.yml",
+      "rtt_s": 4.740748,
+      "run_attempt": 1,
+      "server_date": "2026-12-26T15:40:21+00:00",
+      "status": "completed",
+      "utc": "2026-12-26T15:40:23.146517+00:00",
+      "workflow_id": 461982507
+    }
+  },
+  "clock": {
+    "begin_count": 22,
+    "final_watch_local": "2026-12-26T23:59:21.830+08:00",
+    "last_event": "stopped",
+    "log_sha256": "de51e844973aea709a2ec02acc425393189b340e631ae9a35b24988b453d472b",
+    "max_abs_drift_s": 8.77360000686167e-05,
+    "review_count": 22,
+    "spawn_count": 22
+  },
+  "execution_lock_sha256": "78d6d4687c16398d845f2b6b020cb0507bbd97def8ac41e4230b38f131d895cb",
+  "files_by_cell": 631,
+  "last_order": 22,
+  "marker_sha256": "21ad0e63981ca0f8b8fb446d345bfa166f6d77888ed50fd7bbdaf48bc5d3ca6b",
+  "permit": "82f105b75fa2f85cb3bcd6b39440ab2b61a2d22bbec3c33e2cfcef85d0a86e20",
+  "physical_starts": 22,
+  "pilot_sha256": "41bd1cb3ed5723501b179b250c60b34d1888dfdbd8ed01329e54f8934efdc06a",
+  "preflight_local": "2026-12-26T23:40:24.059+08:00",
+  "preflight_sha256": "2323c3dbdf671b58446b816b371a5b6ce0cb3efb46376485f80a5e9d72b2aa4b",
+  "proof_bytes": 1579,
+  "raw_bytes": 573815912,
+  "raw_files": 1362,
+  "remaining": 138,
+  "reruns": 0,
+  "resources": {
+    "analysis_s": 2700,
+    "available_cpus": 8,
+    "cache_bytes": 63084,
+    "collection_s": 9600,
+    "copies": 2,
+    "free_bytes": 946479034368,
+    "history": {
+      "B3": {
+        "n": 24,
+        "peak_bytes": 19613253
+      },
+      "B43": {
+        "n": 12,
+        "peak_bytes": 19651352
+      }
+    },
+    "host": "original WSL2",
+    "load_1m": 0.173828125,
+    "mem_available": 20062703616,
+    "min_backing_free": 106727972864,
+    "per_cell_bytes": 100663296,
+    "required_bytes": 40802189312,
+    "reserve_bytes": 8589934592
+  },
+  "review": {
+    "geometry": {
+      "program": "4dec6c14641ce97ee87856e05e730d55766225ec06aca7e1577158d2e24e991b",
+      "report": "cdfcec56d6af9a0e8140a82c1b49ac668b7965866d757053f03ae2093c0fa168"
+    },
+    "independent_recount": {
+      "program": "8428ee801305e7a8f2975050d1e4afdc65f1767bef4f937bad49cc474b897fe6",
+      "report": "96eec477ac5f6bd10ebf8be2630a6f94f49db565aa46994607d3418fbbe9b3b9"
+    },
+    "readonly_stop": {
+      "program": "dde362d45a8843f843f43de05411f9c70f8d0d12e3bd7accf86891682e561420",
+      "report": "308cd6ebf6b36b3a6b3d70e84071e798b003f8a5244f7c22c9573b34d9c7b023"
+    }
+  },
+  "spend_local": "2026-12-26T23:40:24.915+08:00",
+  "top_level_sealed": 70,
+  "versions": {
+    "A": "a614740bacc8ec641f329bbf538db3e7d5f4ccd5",
+    "B": "d98116924d6a40409aaf771e6c9e65cf9da667de",
+    "E": "641cb64f34b5495aa064413d1d08fbabdb8294a4",
+    "M": "34134040553ef248398bae335af6165c7078a038",
+    "Q": "686c2040e73bca95d0be435ac08a90ee9d55b1c9"
+  }
+}
