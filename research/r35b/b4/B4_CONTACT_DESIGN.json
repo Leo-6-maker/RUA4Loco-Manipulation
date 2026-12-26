@@ -1,0 +1,106 @@
+{
+  "stage": "R35-B4.3",
+  "status": "DESIGN_ONLY_NOT_AUTHORIZED",
+  "plan": "docs/plans/R35B_CONTACT.md",
+  "reference_b3_result": "267bfecf630bbee1e6d2a045ba163d82a5bf3aad",
+  "reference_b3_runner": "4ef62d7796009e6baebe7f2bdf54695caa9e4792",
+  "transport": "xr",
+  "task": "F1",
+  "layout": "parallel",
+  "obs_mode": "oracle",
+  "policy": "H1/G1",
+  "seed": 0,
+  "intervention_phase": "first DESCEND_GRASP",
+  "unit": "proposal ordinal within the first visit, including any locally withdrawn proposal",
+  "intervention": "control transport timing for one target ARM only, never change the frozen plant or bypass the gate",
+  "deadline_tick": 4200,
+  "authorized_starts": 0,
+  "proposed_max_starts": 12,
+  "reruns": 0,
+  "cells": [
+    {
+      "order": 1,
+      "pair": 1,
+      "arm_ordinal": 2,
+      "rx_target_minus_proposal_ticks": 6,
+      "scheduler": "R0"
+    },
+    {
+      "order": 2,
+      "pair": 1,
+      "arm_ordinal": 2,
+      "rx_target_minus_proposal_ticks": 6,
+      "scheduler": "R1"
+    },
+    {
+      "order": 3,
+      "pair": 2,
+      "arm_ordinal": 5,
+      "rx_target_minus_proposal_ticks": 7,
+      "scheduler": "R1"
+    },
+    {
+      "order": 4,
+      "pair": 2,
+      "arm_ordinal": 5,
+      "rx_target_minus_proposal_ticks": 7,
+      "scheduler": "R0"
+    },
+    {
+      "order": 5,
+      "pair": 3,
+      "arm_ordinal": 2,
+      "rx_target_minus_proposal_ticks": 8,
+      "scheduler": "R1"
+    },
+    {
+      "order": 6,
+      "pair": 3,
+      "arm_ordinal": 2,
+      "rx_target_minus_proposal_ticks": 8,
+      "scheduler": "R0"
+    },
+    {
+      "order": 7,
+      "pair": 4,
+      "arm_ordinal": 5,
+      "rx_target_minus_proposal_ticks": 6,
+      "scheduler": "R0"
+    },
+    {
+      "order": 8,
+      "pair": 4,
+      "arm_ordinal": 5,
+      "rx_target_minus_proposal_ticks": 6,
+      "scheduler": "R1"
+    },
+    {
+      "order": 9,
+      "pair": 5,
+      "arm_ordinal": 2,
+      "rx_target_minus_proposal_ticks": 7,
+      "scheduler": "R0"
+    },
+    {
+      "order": 10,
+      "pair": 5,
+      "arm_ordinal": 2,
+      "rx_target_minus_proposal_ticks": 7,
+      "scheduler": "R1"
+    },
+    {
+      "order": 11,
+      "pair": 6,
+      "arm_ordinal": 5,
+      "rx_target_minus_proposal_ticks": 8,
+      "scheduler": "R1"
+    },
+    {
+      "order": 12,
+      "pair": 6,
+      "arm_ordinal": 5,
+      "rx_target_minus_proposal_ticks": 8,
+      "scheduler": "R0"
+    }
+  ]
+}
