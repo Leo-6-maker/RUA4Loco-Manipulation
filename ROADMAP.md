@@ -16,6 +16,15 @@ controller fixed when comparing these mechanisms. Preserve the original safety r
 - R34 isolates skill improvements, refusal decisions and perception sensitivity. It includes a held-out 90° layout and paired Direct/XR transport checks.
 - The [independent audit](reports/SYS0_R34_AUDIT.md) separates physical windows, declarations and task labels. [Research history](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/blob/48f2bcd61ce0501f36fcba111f06e30bff68a679/ROADMAP.md) remains pinned to the reviewed snapshot.
 
+## R35 · Evidence before policy changes
+
+1. [agy](docs/plans/R35A_AGY.md) tests HOLD, arm-first and base-first recovery at matched states.
+2. [Codex](docs/plans/R35B_CODEX.md) verifies the public runtime, transport and physical receipts.
+3. [Joint review](NEXT.md) compares both branches and their common physical endpoints before a new policy enters the public interface.
+
+Keep D2/contact interventions, new layouts and uncertainty-aware decision tests
+as separate follow-ups. R35 has no measured results at publication.
+
 ## Historical baseline roadmap
 
 The following table records the earlier E003-era plan on `main`. Use the linked studies for later results.

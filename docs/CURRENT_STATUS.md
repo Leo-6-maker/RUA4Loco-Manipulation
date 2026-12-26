@@ -4,6 +4,12 @@
 
 main 包含 R34 的完整公开研究树和历史 CPU 回归。R33 已在专用仿真中完成跨工位携物。R34 原协议 404 条已复核。相同 G1 技能下，平行真值 B1 与 H1 均交付 48/48。带噪严格截止 30/36 对 25/36。H1 避开了一些无效路线，尚未证明所有被拒状态物理不可恢复。未验证安装版完整双桌任务、通用 Runtime 全链交付或真机。
 
+## R35 已发布任务，等待提交证据
+
+[工作树与联合审核](../NEXT.md) · [agy 的 A 线](plans/R35A_AGY.md) · [Codex 的 B 线](plans/R35B_CODEX.md)
+
+A 线先验证七个真值状态，随后扩展至 15 个状态。B 线先解决 Lift 误判和接口版本差异，再按 15 格矩阵验证公共通路。进度报告放各自 reports 子目录，根索引由主审合并更新。
+
 ## 早期 E003 基线记录
 
 **主线为原生 Go2-X5 非 VLA 参数化运动技能。** [路线图](../ROADMAP.md) · [架构](ARCHITECTURE.md) · [复现步骤](START_HERE.md) · [CI](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/actions/workflows/ci.yml)

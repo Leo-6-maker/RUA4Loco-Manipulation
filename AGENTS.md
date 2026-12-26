@@ -4,6 +4,14 @@ Start with [the research handoff](HANDOFF.md). Main holds the integrated researc
 Check newer research refs and local worktrees before starting another run. Update the handoff
 with reviewed evidence and pinned revisions when publishing a new research milestone.
 
+For R35 read [NEXT.md](NEXT.md) before writing. It defines the shared clocks,
+evidence, physical-run lock, ownership boundaries and review gates.
+- agy owns [A](docs/plans/R35A_AGY.md) on `research/r35a-agy`.
+- Codex owns [B](docs/plans/R35B_CODEX.md) on `engineering/r35b-codex`.
+- GPT-Chat audits both SHAs and reports, maintains the shared index and issues
+  the next plans. Keep separate worktrees and outputs. Never rerun legacy
+  launchers against an existing directory.
+
 Read [current status](docs/CURRENT_STATUS.md), [start here](docs/START_HERE.md),
 [the roadmap](ROADMAP.md) and the relevant experiment protocol before changing code.
 Check Git status and the current branch. Preserve other people's work and established baselines.
@@ -20,6 +28,6 @@ Check Git status and the current branch. Preserve other people's work and establ
   Rerun affected demos, E001 and the headless check after behavioral changes.
 - Keep outputs local. Commit only reviewed summaries, small original fixtures and reproducible inputs.
   Exclude credentials, absolute private paths, weights, datasets, third-party lab code, local launchers and generated artifacts.
-- Update `docs/CURRENT_STATUS.md` after meaningful changes. Update the roadmap when a milestone changes.
+- Report changes under your route. The reviewer updates shared status and roadmap at integration.
   Keep public README and code in English. Chinese research and handoff notes are welcome.
 - Use focused commits. Preserve remote history and avoid force pushes. No live robot, training or external API use is needed for CPU checks.

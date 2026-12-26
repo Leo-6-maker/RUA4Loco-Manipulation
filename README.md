@@ -2,6 +2,15 @@
 
 [![CPU checks](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/actions/workflows/ci.yml)
 
+## R35 · Two parallel workstreams
+
+**[Joint review and worktree setup](NEXT.md)** · [A · agy — recovery decisions](docs/plans/R35A_AGY.md) · [B · Codex — public Runtime and XR](docs/plans/R35B_CODEX.md)
+
+Both plans start from the same reviewed release. A tests alternative actions at
+matched physical states. B checks whether public calls preserve execution and
+report the actual effect. The plans contain acceptance criteria. R34 remains the
+latest study with reported results.
+
 ## Audited research baseline · SYS0-R34
 
 [Handoff](HANDOFF.md) · [R34 study](reports/SYS0_R34.md) · [Independent audit and tables](reports/SYS0_R34_AUDIT.md) · [Historical revisions](docs/history/R34_REFS.md)
