@@ -1,2 +1,4 @@
 old,new,states_equal,ticks_equal,events_equal,equal,first_step,first_col,max_abs,propagation,differing_states,wall_solve_max_delta_ms,first_tick_step,first_tick_col,tick_max_abs,tick_propagation,differing_ticks,wall_drive_max_delta_ns,first_event_step,first_event_index,left_frames,right_frames,left_events,right_events
 sync_F1_nominal_direct,sync_F1_reference,1,1,1,1,,,0.0,{},0,20.374268,,,0.0,{},0,20374268.0,,,21300,21300,86,86
+sync_F2_borderline_offset_nudge_direct,sync_F2_reference,1,1,1,1,,,0.0,{},0,16.313083000000002,,,0.0,{},0,16313083.0,,,21300,21300,105,105
+sync_F8_midgap_floor_drop_direct,sync_F8_reference,1,1,1,1,,,0.0,{},0,10.523437000000001,,,0.0,{},0,10523437.0,,,5905,5905,42,42

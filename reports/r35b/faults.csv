@@ -45,3 +45,8 @@ isolated33,startup,lift.py@e5e73ae,1,missing mesh search path,EOF before origin 
 loopback,xr,xr_probe.py@a81af6a,1,old owner walk,permission denied and no dispatch,PASS
 loopback,xr,xr_probe.py@a81af6a,1,dispatch false,failed terminal sent false,PASS
 isolated33,lift,lift.py@a81af6a,1,object target and fresh evidence,4 of 4 skills verified at completion,PASS
+CPU,review,tests/r35b/test_review.py::test_frozen_ledger_inventory,1,public aggregate pairing and hashes,assigned inventory and outputs agree,PASS
+CPU,review,tests/r35b/test_review.py::test_window_recheck_independent_of_summary_hash,1,speed changed to strict equality with new summary digest,detect independently,PASS
+isolated34,async Direct,async_F1_direct_40,1,busy 1008,unknown for the public task despite at42,FAIL
+isolated34,async XR,async_F1_xr_40,1,busy 1008 and 1013 and 1086,unknown for the public task despite at42,FAIL
+isolated34,revoke,revoke_F1_sync and revoke_F1_async,2,old worker walk during carry,denied on XR and no plant write,PASS

@@ -14,3 +14,7 @@ motion and decision,research reference and public Direct and upstream XR,parity.
 actuation,isolated R34,events.jsonl,arm target and PD checked but jaw and RL use inferred evidence
 independent scoring,offline raw and published aggregate,trace_audit.py and recount.py,post-run scoring without reintegration
 hardware native ROS external LLM and G3,not run,no evidence,out of scope
+recovery,three R34 paths,events.jsonl,F2 regrasp in oracle layout
+floor refusal,three R34 paths,episodes.csv,F8 short HOLD without full deadline window
+busy,public async Direct and upstream XR,arm_receipts.csv,offline adverse replay no new dispatch policy
+revocation,upstream XR and R34 plant,events.jsonl,CANCEL command and HOLD supported only on a short tail

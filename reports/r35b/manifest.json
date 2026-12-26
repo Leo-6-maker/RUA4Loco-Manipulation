@@ -1,12 +1,24 @@
 {
   "branch": "engineering/r35b-codex",
-  "stage": "G1",
+  "stage": "G2",
   "base_sha": "f56f27d4dbbbdd56c860f34ba8a39629f308632b",
   "protocol_sha": "179c33b24641f12be976e880647a2eefe9a1d13d",
   "execution_sha": {
     "sync_F1_reference": "a81af6aaaa058a5342f8c23b06f1872283d17c41",
     "sync_F1_direct": "a81af6aaaa058a5342f8c23b06f1872283d17c41",
-    "sync_F1_xr": "a81af6aaaa058a5342f8c23b06f1872283d17c41"
+    "sync_F1_xr": "a81af6aaaa058a5342f8c23b06f1872283d17c41",
+    "sync_F2_reference": "1388e31d9241c7a6e98a635f902a36c7ba7b320d",
+    "sync_F2_direct": "1388e31d9241c7a6e98a635f902a36c7ba7b320d",
+    "sync_F2_xr": "1388e31d9241c7a6e98a635f902a36c7ba7b320d",
+    "sync_F8_reference": "1388e31d9241c7a6e98a635f902a36c7ba7b320d",
+    "sync_F8_direct": "1388e31d9241c7a6e98a635f902a36c7ba7b320d",
+    "sync_F8_xr": "1388e31d9241c7a6e98a635f902a36c7ba7b320d",
+    "async_F1_direct_0": "1388e31d9241c7a6e98a635f902a36c7ba7b320d",
+    "async_F1_xr_0": "1388e31d9241c7a6e98a635f902a36c7ba7b320d",
+    "async_F1_direct_40": "1388e31d9241c7a6e98a635f902a36c7ba7b320d",
+    "async_F1_xr_40": "1388e31d9241c7a6e98a635f902a36c7ba7b320d",
+    "revoke_F1_sync": "1388e31d9241c7a6e98a635f902a36c7ba7b320d",
+    "revoke_F1_async": "1388e31d9241c7a6e98a635f902a36c7ba7b320d"
   },
   "dirty": false,
   "sha256": {
@@ -19,7 +31,10 @@
     "research/r35b/island.sh": "d28425e1750280ec4de49a1c625e4fb3fd144f7239494e0779326c693008cab4",
     "research/r35b/export.py": "8b25372b2e00dfa081cc31f94f861fafa8e43a8a1f5b5f5ff44f73fb4f1c7ecc",
     "research/r35b/recount.py": "c2d33a95020bb37ad2d9ffd153382b9f101f1560fb8939b150d2813dc1304669",
-    "uv.lock": "44ad6bd4b61bc428be9076f853017bfc56273629f21821348f59ec982ab7285f"
+    "uv.lock": "44ad6bd4b61bc428be9076f853017bfc56273629f21821348f59ec982ab7285f",
+    "research/r35b/trace_audit.py": "930277a3932d5491bfca44a9b97a9014defef4b08128d361670f3a70ee015a10",
+    "research/r35b/busy_audit.py": "85fcd038148731f2f103740d4934c47f3b66e2e8cdb0bc1417251778106298a7",
+    "research/r35b/verify_public.py": "ac70198143d7e66a76d67785b9ca06154636daf36bc9c788c6ef4934d3173b8f"
   },
   "physics_assets": {
     "testbed34": "0d555f7018d9fa3fbcfabefd4835b76a63a52766384650cc385eaa91c26a7464",
@@ -230,25 +245,15 @@
     }
   ],
   "assigned": 15,
-  "starts": 3,
-  "completed": 3,
-  "missing": [
-    "sync_F2_reference",
-    "sync_F2_direct",
-    "sync_F2_xr",
-    "sync_F8_reference",
-    "sync_F8_direct",
-    "sync_F8_xr",
-    "async_F1_direct_0",
-    "async_F1_xr_0",
-    "async_F1_direct_40",
-    "async_F1_xr_40",
-    "revoke_F1_sync",
-    "revoke_F1_async"
-  ],
+  "starts": 15,
+  "completed": 15,
+  "missing": [],
   "retries": [],
   "safety_stops": 0,
-  "exceptions": {},
+  "exceptions": {
+    "async_F1_direct_40": "unknown",
+    "async_F1_xr_40": "unknown"
+  },
   "diagnostics_excluded": [
     {
       "sha": "e5e73aee526321d9662e90804b724cf4b0df0d70",
@@ -280,16 +285,58 @@
     "bash research/r35b/island.sh lift",
     "bash research/r35b/island.sh <run_id>",
     "python -m research.r35b.export <sealed-root> <new-export>",
-    "python3 -I -B research/r35b/recount.py"
+    "python3 -I -B research/r35b/recount.py --full"
   ],
   "summaries": {
-    "archive_parity.csv": "b269d05bca15b9be1a0564fa3266ea9e378c428208938b5a971d5d5f14400a50",
-    "episodes.csv": "ac59cbb658ad06378c3c068a128d0b108d73ea46bd4c5932d9675445761fa42f",
-    "events.jsonl": "79186b9c7b544c815f80f6dd38c6584469aef167a1fc9d252da1c38c5eed83bb",
-    "evidence.csv": "02f3479c2e876606388008eaabe08352b25b250a17e2ad82fd885a0332d5dc3e",
-    "parity.csv": "4d0e3872d08d15cf98bbd5794d6fff21c7f96551e70d6261853cf297f2cfb860",
-    "raw_audit.csv": "fc3ea04cda2e552baa9ce1ed9f8142894ba3b27343e060fb6f20073eff4bdad6",
-    "recount.json": "a5fae693abecce4a885df69630dc3bd0d26c20838e916c6766b35c62228e7b4a",
-    "windows.csv": "3971b7fbb589a8dec6894c6e6f6b700b7f8e2c293727829ceccea3c3cf88854f"
+    "G0.md": "453dd5499a3153603df793bc75955fb131956d7ac2cd6ba9cb639476c4dee5a5",
+    "G1.md": "40fcca0fa749035fa7aded0ab3ec64d00d08b8cf6c666b3166aefed319929649",
+    "REPORT.md": "3c6d4e81f495e8d3e06976111d9c75cb0800bbbbef5c0f39790c919686058227",
+    "REPRODUCE.md": "34635a00070af91de108b918c3be9380cd4b14a4271e34633536fd66167c96d9",
+    "TESTS.md": "131119fc58ea8724cfc692166f640287d8d0ff2cab0db51ac298d9a6571db9a0",
+    "archive_parity.csv": "fb7b6487929996371ffb16128c14cda934223d0aa80e9a64657ca75e0eeea89c",
+    "arm_receipts.csv": "5db37897797acf0aab248494c911a2ce7d919443215889056e7c4904a280eb73",
+    "coverage.csv": "35e65728f5c6bedf40962da72405bad17deb6f597b0a04d82206ac571beba728",
+    "episodes.csv": "812273b350d777991fc9256bc5bfc2cfbec006ebfa4a524052fad454d7ef634c",
+    "events.jsonl": "33693d1a4507822e91685ed98149e8cf8d06fc1adc6e44056360041fb5ecd443",
+    "evidence.csv": "a24027293055eba1d9b615ee7661ff42fe260bc3c77f3d7bfbdc476a1439650c",
+    "faults.csv": "86cb502131096988de8df48960296b1a2832ffd469e776170325afff923d3b0b",
+    "lift_regression.md": "de944d54f158c786d0cc696751bc9e13ebc8c9e9530b388706b432c0944fbe6e",
+    "parity.csv": "9ef7d2333faab7ade09a213ff726b1ade0ad60a5e27062bb0c6d3bcf1380108f",
+    "probe.json": "3c880106add92d2f32d22f7f4aed8628835e09855b03dbc83ff69fc0036d4af6",
+    "raw_audit.csv": "e63dbec7aaad1c4b958f898f8f844a21efee30f1e43a0e76833b5f04db2dde61",
+    "recount.json": "d71efa3442cccffe6dd29597c36adf96b6ea89b579dedc45332a6ae93ddfa51d",
+    "windows.csv": "547d0048c192791bff8b9b9f1a774621aaa831a7af6cff39a5c8d8680453059a",
+    "xr_provenance.json": "10c34df4ecae05688f480f8440902c68408c5636154f06e6ec8a6210f2f54545"
+  },
+  "archive_checks": {
+    "v1": {
+      "sha256": "ae1676839e4ae0b5bbf653d5d0a0a62d55ea2d122d1139772e445d01dd56bf29",
+      "files": 35
+    },
+    "v2": {
+      "sha256": "e3edde731ae43a938cae4faa6b8c7cdbc1e038169c3ef4e3626779aebe9eacb1",
+      "files": 697
+    }
+  },
+  "peer_sha": "63e3165356f6c0236a58b0e4326d15a4e66d7e21",
+  "source_lock": "Both execution commits have identical runtime, launch, matrix, H1 and judge. G1 evidence added only an offline trace reader and reports.",
+  "posthoc_tools": [
+    "research/r35b/trace_audit.py",
+    "research/r35b/busy_audit.py",
+    "research/r35b/verify_public.py"
+  ],
+  "rpc_count": {
+    "sent": 490,
+    "old_owner_denied": 2
+  },
+  "rejections": {
+    "async_F1_direct_40": [
+      1008
+    ],
+    "async_F1_xr_40": [
+      1008,
+      1013,
+      1086
+    ]
   }
 }

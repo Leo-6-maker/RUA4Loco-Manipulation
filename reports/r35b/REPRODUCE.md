@@ -86,3 +86,20 @@ python3 -I -B research/r35b/lift_report.py "$RUA_R35B_OUTPUT_ROOT/lift"
 ```
 
 导出器要求目标目录不存在。它逐格校验原始文件哈希，再从 states.bin、ticks.bin、markers.csv 和 events.csv 重算裁判和三路对照。使用与运行时同一物理算法。另一个纯标准库入口独立复算公开摘要判据。完整轨迹只保留在本机，未声称第三方独立重积分。
+
+## 附加核查
+
+仅用公开文件可执行以下命令，核对 15 格、1,000 条末窗读数、命令时序、RPC 终态、拒绝、撤权和时延分位数。原始文件摘要用于索引，本命令不证明本机私有轨迹的完整性。
+
+```sh
+python3 -I -B research/r35b/verify_public.py
+```
+
+持有原机封存副本时，还可独立核对绝对步、末窗读数与每条手臂参考的观测时间。以下两个输出路径必须未使用。
+
+```sh
+python3 -I -B research/r35b/trace_audit.py "$RUA_R35B_OUTPUT_ROOT" reports/r35b "$RUA_R35B_OUTPUT_ROOT/physical-new"
+python3 -I -B research/r35b/busy_audit.py "$RUA_R35B_OUTPUT_ROOT" "$RUA_R35B_OUTPUT_ROOT/arm-new.csv"
+```
+
+trace_audit.py 仅读取原有记录，不导入主评分器。busy_audit.py 对发送前最后一帧做事后检查，未改变任何控制指令。
