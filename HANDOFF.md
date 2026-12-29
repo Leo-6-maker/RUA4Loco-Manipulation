@@ -1,8 +1,8 @@
 # RUA 跨账号接手指南
 
-更新于 2026-12-26 · [R34 研究终版](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/blob/16d58043c920a9d83d7629c7e8a712540fb0acad/reports/SYS0_R34.md) · [交接快照](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/tree/48f2bcd61ce0501f36fcba111f06e30bff68a679) · [独立审计](reports/SYS0_R34_AUDIT.md) · [当前分工](NEXT.md) · [全部分支](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/branches)
+更新于 2026-12-29 · [R34 研究终版](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/blob/16d58043c920a9d83d7629c7e8a712540fb0acad/reports/SYS0_R34.md) · [交接快照](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/tree/48f2bcd61ce0501f36fcba111f06e30bff68a679) · [独立审计](reports/SYS0_R34_AUDIT.md) · [当前分工](NEXT.md) · [全部分支](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/branches)
 
-**R35 已结项。** [主审复核](reports/SYS0_R35_RESULTS_R36_G0.md)记录了两状态的恢复用时、XR 验收与物理结局的区别。A3、B4.3 的授权均已消费。main 保留 R34 运行基线。[R36 当前任务](NEXT.md)允许离线整合。[夜间条件授权](docs/plans/R36_NIGHT.md)仅在联合验收、执行绑定及时间条件通过后放行一次原表。
+**R35 已结项。** [主审复核](reports/SYS0_R35_RESULTS_R36_G0.md)记录了两状态的恢复用时、XR 验收与物理结局的区别。A3、B4.3 的授权均已消费。main 保留 R34 运行基线。[R36 J1](reports/SYS0_R36_J1_REVIEW.md)第 22 格保护停批，禁止续跑。原机 Codex 按[当前入口](NEXT.md)和[R37 任务书](docs/plans/R37_12H.md)从联合交接版本另建工作树，独立复核后分两阶段执行。
 
 **科学问题**　在 Go2-X5 移动抓放中，固定底层控制器和可用技能后，执行层何时应该继续、退回底盘重定位、重试或拒绝？分别衡量物理交付、正确拒绝、虚假成功、安全事件与代价。当前实证来自 MuJoCo 仿真。
 
@@ -12,7 +12,7 @@
 |---|---|---|
 | 查进度、运行基础示例 | [main](README.md) | 统一审计基线，包含研究代码、封存结果与 CPU 回归 |
 | 独立审阅 | [handoff/sys0-r34](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/blob/48f2bcd61ce0501f36fcba111f06e30bff68a679/HANDOFF.md) | 固定快照 `48f2bcd61ce0501f36fcba111f06e30bff68a679`，含 R34 终版研究树、便携复算脚本及完整历史 CI |
-| 继续研究 | [双路线任务书](NEXT.md) | 从审定的共同基线进入各自工作树。历史版本见[整合清单](docs/history/R34_REFS.md) |
+| 继续研究 | [当前任务书](NEXT.md) | 按当前任务指定的固定提交建立独立工作树。历史版本见[整合清单](docs/history/R34_REFS.md) |
 | 查原始实验环境 | [复现说明](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/blob/16d58043c920a9d83d7629c7e8a712540fb0acad/research/r34/REPRODUCE.md) · [构建记录](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/blob/16d58043c920a9d83d7629c7e8a712540fb0acad/research/r34/results/build_sha.json) | 本机路径只作历史参考。完整原始状态、控制资产、第三方依赖和未推送修改需要另行核实 |
 
 ### 新账号首次自检
@@ -61,7 +61,7 @@ B 表示规则基线，H 表示状态与时间决策。0 和 1 区分原技能�
 
 - 真值两组的综合净胜都来自时间不足时拒绝。带噪组 H1 的安全停机为 7 次，B1 为 3 次。H1 另有一条独立物理违规标记，先核查原始记录再解释。
 - [Direct/XR 12 条](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/blob/16d58043c920a9d83d7629c7e8a712540fb0acad/research/r34/results/xr_paired34_summary.json) 包括三对同步、两对异步及两次撤销。同步对比仅指记录的物理状态摘要相同。与上述 256、96、40 条合计 404 条，实验目的和分母不同。
-- **现阶段**　同状态恢复与公共通路已有局部证据。R36 需要在相同冻结技能下按全任务分配检验物理净收益。
+- **现阶段**　R37 在相同冻结技能、决策基线与仲裁下，只改变放置下降的判断。主要检验 42 秒安全物理交付，另核撤臂。
 
 ## 4　交给新账号的首条指令
 

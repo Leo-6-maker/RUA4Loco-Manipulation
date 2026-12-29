@@ -1,16 +1,20 @@
-# R36 J1 联合试点 ｜ 一次性夜间条件许可
+# R37 ｜ 12 小时自主研究 · 2026-12-29
 
-2026-12-26 · [完整任务书](docs/plans/R36_NIGHT.md) · [条件许可 JSON](reports/audit_r36/J1_CONDITIONAL.json) · [可执行门禁](scripts/r36_j1_gate.py) · [Persistent 启动词](docs/plans/R36_PERSISTENT.md) · [五臂设计](docs/plans/R36_JOINT.md)
+[任务书与硬门禁](docs/plans/R37_12H.md) · [条件许可](reports/audit_r37/CONDITIONAL.json) · [启动词](docs/plans/R37_PERSISTENT.md) · [开发矩阵](reports/audit_r37/DEV8.csv) · [留出矩阵](reports/audit_r37/EVAL24.csv) · [主审复核](reports/SYS0_R36_J1_REVIEW.md)
 
-**Codex 可立即接手。** agy 已提交 a614740b，Codex B 已提交 d9811692，两边 push CI 通过。已发现联合候选 72916f10，按夜间任务书接续，需在新执行 SHA 复核。只有满足夜间任务书全部条件并在原机锁内绑定唯一执行 SHA 后，才能自主运行一次原序 160 格隔离 MuJoCo。无需等主审第二次在线确认。禁止真机、安装版、抽样试跑或重启已消费批次。
+**唯一当前任务**　Codex 以 H = `2c96a32a1418bb014a66586560719bb211b25f24` 新开 `research/r37-progress-codex`，检验放置时实际进展和累计参考能否改善 42 秒安全物理交付。main 存放任务和授权，不是执行基线。先读此提交的 AGENTS.md 和完整任务书，再读 [R36 停批交接](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/blob/2c96a32a1418bb014a66586560719bb211b25f24/reports/r36_joint/results/HANDOFF.md)。本轮分工、时间和权限优先于下方历史任务及旧树说明。
 
-| 时间（北京时间 2026-12-27） | 到点执行 |
+| 关口 | 允许范围 |
 |---|---|
-| 01:15:00 | 最晚首格。未通过则只做离线交付 |
-| 04:25 / 04:30 | 不再起新格 / 全部本批仿真已退出 |
-| 04:50 / 05:00 前 | 封存停止开发 / 完成交接并退出 |
+| G0–G1 | 只读复算、保护终态、候选比较、入口和独立验收。新任务仿真 0 |
+| 通过共同检查和 D 绑定 | 仅原机隔离 MuJoCo 开发 8 × 4，一次 |
+| G2 与独立 V 绑定通过 | 仅留出 24 × 4，一次，禁止改策略 |
+| 保护、技术中断或证据失效 | 消费后全局永久停批，保留分母，转离线诊断 |
+| G4 | 全部分配、负结果、反例、复算命令和 CI 交接 |
 
-先 fetch origin，从 origin/main 读取任务书。单一写端 integration/r36-joint。原 [G1 离线门禁](reports/audit_r36/G1_GATE.json)继续限制独立分支。夜间许可仅适用于指定联合树和单批，过期自动结束。R35 两批均已消费。[上轮审计](reports/SYS0_R35_RESULTS_R36_G0.md) · [反例](reports/audit_r36/G0_PROBES.md) · [旧分工原文](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/blob/041a27f22999d2f000b165526c8cb35815063980/NEXT.md) · [交接格式](#review)
+从用户首次启动起最多 12 小时。T+10:25 不开新格，10:30 前仿真退出，11:30 冻结开发，12:00 前退出。通过门禁自主放行，未通过不启动。复核设计可运行 `python3 -I -B scripts/check_r37_plan.py`。该命令无执行权限。
+
+**R36 J1 永久停批。** 已消费，22/160 启动，21 次交付、1 次保护、138 未启动。R35 及 R36 原始许可、封存和工作树全部保留，禁止第 23 格。[旧决定存档](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/blob/34134040553ef248398bae335af6165c7078a038/NEXT.md) · [原设计](docs/plans/R36_JOINT.md) · [R35 结项](reports/SYS0_R35_RESULTS_R36_G0.md)
 
 ## 历次审计索引
 

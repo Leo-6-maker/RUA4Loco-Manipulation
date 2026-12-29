@@ -2,16 +2,24 @@
 
 [![CPU checks](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/actions/workflows/ci.yml)
 
+## R37 · When should a robot stop descending during placement?
+
+[R36 review](reports/SYS0_R36_J1_REVIEW.md) · [Current task](NEXT.md) · [12-hour protocol](docs/plans/R37_12H.md) · [Start prompt](docs/plans/R37_PERSISTENT.md)
+
+R36 J1 stopped at a native table-contact protection event. Of 160 assignments,
+21 delivered safely, one failed and 138 never started. The pilot is closed.
+R37 compares the frozen policy, a five-iteration limit, a single-step progress
+test and a history-aware rule. The primary outcome is safe physical delivery
+by 42 seconds in isolated simulation. Measured arm withdrawal is scored separately.
+
 ## R35 results and R36 joint study
 
-[Latest audit](reports/SYS0_R35_RESULTS_R36_G0.md) · [Active plans](NEXT.md) · [agy](docs/plans/R36A_G1.md) · [Codex](docs/plans/R36B_G1.md) · [Five-arm design](docs/plans/R36_JOINT.md)
+[R35 audit](reports/SYS0_R35_RESULTS_R36_G0.md) · [agy](docs/plans/R36A_G1.md) · [Codex](docs/plans/R36B_G1.md) · [Five-arm design](docs/plans/R36_JOINT.md)
 
 In two time-critical simulation states, both arm-first and base-first recovery
 delivered twice. Only one arm-first run made a timely supported claim.
 In six additional XR timing pairs, full acceptance rose from 2/6 to 6/6.
 Both groups delivered 6/6. The R35 batches are closed.
-The next R36 gate tests the actual H2 module on the shared path offline.
-A [time-limited conditional permit](docs/plans/R36_NIGHT.md) covers one isolated 32-block pilot after joint verification.
 
 In 12 asynchronous simulation pairs, pre-write arbitration increased full acceptance
 from 9/12 to 12/12. All three gains occurred on XR with 40 ms of added delay.

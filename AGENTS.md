@@ -5,17 +5,16 @@ Check newer research refs and local worktrees before starting another run. Updat
 with reviewed evidence and pinned revisions when publishing a new research milestone.
 
 Read [NEXT.md](NEXT.md) from the current origin/main before writing.
-Both R35 closeout grants have been consumed. Preserve historical runs.
-- agy owns [R36-A G1](docs/plans/R36A_G1.md) on research/r36a-agy.
-- Codex owns [R36-B G1](docs/plans/R36B_G1.md) and the separate
-  integration/r36-joint worktree once both source versions are pinned.
-- [G1](reports/audit_r36/G1_GATE.json) covers offline work only.
-  [The night charter](docs/plans/R36_NIGHT.md) and [conditional permit](reports/audit_r36/J1_CONDITIONAL.json)
-  allow one isolated joint pilot after the exact execution and evidence checks.
-  The first cell must start by 2026-12-27 01:15:00 Asia/Shanghai. No retries.
-- GPT-Chat audits both SHAs and reports, maintains the shared index and issues
-  the next plans. Keep separate worktrees and outputs. Never rerun legacy
-  launchers against an existing directory.
+R35 and R36 J1 are closed. Preserve all prior tickets, runs and worktrees.
+Never resume J1 or launch cell 23. The [R37 charter](docs/plans/R37_12H.md)
+and its [conditional permit](reports/audit_r37/CONDITIONAL.json) govern one
+12-hour session on the original WSL host. Record the first invocation before work.
+Codex alone may use a new research/r37-progress-codex tree from the exact
+joint handoff in NEXT.md. Read this main revision for authority and that pinned
+handoff for code. Historical plans remain available for reference only.
+Each isolated MuJoCo phase requires independent evidence, exact CI, a fresh
+stage binding and verified time remaining. No retries, hardware or extensions.
+Keep results on the research branch. The reviewer owns main and final review.
 
 Read [current status](docs/CURRENT_STATUS.md), [start here](docs/START_HERE.md),
 [the roadmap](ROADMAP.md) and the relevant experiment protocol before changing code.
