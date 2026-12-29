@@ -28,6 +28,7 @@ from research.r36b.g1.grade import (
     freeze_physical,
     reconcile,
 )
+from research.r36b.g1.grade import _sync as _sync
 from rua.harness.mobile import MobileTask
 
 from .design import matrix, request_for
