@@ -96,6 +96,12 @@ def variant(req, arm):
 
 
 def managed_port(cell, s, req):
+    if cell.get("campaign") == "r39-overlap-v1":
+        from research.r39.stance import select
+
+        port = StudyPort(cell, s, select(req, cell["arm"]))
+        port.vision = Camera(cell["vision_seed"])
+        return port
     check(cell["campaign"] == CAMPAIGN, "foreign task")
     port = StudyPort(cell, s, variant(req, cell["arm"]))
     port.vision = Camera(cell["vision_seed"])
@@ -103,6 +109,11 @@ def managed_port(cell, s, req):
 
 
 def reconstruction(cell, req, record, s):
+    if cell.get("campaign") == "r39-overlap-v1":
+        from research.r39.stance import select
+
+        check(record["repeat"] is None, "camera hold not enabled")
+        return select(req, cell["arm"]), Camera(cell["vision_seed"])
     check(cell["campaign"] == CAMPAIGN, "campaign")
     sensor = Camera(cell["vision_seed"])
     event = record["repeat"]

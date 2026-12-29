@@ -200,6 +200,10 @@ def collect(root, cell, ok):
 
 
 def _archive(stage):
+    if stage.startswith("39"):
+        from research.r39 import design as r39
+
+        return r39
     if stage.startswith("38"):
         from research.r38 import design
 
