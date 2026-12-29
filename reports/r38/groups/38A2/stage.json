@@ -1,0 +1,38 @@
+{
+  "actual_changes": 0,
+  "assigned": 8,
+  "collected": 8,
+  "complete": true,
+  "dispositions": {
+    "no_fork": 8
+  },
+  "index": {
+    "attempts.csv": "c641fd3502a745ad60ed1ab39d0cf203c4d6428147be9476e276fc5ddaa3e0cc",
+    "chains.jsonl": "92147d19f5d0ef3fea6898c92a095cb211ef74c72bff2d40cc71c086d8cf4f8f",
+    "commands.csv": "1bbb382fd51c59e592860be8976c485c81445231859d6f3850aed1a8a1b31381",
+    "decisions.jsonl": "d67bbcf5f15138a29a9a837a041e75a02d2b358e15ee2c6e8bb27af26b16ce10",
+    "index.csv": "64471e7fe66738752d5590c066bc3875bb2d4fe3e8dc5d3850f73650dcc9d466",
+    "ledger.csv": "0c0b46e28f3f60d988c3f44c2f10c90ddff061833f19e42765552e426f6c838f",
+    "pairs.csv": "db2e136da6612ea3920268a4f173dce74a87f1928d2417b8f02b80c2dc21a7aa",
+    "physical.jsonl": "f6590895821430233be381b57b94c119eb281df979277fcc6bf468a184364713",
+    "waves.csv": "aa04dfba49216866a20989c8a4f288727ffa13e80f687e1ce2132f47be33b728"
+  },
+  "outcomes": {
+    "both_yes": 4
+  },
+  "receipt": "7597a6b84e2ccf9b35aab8b76f6a44ae4a2bcc6913840c4b8129648c480087da",
+  "seal": "dd294427f4a8fb56b43e7b494013c4d1831ebeb1feacd357a3dab35231e80a2d",
+  "stage": "38A2",
+  "ticket": {
+    "E": "a16d1b16c7f41b7d204e23a44daad89994988d02",
+    "H": "9f1532b6b86e9fe0854a58782d9107fa1ab83f2b",
+    "M": "748a998b4e6cf303ead0db06742315189a52a65a",
+    "id": "r38-effects-20261229-v1-38A2",
+    "matrix": "583bcf04277d65306b2ab581e14a5f116e8446fdd6f46bc50926663e8c6e5bea",
+    "ns": 1221747098518,
+    "preflight": "065ebd8b1793e52dc7ede017625e4d6d7796309cfb256ad0ecdd79c7ad0a45ce",
+    "session": "2541377f3da56fca1ffe811adb7e89f429814cd9959402d34ef7bc55dd0fc30a",
+    "stage": "38A2",
+    "utc": "2026-12-29T09:56:07.365795+00:00"
+  }
+}
