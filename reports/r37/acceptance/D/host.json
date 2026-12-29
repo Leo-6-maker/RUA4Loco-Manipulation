@@ -1,0 +1,43 @@
+{
+  "boundary": {
+    "devices": [
+      "null",
+      "random",
+      "shm",
+      "urandom",
+      "zero"
+    ],
+    "files": [],
+    "host": "639e645693565d9e3c16988540035b7f150bdeff9698d4498b0a34b147c7144a",
+    "net": "lo",
+    "private_init": 1
+  },
+  "denials": [
+    "wrong_matrix",
+    "skip",
+    "unsealed",
+    "repeat",
+    "V_without_D",
+    "existing",
+    "double_consume",
+    "global_STOP",
+    "partial_cost",
+    "suspend",
+    "UTC_jump",
+    "rollback",
+    "reverse_time",
+    "expired",
+    "overdue",
+    "unlocked"
+  ],
+  "process": [
+    "abnormal_exit",
+    "timeout",
+    "cooperative_stop",
+    "subtree_reaped"
+  ],
+  "resources": {
+    "enough": true,
+    "required": 40802189312
+  }
+}
