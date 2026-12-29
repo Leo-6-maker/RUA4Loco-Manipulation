@@ -50,7 +50,13 @@ class Placement(Common):
         return super().identity()
 
     def ingest(self, frame, goal_version):
+        # An intent/epoch change discards all motion evidence, but cannot
+        # replenish the waiting allowance of the same physical placement.
+        budget = self._wait_start, self._waits
+        same_segment = self._scope_tag is not None and self._scope_tag[-1] == self._placement
         sample = super().ingest(frame, goal_version)
+        if self.phase == "DESCEND_PLACE" and same_segment:
+            self._wait_start, self._waits = budget
         if not frame.row:
             self.steps = ()
             return sample
@@ -111,15 +117,15 @@ class Placement(Common):
             "rule/observation drift",
         )
         t = int(row[0])
-        ready = bool(
+        h1_point = bool(
             t < 4200
             and row[4] == 2
             and not row[7]
             and not row[29]
             and 0 <= row[1] - row[2] <= 0.025
             and t - before.last_cmd_tick >= 7
-            and standing(row)
         )
+        ready = h1_point and standing(row)
         complete = bool(
             self.steps
             and len(self.steps) == before.sub_iters
@@ -170,7 +176,11 @@ class Placement(Common):
             )
         result = "KEEP"
         if packet[0] == 1 and (self.rule == "limit" or packet[5] < 0):
-            result = choice.select(self.rule, x, info, before.sub_iters, ready)
+            # For C1 replace exactly H1's 8 by 5. The H1 phase transition
+            # sends nothing. Opening remains a separate, stance-gated write.
+            result = choice.select(
+                self.rule, x, info, before.sub_iters, h1_point if self.rule == "limit" else ready
+            )
         self.choices.append(
             dict(
                 tick=t,
@@ -195,7 +205,9 @@ class Placement(Common):
         )
         if result == "KEEP":
             return native
-        check(ready and packet[0] == 1, "illegal opportunity")
+        check(
+            (ready or (h1_point and self.rule == "limit")) and packet[0] == 1, "illegal opportunity"
+        )
         # Discard *all* speculative H1 counters, decisions and the candidate CID.
         m = deepcopy(before)
         m.stale_wait_ticks = 0

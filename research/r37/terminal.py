@@ -42,6 +42,9 @@ def capture(task, session, origin, row, arrived, visible):
         and row[1] == row[2]
         and abs(row[1] - 0.002 * step) < 1e-8
         and 0 <= tick == row[0] == (step - origin) // 5
+        and row[4] in (2, 3)
+        and 0 <= row[28] == int(row[28]) <= 15
+        and not any(row[7:28] + row[30:])
         and 0 < row[5] == int(row[5])
         and 0 <= row[6] == int(row[6])
         and row[3] == int(row[3])
@@ -111,6 +114,17 @@ def prefix_terminal(s, record, origin, *, legacy=False):
         and online["effect_verified"] is None,
         "wrong terminal identity",
     )
+    if "export_ns" in record:
+        bound = record["export_ns"]
+        check(
+            type(bound) is int
+            and all(ns <= bound for _, _, ns in s.observed)
+            and all(d[2] <= bound for d in s.decisions)
+            and all(
+                e["pending_ns"] <= (e["terminal_ns"] or bound) <= bound for e in s.journal.entries()
+            ),
+            "causal history beyond export",
+        )
     indices = [i for i, (r, _) in enumerate(s.rows) if r[29]]
     if not indices:
         check(
@@ -210,6 +224,12 @@ def link_event(folder, physical, stamp, s, exit_code):
         and marks[0]["event"] == "SAFETY_STOP:" + reason
         and int(a["tick"]) == stamp.tick
         and int(a["id"]) == 0
+        and stamp.active_id
+        == next(
+            (int(e["id"]) for e in reversed(ev[:-1]) if e["event"] in ("submit", "cancel", "walk")),
+            0,
+        )
+        and s.rows[-1][0][4] == (3 if any(e["event"] == "release" for e in ev[:-1]) else 2)
         and abs(float(a["sim_time"]) - stamp.step * 0.002) < 1e-7
         and int(a["epoch"])
         == stamp.epoch
