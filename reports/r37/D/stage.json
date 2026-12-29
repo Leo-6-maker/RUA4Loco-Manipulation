@@ -1,0 +1,42 @@
+{
+  "E": "f745ef91167a1109774c2d00bd3f9407a488bb01",
+  "H": "2c96a32a1418bb014a66586560719bb211b25f24",
+  "M": "0966b6017a98f16559a4295efe35fbfff68f886d",
+  "Q": "223fb3af0fb6aded004a9891141073d3b2563087",
+  "assigned": 32,
+  "assignment": "0556d18f312f7a735131805a062bdc268504d7060035bcee0aa63fb125129dab",
+  "batch": "f8b7b86b2b2d18dba8c1f74cfbca3df2665cf8a23ebb239e7dfce3b5999548c2",
+  "binding": "54374f4f5355fea2b489cefe1caca762d48a044d4e96ae59c558ee9377f2dbcd",
+  "ci": {
+    "E": 52433225457,
+    "M": 52425160738,
+    "Q": 52433889284
+  },
+  "clock": "2026-12-29T02:34:23.740468+00:00",
+  "closed": 32,
+  "complete": true,
+  "consumed": true,
+  "consumed_utc": "2026-12-29T02:34:23.770526+00:00",
+  "execution": "09ae8067692f3c8fca82c0c8cc4d1215320e67e164cc37f01fb1d456d5cd3582",
+  "grant": "f79de6d2432626c647512e487908ac034a759121ff3f6e072e2b7b736d462244",
+  "ledger": "56ce57ebef115e70f15af21163da799e666c1af5cdc261c4029dad62d1b53369",
+  "max_s": 52.59274706,
+  "n_raw": 1987,
+  "p90_s": 52.353869302,
+  "physical": "c84d1a179ad4deba6feca0cc4c1f377da0098227227815528b45a0647a980fe5",
+  "raw_index": "a8cfaa0b58e7eba822a64b4a78378a169b29207b4fc9c654883007d3b79ff34d",
+  "reserved": {
+    "c_s": 75,
+    "cells": 32,
+    "d_p90_s": null,
+    "latest": 1798543717,
+    "minimum_s": 2700,
+    "stage": "D"
+  },
+  "rows": "99fa127e243073d93132661c51095b76b3a230a7e585b52c096937a615c3787e",
+  "sealed_utc": "2026-12-29T03:00:40.157430+00:00",
+  "session": "0f699d9e9c5294d60848f48d24ceca5ee9c6e57fc828d61910799b95a723c4d4",
+  "spent": "1a9bc5d071cf24de3130ab31dff1647a2e9c125ca86fb97437f331ecdc3c8683",
+  "stage": "D",
+  "started": 32
+}
