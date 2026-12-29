@@ -1,0 +1,20 @@
+{
+  "dt_s": 0.002,
+  "explicit_geom_friction": {
+    "cube_geom": "1.25 0.006 0.0002",
+    "floor": null,
+    "left_surface": "0.8 0.005 0.0001",
+    "right_surface": "0.8 0.005 0.0001",
+    "table_a_top": "0.7 0.005 0.0001",
+    "table_b_top": "0.7 0.005 0.0001"
+  },
+  "independent_contact_closure": false,
+  "mass_kg": 0.06,
+  "options": {
+    "cone": "elliptic",
+    "impratio": "100"
+  },
+  "plant": "3547caaed83b9a923369532c35c6fa919f1f563570a0fd8ad4653064afb7a8ba",
+  "scene": "a24203efa44762cf10bb0c60d44de2ef8650e2fc95fb7837a167a2ae5f98275a",
+  "signed_pair_wrench_recorded": false
+}
