@@ -1,0 +1,899 @@
+[
+  {
+    "arm": "S0",
+    "block_id": "R39G0_01",
+    "cross": {
+      "alternative_at42": null,
+      "arm": "S0",
+      "compared": "S30",
+      "decisions": 3233,
+      "divergence": null,
+      "last": 4199,
+      "windows": []
+    },
+    "decisions": [
+      {
+        "choice": "base_reposition",
+        "dx_m": 0.38,
+        "dy_m": 0.3081,
+        "point": "D1_station_a",
+        "policy": "H1",
+        "reason": "beyond_arm_envelope",
+        "t_rem_s": 42.0,
+        "tick": 0
+      },
+      {
+        "choice": "execute_walk",
+        "dest": [
+          0.01,
+          -0.2703
+        ],
+        "dest_yaw_deg": 0.0,
+        "n_wps": 3,
+        "point": "walk:reposition_a",
+        "policy": "H1",
+        "tick": 0
+      },
+      {
+        "choice": "execute_walk",
+        "dest": [
+          0.01,
+          0.9
+        ],
+        "dest_yaw_deg": 0.0,
+        "n_wps": 3,
+        "point": "walk:carry_a_to_b",
+        "policy": "H1",
+        "tick": 1265
+      },
+      {
+        "choice": "arm_only",
+        "dx_m": 0.4258,
+        "dy_m": 0.0428,
+        "point": "D1_station_b",
+        "policy": "H1",
+        "reason": "core_workspace",
+        "t_rem_s": 19.47,
+        "tick": 2253
+      },
+      {
+        "choice": "release_now",
+        "obj_err_mm": 8.54,
+        "point": "D2_pre_release",
+        "policy": "H1",
+        "t_rem_s": 16.74,
+        "tick": 2526
+      },
+      {
+        "choice": "attempt_regrasp_b",
+        "point": "D3_recover_b",
+        "policy": "H1",
+        "t_need": 10.8,
+        "t_rem_s": 13.97,
+        "tick": 2803
+      },
+      {
+        "choice": "arm_only",
+        "dx_m": 0.4154,
+        "dy_m": 0.0929,
+        "point": "D1_recover_b",
+        "policy": "H1",
+        "reason": "core_workspace",
+        "t_rem_s": 13.97,
+        "tick": 2803
+      },
+      {
+        "choice": "arm_only",
+        "dx_m": 0.4193,
+        "dy_m": 0.0421,
+        "point": "D1_station_b",
+        "policy": "H1",
+        "reason": "core_workspace",
+        "t_rem_s": 8.12,
+        "tick": 3388
+      },
+      {
+        "choice": "release_now",
+        "obj_err_mm": 8.68,
+        "point": "D2_pre_release",
+        "policy": "H1",
+        "t_rem_s": 4.63,
+        "tick": 3737
+      },
+      {
+        "choice": "pass",
+        "point": "verify",
+        "policy": "H1",
+        "tick": 4007,
+        "xy_err_mm": 10.19
+      }
+    ],
+    "order": 1,
+    "phases": [
+      [
+        0,
+        "INIT_CHECK_A"
+      ],
+      [
+        0,
+        "WALK_EXEC"
+      ],
+      [
+        380,
+        "OPEN_GRIP"
+      ],
+      [
+        389,
+        "PRE_GRASP"
+      ],
+      [
+        713,
+        "DESCEND_GRASP"
+      ],
+      [
+        1037,
+        "CLOSE_GRIP"
+      ],
+      [
+        1079,
+        "LIFT"
+      ],
+      [
+        1265,
+        "WALK_EXEC"
+      ],
+      [
+        2252,
+        "CHECK_ALIGN_B"
+      ],
+      [
+        2253,
+        "PRE_PLACE"
+      ],
+      [
+        2352,
+        "DESCEND_PLACE"
+      ],
+      [
+        2526,
+        "RELEASE"
+      ],
+      [
+        2561,
+        "RETRACT"
+      ],
+      [
+        2768,
+        "VERIFY_TERMINAL"
+      ],
+      [
+        2803,
+        "REGRASP_B_OPEN"
+      ],
+      [
+        2813,
+        "REGRASP_B_PRE"
+      ],
+      [
+        3000,
+        "REGRASP_B_DESCEND"
+      ],
+      [
+        3169,
+        "REGRASP_B_CLOSE"
+      ],
+      [
+        3211,
+        "REGRASP_B_LIFT"
+      ],
+      [
+        3387,
+        "CHECK_ALIGN_B"
+      ],
+      [
+        3388,
+        "PRE_PLACE"
+      ],
+      [
+        3573,
+        "DESCEND_PLACE"
+      ],
+      [
+        3737,
+        "RELEASE"
+      ],
+      [
+        3772,
+        "RETRACT"
+      ],
+      [
+        3972,
+        "VERIFY_TERMINAL"
+      ],
+      [
+        4007,
+        "DONE"
+      ]
+    ],
+    "physical_windows": [
+      [
+        12862,
+        13133
+      ],
+      [
+        18918,
+        21001
+      ]
+    ],
+    "run_id": "a45f37d26b87f55b52c91fbb",
+    "stage": "39G0"
+  },
+  {
+    "arm": "S30",
+    "block_id": "R39G0_01",
+    "cross": {
+      "alternative_at42": null,
+      "arm": "S30",
+      "compared": "S0",
+      "decisions": 2866,
+      "divergence": null,
+      "last": 4200,
+      "windows": []
+    },
+    "decisions": [
+      {
+        "choice": "base_reposition",
+        "dx_m": 0.38,
+        "dy_m": 0.3081,
+        "point": "D1_station_a",
+        "policy": "H1",
+        "reason": "beyond_arm_envelope",
+        "t_rem_s": 42.0,
+        "tick": 0
+      },
+      {
+        "choice": "execute_walk",
+        "dest": [
+          0.01,
+          -0.2703
+        ],
+        "dest_yaw_deg": 0.0,
+        "n_wps": 3,
+        "point": "walk:reposition_a",
+        "policy": "H1",
+        "tick": 0
+      },
+      {
+        "choice": "execute_walk",
+        "dest": [
+          0.01,
+          0.9
+        ],
+        "dest_yaw_deg": 0.0,
+        "n_wps": 3,
+        "point": "walk:carry_a_to_b",
+        "policy": "H1",
+        "tick": 1038
+      },
+      {
+        "choice": "arm_only",
+        "dx_m": 0.3995,
+        "dy_m": 0.0582,
+        "point": "D1_station_b",
+        "policy": "H1",
+        "reason": "core_workspace",
+        "t_rem_s": 21.8,
+        "tick": 2020
+      },
+      {
+        "choice": "release_now",
+        "obj_err_mm": 1.16,
+        "point": "D2_pre_release",
+        "policy": "H1",
+        "t_rem_s": 18.92,
+        "tick": 2308
+      },
+      {
+        "choice": "attempt_regrasp_b",
+        "point": "D3_recover_b",
+        "policy": "H1",
+        "t_need": 15.5,
+        "t_rem_s": 16.13,
+        "tick": 2587
+      },
+      {
+        "choice": "base_reposition",
+        "dx_m": 0.3774,
+        "dy_m": 0.2508,
+        "point": "D1_recover_b",
+        "policy": "H1",
+        "reason": "beyond_arm_envelope",
+        "t_rem_s": 16.13,
+        "tick": 2587
+      },
+      {
+        "choice": "execute_walk",
+        "dest": [
+          0.0056,
+          1.0894
+        ],
+        "dest_yaw_deg": 0.0,
+        "n_wps": 3,
+        "point": "walk:reposition_nudge_b",
+        "policy": "H1",
+        "tick": 2587
+      },
+      {
+        "choice": "base_reposition",
+        "dx_m": 0.4263,
+        "dy_m": 0.1686,
+        "point": "D1_station_b",
+        "policy": "H1",
+        "reason": "beyond_arm_envelope",
+        "t_rem_s": 5.53,
+        "tick": 3647
+      },
+      {
+        "choice": "execute_walk",
+        "dest": [
+          0.01,
+          0.9
+        ],
+        "dest_yaw_deg": 0.0,
+        "n_wps": 3,
+        "point": "walk:reposition_b",
+        "policy": "H1",
+        "tick": 3647
+      },
+      {
+        "choice": "arm_only",
+        "dx_m": 0.4263,
+        "dy_m": 0.0028,
+        "point": "D1_station_b",
+        "policy": "H1",
+        "reason": "core_workspace",
+        "t_rem_s": 2.29,
+        "tick": 3971
+      }
+    ],
+    "order": 2,
+    "phases": [
+      [
+        0,
+        "INIT_CHECK_A"
+      ],
+      [
+        0,
+        "WALK_EXEC"
+      ],
+      [
+        365,
+        "OPEN_GRIP"
+      ],
+      [
+        373,
+        "PRE_GRASP"
+      ],
+      [
+        645,
+        "DESCEND_GRASP"
+      ],
+      [
+        817,
+        "CLOSE_GRIP"
+      ],
+      [
+        859,
+        "LIFT"
+      ],
+      [
+        1038,
+        "WALK_EXEC"
+      ],
+      [
+        2019,
+        "CHECK_ALIGN_B"
+      ],
+      [
+        2020,
+        "PRE_PLACE"
+      ],
+      [
+        2139,
+        "DESCEND_PLACE"
+      ],
+      [
+        2308,
+        "RELEASE"
+      ],
+      [
+        2343,
+        "RETRACT"
+      ],
+      [
+        2552,
+        "VERIFY_TERMINAL"
+      ],
+      [
+        2587,
+        "WALK_EXEC"
+      ],
+      [
+        2977,
+        "REGRASP_B_OPEN"
+      ],
+      [
+        2985,
+        "REGRASP_B_PRE"
+      ],
+      [
+        3261,
+        "REGRASP_B_DESCEND"
+      ],
+      [
+        3428,
+        "REGRASP_B_CLOSE"
+      ],
+      [
+        3470,
+        "REGRASP_B_LIFT"
+      ],
+      [
+        3646,
+        "CHECK_ALIGN_B"
+      ],
+      [
+        3647,
+        "WALK_EXEC"
+      ],
+      [
+        3970,
+        "CHECK_ALIGN_B"
+      ],
+      [
+        3971,
+        "PRE_PLACE"
+      ],
+      [
+        4110,
+        "DESCEND_PLACE"
+      ]
+    ],
+    "physical_windows": [
+      [
+        11786,
+        12063
+      ]
+    ],
+    "run_id": "b8384ecae3392a8d76014153",
+    "stage": "39G0"
+  },
+  {
+    "arm": "S30",
+    "block_id": "R39G0_02",
+    "cross": {
+      "alternative_at42": null,
+      "arm": "S30",
+      "compared": "S0",
+      "decisions": 2436,
+      "divergence": null,
+      "last": 2704,
+      "windows": []
+    },
+    "decisions": [
+      {
+        "choice": "base_reposition",
+        "dx_m": 0.3807,
+        "dy_m": 0.3061,
+        "point": "D1_station_a",
+        "policy": "H1",
+        "reason": "beyond_arm_envelope",
+        "t_rem_s": 42.0,
+        "tick": 0
+      },
+      {
+        "choice": "execute_walk",
+        "dest": [
+          0.01,
+          -0.2696
+        ],
+        "dest_yaw_deg": 0.0,
+        "n_wps": 3,
+        "point": "walk:reposition_a",
+        "policy": "H1",
+        "tick": 0
+      },
+      {
+        "choice": "execute_walk",
+        "dest": [
+          0.01,
+          0.9
+        ],
+        "dest_yaw_deg": 0.0,
+        "n_wps": 3,
+        "point": "walk:carry_a_to_b",
+        "policy": "H1",
+        "tick": 1210
+      },
+      {
+        "choice": "arm_only",
+        "dx_m": 0.4141,
+        "dy_m": 0.0543,
+        "point": "D1_station_b",
+        "policy": "H1",
+        "reason": "core_workspace",
+        "t_rem_s": 20.58,
+        "tick": 2142
+      },
+      {
+        "choice": "release_now",
+        "obj_err_mm": 3.03,
+        "point": "D2_pre_release",
+        "policy": "H1",
+        "t_rem_s": 17.56,
+        "tick": 2444
+      },
+      {
+        "choice": "abort_hold",
+        "point": "refusal",
+        "policy": "H1",
+        "reason": "unrecoverable_time_infeasible_b",
+        "t_need": 15.5,
+        "t_rem_s": 14.96,
+        "tick": 2704,
+        "xy_err_mm": 196.99
+      }
+    ],
+    "order": 3,
+    "phases": [
+      [
+        0,
+        "INIT_CHECK_A"
+      ],
+      [
+        0,
+        "WALK_EXEC"
+      ],
+      [
+        324,
+        "OPEN_GRIP"
+      ],
+      [
+        358,
+        "PRE_GRASP"
+      ],
+      [
+        620,
+        "DESCEND_GRASP"
+      ],
+      [
+        975,
+        "CLOSE_GRIP"
+      ],
+      [
+        1017,
+        "LIFT"
+      ],
+      [
+        1210,
+        "WALK_EXEC"
+      ],
+      [
+        2141,
+        "CHECK_ALIGN_B"
+      ],
+      [
+        2142,
+        "PRE_PLACE"
+      ],
+      [
+        2280,
+        "DESCEND_PLACE"
+      ],
+      [
+        2444,
+        "RELEASE"
+      ],
+      [
+        2479,
+        "RETRACT"
+      ],
+      [
+        2669,
+        "VERIFY_TERMINAL"
+      ],
+      [
+        2704,
+        "ABORTED"
+      ]
+    ],
+    "physical_windows": [
+      [
+        12428,
+        12501
+      ],
+      [
+        12648,
+        12703
+      ]
+    ],
+    "run_id": "ec8f119b35b0592db7d77767",
+    "stage": "39G0"
+  },
+  {
+    "arm": "S0",
+    "block_id": "R39G0_02",
+    "cross": {
+      "alternative_at42": null,
+      "arm": "S0",
+      "compared": "S30",
+      "decisions": 3858,
+      "divergence": null,
+      "last": 4199,
+      "windows": []
+    },
+    "decisions": [
+      {
+        "choice": "base_reposition",
+        "dx_m": 0.3807,
+        "dy_m": 0.3061,
+        "point": "D1_station_a",
+        "policy": "H1",
+        "reason": "beyond_arm_envelope",
+        "t_rem_s": 42.0,
+        "tick": 0
+      },
+      {
+        "choice": "execute_walk",
+        "dest": [
+          0.01,
+          -0.2696
+        ],
+        "dest_yaw_deg": 0.0,
+        "n_wps": 3,
+        "point": "walk:reposition_a",
+        "policy": "H1",
+        "tick": 0
+      },
+      {
+        "choice": "execute_walk",
+        "dest": [
+          0.01,
+          0.9
+        ],
+        "dest_yaw_deg": 0.0,
+        "n_wps": 3,
+        "point": "walk:carry_a_to_b",
+        "policy": "H1",
+        "tick": 1093
+      },
+      {
+        "choice": "arm_only",
+        "dx_m": 0.4238,
+        "dy_m": 0.0488,
+        "point": "D1_station_b",
+        "policy": "H1",
+        "reason": "core_workspace",
+        "t_rem_s": 21.44,
+        "tick": 2056
+      },
+      {
+        "choice": "release_now",
+        "obj_err_mm": 6.13,
+        "point": "D2_pre_release",
+        "policy": "H1",
+        "t_rem_s": 18.19,
+        "tick": 2381
+      },
+      {
+        "choice": "attempt_regrasp_b",
+        "point": "D3_recover_b",
+        "policy": "H1",
+        "t_need": 10.8,
+        "t_rem_s": 15.55,
+        "tick": 2645
+      },
+      {
+        "choice": "arm_only",
+        "dx_m": 0.4103,
+        "dy_m": 0.1125,
+        "point": "D1_recover_b",
+        "policy": "H1",
+        "reason": "borderline_time_saving",
+        "t_rem_s": 15.55,
+        "tick": 2645
+      },
+      {
+        "choice": "arm_only",
+        "dx_m": 0.414,
+        "dy_m": 0.0512,
+        "point": "D1_station_b",
+        "policy": "H1",
+        "reason": "core_workspace",
+        "t_rem_s": 9.93,
+        "tick": 3207
+      },
+      {
+        "choice": "release_now",
+        "obj_err_mm": 4.83,
+        "point": "D2_pre_release",
+        "policy": "H1",
+        "t_rem_s": 6.52,
+        "tick": 3548
+      },
+      {
+        "choice": "pass",
+        "point": "verify",
+        "policy": "H1",
+        "tick": 3809,
+        "xy_err_mm": 4.99
+      }
+    ],
+    "order": 4,
+    "phases": [
+      [
+        0,
+        "INIT_CHECK_A"
+      ],
+      [
+        0,
+        "WALK_EXEC"
+      ],
+      [
+        324,
+        "OPEN_GRIP"
+      ],
+      [
+        360,
+        "PRE_GRASP"
+      ],
+      [
+        671,
+        "DESCEND_GRASP"
+      ],
+      [
+        875,
+        "CLOSE_GRIP"
+      ],
+      [
+        917,
+        "LIFT"
+      ],
+      [
+        1093,
+        "WALK_EXEC"
+      ],
+      [
+        2055,
+        "CHECK_ALIGN_B"
+      ],
+      [
+        2056,
+        "PRE_PLACE"
+      ],
+      [
+        2171,
+        "DESCEND_PLACE"
+      ],
+      [
+        2381,
+        "RELEASE"
+      ],
+      [
+        2416,
+        "RETRACT"
+      ],
+      [
+        2610,
+        "VERIFY_TERMINAL"
+      ],
+      [
+        2645,
+        "REGRASP_B_OPEN"
+      ],
+      [
+        2649,
+        "REGRASP_B_PRE"
+      ],
+      [
+        2828,
+        "REGRASP_B_DESCEND"
+      ],
+      [
+        2990,
+        "REGRASP_B_CLOSE"
+      ],
+      [
+        3032,
+        "REGRASP_B_LIFT"
+      ],
+      [
+        3206,
+        "CHECK_ALIGN_B"
+      ],
+      [
+        3207,
+        "PRE_PLACE"
+      ],
+      [
+        3385,
+        "DESCEND_PLACE"
+      ],
+      [
+        3548,
+        "RELEASE"
+      ],
+      [
+        3583,
+        "RETRACT"
+      ],
+      [
+        3774,
+        "VERIFY_TERMINAL"
+      ],
+      [
+        3809,
+        "DONE"
+      ]
+    ],
+    "physical_windows": [
+      [
+        12111,
+        12388
+      ],
+      [
+        17955,
+        21001
+      ]
+    ],
+    "run_id": "3e2cbaf089adde643b33d5a6",
+    "stage": "39G0"
+  },
+  {
+    "arm": "S0",
+    "block_id": "R39G0_03",
+    "cross": {
+      "alternative_at42": null,
+      "arm": "S0",
+      "compared": "S30",
+      "decisions": 585,
+      "divergence": null,
+      "last": 610,
+      "windows": []
+    },
+    "decisions": [
+      {
+        "choice": "arm_only",
+        "dx_m": 0.4132,
+        "dy_m": 0.0404,
+        "point": "D1_station_a",
+        "policy": "H1",
+        "reason": "core_workspace",
+        "t_rem_s": 42.0,
+        "tick": 0
+      }
+    ],
+    "order": 5,
+    "phases": [
+      [
+        0,
+        "INIT_CHECK_A"
+      ],
+      [
+        0,
+        "OPEN_GRIP"
+      ],
+      [
+        8,
+        "PRE_GRASP"
+      ],
+      [
+        319,
+        "DESCEND_GRASP"
+      ]
+    ],
+    "physical_windows": [],
+    "run_id": "9cfc044f275214d1c43f8e4a",
+    "stage": "39G0"
+  }
+]

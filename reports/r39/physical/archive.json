@@ -1,0 +1,154 @@
+{
+  "batch": "c69bd10878ba36390ea7dcf11c64a91a54b2056940a97a465f471564354149b6",
+  "dispatches": [
+    {
+      "at_utc": "2026-12-29T11:26:11.918337+00:00",
+      "cells": 12,
+      "mono_ns": 520149699238,
+      "phase": "39G0",
+      "receipt": "bdce3fe567530b8f6938e549fc881b7ce17ac608b95a518f9eb6569eabe4f3ff",
+      "stage": "consumed"
+    },
+    {
+      "at_utc": "2026-12-29T11:26:12.123690+00:00",
+      "mono_ns": 520355052503,
+      "order": 1,
+      "stage": "begin"
+    },
+    {
+      "at_utc": "2026-12-29T11:26:13.035801+00:00",
+      "mono_ns": 521267183402,
+      "order": 1,
+      "stage": "spawn"
+    },
+    {
+      "at_utc": "2026-12-29T11:27:25.570539+00:00",
+      "mono_ns": 593801907754,
+      "order": 1,
+      "stage": "sealed"
+    },
+    {
+      "at_utc": "2026-12-29T11:27:25.813520+00:00",
+      "mono_ns": 594044902463,
+      "order": 2,
+      "stage": "begin"
+    },
+    {
+      "at_utc": "2026-12-29T11:27:26.819702+00:00",
+      "mono_ns": 595051071341,
+      "order": 2,
+      "stage": "spawn"
+    },
+    {
+      "at_utc": "2026-12-29T11:28:29.015451+00:00",
+      "mono_ns": 657246838623,
+      "order": 2,
+      "stage": "sealed"
+    },
+    {
+      "at_utc": "2026-12-29T11:28:29.249834+00:00",
+      "mono_ns": 657481211354,
+      "order": 3,
+      "stage": "begin"
+    },
+    {
+      "at_utc": "2026-12-29T11:28:30.188136+00:00",
+      "mono_ns": 658419506552,
+      "order": 3,
+      "stage": "spawn"
+    },
+    {
+      "at_utc": "2026-12-29T11:29:30.047891+00:00",
+      "mono_ns": 718279258772,
+      "order": 3,
+      "stage": "sealed"
+    },
+    {
+      "at_utc": "2026-12-29T11:29:30.171273+00:00",
+      "mono_ns": 718402639410,
+      "order": 4,
+      "stage": "begin"
+    },
+    {
+      "at_utc": "2026-12-29T11:29:30.965516+00:00",
+      "mono_ns": 719196919476,
+      "order": 4,
+      "stage": "spawn"
+    },
+    {
+      "at_utc": "2026-12-29T11:30:33.293582+00:00",
+      "mono_ns": 781524959607,
+      "order": 4,
+      "stage": "sealed"
+    },
+    {
+      "at_utc": "2026-12-29T11:30:33.468274+00:00",
+      "mono_ns": 781699642062,
+      "order": 5,
+      "stage": "begin"
+    },
+    {
+      "at_utc": "2026-12-29T11:30:34.461322+00:00",
+      "mono_ns": 782692686309,
+      "order": 5,
+      "stage": "spawn"
+    },
+    {
+      "at_utc": "2026-12-29T11:30:54.739609+00:00",
+      "free": true,
+      "mono_ns": 802970971474,
+      "stage": "returned",
+      "stop": true
+    }
+  ],
+  "files": 314,
+  "frozen_testbed": "56174811836ce7f95e439f939f397eb23386672a3a2cde29ec0566046bd52bc7",
+  "inputs_sha": [
+    {
+      "path": "docs/plans/R39_LONG_RUN.md",
+      "ref": "M",
+      "sha256": "3cb993ef1844855f578bbbc82729efa5fdbd01be71a693511657b3e327936794"
+    },
+    {
+      "path": "docs/plans/r39/blocks.csv",
+      "ref": "M",
+      "sha256": "8950db9830a2375ccafa67a64446647adcb91e7cd80c033c63b82a17380f394b"
+    },
+    {
+      "path": "reports/r37/ENDPOINTS.md",
+      "ref": "H",
+      "sha256": "fb6e7472bea56744e40fd4de4e4a18881e53ad97410a17404b2fcd3d833d2bb7"
+    }
+  ],
+  "log_sha": "9251c60b6b6dfc750070e683bd66e774cb0e8c717be0d2763888319abeb6f9cb",
+  "permit_raw_sha": "d7f092ca85e912bd2d2179d0c2cc825cdde487c378c63186274a5f6f7197d2e4",
+  "plan_sha": "3cb993ef1844855f578bbbc82729efa5fdbd01be71a693511657b3e327936794",
+  "session_utc": {
+    "drain": "2026-12-29T21:44:36+00:00",
+    "exit": "2026-12-29T23:14:36+00:00",
+    "no_new": "2026-12-29T21:39:36+00:00",
+    "start": "2026-12-29T11:14:36+00:00"
+  },
+  "spent_sha": "bdce3fe567530b8f6938e549fc881b7ce17ac608b95a518f9eb6569eabe4f3ff",
+  "stop": {
+    "reason": "protection, interruption or evidence conflict",
+    "stage": "39G0",
+    "started": 5,
+    "utc": "2026-12-29T11:30:54.735588+00:00"
+  },
+  "stop_sha": "ce23ff793d9e85707e7612b5e3438800fe1cf1183702e748911084de4e815a29",
+  "table_sha": "8950db9830a2375ccafa67a64446647adcb91e7cd80c033c63b82a17380f394b",
+  "ticket": {
+    "E": "14a9bc534b64e863e897472d3edabe9c76e96e01",
+    "H": "ce5e9ee3b8ccea31464380e492986865fbaae7d4",
+    "M": "b36d79205a1358f5e331c8f7b7d246d2614d7eef",
+    "grant": "d7f092ca85e912bd2d2179d0c2cc825cdde487c378c63186274a5f6f7197d2e4",
+    "id": "r39-overlap-v1-39G0",
+    "matrix": "f2655078728b0a61ba330fb5c74d9dbc9e6cbb662ff72350fb4895e3dad5fba9",
+    "ns": 520147214530,
+    "preflight": "3258275e7f333a372aecfa74aac7a9a6d0a64279807d3c9b2c5382a97530076e",
+    "session": "7139250f703c08c39a989f201e60f5a7fcb5e1aa8b6a925a6d1d50b031f3f2ad",
+    "stage": "39G0",
+    "utc": "2026-12-29T11:26:11.915795+00:00"
+  }
+}

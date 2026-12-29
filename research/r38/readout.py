@@ -10,7 +10,7 @@ from research.r36b import evidence
 from research.r37 import forensics, grade, join, replay, results, seal
 from research.r37.records import check, data, digest, sha
 
-from .design import matrix, spent, target
+from . import design
 from .tail import BINARY_SHA
 
 
@@ -73,9 +73,9 @@ def exposure(r):
     )
 
 
-def one(stage, order):
-    root = target(stage)
-    c = matrix(stage)[order - 1]
+def one(stage, order, *, registry=design):
+    root = registry.target(stage)
+    c = registry.matrix(stage)[order - 1]
     record = data(seal.checked(root, c))
     folder = root / c["run_id"]
     seal.validate_row(root, c, record)
@@ -83,7 +83,7 @@ def one(stage, order):
     post, events, marks, physical, facts, attempts, windows, ex, pack = results.fresh(
         folder, c, record
     )
-    ticket = data(spent(stage))
+    ticket = data(registry.spent(stage))
     reg = data(folder / "inputs.json")
     check(
         reg["cell"] == c
