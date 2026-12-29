@@ -1,0 +1,207 @@
+{
+  "D": {
+    "all_b_checks": {
+      "n": 50,
+      "orders_by_error": {
+        "median15": {
+          "extra": [],
+          "miss": []
+        },
+        "single15": {
+          "extra": [],
+          "miss": [
+            "32"
+          ]
+        },
+        "single17": {
+          "extra": [],
+          "miss": []
+        }
+      },
+      "positive": 21,
+      "positive_max_negative_min_mm": {
+        "median": [
+          11.3822,
+          18.2884
+        ],
+        "single": [
+          16.6075,
+          18.4985
+        ]
+      }
+    },
+    "assigned": 32,
+    "by_arm": {
+      "C0": {
+        "intervened": 0,
+        "observations": {
+          "1": 5,
+          "NA": 3
+        }
+      },
+      "C1": {
+        "intervened": 3,
+        "observations": {
+          "1": 4,
+          "NA": 4
+        }
+      },
+      "C2": {
+        "intervened": 4,
+        "observations": {
+          "1": 6,
+          "NA": 2
+        }
+      },
+      "C3": {
+        "intervened": 2,
+        "observations": {
+          "1": 5,
+          "NA": 3
+        }
+      }
+    },
+    "first_close_to_contact_ms_no_alarm": {
+      "both": [
+        32,
+        206,
+        228
+      ],
+      "contact": [
+        32,
+        176,
+        210
+      ]
+    },
+    "pairs": 120,
+    "placement": {
+      "calculable": 142,
+      "choices": 234,
+      "down": 194,
+      "extra_decisions": 22,
+      "minimum_lower_mm": -77.3121,
+      "negative": 50,
+      "risk_by_block": {
+        "D01": 14,
+        "D04": 13,
+        "D07": 8,
+        "D08": 2
+      },
+      "underlying_risk": 37
+    },
+    "short": {
+      "unrecoverable_drop_off_table": 1,
+      "unrecoverable_time_infeasible_b": 11
+    },
+    "started": 32
+  },
+  "V": {
+    "all_b_checks": {
+      "n": 25,
+      "orders_by_error": {
+        "median15": {
+          "extra": [],
+          "miss": []
+        },
+        "single15": {
+          "extra": [],
+          "miss": [
+            "10"
+          ]
+        },
+        "single17": {
+          "extra": [],
+          "miss": []
+        }
+      },
+      "positive": 13,
+      "positive_max_negative_min_mm": {
+        "median": [
+          10.7603,
+          23.7709
+        ],
+        "single": [
+          15.7785,
+          22.2488
+        ]
+      }
+    },
+    "assigned": 96,
+    "by_arm": {
+      "C0": {
+        "intervened": 0,
+        "observations": {
+          "1": 3,
+          "NA": 1
+        }
+      },
+      "C1": {
+        "intervened": 0,
+        "observations": {
+          "1": 3,
+          "NA": 1
+        }
+      },
+      "C2": {
+        "intervened": 0,
+        "observations": {
+          "1": 3,
+          "NA": 1
+        }
+      },
+      "C3": {
+        "intervened": 0,
+        "observations": {
+          "0": 1,
+          "1": 3,
+          "NA": 1
+        }
+      }
+    },
+    "first_close_to_contact_ms_no_alarm": {
+      "both": [
+        16,
+        208,
+        214
+      ],
+      "contact": [
+        16,
+        150,
+        202
+      ]
+    },
+    "pairs": 360,
+    "placement": {
+      "calculable": 44,
+      "choices": 95,
+      "down": 70,
+      "extra_decisions": 0,
+      "minimum_lower_mm": 5.7469,
+      "negative": 0,
+      "risk_by_block": {},
+      "underlying_risk": 0
+    },
+    "short": {
+      "unrecoverable_time_infeasible_b": 4
+    },
+    "started": 17
+  },
+  "V02": {
+    "C0": [
+      2,
+      74.913
+    ],
+    "C1": [
+      2,
+      75.154
+    ],
+    "C2": [
+      36,
+      42.574
+    ],
+    "C3": [
+      2,
+      74.973
+    ]
+  }
+}
