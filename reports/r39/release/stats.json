@@ -1,0 +1,212 @@
+{
+  "first_done": {
+    "blocks": 25,
+    "exit": {
+      "maximum": 5552,
+      "median": 2971.0,
+      "minimum": 2142,
+      "n": 50,
+      "within": 0
+    },
+    "high": 53,
+    "in_release_geometry": 0,
+    "limit_ms": 800,
+    "next_move": 52,
+    "open": {
+      "maximum": 3330,
+      "median": 980,
+      "minimum": 500,
+      "n": 51,
+      "within": 15
+    },
+    "records": 53,
+    "stable": {
+      "maximum": 3632,
+      "median": 1360,
+      "minimum": 848,
+      "n": 49,
+      "within": 0
+    }
+  },
+  "first_done_40": {
+    "blocks": 10,
+    "exit": {
+      "maximum": 5552,
+      "median": 3106.0,
+      "minimum": 2410,
+      "n": 18,
+      "within": 0
+    },
+    "high": 20,
+    "in_release_geometry": 0,
+    "limit_ms": 800,
+    "next_move": 19,
+    "open": {
+      "maximum": 3210,
+      "median": 1095.0,
+      "minimum": 580,
+      "n": 18,
+      "within": 3
+    },
+    "records": 20,
+    "stable": {
+      "maximum": 3632,
+      "median": 1468.0,
+      "minimum": 966,
+      "n": 18,
+      "within": 0
+    }
+  },
+  "first_done_40_same_placement": {
+    "blocks": 9,
+    "exit": {
+      "maximum": 3850,
+      "median": 3081.0,
+      "minimum": 2410,
+      "n": 8,
+      "within": 0
+    },
+    "high": 10,
+    "in_release_geometry": 0,
+    "limit_ms": 800,
+    "next_move": 9,
+    "open": {
+      "maximum": 1830,
+      "median": 1090.0,
+      "minimum": 580,
+      "n": 8,
+      "within": 3
+    },
+    "records": 10,
+    "stable": {
+      "maximum": 2198,
+      "median": 1439.0,
+      "minimum": 966,
+      "n": 8,
+      "within": 0
+    }
+  },
+  "first_in_xy_only": 22,
+  "first_min_progress_mm": 62.436562882477574,
+  "first_z_range_mm": [
+    544.0339368272013,
+    549.514616759802
+  ],
+  "late": {
+    "G0": {
+      "alternate_at42": null,
+      "first_free_ms": 42270,
+      "high": true,
+      "lead_ms": 1070,
+      "normal_release_geometry": false,
+      "number": 1,
+      "progress_mm": 67.15009781037895,
+      "run_id": "b8384ecae3392a8d76014153",
+      "slack_ms_if_full_shift": 800,
+      "visible_xy_mm": 8.237448854341526,
+      "z_error_mm": 14.99172270031329
+    },
+    "NR02": {
+      "alternate_at42": null,
+      "first_free_ms": 42050,
+      "high": false,
+      "lead_ms": 870,
+      "normal_release_geometry": true,
+      "number": 2,
+      "progress_mm": 8.054525584947896,
+      "run_id": "a804c268c47cce9be8514140",
+      "slack_ms_if_full_shift": 820,
+      "visible_xy_mm": 6.289093410300246,
+      "z_error_mm": 5.704010961573317
+    }
+  },
+  "motions": 160,
+  "recoveries": 54,
+  "second_done": {
+    "blocks": 25,
+    "exit": {
+      "maximum": 4972,
+      "median": 2467.0,
+      "minimum": 1672,
+      "n": 50,
+      "within": 0
+    },
+    "high": 36,
+    "in_release_geometry": 16,
+    "limit_ms": 820,
+    "next_move": 36,
+    "open": {
+      "maximum": 2860,
+      "median": 500,
+      "minimum": 30,
+      "n": 51,
+      "within": 42
+    },
+    "records": 52,
+    "stable": {
+      "maximum": 3052,
+      "median": 880,
+      "minimum": 378,
+      "n": 49,
+      "within": 15
+    }
+  },
+  "second_in_band": {
+    "blocks": 12,
+    "exit": {
+      "maximum": 2418,
+      "median": 1888,
+      "minimum": 1672,
+      "n": 15,
+      "within": 0
+    },
+    "high": 0,
+    "in_release_geometry": 16,
+    "limit_ms": 820,
+    "next_move": 0,
+    "open": {
+      "maximum": 210,
+      "median": 30,
+      "minimum": 30,
+      "n": 15,
+      "within": 15
+    },
+    "records": 16,
+    "stable": {
+      "maximum": 600,
+      "median": 430,
+      "minimum": 378,
+      "n": 15,
+      "within": 15
+    }
+  },
+  "second_in_band_40": {
+    "blocks": 4,
+    "exit": {
+      "maximum": 2418,
+      "median": 1918,
+      "minimum": 1910,
+      "n": 3,
+      "within": 0
+    },
+    "high": 0,
+    "in_release_geometry": 4,
+    "limit_ms": 820,
+    "next_move": 0,
+    "open": {
+      "maximum": 210,
+      "median": 80,
+      "minimum": 70,
+      "n": 3,
+      "within": 3
+    },
+    "records": 4,
+    "stable": {
+      "maximum": 600,
+      "median": 524,
+      "minimum": 466,
+      "n": 3,
+      "within": 3
+    }
+  }
+}
