@@ -1,0 +1,761 @@
+{
+  "NA07_second": {
+    "age_ms": 40.000000000048885,
+    "aligned_true_mm": 9.361551377025586,
+    "alternate_at42": null,
+    "block": "NA07",
+    "diagnostic_vote": {
+      "current": false,
+      "e4": 7.484217633075361,
+      "e5": 15.178722101639702,
+      "med": 7.79232851954809,
+      "median_speed": 6.849418546590869,
+      "n_sources": 5,
+      "trend": false,
+      "v5": 7.450232310666101
+    },
+    "opens": [
+      23430,
+      36640
+    ],
+    "original_physical": true,
+    "original_refusal": "unrecoverable_time_infeasible_b",
+    "original_seen_mm": 15.178722101639702,
+    "original_window": true,
+    "prior_source_mm": 7.484217633075361,
+    "source": 3934,
+    "tick": 3938,
+    "within_first_release": false
+  },
+  "NR02_REC_control": {
+    "alternative_at42": null,
+    "arm": "REC",
+    "compared": "P01",
+    "decisions": 2568,
+    "divergence": null,
+    "last": 3220,
+    "windows": [
+      {
+        "active": [
+          3005,
+          0.5358089084078304
+        ],
+        "actual_packet": [
+          1.0,
+          1127.0,
+          4.0,
+          -0.03688078449285354,
+          0.005616971925967596,
+          0.03546323175898409,
+          0.46792874406479057,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "allowed": true,
+        "base_packet": [
+          1.0,
+          1127.0,
+          4.0,
+          -0.03688078449285354,
+          0.005616971925967596,
+          0.03546323175898409,
+          0.46792874406479057,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "cid_before": 1126,
+        "clearance": {
+          "clear": true,
+          "continuous": true,
+          "free": true,
+          "min_distance_mm": 103.2723079465834,
+          "min_rise_mm": 64.33987151720055,
+          "sources": [
+            3124,
+            3125,
+            3126,
+            3127,
+            3128
+          ],
+          "wrist_mm": 95.56197356730513
+        },
+        "dual": true,
+        "elapsed": 0,
+        "epoch": 4,
+        "exception": true,
+        "fields": {
+          "dx_mm": 389.9698250217312,
+          "dy_mm": -47.958160635374405,
+          "in_band": true,
+          "left": 1068,
+          "match": true,
+          "need": 10.8,
+          "ordinary": false,
+          "route": "ARM"
+        },
+        "held": true,
+        "kind": "overlap",
+        "placement": 1,
+        "qualified": true,
+        "ready": true,
+        "release": 2963,
+        "result": "SERIAL",
+        "retries": 1,
+        "reviewed": false,
+        "source": 3128,
+        "start": 3132,
+        "tick": 3132,
+        "up": [
+          1126,
+          2998,
+          3003,
+          1790265412536
+        ],
+        "version": 1,
+        "vote": {
+          "above": true,
+          "fresh": false,
+          "on_b": true,
+          "slow": true,
+          "trend": true,
+          "two": true,
+          "unique": true,
+          "views": [
+            {
+              "error": 68.02979252954529,
+              "free": true,
+              "source": 3124,
+              "speed": 8.7021260263202,
+              "table": true,
+              "tick": 3127
+            },
+            {
+              "error": 70.34413515322927,
+              "free": true,
+              "source": 3125,
+              "speed": 2.9273529835513945,
+              "table": true,
+              "tick": 3128
+            },
+            {
+              "error": 62.19799100995996,
+              "free": true,
+              "source": 3126,
+              "speed": 9.703054972349763,
+              "table": true,
+              "tick": 3129
+            },
+            {
+              "error": 65.04033932198364,
+              "free": true,
+              "source": 3127,
+              "speed": 2.082196544029953,
+              "table": true,
+              "tick": 3130
+            },
+            {
+              "error": 66.47160044025459,
+              "free": true,
+              "source": 3128,
+              "speed": 4.8747462681673355,
+              "table": true,
+              "tick": 3131
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "NR02_REC_prefix": {
+    "alternative_at42": null,
+    "arm": "REC",
+    "compared": "P11",
+    "decisions": 2485,
+    "divergence": {
+      "actual": {
+        "cid": 1127,
+        "epoch": 4,
+        "goal_version": 1,
+        "goal_xy": [
+          0.425,
+          1.12
+        ],
+        "packet": [
+          1.0,
+          1127.0,
+          4.0,
+          -0.03688078449285354,
+          0.005616971925967596,
+          0.03546323175898409,
+          0.46792874406479057,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "phase": "RETRACT",
+        "reason": "move",
+        "state_sha256": "429c19985c0f0a69ac8369a0b0315487cb810a7198fe98d791fb0fe5655ba553",
+        "tick": 3132
+      },
+      "alternate": {
+        "cid": null,
+        "epoch": 4,
+        "goal_version": 1,
+        "goal_xy": [
+          0.425,
+          1.12
+        ],
+        "packet": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "phase": "RETRACT",
+        "reason": "R39_WAIT_NEW",
+        "state_sha256": "6634ea91264056edcdd16d3040ba5988a7cf47de9044a1a85b222a1242e564c4",
+        "tick": 3132
+      },
+      "source": 3128,
+      "state": "sent",
+      "tick": 3132
+    },
+    "last": 3132,
+    "prewrite_probe": {
+      "lead_ms": 49.151791,
+      "next": {
+        "cid": null,
+        "epoch": 4,
+        "goal_version": 1,
+        "goal_xy": [
+          0.425,
+          1.12
+        ],
+        "packet": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "phase": "REGRASP_B_OPEN",
+        "reason": "R39_EARLY_ARM_REC",
+        "state_sha256": "a03d9d7b16bb8595eca973d58be81edd6e916d287dfcc75c44dcd4f96b21bdea",
+        "tick": 3133
+      },
+      "window": {
+        "active": [
+          3005,
+          0.5358089084078304
+        ],
+        "actual_packet": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "allowed": true,
+        "base_packet": [
+          1.0,
+          1127.0,
+          4.0,
+          -0.036752402750909914,
+          0.005629359484237605,
+          0.035380560903650694,
+          0.46658712401819497,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "cid_before": 1126,
+        "clearance": {
+          "clear": true,
+          "continuous": true,
+          "free": true,
+          "min_distance_mm": 103.2723079465834,
+          "min_rise_mm": 64.43438518130462,
+          "sources": [
+            3125,
+            3126,
+            3127,
+            3128,
+            3130
+          ],
+          "wrist_mm": 95.67292722272327
+        },
+        "dual": true,
+        "elapsed": 1,
+        "epoch": 4,
+        "exception": true,
+        "fields": {
+          "dx_mm": 389.5774412962927,
+          "dy_mm": -47.90471694082457,
+          "in_band": true,
+          "left": 1067,
+          "match": true,
+          "need": 10.8,
+          "ordinary": false,
+          "route": "ARM"
+        },
+        "held": false,
+        "kind": "overlap",
+        "placement": 1,
+        "qualified": true,
+        "ready": true,
+        "release": 2963,
+        "result": "HANDOFF",
+        "retries": 1,
+        "reviewed": false,
+        "source": 3130,
+        "start": 3132,
+        "tick": 3133,
+        "up": [
+          1126,
+          2998,
+          3003,
+          1790265412536
+        ],
+        "version": 1,
+        "vote": {
+          "above": true,
+          "fresh": true,
+          "on_b": true,
+          "slow": true,
+          "trend": true,
+          "two": true,
+          "unique": true,
+          "views": [
+            {
+              "error": 70.34413515322927,
+              "free": true,
+              "source": 3125,
+              "speed": 2.9273529835513945,
+              "table": true,
+              "tick": 3128
+            },
+            {
+              "error": 62.19799100995996,
+              "free": true,
+              "source": 3126,
+              "speed": 9.703054972349763,
+              "table": true,
+              "tick": 3129
+            },
+            {
+              "error": 65.04033932198364,
+              "free": true,
+              "source": 3127,
+              "speed": 2.082196544029953,
+              "table": true,
+              "tick": 3130
+            },
+            {
+              "error": 66.47160044025459,
+              "free": true,
+              "source": 3128,
+              "speed": 4.8747462681673355,
+              "table": true,
+              "tick": 3131
+            },
+            {
+              "error": 66.4628475396847,
+              "free": true,
+              "source": 3130,
+              "speed": 1.9046372472505897,
+              "table": true,
+              "tick": 3133
+            }
+          ]
+        }
+      }
+    },
+    "windows": [
+      {
+        "active": [
+          3005,
+          0.5358089084078304
+        ],
+        "actual_packet": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "allowed": true,
+        "base_packet": [
+          1.0,
+          1127.0,
+          4.0,
+          -0.03688078449285354,
+          0.005616971925967596,
+          0.03546323175898409,
+          0.46792874406479057,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "cid_before": 1126,
+        "clearance": {
+          "clear": true,
+          "continuous": true,
+          "free": true,
+          "min_distance_mm": 103.2723079465834,
+          "min_rise_mm": 64.33987151720055,
+          "sources": [
+            3124,
+            3125,
+            3126,
+            3127,
+            3128
+          ],
+          "wrist_mm": 95.56197356730513
+        },
+        "dual": true,
+        "elapsed": 0,
+        "epoch": 4,
+        "exception": true,
+        "fields": {
+          "dx_mm": 389.9698250217312,
+          "dy_mm": -47.958160635374405,
+          "in_band": true,
+          "left": 1068,
+          "match": true,
+          "need": 10.8,
+          "ordinary": false,
+          "route": "ARM"
+        },
+        "held": true,
+        "kind": "overlap",
+        "placement": 1,
+        "qualified": true,
+        "ready": true,
+        "release": 2963,
+        "result": "WAIT",
+        "retries": 1,
+        "reviewed": false,
+        "source": 3128,
+        "start": 3132,
+        "tick": 3132,
+        "up": [
+          1126,
+          2998,
+          3003,
+          1790265412536
+        ],
+        "version": 1,
+        "vote": {
+          "above": true,
+          "fresh": false,
+          "on_b": true,
+          "slow": true,
+          "trend": true,
+          "two": true,
+          "unique": true,
+          "views": [
+            {
+              "error": 68.02979252954529,
+              "free": true,
+              "source": 3124,
+              "speed": 8.7021260263202,
+              "table": true,
+              "tick": 3127
+            },
+            {
+              "error": 70.34413515322927,
+              "free": true,
+              "source": 3125,
+              "speed": 2.9273529835513945,
+              "table": true,
+              "tick": 3128
+            },
+            {
+              "error": 62.19799100995996,
+              "free": true,
+              "source": 3126,
+              "speed": 9.703054972349763,
+              "table": true,
+              "tick": 3129
+            },
+            {
+              "error": 65.04033932198364,
+              "free": true,
+              "source": 3127,
+              "speed": 2.082196544029953,
+              "table": true,
+              "tick": 3130
+            },
+            {
+              "error": 66.47160044025459,
+              "free": true,
+              "source": 3128,
+              "speed": 4.8747462681673355,
+              "table": true,
+              "tick": 3131
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "held_G0": {
+    "actual_recovery": 2587,
+    "arm": "S30",
+    "busy_at_4200": true,
+    "complete_100": 100,
+    "decisions": [
+      [
+        2587,
+        "base_reposition"
+      ],
+      [
+        3647,
+        "base_reposition"
+      ],
+      [
+        3971,
+        "arm_only"
+      ]
+    ],
+    "drain_held": 300,
+    "drain_steps": 300,
+    "dual_unreleased": 100,
+    "duration": 1.0855564046951482,
+    "earliest_clearance_deficit_ms": 470,
+    "first_b_after_deadline_ms": null,
+    "first_busy": 4119,
+    "first_nonbusy": 4227,
+    "last_error_mm": 9.260833225475897,
+    "move_cid": 1217,
+    "next_open": null,
+    "peak_error_mm": 9.260833225475897,
+    "phase_starts": [
+      [
+        2587,
+        "WALK_EXEC"
+      ],
+      [
+        2977,
+        "REGRASP_B_OPEN"
+      ],
+      [
+        2985,
+        "REGRASP_B_PRE"
+      ],
+      [
+        3261,
+        "REGRASP_B_DESCEND"
+      ],
+      [
+        3428,
+        "REGRASP_B_CLOSE"
+      ],
+      [
+        3470,
+        "REGRASP_B_LIFT"
+      ],
+      [
+        3646,
+        "CHECK_ALIGN_B"
+      ],
+      [
+        3647,
+        "WALK_EXEC"
+      ],
+      [
+        3970,
+        "CHECK_ALIGN_B"
+      ],
+      [
+        3971,
+        "PRE_PLACE"
+      ],
+      [
+        4110,
+        "DESCEND_PLACE"
+      ]
+    ],
+    "physical": false,
+    "proposal": 4111,
+    "rx": 4118,
+    "stage": "39G0",
+    "support_frames_after_deadline": 0,
+    "unsupported": 100,
+    "within_15": 100,
+    "write": 4117
+  },
+  "held_NR02": {
+    "actual_recovery": 3220,
+    "arm": "REC",
+    "busy_at_4200": true,
+    "complete_100": 100,
+    "decisions": [
+      [
+        3220,
+        "arm_only"
+      ],
+      [
+        3838,
+        "arm_only"
+      ]
+    ],
+    "drain_held": 300,
+    "drain_steps": 300,
+    "dual_unreleased": 100,
+    "duration": 0.45,
+    "earliest_clearance_deficit_ms": 250,
+    "first_b_after_deadline_ms": 42240,
+    "first_busy": 4161,
+    "first_nonbusy": 4205,
+    "last_error_mm": 1.5736306585980437,
+    "move_cid": 1140,
+    "next_open": null,
+    "peak_error_mm": 6.109253139269523,
+    "phase_starts": [
+      [
+        3220,
+        "REGRASP_B_OPEN"
+      ],
+      [
+        3227,
+        "REGRASP_B_PRE"
+      ],
+      [
+        3449,
+        "REGRASP_B_DESCEND"
+      ],
+      [
+        3616,
+        "REGRASP_B_CLOSE"
+      ],
+      [
+        3658,
+        "REGRASP_B_LIFT"
+      ],
+      [
+        3837,
+        "CHECK_ALIGN_B"
+      ],
+      [
+        3838,
+        "PRE_PLACE"
+      ],
+      [
+        4038,
+        "DESCEND_PLACE"
+      ]
+    ],
+    "physical": false,
+    "proposal": 4154,
+    "rx": 4160,
+    "stage": "38R1",
+    "support_frames_after_deadline": 140,
+    "unsupported": 100,
+    "within_15": 100,
+    "write": 4159
+  },
+  "withdrawn": {
+    "alternate_at42": null,
+    "at_idle_vote": {
+      "current": true,
+      "e4": 188.54240573752278,
+      "e5": 181.2619411506303,
+      "med": 184.48740410077434,
+      "median_speed": 5.988415528763293,
+      "n_sources": 5,
+      "trend": true,
+      "v5": 9.03111840614562
+    },
+    "busy_feedback_count": 127,
+    "commands": [
+      {
+        "active_at_proposal": 1137,
+        "busy_at_gate": false,
+        "busy_at_proposal": false,
+        "check": 2351,
+        "cid": 1139,
+        "rx": 2352,
+        "state": "sent",
+        "tick": 2344,
+        "why": null
+      },
+      {
+        "active_at_proposal": 1137,
+        "busy_at_gate": true,
+        "busy_at_proposal": false,
+        "check": 2359,
+        "cid": 1140,
+        "rx": null,
+        "state": "withdrawn",
+        "tick": 2352,
+        "why": "arm_busy"
+      },
+      {
+        "active_at_proposal": 1139,
+        "busy_at_gate": false,
+        "busy_at_proposal": false,
+        "check": 2488,
+        "cid": 1141,
+        "rx": 2489,
+        "state": "sent",
+        "tick": 2480,
+        "why": null
+      },
+      {
+        "active_at_proposal": 1139,
+        "busy_at_gate": true,
+        "busy_at_proposal": false,
+        "check": 2497,
+        "cid": 1142,
+        "rx": null,
+        "state": "withdrawn",
+        "tick": 2489,
+        "why": "arm_busy"
+      }
+    ],
+    "first_active": 2353,
+    "first_idle": 2480
+  }
+}

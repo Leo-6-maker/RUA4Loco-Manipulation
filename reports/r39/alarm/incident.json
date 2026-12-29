@@ -1,0 +1,230 @@
+{
+  "alarm": 8812,
+  "alarm_csv_sha256": "80a94645d6cb5d4ebcd57fa651f48d0ea846efc4871723c2d1011c184792c518",
+  "alarm_force": null,
+  "alarm_pose": null,
+  "alarm_signed_distance_mm": -0.3239766750691847,
+  "approach": {
+    "absolute_down_mm": 185.5058522653,
+    "acquire_tick": 0,
+    "anchor_mm": 587.0900520372514,
+    "close_rx_ms": null,
+    "close_transition_ms": null,
+    "entered": true,
+    "first_dual_ms": null,
+    "first_lift_rx_ms": null,
+    "last_bind_ms": 5730,
+    "last_bind_tcp_mm": 539.005261575638,
+    "last_bind_wrist_mm": 19.559918018497317,
+    "last_dz_mm": -13.058295340199999,
+    "last_end_ms": 6180,
+    "last_mean_slide_mm": 43.99432946251905,
+    "last_ms": 6102,
+    "last_pad": 0,
+    "last_support": 1,
+    "last_tcp_z_mm": 516.232283044163,
+    "last_wrist_mm": 0.10435775474614689,
+    "max_descent_debt_mm": 139.09481716555246,
+    "min_wrist_mm": 0.10435775474614689,
+    "min_wrist_ms": 6102,
+    "n_descent": 5,
+    "net_command_down_mm": 185.5058522657087,
+    "ref_end_mm": 401.5841997715427,
+    "start_tcp_mm": 610.0237927514005,
+    "stop": true,
+    "stop_ms": 6104,
+    "t_probe_ms": 3230,
+    "target_x_mm": 437.284058736414,
+    "target_y_mm": -2.1061471243156276,
+    "target_z_mm": 530.0
+  },
+  "command": {
+    "active_policy_start_times": 38,
+    "calls": 75,
+    "first_step": 8625,
+    "intent_end_ms": 6180,
+    "last_step": 8810,
+    "max_pd_residual_Nm": 0.0,
+    "peak_joint_Nm": [
+      0.42603884034344097,
+      3.712601105822203,
+      5.177515423241371,
+      1.6148658840117882,
+      0.08887370018631915,
+      0.02173357243021531
+    ],
+    "reference_end_mm": 401.5841997715427,
+    "reference_knots": 51,
+    "rl_counter_increment": 19,
+    "saturated_samples": 0
+  },
+  "components": [
+    {
+      "arm_mm": -16.96449849488916,
+      "attitude_mm": -1.8576158717973679,
+      "delta_mm": -19.45556026458937,
+      "edge_mm": 0.23711264105402696,
+      "end_ms": 6102,
+      "error_mm": -4.689582056016661e-13,
+      "from_mm": 19.559918017329135,
+      "height_mm": -0.8705585389564008,
+      "joint1_mm": 0.03570538388175612,
+      "joint2_mm": -9.853453124902694,
+      "joint3_mm": -6.0772983840587,
+      "joint4_mm": -1.0656422933052585,
+      "joint5_mm": -0.003810076504262773,
+      "joint6_mm": 0.0,
+      "start_ms": 5730,
+      "to_mm": 0.10435775273976572
+    },
+    {
+      "arm_mm": -14.395792484904348,
+      "attitude_mm": -2.1075932143721476,
+      "delta_mm": -17.123782615629676,
+      "edge_mm": 0.21563607659991213,
+      "end_ms": 6102,
+      "error_mm": 5.684341886080802e-14,
+      "from_mm": 17.22814036836944,
+      "height_mm": -0.8360329929531507,
+      "joint1_mm": 0.0302784368891983,
+      "joint2_mm": -3.901999727831169,
+      "joint3_mm": -2.7346693922008645,
+      "joint4_mm": -7.792435412267874,
+      "joint5_mm": 0.0030336105063629207,
+      "joint6_mm": 0.0,
+      "start_ms": 6002,
+      "to_mm": 0.10435775273976572
+    },
+    {
+      "arm_mm": -3.2925598364242377,
+      "attitude_mm": -1.0609141953975145,
+      "delta_mm": -4.735978516458704,
+      "edge_mm": 0.056942948533977855,
+      "end_ms": 6102,
+      "error_mm": 5.1514348342607263e-14,
+      "from_mm": 4.8403362691984695,
+      "height_mm": -0.4394474331709808,
+      "joint1_mm": 0.008761612327885363,
+      "joint2_mm": -0.6397717674256782,
+      "joint3_mm": -0.4819383814696889,
+      "joint4_mm": -2.179813582795338,
+      "joint5_mm": 0.0002022829385820485,
+      "joint6_mm": 0.0,
+      "start_ms": 6082,
+      "to_mm": 0.10435775273976572
+    }
+  ],
+  "contacts": 9,
+  "exit_code": 2,
+  "geom": {
+    "0": {
+      "body": null,
+      "kind": "plane",
+      "name": "floor"
+    },
+    "20": {
+      "body": "FL_calf",
+      "kind": "foot",
+      "name": "FL"
+    },
+    "32": {
+      "body": "FR_calf",
+      "kind": "foot",
+      "name": "FR"
+    },
+    "44": {
+      "body": "RL_calf",
+      "kind": "foot",
+      "name": "RL"
+    },
+    "56": {
+      "body": "RR_calf",
+      "kind": "foot",
+      "name": "RR"
+    },
+    "68": {
+      "body": "x5_link6",
+      "kind": "capsule",
+      "name": null
+    },
+    "70": {
+      "body": "x5_link7",
+      "kind": "box",
+      "name": "left_surface"
+    },
+    "72": {
+      "body": "x5_link8",
+      "kind": "box",
+      "name": "right_surface"
+    },
+    "73": {
+      "body": "table_a",
+      "kind": "box",
+      "name": "table_a_top"
+    },
+    "74": {
+      "body": "table_b",
+      "kind": "box",
+      "name": "table_b_top"
+    },
+    "76": {
+      "body": "target_cube",
+      "kind": "box",
+      "name": "cube_geom"
+    }
+  },
+  "origin": 5760,
+  "post_stop_new_proposals": 0,
+  "post_stop_sends": 0,
+  "run_id": "9cfc044f275214d1c43f8e4a",
+  "scene_sha256": "a24203efa44762cf10bb0c60d44de2ef8650e2fc95fb7837a167a2ae5f98275a",
+  "table_contacts": [
+    {
+      "distance_m": "-0.00032397667506918471",
+      "geom1": "68",
+      "geom2": "73",
+      "kind1": "3",
+      "kind2": "4",
+      "step": "8812"
+    }
+  ],
+  "terminal_ids": [
+    610,
+    610
+  ],
+  "terminal_public": {
+    "claim_tick": null,
+    "effect_verified": false,
+    "reason": "protection",
+    "status": "safety",
+    "task_id": "9cfc044f275214d1c43f8e4a"
+  },
+  "triggered_stance": false,
+  "wrist_last_state": {
+    "A_coarse_bound_mm": {
+      "arm_nonpad_mm": -424.72057563568353,
+      "legs_mm": -364.4751309275164,
+      "trunk_mm": 25.937980610325138
+    },
+    "B_bound_mm": {
+      "arm_nonpad_mm": 5.936031981873536,
+      "legs_mm": 101.78918372077894,
+      "trunk_mm": 579.3784475918513
+    },
+    "alarm": 8812,
+    "closest_x_mm": 389.99999999999994,
+    "closest_y_mm": -3.710502387262212,
+    "closest_z_mm": 500.0,
+    "fraction": 1.0,
+    "link2_mm": 273.39344744847284,
+    "link3_mm": 171.92330579602407,
+    "link5_mm": 68.97043201807121,
+    "link6_mm": 0.10435775273963388,
+    "pad1_over_A": true,
+    "pad1_z_mm": 5.353171126729173,
+    "pad2_over_A": true,
+    "pad2_z_mm": 2.0438060686366333,
+    "relative_ms": 6104,
+    "step": 8811
+  }
+}
