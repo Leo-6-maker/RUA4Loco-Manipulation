@@ -30,7 +30,12 @@ class Execution:
         req = request_for(cell)
         self.cell = cell
         self.s = WitnessSession(channel, key, folder, cell)
-        self.port = Port(cell, self.s, Placement(req, cell["rule"]))
+        if cell.get("campaign"):
+            from research.r38.camera import managed_port
+
+            self.port = managed_port(cell, self.s, req)
+        else:
+            self.port = Port(cell, self.s, Placement(req, cell["rule"]))
         self.task = Runtime.mobile(req, self.port, lambda _: _Bridge(self.port))
         self.host = self.s.host = xr.XRHost(self.s.dispatch_callback)
         self.initial = self.online = None
@@ -101,4 +106,5 @@ class Execution:
             source=sha(__file__),
             choices=self.port.policy.choices,
             clock_hash=fingerprint(self.port.policy.clocks),
+            **(self.port.study() if self.cell.get("campaign") else {}),
         )

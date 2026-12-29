@@ -199,10 +199,18 @@ def collect(root, cell, ok):
     return validate_row(root, cell, record)
 
 
+def _archive(stage):
+    if stage.startswith("38"):
+        from research.r38 import design
+
+        return design
+    return island
+
+
 def verify_batch(stage, *, require_full=True):
-    root = island.target(stage)
+    root = _archive(stage).target(stage)
     manifest = data(root / "batch-seal.json")
-    check(sha(island.spent(stage)) == manifest["spent"], "foreign batch")
+    check(sha(_archive(stage).spent(stage)) == manifest["spent"], "foreign batch")
     content = files(root)
     content.pop("batch-seal.json")
     check(manifest["files"] == content, "batch digest mismatch")
@@ -229,13 +237,13 @@ def verify_batch(stage, *, require_full=True):
 
 
 def close(stage, entries, *, complete):
-    root = island.target(stage)
+    root = _archive(stage).target(stage)
     save(root / "rows.json", entries)
     save(
         root / "batch-seal.json",
         dict(
             stage=stage,
-            spent=sha(island.spent(stage)),
+            spent=sha(_archive(stage).spent(stage)),
             assigned=len(matrix(stage)),
             collected=len(entries),
             complete=complete,
@@ -248,7 +256,7 @@ def close(stage, entries, *, complete):
 
 def interrupted(stage):
     """Best-effort preservation only, after a watchdog loss. Never dispatch."""
-    root = island.target(stage)
+    root = _archive(stage).target(stage)
     if not (root / "batch-seal.json").exists():
         rows = []
         for c in matrix(stage):

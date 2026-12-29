@@ -97,7 +97,10 @@ def verify(folder, cell, physical):
         audit, commands = protective_prefix(folder, s, cell, stamp)
     else:
         require(record["export_ns"] >= s.terminal_ns >= s.visibility_ns[-1], "unbound EOF")
-        audit = controls.audit(folder, phase=cell["phase"], origin=origin)
+        reader = controls
+        if cell.get("campaign"):
+            from research.r38 import tail as reader
+        audit = reader.audit(folder, phase=cell["phase"], origin=origin)
         require(
             audit["status"] == "verified" and audit["fields_verified"] is True, "unconfirmed FEED"
         )

@@ -46,6 +46,11 @@ def phase(stage):
 
 
 def matrix(stage):
+    # Static registration only. Old launchers and their STOP remain closed.
+    if stage.startswith("38"):
+        from research.r38.design import matrix as r38_matrix
+
+        return r38_matrix(stage)
     spec, blocks = phase(stage)
     scripts = _templates()
     result = []

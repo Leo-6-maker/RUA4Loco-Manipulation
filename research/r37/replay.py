@@ -21,7 +21,13 @@ from .terminal import prefix_terminal
 def replay(cell, s, record):
     """Compare every perception, phase, primitive, rollback and terminal claim."""
     req = request_for(cell)
-    model = Placement(req, cell["rule"])
+    if cell.get("campaign"):
+        from research.r38.camera import reconstruction
+
+        model, sensor = reconstruction(cell, req, record, s)
+    else:
+        model = Placement(req, cell["rule"])
+        sensor = VisionStream(cell["vision_seed"])
     b = record["binding"]
     require(
         record["source"] == hashlib.sha256(Path(runtime.__file__).read_bytes()).hexdigest()
@@ -54,7 +60,6 @@ def replay(cell, s, record):
     gates = verify_gates(s)
     require(fingerprint(gates) == record["gate_sha256"], "gate evidence")
     journal(s, gates)
-    sensor = VisionStream(cell["vision_seed"])
     frames = {}
     for (row, ns), visible, obs in zip(s.rows, s.visibility_ns, record["vision"], strict=True):
         v = sensor.push(row, ns, visible)
@@ -153,6 +158,9 @@ def replay(cell, s, record):
         if prev != model.phase:
             stages.append([t, model.phase])
         prev = model.phase
+    if cell.get("campaign"):
+        require(same(record["shadow"], model.shadow), "different paired choices")
+        require(same(record["repeat"], sensor.event), "camera intervention")
     require(same(record["policy"], model.summary()), "terminal FSM")
     require(
         same(model.choices, record["choices"])

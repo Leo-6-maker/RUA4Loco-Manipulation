@@ -84,7 +84,7 @@ def stimuli(cell, peer, mode):
         yield tuple(r)
 
 
-def session(cell, mode):
+def session(cell, mode, *, source=stimuli):
     with tempfile.TemporaryDirectory() as d:
         folder = Path(d) / cell["run_id"]
         folder.mkdir()
@@ -99,7 +99,7 @@ def session(cell, mode):
                 )
                 try:
                     _ready(run, future)
-                    stimulus = stimuli(cell, peer, mode)
+                    stimulus = source(cell, peer, mode)
                     packets = feed(
                         run.s, peer, tuple(stimulus) if mode == "race" else stimulus, mode == "race"
                     )
@@ -175,6 +175,11 @@ def session(cell, mode):
                 )
             return dict(
                 mode=mode,
+                **(
+                    {"repeat": audit["repeat"], "shadow": audit["shadow"]}
+                    if "repeat" in audit
+                    else {}
+                ),
                 arm=cell["arm"],
                 delay_ms=cell["delay_ms"],
                 run_id=cell["run_id"],
