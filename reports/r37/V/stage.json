@@ -1,0 +1,50 @@
+{
+  "E": "f61284a9623ca158092d3fa530c096a2f4e95315",
+  "H": "2c96a32a1418bb014a66586560719bb211b25f24",
+  "M": "0966b6017a98f16559a4295efe35fbfff68f886d",
+  "Q": "ffef419d83a721606ed165b9e158b54b9f416be0",
+  "assigned": 96,
+  "assignment": "880b32f7022b9506a46f521171e567e0d966c2080330e40fab6c0d8a26ee34e3",
+  "batch": "a9bfdf603d2a677f06d9f2c1daea7e0b52bc41907a94346feb9c4537dad9278a",
+  "binding": "a5d2edfa338d694f66a1d64fac9e9f16516f60b2dec0dd231a3cf8bd3432a4c3",
+  "ci": {
+    "E": 52439409586,
+    "M": 52425160738,
+    "Q": 52440006875
+  },
+  "clock": "2026-12-29T03:20:52.218820+00:00",
+  "closed": 16,
+  "complete": false,
+  "consumed": true,
+  "consumed_utc": "2026-12-29T03:20:52.255694+00:00",
+  "execution": "c0cfdc4262b3bfbb28953c09222246cefcda4f49bd7fcdb6f299a541798f003d",
+  "grant": "f79de6d2432626c647512e487908ac034a759121ff3f6e072e2b7b736d462244",
+  "halt": {
+    "id": "r37-progress-20261229-v1-V",
+    "monotonic_ns": 6636606606813,
+    "order": 17,
+    "reason": "isolated worker, safety, or execution settlement",
+    "utc": "2026-12-29T03:34:23.050110+00:00"
+  },
+  "ledger": "1b7a72410cf5d1bcbd3dc88c9408d96b0993d7f233346eb82c0a69c5008420a6",
+  "max_s": 52.680199732,
+  "n_raw": 1057,
+  "p90_s": 52.461082641,
+  "physical": "48dac07d01c3cf06e69c161ec51c7d1898da374a0baa03762d653f2fee310dee",
+  "raw_index": "fdef5d90ac03cde2a615ebd7e45b9ceee6eb7e5a168309958c8c82a5eda347fe",
+  "reserved": {
+    "c_s": 75,
+    "cells": 96,
+    "d_p90_s": 52.353869302,
+    "latest": 1798538917,
+    "minimum_s": 7500,
+    "stage": "V"
+  },
+  "rows": "6d5b94abcf12c87f46466f270d5d30e4b2482173ed131a56993cc447ed129748",
+  "sealed_utc": "2026-12-29T03:34:23.146749+00:00",
+  "session": "0f699d9e9c5294d60848f48d24ceca5ee9c6e57fc828d61910799b95a723c4d4",
+  "spent": "0610c914e954dfbafc151b5b1fe9490a55d3ea5ded686108ad718f088f9229ae",
+  "stage": "V",
+  "started": 17,
+  "stop": "6eddd15fa7536783f66349e84b2c0fb523294225756f1a531a2bb1c7ee6e3a0b"
+}

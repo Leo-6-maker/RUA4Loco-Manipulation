@@ -1,0 +1,3 @@
+delay_ms,n,started,finished,n_clock,sent_all,withdrawn_all,busy_all,place_proposed,place_withdrawn,place_busy,place_driven,dropped_frames,min_capture_to_decision_ms,median_capture_to_decision_ms,max_capture_to_decision_ms,min_decision_to_writer_ms,median_decision_to_writer_ms,max_decision_to_writer_ms,min_send_to_receiver_wall_ms,median_send_to_receiver_wall_ms,max_send_to_receiver_wall_ms,min_decision_to_drive_ms,median_decision_to_drive_ms,max_decision_to_drive_ms
+0,48,9,8,9,793,7,0,46,0,0,46,1799,30,30.0,40,10,10.0,20,0.67357,3.2389215,9.766727,20,20.0,30
+40,48,8,8,8,936,7,0,24,1,0,23,1555,30,30,30,50,50,60,0.043123999999999996,2.483428,7.10956,60,60,70
