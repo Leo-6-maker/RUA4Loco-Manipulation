@@ -1,0 +1,133 @@
+{
+  "schema": "rua.r37.conditional.v1",
+  "campaign": "r37-progress-20261229-v1",
+  "issuer": "GPT-Chat",
+  "decision": "CONDITIONAL_SIMULATION_ONLY",
+  "operator": "Codex",
+  "host": "original_WSL_research_user_only",
+  "branch": "research/r37-progress-codex",
+  "plan": "docs/plans/R37_12H.md",
+  "authority_branch": "main",
+  "authorization_parent": "34134040553ef248398bae335af6165c7078a038",
+  "source_commit": "2c96a32a1418bb014a66586560719bb211b25f24",
+  "r36_execution": "641cb64f34b5495aa064413d1d08fbabdb8294a4",
+  "r36_seal_sha256": "50d28865b8b9d7a49d84d2edb9e30b01ef2695ef7166002128fe2ca35c442182",
+  "session": {
+    "start_date": "2026-12-29",
+    "zone": "Asia/Tokyo",
+    "start": "first_user_invocation",
+    "max_elapsed_s": 43200,
+    "no_new_cell_at_s": 37500,
+    "plant_exit_by_s": 37800,
+    "freeze_by_s": 41400,
+    "cell_budget_floor_s": 75,
+    "pre_batch_buffer_s": 300,
+    "extend": false
+  },
+  "scope": {
+    "environment": "isolated_mujoco",
+    "transport": "public_XR_async",
+    "backend": "testbed34",
+    "skill": "G1",
+    "decision": "H1",
+    "arbiter": "R1",
+    "only_intervention": "DESCEND_PLACE",
+    "max_recoveries": 3,
+    "layout": "parallel",
+    "observation": "deployable",
+    "arms": [
+      "C0",
+      "C1",
+      "C2",
+      "C3"
+    ],
+    "primary": "safe_physical_at42",
+    "deadline_tick": 4200,
+    "window_steps": [
+      20900,
+      21000
+    ],
+    "secondary": "measured_exit42"
+  },
+  "phases": [
+    {
+      "stage": "D",
+      "path": "reports/audit_r37/DEV8.csv",
+      "sha256": "e28495d0d3409d0d5ef77f9480ba55a8c96579dd811fe1a92e01575e796f9093",
+      "blocks": 8,
+      "cells": 32,
+      "starts": 1,
+      "requires": [
+        "G0",
+        "G1",
+        "M_E_Q",
+        "time",
+        "host_lock"
+      ]
+    },
+    {
+      "stage": "V",
+      "path": "reports/audit_r37/EVAL24.csv",
+      "sha256": "9ec97af385ab4807c01141b84571104e69e0df5153711dd704f3058a895b00a0",
+      "blocks": 24,
+      "cells": 96,
+      "starts": 1,
+      "requires": [
+        "G0",
+        "G1",
+        "D_complete_32",
+        "G2",
+        "M_E_Q",
+        "time",
+        "host_lock"
+      ]
+    }
+  ],
+  "total_cell_cap": 128,
+  "per_cell_attempts": 1,
+  "allow_additional_plant_starts": 0,
+  "robot_starts": 0,
+  "installed_ros_runs": 0,
+  "legacy_starts": 0,
+  "auto_resume": false,
+  "allow_phase_reentry": false,
+  "max_between_phase_c3_changes": 1,
+  "state_dir": "~/.local/state/rua/r37-progress-20261229-v1",
+  "lock": "~/.cache/rua/r35-physics.lock",
+  "session_record": "session.json",
+  "spent": [
+    "D.spent",
+    "V.spent"
+  ],
+  "global_stop": "STOP",
+  "ci": [
+    "M",
+    "E",
+    "Q"
+  ],
+  "evidence_groups": [
+    "sources",
+    "matrix",
+    "identity",
+    "progress",
+    "xr",
+    "terminal",
+    "blind",
+    "host",
+    "independent"
+  ],
+  "stop_both_on": [
+    "protection",
+    "safety_violation",
+    "false_success",
+    "unauthorized_write",
+    "write_after_stop",
+    "evidence_or_grade_conflict",
+    "source_or_authority_drift",
+    "loss_of_isolation_or_lock",
+    "clock_failure",
+    "technical_interruption_after_consumption",
+    "seal_failure",
+    "deadline"
+  ]
+}
