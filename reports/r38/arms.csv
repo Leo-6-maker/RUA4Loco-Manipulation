@@ -1,0 +1,7 @@
+stage,arm,assigned,started,finished,not_started,unknown_started,known_failed,grasp,lift,carry,carried_with_walk,b_regrasp,b_relift,at42,delivered_exit42,credible_claim,full_acceptance,caller_received,signed_success,false_claim,false_public,safety_stop,violation,floor_drop,collision,unauthorized,unresolved,total_recoveries,complete_recoveries_per_delivery,total_recontacts,complete_recontacts_per_delivery,total_base_repositions,complete_base_repositions_per_delivery,total_logical_s,complete_logical_s_per_delivery,total_path_m,complete_path_m_per_delivery,total_tcp_path_m,complete_tcp_path_m_per_delivery,wall_s_all_started
+38A1,A2,4,4,4,0,0,0,4,4,4,4,4,4,4,4,4,4,4,4,0,0,0,0,0,0,0,0,4.0,1.0,7.0,1.75,1.0,0.25,153.43,38.3575,4.714951,1.178738,11.597034,2.899259,205.93211
+38A1,C2,4,4,4,0,0,0,4,4,4,4,3,3,4,4,4,4,4,4,0,0,0,0,0,0,0,0,3.0,0.75,8.0,2.0,1.0,0.25,142.52,35.63,4.715809,1.178952,11.171293,2.792823,207.125143
+38A2,A2,4,4,4,0,0,0,4,4,4,4,4,4,4,4,4,4,4,4,0,0,0,0,0,0,0,0,4.0,1.0,4.0,1.0,1.0,0.25,157.49,39.3725,4.68211,1.170527,11.749182,2.937295,205.248787
+38A2,C2,4,4,4,0,0,0,4,4,4,4,4,4,4,3,3,3,4,3,0,0,0,0,0,0,0,0,4.0,1.0,6.0,1.5,1.0,0.25,150.3,37.575,4.677761,1.16944,11.477812,2.869453,205.527647
+38R1,C2,4,3,3,1,0,1,3,3,3,3,2,2,2,2,2,2,3,2,0,0,0,0,0,0,0,0,3.0,1.5,3.0,1.5,3.0,1.5,110.01,55.005,5.080843,2.540421,10.169764,5.084882,155.788875
+38R1,REC,4,3,2,1,1,1,2,2,2,2,2,2,1,1,1,1,2,1,0,0,0,0,0,0,0,0,3.0,3.0,2.0,2.0,2.0,2.0,78.79,78.79,3.239093,3.239093,6.790571,6.790571,133.028217
