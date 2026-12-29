@@ -121,10 +121,15 @@ def verify_build():
     return proof
 
 
-def audit(folder, *, phase, origin):
-    """H controls._audit without the old fixed-120 EOF, checking the full tail."""
+def latency_ns(delays):
+    """Offline diagnostic only. Launch-era extrema were actually the first and last."""
     from statistics import median
 
+    return dict(min=min(delays), median=median(delays), max=max(delays))
+
+
+def audit(folder, *, phase, origin):
+    """H controls._audit without the old fixed-120 EOF, checking the full tail."""
     from research.r35b import judge, settle
     from research.r36b.g1 import controls
 
@@ -193,7 +198,7 @@ def audit(folder, *, phase, origin):
         short_end=short,
         hold_step=hold,
         tail_steps=final - short,
-        feed_latency_ns=dict(min=delays[0], median=median(delays), max=delays[-1]),
+        feed_latency_ns=latency_ns(delays),
         first_drive=controls._first_drive(states, ticks, events, marks, start, hold),
         rejected_mutations={},
     )

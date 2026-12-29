@@ -114,8 +114,48 @@ def per_cell(r, s, values):
     )
 
 
+def arrival_extrema(s, p, c, full):
+    """Compare the original auxiliary labels to a sorted, independent FEED scan."""
+    from .tail import audit
+
+    delays = [a - int(r[3]) for r, a in s.rows]
+    ordered = sorted(delays)
+    n = len(ordered)
+    middle = (ordered[n // 2] + ordered[(n - 1) // 2]) / 2
+    old = None
+    if full:
+        legacy = data(p / "causal.json")["controls"]
+        old = legacy["feed_latency_ns"]
+        check(old == dict(min=delays[0], median=middle, max=delays[-1]), "old latency fields")
+        actual = audit(p, phase=c["phase"], origin=c["origin_step"])
+        check(
+            actual["feed_latency_ns"] == dict(min=ordered[0], median=middle, max=ordered[-1]),
+            "corrected extrema",
+        )
+        check(dict(actual, feed_latency_ns=old) == legacy, "unexpected control change")
+    ages = [
+        v["gate_ns"] - int(s.rows[v["latest_tick"]][0][3])
+        for k, v in s.checks.items()
+        if k in s.sent
+    ]
+    return dict(
+        frames=n,
+        first_ns=delays[0],
+        last_ns=delays[-1],
+        min_ns=ordered[0],
+        median_ns=middle,
+        max_ns=ordered[-1],
+        max_tick=delays.index(ordered[-1]),
+        original_min_wrong=old["min"] != ordered[0] if old else None,
+        original_max_wrong=old["max"] != ordered[-1] if old else None,
+        sent_max_publish_to_gate_ms=max(ages) / 1e6,
+        selected_404_ns=delays[404] if c["block_id"] == "NR03" else None,
+    )
+
+
 def main(dest):
     identity = []
+    arrivals = []
     selected = []
     for g in DONE:
         table = rows(REPORT / "groups" / g / "ledger.csv")
@@ -135,9 +175,16 @@ def main(dest):
             s = restore(p, r)
             vals = list(times(r, s))
             k = {name: c[name] for name in ("stage", "order", "arm", "block_id", "delay_ms")}
+            full = entry["finished"] == "1"
+            if full:
+                check(
+                    sha(p / "causal.json") == data(path)["files"]["causal.json"], "control record"
+                )
+            arrivals.append(dict(k, **arrival_extrema(s, p, c, full)))
             identity.append(dict(k, **per_cell(r, s, vals)))
             if c["block_id"] == "NR03":
                 selected.extend(dict(k, **row) for row in vals if row["proposal_tick"] <= 404)
+    csvfile(dest / "feed.csv", arrivals)
     csvfile(dest / "timing.csv", identity)
     csvfile(dest / "NR03_timing.csv", selected)
 

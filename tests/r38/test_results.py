@@ -41,3 +41,9 @@ def test_contact_and_visible_prefix_readout():
         assert int(x["aligned_retouch_ms"]) + 2 == int(x["passive_retouch_lag_ms"])
         assert int(x["off_ms"]) < int(x["cut_ms"])
     assert summary["passive"]["n"] == summary["passive"]["early_settled"] == 21
+
+
+def test_feed_summary_is_independent_of_first_and_last_frame():
+    from research.r38.tail import latency_ns
+
+    assert latency_ns([9, 12, 1, 7]) == {"min": 1, "median": 8, "max": 12}
