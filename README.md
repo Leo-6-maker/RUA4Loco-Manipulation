@@ -2,15 +2,19 @@
 
 [![CPU checks](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/actions/workflows/ci.yml)
 
-## R37 · When should a robot stop descending during placement?
+## R38 · Which execution decisions change physical delivery?
 
-[R36 review](reports/SYS0_R36_J1_REVIEW.md) · [Current task](NEXT.md) · [12-hour protocol](docs/plans/R37_12H.md) · [Start prompt](docs/plans/R37_PERSISTENT.md)
+[Current task](NEXT.md) · [R37 review](reports/SYS0_R37_REVIEW.md) · [Research plan](docs/plans/R38_LONG_RUN.md) · [Paired blocks](docs/plans/r38/blocks.csv)
 
-R36 J1 stopped at a native table-contact protection event. Of 160 assignments,
-21 delivered safely, one failed and 138 never started. The pilot is closed.
-R37 compares the frozen policy, a five-iteration limit, a single-step progress
-test and a history-aware rule. The primary outcome is safe physical delivery
-by 42 seconds in isolated simulation. Measured arm withdrawal is scored separately.
+With frozen Go2-X5 controllers and the same manipulation skills, we test
+whether an execution decision can improve safe delivery by 42 seconds in
+simulation. R37 recorded 32 verified deliveries, 16 unknown outcomes and
+one protective stop in 49 starts. The 79 remaining assignments never ran.
+The history-aware rule did not establish a gain over the simple stall rule.
+
+R38 will test waiting across stale observations, recovery near a deadline
+and the timing of release. A separate pilot compares one frozen candidate
+against the simple rule on fresh inputs. The R36 and R37 batches are closed.
 
 ## R35 results and R36 joint study
 

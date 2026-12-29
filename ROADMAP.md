@@ -16,11 +16,13 @@ controller fixed when comparing these mechanisms. Preserve the original safety r
 - R34 isolates skill improvements, refusal decisions and perception sensitivity. It includes a held-out 90° layout and paired Direct/XR transport checks.
 - The [independent audit](reports/SYS0_R34_AUDIT.md) separates physical windows, declarations and task labels. [Research history](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/blob/48f2bcd61ce0501f36fcba111f06e30bff68a679/ROADMAP.md) remains pinned to the reviewed snapshot.
 
-## R35–R37
+## R35–R40
 
 1. [R35 closeout](reports/SYS0_R35_RESULTS_R36_G0.md) found differences in recovery time and acceptance. Net physical improvement remains open.
 2. [R36 J1](reports/SYS0_R36_J1_REVIEW.md) closed after 22 starts. Arbitration improved acceptance in one delay block. The early stop prevents a general physical reliability claim.
-3. [R37](docs/plans/R37_12H.md) tests physical progress during placement against two simpler rules and the original H1. The development and evaluation blocks are separate. Keep independent 42-second delivery, withdrawal and protocol acceptance distinct.
+3. [R37 review](reports/SYS0_R37_REVIEW.md) found no identified improvement over the simple stall rule. Early refusals left 16 outcomes unknown. The batch is closed.
+4. [R38](docs/plans/R38_LONG_RUN.md) traces waiting, recovery and release decisions to applied actions and motion. A fresh paired pilot estimates the delivery difference for one frozen candidate.
+5. R39 will compare an eligible candidate with B1, H1 and the simple rule under matched skills and scheduling. R40 will test transfer across layouts and observation conditions if the gain holds.
 
 ## Historical baseline roadmap
 

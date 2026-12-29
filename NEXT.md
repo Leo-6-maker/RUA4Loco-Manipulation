@@ -1,20 +1,18 @@
-# R37 ｜ 12 小时自主研究 · 2026-12-29
+# R38 ｜ 让执行决策改变安全交付
 
-[任务书与硬门禁](docs/plans/R37_12H.md) · [条件许可](reports/audit_r37/CONDITIONAL.json) · [启动词](docs/plans/R37_PERSISTENT.md) · [开发矩阵](reports/audit_r37/DEV8.csv) · [留出矩阵](reports/audit_r37/EVAL24.csv) · [主审复核](reports/SYS0_R36_J1_REVIEW.md)
+[12 小时任务书与条件](docs/plans/R38_LONG_RUN.md) · [固定区组](docs/plans/r38/blocks.csv) · [R37 主审复核与复算代码](reports/SYS0_R37_REVIEW.md) · [研究路线](ROADMAP.md)
 
-**唯一当前任务**　Codex 以 H = `2c96a32a1418bb014a66586560719bb211b25f24` 新开 `research/r37-progress-codex`，检验放置时实际进展和累计参考能否改善 42 秒安全物理交付。main 存放任务和授权，不是执行基线。先读此提交的 AGENTS.md 和完整任务书，再读 [R36 停批交接](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/blob/2c96a32a1418bb014a66586560719bb211b25f24/reports/r36_joint/results/HANDOFF.md)。本轮分工、时间和权限优先于下方历史任务及旧树说明。
+**状态**　R37 已结束，R38 待用户在原机明确启动。此提交只发布计划。R36 第 23 格和 R37 留出第 18 格永久不启动。旧 STOP、封存、分支和许可不改。
 
-| 关口 | 允许范围 |
-|---|---|
-| G0–G1 | 只读复算、保护终态、候选比较、入口和独立验收。新任务仿真 0 |
-| 通过共同检查和 D 绑定 | 仅原机隔离 MuJoCo 开发 8 × 4，一次 |
-| G2 与独立 V 绑定通过 | 仅留出 24 × 4，一次，禁止改策略 |
-| 保护、技术中断或证据失效 | 消费后全局永久停批，保留分母，转离线诊断 |
-| G4 | 全部分配、负结果、反例、复算命令和 CI 交接 |
+**交接给 Codex**　从 origin/main 读取本文件、AGENTS.md 和任务书。研究父线取 `9f1532b6b86e9fe0854a58782d9107fa1ab83f2b`，独立新树 `research/r38-effects-codex`。在原机隔离 MuJoCo 比较等待后的旧图、时间拒绝后的恢复及放手时机。每次优先找到真实受理并改变运动的动作，低收益路线直接换题。开发上限 64 格，留出至多 24 对。禁止用验收率、试验数量或提前拒绝代替 42 秒物理结果。
 
-从用户首次启动起最多 12 小时。T+10:25 不开新格，10:30 前仿真退出，11:30 冻结开发，12:00 前退出。通过门禁自主放行，未通过不启动。复核设计可运行 `python3 -I -B scripts/check_r37_plan.py`。该命令无执行权限。
+## 原机 Persistent 启动词
 
-**R36 J1 永久停批。** 已消费，22/160 启动，21 次交付、1 次保护、138 未启动。R35 及 R36 原始许可、封存和工作树全部保留，禁止第 23 格。[旧决定存档](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/blob/34134040553ef248398bae335af6165c7078a038/NEXT.md) · [原设计](docs/plans/R36_JOINT.md) · [R35 结项](reports/SYS0_R35_RESULTS_R36_G0.md)
+```text
+启动 R38，按 origin/main 的 NEXT.md 和 docs/plans/R38_LONG_RUN.md 自主推进最多 12 小时。我授权本轮计划内的原机隔离 MuJoCo 新实验。先跑小对照，跟到实际动作和 42 秒物理结果。无效就换题，条件满足直接继续。保留全部失败，触发保护停批，绝不续跑旧批。推送研究分支，报告救回、退化和未知。
+```
+
+下方是历史索引，旧版任务、角色和启动词仅供查证。[R37 原任务](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/blob/0966b6017a98f16559a4295efe35fbfff68f886d/NEXT.md) · [R37 封存](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/blob/9f1532b6b86e9fe0854a58782d9107fa1ab83f2b/reports/r37/HANDOFF.md) · [补审](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/blob/9f1532b6b86e9fe0854a58782d9107fa1ab83f2b/reports/r37/supplement/README.md) · [R36 J1 复核](reports/SYS0_R36_J1_REVIEW.md) · [R35 结项](reports/SYS0_R35_RESULTS_R36_G0.md)
 
 ## 历次审计索引
 

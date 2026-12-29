@@ -5,16 +5,14 @@ Check newer research refs and local worktrees before starting another run. Updat
 with reviewed evidence and pinned revisions when publishing a new research milestone.
 
 Read [NEXT.md](NEXT.md) from the current origin/main before writing.
-R35 and R36 J1 are closed. Preserve all prior tickets, runs and worktrees.
-Never resume J1 or launch cell 23. The [R37 charter](docs/plans/R37_12H.md)
-and its [conditional permit](reports/audit_r37/CONDITIONAL.json) govern one
-12-hour session on the original WSL host. Record the first invocation before work.
-Codex alone may use a new research/r37-progress-codex tree from the exact
-joint handoff in NEXT.md. Read this main revision for authority and that pinned
-handoff for code. Historical plans remain available for reference only.
-Each isolated MuJoCo phase requires independent evidence, exact CI, a fresh
-stage binding and verified time remaining. No retries, hardware or extensions.
-Keep results on the research branch. The reviewer owns main and final review.
+R35, R36 J1 and R37 are closed. Never resume an earlier batch or reuse a ticket.
+The [R38 plan](docs/plans/R38_LONG_RUN.md) applies only after the user explicitly
+starts a new R38 session on the original host. Publishing or reading it does
+not start a run. Use the pinned research parent in NEXT.md and a separate
+research/r38-effects-codex worktree. Keep native protection and the original
+controller and skill versions. Prioritize paired physical outcomes, retire
+ineffective hypotheses early and keep the held-out comparison independent.
+The reviewer maintains main. Preserve all previous worktrees and archives.
 
 Read [current status](docs/CURRENT_STATUS.md), [start here](docs/START_HERE.md),
 [the roadmap](ROADMAP.md) and the relevant experiment protocol before changing code.
