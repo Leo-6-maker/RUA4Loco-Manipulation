@@ -1,0 +1,9 @@
+stage,arm,assigned,started,missing,with_placement,acted_tasks,acted_tasks_max,passes,known_failures,unknown_after_start,known_credit,physical_upper
+D,C0,8,8,0,8,0,0,5,0,3,0.625,1.0
+D,C1,8,8,0,8,3,3,4,0,4,0.5,1.0
+D,C2,8,8,0,8,4,4,6,0,2,0.75,1.0
+D,C3,8,8,0,8,2,2,5,0,3,0.625,1.0
+V,C0,24,4,20,4,0,20,3,0,1,0.125,1.0
+V,C1,24,4,20,4,0,20,3,0,1,0.125,1.0
+V,C2,24,4,20,4,0,20,3,0,1,0.125,1.0
+V,C3,24,5,19,4,0,19,3,1,1,0.125,0.9583333333333334
