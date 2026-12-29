@@ -1,0 +1,467 @@
+{
+  "complete_counts": {
+    "accepted": 2537,
+    "actor_updates": 44670,
+    "base_repositions": 9,
+    "control_cycles": 178680,
+    "first_drive_count": 677,
+    "proxy_count": 1860,
+    "recontacts": 30,
+    "recoveries": 21,
+    "solve_updates": 176220
+  },
+  "ordinary_h1": {
+    "native": {
+      "claim_ms": {
+        "max_ms": 16150,
+        "median_ms": 12835.0,
+        "min_ms": 10440,
+        "n": 10
+      },
+      "close_ms": {
+        "max_ms": 6500,
+        "median_ms": 4160,
+        "min_ms": 3370,
+        "n": 11
+      },
+      "n": 11,
+      "observed_by_ms": {
+        "10800": {
+          "claimed": 1,
+          "stable": 5,
+          "stable_and_retreat": 1
+        },
+        "9800": {
+          "claimed": 0,
+          "stable": 3,
+          "stable_and_retreat": 1
+        }
+      },
+      "open_ms": {
+        "max_ms": 13440,
+        "median_ms": 10450,
+        "min_ms": 7860,
+        "n": 11
+      },
+      "relift_ms": {
+        "max_ms": 8246,
+        "median_ms": 5540,
+        "min_ms": 4748,
+        "n": 11
+      },
+      "retreat_ms": {
+        "max_ms": 15376,
+        "median_ms": 12414,
+        "min_ms": 9718,
+        "n": 11
+      },
+      "stable_ms": {
+        "max_ms": 13814,
+        "median_ms": 10808,
+        "min_ms": 8218,
+        "n": 11
+      }
+    },
+    "native_0": {
+      "claim_ms": {
+        "max_ms": 14600,
+        "median_ms": 12655.0,
+        "min_ms": 10440,
+        "n": 6
+      },
+      "close_ms": {
+        "max_ms": 5320,
+        "median_ms": 4465.0,
+        "min_ms": 3370,
+        "n": 6
+      },
+      "n": 6,
+      "observed_by_ms": {
+        "10800": {
+          "claimed": 1,
+          "stable": 3,
+          "stable_and_retreat": 1
+        },
+        "9800": {
+          "claimed": 0,
+          "stable": 2,
+          "stable_and_retreat": 1
+        }
+      },
+      "open_ms": {
+        "max_ms": 12100,
+        "median_ms": 9985.0,
+        "min_ms": 7860,
+        "n": 6
+      },
+      "relift_ms": {
+        "max_ms": 7270,
+        "median_ms": 5860.0,
+        "min_ms": 4748,
+        "n": 6
+      },
+      "retreat_ms": {
+        "max_ms": 13742,
+        "median_ms": 11934.0,
+        "min_ms": 9718,
+        "n": 6
+      },
+      "stable_ms": {
+        "max_ms": 12458,
+        "median_ms": 10350.0,
+        "min_ms": 8218,
+        "n": 6
+      }
+    },
+    "native_40": {
+      "claim_ms": {
+        "max_ms": 16150,
+        "median_ms": 12835.0,
+        "min_ms": 11780,
+        "n": 4
+      },
+      "close_ms": {
+        "max_ms": 6500,
+        "median_ms": 4160,
+        "min_ms": 3660,
+        "n": 5
+      },
+      "n": 5,
+      "observed_by_ms": {
+        "10800": {
+          "claimed": 0,
+          "stable": 2,
+          "stable_and_retreat": 0
+        },
+        "9800": {
+          "claimed": 0,
+          "stable": 1,
+          "stable_and_retreat": 0
+        }
+      },
+      "open_ms": {
+        "max_ms": 13440,
+        "median_ms": 10470,
+        "min_ms": 9060,
+        "n": 5
+      },
+      "relift_ms": {
+        "max_ms": 8246,
+        "median_ms": 5540,
+        "min_ms": 5040,
+        "n": 5
+      },
+      "retreat_ms": {
+        "max_ms": 15376,
+        "median_ms": 12414,
+        "min_ms": 11064,
+        "n": 5
+      },
+      "stable_ms": {
+        "max_ms": 13814,
+        "median_ms": 10846,
+        "min_ms": 9410,
+        "n": 5
+      }
+    },
+    "native_C2": {
+      "claim_ms": {
+        "max_ms": 13200,
+        "median_ms": 12110,
+        "min_ms": 11780,
+        "n": 5
+      },
+      "close_ms": {
+        "max_ms": 5280,
+        "median_ms": 3820.0,
+        "min_ms": 3370,
+        "n": 6
+      },
+      "n": 6,
+      "observed_by_ms": {
+        "10800": {
+          "claimed": 0,
+          "stable": 4,
+          "stable_and_retreat": 0
+        },
+        "9800": {
+          "claimed": 0,
+          "stable": 2,
+          "stable_and_retreat": 0
+        }
+      },
+      "open_ms": {
+        "max_ms": 10510,
+        "median_ms": 9530.0,
+        "min_ms": 9060,
+        "n": 6
+      },
+      "relift_ms": {
+        "max_ms": 7260,
+        "median_ms": 5176.0,
+        "min_ms": 4748,
+        "n": 6
+      },
+      "retreat_ms": {
+        "max_ms": 12486,
+        "median_ms": 11565.0,
+        "min_ms": 11064,
+        "n": 6
+      },
+      "stable_ms": {
+        "max_ms": 10858,
+        "median_ms": 9911.0,
+        "min_ms": 9410,
+        "n": 6
+      }
+    },
+    "pressure": {
+      "claim_ms": {
+        "max_ms": 16530,
+        "median_ms": 12880,
+        "min_ms": 12020,
+        "n": 7
+      },
+      "close_ms": {
+        "max_ms": 6570,
+        "median_ms": 4600,
+        "min_ms": 3890,
+        "n": 7
+      },
+      "n": 7,
+      "observed_by_ms": {
+        "10800": {
+          "claimed": 0,
+          "stable": 5,
+          "stable_and_retreat": 0
+        },
+        "9800": {
+          "claimed": 0,
+          "stable": 0,
+          "stable_and_retreat": 0
+        }
+      },
+      "open_ms": {
+        "max_ms": 13950,
+        "median_ms": 9920,
+        "min_ms": 9440,
+        "n": 7
+      },
+      "relift_ms": {
+        "max_ms": 7960,
+        "median_ms": 6410,
+        "min_ms": 5288,
+        "n": 7
+      },
+      "retreat_ms": {
+        "max_ms": 15774,
+        "median_ms": 11940,
+        "min_ms": 11252,
+        "n": 7
+      },
+      "stable_ms": {
+        "max_ms": 14322,
+        "median_ms": 10288,
+        "min_ms": 9856,
+        "n": 7
+      }
+    }
+  },
+  "passive": {
+    "above15_at_verify": 20,
+    "counts": {
+      "aligned_steps": 1292,
+      "b_raw_mismatch_steps": 154,
+      "free_steps": 271,
+      "left_raw_mismatch_steps": 19,
+      "pad_earlier": 2,
+      "right_raw_mismatch_steps": 15,
+      "supported_at_detach": 18
+    },
+    "distribution_min_median_max": {
+      "aligned_b_loss_ms": [
+        34.0,
+        42.0,
+        48.0
+      ],
+      "aligned_pad_ms": [
+        10.0,
+        48.0,
+        60.0
+      ],
+      "aligned_retouch_ms": [
+        56.0,
+        76.0,
+        94.0
+      ],
+      "drift_to_force_mm": [
+        0.3865702842191591,
+        1.738023247180287,
+        4.122917175485279
+      ],
+      "end_force_error_mm": [
+        31.75278306512427,
+        39.857999906290985,
+        60.23217888116259
+      ],
+      "onset_error_mm": [
+        1.6922277348137043,
+        5.1185134552943525,
+        9.213044486209245
+      ],
+      "verify_error_mm": [
+        12.263491221675773,
+        55.16507191920405,
+        129.93006046756204
+      ]
+    },
+    "early_settled": 21,
+    "loss_then_touch_without_b": 21,
+    "n": 21,
+    "pairs_longer_minus_shorter_abs": [
+      {
+        "at42": null,
+        "block": "NA01",
+        "dy_force_mm": null,
+        "dy_to_500_after_end_mm": null,
+        "extra_pad_ms": 0,
+        "longer": null,
+        "verify_error_mm": null
+      },
+      {
+        "at42": null,
+        "block": "NA02",
+        "dy_force_mm": null,
+        "dy_to_500_after_end_mm": null,
+        "extra_pad_ms": 0,
+        "longer": null,
+        "verify_error_mm": null
+      },
+      {
+        "at42": null,
+        "block": "NA03",
+        "dy_force_mm": null,
+        "dy_to_500_after_end_mm": null,
+        "extra_pad_ms": 0,
+        "longer": null,
+        "verify_error_mm": null
+      },
+      {
+        "at42": 0.0,
+        "block": "NA04",
+        "dy_force_mm": -4.365204,
+        "dy_to_500_after_end_mm": -3.371873,
+        "extra_pad_ms": 4,
+        "longer": "C2",
+        "verify_error_mm": -5.041543
+      },
+      {
+        "at42": 0.0,
+        "block": "NA05",
+        "dy_force_mm": -4.906844,
+        "dy_to_500_after_end_mm": -41.386534,
+        "extra_pad_ms": 6,
+        "longer": "C2",
+        "verify_error_mm": -35.071394
+      },
+      {
+        "at42": 0.0,
+        "block": "NA06",
+        "dy_force_mm": -1.172964,
+        "dy_to_500_after_end_mm": 0.467853,
+        "extra_pad_ms": 2,
+        "longer": "A2",
+        "verify_error_mm": 0.948884
+      },
+      {
+        "at42": 0.0,
+        "block": "NA07",
+        "dy_force_mm": -1.818424,
+        "dy_to_500_after_end_mm": -35.62341,
+        "extra_pad_ms": 4,
+        "longer": "C2",
+        "verify_error_mm": -34.360341
+      },
+      {
+        "at42": 0.0,
+        "block": "NA08",
+        "dy_force_mm": -16.542925,
+        "dy_to_500_after_end_mm": -73.077147,
+        "extra_pad_ms": 20,
+        "longer": "C2",
+        "verify_error_mm": -71.995561
+      },
+      {
+        "at42": 0.0,
+        "block": "NR01",
+        "dy_force_mm": -3.878717,
+        "dy_to_500_after_end_mm": -40.810897,
+        "extra_pad_ms": 4,
+        "longer": "REC",
+        "verify_error_mm": -40.236143
+      },
+      {
+        "at42": null,
+        "block": "NR02",
+        "dy_force_mm": null,
+        "dy_to_500_after_end_mm": null,
+        "extra_pad_ms": 0,
+        "longer": null,
+        "verify_error_mm": null
+      }
+    ],
+    "settled_just_before": 16,
+    "verification": {
+      "claim": 1,
+      "grant": 19,
+      "refuse": 1
+    }
+  },
+  "prefixes": {
+    "38A1": {
+      "equal_before_fork_or_stop": 13495,
+      "fork_ticks": {
+        "NA04": 2290
+      },
+      "unexecuted_reverse_choices": {
+        "A2": [
+          "NA04"
+        ]
+      }
+    },
+    "38A2": {
+      "equal_before_fork_or_stop": 15413,
+      "fork_ticks": {},
+      "unexecuted_reverse_choices": {
+        "A2": [],
+        "OPEN": [
+          "NA07",
+          "NA08"
+        ],
+        "REC": []
+      }
+    },
+    "38R1": {
+      "equal_before_fork_or_stop": 6664,
+      "fork_ticks": {
+        "NR02": 3220
+      },
+      "unexecuted_reverse_choices": {
+        "A2": [],
+        "OPEN": [
+          "NR01",
+          "NR02"
+        ],
+        "REC": [
+          "NR02"
+        ]
+      }
+    }
+  },
+  "recorded_writes": 2559,
+  "verification_count": 39,
+  "withdrawals": {
+    "arm_busy": 14,
+    "stance": 5
+  }
+}
