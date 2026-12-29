@@ -10,7 +10,7 @@ from research.r37 import authority, deadline, island, lock, seal
 from research.r37.baseline import SPENT
 from research.r37.records import ROOT, check, data, digest, sha
 
-from . import camera, policy, recovery, tail
+from . import camera, opening, policy, recovery, tail
 from .design import BRANCH, PLAN, REPORT, STAGES, STATE, TABLE, H, M, matrix, spent, target
 
 T0 = 1798536929
@@ -123,7 +123,7 @@ def version(e):
         "execution ref",
     )
     lock.live()
-    for module in (camera, policy, recovery, tail):
+    for module in (camera, opening, policy, recovery, tail):
         lock._compare_code(module)
     check(sha(tail.PLANT) == tail.BINARY_SHA, "wrong simulator")
 

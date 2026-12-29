@@ -8,6 +8,7 @@ from research.r37 import seal
 from research.r37.records import canonical, check, create, csvfile, data, digest, save, sha
 
 from .design import matrix, spent, target
+from .open_readout import confirm
 from .readout import change, difference, one
 
 
@@ -21,6 +22,7 @@ def result(x, y):
 
 def pair(a, b):
     r, s = a["row"], b["row"]
+    confirm(a, b)
     deltas, first = difference(a, b)
     check(
         all(
@@ -90,6 +92,18 @@ def compact(case):
         prefix=turns,
         phases=record["policy"]["trace"],
         decisions=record["policy"]["decisions"],
+        **(
+            dict(
+                opening=[x["opening"] for x in record["choices"] if "opening" in x],
+                waits_open=[
+                    x["tick"]
+                    for x in record["proposals"]
+                    if (x["proposal"] or {}).get("reason") == "R38_WAIT_OPEN"
+                ],
+            )
+            if r["arm"] == "OPEN"
+            else {}
+        ),
         windows=[list(x) for x in case["window_intervals"]],
     )
 

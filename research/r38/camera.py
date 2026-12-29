@@ -84,6 +84,10 @@ class StudyPort(Port):
 
 
 def variant(req, arm):
+    if arm == "OPEN":
+        from .opening import Opening
+
+        return Opening(req)
     if arm == "REC":
         from .recovery import Recovery
 
