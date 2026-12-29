@@ -120,6 +120,10 @@ def read():
         )
         stance, case["cross"] = pregrasp(case)
         row.update(stance)
+        # The inherited shortcut is the historical short-HOLD cut, not the end of this recording.
+        row["legacy_cut_s"] = row.pop("physical_end_s")
+        row["physical_end_s"] = len(case["post"]) / 500
+        check(len(case["post"]) == row["observed"] + row["drain_steps"], "actual duration")
         row.update(
             public_status=public["status"],
             public_reason=public["reason"],
@@ -138,7 +142,7 @@ def read():
                 "known loss",
             )
             row.update(
-                wall_ms=data(f / "grade.json")["outcome"]["elapsed_ms"],
+                wall_ms=row.pop("elapsed_ms"),
                 logical_s=row["event_ms"] / 1000,
                 claim_ms=None,
             )
