@@ -1,0 +1,129 @@
+name,stage,block,n,why,labels
+D-01,D,D01,2,indexed,C3_vs_C0 C3_vs_C1 consensus_positive first_any
+D-02,D,D01,2,indexed,C3_vs_C0 C3_vs_C1 consensus_positive first_any
+D-03,D,D01,3,indexed,C3_vs_C0 C3_vs_C1 C3_vs_C2 consensus_positive first_any
+D-04,D,D01,2,indexed,C3_vs_C0 C3_vs_C1 consensus_positive first_any
+D-05,D,D02,0,no_selected_prefix,NA
+D-06,D,D02,0,no_selected_prefix,NA
+D-07,D,D02,0,no_selected_prefix,NA
+D-08,D,D02,0,no_selected_prefix,NA
+D-09,D,D03,1,indexed,consensus_positive
+D-10,D,D03,1,indexed,consensus_positive
+D-11,D,D03,1,indexed,consensus_positive
+D-12,D,D03,1,indexed,consensus_positive
+D-13,D,D04,2,indexed,C3_vs_C0 C3_vs_C1 consensus_positive first_any
+D-14,D,D04,3,indexed,C3_vs_C0 C3_vs_C1 C3_vs_C2 consensus_positive first_any pending_activity
+D-15,D,D04,2,indexed,C3_vs_C0 C3_vs_C1 consensus_positive first_any
+D-16,D,D04,2,indexed,consensus_positive stale
+D-17,D,D05,1,indexed,consensus_positive
+D-18,D,D05,1,indexed,consensus_positive
+D-19,D,D05,1,indexed,consensus_positive
+D-20,D,D05,1,indexed,consensus_positive
+D-21,D,D06,0,no_selected_prefix,NA
+D-22,D,D06,1,indexed,consensus_positive
+D-23,D,D06,1,indexed,consensus_positive
+D-24,D,D06,1,indexed,consensus_positive
+D-25,D,D07,2,indexed,C3_vs_C2 consensus_positive first_any
+D-26,D,D07,2,indexed,blocked_risk consensus_positive
+D-27,D,D07,3,indexed,C3_vs_C0 C3_vs_C1 C3_vs_C2 consensus_positive first_any
+D-28,D,D07,3,indexed,C3_vs_C0 C3_vs_C1 C3_vs_C2 consensus_positive first_any
+D-29,D,D08,1,indexed,consensus_positive
+D-30,D,D08,1,indexed,consensus_positive
+D-31,D,D08,3,indexed,C3_vs_C0 C3_vs_C1 consensus_positive first_any pending_activity
+D-32,D,D08,2,indexed,blocked_risk consensus_positive
+V-01,V,V01,2,indexed,C3_vs_C2 consensus_positive first_any
+V-02,V,V01,1,indexed,consensus_positive
+V-03,V,V01,1,indexed,consensus_positive
+V-04,V,V01,1,indexed,consensus_positive
+V-05,V,V02,0,no_selected_prefix,NA
+V-06,V,V02,0,no_selected_prefix,NA
+V-07,V,V02,2,indexed,consensus_positive pending_activity
+V-08,V,V02,0,no_selected_prefix,NA
+V-09,V,V03,2,indexed,consensus_positive stale
+V-10,V,V03,1,indexed,consensus_positive
+V-11,V,V03,1,indexed,consensus_positive
+V-12,V,V03,2,indexed,consensus_positive stale
+V-13,V,V04,1,indexed,consensus_positive
+V-14,V,V04,1,indexed,consensus_positive
+V-15,V,V04,1,indexed,consensus_positive
+V-16,V,V04,1,indexed,consensus_positive
+V-17,V,V05,0,no_placement,NA
+V-18,V,V05,0,not_started,NA
+V-19,V,V05,0,not_started,NA
+V-20,V,V05,0,not_started,NA
+V-21,V,V06,0,not_started,NA
+V-22,V,V06,0,not_started,NA
+V-23,V,V06,0,not_started,NA
+V-24,V,V06,0,not_started,NA
+V-25,V,V07,0,not_started,NA
+V-26,V,V07,0,not_started,NA
+V-27,V,V07,0,not_started,NA
+V-28,V,V07,0,not_started,NA
+V-29,V,V08,0,not_started,NA
+V-30,V,V08,0,not_started,NA
+V-31,V,V08,0,not_started,NA
+V-32,V,V08,0,not_started,NA
+V-33,V,V09,0,not_started,NA
+V-34,V,V09,0,not_started,NA
+V-35,V,V09,0,not_started,NA
+V-36,V,V09,0,not_started,NA
+V-37,V,V10,0,not_started,NA
+V-38,V,V10,0,not_started,NA
+V-39,V,V10,0,not_started,NA
+V-40,V,V10,0,not_started,NA
+V-41,V,V11,0,not_started,NA
+V-42,V,V11,0,not_started,NA
+V-43,V,V11,0,not_started,NA
+V-44,V,V11,0,not_started,NA
+V-45,V,V12,0,not_started,NA
+V-46,V,V12,0,not_started,NA
+V-47,V,V12,0,not_started,NA
+V-48,V,V12,0,not_started,NA
+V-49,V,V13,0,not_started,NA
+V-50,V,V13,0,not_started,NA
+V-51,V,V13,0,not_started,NA
+V-52,V,V13,0,not_started,NA
+V-53,V,V14,0,not_started,NA
+V-54,V,V14,0,not_started,NA
+V-55,V,V14,0,not_started,NA
+V-56,V,V14,0,not_started,NA
+V-57,V,V15,0,not_started,NA
+V-58,V,V15,0,not_started,NA
+V-59,V,V15,0,not_started,NA
+V-60,V,V15,0,not_started,NA
+V-61,V,V16,0,not_started,NA
+V-62,V,V16,0,not_started,NA
+V-63,V,V16,0,not_started,NA
+V-64,V,V16,0,not_started,NA
+V-65,V,V17,0,not_started,NA
+V-66,V,V17,0,not_started,NA
+V-67,V,V17,0,not_started,NA
+V-68,V,V17,0,not_started,NA
+V-69,V,V18,0,not_started,NA
+V-70,V,V18,0,not_started,NA
+V-71,V,V18,0,not_started,NA
+V-72,V,V18,0,not_started,NA
+V-73,V,V19,0,not_started,NA
+V-74,V,V19,0,not_started,NA
+V-75,V,V19,0,not_started,NA
+V-76,V,V19,0,not_started,NA
+V-77,V,V20,0,not_started,NA
+V-78,V,V20,0,not_started,NA
+V-79,V,V20,0,not_started,NA
+V-80,V,V20,0,not_started,NA
+V-81,V,V21,0,not_started,NA
+V-82,V,V21,0,not_started,NA
+V-83,V,V21,0,not_started,NA
+V-84,V,V21,0,not_started,NA
+V-85,V,V22,0,not_started,NA
+V-86,V,V22,0,not_started,NA
+V-87,V,V22,0,not_started,NA
+V-88,V,V22,0,not_started,NA
+V-89,V,V23,0,not_started,NA
+V-90,V,V23,0,not_started,NA
+V-91,V,V23,0,not_started,NA
+V-92,V,V23,0,not_started,NA
+V-93,V,V24,0,not_started,NA
+V-94,V,V24,0,not_started,NA
+V-95,V,V24,0,not_started,NA
+V-96,V,V24,0,not_started,NA
