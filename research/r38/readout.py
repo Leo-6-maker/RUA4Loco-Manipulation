@@ -302,7 +302,12 @@ def change(a):
 
 def _slices(a):
     c, r = a["cell"], a["record"]
-    timeline = pairs.timeline({}, r, a["cmds"])
+    if a["row"]["finished"]:
+        timeline = pairs.timeline({}, r, a["cmds"])
+    else:
+        timeline = pairs.timeline({}, r, [])
+        for cmd in a["cmds"]:
+            timeline["write"][cmd["sent_tick"] * 10].append((cmd["op"], tuple(cmd["payload"])))
     del timeline["row"]
     timeline["choice"] = {
         x["tick"] * 10: x["method_action"] for x in r["choices"] if "method_action" in x
@@ -320,8 +325,22 @@ def difference(left, right):
     early = pairs.physical(x["before"], y["before"])["first_state_ms"]
     out["early_ms"] = early - len(x["before"]) * 2 if early is not None else None
     horizon = 2 * out["common_steps"]
+    for case in (x, y):
+        if not case["row"]["finished"]:
+            # The receiver kept passive samples for 20 s after the task ended.
+            # Compare decisions only through the last jointly known proposal.
+            horizon = min(horizon, (case["record"]["proposals"][-1]["tick"] + 1) * 10)
+            out["command_comparison_end_exclusive_ms"] = horizon
     trace = {}
     for k in x["line"]:
+        if (not a["finished"] or not y["row"]["finished"]) and k in (
+            "rx",
+            "accepted",
+            "drive",
+            "opportunity",
+        ):
+            out["first_" + k + "_ms"] = None
+            continue
         left_line, r = x["line"][k], y["line"][k]
         t, u, v = pairs.divergence(
             {i: w for i, w in left_line.items() if i < horizon},

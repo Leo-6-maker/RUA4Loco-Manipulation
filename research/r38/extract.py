@@ -67,8 +67,8 @@ def pair(a, b):
         effect_tick=r["effect_tick"],
         real_effect_ms=r["real_effect_ms"],
         verified_gain=r["at42"] is True and s["at42"] is None,
-        cost_delta_s=r["logical_s"] - s["logical_s"],
-        path_delta_m=r["path_m"] - s["path_m"],
+        cost_delta_s=r["logical_s"] - s["logical_s"] if r["finished"] and s["finished"] else None,
+        path_delta_m=r["path_m"] - s["path_m"] if r["finished"] and s["finished"] else None,
         **deltas,
     )
     return line, dict(head, first=first, fork=a.get("fork"))
@@ -135,9 +135,14 @@ def main(stage, dest):
     files = []
     pending = {}
     for c, e in zip(cells, entries, strict=False):
-        case = one(stage, c["order"])
-        change(case)
-        case["window_intervals"] = intervals(case["windows"])
+        if e["proceed"]:
+            case = one(stage, c["order"])
+            change(case)
+            case["window_intervals"] = intervals(case["windows"])
+        else:
+            from .incident import partial
+
+            case = partial(c, e)
         key = {k: c[k] for k in ("stage", "order", "arm", "block_id", "run_id")}
         for name in (
             "inputs.json",
@@ -159,6 +164,17 @@ def main(stage, dest):
             "settlement.json",
             "caller.json",
             "alarm-contacts.csv",
+            *(
+                ()
+                if e["proceed"]
+                else (
+                    "termination.json",
+                    "joining.json",
+                    "dispatch.json",
+                    "start.json",
+                    "hashes.json",
+                )
+            ),
         ):
             if name in e["files"]:
                 files.append(dict(key, name=name, sha256=e["files"][name]))
