@@ -83,9 +83,17 @@ class StudyPort(Port):
         return dict(repeat=self.vision.event, shadow=self.policy.shadow)
 
 
+def variant(req, arm):
+    if arm == "REC":
+        from .recovery import Recovery
+
+        return Recovery(req)
+    return Method(req, arm)
+
+
 def managed_port(cell, s, req):
     check(cell["campaign"] == CAMPAIGN, "foreign task")
-    port = StudyPort(cell, s, Method(req, cell["arm"]))
+    port = StudyPort(cell, s, variant(req, cell["arm"]))
     port.vision = Camera(cell["vision_seed"])
     return port
 
@@ -116,4 +124,4 @@ def reconstruction(cell, req, record, s):
         sensor.arm(decision[0], int(s.rows[index][0][0]), stamp)
     else:
         check(event is None, "unexpected camera event")
-    return Method(req, cell["arm"]), sensor
+    return variant(req, cell["arm"]), sensor

@@ -7,15 +7,15 @@ from research.r36b.runtime import effective
 from research.r37.design import request_for
 from research.r37.records import check, digest
 
+from .camera import variant
 from .history import original, samples
-from .policy import Method
 
 
 def probe(name, arm, stop):
     folder, c, rec, _ = original(name)
     obs = iter(samples(folder, c, rec, stop))
     s = b13_evidence.restore(folder, rec)
-    m = Method(request_for(c), arm)
+    m = variant(request_for(c), arm)
     for i, p in enumerate(rec["proposals"]):
         t = p["tick"]
         for f in obs:
