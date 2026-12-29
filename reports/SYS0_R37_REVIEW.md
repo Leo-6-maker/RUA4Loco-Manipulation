@@ -46,10 +46,20 @@ def local(r, arm, support):
     if arm == "C2":
         risk = n("progress") <= 2
     else:
-        risk = (r["lower"] != "NA" and n("bottom") <= 5
-                and n("lower") < 0 and n("wrist") + n("lower") <= 20)
-    if not (risk and n("usable") and n("dual_proxy") and n(support)
-            and abs(n("z")) <= 15 and n("xy") <= 15):
+        risk = (
+            r["lower"] != "NA"
+            and n("bottom") <= 5
+            and n("lower") < 0
+            and n("wrist") + n("lower") <= 20
+        )
+    if not (
+        risk
+        and n("usable")
+        and n("dual_proxy")
+        and n(support)
+        and abs(n("z")) <= 15
+        and n("xy") <= 15
+    ):
         return "KEEP"
     if n("consecutive") >= 6 and n("xy") <= 9:
         return "RELEASE"
