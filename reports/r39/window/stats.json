@@ -1,0 +1,108 @@
+{
+  "clock": {
+    "blocks": 30,
+    "by_added_ms": {
+      "0": {
+        "before": 0,
+        "observed": 53
+      },
+      "40": {
+        "before": 6,
+        "observed": 42
+      }
+    },
+    "population": 98,
+    "premature": 6,
+    "premature_crossed_15": 4,
+    "premature_disposition": {
+      "sent": 1,
+      "withdrawn": 5
+    },
+    "premature_submit_gap_ns": {
+      "maximum": 63697.0,
+      "median": 43165.5,
+      "minimum": 28412.0
+    },
+    "second": 95
+  },
+  "geometry": {
+    "distance_class_change_2ms": 0,
+    "handoff": {
+      "distance_mm": {
+        "maximum": 211.7316091447238,
+        "median": 94.3032465349629,
+        "minimum": 86.5227237081378
+      },
+      "horizontal_mm": {
+        "maximum": 199.45581033452564,
+        "median": 64.62114207220354,
+        "minimum": 55.36959368239619
+      },
+      "max_xy_drift_mm": {
+        "maximum": 0.005805075624517423,
+        "median": 0.0007741245379753923,
+        "minimum": 6.828962728767496e-06
+      },
+      "peak_vertical_mm": {
+        "maximum": 71.41448118869587,
+        "median": 67.98052701138712,
+        "minimum": 60.385624680129645
+      },
+      "second_rx_wrist_mm": {
+        "maximum": 89.42695910097764,
+        "median": 83.19366528497152,
+        "minimum": 74.0148055208546
+      },
+      "second_up_gain_z_mm": {
+        "maximum": 40.5884166988989,
+        "median": 33.96182407664872,
+        "minimum": 28.229057391861435
+      },
+      "second_up_tcp_arc_mm": {
+        "maximum": 44.30437476127167,
+        "median": 37.97200753994612,
+        "minimum": 32.930212781007114
+      },
+      "serial_wrist_mm": {
+        "maximum": 119.83050640579953,
+        "median": 118.92024722208691,
+        "minimum": 113.32751609495327
+      },
+      "true_xy_mm": {
+        "maximum": 197.30655430085278,
+        "median": 58.71753365035798,
+        "minimum": 53.89590931354641
+      }
+    },
+    "outside_through_serial": 13,
+    "serial": {
+      "distance_mm": {
+        "maximum": 78.53811976531551,
+        "median": 71.87832343720162,
+        "minimum": 14.813663108434689
+      },
+      "true_xy_mm": {
+        "maximum": 27.04603565957005,
+        "median": 21.676159975300887,
+        "minimum": 3.4110677543079255
+      }
+    }
+  },
+  "observed_second_up": {
+    "proposal_to_accepted_ms": {
+      "maximum": 70.0,
+      "median": 30.0,
+      "minimum": 20.0
+    },
+    "second_rx_to_verify_ms": {
+      "maximum": 690.0,
+      "median": 610.0,
+      "minimum": 550.0
+    },
+    "verify_to_serial_ms": {
+      "maximum": 350.0,
+      "median": 350.0,
+      "minimum": 350.0
+    }
+  }
+}
