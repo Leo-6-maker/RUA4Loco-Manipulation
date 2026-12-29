@@ -1,0 +1,160 @@
+{
+  "version": 1,
+  "campaign": "r39-overlap-v1",
+  "issued_on": "2026-12-29",
+  "status": "conditional",
+  "scope": "single_original_host_isolated_mujoco_session",
+  "executor": "Codex",
+  "activation": "explicit_user_start_R39_on_original_host",
+  "publication_starts_session": false,
+  "authority": "Pin the active origin/main commit M at activation. Read NEXT.md and the R39 plan from M, record M once. Only valid while R39 is current.",
+  "parent_sha": "ce5e9ee3b8ccea31464380e492986865fbaae7d4",
+  "branch": "research/r39-overlap-codex",
+  "session_limit": 1,
+  "clock": {
+    "anchor": "first_explicit_user_start",
+    "budget_s": 43200,
+    "last_new_start_exclusive_s": 37500,
+    "simulation_exit_s": 37800,
+    "includes_sleep_ci_and_debug": true,
+    "reset_allowed": false
+  },
+  "limits": {
+    "blocks": 46,
+    "cold_starts": 108,
+    "additional_physics_probes": 0,
+    "max_recoveries": 3,
+    "freeze_tick": 4200,
+    "feedback_hz": 100,
+    "physics_hz": 500
+  },
+  "inputs": [
+    {
+      "ref": "M",
+      "path": "docs/plans/R39_LONG_RUN.md",
+      "sha256": "3cb993ef1844855f578bbbc82729efa5fdbd01be71a693511657b3e327936794"
+    },
+    {
+      "ref": "M",
+      "path": "docs/plans/r39/blocks.csv",
+      "sha256": "8950db9830a2375ccafa67a64446647adcb91e7cd80c033c63b82a17380f394b"
+    },
+    {
+      "ref": "H",
+      "path": "reports/r37/ENDPOINTS.md",
+      "sha256": "fb6e7472bea56744e40fd4de4e4a18881e53ad97410a17404b2fcd3d833d2bb7"
+    }
+  ],
+  "frozen": {
+    "system0": true,
+    "skill": "G1",
+    "policy": "H1",
+    "placement": "C2",
+    "scheduler": "R1",
+    "transport": "XR",
+    "feedback": "deployable",
+    "hold": "R38",
+    "protections": "unchanged",
+    "writer_limit": 1,
+    "shared_lock": "$HOME/.cache/rua/r35-physics.lock"
+  },
+  "stages": [
+    {
+      "id": "G0",
+      "rows_1based": [
+        1,
+        6
+      ],
+      "arms": [
+        "S0",
+        "S30"
+      ],
+      "starts": 12,
+      "gate": "new session, offline stance cases, baseline and runtime checks"
+    },
+    {
+      "id": "G1",
+      "rows_1based": [
+        7,
+        14
+      ],
+      "arms": [
+        "P01",
+        "P11"
+      ],
+      "starts": 16,
+      "batch_blocks": [
+        4,
+        4
+      ],
+      "gate": "G0 complete and common stance behavior frozen",
+      "max_revisions_after_first_four": 1
+    },
+    {
+      "id": "G2",
+      "rows_1based": [
+        15,
+        22
+      ],
+      "arms": [
+        "P00",
+        "P10",
+        "P01",
+        "P11"
+      ],
+      "starts": 32,
+      "batch_blocks": [
+        4,
+        4
+      ],
+      "gate": "G1 complete and timing version frozen"
+    },
+    {
+      "id": "G3",
+      "rows_1based": [
+        23,
+        46
+      ],
+      "arms": [
+        "P01",
+        "P11"
+      ],
+      "starts": 48,
+      "gate": "G2 complete, frozen version recounted, CI green, time for all 48 and all plan conditions met",
+      "min_distinct_effect_blocks_frozen_P11": 2,
+      "min_effect_blocks_G2_P11": 1,
+      "min_known_net_wins_G2_P11_minus_P01": 0,
+      "interim_adaptation": false
+    }
+  ],
+  "all_stages_require": "R39_LONG_RUN.md bounds, locked inputs, clean pushed execution revision, healthy single writer, time remaining and no hard stop",
+  "granted": [
+    "implement_and_test_on_new_branch",
+    "publish_research_branch",
+    "self_advance_when_plan_conditions_met",
+    "run_only_assigned_isolated_cells_once",
+    "offline_recount_and_diagnosis"
+  ],
+  "forbidden": [
+    "resume_closed_batches",
+    "retry_or_replace_cells",
+    "change_safety_or_frozen_controllers",
+    "hardware",
+    "installed_ros_whole_robot",
+    "external_model_control",
+    "push_main",
+    "start_R40"
+  ],
+  "global_stop": [
+    "user_stop",
+    "native_protection",
+    "independent_safety_violation",
+    "unauthorized_write",
+    "false_success",
+    "lost_control_lock_or_clock",
+    "technical_interruption_during_run",
+    "material_evidence_conflict",
+    "archive_failure"
+  ],
+  "on_stop": "No further simulation starts. Preserve all assignments. Close safely. Offline diagnosis only unless the user requested an immediate stop."
+}

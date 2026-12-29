@@ -5,14 +5,14 @@ Check newer research refs and local worktrees before starting another run. Updat
 with reviewed evidence and pinned revisions when publishing a new research milestone.
 
 Read [NEXT.md](NEXT.md) from the current origin/main before writing.
-R35, R36 J1 and R37 are closed. Never resume an earlier batch or reuse a ticket.
-The [R38 plan](docs/plans/R38_LONG_RUN.md) applies only after the user explicitly
-starts a new R38 session on the original host. Publishing or reading it does
-not start a run. Use the pinned research parent in NEXT.md and a separate
-research/r38-effects-codex worktree. Keep native protection and the original
-controller and skill versions. Prioritize paired physical outcomes, retire
-ineffective hypotheses early and keep the held-out comparison independent.
-The reviewer maintains main. Preserve all previous worktrees and archives.
+R35 through R38 are closed. Never resume a previous batch or reuse its authorization.
+For R39, pin the active origin/main revision for the [plan](docs/plans/R39_LONG_RUN.md)
+and [conditional grant](docs/plans/r39/CONDITIONAL.json). Only an explicit user
+start on the original host activates one 12-hour session. Use the parent in
+NEXT.md and a separate research/r39-overlap-codex worktree. Keep controllers,
+skills and protections fixed. Reuse existing components, run small physical
+comparisons early and proceed autonomously when the study conditions hold.
+Keep the holdout separate. The reviewer owns main. Preserve earlier archives.
 
 Read [current status](docs/CURRENT_STATUS.md), [start here](docs/START_HERE.md),
 [the roadmap](ROADMAP.md) and the relevant experiment protocol before changing code.

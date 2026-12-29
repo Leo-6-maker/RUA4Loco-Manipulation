@@ -2,19 +2,20 @@
 
 [![CPU checks](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/actions/workflows/ci.yml)
 
-## R38 · Which execution decisions change physical delivery?
+## R39 · Can earlier recovery improve physical delivery?
 
-[Current task](NEXT.md) · [R37 review](reports/SYS0_R37_REVIEW.md) · [Research plan](docs/plans/R38_LONG_RUN.md) · [Paired blocks](docs/plans/r38/blocks.csv)
+[Current task](NEXT.md) · [R38 review](reports/SYS0_R38_REVIEW.md) · [R39 plan](docs/plans/R39_LONG_RUN.md) · [Paired blocks](docs/plans/r39/blocks.csv)
 
-With frozen Go2-X5 controllers and the same manipulation skills, we test
-whether an execution decision can improve safe delivery by 42 seconds in
-simulation. R37 recorded 32 verified deliveries, 16 unknown outcomes and
-one protective stop in 49 starts. The 79 remaining assignments never ran.
-The history-aware rule did not establish a gain over the simple stall rule.
+R38 recorded 19 safe deliveries in 21 complete runs and one interrupted
+run. Neither tested change added a confirmed delivery over the simple rule.
+The batch is closed. In 13 complete runs, the object was already stationary
+outside tolerance while the arm met a short clearance criterion before the
+second retreat proposal. This retrospective finding motivates a new test.
 
-R38 will test waiting across stale observations, recovery near a deadline
-and the timing of release. A separate pilot compares one frozen candidate
-against the simple rule on fresh inputs. The R36 and R37 batches are closed.
+R39 will evaluate whether monitoring the object during withdrawal and
+starting recovery at an eligible handoff can improve safe delivery by
+42 seconds in isolated simulation. Its held-out comparison fixes recovery
+eligibility across both arms. The plan requires a new user-initiated session.
 
 ## R35 results and R36 joint study
 

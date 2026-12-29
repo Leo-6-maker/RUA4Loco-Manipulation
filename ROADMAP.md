@@ -21,8 +21,9 @@ controller fixed when comparing these mechanisms. Preserve the original safety r
 1. [R35 closeout](reports/SYS0_R35_RESULTS_R36_G0.md) found differences in recovery time and acceptance. Net physical improvement remains open.
 2. [R36 J1](reports/SYS0_R36_J1_REVIEW.md) closed after 22 starts. Arbitration improved acceptance in one delay block. The early stop prevents a general physical reliability claim.
 3. [R37 review](reports/SYS0_R37_REVIEW.md) found no identified improvement over the simple stall rule. Early refusals left 16 outcomes unknown. The batch is closed.
-4. [R38](docs/plans/R38_LONG_RUN.md) traces waiting, recovery and release decisions to applied actions and motion. A fresh paired pilot estimates the delivery difference for one frozen candidate.
-5. R39 will compare an eligible candidate with B1, H1 and the simple rule under matched skills and scheduling. R40 will test transfer across layouts and observation conditions if the gain holds.
+4. [R38 review](reports/SYS0_R38_REVIEW.md) found two changes to actual actions but no confirmed additional delivery. The run stopped after a pre-grasp exception.
+5. [R39](docs/plans/R39_LONG_RUN.md) separates recovery timing from eligibility. Its 24 held-out pairs target the timing effect under matched recovery rules.
+6. If a physical gain is credible, a separate study will compare against B1, H1 and the simple rule under matched skills and scheduling before testing transfer. No later study is authorized here.
 
 ## Historical baseline roadmap
 

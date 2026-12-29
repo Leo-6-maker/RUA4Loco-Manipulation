@@ -2,7 +2,7 @@
 
 更新于 2026-12-29 · [R34 研究终版](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/blob/16d58043c920a9d83d7629c7e8a712540fb0acad/reports/SYS0_R34.md) · [交接快照](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/tree/48f2bcd61ce0501f36fcba111f06e30bff68a679) · [独立审计](reports/SYS0_R34_AUDIT.md) · [当前分工](NEXT.md) · [全部分支](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/branches)
 
-**R35 已结项。** [主审复核](reports/SYS0_R35_RESULTS_R36_G0.md)记录了两状态的恢复用时、XR 验收与物理结局的区别。A3、B4.3 的授权均已消费。main 保留 R34 运行基线。[R36 J1](reports/SYS0_R36_J1_REVIEW.md)第 22 格保护停批，禁止续跑。[R37](reports/SYS0_R37_REVIEW.md)已结项，保留全部未知和保护记录。原机 Codex 按[当前入口](NEXT.md)和[R38 任务书](docs/plans/R38_LONG_RUN.md)从[补审交接](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/blob/9f1532b6b86e9fe0854a58782d9107fa1ab83f2b/reports/r37/supplement/README.md)另建工作树。
+**R35 已结项。** [主审复核](reports/SYS0_R35_RESULTS_R36_G0.md)记录了两状态的恢复用时、XR 验收与物理结局的区别。A3、B4.3 的授权均已消费。main 保留 R34 运行基线。[R36 J1](reports/SYS0_R36_J1_REVIEW.md)第 22 格保护停批，禁止续跑。[R37](reports/SYS0_R37_REVIEW.md)已结项，保留全部未知和保护记录。[R38](reports/SYS0_R38_REVIEW.md) 已结项，停批后不得续跑。原机 Codex 按[当前入口](NEXT.md)和[R39 任务书](docs/plans/R39_LONG_RUN.md)从 [R38 交接](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/blob/ce5e9ee3b8ccea31464380e492986865fbaae7d4/reports/r38/REPORT.md)新建独立工作树。
 
 **科学问题**　在 Go2-X5 移动抓放中，固定底层控制器和可用技能后，执行层何时应该继续、退回底盘重定位、重试或拒绝？分别衡量物理交付、正确拒绝、虚假成功、安全事件与代价。当前实证来自 MuJoCo 仿真。
 
@@ -61,7 +61,7 @@ B 表示规则基线，H 表示状态与时间决策。0 和 1 区分原技能�
 
 - 真值两组的综合净胜都来自时间不足时拒绝。带噪组 H1 的安全停机为 7 次，B1 为 3 次。H1 另有一条独立物理违规标记，先核查原始记录再解释。
 - [Direct/XR 12 条](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/blob/16d58043c920a9d83d7629c7e8a712540fb0acad/research/r34/results/xr_paired34_summary.json) 包括三对同步、两对异步及两次撤销。同步对比仅指记录的物理状态摘要相同。与上述 256、96、40 条合计 404 条，实验目的和分母不同。
-- **现阶段**　R38 待启动。先在小对照中找出真实改变执行动作的机制，再用独立新任务检验 42 秒安全交付。实测撤臂、声明和完整验收各自统计。
+- **现阶段**　R39 待用户在原机启动。检验撤臂时核验与提前恢复能否提高 42 秒安全交付。分开比较时机、时间资格和首抓站姿处理。
 
 ## 4　交给新账号的首条指令
 
