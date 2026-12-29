@@ -1,0 +1,408 @@
+{
+  "D-measured_bind": {
+    "all": {
+      "blocks": 8,
+      "later_credits": 20,
+      "lifts": 32,
+      "n": 32,
+      "stops": 0
+    },
+    "fifth_negative_ms": {
+      "blocks": 1,
+      "later_credits": 0,
+      "lifts": 4,
+      "n": 4,
+      "stops": 0
+    },
+    "one_ms": {
+      "blocks": 5,
+      "later_credits": 9,
+      "lifts": 18,
+      "n": 18,
+      "stops": 0
+    },
+    "three_ms": {
+      "blocks": 1,
+      "later_credits": 0,
+      "lifts": 4,
+      "n": 4,
+      "stops": 0
+    },
+    "two_at_1mm_ms": {
+      "blocks": 1,
+      "later_credits": 0,
+      "lifts": 4,
+      "n": 4,
+      "stops": 0
+    },
+    "two_at_3mm_ms": {
+      "blocks": 1,
+      "later_credits": 0,
+      "lifts": 4,
+      "n": 4,
+      "stops": 0
+    },
+    "two_at_4mm_ms": {
+      "blocks": 1,
+      "later_credits": 0,
+      "lifts": 4,
+      "n": 4,
+      "stops": 0
+    },
+    "two_ms": {
+      "blocks": 1,
+      "later_credits": 0,
+      "lifts": 4,
+      "n": 4,
+      "stops": 0
+    }
+  },
+  "D-published_proposal": {
+    "all": {
+      "blocks": 8,
+      "later_credits": 20,
+      "lifts": 32,
+      "n": 32,
+      "stops": 0
+    },
+    "fifth_negative_ms": {
+      "blocks": 1,
+      "later_credits": 0,
+      "lifts": 4,
+      "n": 4,
+      "stops": 0
+    },
+    "one_ms": {
+      "blocks": 4,
+      "later_credits": 8,
+      "lifts": 16,
+      "n": 16,
+      "stops": 0
+    },
+    "three_ms": {
+      "blocks": 1,
+      "later_credits": 0,
+      "lifts": 4,
+      "n": 4,
+      "stops": 0
+    },
+    "two_at_1mm_ms": {
+      "blocks": 1,
+      "later_credits": 0,
+      "lifts": 4,
+      "n": 4,
+      "stops": 0
+    },
+    "two_at_3mm_ms": {
+      "blocks": 1,
+      "later_credits": 0,
+      "lifts": 4,
+      "n": 4,
+      "stops": 0
+    },
+    "two_at_4mm_ms": {
+      "blocks": 1,
+      "later_credits": 0,
+      "lifts": 4,
+      "n": 4,
+      "stops": 0
+    },
+    "two_ms": {
+      "blocks": 1,
+      "later_credits": 0,
+      "lifts": 4,
+      "n": 4,
+      "stops": 0
+    }
+  },
+  "J1-measured_bind": {
+    "all": {
+      "blocks": 5,
+      "later_credits": 21,
+      "lifts": 22,
+      "n": 22,
+      "stops": 0
+    },
+    "fifth_negative_ms": {
+      "blocks": 0,
+      "later_credits": 0,
+      "lifts": 0,
+      "n": 0,
+      "stops": 0
+    },
+    "one_ms": {
+      "blocks": 2,
+      "later_credits": 10,
+      "lifts": 10,
+      "n": 10,
+      "stops": 0
+    },
+    "three_ms": {
+      "blocks": 0,
+      "later_credits": 0,
+      "lifts": 0,
+      "n": 0,
+      "stops": 0
+    },
+    "two_at_1mm_ms": {
+      "blocks": 0,
+      "later_credits": 0,
+      "lifts": 0,
+      "n": 0,
+      "stops": 0
+    },
+    "two_at_3mm_ms": {
+      "blocks": 0,
+      "later_credits": 0,
+      "lifts": 0,
+      "n": 0,
+      "stops": 0
+    },
+    "two_at_4mm_ms": {
+      "blocks": 0,
+      "later_credits": 0,
+      "lifts": 0,
+      "n": 0,
+      "stops": 0
+    },
+    "two_ms": {
+      "blocks": 0,
+      "later_credits": 0,
+      "lifts": 0,
+      "n": 0,
+      "stops": 0
+    }
+  },
+  "J1-published_proposal": {
+    "all": {
+      "blocks": 5,
+      "later_credits": 21,
+      "lifts": 22,
+      "n": 22,
+      "stops": 0
+    },
+    "fifth_negative_ms": {
+      "blocks": 0,
+      "later_credits": 0,
+      "lifts": 0,
+      "n": 0,
+      "stops": 0
+    },
+    "one_ms": {
+      "blocks": 2,
+      "later_credits": 10,
+      "lifts": 10,
+      "n": 10,
+      "stops": 0
+    },
+    "three_ms": {
+      "blocks": 0,
+      "later_credits": 0,
+      "lifts": 0,
+      "n": 0,
+      "stops": 0
+    },
+    "two_at_1mm_ms": {
+      "blocks": 0,
+      "later_credits": 0,
+      "lifts": 0,
+      "n": 0,
+      "stops": 0
+    },
+    "two_at_3mm_ms": {
+      "blocks": 0,
+      "later_credits": 0,
+      "lifts": 0,
+      "n": 0,
+      "stops": 0
+    },
+    "two_at_4mm_ms": {
+      "blocks": 0,
+      "later_credits": 0,
+      "lifts": 0,
+      "n": 0,
+      "stops": 0
+    },
+    "two_ms": {
+      "blocks": 0,
+      "later_credits": 0,
+      "lifts": 0,
+      "n": 0,
+      "stops": 0
+    }
+  },
+  "R34-measured_bind": {
+    "all": {
+      "blocks": null,
+      "later_credits": 25,
+      "lifts": 44,
+      "n": 47,
+      "stops": 3
+    },
+    "fifth_negative_ms": {
+      "blocks": null,
+      "later_credits": 1,
+      "lifts": 4,
+      "n": 7,
+      "stops": 3
+    },
+    "one_ms": {
+      "blocks": null,
+      "later_credits": 11,
+      "lifts": 22,
+      "n": 25,
+      "stops": 3
+    },
+    "three_ms": {
+      "blocks": null,
+      "later_credits": 0,
+      "lifts": 2,
+      "n": 2,
+      "stops": 0
+    },
+    "two_at_1mm_ms": {
+      "blocks": null,
+      "later_credits": 0,
+      "lifts": 3,
+      "n": 3,
+      "stops": 0
+    },
+    "two_at_3mm_ms": {
+      "blocks": null,
+      "later_credits": 0,
+      "lifts": 3,
+      "n": 6,
+      "stops": 3
+    },
+    "two_at_4mm_ms": {
+      "blocks": null,
+      "later_credits": 1,
+      "lifts": 4,
+      "n": 7,
+      "stops": 3
+    },
+    "two_ms": {
+      "blocks": null,
+      "later_credits": 0,
+      "lifts": 3,
+      "n": 6,
+      "stops": 3
+    }
+  },
+  "V-measured_bind": {
+    "all": {
+      "blocks": 5,
+      "later_credits": 12,
+      "lifts": 16,
+      "n": 17,
+      "stops": 1
+    },
+    "fifth_negative_ms": {
+      "blocks": 1,
+      "later_credits": 0,
+      "lifts": 0,
+      "n": 1,
+      "stops": 1
+    },
+    "one_ms": {
+      "blocks": 2,
+      "later_credits": 1,
+      "lifts": 4,
+      "n": 5,
+      "stops": 1
+    },
+    "three_ms": {
+      "blocks": 0,
+      "later_credits": 0,
+      "lifts": 0,
+      "n": 0,
+      "stops": 0
+    },
+    "two_at_1mm_ms": {
+      "blocks": 0,
+      "later_credits": 0,
+      "lifts": 0,
+      "n": 0,
+      "stops": 0
+    },
+    "two_at_3mm_ms": {
+      "blocks": 1,
+      "later_credits": 0,
+      "lifts": 0,
+      "n": 1,
+      "stops": 1
+    },
+    "two_at_4mm_ms": {
+      "blocks": 1,
+      "later_credits": 0,
+      "lifts": 0,
+      "n": 1,
+      "stops": 1
+    },
+    "two_ms": {
+      "blocks": 1,
+      "later_credits": 0,
+      "lifts": 0,
+      "n": 1,
+      "stops": 1
+    }
+  },
+  "V-published_proposal": {
+    "all": {
+      "blocks": 5,
+      "later_credits": 12,
+      "lifts": 16,
+      "n": 17,
+      "stops": 1
+    },
+    "fifth_negative_ms": {
+      "blocks": 1,
+      "later_credits": 0,
+      "lifts": 0,
+      "n": 1,
+      "stops": 1
+    },
+    "one_ms": {
+      "blocks": 2,
+      "later_credits": 1,
+      "lifts": 4,
+      "n": 5,
+      "stops": 1
+    },
+    "three_ms": {
+      "blocks": 0,
+      "later_credits": 0,
+      "lifts": 0,
+      "n": 0,
+      "stops": 0
+    },
+    "two_at_1mm_ms": {
+      "blocks": 0,
+      "later_credits": 0,
+      "lifts": 0,
+      "n": 0,
+      "stops": 0
+    },
+    "two_at_3mm_ms": {
+      "blocks": 1,
+      "later_credits": 0,
+      "lifts": 0,
+      "n": 1,
+      "stops": 1
+    },
+    "two_at_4mm_ms": {
+      "blocks": 1,
+      "later_credits": 0,
+      "lifts": 0,
+      "n": 1,
+      "stops": 1
+    },
+    "two_ms": {
+      "blocks": 1,
+      "later_credits": 0,
+      "lifts": 0,
+      "n": 1,
+      "stops": 1
+    }
+  }
+}

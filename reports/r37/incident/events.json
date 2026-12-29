@@ -1,0 +1,83 @@
+{
+  "bridge": {
+    "bridge_steps": 16,
+    "end_position_mm": [
+      575.6179926733084,
+      -35.29830120161298,
+      404.7309725092715
+    ],
+    "first_mpc_ms": 6050,
+    "last_mpc_ms": 6120,
+    "max_arm_residual_Nm": 0.0,
+    "mpc_initial_times": 8,
+    "post_end_saturations": 0,
+    "reference_knots": 51,
+    "rl_updates": 4
+  },
+  "episode": "V-17",
+  "receipt": {
+    "alarm": {
+      "active_id": 1009,
+      "kind": "native_protection",
+      "step": 8885,
+      "tick": 613
+    },
+    "caller": true,
+    "caller_sha256": "5aeb36cbf16e5d567250c273dd73ce117cf01407e3f0b9d8dcd163cd23511671",
+    "claim_tick": null,
+    "effect_verified": false,
+    "last_four": [
+      {
+        "event": "submit",
+        "evidence": "mpc_target_time_and_pd",
+        "first_drive_step": 8150,
+        "id": 1007,
+        "level": "drive",
+        "post_epoch": 1,
+        "proxy_step": null,
+        "rx_step": 8150
+      },
+      {
+        "event": "submit",
+        "evidence": "mpc_target_time_and_pd",
+        "first_drive_step": 8385,
+        "id": 1008,
+        "level": "drive",
+        "post_epoch": 1,
+        "proxy_step": null,
+        "rx_step": 8385
+      },
+      {
+        "event": "submit",
+        "evidence": "mpc_target_time_and_pd",
+        "first_drive_step": 8620,
+        "id": 1009,
+        "level": "drive",
+        "post_epoch": 1,
+        "proxy_step": null,
+        "rx_step": 8620
+      },
+      {
+        "event": "grip",
+        "evidence": "jaw_pd_consistent",
+        "first_drive_step": null,
+        "id": 1010,
+        "level": "inferred",
+        "post_epoch": 1,
+        "proxy_step": 8860,
+        "rx_step": 8860
+      }
+    ],
+    "last_write_to_alarm_wall_ms": 53.017674,
+    "post_alarm_writes": 0,
+    "publication_sha256": "750609c93854166276e147792507cb10da183945723aab31c5d1a95e015258ee",
+    "published_to_readback_wall_ms": 209.777674,
+    "readback_to_receipt_wall_ms": 7.18551,
+    "reason": "protection",
+    "recovered": true,
+    "recovered_sha256": "a78eef7a86563c3a71ce2ad2146bca9629dd3b8ad2087537fb28c1079ebd7636",
+    "settlement_sha256": "f115f7cfe50b87d0c55cfa6c140e07ed5a226a81019447ccf517c31a478ee90f",
+    "status": "safety",
+    "writes": 10
+  }
+}

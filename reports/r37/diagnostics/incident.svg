@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" width="1216" height="810" viewBox="0 0 1216 810" aria-labelledby="title desc">
+<title id="title">计时结束后，腕部仍向 A 桌下降</title>
+<desc id="desc">首次抓取。竖线标出实际事件，三条曲线共用时间轴。末帧仍无指垫接触，物体仍由 A 桌支撑。</desc>
+<style>text{font-family:"Microsoft YaHei","Noto Sans CJK SC","PingFang SC",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect x="0" y="0" width="1216" height="810" rx="0" fill="#ffffff"/>
+<rect x="0" y="0" width="1216" height="6" rx="0" fill="#046853"/>
+<text x="40" y="38" fill="#046853" font-size="16" font-weight="700" text-anchor="start">RUA   /   R37     ·     V05    /    第 17 格   ·   C3    /    保护停批</text>
+<text x="1176" y="38" fill="#476478" font-size="15" font-weight="500" text-anchor="end">Go2-X5     /     MuJoCo    ·    500 Hz</text>
+<text x="40" y="84" fill="#152e42" font-size="30" font-weight="700" text-anchor="start">计时结束后，腕部仍向 A 桌下降</text>
+<text x="40" y="118" fill="#476478" font-size="17" font-weight="400" text-anchor="start">首次抓取。竖线标出实际事件，三条曲线共用时间轴。末帧仍无指垫接触，物体仍由 A 桌支撑。</text>
+<path d="M40,139L1176,139" stroke="#cddce4" stroke-width="1" fill="none"/>
+<text x="122.0" y="681" fill="#476478" font-size="14" font-weight="500" text-anchor="middle">6000</text>
+<text x="201.3" y="681" fill="#476478" font-size="14" font-weight="500" text-anchor="middle">6010</text>
+<text x="280.6" y="681" fill="#476478" font-size="14" font-weight="500" text-anchor="middle">6020</text>
+<text x="359.9" y="681" fill="#476478" font-size="14" font-weight="500" text-anchor="middle">6030</text>
+<text x="439.2" y="681" fill="#476478" font-size="14" font-weight="500" text-anchor="middle">6040</text>
+<text x="518.5" y="681" fill="#476478" font-size="14" font-weight="500" text-anchor="middle">6050</text>
+<text x="597.8" y="681" fill="#476478" font-size="14" font-weight="500" text-anchor="middle">6060</text>
+<text x="677.1" y="681" fill="#476478" font-size="14" font-weight="500" text-anchor="middle">6070</text>
+<text x="756.4" y="681" fill="#476478" font-size="14" font-weight="500" text-anchor="middle">6080</text>
+<text x="835.7" y="681" fill="#476478" font-size="14" font-weight="500" text-anchor="middle">6090</text>
+<text x="915.0" y="681" fill="#476478" font-size="14" font-weight="500" text-anchor="middle">6100</text>
+<text x="994.3" y="681" fill="#476478" font-size="14" font-weight="500" text-anchor="middle">6110</text>
+<text x="1073.6" y="681" fill="#476478" font-size="14" font-weight="500" text-anchor="middle">6120</text>
+<text x="1152.9" y="681" fill="#476478" font-size="14" font-weight="500" text-anchor="middle">6130</text>
+<text x="43" y="205" fill="#046853" font-size="15" font-weight="700" text-anchor="start">腕部到 A 桌  /  mm</text>
+<text x="104" y="338.0" fill="#476478" font-size="13" font-weight="500" text-anchor="end">0</text>
+<path d="M122.0,333.0L1152.9,333.0" stroke="#9db2c0" stroke-width="1" fill="none"/>
+<text x="104" y="309.0" fill="#476478" font-size="13" font-weight="500" text-anchor="end">5</text>
+<path d="M122.0,304.0L1152.9,304.0" stroke="#e0eaf0" stroke-width="1" fill="none"/>
+<text x="104" y="280.0" fill="#476478" font-size="13" font-weight="500" text-anchor="end">10</text>
+<path d="M122.0,275.0L1152.9,275.0" stroke="#e0eaf0" stroke-width="1" fill="none"/>
+<text x="104" y="251.0" fill="#476478" font-size="13" font-weight="500" text-anchor="end">15</text>
+<path d="M122.0,246.0L1152.9,246.0" stroke="#e0eaf0" stroke-width="1" fill="none"/>
+<text x="104" y="222.0" fill="#476478" font-size="13" font-weight="500" text-anchor="end">20</text>
+<path d="M122.0,217.0L1152.9,217.0" stroke="#e0eaf0" stroke-width="1" fill="none"/>
+<path d="M518.5,217L518.5,333" stroke="#885915" stroke-width="1" fill="none"/>
+<path d="M566.08,217L566.08,333" stroke="#355caa" stroke-width="1" fill="none"/>
+<path d="M756.4,217L756.4,333" stroke="#152e42" stroke-width="1" fill="none"/>
+<path d="M1152.9,217L1152.9,333" stroke="#a53b20" stroke-width="1" fill="none"/>
+<polyline points="122.00,228.42 137.86,228.75 153.72,229.09 169.58,229.44 185.44,229.80 201.30,230.17 217.16,230.55 233.02,230.94 248.88,231.34 264.74,231.74 280.60,232.16 296.46,232.58 312.32,233.02 328.18,233.46 344.04,233.91 359.90,234.37 375.76,234.85 391.62,235.33 407.48,235.83 423.34,236.33 439.20,236.84 455.06,237.37 470.92,237.90 486.78,238.44 502.64,239.00 518.50,239.56 534.36,240.13 550.22,240.72 566.08,241.31 581.94,242.18 597.80,243.35 613.66,244.80 629.52,246.47 645.38,248.37 661.24,250.42 677.10,252.63 692.96,255.00 708.82,257.48 724.68,260.06 740.54,262.72 756.40,265.46 772.26,268.28 788.12,271.14 803.98,274.05 819.84,276.98 835.70,279.94 851.56,282.92 867.42,285.91 883.28,288.89 899.14,291.86 915.00,294.81 930.86,297.76 946.72,300.68 962.58,303.57 978.44,306.43 994.30,309.27 1010.16,312.07 1026.02,314.84 1041.88,317.56 1057.74,320.24 1073.60,322.87 1089.46,325.46 1105.32,328.00 1121.18,330.48 1137.04,332.92" fill="none" stroke="#046853" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<g><title>6050 ms · 16.111 mm</title>
+<circle cx="518.50" cy="239.56" r="4.5" fill="#046853" />
+</g>
+<g><title>6056 ms · 15.809 mm</title>
+<circle cx="566.08" cy="241.31" r="4.5" fill="#046853" />
+</g>
+<g><title>6080 ms · 11.644 mm</title>
+<circle cx="756.40" cy="265.46" r="4.5" fill="#046853" />
+</g>
+<g><title>6128 ms · 0.014499 mm</title>
+<circle cx="1137.04" cy="332.92" r="4.5" fill="#046853" />
+</g>
+<text x="509.5" y="226.56" fill="#046853" font-size="16" font-weight="700" text-anchor="end">16.11</text>
+<text x="747.4" y="290.46" fill="#046853" font-size="16" font-weight="700" text-anchor="end">11.64</text>
+<text x="1128.04" y="317.92" fill="#046853" font-size="16" font-weight="700" text-anchor="end">0.0145</text>
+<text x="43" y="362" fill="#355caa" font-size="15" font-weight="700" text-anchor="start">腕部到方块  /  mm</text>
+<text x="104" y="495.0" fill="#476478" font-size="13" font-weight="500" text-anchor="end">-1</text>
+<path d="M122.0,490.0L1152.9,490.0" stroke="#e0eaf0" stroke-width="1" fill="none"/>
+<text x="104" y="466.0" fill="#476478" font-size="13" font-weight="500" text-anchor="end">-0.5</text>
+<path d="M122.0,461.0L1152.9,461.0" stroke="#e0eaf0" stroke-width="1" fill="none"/>
+<text x="104" y="437.0" fill="#476478" font-size="13" font-weight="500" text-anchor="end">0</text>
+<path d="M122.0,432.0L1152.9,432.0" stroke="#9db2c0" stroke-width="1" fill="none"/>
+<text x="104" y="408.0" fill="#476478" font-size="13" font-weight="500" text-anchor="end">0.5</text>
+<path d="M122.0,403.0L1152.9,403.0" stroke="#e0eaf0" stroke-width="1" fill="none"/>
+<text x="104" y="379.0" fill="#476478" font-size="13" font-weight="500" text-anchor="end">1</text>
+<path d="M122.0,374.0L1152.9,374.0" stroke="#e0eaf0" stroke-width="1" fill="none"/>
+<text x="1154" y="362" fill="#476478" font-size="14" font-weight="500" text-anchor="end">负值表示几何重叠</text>
+<path d="M518.5,374L518.5,490" stroke="#885915" stroke-width="1" fill="none"/>
+<path d="M566.08,374L566.08,490" stroke="#355caa" stroke-width="1" fill="none"/>
+<path d="M756.4,374L756.4,490" stroke="#152e42" stroke-width="1" fill="none"/>
+<path d="M1152.9,374L1152.9,490" stroke="#a53b20" stroke-width="1" fill="none"/>
+<polyline points="122.00,457.95 137.86,457.28 153.72,456.69 169.58,456.18 185.44,455.58 201.30,454.88 217.16,454.08 233.02,453.37 248.88,452.74 264.74,452.03 280.60,451.22 296.46,450.32 312.32,449.50 328.18,448.75 344.04,447.90 359.90,446.95 375.76,445.88 391.62,444.88 407.48,443.95 423.34,442.93 439.20,441.78 455.06,440.52 470.92,439.33 486.78,438.20 502.64,436.95 518.50,435.58 534.36,434.08 550.22,432.64 566.08,431.25 581.94,430.53 597.80,430.23 613.66,430.17 629.52,430.08 645.38,429.82 661.24,428.93 677.10,427.30 692.96,425.04 708.82,422.70 724.68,420.26 740.54,417.70 756.40,414.99 772.26,412.14 788.12,409.47 803.98,406.99 819.84,404.52 835.70,402.05 851.56,399.58 867.42,397.38 883.28,395.44 899.14,393.57 915.00,391.78 930.86,390.06 946.72,388.68 962.58,387.64 978.44,386.71 994.30,385.91 1010.16,385.24 1026.02,384.91 1041.88,384.93 1057.74,385.06 1073.60,385.30 1089.46,385.66 1105.32,386.35 1121.18,387.39 1137.04,388.54" fill="none" stroke="#355caa" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<g><title>6050 ms · -0.061795 mm</title>
+<circle cx="518.50" cy="435.58" r="4.5" fill="#355caa" />
+</g>
+<g><title>6056 ms · 0.012904 mm</title>
+<circle cx="566.08" cy="431.25" r="4.5" fill="#355caa" />
+</g>
+<g><title>6080 ms · 0.29328 mm</title>
+<circle cx="756.40" cy="414.99" r="4.5" fill="#355caa" />
+</g>
+<g><title>6128 ms · 0.74936 mm</title>
+<circle cx="1137.04" cy="388.54" r="4.5" fill="#355caa" />
+</g>
+<text x="43" y="519" fill="#a53b20" font-size="15" font-weight="700" text-anchor="start">TCP 竖直速度  /  mm/s</text>
+<text x="104" y="634.6" fill="#476478" font-size="13" font-weight="500" text-anchor="end">-300</text>
+<path d="M122.0,629.6L1152.9,629.6" stroke="#e0eaf0" stroke-width="1" fill="none"/>
+<text x="104" y="605.6" fill="#476478" font-size="13" font-weight="500" text-anchor="end">-200</text>
+<path d="M122.0,600.6L1152.9,600.6" stroke="#e0eaf0" stroke-width="1" fill="none"/>
+<text x="104" y="576.6" fill="#476478" font-size="13" font-weight="500" text-anchor="end">-100</text>
+<path d="M122.0,571.6L1152.9,571.6" stroke="#e0eaf0" stroke-width="1" fill="none"/>
+<text x="104" y="547.6" fill="#476478" font-size="13" font-weight="500" text-anchor="end">0</text>
+<path d="M122.0,542.6L1152.9,542.6" stroke="#9db2c0" stroke-width="1" fill="none"/>
+<path d="M518.5,531L518.5,647" stroke="#885915" stroke-width="1" fill="none"/>
+<path d="M566.08,531L566.08,647" stroke="#355caa" stroke-width="1" fill="none"/>
+<path d="M756.4,531L756.4,647" stroke="#152e42" stroke-width="1" fill="none"/>
+<path d="M1152.9,531L1152.9,647" stroke="#a53b20" stroke-width="1" fill="none"/>
+<polyline points="122.00,552.12 137.86,552.45 153.72,552.67 169.58,552.88 185.44,553.19 201.30,553.54 217.16,553.93 233.02,554.15 248.88,554.37 264.74,554.67 280.60,555.01 296.46,555.40 312.32,555.62 328.18,555.84 344.04,556.16 359.90,556.52 375.76,556.94 391.62,557.18 407.48,557.43 423.34,557.76 439.20,558.13 455.06,558.56 470.92,558.78 486.78,559.02 502.64,559.32 518.50,559.68 534.36,560.09 550.22,560.31 566.08,560.54 581.94,569.64 597.80,578.74 613.66,587.84 629.52,594.75 645.38,601.66 661.24,606.43 677.10,611.19 692.96,615.95 708.82,619.12 724.68,622.30 740.54,624.58 756.40,626.85 772.26,629.13 788.12,630.52 803.98,631.92 819.84,632.64 835.70,633.37 851.56,634.10 867.42,633.95 883.28,633.80 899.14,633.25 915.00,632.71 930.86,632.17 946.72,631.32 962.58,630.47 978.44,629.47 994.30,628.47 1010.16,627.47 1026.02,626.13 1041.88,624.79 1057.74,623.31 1073.60,621.83 1089.46,620.35 1105.32,618.64 1121.18,616.92 1137.04,615.23" fill="none" stroke="#a53b20" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<g><title>6050 ms · -58.904 mm/s</title>
+<circle cx="518.50" cy="559.68" r="4.5" fill="#a53b20" />
+</g>
+<g><title>6056 ms · -61.846 mm/s</title>
+<circle cx="566.08" cy="560.54" r="4.5" fill="#a53b20" />
+</g>
+<g><title>6080 ms · -290.53 mm/s</title>
+<circle cx="756.40" cy="626.85" r="4.5" fill="#a53b20" />
+</g>
+<g><title>6128 ms · -250.45 mm/s</title>
+<circle cx="1137.04" cy="615.23" r="4.5" fill="#a53b20" />
+</g>
+<text x="518.5" y="178" fill="#885915" font-size="15" font-weight="700" text-anchor="end">6050  计时结束</text>
+<path d="M518.5,186L518.5,204" stroke="#885915" stroke-width="1.4" fill="none"/>
+<text x="566.08" y="178" fill="#355caa" font-size="15" font-weight="700" text-anchor="start">6056  几何分离</text>
+<path d="M566.08,186L566.08,204" stroke="#355caa" stroke-width="1.4" fill="none"/>
+<text x="756.4" y="178" fill="#152e42" font-size="15" font-weight="700" text-anchor="middle">6080  收到闭爪</text>
+<path d="M756.4,186L756.4,204" stroke="#152e42" stroke-width="1.4" fill="none"/>
+<text x="1152.9" y="178" fill="#a53b20" font-size="15" font-weight="700" text-anchor="end">6130  桌碰报警</text>
+<path d="M1152.9,186L1152.9,204" stroke="#a53b20" stroke-width="1.4" fill="none"/>
+<text x="1175" y="708" fill="#476478" font-size="14" font-weight="500" text-anchor="end">距任务原点  /  ms</text>
+<path d="M40,722L1176,722" stroke="#cddce4" stroke-width="1" fill="none"/>
+<text x="40" y="752" fill="#152e42" font-size="16" font-weight="600" text-anchor="start">从轨迹计时结束起，净空又减少 16.10 mm。速度为已记录 TCP 高度的 2 ms 后向差分。</text>
+<text x="40" y="781" fill="#476478" font-size="15" font-weight="400" text-anchor="start">曲线到 6128 ms 为止。报警步缺少状态与碰撞体编号，几何重叠不能给出接触力或因果方向。</text>
+</svg>

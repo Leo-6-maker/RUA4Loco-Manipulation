@@ -1,0 +1,792 @@
+{
+  "0": {
+    "at42": {
+      "B1": 30,
+      "B1_na": 3,
+      "H1": 25,
+      "H1_na": 4,
+      "both_failure": 2,
+      "both_path": {
+        "conditional_saving_percent": 10.807397001516017,
+        "mean_m": [
+          1.34250316406528,
+          1.1974135173668312
+        ],
+        "measured": [
+          24,
+          24
+        ],
+        "total_m": [
+          32.22007593756672,
+          28.73792441680395
+        ]
+      },
+      "both_success": 24,
+      "bounds_pp": [
+        -22.22222222222222,
+        -2.7777777777777777
+      ],
+      "delta_pp": -13.88888888888889,
+      "exact_known": 0.0625,
+      "n": 36,
+      "negative": 5,
+      "positive": 0,
+      "unknown": 5
+    },
+    "delivered_and_timed": {
+      "B1": 27,
+      "B1_na": 0,
+      "H1": 23,
+      "H1_na": 0,
+      "both_failure": 7,
+      "both_success": 21,
+      "bounds_pp": [
+        -11.11111111111111,
+        -11.11111111111111
+      ],
+      "delta_pp": -11.11111111111111,
+      "exact_known": 0.2890625,
+      "n": 36,
+      "negative": 6,
+      "positive": 2,
+      "unknown": 0
+    },
+    "delivered_exit42": {
+      "B1": 30,
+      "B1_na": 3,
+      "H1": 25,
+      "H1_na": 4,
+      "both_failure": 2,
+      "both_path": {
+        "conditional_saving_percent": 10.807397001516017,
+        "mean_m": [
+          1.34250316406528,
+          1.1974135173668312
+        ],
+        "measured": [
+          24,
+          24
+        ],
+        "total_m": [
+          32.22007593756672,
+          28.73792441680395
+        ]
+      },
+      "both_success": 24,
+      "bounds_pp": [
+        -22.22222222222222,
+        -2.7777777777777777
+      ],
+      "delta_pp": -13.88888888888889,
+      "exact_known": 0.0625,
+      "n": 36,
+      "negative": 5,
+      "positive": 0,
+      "unknown": 5
+    },
+    "legacy_success": {
+      "B1": 31,
+      "B1_na": 0,
+      "H1": 25,
+      "H1_na": 0,
+      "both_failure": 4,
+      "both_success": 24,
+      "bounds_pp": [
+        -16.666666666666668,
+        -16.666666666666668
+      ],
+      "delta_pp": -16.666666666666668,
+      "exact_known": 0.0703125,
+      "n": 36,
+      "negative": 7,
+      "positive": 1,
+      "unknown": 0
+    },
+    "path": {
+      "conditional_saving_percent": null,
+      "mean_m": [
+        1.3164592458071835,
+        1.1909683904702284
+      ],
+      "measured": [
+        36,
+        35
+      ],
+      "total_m": [
+        47.392532849058604,
+        41.68389366645799
+      ]
+    }
+  },
+  "1": {
+    "at42": {
+      "B1": 2,
+      "B1_na": 0,
+      "H1": 0,
+      "H1_na": 5,
+      "both_failure": 7,
+      "both_path": {
+        "conditional_saving_percent": null,
+        "mean_m": [
+          null,
+          null
+        ],
+        "measured": [
+          0,
+          0
+        ],
+        "total_m": [
+          0.0,
+          0.0
+        ]
+      },
+      "both_success": 0,
+      "bounds_pp": [
+        -16.666666666666668,
+        25.0
+      ],
+      "delta_pp": -16.666666666666668,
+      "exact_known": null,
+      "n": 12,
+      "negative": 0,
+      "positive": 0,
+      "unknown": 5
+    },
+    "delivered_and_timed": {
+      "B1": 0,
+      "B1_na": 0,
+      "H1": 0,
+      "H1_na": 0,
+      "both_failure": 12,
+      "both_success": 0,
+      "bounds_pp": [
+        0.0,
+        0.0
+      ],
+      "delta_pp": 0.0,
+      "exact_known": null,
+      "n": 12,
+      "negative": 0,
+      "positive": 0,
+      "unknown": 0
+    },
+    "delivered_exit42": {
+      "B1": 0,
+      "B1_na": 0,
+      "H1": 0,
+      "H1_na": 5,
+      "both_failure": 7,
+      "both_path": {
+        "conditional_saving_percent": null,
+        "mean_m": [
+          null,
+          null
+        ],
+        "measured": [
+          0,
+          0
+        ],
+        "total_m": [
+          0.0,
+          0.0
+        ]
+      },
+      "both_success": 0,
+      "bounds_pp": [
+        0.0,
+        41.666666666666664
+      ],
+      "delta_pp": 0.0,
+      "exact_known": null,
+      "n": 12,
+      "negative": 0,
+      "positive": 0,
+      "unknown": 5
+    },
+    "legacy_success": {
+      "B1": 0,
+      "B1_na": 0,
+      "H1": 0,
+      "H1_na": 0,
+      "both_failure": 12,
+      "both_success": 0,
+      "bounds_pp": [
+        0.0,
+        0.0
+      ],
+      "delta_pp": 0.0,
+      "exact_known": null,
+      "n": 12,
+      "negative": 0,
+      "positive": 0,
+      "unknown": 0
+    },
+    "path": {
+      "conditional_saving_percent": 7.0578416407976015,
+      "mean_m": [
+        0.8712031597816444,
+        0.8097150203946311
+      ],
+      "measured": [
+        12,
+        12
+      ],
+      "total_m": [
+        10.454437917379733,
+        9.716580244735573
+      ]
+    }
+  },
+  "B1_departures": {
+    "apart": {
+      "alarm": 0,
+      "loss_above_5": 0,
+      "loss_above_5_and_negative": 0,
+      "max_loss_mm": 0.6318283608555291,
+      "n": 32
+    },
+    "overlap": {
+      "alarm": 0,
+      "loss_above_5": 9,
+      "loss_above_5_and_negative": 5,
+      "max_loss_mm": 14.624473347157455,
+      "n": 27
+    }
+  },
+  "after": {
+    "D34_F7_late_time_infeasible_b_s0_B1": [
+      [
+        4205,
+        "submit"
+      ]
+    ],
+    "D34_F7_late_time_infeasible_b_s2_B1": [
+      [
+        4203,
+        "walk"
+      ],
+      [
+        4213,
+        "walk"
+      ],
+      [
+        4223,
+        "walk"
+      ],
+      [
+        4233,
+        "walk"
+      ],
+      [
+        4243,
+        "walk"
+      ],
+      [
+        4253,
+        "walk"
+      ]
+    ],
+    "D34_F7_late_time_infeasible_b_s3_B1": [
+      [
+        4206,
+        "walk"
+      ],
+      [
+        4216,
+        "walk"
+      ],
+      [
+        4226,
+        "walk"
+      ],
+      [
+        4236,
+        "walk"
+      ],
+      [
+        4246,
+        "walk"
+      ],
+      [
+        4256,
+        "walk"
+      ]
+    ],
+    "D34_F7_late_time_infeasible_b_s5_B1": [
+      [
+        4235,
+        "submit"
+      ]
+    ]
+  },
+  "alignment": {
+    "0": 8,
+    "1": 39,
+    "NA": 1
+  },
+  "all": {
+    "at42": {
+      "B1": 32,
+      "B1_na": 3,
+      "H1": 25,
+      "H1_na": 9,
+      "both_failure": 9,
+      "both_path": {
+        "conditional_saving_percent": 10.807397001516017,
+        "mean_m": [
+          1.34250316406528,
+          1.1974135173668312
+        ],
+        "measured": [
+          24,
+          24
+        ],
+        "total_m": [
+          32.22007593756672,
+          28.73792441680395
+        ]
+      },
+      "both_success": 24,
+      "bounds_pp": [
+        -20.833333333333332,
+        4.166666666666667
+      ],
+      "delta_pp": -14.583333333333334,
+      "exact_known": 0.0625,
+      "n": 48,
+      "negative": 5,
+      "positive": 0,
+      "unknown": 10
+    },
+    "delivered_and_timed": {
+      "B1": 27,
+      "B1_na": 0,
+      "H1": 23,
+      "H1_na": 0,
+      "both_failure": 19,
+      "both_success": 21,
+      "bounds_pp": [
+        -8.333333333333334,
+        -8.333333333333334
+      ],
+      "delta_pp": -8.333333333333334,
+      "exact_known": 0.2890625,
+      "n": 48,
+      "negative": 6,
+      "positive": 2,
+      "unknown": 0
+    },
+    "delivered_exit42": {
+      "B1": 30,
+      "B1_na": 3,
+      "H1": 25,
+      "H1_na": 9,
+      "both_failure": 9,
+      "both_path": {
+        "conditional_saving_percent": 10.807397001516017,
+        "mean_m": [
+          1.34250316406528,
+          1.1974135173668312
+        ],
+        "measured": [
+          24,
+          24
+        ],
+        "total_m": [
+          32.22007593756672,
+          28.73792441680395
+        ]
+      },
+      "both_success": 24,
+      "bounds_pp": [
+        -16.666666666666668,
+        8.333333333333334
+      ],
+      "delta_pp": -10.416666666666666,
+      "exact_known": 0.0625,
+      "n": 48,
+      "negative": 5,
+      "positive": 0,
+      "unknown": 10
+    },
+    "legacy_success": {
+      "B1": 31,
+      "B1_na": 0,
+      "H1": 25,
+      "H1_na": 0,
+      "both_failure": 16,
+      "both_success": 24,
+      "bounds_pp": [
+        -12.5,
+        -12.5
+      ],
+      "delta_pp": -12.5,
+      "exact_known": 0.0703125,
+      "n": 48,
+      "negative": 7,
+      "positive": 1,
+      "unknown": 0
+    },
+    "path": {
+      "conditional_saving_percent": null,
+      "mean_m": [
+        1.2051452243007985,
+        1.09362710449348
+      ],
+      "measured": [
+        48,
+        47
+      ],
+      "total_m": [
+        57.84697076643833,
+        51.400473911193565
+      ]
+    }
+  },
+  "deadline": [
+    {
+      "distance": {
+        "first": null,
+        "last": null,
+        "n": 0
+      },
+      "name": "D34_F2_borderline_offset_nudge_s1_B1",
+      "overlap": {
+        "first": null,
+        "last": null,
+        "n": 0
+      },
+      "pad": {
+        "first": null,
+        "last": null,
+        "n": 0
+      },
+      "position": {
+        "first": null,
+        "last": null,
+        "n": 0
+      },
+      "rise": {
+        "first": null,
+        "last": null,
+        "n": 0
+      },
+      "speed": {
+        "first": null,
+        "last": null,
+        "n": 0
+      },
+      "support": {
+        "first": null,
+        "last": null,
+        "n": 0
+      },
+      "wrist": {
+        "first": null,
+        "last": null,
+        "n": 0
+      }
+    },
+    {
+      "distance": {
+        "first": 41800,
+        "last": 41998,
+        "n": 100
+      },
+      "name": "D34_F3_far_misalign_A_gust_s1_B1",
+      "overlap": {
+        "first": 41800,
+        "last": 41998,
+        "n": 100
+      },
+      "pad": {
+        "first": null,
+        "last": null,
+        "n": 0
+      },
+      "position": {
+        "first": null,
+        "last": null,
+        "n": 0
+      },
+      "rise": {
+        "first": 41800,
+        "last": 41998,
+        "n": 100
+      },
+      "speed": {
+        "first": 41960,
+        "last": 41998,
+        "n": 19
+      },
+      "support": {
+        "first": null,
+        "last": null,
+        "n": 0
+      },
+      "wrist": {
+        "first": null,
+        "last": null,
+        "n": 0
+      }
+    },
+    {
+      "distance": {
+        "first": null,
+        "last": null,
+        "n": 0
+      },
+      "name": "D34_F3_far_misalign_A_gust_s2_B1",
+      "overlap": {
+        "first": null,
+        "last": null,
+        "n": 0
+      },
+      "pad": {
+        "first": null,
+        "last": null,
+        "n": 0
+      },
+      "position": {
+        "first": null,
+        "last": null,
+        "n": 0
+      },
+      "rise": {
+        "first": null,
+        "last": null,
+        "n": 0
+      },
+      "speed": {
+        "first": null,
+        "last": null,
+        "n": 0
+      },
+      "support": {
+        "first": null,
+        "last": null,
+        "n": 0
+      },
+      "wrist": {
+        "first": null,
+        "last": null,
+        "n": 0
+      }
+    },
+    {
+      "distance": {
+        "first": null,
+        "last": null,
+        "n": 0
+      },
+      "name": "D34_F3_far_misalign_A_gust_s2_H1",
+      "overlap": {
+        "first": null,
+        "last": null,
+        "n": 0
+      },
+      "pad": {
+        "first": null,
+        "last": null,
+        "n": 0
+      },
+      "position": {
+        "first": null,
+        "last": null,
+        "n": 0
+      },
+      "rise": {
+        "first": null,
+        "last": null,
+        "n": 0
+      },
+      "speed": {
+        "first": null,
+        "last": null,
+        "n": 0
+      },
+      "support": {
+        "first": null,
+        "last": null,
+        "n": 0
+      },
+      "wrist": {
+        "first": null,
+        "last": null,
+        "n": 0
+      }
+    },
+    {
+      "distance": {
+        "first": null,
+        "last": null,
+        "n": 0
+      },
+      "name": "D34_F3_far_misalign_A_gust_s5_B1",
+      "overlap": {
+        "first": null,
+        "last": null,
+        "n": 0
+      },
+      "pad": {
+        "first": null,
+        "last": null,
+        "n": 0
+      },
+      "position": {
+        "first": null,
+        "last": null,
+        "n": 0
+      },
+      "rise": {
+        "first": null,
+        "last": null,
+        "n": 0
+      },
+      "speed": {
+        "first": null,
+        "last": null,
+        "n": 0
+      },
+      "support": {
+        "first": null,
+        "last": null,
+        "n": 0
+      },
+      "wrist": {
+        "first": null,
+        "last": null,
+        "n": 0
+      }
+    },
+    {
+      "distance": {
+        "first": null,
+        "last": null,
+        "n": 0
+      },
+      "name": "D34_F3_far_misalign_A_gust_s5_H1",
+      "overlap": {
+        "first": null,
+        "last": null,
+        "n": 0
+      },
+      "pad": {
+        "first": null,
+        "last": null,
+        "n": 0
+      },
+      "position": {
+        "first": null,
+        "last": null,
+        "n": 0
+      },
+      "rise": {
+        "first": null,
+        "last": null,
+        "n": 0
+      },
+      "speed": {
+        "first": null,
+        "last": null,
+        "n": 0
+      },
+      "support": {
+        "first": null,
+        "last": null,
+        "n": 0
+      },
+      "wrist": {
+        "first": null,
+        "last": null,
+        "n": 0
+      }
+    },
+    {
+      "distance": {
+        "first": 41800,
+        "last": 41910,
+        "n": 56
+      },
+      "name": "D34_F7_late_time_infeasible_b_s0_B1",
+      "overlap": {
+        "first": null,
+        "last": null,
+        "n": 0
+      },
+      "pad": {
+        "first": null,
+        "last": null,
+        "n": 0
+      },
+      "position": {
+        "first": null,
+        "last": null,
+        "n": 0
+      },
+      "rise": {
+        "first": null,
+        "last": null,
+        "n": 0
+      },
+      "speed": {
+        "first": null,
+        "last": null,
+        "n": 0
+      },
+      "support": {
+        "first": null,
+        "last": null,
+        "n": 0
+      },
+      "wrist": {
+        "first": null,
+        "last": null,
+        "n": 0
+      }
+    },
+    {
+      "distance": {
+        "first": 41800,
+        "last": 41998,
+        "n": 100
+      },
+      "name": "D34_F7_late_time_infeasible_b_s1_B1",
+      "overlap": {
+        "first": null,
+        "last": null,
+        "n": 0
+      },
+      "pad": {
+        "first": null,
+        "last": null,
+        "n": 0
+      },
+      "position": {
+        "first": null,
+        "last": null,
+        "n": 0
+      },
+      "rise": {
+        "first": null,
+        "last": null,
+        "n": 0
+      },
+      "speed": {
+        "first": null,
+        "last": null,
+        "n": 0
+      },
+      "support": {
+        "first": null,
+        "last": null,
+        "n": 0
+      },
+      "wrist": {
+        "first": null,
+        "last": null,
+        "n": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,491 @@
+{
+  "alignment": {
+    "analytic_checks": 6493,
+    "n": 564202,
+    "pad_aligned": 0,
+    "pad_early": 563,
+    "pad_late": 599,
+    "pad_reference": 103711,
+    "spans": 314,
+    "support_aligned": 0,
+    "support_early": 1409,
+    "support_late": 1409,
+    "support_reference": 491410,
+    "windows": 193
+  },
+  "incident": {
+    "alarm_ms": 6130,
+    "first_nonnegative_ms": 6056,
+    "post_close_tcp_drop_mm": 14.134906863196647,
+    "samples": 85,
+    "wrist_loss_mm": 16.096065555019916
+  },
+  "retreat": {
+    "D": {
+      "apart": {
+        "endpoint_below": 2,
+        "loss_gt_1": 0,
+        "loss_gt_10": 0,
+        "loss_gt_2": 0,
+        "loss_gt_5": 0,
+        "max_loss_mm": 0.6627662518973594,
+        "median_loss_mm": 0.5090948715631072,
+        "n": 32,
+        "table": 0
+      },
+      "caught_up": 0,
+      "n": 50,
+      "overlap": {
+        "endpoint_below": 4,
+        "loss_gt_1": 4,
+        "loss_gt_10": 1,
+        "loss_gt_2": 3,
+        "loss_gt_5": 3,
+        "max_loss_mm": 15.880736366570481,
+        "median_loss_mm": 0.14892115506477133,
+        "n": 18,
+        "table": 0
+      },
+      "same_tick": {
+        "close": {
+          "trailing5_mm": {
+            "false_overlap": 0,
+            "mae_median_mm": 0.954858313051983,
+            "miss": 2,
+            "n": 32,
+            "negative": 7
+          },
+          "visible_mm": {
+            "false_overlap": 1,
+            "mae_median_mm": 2.065533531924263,
+            "miss": 2,
+            "n": 32,
+            "negative": 7
+          }
+        },
+        "final_approach": {
+          "trailing5_mm": {
+            "false_overlap": 0,
+            "mae_median_mm": 0.914839572470745,
+            "miss": 0,
+            "n": 32,
+            "negative": 6
+          },
+          "visible_mm": {
+            "false_overlap": 1,
+            "mae_median_mm": 1.3787122900003213,
+            "miss": 3,
+            "n": 32,
+            "negative": 6
+          }
+        },
+        "final_place": {
+          "trailing5_mm": {
+            "false_overlap": 4,
+            "mae_median_mm": 0.6918801114146229,
+            "miss": 6,
+            "n": 50,
+            "negative": 12
+          },
+          "visible_mm": {
+            "false_overlap": 5,
+            "mae_median_mm": 1.80740081605644,
+            "miss": 5,
+            "n": 50,
+            "negative": 12
+          }
+        },
+        "open": {
+          "trailing5_mm": {
+            "false_overlap": 0,
+            "mae_median_mm": 0.6896189756976121,
+            "miss": 3,
+            "n": 50,
+            "negative": 13
+          },
+          "visible_mm": {
+            "false_overlap": 5,
+            "mae_median_mm": 1.9928387609071694,
+            "miss": 5,
+            "n": 50,
+            "negative": 13
+          }
+        },
+        "up": {
+          "trailing5_mm": {
+            "false_overlap": 10,
+            "mae_median_mm": 1.0418350693461917,
+            "miss": 8,
+            "n": 50,
+            "negative": 18
+          },
+          "visible_mm": {
+            "false_overlap": 8,
+            "mae_median_mm": 1.765829227478649,
+            "miss": 9,
+            "n": 50,
+            "negative": 18
+          }
+        }
+      }
+    },
+    "J1": {
+      "apart": {
+        "endpoint_below": 0,
+        "loss_gt_1": 0,
+        "loss_gt_10": 0,
+        "loss_gt_2": 0,
+        "loss_gt_5": 0,
+        "max_loss_mm": 0.7437849996993258,
+        "median_loss_mm": 0.5591121541915598,
+        "n": 24,
+        "table": 0
+      },
+      "caught_up": 0,
+      "n": 39,
+      "overlap": {
+        "endpoint_below": 1,
+        "loss_gt_1": 1,
+        "loss_gt_10": 1,
+        "loss_gt_2": 1,
+        "loss_gt_5": 1,
+        "max_loss_mm": 13.699081999556693,
+        "median_loss_mm": 0.04163832643144261,
+        "n": 15,
+        "table": 1
+      },
+      "same_tick": {
+        "close": {
+          "trailing5_mm": {
+            "false_overlap": 0,
+            "mae_median_mm": 1.3385832472162242,
+            "miss": 0,
+            "n": 22,
+            "negative": 0
+          },
+          "visible_mm": {
+            "false_overlap": 1,
+            "mae_median_mm": 2.1448603243300677,
+            "miss": 0,
+            "n": 22,
+            "negative": 0
+          }
+        },
+        "final_approach": {
+          "trailing5_mm": {
+            "false_overlap": 0,
+            "mae_median_mm": 0.3590015220942413,
+            "miss": 0,
+            "n": 22,
+            "negative": 1
+          },
+          "visible_mm": {
+            "false_overlap": 0,
+            "mae_median_mm": 1.1284626406201088,
+            "miss": 0,
+            "n": 22,
+            "negative": 1
+          }
+        },
+        "final_place": {
+          "trailing5_mm": {
+            "false_overlap": 2,
+            "mae_median_mm": 1.339190676475865,
+            "miss": 0,
+            "n": 39,
+            "negative": 2
+          },
+          "visible_mm": {
+            "false_overlap": 1,
+            "mae_median_mm": 1.8468954362337622,
+            "miss": 1,
+            "n": 39,
+            "negative": 2
+          }
+        },
+        "open": {
+          "trailing5_mm": {
+            "false_overlap": 3,
+            "mae_median_mm": 0.9964889254732157,
+            "miss": 2,
+            "n": 39,
+            "negative": 4
+          },
+          "visible_mm": {
+            "false_overlap": 6,
+            "mae_median_mm": 2.0009919728711454,
+            "miss": 3,
+            "n": 39,
+            "negative": 4
+          }
+        },
+        "up": {
+          "trailing5_mm": {
+            "false_overlap": 6,
+            "mae_median_mm": 1.0138640475026337,
+            "miss": 5,
+            "n": 39,
+            "negative": 15
+          },
+          "visible_mm": {
+            "false_overlap": 8,
+            "mae_median_mm": 2.13010522759894,
+            "miss": 8,
+            "n": 39,
+            "negative": 15
+          }
+        }
+      }
+    },
+    "R34": {
+      "apart": {
+        "endpoint_below": 0,
+        "loss_gt_1": 0,
+        "loss_gt_10": 0,
+        "loss_gt_2": 0,
+        "loss_gt_5": 0,
+        "max_loss_mm": 0.756965947737239,
+        "median_loss_mm": 0.2945754585174818,
+        "n": 33,
+        "table": 0
+      },
+      "caught_up": 1,
+      "n": 52,
+      "overlap": {
+        "endpoint_below": 4,
+        "loss_gt_1": 5,
+        "loss_gt_10": 4,
+        "loss_gt_2": 5,
+        "loss_gt_5": 5,
+        "max_loss_mm": 19.955426208768706,
+        "median_loss_mm": 0.03813584614897181,
+        "n": 19,
+        "table": 1
+      }
+    },
+    "V": {
+      "apart": {
+        "endpoint_below": 0,
+        "loss_gt_1": 0,
+        "loss_gt_10": 0,
+        "loss_gt_2": 0,
+        "loss_gt_5": 0,
+        "max_loss_mm": 0.6673933486360113,
+        "median_loss_mm": 0.5120243091411574,
+        "n": 19,
+        "table": 0
+      },
+      "caught_up": 0,
+      "n": 25,
+      "overlap": {
+        "endpoint_below": 0,
+        "loss_gt_1": 0,
+        "loss_gt_10": 0,
+        "loss_gt_2": 0,
+        "loss_gt_5": 0,
+        "max_loss_mm": 0.25871558389744465,
+        "median_loss_mm": 0.13020000725669334,
+        "n": 6,
+        "table": 0
+      },
+      "same_tick": {
+        "close": {
+          "trailing5_mm": {
+            "false_overlap": 1,
+            "mae_median_mm": 1.148887793364584,
+            "miss": 0,
+            "n": 17,
+            "negative": 0
+          },
+          "visible_mm": {
+            "false_overlap": 4,
+            "mae_median_mm": 1.3299087678686345,
+            "miss": 0,
+            "n": 17,
+            "negative": 0
+          }
+        },
+        "final_approach": {
+          "trailing5_mm": {
+            "false_overlap": 0,
+            "mae_median_mm": 1.1205667121572152,
+            "miss": 0,
+            "n": 17,
+            "negative": 13
+          },
+          "visible_mm": {
+            "false_overlap": 0,
+            "mae_median_mm": 0.9194315587671663,
+            "miss": 8,
+            "n": 17,
+            "negative": 13
+          }
+        },
+        "final_place": {
+          "trailing5_mm": {
+            "false_overlap": 0,
+            "mae_median_mm": 0.7932161299919822,
+            "miss": 3,
+            "n": 25,
+            "negative": 3
+          },
+          "visible_mm": {
+            "false_overlap": 0,
+            "mae_median_mm": 1.3311809697306547,
+            "miss": 3,
+            "n": 25,
+            "negative": 3
+          }
+        },
+        "open": {
+          "trailing5_mm": {
+            "false_overlap": 0,
+            "mae_median_mm": 0.6812060130860844,
+            "miss": 0,
+            "n": 25,
+            "negative": 3
+          },
+          "visible_mm": {
+            "false_overlap": 1,
+            "mae_median_mm": 2.1810162043257275,
+            "miss": 1,
+            "n": 25,
+            "negative": 3
+          }
+        },
+        "up": {
+          "trailing5_mm": {
+            "false_overlap": 0,
+            "mae_median_mm": 1.1550411828518299,
+            "miss": 3,
+            "n": 25,
+            "negative": 6
+          },
+          "visible_mm": {
+            "false_overlap": 5,
+            "mae_median_mm": 1.2229020751781499,
+            "miss": 6,
+            "n": 25,
+            "negative": 6
+          }
+        }
+      }
+    }
+  },
+  "samples": {
+    "D": {
+      "placement": {
+        "changes": [
+          [
+            "3",
+            "C1",
+            "2251"
+          ],
+          [
+            "3",
+            "C2",
+            "2157"
+          ],
+          [
+            "3",
+            "C3",
+            "2204"
+          ],
+          [
+            "28",
+            "C1",
+            "2242"
+          ],
+          [
+            "28",
+            "C2",
+            "2148"
+          ],
+          [
+            "28",
+            "C3",
+            "2195"
+          ]
+        ],
+        "estimates": 142,
+        "lengths": {
+          "2": 7,
+          "3": 32,
+          "4": 2,
+          "5": 6,
+          "7": 2,
+          "8": 1
+        },
+        "moves_bound": 170,
+        "native_moves": 194,
+        "negative_lower": 50,
+        "opportunities": 234,
+        "placement_support_proxy": 133,
+        "placements": 50,
+        "proxy_and_bound": 111,
+        "release_changes": 10,
+        "smallest_estimated_lower_mm": -77.31213491208774,
+        "support_at_bind": 41,
+        "support_at_proposal": 62,
+        "support_in_bound_window": 73,
+        "up_actual_min_mm": -24.81089263721435,
+        "usable": 137,
+        "wait_ticks": 12
+      },
+      "verification": {
+        "max_pass_mm": 11.52920580549114,
+        "min_other_mm": 19.252226926854764,
+        "n": 50,
+        "observed": 20,
+        "observed_mismatch": [
+          "32"
+        ],
+        "offline5_mismatch": [],
+        "prior": 21
+      }
+    },
+    "V": {
+      "placement": {
+        "changes": [
+          [
+            "1",
+            "C2",
+            "2185"
+          ]
+        ],
+        "estimates": 44,
+        "lengths": {
+          "2": 8,
+          "3": 15,
+          "4": 2
+        },
+        "moves_bound": 69,
+        "native_moves": 70,
+        "negative_lower": 0,
+        "opportunities": 95,
+        "placement_support_proxy": 43,
+        "placements": 25,
+        "proxy_and_bound": 42,
+        "release_changes": 0,
+        "smallest_estimated_lower_mm": 5.746867491460975,
+        "support_at_bind": 5,
+        "support_at_proposal": 2,
+        "support_in_bound_window": 20,
+        "up_actual_min_mm": 17.123093136995294,
+        "usable": 42,
+        "wait_ticks": 0
+      },
+      "verification": {
+        "max_pass_mm": 8.803308557721591,
+        "min_other_mm": 23.963497731682025,
+        "n": 25,
+        "observed": 12,
+        "observed_mismatch": [
+          "10"
+        ],
+        "offline5_mismatch": [],
+        "prior": 13
+      }
+    }
+  }
+}
