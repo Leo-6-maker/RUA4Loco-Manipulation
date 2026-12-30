@@ -21,7 +21,7 @@ from research.r41a.runner import _git_head
 
 from . import design, q_policy, runner
 
-Q_CAMPAIGN = "r41b-q-v2"
+Q_CAMPAIGN = "r41b-q-v3"
 
 
 def q_target() -> Path:
@@ -33,13 +33,7 @@ def q_stop_marker() -> Path:
 
 
 def expand_q() -> list[dict]:
-    cells = design.expand_stage("Q")
-    out: list[dict] = []
-    for c in cells:
-        c2 = dict(c)
-        c2["campaign"] = Q_CAMPAIGN
-        out.append(c2)
-    return out
+    return design.expand_stage("Q")
 
 
 def run_q() -> bool:
@@ -87,7 +81,8 @@ def run_q() -> bool:
             row, proceed, halt_reason = runner.run_cell(
                 fd, root, c, assets_expected, selector=q_policy.select
             )
-            rec = load(root / c["run_id"] / "record.json")
+            rec_path = root / c["run_id"] / "record.json"
+            rec = load(rec_path) if rec_path.exists() else {}
             row["eo_rc_rescues"] = sum(
                 1
                 for s in rec.get("shadow", [])

@@ -36,9 +36,11 @@ class R41BQPolicy(R41BPolicy):
 
     def __init__(self, request):
         super().__init__(request, "V")
+        self.method = "Q"
         self.arm_name = "Q"
         self.use_eo_rc = True
         self._binding["effect"].update(
+            method="Q",
             r41b_q_arm="Q",
             use_eo_rc=True,
             r41b_eo_rc=sha(eo_rc.__file__),

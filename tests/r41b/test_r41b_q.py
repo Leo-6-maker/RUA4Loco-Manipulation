@@ -85,11 +85,24 @@ def test_eo_rc_rejects_unsafe_low_z_low_rise_pad_or_close_dist():
 def test_q_expansion_and_isolation():
     cells = q_runner.expand_q()
     assert len(cells) == 16
-    assert all(c["campaign"] == "r41b-q-v2" for c in cells)
+    assert all(c["campaign"] == "r41b-agy-v1" for c in cells)
     assert all(c["stage"] == "Q" for c in cells)
     assert sorted({c["arm"] for c in cells}) == ["Q", "V"]
     assert sorted({c["template"] for c in cells}) == ["F2", "SL"]
-    assert q_runner.q_target().name == "r41b-q-v2-Q"
-    assert q_runner.q_stop_marker().name == "r41b-q-v2-STOP.json"
+    assert q_runner.q_target().name == "r41b-q-v3-Q"
+    assert q_runner.q_stop_marker().name == "r41b-q-v3-STOP.json"
     # Verify Q selector returns exact R41BPolicy for V and R41BQPolicy for Q
     assert issubclass(q_policy.R41BQPolicy, R41BPolicy)
+
+
+def test_q_policy_binding_method_matches_arm():
+    from research.r41b import design
+
+    cells = q_runner.expand_q()
+    for arm in ("Q", "V"):
+        cell = next(c for c in cells if c["arm"] == arm)
+        req = design.request_for(cell)
+        pol = q_policy.select(req, arm)
+        ident = pol.identity()
+        assert ident["effect"]["method"] == arm
+        assert ident["task_id"] == req.task_id
