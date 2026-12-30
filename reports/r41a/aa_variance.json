@@ -1,0 +1,102 @@
+{
+  "completed_aa_pairs": 2,
+  "pairs": [
+    {
+      "block_id": "R41A_A01",
+      "template": "SL",
+      "delay_ms": 0,
+      "v_a_run_id": "980cdbe8f548d9cab7d5e4f5",
+      "v_b_run_id": "e0f26ae441c07adbc20429c6",
+      "v_a_outcome": {
+        "at42": 1,
+        "exit42": 1,
+        "full": 0,
+        "final_phase": "RETRACT",
+        "done_tick": -1,
+        "last_settled_ms": "40314",
+        "measured_exit_ms": "41850",
+        "wg": 0,
+        "w": 3
+      },
+      "v_b_outcome": {
+        "at42": 1,
+        "exit42": 1,
+        "full": 1,
+        "final_phase": "DONE",
+        "done_tick": 3879,
+        "last_settled_ms": "36636",
+        "measured_exit_ms": "37892",
+        "wg": 1,
+        "w": 2
+      },
+      "first_feed_diff": null,
+      "first_cmd_diff": {
+        "cmd_idx": 1,
+        "a": "t=5:PRE_GRASP(op1)",
+        "b": "t=4:PRE_GRASP(op1)"
+      },
+      "first_ev_diff": {
+        "idx": 1,
+        "a": "t=7,step=5850,submit",
+        "b": "t=6,step=5845,submit"
+      },
+      "first_tcp_1mm_ms": 2978,
+      "max_tcp_mm": 130.648,
+      "fixed_prefix_va_vs_vb_replay": {
+        "proposals_compared": 4050,
+        "proposal_mismatches": 0,
+        "shadow_identical": true,
+        "summary_identical": true
+      }
+    },
+    {
+      "block_id": "R41A_A02",
+      "template": "F3",
+      "delay_ms": 0,
+      "v_a_run_id": "ca14e2d652361d3e196c25de",
+      "v_b_run_id": "7904ca38c136bc7fa84eb67d",
+      "v_a_outcome": {
+        "at42": 1,
+        "exit42": 1,
+        "full": 1,
+        "final_phase": "DONE",
+        "done_tick": 3905,
+        "last_settled_ms": "36740",
+        "measured_exit_ms": "38356",
+        "wg": 2,
+        "w": 1
+      },
+      "v_b_outcome": {
+        "at42": 1,
+        "exit42": 1,
+        "full": 1,
+        "final_phase": "DONE",
+        "done_tick": 3906,
+        "last_settled_ms": "36740",
+        "measured_exit_ms": "38350",
+        "wg": 2,
+        "w": 1
+      },
+      "first_feed_diff": null,
+      "first_cmd_diff": {
+        "cmd_idx": 137,
+        "tick": 2666,
+        "phase": "REGRASP_B_PRE",
+        "max_dxyz_mm": 2.043
+      },
+      "first_ev_diff": {
+        "idx": 2,
+        "a": "t=24,step=5825,walk",
+        "b": "t=23,step=5820,walk"
+      },
+      "first_tcp_1mm_ms": 10952,
+      "max_tcp_mm": 6.405,
+      "fixed_prefix_va_vs_vb_replay": {
+        "proposals_compared": 4030,
+        "proposal_mismatches": 0,
+        "shadow_identical": true,
+        "summary_identical": true
+      }
+    }
+  ]
+}

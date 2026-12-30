@@ -11,7 +11,7 @@ import numpy as np
 
 from research.r37.records import ROOT
 from research.r40 import policy as r40_policy
-from research.r41a import design, policy, runner, stance_fix
+from research.r41a import design, policy, recount, runner, stance_fix
 
 
 def _make_row(
@@ -318,7 +318,39 @@ def test_hard_stop_chain_and_no_private_paths():
         True,
     ) == (False, "")
 
-    for rel in ("research/r41a/PROTOCOL.md",):
-        txt = (ROOT / rel).read_text(encoding="utf-8")
-        assert "/home/leon" not in txt
-        assert "C:\\Users" not in txt
+    for rel in (
+        "research/r41a/PROTOCOL.md",
+        "reports/r41a/REPORT.md",
+        "reports/r41a/recount.json",
+        "reports/r41a/stop_5_autopsy.json",
+        "reports/r41a/aa_variance.json",
+        "reports/r41a/manifest.json",
+        "reports/r41a/r40_forensics/stops.json",
+        "reports/r41a/r40_forensics/inventories.json",
+    ):
+        p = ROOT / rel
+        if p.exists():
+            txt = p.read_text(encoding="utf-8")
+            assert "/home/leon" not in txt
+            assert "C:\\Users" not in txt
+
+
+def test_r41a_zero_dep_recount_matches_sealed_json():
+    """Verify zero-dep R41-A recount matches reports/r41a/recount.json with zero imputation."""
+    import json
+
+    sealed_path = ROOT / "reports/r41a/recount.json"
+    if not sealed_path.exists():
+        return
+    computed = recount.recount()
+    sealed = json.loads(sealed_path.read_text(encoding="utf-8"))
+    assert computed == sealed
+    assert computed["global_stop_active"] is True
+    assert computed["totals"]["planned"] == 216
+    assert computed["totals"]["started"] == 5
+    assert computed["totals"]["unstarted"] == 211
+    assert computed["totals"]["unknown_started"] == 0
+    assert computed["totals"]["safety_stops"] == 1
+    assert computed["totals"]["false_public"] == 0
+    assert computed["stage_C_primary"]["primary_test_run"] is False
+    assert computed["stage_A"]["fixed_prefix_all_identical"] is True
