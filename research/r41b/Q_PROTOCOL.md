@@ -1,7 +1,7 @@
 # R41-B Stage Q Pre-Registration: Intermediate ARM-Recovery Clearance Gate (`EO-RC`)
 
-- **Role**: Strictly exploratory DEV mechanism verification (`r41b-q-v1`, 8 pre-locked pairs = 16 fresh untouched cells: 4 × `F2` + 4 × `SL`, arms `Q` vs `V`).
-- **Strict Separation from Stage C**: Sealed Stage C (`r41b-agy-v1-C`, 102/128 = 51 complete pairs, halted cleanly on control arm `B` #102 Table B nose-sphere collision `geom 8 vs geom 74`) and `r41b-agy-v1-STOP.json` remain 100% untouched. Stage Q NEVER backfills Stage C and uses its own archive (`r41b-q-v1-Q`) and independent STOP guard (`r41b-q-v1-STOP.json`).
+- **Role**: Strictly exploratory DEV mechanism verification (`r41b-q-v2`, 8 pre-locked pairs = 16 fresh untouched cells: 4 × `F2` + 4 × `SL`, arms `Q` vs `V`).
+- **Strict Separation from Stage C**: Sealed Stage C (`r41b-agy-v1-C`, 102/128 = 51 complete pairs, halted cleanly on control arm `B` #102 Table B nose-sphere collision `geom 8 vs geom 74`) and `r41b-agy-v1-STOP.json` remain 100% untouched. Stage Q NEVER backfills Stage C and uses its own archive (`r41b-q-v2-Q`) and independent STOP guard (`r41b-q-v2-STOP.json`).
 
 ## 1. Empirical Discovery from Sealed R41-B `F (64) + C (51 V)`
 

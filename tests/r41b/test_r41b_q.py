@@ -85,11 +85,11 @@ def test_eo_rc_rejects_unsafe_low_z_low_rise_pad_or_close_dist():
 def test_q_expansion_and_isolation():
     cells = q_runner.expand_q()
     assert len(cells) == 16
-    assert all(c["campaign"] == "r41b-q-v1" for c in cells)
+    assert all(c["campaign"] == "r41b-q-v2" for c in cells)
     assert all(c["stage"] == "Q" for c in cells)
     assert sorted({c["arm"] for c in cells}) == ["Q", "V"]
     assert sorted({c["template"] for c in cells}) == ["F2", "SL"]
-    assert q_runner.q_target().name == "r41b-q-v1-Q"
-    assert q_runner.q_stop_marker().name == "r41b-q-v1-STOP.json"
+    assert q_runner.q_target().name == "r41b-q-v2-Q"
+    assert q_runner.q_stop_marker().name == "r41b-q-v2-STOP.json"
     # Verify Q selector returns exact R41BPolicy for V and R41BQPolicy for Q
     assert issubclass(q_policy.R41BQPolicy, R41BPolicy)

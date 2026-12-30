@@ -1,4 +1,4 @@
-"""Independent DEV runner for Stage Q (`r41b-q-v1`, 8 pairs = 16 cells, Q vs V).
+"""Independent DEV runner for Stage Q (`r41b-q-v2`, 8 pairs = 16 cells, Q vs V).
 
 Strictly isolated from sealed `r41b-agy-v1` (NEVER touches or clears
 `r41b-agy-v1-STOP.json` or `r41b-agy-v1-C`!). Uses pre-locked `stage == "Q"`
@@ -21,7 +21,7 @@ from research.r41a.runner import _git_head
 
 from . import design, q_policy, runner
 
-Q_CAMPAIGN = "r41b-q-v1"
+Q_CAMPAIGN = "r41b-q-v2"
 
 
 def q_target() -> Path:
