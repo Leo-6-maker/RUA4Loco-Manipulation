@@ -186,10 +186,17 @@ def test_g2_strict_wg_handoff_boundaries():
     assert reason4 == "R41B_WG_SAFE_RELEASE"
 
 
-def test_section8_three_mandatory_offline_stop_counterexamples(tmp_path: Path):
+def test_section8_three_mandatory_offline_stop_counterexamples(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+):
     now_ok = datetime(2026, 12, 30, 10, 0, 0, tzinfo=UTC)
 
     # Counterexample 1: Shared physics lock already held -> refuses launch!
+    # Use isolated lock file in tmp_path so test works identically on clean CI runners.
+    lock_file = tmp_path / "r35-physics.lock"
+    lock_file.write_text("r42a-test-lock\n", encoding="utf-8")
+    monkeypatch.setattr(authority, "LOCK", lock_file)
+    monkeypatch.setattr(authority.old, "LOCK", lock_file)
     with authority.exclusive():
         with pytest.raises((BlockingIOError, OSError, RuntimeError, ValueError)):
             with authority.exclusive():
