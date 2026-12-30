@@ -5,14 +5,14 @@ Check newer research refs and local worktrees before starting another run. Updat
 with reviewed evidence and pinned revisions when publishing a new research milestone.
 
 Read [NEXT.md](NEXT.md) from the current origin/main before writing.
-R35 through R38 are closed. Never resume a previous batch or reuse its authorization.
-For R39, pin the active origin/main revision for the [plan](docs/plans/R39_LONG_RUN.md)
-and [conditional grant](docs/plans/r39/CONDITIONAL.json). Only an explicit user
-start on the original host activates one 12-hour session. Use the parent in
-NEXT.md and a separate research/r39-overlap-codex worktree. Keep controllers,
-skills and protections fixed. Reuse existing components, run small physical
-comparisons early and proceed autonomously when the study conditions hold.
-Keep the holdout separate. The reviewer owns main. Preserve earlier archives.
+R35 through R40 are historical. Never resume a batch or reuse old permissions.
+For [R41-A](docs/plans/R41A_AGY.md), agy owns research/r41a-agy in a separate
+worktree on the pinned R40 parent. The [block list](docs/plans/r41a/blocks.csv)
+fixes order and seeds. Offline work may begin on receipt. New isolated simulation
+requires an explicit R41-A start from the user on the original host. Keep the
+shared physics lock, native protections and holdout. Preserve all interrupted
+and unstarted cells. No other agent has a parallel run allocation. The reviewer
+owns main.
 
 Read [current status](docs/CURRENT_STATUS.md), [start here](docs/START_HERE.md),
 [the roadmap](ROADMAP.md) and the relevant experiment protocol before changing code.

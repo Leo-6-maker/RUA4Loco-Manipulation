@@ -1,10 +1,10 @@
-# 当前状态 · 2026-12-29
+# 当前状态 · 2026-12-30
 
 [研究交接](../HANDOFF.md) · [C01 独立审计](../reports/SYS0_R34_AUDIT.md) · [历史记录](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/blob/48f2bcd61ce0501f36fcba111f06e30bff68a679/docs/CURRENT_STATUS.md)
 
 main 包含 R34 的完整公开研究树和历史 CPU 回归。R33 已在专用仿真中完成跨工位携物。R34 原协议 404 条已复核。相同 G1 技能下，平行真值 B1 与 H1 均交付 48/48。带噪严格截止 30/36 对 25/36。H1 避开了一些无效路线，尚未证明所有被拒状态物理不可恢复。未验证安装版完整双桌任务、通用 Runtime 跨场景可靠性或真机。
 
-## R36–R39
+## R36–R41
 
 [R36 J1 复审](../reports/SYS0_R36_J1_REVIEW.md)确认 160 格中 22 格启动，21 格安全交付，1 格触发保护，138 格未启动。许可已消费，永久停批。尚无联合方案提高物理交付率的证据。
 
@@ -12,7 +12,11 @@ main 包含 R34 的完整公开研究树和历史 CPU 回归。R33 已在专用�
 
 [R38 主审复核](../reports/SYS0_R38_REVIEW.md)确认 22 格启动、21 格完整、19 次安全交付。已知救回和退化均为 0。NR03 在首次抓取前技术中断，整格未知，STOP 维持。
 
-[R39](plans/R39_LONG_RUN.md) 已发布[一次条件授权](plans/r39/CONDITIONAL.json)。原机用户启动后，Codex 可自主开展 46 个新区组、最多 108 格。主要估计提前核验与交接在相同恢复资格下对 42 秒物理交付的影响。
+[R39](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/blob/bbeffdefffb93abc5ad9198b2e4c23d9a751e219/reports/r39/REPORT.md) 在 G0 第五格原生保护后停批。2 次交付，103 格未启动。主比较没有运行。
+
+[R40 复审](../reports/SYS0_R40_REVIEW.md)核对 agy 的 130 格账本。40H2 从 15/20 到 18/20。H2 与 A1 探索合并从 21/28 到 26/28，6 胜 1 负，配对 p=0.125。安全性显著结论不成立。仍需原机逐案复核。
+
+[R41-A](plans/R41A_AGY.md) 由 agy 负责，锁定[分配矩阵](plans/r41a/blocks.csv)。主比较固定首抓防护，另测异步波动、航点交接和余时准入。发布不启动新物理。
 
 ## R35 结项与 R36 G1
 

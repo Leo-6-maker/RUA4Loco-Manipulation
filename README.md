@@ -2,20 +2,19 @@
 
 [![CPU checks](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/actions/workflows/ci.yml)
 
-## R39 · Can earlier recovery improve physical delivery?
+## R41-A · Can better handoffs improve delivery beyond a guarded baseline?
 
-[Current task](NEXT.md) · [R38 review](reports/SYS0_R38_REVIEW.md) · [R39 plan](docs/plans/R39_LONG_RUN.md) · [Paired blocks](docs/plans/r39/blocks.csv)
+[Current task](NEXT.md) · [R40 review](reports/SYS0_R40_REVIEW.md) · [Study plan](docs/plans/R41A_AGY.md) · [Paired blocks](docs/plans/r41a/blocks.csv)
 
-R38 recorded 19 safe deliveries in 21 complete runs and one interrupted
-run. Neither tested change added a confirmed delivery over the simple rule.
-The batch is closed. In 13 complete runs, the object was already stationary
-outside tolerance while the arm met a short clearance criterion before the
-second retreat proposal. This retrospective finding motivates a new test.
+R39 stopped at the fifth start before its main comparison. The R40 exploratory
+analysis found 26 vs 21 safe deliveries in 28 paired simulation blocks, with
+six wins and one loss for H40_V2 (exact two-sided p = 0.125). Three of the six
+wins also achieved measured withdrawal and full acceptance. The review separates
+development cases from comparisons on fresh blocks.
 
-R39 will evaluate whether monitoring the object during withdrawal and
-starting recovery at an eligible handoff can improve safe delivery by
-42 seconds in isolated simulation. Its held-out comparison fixes recovery
-eligibility across both arms. The plan requires a new user-initiated session.
+R41-A holds the grasp guard fixed, separates waypoint transitions from time
+budgets, and reserves 64 new pairs for the primary comparison. No physical
+run starts on publication. Main retains the R34 CPU baseline.
 
 ## R35 results and R36 joint study
 

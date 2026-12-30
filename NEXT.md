@@ -1,16 +1,18 @@
-# R39 ｜ 撤臂期间核验与恢复交接
+# R41-A ｜ agy 的独立研究
 
-[12 小时任务书](docs/plans/R39_LONG_RUN.md) · [条件授权](docs/plans/r39/CONDITIONAL.json) · [46 个区组](docs/plans/r39/blocks.csv) · [R38 主审复核](reports/SYS0_R38_REVIEW.md)
+[主审复核](reports/SYS0_R40_REVIEW.md) · [详细任务书](docs/plans/R41A_AGY.md) · [预分配矩阵](docs/plans/r41a/blocks.csv) · [R40 交接](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/blob/e038d25bbe85c941774b815d5f92ee5de6204d91/reports/r40/REPORT.md)
 
-**当前任务**　原机 Codex 取得一次有条件的 12 小时自主研究授权。发布本文件不启动实验。用户明确启动 R39 时开始计时，满足条件自动过关。首抓站姿修正限定为小试验。主比较 P11 对 P01，两臂都保留相同 REC 资格，检验提前核验与交接能否多交付。
+**当前任务**　agy 从 `e038d25bbe85c941774b815d5f92ee5de6204d91` 新建 `research/r41a-agy`。先核 R40 原件。A 测异步波动，F 拆分航点交接和恢复余时，C 用 64 对独立区组比较 H40_V2 与同样有首抓防护的 WG_ONLY。Q 留给 agy 自选一个可证伪机制。详见任务书。发布不启动实验，用户向原机 agy 明确启动后才可依任务书运行隔离仿真。Codex 没有并行物理额度。
 
-启动时固定 origin/main 为 M，读取此版 AGENTS、任务书、授权与矩阵。唯一应用父线 H 为 `ce5e9ee3b8ccea31464380e492986865fbaae7d4`，在独立新树 `research/r39-overlap-codex` 工作。G0、G1、G2、G3 上限分别为 12、16、32、48 格。已关闭批次不续跑。实际救回要有对照明确失败及候选物理成功，未知单列。保留原生保护和所有负结果。
-
-## 原机 Persistent 启动词
+## 给原机 agy 的启动词
 
 ```text
-启动 R39，读取 origin/main 的 NEXT.md、docs/plans/R39_LONG_RUN.md 和 docs/plans/r39/CONDITIONAL.json。用 Persistent 模式自主推进 12 小时，优先跑隔离 MuJoCo 对照，检验提前交接能否增加 42 秒安全交付。达标直接过关，保留失败，硬停不续跑，推送研究分支并汇报。
+启动 R41-A，按任务书执行隔离 MuJoCo 实验。先读 origin/main 的 NEXT.md、reports/SYS0_R40_REVIEW.md 和 docs/plans/R41A_AGY.md，从 e038d25b 新建独立分支。按锁定矩阵自主推进 A/F/C，再选一个有证据的机制做 Q。优先物理对照，保留全部失败，硬停不续跑。推送研究分支，报告实际救回、退化、实退和验收。
 ```
+
+[R39 任务快照](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/blob/b36d79205a1358f5e331c8f7b7d246d2614d7eef/NEXT.md) · [R39 停批记录](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/blob/bbeffdefffb93abc5ad9198b2e4c23d9a751e219/reports/r39/REPORT.md) · [R38 主审复核](reports/SYS0_R38_REVIEW.md)
+
+R39 已在 G0 第五格停批，旧启动词和旧额度均失效。R40 收作探索证据，禁止借用旧授权补跑。下文为历史索引。
 
 旧分工和启动词仅供查证。[R38 授权快照](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/blob/748a998b4e6cf303ead0db06742315189a52a65a/NEXT.md) · [R38 封存](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/blob/ce5e9ee3b8ccea31464380e492986865fbaae7d4/reports/r38/REPORT.md) · [R37 复核](reports/SYS0_R37_REVIEW.md) · [R36 复核](reports/SYS0_R36_J1_REVIEW.md) · [R35 结项](reports/SYS0_R35_RESULTS_R36_G0.md)
 

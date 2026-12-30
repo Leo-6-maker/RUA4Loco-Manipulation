@@ -8,7 +8,7 @@ The research questions are motion feasibility, physical execution monitoring, ve
 effects, failure diagnosis, local motion recovery and high-level replanning. Keep the low-level
 controller fixed when comparing these mechanisms. Preserve the original safety response.
 
-## Research progress · 2026-12-29
+## Research progress · 2026-12-30
 
 [Version map and next steps](HANDOFF.md) · [R34 equal-skill study](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/blob/16d58043c920a9d83d7629c7e8a712540fb0acad/reports/SYS0_R34.md)
 
@@ -16,14 +16,15 @@ controller fixed when comparing these mechanisms. Preserve the original safety r
 - R34 isolates skill improvements, refusal decisions and perception sensitivity. It includes a held-out 90° layout and paired Direct/XR transport checks.
 - The [independent audit](reports/SYS0_R34_AUDIT.md) separates physical windows, declarations and task labels. [Research history](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/blob/48f2bcd61ce0501f36fcba111f06e30bff68a679/ROADMAP.md) remains pinned to the reviewed snapshot.
 
-## R35–R40
+## R35–R41
 
 1. [R35 closeout](reports/SYS0_R35_RESULTS_R36_G0.md) found differences in recovery time and acceptance. Net physical improvement remains open.
 2. [R36 J1](reports/SYS0_R36_J1_REVIEW.md) closed after 22 starts. Arbitration improved acceptance in one delay block. The early stop prevents a general physical reliability claim.
 3. [R37 review](reports/SYS0_R37_REVIEW.md) found no identified improvement over the simple stall rule. Early refusals left 16 outcomes unknown. The batch is closed.
 4. [R38 review](reports/SYS0_R38_REVIEW.md) found two changes to actual actions but no confirmed additional delivery. The run stopped after a pre-grasp exception.
-5. [R39](docs/plans/R39_LONG_RUN.md) separates recovery timing from eligibility. Its 24 held-out pairs target the timing effect under matched recovery rules.
-6. If a physical gain is credible, a separate study will compare against B1, H1 and the simple rule under matched skills and scheduling before testing transfer. No later study is authorized here.
+5. [R39](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/blob/bbeffdefffb93abc5ad9198b2e4c23d9a751e219/reports/r39/REPORT.md) stopped after five starts. The main comparison did not run.
+6. [R40 review](reports/SYS0_R40_REVIEW.md) found a promising delivery signal. The pooled safety claim did not account for paired observations and targeted development cases.
+7. [R41-A](docs/plans/R41A_AGY.md) separates handoff timing from recovery eligibility and compares the full candidate with a guarded baseline in fresh blocks. Wider comparisons with B1 and H1 and tests of transfer remain open.
 
 ## Historical baseline roadmap
 
