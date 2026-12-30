@@ -669,4 +669,36 @@ class R40Policy(Approach):
                 return eo_out
 
         # 6. Default: inherit Approach (S30 + optional R38_REC + C2 + H1)
-        return super()._choose(before, after, row, packet, source, age_ms)
+        out = super()._choose(before, after, row, packet, source, age_ms)
+        # 7. Universal pre-write stance hold: never pass an arm/grip/release packet
+        # to mobile.py while not standing(row) or unsettled (prevents transient stance
+        # ValueError crashes like R38 NR03 or R40M1_02 tick 4162 during arm-table sway).
+        out_pkt = out[1]
+        if (
+            out_pkt[0] in (1, 3, 4)
+            and row[0] < 4200
+            and row[4] == 2
+            and not row[29]
+            and (not standing(row) or row[28] != 15 or row[38])
+        ):
+            t = int(row[0])
+            self.shadow.append(
+                dict(
+                    kind="stance_hold",
+                    tick=t,
+                    phase=before.phase,
+                    op=int(out_pkt[0]),
+                    speed=row[43],
+                    stable=row[45],
+                    feet=row[28],
+                    walk_busy=row[38],
+                    yaw_rate=row[41],
+                )
+            )
+            return (
+                deepcopy(before),
+                IDLE,
+                self._waits if before.phase == "DESCEND_PLACE" else 0,
+                "R40_STANCE_HOLD",
+            )
+        return out

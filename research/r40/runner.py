@@ -215,6 +215,7 @@ def _summarize_cell(folder: Path, cell: dict, report: dict, cost_s: float) -> di
     # Run 2nd independent physical scorer & measured_exit42 check (frozen R37 retreat.independent)
     measured_exit42 = False
     delivered_exit42 = False
+    ind_facts: dict = {}
     if not report["integrity_fault"] and p.get("at42") is not None:
         from research.r37 import retreat
 
@@ -222,10 +223,16 @@ def _summarize_cell(folder: Path, cell: dict, report: dict, cost_s: float) -> di
             folder, cell["template"], cell["origin_step"], report["exit_code"], p
         )
         g1_grade._write(folder / "independent.json", ind)
+        ind_facts = ind.get("facts", {})
         measured_exit42 = bool(ind["exit"].get("measured_exit42"))
         delivered_exit42 = bool(ind["exit"].get("delivered_exit42"))
 
     min_wrist_a = _min_wrist_table_a_mm(folder, cell["origin_step"])
+    max_xy = ind_facts.get("max_xy_mm", p.get("max_xy_mm"))
+    final_xy = ind_facts.get("final_xy_mm")
+    path_m = ind_facts.get("path_m", p.get("task_path_m"))
+    tcp_path_m = ind_facts.get("tcp_path_m")
+    stance_holds = sum(1 for x in shadow if x.get("kind") == "stance_hold")
     return dict(
         order=cell["order"],
         stage=cell["stage"],
@@ -257,20 +264,25 @@ def _summarize_cell(folder: Path, cell: dict, report: dict, cost_s: float) -> di
         false_public=int(out["false_public"])
         if isinstance(out.get("false_public"), bool)
         else "NA",
-        grasp=int(bool(p.get("grasp"))),
-        lift=int(bool(p.get("lift"))),
-        carry=int(bool(p.get("carry"))),
-        b_regrasp=int(p.get("b_regrasp", 0)),
-        b_relift=int(p.get("b_relift", 0)),
+        grasp=int(bool(ind_facts.get("grasp")))
+        if ind_facts
+        else int(p.get("dual_lift_step") is not None),
+        lift=int(bool(ind_facts.get("lift")))
+        if ind_facts
+        else int(p.get("dual_lift_step") is not None),
+        carry=int(bool(ind_facts.get("carry"))) if ind_facts else 0,
+        b_regrasp=int(ind_facts.get("b_regrasp", p.get("b_regrasp_closes", 0))),
+        b_relift=int(ind_facts.get("b_relift", 0)),
         base_repositions=int(pol.get("base_reposition_count", 0)),
         recoveries=int(pol.get("recovery_attempts", 0)),
         final_phase=str(pol.get("final_phase", "")),
         abort_reason=str(pol.get("abort_reason", "")),
         done_tick=int(pol.get("done_tick", -1)),
-        final_xy_mm=round(float(p["final_xy_mm"]), 3) if p.get("final_xy_mm") is not None else "NA",
+        max_xy_mm=round(float(max_xy), 3) if max_xy is not None else "NA",
+        final_xy_mm=round(float(final_xy), 3) if final_xy is not None else "NA",
         min_wrist_a_mm=min_wrist_a if min_wrist_a is not None else "NA",
-        path_m=round(float(p["path_m"]), 4) if p.get("path_m") is not None else "NA",
-        tcp_path_m=round(float(p["tcp_path_m"]), 4) if p.get("tcp_path_m") is not None else "NA",
+        path_m=round(float(path_m), 4) if path_m is not None else "NA",
+        tcp_path_m=round(float(tcp_path_m), 4) if tcp_path_m is not None else "NA",
         wg_triggers=wg_triggers,
         cd_triggers=cd_triggers,
         mv_holds=mv_holds,
@@ -278,6 +290,7 @@ def _summarize_cell(folder: Path, cell: dict, report: dict, cost_s: float) -> di
         eo_waits=eo_waits,
         eo_skip_open=eo_skip_open,
         stance_triggers=stance_triggers,
+        stance_holds=stance_holds,
         cost_s=round(cost_s, 3),
         errors="; ".join(report["errors"]),
     )
