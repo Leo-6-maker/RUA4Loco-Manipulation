@@ -403,11 +403,15 @@ class R40Policy(Approach):
             else None
         )
         if needs_base:
-            need = coupled.single_walk_budget_s if coupled is not None else 15.5
-            rec_lo = round(coupled.rec_budget_s * 100) if coupled is not None else 1300
+            if coupled is not None:
+                need = 11.8 if self.use_wh else coupled.single_walk_budget_s
+                rec_lo = 1100 if self.use_wh else round(coupled.rec_budget_s * 100)
+            else:
+                need = 15.5
+                rec_lo = 1300
         else:
-            need = 10.8
-            rec_lo = 950
+            need = 9.0 if self.use_wh else 10.8
+            rec_lo = 820 if self.use_wh else 950
 
         left = 4200 - t
         ordinary = left >= round(need * 100)
@@ -722,13 +726,13 @@ class R40Policy(Approach):
                 )
                 if coupled is not None:
                     left = 4200 - t
-                    ordinary_cd = left >= round(coupled.single_walk_budget_s * 100)
+                    cd_need = 11.8 if self.use_wh else coupled.single_walk_budget_s
+                    cd_rec = 11.0 if self.use_wh else coupled.rec_budget_s
+                    ordinary_cd = left >= round(cd_need * 100)
                     rec_cd = bool(
                         self.allow_rec
                         and not self.reviewed
-                        and round(coupled.rec_budget_s * 100)
-                        <= left
-                        < round(coupled.single_walk_budget_s * 100)
+                        and round(cd_rec * 100) <= left < round(cd_need * 100)
                     )
                     errors = [1000.0 * math.dist(xy, self._goal) for _, _, xy in self.images]
                     timely = (
@@ -739,9 +743,7 @@ class R40Policy(Approach):
                         and self.images[-2][0] >= before.phase_enter_tick
                     )
                     if (ordinary_cd or rec_cd) and timely and min(errors) > 15.0:
-                        need_use = (
-                            coupled.single_walk_budget_s if ordinary_cd else coupled.rec_budget_s
-                        )
+                        need_use = cd_need if ordinary_cd else cd_rec
                         m = self._build_coupled_base_recovery(before, f, coupled, need_use)
                         self.shadow.append(
                             dict(
@@ -755,6 +757,70 @@ class R40Policy(Approach):
                             )
                         )
                         return m, IDLE, 0, ("R40_CD_BASE_REC" if rec_cd else "R40_CD_BASE")
+
+        # 4c. WH-calibrated ARM time feasibility in VERIFY_TERMINAL:
+        # When WH accelerates ARM recovery from ~10.8 s down to ~7.8 s, allow
+        # Table B ARM recovery down to 8.2 s (with dual fresh source confirmation).
+        if (
+            self.use_wh
+            and before.phase == "VERIFY_TERMINAL"
+            and after.abort_reason == TIME_REFUSAL
+            and packet[0] == 4
+            and after.decisions
+            and after.decisions[-1].get("t_need") == 10.8
+            and before.recovery_attempts < before.max_recoveries == 3
+            and eligible(row)
+            and standing(row)
+            and not row[36]
+            and row[37] == 4
+            and row[32] >= 0.45
+            and self._applied == self._version
+            and self._writing is None
+            and self._pending is None
+            and not self._unresolved
+            and not self._halted
+        ):
+            f = self._common.unpack_feed(row)
+            t = f["tick"]
+            obj = f["obj_pos"]
+            left = 4200 - t
+            if 820 <= left < 1080 and before._on_table(
+                obj, f["obj_support"], 4, before.table_b_bounds
+            ):
+                errors = [1000.0 * math.dist(xy, self._goal) for _, _, xy in self.images]
+                timely = (
+                    len(self.images) == 2
+                    and self.images[-1][:2] == (source, t)
+                    and self.images[-2][0] < source
+                    and t - self.images[-2][1] < 18
+                    and self.images[-2][0] >= before.phase_enter_tick
+                )
+                if timely and min(errors) > 15.0:
+                    remain = left * 0.01
+                    m = deepcopy(before)
+                    m.stale_wait_ticks = 0
+                    m.recovery_attempts += 1
+                    m.recovery_actions += 1
+                    m.grasp_xy = obj[:2].copy()
+                    m.grasp_z = m._choose_grasp_z(f)
+                    m.place_xy = m.active_slot_b_xy.copy()
+                    m._decide(
+                        t, "D3_recover_b", "attempt_regrasp_b", t_rem_s=round(remain, 2), t_need=8.2
+                    )
+                    if not m._decide_base_vs_arm(
+                        f, m.grasp_xy, m.station_b_yaw, "recover_b", remain
+                    ):
+                        m._go("REGRASP_B_OPEN", t)
+                        self.shadow.append(
+                            dict(
+                                kind="wh_arm_admit",
+                                tick=t,
+                                source=source,
+                                left=left,
+                                errors_mm=errors,
+                            )
+                        )
+                        return m, IDLE, 0, "R40_WH_ARM_ADMIT"
 
         # 5. EO: Post-active early-overlap handoff during RETRACT
         if self.use_eo and before.phase == "RETRACT":
