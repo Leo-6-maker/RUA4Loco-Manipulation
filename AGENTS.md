@@ -5,14 +5,14 @@ Check newer research refs and local worktrees before starting another run. Updat
 with reviewed evidence and pinned revisions when publishing a new research milestone.
 
 Read [NEXT.md](NEXT.md) from the current origin/main before writing.
-R35 through R40 are historical. Never resume a batch or reuse old permissions.
-For [R41-A](docs/plans/R41A_AGY.md), agy owns research/r41a-agy in a separate
-worktree on the pinned R40 parent. The [block list](docs/plans/r41a/blocks.csv)
-fixes order and seeds. Offline work may begin on receipt. New isolated simulation
-requires an explicit R41-A start from the user on the original host. Keep the
-shared physics lock, native protections and holdout. Preserve all interrupted
-and unstarted cells. No other agent has a parallel run allocation. The reviewer
-owns main.
+R35 through R41 are historical. Never resume a batch or reuse old permissions.
+For [R42-A](docs/plans/R42A_AGY.md), agy owns research/r42a-agy in a separate
+worktree on the pinned R41-B parent. Preserve the [block order](docs/plans/r42a/blocks.csv).
+Offline work may begin on receipt. An explicit user start on the original host
+activates a single window of up to 12 hours for isolated simulation. One STOP
+covers every stage and entry point. Keep the shared physics lock, native
+protections, original records, holdouts and unstarted cells. No other agent
+has a parallel run allocation. The reviewer owns main.
 
 Read [current status](docs/CURRENT_STATUS.md), [start here](docs/START_HERE.md),
 [the roadmap](ROADMAP.md) and the relevant experiment protocol before changing code.

@@ -2,7 +2,7 @@
 
 更新于 2026-12-30 · [R34 研究终版](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/blob/16d58043c920a9d83d7629c7e8a712540fb0acad/reports/SYS0_R34.md) · [交接快照](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/tree/48f2bcd61ce0501f36fcba111f06e30bff68a679) · [独立审计](reports/SYS0_R34_AUDIT.md) · [当前分工](NEXT.md) · [全部分支](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/branches)
 
-**R35 已结项。** [主审复核](reports/SYS0_R35_RESULTS_R36_G0.md)记录了两状态的恢复用时、XR 验收与物理结局的区别。A3、B4.3 的授权均已消费。main 保留 R34 运行基线。[R36 J1](reports/SYS0_R36_J1_REVIEW.md)第 22 格保护停批，禁止续跑。[R37](reports/SYS0_R37_REVIEW.md)已结项，保留全部未知和保护记录。[R38](reports/SYS0_R38_REVIEW.md) 已结项，停批后不得续跑。[R39](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/blob/bbeffdefffb93abc5ad9198b2e4c23d9a751e219/reports/r39/REPORT.md) 已停批。[R40 复审](reports/SYS0_R40_REVIEW.md)保留有价值的交付信号。agy 按[当前入口](NEXT.md)与[R41-A 任务书](docs/plans/R41A_AGY.md)从 [R40 固定版本](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/tree/e038d25bbe85c941774b815d5f92ee5de6204d91)另开工作树。
+**R35 已结项。** [主审复核](reports/SYS0_R35_RESULTS_R36_G0.md)记录了两状态的恢复用时、XR 验收与物理结局的区别。A3、B4.3 的授权均已消费。main 保留 R34 运行基线。[R36 J1](reports/SYS0_R36_J1_REVIEW.md)第 22 格保护停批，禁止续跑。[R37](reports/SYS0_R37_REVIEW.md)已结项，保留全部未知和保护记录。[R38](reports/SYS0_R38_REVIEW.md) 已结项，停批后不得续跑。[R39](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/blob/bbeffdefffb93abc5ad9198b2e4c23d9a751e219/reports/r39/REPORT.md) 已停批。[R40 复审](reports/SYS0_R40_REVIEW.md)保留有价值的交付信号。[R41 复核](reports/SYS0_R41_REVIEW.md)保留 SL 分层信号。两次旧批均已停止。agy 按[当前入口](NEXT.md)与[R42-A 任务书](docs/plans/R42A_AGY.md)从 [R41-B 固定版本](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/tree/b3161412738fdc558521d33337737075d021af8e) 另开工作树。
 
 **科学问题**　在 Go2-X5 移动抓放中，固定底层控制器和可用技能后，执行层何时应该继续、退回底盘重定位、重试或拒绝？分别衡量物理交付、正确拒绝、虚假成功、安全事件与代价。当前实证来自 MuJoCo 仿真。
 
@@ -61,7 +61,7 @@ B 表示规则基线，H 表示状态与时间决策。0 和 1 区分原技能�
 
 - 真值两组的综合净胜都来自时间不足时拒绝。带噪组 H1 的安全停机为 7 次，B1 为 3 次。H1 另有一条独立物理违规标记，先核查原始记录再解释。
 - [Direct/XR 12 条](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/blob/16d58043c920a9d83d7629c7e8a712540fb0acad/research/r34/results/xr_paired34_summary.json) 包括三对同步、两对异步及两次撤销。同步对比仅指记录的物理状态摘要相同。与上述 256、96、40 条合计 404 条，实验目的和分母不同。
-- **现阶段**　R41-A 由 agy 独立研究。检验共同首抓防护条件下的交付增益，分开记录真实撤离和验收。旧批不续跑。
+- **现阶段**　R42-A 由 agy 独立研究。先在共同防护下复验复杂扰动交付增益，再量化实际撤离和完整验收。偏航诊断独立计数，旧批不续跑。
 
 ## 4　交给新账号的首条指令
 

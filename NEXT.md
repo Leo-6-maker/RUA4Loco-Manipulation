@@ -1,16 +1,18 @@
-# R41-A ｜ agy 的独立研究
+# R42-A ｜ agy 独立研究
 
-[主审复核](reports/SYS0_R40_REVIEW.md) · [详细任务书](docs/plans/R41A_AGY.md) · [预分配矩阵](docs/plans/r41a/blocks.csv) · [R40 交接](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/blob/e038d25bbe85c941774b815d5f92ee5de6204d91/reports/r40/REPORT.md)
+[主审复核](reports/SYS0_R41_REVIEW.md) · [51 对结果](reports/audit_r41/c_pairs.csv) · [完整任务书与启动条件](docs/plans/R42A_AGY.md) · [预分配矩阵](docs/plans/r42a/blocks.csv) · [R41-B 交接](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/blob/b3161412738fdc558521d33337737075d021af8e/reports/r41b/REPORT.md)
 
-**当前任务**　agy 从 `e038d25bbe85c941774b815d5f92ee5de6204d91` 新建 `research/r41a-agy`。先核 R40 原件。A 测异步波动，F 拆分航点交接和恢复余时，C 用 64 对独立区组比较 H40_V2 与同样有首抓防护的 WG_ONLY。Q 留给 agy 自选一个可证伪机制。详见任务书。发布不启动实验，用户向原机 agy 明确启动后才可依任务书运行隔离仿真。Codex 没有并行物理额度。
+**当前任务**　agy 从 `b3161412738fdc558521d33337737075d021af8e` 新建 `research/r42a-agy`。先用相同的停靠和交权条件，在 64 对 SL 复合扰动上复验 42 秒交付，再查 40 对其他模板。独立探索高延迟恢复后的实测撤离与完整验收。末端偏航只做隔离的原语诊断。
+
+**运行状态**　发布允许离线开发，不自动启动实验。原机用户明确发出本轮启动指令后，一次连续最多 12 小时、全部阶段合计上限 304 次隔离仿真。所有入口共用一个 STOP。Codex 无并行物理额度。R41-A、B 旧批均关闭，禁止补跑或借用许可。
 
 ## 给原机 agy 的启动词
 
 ```text
-启动 R41-A，按任务书执行隔离 MuJoCo 实验。先读 origin/main 的 NEXT.md、reports/SYS0_R40_REVIEW.md 和 docs/plans/R41A_AGY.md，从 e038d25b 新建独立分支。按锁定矩阵自主推进 A/F/C，再选一个有证据的机制做 Q。优先物理对照，保留全部失败，硬停不续跑。推送研究分支，报告实际救回、退化、实退和验收。
+启动 R42-A，按 origin/main 的 NEXT.md 和 docs/plans/R42A_AGY.md 在原机执行隔离 MuJoCo 实验，最多 12 小时。从 b3161412 独立开发，先核两次停批与共同防护，按表完成 S/C/X。自主选择一个尾段机制做 D/L，再独立验证偏航 Y。每关通过即继续，全局硬停不续跑，保留失败，推送研究分支并汇报。
 ```
 
-[R39 任务快照](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/blob/b36d79205a1358f5e331c8f7b7d246d2614d7eef/NEXT.md) · [R39 停批记录](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/blob/bbeffdefffb93abc5ad9198b2e4c23d9a751e219/reports/r39/REPORT.md) · [R38 主审复核](reports/SYS0_R38_REVIEW.md)
+[R41-A 任务快照](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/blob/1de93ea9a5d56d63f2a821f0389ea2b9d232efbe/NEXT.md) · [R40 复核](reports/SYS0_R40_REVIEW.md) · [R39 任务快照](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/blob/b36d79205a1358f5e331c8f7b7d246d2614d7eef/NEXT.md) · [R39 停批记录](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/blob/bbeffdefffb93abc5ad9198b2e4c23d9a751e219/reports/r39/REPORT.md) · [R38 主审复核](reports/SYS0_R38_REVIEW.md)
 
 R39 已在 G0 第五格停批，旧启动词和旧额度均失效。R40 收作探索证据，禁止借用旧授权补跑。下文为历史索引。
 

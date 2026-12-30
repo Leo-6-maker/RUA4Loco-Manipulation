@@ -2,19 +2,21 @@
 
 [![CPU checks](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/actions/workflows/ci.yml)
 
-## R41-A · Can better handoffs improve delivery beyond a guarded baseline?
+## R42-A · Can the harness repeat its gain under a compound disturbance?
 
-[Current task](NEXT.md) · [R40 review](reports/SYS0_R40_REVIEW.md) · [Study plan](docs/plans/R41A_AGY.md) · [Paired blocks](docs/plans/r41a/blocks.csv)
+[Current task](NEXT.md) · [R41 review](reports/SYS0_R41_REVIEW.md) · [Paired evidence](reports/audit_r41/c_pairs.csv) · [Study plan](docs/plans/R42A_AGY.md) · [Allocation](docs/plans/r42a/blocks.csv)
 
-R39 stopped at the fifth start before its main comparison. The R40 exploratory
-analysis found 26 vs 21 safe deliveries in 28 paired simulation blocks, with
-six wins and one loss for H40_V2 (exact two-sided p = 0.125). Three of the six
-wins also achieved measured withdrawal and full acceptance. The review separates
-development cases from comparisons on fresh blocks.
+R41-B stopped on a native table proximity alarm after 51 of 64 paired
+simulation blocks. Safe deliveries increased from 39 to 46 across the
+completed pairs (two-sided exact p = 0.0654). The SL subset accounted for
+eight additional deliveries. At 40 ms of added delay, SL deliveries went
+from 1 to 5 in six pairs, yet each arm achieved full acceptance just once.
 
-R41-A holds the grasp guard fixed, separates waypoint transitions from time
-budgets, and reserves 64 new pairs for the primary comparison. No physical
-run starts on publication. Main retains the R34 CPU baseline.
+R42-A keeps System0 and the motion skills fixed. It compares two execution
+policies with shared docking and release safeguards, checks transfer to five
+other templates and separates physical withdrawal from public acceptance.
+A separate diagnostic tests the existing wrist yaw command. Publication
+starts no simulation. Main retains the R34 CPU baseline.
 
 ## R35 results and R36 joint study
 

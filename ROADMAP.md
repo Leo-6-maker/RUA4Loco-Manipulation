@@ -16,7 +16,7 @@ controller fixed when comparing these mechanisms. Preserve the original safety r
 - R34 isolates skill improvements, refusal decisions and perception sensitivity. It includes a held-out 90° layout and paired Direct/XR transport checks.
 - The [independent audit](reports/SYS0_R34_AUDIT.md) separates physical windows, declarations and task labels. [Research history](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/blob/48f2bcd61ce0501f36fcba111f06e30bff68a679/ROADMAP.md) remains pinned to the reviewed snapshot.
 
-## R35–R41
+## R35–R42
 
 1. [R35 closeout](reports/SYS0_R35_RESULTS_R36_G0.md) found differences in recovery time and acceptance. Net physical improvement remains open.
 2. [R36 J1](reports/SYS0_R36_J1_REVIEW.md) closed after 22 starts. Arbitration improved acceptance in one delay block. The early stop prevents a general physical reliability claim.
@@ -24,7 +24,8 @@ controller fixed when comparing these mechanisms. Preserve the original safety r
 4. [R38 review](reports/SYS0_R38_REVIEW.md) found two changes to actual actions but no confirmed additional delivery. The run stopped after a pre-grasp exception.
 5. [R39](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/blob/bbeffdefffb93abc5ad9198b2e4c23d9a751e219/reports/r39/REPORT.md) stopped after five starts. The main comparison did not run.
 6. [R40 review](reports/SYS0_R40_REVIEW.md) found a promising delivery signal. The pooled safety claim did not account for paired observations and targeted development cases.
-7. [R41-A](docs/plans/R41A_AGY.md) separates handoff timing from recovery eligibility and compares the full candidate with a guarded baseline in fresh blocks. Wider comparisons with B1 and H1 and tests of transfer remain open.
+7. [R41 review](reports/SYS0_R41_REVIEW.md) finds a promising SL subgroup in a stopped comparison. The other five templates together had one fewer delivery. The separate Q exploration cannot complete the primary sample.
+8. [R42-A](docs/plans/R42A_AGY.md) tests the SL effect in 64 new pairs, checks 40 transfer pairs, and gives agy one independent recovery experiment. Test existing wrist yaw separately. Any later expansion of body control needs its own controller-by-policy comparison.
 
 ## Historical baseline roadmap
 
