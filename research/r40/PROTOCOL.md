@@ -57,4 +57,26 @@ All arms share identical frozen `System0`, `G1`, `H1`, `C2`, `R1`, `S30`, async 
    - Episode native safety stops terminate that episode immediately, verify via `protective_prefix()` and `alarm-contacts.csv`, and score `at42 = 0, safety_stop = 1` without hiding or retrying — enabling fair paired A/B evaluation of safety mechanisms against an unguarded control.
    - Any system-integrity violation (unauthorized write, `false_public`, replay mismatch, lock/asset drift, archive error, or technical exception) halts the entire batch immediately.
 5. **Primary Endpoint**: Strict 42 s independent physical delivery (`at42`, relative steps `[20900, 21000)` all Table B support, 0 pad contact, XY <= 15 mm, speed < 15 mm/s, valid grasp-lift-detach chain, safe). Secondary endpoints: `delivered_exit42`, `signed_success`, `full_acceptance`, `safety_stop`, `min_wrist_a_mm`, recovery count, wall/sim cost per delivery.
-6. **Statistics**: Exact two-sided McNemar test on discordant pairs, stratified paired bootstrap 95% CI (10,000 resamples, seed 40024), worst/best bounds for any unknown/unstarted cells, and full independent zero-native-dependency recount (`python3 -I -B -m research.r40.recount`).
+6. **Statistics**: Exact two-sided McNemar test on discordant pairs, stratified paired bootstrap 95% CI (10,000 resamples, seed 40024), worst/best bounds for any unknown/unstarted cells, and full independent zero-native-dependency recount (`python3 -S -B -m research.r40.recount`).
+
+---
+
+## 5. Protocol Addendum (Post-`40H1` Mechanistic Discovery -> `H40_V2`, `40M2`, `40H2`, `40A1`)
+
+The original Sections 1–4 above were frozen before cell 1 of `40M1` / `40H1`. Two empirical observations during execution led to transparently separated follow-up commits (every stage remained frozen in git prior to its first physical cell):
+
+1. **Universal Pre-Write Stance Hold (`R40_STANCE_HOLD`, frozen prior to `40M1`/`40H1`)**:
+   - A 4-cell pre-`40M1` diagnostic hit an uncaught `ValueError("stance gate")` in `mobile.py` at tick 4162 (`DESCEND_PLACE`) when arm-table contact sway momentarily reached `38.7 mm/s > 35 mm/s` (R39 `S30` only guarded the first `PRE_GRASP`).
+   - Adding a universal pre-write stance hold (`MAX_STANCE_HOLD_TICKS = 30`, applied identically across all R40 arms including `BASE_REC`) resolved this system exception cleanly with zero controller or threshold changes; the diagnostic output was preserved unaltered outside the repository.
+2. **Two New Physical Failure Mechanisms Discovered in `40H1` (`H40` v1 vs `BASE_REC`, 20 fresh pairs)**:
+   - `40H1` tied on `at42` (`17/20` vs `17/20`) while improving `delivered_exit42` (`16/20` vs `15/20`) and speed (`+0.975 s`, `p = 0.0386`).
+   - Forensic inspection of all three `H40` v1 non-deliveries (`R40H1_07`, `R40H1_10`, `R40H1_12`) uncovered two previously unrecognized execution bottlenecks:
+     - **Phantom-drop from frozen `VisionStream` 26.0 mm jaw proxy ceiling (`R40H1_07`, `R40H1_12`)**: on sideways 44 mm cube grasps, the robot physically lifted the cube to `604.6 mm` with `16.0 N` pad force, yet jaw width read `26.918 mm` and `26.047 mm` (exceeding frozen `VisionStream`'s `26.0 mm` ceiling by `0.918 mm` and `0.047 mm`), triggering a false `unrecoverable_drop_off_table` abort. Motivated **`PD`** (`grasp_verify.py`: multi-modal grasp-hold cross-verification requiring `force >= 5.0 N`, `jaw in [8, 36] mm`, `obj_z >= 575 mm`, `tcp-obj <= 55 mm`).
+     - **Mid-air waypoint polishing overhead (`R40H1_10`)**: `2.67 s` spent polishing `PRE_PLACE` / `REGRASP_B_PRE` high above the table caused a ~0.6 s miss at 42 s. Motivated **`WH`** (`grasp_verify.py`: early waypoint-to-descent handoff at `tcp_z >= 595 mm`, `xy <= 22 mm` in `PRE_PLACE` / `18 mm` in `REGRASP_B_PRE`), paired with a calibrated D3 recovery time budget (`8.2 s` ARM / `11.0 s` coupled BASE) forming **`H40_V2`**.
+3. **Disjoint Validation & Ablation Matrix (130 Total Sealed Cells)**:
+   - **`40M1`** (12 cells, DEV): targeted historical mechanism proof pairs (`BASE_REC`, `WG_ONLY`, `CD_ONLY`, `EO_ONLY`, `H40`).
+   - **`40H1`** (40 cells = 20 fresh pairs, Held-Out #1): `BASE_REC` vs `H40` (v1).
+   - **`40M2`** (6 cells = 3 pairs, DEV): `H40` vs `H40_V2` mechanism check on the three `40H1` SL failures (`R40H1_07/10/12`) — strictly DEV, never pooled into held-out metrics.
+   - **`40H2`** (40 cells = 20 brand-new disjoint pairs, Held-Out #2): `BASE_REC` vs `H40_V2` on frozen post-calibration SHA, disjoint in both `(phase, shift)` and `vision_seed` from R36–R39 and `40H1`.
+   - **`40A1`** (32 cells = 8 brand-new disjoint blocks × 4 arms `{BASE_REC, WG_ONLY, H40, H40_V2}`, Held-Out Ablation): single-factor ablation ladder on frozen post-calibration SHA, disjoint from R36–R39, `40H1`, and `40H2`.
+   - **Pre-specified Pooled Fresh Held-Out `H40_V2` Contrast**: `40H2` (20 pairs) + `40A1` (`BASE_REC` vs `H40_V2`, 8 pairs) = **28 strictly disjoint pairs** evaluated on the identical frozen execution commit. DEV stages (`40M1`, `40M2`) are always reported separately.

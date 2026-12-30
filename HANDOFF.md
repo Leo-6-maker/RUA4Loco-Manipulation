@@ -1,10 +1,31 @@
 # RUA 跨账号接手指南
 
-更新于 2026-12-26 · [R34 研究终版](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/blob/16d58043c920a9d83d7629c7e8a712540fb0acad/reports/SYS0_R34.md) · [交接快照](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/tree/48f2bcd61ce0501f36fcba111f06e30bff68a679) · [独立审计](reports/SYS0_R34_AUDIT.md) · [R35 分工](NEXT.md) · [全部分支](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/branches)
+更新于 2026-12-30（`research/r40-agy` 交付更新） · [R40 130 格研究报告](reports/r40/REPORT.md) · [R40 公开账本](reports/r40/ledgers/all_130_cells.csv) · [R40 复算 JSON](reports/r40/recount.json) · [R39 封存报告](reports/r39/REPORT.md) · [R34 研究终版](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/blob/16d58043c920a9d83d7629c7e8a712540fb0acad/reports/SYS0_R34.md) · [全部分支](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/branches)
 
-**科学问题**　在 Go2-X5 移动抓放中，固定底层控制器和可用技能后，执行层何时应该继续、退回底盘重定位、重试或拒绝？分别衡量物理交付、正确拒绝、虚假成功、安全事件与代价。当前实证来自 MuJoCo 仿真。
+**科学问题**　在 Go2-X5 移动抓放中，固定底层控制器（`System0` OCS2 + `WbcBridgeCore` + RL 步态 `policy.pt`）、运动技能库（`G1`）、写前仲裁（`R1`）、可部署带噪视觉流及原生 MuJoCo 安全保护后，Execution Harness 能否显著提升物理安全性、42 秒严格独立交付率（`at42`）、恢复能力与连续技能交接速度？当前实证均来自隔离冷启动 MuJoCo 物理仿真。
 
-## 1　先选版本
+## 0　最新研究进度：R40（分支 `research/r40-agy`，基于 R39 `bbeffdef`）
+
+- **实验规模与冻结提交**：全部 **130 格隔离冷启动真物理实验** 已封存完成（`integrity_fault = 0`，`false_public = 0`，Held-Out 与 R36–R39 全部 162 个历史种子及各阶段之间 100% 互斥）：
+  - `40M1`（DEV 12 格）+ `40H1`（Held-Out #1 40 格，`H40` v1）：冻结执行提交 `1d42a439d0f6cc71ca3e393efa4b2c99800997f1`
+  - `40M2`（DEV 6 格，`H40` vs `H40_V2`）：冻结执行提交 `8d6e743b5611820ab418a29f5af53243ec23d15f`
+  - `40H2`（Held-Out #2 40 格，`BASE_REC` vs `H40_V2`）+ `40A1`（Held-Out 4 臂消融 32 格）：冻结执行提交 `c3acda686d338ace3accac7c4fe4e2460c6049d8`
+- **已验证科学结论**（详见 [R40 报告](reports/r40/REPORT.md) 与 [R40 协议](research/r40/PROTOCOL.md)）：
+  1. **首抓安全突破（显著）**：参考绕卷安全门（`WG`）将全部 130 格的原生 A 桌腕部碰撞停机率由未防护对照组 `BASE_REC` 的 **4/51 (7.84%)** 降至 **0/79 (0.00%)**（双侧精确 Fisher **$p = 0.022$**），4/4 致命碰撞配对腕隙由 `0.014–0.489 mm` 升至 `19.02–20.07 mm` 并全部救回 `at42 = 1`。
+  2. **闭环执行显著提速（高度显著）**：汇总全新 Held-Out（`40H2 + 40A1`，28 组配对）双 `DONE` 15 对中，`H40_V2` **14/15 更快**（`40H2` 为 **11/11**），平均节时 **+2.443 s**（`40H2` **+2.792 s**），符号检验 **$p = 0.000977$**。
+  3. **可靠性提升与审慎边界**：汇总 28 组全新 Held-Out 配对中，`H40_V2` 将 `at42` 从 **21/28 (75.00%)** 提升至 **26/28 (92.86%，+17.86 pp；6 救回 / 1 退化，95% CI `[0.00, +35.71] pp`，McNemar $p = 0.125$)**；困难层 `F3+SL`（18 对）达 **17/18 (94.4%) vs 12/18 (66.7%，+27.8 pp，5 救回 / 0 退化，McNemar $p = 0.0625$)**；`40A1` 4 臂消融中 `H40_V2` 达 **8/8 (100%) `at42`**。
+  4. **公开反例与未触发组件**：`40H1` v1 `at42` 打平（`17/20 vs 17/20`）揭示了冻结 `VisionStream` `26.0 mm` 夹爪代理上限误报；`R40H2_13` 暴露单帧终态验证误通过（真值 `18.816 mm`）；`R40A1_06` 暴露 `WG` 进尺阈值擦边边界（`0.311 mm`，未撞桌）；`CD` 与 `PD` 在 `40H2+40A1` 实跑触发数为 0，当前线上增益归因于 `WG + EO + WH + 校准 D3`。
+- **零依赖独立复算与测试**：
+  ```bash
+  python3 -S -B -m research.r40.recount
+  uv run --locked python -m pytest -q tests/r40
+  uv run --locked --with matplotlib python -m research.r40.plot_figures
+  ```
+- **下一阶段建议（R41）**：① 对称双边多帧 `VERIFY_TERMINAL`（同时护拒绝与通过）+ `WG v2` 临界绕卷硬截断；② 40–60 对扩样确认及大位移 `CD` / 90° L 型工位迁移；③ `RETRACT` 尾段交接压缩以缩小 `exit42` 与 `at42` 差距。
+
+---
+
+## 1　先选版本（历史基线与通用核验）
 
 | 工作 | 入口 | 使用方法 |
 |---|---|---|

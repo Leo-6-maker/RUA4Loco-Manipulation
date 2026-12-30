@@ -6,7 +6,7 @@ import csv
 from collections import defaultdict
 
 from research.r37.records import ROOT
-from research.r40 import design, docking, grasp_verify, policy, verify, windup
+from research.r40 import design, docking, grasp_verify, policy, recount, verify, windup
 
 
 def test_windup_table_a_collision_vs_normal():
@@ -221,3 +221,28 @@ def test_multimodal_grasp_verify_and_waypoint_handoff():
         "PRE_PLACE", (0.425, 1.120, 0.570), (0.425, 1.120)
     )
     assert too_low is False
+
+
+def test_r40_independent_recount_matches_sealed_json():
+    """Verify zero-dep recount matches sealed reports/r40/recount.json and has no private paths."""
+    import json
+
+    computed = recount.recount()
+    sealed_path = ROOT / "reports/r40/recount.json"
+    sealed = json.loads(sealed_path.read_text(encoding="utf-8"))
+    assert computed == sealed
+    assert computed["total_cells"] == 130
+    assert computed["integrity_faults"] == 0
+    assert computed["false_public"] == 0
+    assert computed["heldout_disjoint_verified"] is True
+    assert computed["campaign_safety_wg"]["unguarded_stops"] == 4
+    assert computed["campaign_safety_wg"]["guarded_stops"] == 0
+    assert computed["heldout_pooled_28pairs_v2"]["metrics"]["at42"]["cand"] == 26
+    assert computed["heldout_pooled_28pairs_v2"]["metrics"]["at42"]["ctrl"] == 21
+    assert computed["ablation_40A1"]["H40_V2"]["at42"] == 8
+
+    # Ensure committed R40 public docs contain no host-specific paths
+    for rel in ("reports/r40/REPORT.md", "reports/r40/recount.json", "research/r40/PROTOCOL.md"):
+        text = (ROOT / rel).read_text(encoding="utf-8")
+        assert "/home/leon" not in text
+        assert "C:\\Users" not in text
