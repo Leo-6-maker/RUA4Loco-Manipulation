@@ -210,6 +210,8 @@ def _summarize_cell(folder: Path, cell: dict, report: dict, cost_s: float) -> di
     )
     eo_waits = sum(1 for x in shadow if x.get("kind") == "overlap_v2" and x.get("result") == "WAIT")
     eo_skip_open = sum(1 for x in shadow if x.get("kind") == "skip_open")
+    pd_overrides = sum(1 for x in shadow if x.get("kind") == "grasp_verify" and x.get("held"))
+    wh_handoffs = sum(1 for x in shadow if x.get("kind") == "waypoint_handoff")
     stance_triggers = sum(1 for x in shadow if x.get("kind") == "stance")
 
     # Run 2nd independent physical scorer & measured_exit42 check (frozen R37 retreat.independent)
@@ -289,6 +291,8 @@ def _summarize_cell(folder: Path, cell: dict, report: dict, cost_s: float) -> di
         eo_handoffs=eo_handoffs,
         eo_waits=eo_waits,
         eo_skip_open=eo_skip_open,
+        pd_overrides=pd_overrides,
+        wh_handoffs=wh_handoffs,
         stance_triggers=stance_triggers,
         stance_holds=stance_holds,
         cost_s=round(cost_s, 3),
@@ -437,6 +441,7 @@ def run_stage(stage: str) -> bool:
                 f"base_rep={row['base_repositions']} rec={row['recoveries']} "
                 f"wg={row['wg_triggers']} cd={row['cd_triggers']} mv={row['mv_holds']} "
                 f"eo={row['eo_handoffs']}/{row['eo_skip_open']} "
+                f"pd={row['pd_overrides']} wh={row['wh_handoffs']} "
                 f"phase={row['final_phase']} abort={row['abort_reason']} ({row['cost_s']}s)",
                 flush=True,
             )

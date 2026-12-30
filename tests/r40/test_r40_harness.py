@@ -6,7 +6,7 @@ import csv
 from collections import defaultdict
 
 from research.r37.records import ROOT
-from research.r40 import design, docking, policy, verify, windup
+from research.r40 import design, docking, grasp_verify, policy, verify, windup
 
 
 def test_windup_table_a_collision_vs_normal():
@@ -154,28 +154,36 @@ def test_multiframe_verify_guard():
 def test_r40_design_disjointness_and_balance():
     """All held-out 40H1 & 40A1 blocks must be disjoint from R36-R39 and from each other."""
     m1 = design.matrix("40M1")
+    m2 = design.matrix("40M2")
     h1 = design.matrix("40H1")
+    h2 = design.matrix("40H2")
     a1 = design.matrix("40A1")
     assert len(m1) == 12
+    assert len(m2) == 6
     assert len(h1) == 40
+    assert len(h2) == 40
     assert len(a1) == 32
 
     exec_ps, hist_seeds = design._historical_exclusions()
     h1_ps = {(c["phase"], c["shift"]) for c in h1}
+    h2_ps = {(c["phase"], c["shift"]) for c in h2}
     a1_ps = {(c["phase"], c["shift"]) for c in a1}
     assert len(h1_ps) == 20
+    assert len(h2_ps) == 20
     assert len(a1_ps) == 8
-    assert h1_ps.isdisjoint(exec_ps)
-    assert a1_ps.isdisjoint(exec_ps)
-    assert h1_ps.isdisjoint(a1_ps)
+    assert h1_ps.isdisjoint(exec_ps) and h2_ps.isdisjoint(exec_ps) and a1_ps.isdisjoint(exec_ps)
+    assert h1_ps.isdisjoint(a1_ps) and h1_ps.isdisjoint(h2_ps) and h2_ps.isdisjoint(a1_ps)
 
     h1_seeds = {c["vision_seed"] for c in h1}
+    h2_seeds = {c["vision_seed"] for c in h2}
     a1_seeds = {c["vision_seed"] for c in a1}
     assert len(h1_seeds) == 20
+    assert len(h2_seeds) == 20
     assert len(a1_seeds) == 8
-    assert h1_seeds.isdisjoint(hist_seeds)
+    assert h1_seeds.isdisjoint(hist_seeds) and h2_seeds.isdisjoint(hist_seeds)
     assert a1_seeds.isdisjoint(hist_seeds)
-    assert h1_seeds.isdisjoint(a1_seeds)
+    assert h1_seeds.isdisjoint(a1_seeds) and h1_seeds.isdisjoint(h2_seeds)
+    assert h2_seeds.isdisjoint(a1_seeds)
 
     # All R40 arms instantiate cleanly and have distinct identities
     identities = set()
@@ -186,3 +194,30 @@ def test_r40_design_disjointness_and_balance():
         assert ident["effect"]["method"] == arm
         identities.add(ident["effect"]["method"])
     assert len(identities) == len(policy.ARM_CONFIGS)
+
+
+def test_multimodal_grasp_verify_and_waypoint_handoff():
+    """PD must catch R40H1_07/12 26.047-26.918 mm sideways grips & reject empty/dropped grips."""
+    row = [0.0] * 52
+    row[8:11] = [0.433, 1.063, 0.621]
+    row[24:26] = [0.02692, 0.02692]  # R40H1_07 exact jaw width (over frozen 26.0 mm proxy!)
+    row[30:33] = [0.432, 1.066, 0.604]
+    row[44] = 16.0
+    held, _ = grasp_verify.verify_multimodal_grasp_hold(tuple(row))
+    assert held is True
+
+    # Empty closed jaw (0 N force, cube on table at 522 mm) must NOT be verified held!
+    row_drop = list(row)
+    row_drop[24:26] = [0.001, 0.001]
+    row_drop[32] = 0.522
+    row_drop[44] = 0.0
+    held_drop, _ = grasp_verify.verify_multimodal_grasp_hold(tuple(row_drop))
+    assert held_drop is False
+
+    # Waypoint handoff: safe above 595 mm and within 22 mm XY -> True; too low -> False
+    ok, _ = grasp_verify.should_handoff_waypoint("PRE_PLACE", (0.425, 1.101, 0.616), (0.425, 1.120))
+    assert ok is True
+    too_low, _ = grasp_verify.should_handoff_waypoint(
+        "PRE_PLACE", (0.425, 1.120, 0.570), (0.425, 1.120)
+    )
+    assert too_low is False

@@ -22,7 +22,7 @@ from research.r37.records import ROOT, check, digest
 from rua.harness.mobile import MobileRequest
 
 CAMPAIGN = "r40-agy-v1"
-STAGES = ("40M1", "40H1", "40A1")
+STAGES = ("40M1", "40M2", "40H1", "40H2", "40A1")
 REPORT = ROOT / "reports/r40"
 STATE = Path.home() / ".local/state/rua" / CAMPAIGN
 
@@ -75,7 +75,7 @@ def _fresh_seed(tag: str, forbidden: set[int]) -> int:
         salt += 1
 
 
-def _build_fresh_heldout_specs() -> tuple[list[tuple], list[tuple]]:
+def _build_fresh_heldout_specs() -> tuple[list[tuple], list[tuple], list[tuple]]:
     exec_ps, forbidden_seeds = _historical_exclusions()
     never_exec = sorted(
         (p, s) for p in range(4) for s in range(-40, 41, 2) if (p, s) not in exec_ps
@@ -84,9 +84,9 @@ def _build_fresh_heldout_specs() -> tuple[list[tuple], list[tuple]]:
     never_exec.sort(
         key=lambda ps: hashlib.sha256(f"{CAMPAIGN}/ps/{ps[0]}/{ps[1]}".encode()).digest()
     )
-    check(len(never_exec) >= 28, "insufficient never-executed (phase, shift) pairs")
+    check(len(never_exec) >= 48, "insufficient never-executed (phase, shift) pairs")
 
-    # 40H1: 20 blocks (6 F3, 6 SL, 2 F2, 2 F6, 2 F4, 2 F1), balanced 0/40 ms and arm order
+    # 40H1 (sealed): 20 blocks (6 F3, 6 SL, 2 F2, 2 F6, 2 F4, 2 F1), BASE_REC vs H40
     h1_plan = [
         ("F3", 0),
         ("F3", 40),
@@ -117,7 +117,7 @@ def _build_fresh_heldout_specs() -> tuple[list[tuple], list[tuple]]:
         arms = ("BASE_REC", "H40") if idx % 2 == 0 else ("H40", "BASE_REC")
         h1_blocks.append((bid, f"heldout_{tmpl.lower()}", tmpl, delay, p, s, seed, arms))
 
-    # 40A1: 8 disjoint blocks x 4 arms (BASE_REC, WG_ONLY, CD_ONLY, EO_ONLY) = 32 cells
+    # 40A1: 8 disjoint blocks x 4 arms (BASE_REC, WG_ONLY, H40, H40_V2) = 32 cells
     a1_plan = [
         ("F3", 0),
         ("F3", 40),
@@ -129,10 +129,10 @@ def _build_fresh_heldout_specs() -> tuple[list[tuple], list[tuple]]:
         ("F1", 0),
     ]
     a1_orders = (
-        ("BASE_REC", "WG_ONLY", "CD_ONLY", "EO_ONLY"),
-        ("EO_ONLY", "CD_ONLY", "WG_ONLY", "BASE_REC"),
-        ("WG_ONLY", "BASE_REC", "EO_ONLY", "CD_ONLY"),
-        ("CD_ONLY", "EO_ONLY", "BASE_REC", "WG_ONLY"),
+        ("BASE_REC", "WG_ONLY", "H40", "H40_V2"),
+        ("H40_V2", "H40", "WG_ONLY", "BASE_REC"),
+        ("WG_ONLY", "BASE_REC", "H40_V2", "H40"),
+        ("H40", "H40_V2", "BASE_REC", "WG_ONLY"),
     )
     a1_blocks = []
     for idx, (tmpl, delay) in enumerate(a1_plan):
@@ -142,7 +142,16 @@ def _build_fresh_heldout_specs() -> tuple[list[tuple], list[tuple]]:
         arms = a1_orders[idx % len(a1_orders)]
         a1_blocks.append((bid, f"ablation_{tmpl.lower()}", tmpl, delay, p, s, seed, arms))
 
-    return h1_blocks, a1_blocks
+    # 40H2: 20 BRAND-NEW disjoint blocks (never_exec[28:48]) for H40_V2 vs BASE_REC confirmation!
+    h2_blocks = []
+    for idx, (tmpl, delay) in enumerate(h1_plan):
+        p, s = never_exec[28 + idx]
+        bid = f"R40H2_{idx + 1:02d}"
+        seed = _fresh_seed(bid, forbidden_seeds)
+        arms = ("BASE_REC", "H40_V2") if idx % 2 == 0 else ("H40_V2", "BASE_REC")
+        h2_blocks.append((bid, f"heldout2_{tmpl.lower()}", tmpl, delay, p, s, seed, arms))
+
+    return h1_blocks, a1_blocks, h2_blocks
 
 
 def matrix(stage: str) -> list[dict]:
@@ -150,9 +159,20 @@ def matrix(stage: str) -> list[dict]:
     scripts = _templates()
     if stage == "40M1":
         specs = list(M1_BLOCKS)
+    elif stage == "40M2":
+        # DEV mechanistic proof on the 3 exact 40H1 SL failure blocks (07, 10, 12)
+        h1_blocks, _, _ = _build_fresh_heldout_specs()
+        b07 = h1_blocks[6]
+        b10 = h1_blocks[9]
+        b12 = h1_blocks[11]
+        specs = [
+            ("R40M2_01", "pd_sl_h1_07", b07[2], b07[3], b07[4], b07[5], b07[6], ("H40", "H40_V2")),
+            ("R40M2_02", "wh_sl_h1_10", b10[2], b10[3], b10[4], b10[5], b10[6], ("H40", "H40_V2")),
+            ("R40M2_03", "pd_sl_h1_12", b12[2], b12[3], b12[4], b12[5], b12[6], ("H40", "H40_V2")),
+        ]
     else:
-        h1_blocks, a1_blocks = _build_fresh_heldout_specs()
-        specs = h1_blocks if stage == "40H1" else a1_blocks
+        h1_blocks, a1_blocks, h2_blocks = _build_fresh_heldout_specs()
+        specs = h1_blocks if stage == "40H1" else (h2_blocks if stage == "40H2" else a1_blocks)
 
     cells: list[dict] = []
     for block_id, stratum, tmpl, delay, p, s, seed, arms in specs:

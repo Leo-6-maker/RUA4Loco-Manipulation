@@ -21,15 +21,16 @@ from research.r39.overlap import action as overlap_action
 from research.r39.stance import Approach, eligible
 from rua.harness.mobile import IDLE, standing
 
-from . import docking, verify, windup
+from . import docking, grasp_verify, verify, windup
 
 ARM_CONFIGS: dict[str, dict[str, bool]] = {
-    "BASE": dict(allow_rec=False, wg=False, mv=False, cd=False, eo=False),
-    "BASE_REC": dict(allow_rec=True, wg=False, mv=False, cd=False, eo=False),
-    "WG_ONLY": dict(allow_rec=True, wg=True, mv=False, cd=False, eo=False),
-    "CD_ONLY": dict(allow_rec=True, wg=True, mv=True, cd=True, eo=False),
-    "EO_ONLY": dict(allow_rec=True, wg=True, mv=False, cd=False, eo=True),
-    "H40": dict(allow_rec=True, wg=True, mv=True, cd=True, eo=True),
+    "BASE": dict(allow_rec=False, wg=False, mv=False, cd=False, eo=False, pd=False, wh=False),
+    "BASE_REC": dict(allow_rec=True, wg=False, mv=False, cd=False, eo=False, pd=False, wh=False),
+    "WG_ONLY": dict(allow_rec=True, wg=True, mv=False, cd=False, eo=False, pd=False, wh=False),
+    "CD_ONLY": dict(allow_rec=True, wg=True, mv=True, cd=True, eo=False, pd=False, wh=False),
+    "EO_ONLY": dict(allow_rec=True, wg=True, mv=False, cd=False, eo=True, pd=False, wh=False),
+    "H40": dict(allow_rec=True, wg=True, mv=True, cd=True, eo=True, pd=False, wh=False),
+    "H40_V2": dict(allow_rec=True, wg=True, mv=True, cd=True, eo=True, pd=True, wh=True),
 }
 
 
@@ -50,6 +51,8 @@ class R40Policy(Approach):
         self.use_mv = cfg["mv"]
         self.use_cd = cfg["cd"]
         self.use_eo = cfg["eo"]
+        self.use_pd = cfg["pd"]
+        self.use_wh = cfg["wh"]
         self._binding["effect"].update(
             method=arm,
             stance="S30",
@@ -63,6 +66,12 @@ class R40Policy(Approach):
             r40_docking=sha(docking.__file__),
             r40_verify=sha(verify.__file__),
         )
+        if self.use_pd or self.use_wh:
+            self._binding["effect"].update(
+                use_pd=self.use_pd,
+                use_wh=self.use_wh,
+                r40_grasp_verify=sha(grasp_verify.__file__),
+            )
 
         # WG: grasp descent tracking (DESCEND_GRASP & REGRASP_B_DESCEND)
         self._grasp_steps: tuple[Applied, ...] = ()
@@ -511,6 +520,91 @@ class R40Policy(Approach):
             wg_out = self._evaluate_wg(before, row, packet, source)
             if wg_out is not None:
                 return wg_out
+
+        # 1b. PD: Multi-modal grasp-hold cross-verification against phantom drops
+        # (fixes frozen VisionStream 26.0 mm jaw ceiling misclassifying 44 mm sideways
+        # cube grasps held at 16 N in mid-air as drops in CHECK_ALIGN_B or LIFT).
+        if (
+            self.use_pd
+            and before.phase in ("CHECK_ALIGN_B", "LIFT")
+            and after.phase == "RECOVER_WAIT_DROP"
+            and not packet[0]
+            and eligible(row)
+        ):
+            held, diag = grasp_verify.verify_multimodal_grasp_hold(row)
+            self.shadow.append(
+                dict(kind="grasp_verify", tick=int(row[0]), phase=before.phase, held=held, **diag)
+            )
+            if held:
+                f = self._common.unpack_feed(row)
+                t = f["tick"]
+                t_rem_s = max(0.0, (before.duration_ticks - t) * 0.01)
+                m = deepcopy(before)
+                m.stale_wait_ticks = 0
+                if before.phase == "LIFT":
+                    m.place_xy = m.active_slot_b_xy.copy()
+                    dock_b = m._dock_for_target(m.place_xy, m.station_b_yaw)
+                    m._decide(t, "R40_PD", "override_phantom_drop_lift", **diag)
+                    m._start_walk(
+                        f,
+                        dock_b,
+                        m.station_b_yaw,
+                        next_phase="CHECK_ALIGN_B",
+                        is_carry=True,
+                        tag="carry_a_to_b",
+                    )
+                    return m, IDLE, 0, "R40_PD_CARRY"
+                m.place_xy = m.active_slot_b_xy.copy()
+                m._decide(t, "R40_PD", "override_phantom_drop_b", **diag)
+                if m._decide_base_vs_arm(f, m.place_xy, m.station_b_yaw, "station_b", t_rem_s):
+                    m.base_reposition_count += 1
+                    m.recovery_actions += 1
+                    dock_b = m._dock_for_target(m.place_xy, m.station_b_yaw)
+                    m._start_walk(
+                        f,
+                        dock_b,
+                        m.station_b_yaw,
+                        next_phase="CHECK_ALIGN_B",
+                        is_carry=True,
+                        tag="reposition_b",
+                    )
+                    return m, IDLE, 0, "R40_PD_REPOSITION"
+                m._go("PRE_PLACE", t)
+                return m, IDLE, 0, "R40_PD_PRE_PLACE"
+
+        # 1c. WH: Early free-space waypoint-to-descent handoff (PRE_PLACE & REGRASP_B_PRE)
+        if (
+            self.use_wh
+            and before.phase in ("PRE_PLACE", "REGRASP_B_PRE")
+            and packet[0] == 1
+            and eligible(row)
+            and standing(row)
+        ):
+            tgt_xy = (
+                (float(before.place_xy[0]), float(before.place_xy[1]))
+                if before.phase == "PRE_PLACE"
+                else (float(before.grasp_xy[0]), float(before.grasp_xy[1]))
+            )
+            handoff_ok, diag = grasp_verify.should_handoff_waypoint(
+                before.phase, (row[8], row[9], row[10]), tgt_xy
+            )
+            if handoff_ok:
+                t = int(row[0])
+                m = deepcopy(before)
+                m.stale_wait_ticks = 0
+                next_ph = "DESCEND_PLACE" if before.phase == "PRE_PLACE" else "REGRASP_B_DESCEND"
+                m._decide(t, "R40_WH", "handoff_" + next_ph.lower(), **diag)
+                m._go(next_ph, t)
+                self.shadow.append(
+                    dict(
+                        kind="waypoint_handoff",
+                        tick=t,
+                        phase=before.phase,
+                        next_phase=next_ph,
+                        **diag,
+                    )
+                )
+                return m, IDLE, 0, "R40_WH_" + next_ph
 
         # 2. EO: Skip redundant GRIP_OPEN in REGRASP_B_OPEN when gripper is already open
         if (
