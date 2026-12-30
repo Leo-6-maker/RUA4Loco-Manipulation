@@ -26,6 +26,7 @@ import numpy as np
 from research.r35b.b2.intake import digest, load, require, same
 from research.r36_joint.launch import _exchange
 from research.r36b import evidence
+from research.r36b.allocation import goal_history
 from research.r36b.g1 import grade as g1_grade
 from research.r37 import authority, deadline, island
 from research.r37.records import ROOT, check, save, sha
@@ -48,32 +49,40 @@ class _R42ASupervisor:
         require(
             type(task) is MobileTask
             and req == request_for(cell)
-            and folder.name == req.task_id == cell["run_id"],
-            "unregistered R42-A task",
+            and req.task_id == cell["run_id"]
+            and req.max_retries == 3
+            and req.goal_xy == goal_history(cell["template"])[0][1],
+            "foreign R42-A runtime",
+        )
+        require(
+            type(session_id) is str and session_id and not (folder / "physical.json").exists(),
+            "late binding",
         )
         self.task = task
+        self.folder = folder
         self.start_ns = start_ns
         self.binding = dict(
             task_id=req.task_id,
-            run_id=cell["run_id"],
+            run_id=req.task_id,
             session_id=session_id,
-            assignment_sha256=digest(cell),
-            ticket=sha(g1_grade._ticket(folder)),
+            assignment_sha256=g1_grade._hash(cell),
+            ticket=digest(g1_grade._ticket(folder)),
         )
+        task._enrol(self)
         g1_grade._write(folder / "binding.json", self.binding)
 
 
-def _finish(folder: Path, cell: dict, supervisor, *, selector=policy.select):
-    p = g1_grade._physical(folder, cell)
-    code = load(folder / "termination.json")["exit_code"]
-    out = {k: None for k in g1_grade.CRITERIA}
+def _finish(folder: Path, cell: dict, supervisor: _R42ASupervisor | None, *, selector):
+    termination = load(folder / "termination.json")
+    p = load(folder / "physical.json")
+    require(termination["physical"] == g1_grade._hash(p), "unbound physical result")
+    out = g1_grade._empty()
+    protected = p["safety_stop"] is True
     errors: list[str] = []
-    technical = False
-    protected = (
-        bool(p.get("safety_stop"))
-        or code == 2
-        or (supervisor is not None and supervisor.task.query().status == "safety")
-    )
+    code = termination["exit_code"]
+    technical = type(code) is not int or code not in (0, 2) or (code == 2 and not protected)
+    if supervisor is not None and supervisor.folder == folder:
+        protected |= supervisor.task.query().status == "safety"
     try:
         require(g1_grade._sources(folder) == p["sources"], "changed streams")
         require(supervisor is not None, "missing supervisor")

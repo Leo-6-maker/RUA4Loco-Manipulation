@@ -226,3 +226,28 @@ def test_section8_three_mandatory_offline_stop_counterexamples(
     near_deadline = datetime(2026, 12, 30, 20, 30, 0, tzinfo=UTC)
     with pytest.raises(ValueError, match="cutoff"):
         design.check_window_and_stop("C", now_utc=near_deadline, base=tmp_path)
+
+
+def test_r42a_execution_and_supervisor_binding_smoke(tmp_path: Path):
+    import socket
+
+    from research.r36b.g1 import grade as g1_grade
+    from research.r42a import runner, runtime
+
+    cell = design.expand_stage("S")[0]
+    folder = tmp_path / cell["run_id"]
+    folder.mkdir(parents=True)
+    g1_grade._write(g1_grade._ticket(folder), dict(run_id=cell["run_id"], test=True))
+    ch, peer = socket.socketpair(socket.AF_UNIX, socket.SOCK_SEQPACKET)
+    try:
+        ex = runtime.R42AExecution(cell, ch, 12345, folder, selector=policy.select)
+        sup = runner._R42ASupervisor(folder, cell, ex.task, ex.s.session_id, 1000)
+        assert sup.binding["run_id"] == cell["run_id"]
+        assert (folder / "binding.json").is_file()
+        b = ex.binding("owner-test")
+        assert b["contract"] == "R42A/harness-v1"
+        assert b["policy"]["effect"]["method"] == cell["arm"]
+        ex.s.close()
+    finally:
+        ch.close()
+        peer.close()
