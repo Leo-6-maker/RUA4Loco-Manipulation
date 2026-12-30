@@ -1,0 +1,1105 @@
+{
+  "blocks_sha256": "e898bc39bcbb635bd68cf025faddf3881ffa0c69a632527cad225599355347f7",
+  "descriptive_six_template_equal_weight": {
+    "J_mean_diff_pp": 8.0729,
+    "at42_mean_diff_pp": 11.9792,
+    "note": "Descriptive only; never pooled with primary Stage C test."
+  },
+  "stage_c": {
+    "J": {
+      "bootstrap_95ci_pp": [
+        1.5625,
+        20.3125
+      ],
+      "both_0": 40,
+      "both_1": 11,
+      "candidate": 21,
+      "candidate_rate": 0.328125,
+      "control": 14,
+      "control_rate": 0.21875,
+      "diff_pp": 10.9375,
+      "losses": 3,
+      "mcnemar_two_sided_p": 0.09228516,
+      "n_pairs": 64,
+      "wins": 10
+    },
+    "J_bounds": {
+      "bounds_pairs": [
+        7,
+        7
+      ],
+      "bounds_pp": [
+        10.9375,
+        10.9375
+      ],
+      "complete_pairs": 64,
+      "half_pairs": 0,
+      "planned_pairs": 64,
+      "unstarted_pairs": 0
+    },
+    "at42": {
+      "bootstrap_95ci_pp": [
+        9.375,
+        34.375
+      ],
+      "both_0": 22,
+      "both_1": 22,
+      "candidate": 39,
+      "candidate_rate": 0.609375,
+      "control": 25,
+      "control_rate": 0.390625,
+      "diff_pp": 21.875,
+      "losses": 3,
+      "mcnemar_two_sided_p": 0.00257683,
+      "n_pairs": 64,
+      "wins": 17
+    },
+    "at42_bounds": {
+      "bounds_pairs": [
+        14,
+        14
+      ],
+      "bounds_pp": [
+        21.875,
+        21.875
+      ],
+      "complete_pairs": 64,
+      "half_pairs": 0,
+      "planned_pairs": 64,
+      "unstarted_pairs": 0
+    },
+    "by_delay": {
+      "0ms": {
+        "J": {
+          "both_0": 13,
+          "both_1": 11,
+          "candidate": 18,
+          "candidate_rate": 0.5625,
+          "control": 12,
+          "control_rate": 0.375,
+          "diff_pp": 18.75,
+          "losses": 1,
+          "mcnemar_two_sided_p": 0.0703125,
+          "n_pairs": 32,
+          "wins": 7
+        },
+        "at42": {
+          "both_0": 5,
+          "both_1": 16,
+          "candidate": 25,
+          "candidate_rate": 0.78125,
+          "control": 18,
+          "control_rate": 0.5625,
+          "diff_pp": 21.875,
+          "losses": 2,
+          "mcnemar_two_sided_p": 0.06542969,
+          "n_pairs": 32,
+          "wins": 9
+        },
+        "delivered_exit42": {
+          "both_0": 8,
+          "both_1": 12,
+          "candidate": 22,
+          "candidate_rate": 0.6875,
+          "control": 14,
+          "control_rate": 0.4375,
+          "diff_pp": 25.0,
+          "losses": 2,
+          "mcnemar_two_sided_p": 0.03857422,
+          "n_pairs": 32,
+          "wins": 10
+        },
+        "full_acceptance": {
+          "both_0": 13,
+          "both_1": 11,
+          "candidate": 18,
+          "candidate_rate": 0.5625,
+          "control": 12,
+          "control_rate": 0.375,
+          "diff_pp": 18.75,
+          "losses": 1,
+          "mcnemar_two_sided_p": 0.0703125,
+          "n_pairs": 32,
+          "wins": 7
+        },
+        "time_cost": {
+          "candidate_mean_s": 40.7425,
+          "control_mean_s": 41.0519,
+          "faster": 17,
+          "mean_saved_s": 0.3094,
+          "median_saved_s": 0.09,
+          "n_pairs": 32,
+          "sign_test_two_sided_p": 0.00072861,
+          "slower": 2,
+          "ties": 13
+        }
+      },
+      "40ms": {
+        "J": {
+          "both_0": 27,
+          "both_1": 0,
+          "candidate": 3,
+          "candidate_rate": 0.09375,
+          "control": 2,
+          "control_rate": 0.0625,
+          "diff_pp": 3.125,
+          "losses": 2,
+          "mcnemar_two_sided_p": 1.0,
+          "n_pairs": 32,
+          "wins": 3
+        },
+        "at42": {
+          "both_0": 17,
+          "both_1": 6,
+          "candidate": 14,
+          "candidate_rate": 0.4375,
+          "control": 7,
+          "control_rate": 0.21875,
+          "diff_pp": 21.875,
+          "losses": 1,
+          "mcnemar_two_sided_p": 0.0390625,
+          "n_pairs": 32,
+          "wins": 8
+        },
+        "delivered_exit42": {
+          "both_0": 23,
+          "both_1": 1,
+          "candidate": 7,
+          "candidate_rate": 0.21875,
+          "control": 3,
+          "control_rate": 0.09375,
+          "diff_pp": 12.5,
+          "losses": 2,
+          "mcnemar_two_sided_p": 0.2890625,
+          "n_pairs": 32,
+          "wins": 6
+        },
+        "full_acceptance": {
+          "both_0": 27,
+          "both_1": 0,
+          "candidate": 3,
+          "candidate_rate": 0.09375,
+          "control": 2,
+          "control_rate": 0.0625,
+          "diff_pp": 3.125,
+          "losses": 2,
+          "mcnemar_two_sided_p": 1.0,
+          "n_pairs": 32,
+          "wins": 3
+        },
+        "time_cost": {
+          "candidate_mean_s": 41.6366,
+          "control_mean_s": 41.9497,
+          "faster": 3,
+          "mean_saved_s": 0.3131,
+          "median_saved_s": 0.0,
+          "n_pairs": 32,
+          "sign_test_two_sided_p": 1.0,
+          "slower": 2,
+          "ties": 27
+        }
+      }
+    },
+    "complete_pairs": 64,
+    "conditional_both_credible_time": {
+      "candidate_mean_s": 39.4255,
+      "control_mean_s": 39.3091,
+      "faster": 10,
+      "mean_saved_s": -0.1164,
+      "median_saved_s": 0.97,
+      "n_pairs": 11,
+      "sign_test_two_sided_p": 0.01171875,
+      "slower": 1,
+      "ties": 0
+    },
+    "delivered_exit42": {
+      "both_0": 31,
+      "both_1": 13,
+      "candidate": 29,
+      "candidate_rate": 0.453125,
+      "control": 17,
+      "control_rate": 0.265625,
+      "diff_pp": 18.75,
+      "losses": 4,
+      "mcnemar_two_sided_p": 0.01181793,
+      "n_pairs": 64,
+      "wins": 16
+    },
+    "false_public": 0,
+    "full_acceptance": {
+      "both_0": 40,
+      "both_1": 11,
+      "candidate": 21,
+      "candidate_rate": 0.328125,
+      "control": 14,
+      "control_rate": 0.21875,
+      "diff_pp": 10.9375,
+      "losses": 3,
+      "mcnemar_two_sided_p": 0.09228516,
+      "n_pairs": 64,
+      "wins": 10
+    },
+    "integrity_faults": 0,
+    "measured_exit42": {
+      "both_0": 23,
+      "both_1": 17,
+      "candidate": 32,
+      "candidate_rate": 0.5,
+      "control": 26,
+      "control_rate": 0.40625,
+      "diff_pp": 9.375,
+      "losses": 9,
+      "mcnemar_two_sided_p": 0.30745625,
+      "n_pairs": 64,
+      "wins": 15
+    },
+    "n_cells": 128,
+    "safety_stops": 0,
+    "time_cost": {
+      "bootstrap_95ci_s": [
+        -0.214219,
+        0.785
+      ],
+      "candidate_mean_s": 41.1895,
+      "control_mean_s": 41.5008,
+      "faster": 20,
+      "mean_saved_s": 0.3112,
+      "median_saved_s": 0.0,
+      "n_pairs": 64,
+      "sign_test_two_sided_p": 0.00154388,
+      "slower": 4,
+      "ties": 40
+    }
+  },
+  "stage_d": {
+    "J": {
+      "both_0": 5,
+      "both_1": 1,
+      "candidate": 3,
+      "candidate_rate": 0.375,
+      "control": 1,
+      "control_rate": 0.125,
+      "diff_pp": 25.0,
+      "losses": 0,
+      "mcnemar_two_sided_p": 0.5,
+      "n_pairs": 8,
+      "wins": 2
+    },
+    "J_bounds": {
+      "bounds_pairs": [
+        2,
+        2
+      ],
+      "bounds_pp": [
+        25.0,
+        25.0
+      ],
+      "complete_pairs": 8,
+      "half_pairs": 0,
+      "planned_pairs": 8,
+      "unstarted_pairs": 0
+    },
+    "at42": {
+      "both_0": 3,
+      "both_1": 2,
+      "candidate": 5,
+      "candidate_rate": 0.625,
+      "control": 2,
+      "control_rate": 0.25,
+      "diff_pp": 37.5,
+      "losses": 0,
+      "mcnemar_two_sided_p": 0.25,
+      "n_pairs": 8,
+      "wins": 3
+    },
+    "at42_bounds": {
+      "bounds_pairs": [
+        3,
+        3
+      ],
+      "bounds_pp": [
+        37.5,
+        37.5
+      ],
+      "complete_pairs": 8,
+      "half_pairs": 0,
+      "planned_pairs": 8,
+      "unstarted_pairs": 0
+    },
+    "complete_pairs": 8,
+    "delivered_exit42": {
+      "both_0": 4,
+      "both_1": 1,
+      "candidate": 4,
+      "candidate_rate": 0.5,
+      "control": 1,
+      "control_rate": 0.125,
+      "diff_pp": 37.5,
+      "losses": 0,
+      "mcnemar_two_sided_p": 0.25,
+      "n_pairs": 8,
+      "wins": 3
+    },
+    "false_public": 0,
+    "full_acceptance": {
+      "both_0": 5,
+      "both_1": 1,
+      "candidate": 3,
+      "candidate_rate": 0.375,
+      "control": 1,
+      "control_rate": 0.125,
+      "diff_pp": 25.0,
+      "losses": 0,
+      "mcnemar_two_sided_p": 0.5,
+      "n_pairs": 8,
+      "wins": 2
+    },
+    "gate": {
+      "false_public": 0,
+      "integrity_faults": 0,
+      "intervened_blocks": [
+        "R42B_D01",
+        "R42B_D04",
+        "R42B_D06"
+      ],
+      "n_cells": 16,
+      "passed": true,
+      "safety_stops": 0,
+      "v_delivered_l_failed_blocks": []
+    },
+    "integrity_faults": 0,
+    "measured_exit42": {
+      "both_0": 3,
+      "both_1": 1,
+      "candidate": 5,
+      "candidate_rate": 0.625,
+      "control": 1,
+      "control_rate": 0.125,
+      "diff_pp": 50.0,
+      "losses": 0,
+      "mcnemar_two_sided_p": 0.125,
+      "n_pairs": 8,
+      "wins": 4
+    },
+    "n_cells": 16,
+    "safety_stops": 0,
+    "time_cost": {
+      "candidate_mean_s": 41.6825,
+      "control_mean_s": 41.8,
+      "faster": 2,
+      "mean_saved_s": 0.1175,
+      "median_saved_s": 0.0,
+      "n_pairs": 8,
+      "sign_test_two_sided_p": 1.0,
+      "slower": 1,
+      "ties": 5
+    }
+  },
+  "stage_l": {
+    "J": {
+      "bootstrap_95ci_pp": [
+        -40.0,
+        40.0
+      ],
+      "both_0": 3,
+      "both_1": 0,
+      "candidate": 1,
+      "candidate_rate": 0.2,
+      "control": 1,
+      "control_rate": 0.2,
+      "diff_pp": 0.0,
+      "losses": 1,
+      "mcnemar_two_sided_p": 1.0,
+      "n_pairs": 5,
+      "wins": 1
+    },
+    "J_bounds": {
+      "bounds_pairs": [
+        -19,
+        19
+      ],
+      "bounds_pp": [
+        -79.1667,
+        79.1667
+      ],
+      "complete_pairs": 5,
+      "half_pairs_known": 0,
+      "half_pairs_unknown": 1,
+      "planned_pairs": 24,
+      "unstarted_pairs": 18
+    },
+    "at42": {
+      "bootstrap_95ci_pp": [
+        -100.0,
+        20.0
+      ],
+      "both_0": 0,
+      "both_1": 0,
+      "candidate": 1,
+      "candidate_rate": 0.2,
+      "control": 4,
+      "control_rate": 0.8,
+      "diff_pp": -60.0,
+      "losses": 4,
+      "mcnemar_two_sided_p": 0.375,
+      "n_pairs": 5,
+      "wins": 1
+    },
+    "at42_bounds": {
+      "bounds_pairs": [
+        -22,
+        15
+      ],
+      "bounds_pp": [
+        -91.6667,
+        62.5
+      ],
+      "complete_pairs": 5,
+      "half_pairs_known": 1,
+      "half_pairs_unknown": 0,
+      "planned_pairs": 24,
+      "unstarted_pairs": 18
+    },
+    "complete_pairs": 5,
+    "delivered_exit42": {
+      "both_0": 2,
+      "both_1": 0,
+      "candidate": 1,
+      "candidate_rate": 0.2,
+      "control": 2,
+      "control_rate": 0.4,
+      "diff_pp": -20.0,
+      "losses": 2,
+      "mcnemar_two_sided_p": 1.0,
+      "n_pairs": 5,
+      "wins": 1
+    },
+    "false_public_known": 0,
+    "false_public_unknown": 1,
+    "full_acceptance": {
+      "both_0": 3,
+      "both_1": 0,
+      "candidate": 1,
+      "candidate_rate": 0.2,
+      "control": 1,
+      "control_rate": 0.2,
+      "diff_pp": 0.0,
+      "losses": 1,
+      "mcnemar_two_sided_p": 1.0,
+      "n_pairs": 5,
+      "wins": 1
+    },
+    "integrity_faults": 1,
+    "measured_exit42": {
+      "both_0": 2,
+      "both_1": 0,
+      "candidate": 1,
+      "candidate_rate": 0.2,
+      "control": 2,
+      "control_rate": 0.4,
+      "diff_pp": -20.0,
+      "losses": 2,
+      "mcnemar_two_sided_p": 1.0,
+      "n_pairs": 5,
+      "wins": 1
+    },
+    "n_cells_started": 11,
+    "n_cells_unstarted": 37,
+    "retention_criterion_met": false,
+    "retention_note": "Halted at L #11 (R42B_L06 V, late rx_tick=4200 integrity_fault). Across 5 complete out-of-sample pairs: at42 V 4/5 -> L 1/5 (1W/4L), J V 1/5 -> L 1/5 (1W/1L). Does NOT meet retention threshold (J +3 pairs, at42 >= 0).",
+    "safety_stops": 0,
+    "time_cost": {
+      "bootstrap_95ci_s": [
+        -0.804,
+        1.104
+      ],
+      "candidate_mean_s": 41.498,
+      "control_mean_s": 41.598,
+      "faster": 1,
+      "mean_saved_s": 0.1,
+      "median_saved_s": 0.0,
+      "n_pairs": 5,
+      "sign_test_two_sided_p": 1.0,
+      "slower": 1,
+      "ties": 3
+    },
+    "unknown_acceptance_cells": 1
+  },
+  "stage_s": {
+    "J": {
+      "both_0": 5,
+      "both_1": 0,
+      "candidate": 3,
+      "candidate_rate": 0.375,
+      "control": 0,
+      "control_rate": 0.0,
+      "diff_pp": 37.5,
+      "losses": 0,
+      "mcnemar_two_sided_p": 0.25,
+      "n_pairs": 8,
+      "wins": 3
+    },
+    "J_bounds": {
+      "bounds_pairs": [
+        3,
+        3
+      ],
+      "bounds_pp": [
+        37.5,
+        37.5
+      ],
+      "complete_pairs": 8,
+      "half_pairs": 0,
+      "planned_pairs": 8,
+      "unstarted_pairs": 0
+    },
+    "at42": {
+      "both_0": 2,
+      "both_1": 1,
+      "candidate": 6,
+      "candidate_rate": 0.75,
+      "control": 1,
+      "control_rate": 0.125,
+      "diff_pp": 62.5,
+      "losses": 0,
+      "mcnemar_two_sided_p": 0.0625,
+      "n_pairs": 8,
+      "wins": 5
+    },
+    "at42_bounds": {
+      "bounds_pairs": [
+        5,
+        5
+      ],
+      "bounds_pp": [
+        62.5,
+        62.5
+      ],
+      "complete_pairs": 8,
+      "half_pairs": 0,
+      "planned_pairs": 8,
+      "unstarted_pairs": 0
+    },
+    "complete_pairs": 8,
+    "delivered_exit42": {
+      "both_0": 3,
+      "both_1": 0,
+      "candidate": 5,
+      "candidate_rate": 0.625,
+      "control": 0,
+      "control_rate": 0.0,
+      "diff_pp": 62.5,
+      "losses": 0,
+      "mcnemar_two_sided_p": 0.0625,
+      "n_pairs": 8,
+      "wins": 5
+    },
+    "false_public": 0,
+    "full_acceptance": {
+      "both_0": 5,
+      "both_1": 0,
+      "candidate": 3,
+      "candidate_rate": 0.375,
+      "control": 0,
+      "control_rate": 0.0,
+      "diff_pp": 37.5,
+      "losses": 0,
+      "mcnemar_two_sided_p": 0.25,
+      "n_pairs": 8,
+      "wins": 3
+    },
+    "gate": {
+      "b_arrived_pre_place_blocks": [
+        "R42B_S01",
+        "R42B_S03",
+        "R42B_S04",
+        "R42B_S05",
+        "R42B_S06",
+        "R42B_S07",
+        "R42B_S08"
+      ],
+      "false_public": 0,
+      "integrity_faults": 0,
+      "min_nose_a_raw_mm": 19.284,
+      "min_nose_b_raw_mm": 38.06,
+      "n_cells": 16,
+      "passed": true,
+      "safety_stops": 0,
+      "v_arrived_pre_place_blocks": [
+        "R42B_S01",
+        "R42B_S03",
+        "R42B_S04",
+        "R42B_S05",
+        "R42B_S06",
+        "R42B_S07",
+        "R42B_S08"
+      ],
+      "wg_retract_unverified": 0
+    },
+    "integrity_faults": 0,
+    "measured_exit42": {
+      "both_0": 3,
+      "both_1": 1,
+      "candidate": 5,
+      "candidate_rate": 0.625,
+      "control": 1,
+      "control_rate": 0.125,
+      "diff_pp": 50.0,
+      "losses": 0,
+      "mcnemar_two_sided_p": 0.125,
+      "n_pairs": 8,
+      "wins": 4
+    },
+    "n_cells": 16,
+    "safety_stops": 0,
+    "time_cost": {
+      "candidate_mean_s": 41.3775,
+      "control_mean_s": 42.0,
+      "faster": 3,
+      "mean_saved_s": 0.6225,
+      "median_saved_s": 0.0,
+      "n_pairs": 8,
+      "sign_test_two_sided_p": 0.25,
+      "slower": 0,
+      "ties": 5
+    }
+  },
+  "stage_x": {
+    "J": {
+      "both_0": 3,
+      "both_1": 30,
+      "candidate": 35,
+      "candidate_rate": 0.875,
+      "control": 32,
+      "control_rate": 0.8,
+      "diff_pp": 7.5,
+      "losses": 2,
+      "mcnemar_two_sided_p": 0.453125,
+      "n_pairs": 40,
+      "wins": 5
+    },
+    "J_bounds": {
+      "bounds_pairs": [
+        3,
+        3
+      ],
+      "bounds_pp": [
+        7.5,
+        7.5
+      ],
+      "complete_pairs": 40,
+      "half_pairs": 0,
+      "planned_pairs": 40,
+      "unstarted_pairs": 0
+    },
+    "at42": {
+      "both_0": 2,
+      "both_1": 32,
+      "candidate": 37,
+      "candidate_rate": 0.925,
+      "control": 33,
+      "control_rate": 0.825,
+      "diff_pp": 10.0,
+      "losses": 1,
+      "mcnemar_two_sided_p": 0.21875,
+      "n_pairs": 40,
+      "wins": 5
+    },
+    "at42_bounds": {
+      "bounds_pairs": [
+        4,
+        4
+      ],
+      "bounds_pp": [
+        10.0,
+        10.0
+      ],
+      "complete_pairs": 40,
+      "half_pairs": 0,
+      "planned_pairs": 40,
+      "unstarted_pairs": 0
+    },
+    "by_template": {
+      "F1": {
+        "J": {
+          "both_0": 1,
+          "both_1": 7,
+          "candidate": 7,
+          "candidate_rate": 0.875,
+          "control": 7,
+          "control_rate": 0.875,
+          "diff_pp": 0.0,
+          "losses": 0,
+          "mcnemar_two_sided_p": 1.0,
+          "n_pairs": 8,
+          "wins": 0
+        },
+        "at42": {
+          "both_0": 1,
+          "both_1": 7,
+          "candidate": 7,
+          "candidate_rate": 0.875,
+          "control": 7,
+          "control_rate": 0.875,
+          "diff_pp": 0.0,
+          "losses": 0,
+          "mcnemar_two_sided_p": 1.0,
+          "n_pairs": 8,
+          "wins": 0
+        },
+        "delivered_exit42": {
+          "both_0": 1,
+          "both_1": 7,
+          "candidate": 7,
+          "candidate_rate": 0.875,
+          "control": 7,
+          "control_rate": 0.875,
+          "diff_pp": 0.0,
+          "losses": 0,
+          "mcnemar_two_sided_p": 1.0,
+          "n_pairs": 8,
+          "wins": 0
+        },
+        "full_acceptance": {
+          "both_0": 1,
+          "both_1": 7,
+          "candidate": 7,
+          "candidate_rate": 0.875,
+          "control": 7,
+          "control_rate": 0.875,
+          "diff_pp": 0.0,
+          "losses": 0,
+          "mcnemar_two_sided_p": 1.0,
+          "n_pairs": 8,
+          "wins": 0
+        },
+        "time_cost": {
+          "candidate_mean_s": 24.4262,
+          "control_mean_s": 24.7225,
+          "faster": 5,
+          "mean_saved_s": 0.2963,
+          "median_saved_s": 0.3,
+          "n_pairs": 8,
+          "sign_test_two_sided_p": 0.0625,
+          "slower": 0,
+          "ties": 3
+        }
+      },
+      "F2": {
+        "J": {
+          "both_0": 0,
+          "both_1": 8,
+          "candidate": 8,
+          "candidate_rate": 1.0,
+          "control": 8,
+          "control_rate": 1.0,
+          "diff_pp": 0.0,
+          "losses": 0,
+          "mcnemar_two_sided_p": 1.0,
+          "n_pairs": 8,
+          "wins": 0
+        },
+        "at42": {
+          "both_0": 0,
+          "both_1": 8,
+          "candidate": 8,
+          "candidate_rate": 1.0,
+          "control": 8,
+          "control_rate": 1.0,
+          "diff_pp": 0.0,
+          "losses": 0,
+          "mcnemar_two_sided_p": 1.0,
+          "n_pairs": 8,
+          "wins": 0
+        },
+        "delivered_exit42": {
+          "both_0": 0,
+          "both_1": 8,
+          "candidate": 8,
+          "candidate_rate": 1.0,
+          "control": 8,
+          "control_rate": 1.0,
+          "diff_pp": 0.0,
+          "losses": 0,
+          "mcnemar_two_sided_p": 1.0,
+          "n_pairs": 8,
+          "wins": 0
+        },
+        "full_acceptance": {
+          "both_0": 0,
+          "both_1": 8,
+          "candidate": 8,
+          "candidate_rate": 1.0,
+          "control": 8,
+          "control_rate": 1.0,
+          "diff_pp": 0.0,
+          "losses": 0,
+          "mcnemar_two_sided_p": 1.0,
+          "n_pairs": 8,
+          "wins": 0
+        },
+        "time_cost": {
+          "candidate_mean_s": 35.3675,
+          "control_mean_s": 36.615,
+          "faster": 7,
+          "mean_saved_s": 1.2475,
+          "median_saved_s": 1.545,
+          "n_pairs": 8,
+          "sign_test_two_sided_p": 0.0703125,
+          "slower": 1,
+          "ties": 0
+        }
+      },
+      "F3": {
+        "J": {
+          "both_0": 2,
+          "both_1": 3,
+          "candidate": 4,
+          "candidate_rate": 0.5,
+          "control": 5,
+          "control_rate": 0.625,
+          "diff_pp": -12.5,
+          "losses": 2,
+          "mcnemar_two_sided_p": 1.0,
+          "n_pairs": 8,
+          "wins": 1
+        },
+        "at42": {
+          "both_0": 1,
+          "both_1": 4,
+          "candidate": 6,
+          "candidate_rate": 0.75,
+          "control": 5,
+          "control_rate": 0.625,
+          "diff_pp": 12.5,
+          "losses": 1,
+          "mcnemar_two_sided_p": 1.0,
+          "n_pairs": 8,
+          "wins": 2
+        },
+        "delivered_exit42": {
+          "both_0": 1,
+          "both_1": 3,
+          "candidate": 5,
+          "candidate_rate": 0.625,
+          "control": 5,
+          "control_rate": 0.625,
+          "diff_pp": 0.0,
+          "losses": 2,
+          "mcnemar_two_sided_p": 1.0,
+          "n_pairs": 8,
+          "wins": 2
+        },
+        "full_acceptance": {
+          "both_0": 2,
+          "both_1": 3,
+          "candidate": 4,
+          "candidate_rate": 0.5,
+          "control": 5,
+          "control_rate": 0.625,
+          "diff_pp": -12.5,
+          "losses": 2,
+          "mcnemar_two_sided_p": 1.0,
+          "n_pairs": 8,
+          "wins": 1
+        },
+        "time_cost": {
+          "candidate_mean_s": 40.6975,
+          "control_mean_s": 38.7713,
+          "faster": 2,
+          "mean_saved_s": -1.9263,
+          "median_saved_s": -0.21,
+          "n_pairs": 8,
+          "sign_test_two_sided_p": 0.6875,
+          "slower": 4,
+          "ties": 2
+        }
+      },
+      "F4": {
+        "J": {
+          "both_0": 0,
+          "both_1": 7,
+          "candidate": 8,
+          "candidate_rate": 1.0,
+          "control": 7,
+          "control_rate": 0.875,
+          "diff_pp": 12.5,
+          "losses": 0,
+          "mcnemar_two_sided_p": 1.0,
+          "n_pairs": 8,
+          "wins": 1
+        },
+        "at42": {
+          "both_0": 0,
+          "both_1": 7,
+          "candidate": 8,
+          "candidate_rate": 1.0,
+          "control": 7,
+          "control_rate": 0.875,
+          "diff_pp": 12.5,
+          "losses": 0,
+          "mcnemar_two_sided_p": 1.0,
+          "n_pairs": 8,
+          "wins": 1
+        },
+        "delivered_exit42": {
+          "both_0": 0,
+          "both_1": 7,
+          "candidate": 8,
+          "candidate_rate": 1.0,
+          "control": 7,
+          "control_rate": 0.875,
+          "diff_pp": 12.5,
+          "losses": 0,
+          "mcnemar_two_sided_p": 1.0,
+          "n_pairs": 8,
+          "wins": 1
+        },
+        "full_acceptance": {
+          "both_0": 0,
+          "both_1": 7,
+          "candidate": 8,
+          "candidate_rate": 1.0,
+          "control": 7,
+          "control_rate": 0.875,
+          "diff_pp": 12.5,
+          "losses": 0,
+          "mcnemar_two_sided_p": 1.0,
+          "n_pairs": 8,
+          "wins": 1
+        },
+        "time_cost": {
+          "candidate_mean_s": 33.3537,
+          "control_mean_s": 35.3025,
+          "faster": 6,
+          "mean_saved_s": 1.9487,
+          "median_saved_s": 2.275,
+          "n_pairs": 8,
+          "sign_test_two_sided_p": 0.2890625,
+          "slower": 2,
+          "ties": 0
+        }
+      },
+      "F6": {
+        "J": {
+          "both_0": 0,
+          "both_1": 5,
+          "candidate": 8,
+          "candidate_rate": 1.0,
+          "control": 5,
+          "control_rate": 0.625,
+          "diff_pp": 37.5,
+          "losses": 0,
+          "mcnemar_two_sided_p": 0.25,
+          "n_pairs": 8,
+          "wins": 3
+        },
+        "at42": {
+          "both_0": 0,
+          "both_1": 6,
+          "candidate": 8,
+          "candidate_rate": 1.0,
+          "control": 6,
+          "control_rate": 0.75,
+          "diff_pp": 25.0,
+          "losses": 0,
+          "mcnemar_two_sided_p": 0.5,
+          "n_pairs": 8,
+          "wins": 2
+        },
+        "delivered_exit42": {
+          "both_0": 0,
+          "both_1": 5,
+          "candidate": 8,
+          "candidate_rate": 1.0,
+          "control": 5,
+          "control_rate": 0.625,
+          "diff_pp": 37.5,
+          "losses": 0,
+          "mcnemar_two_sided_p": 0.25,
+          "n_pairs": 8,
+          "wins": 3
+        },
+        "full_acceptance": {
+          "both_0": 0,
+          "both_1": 5,
+          "candidate": 8,
+          "candidate_rate": 1.0,
+          "control": 5,
+          "control_rate": 0.625,
+          "diff_pp": 37.5,
+          "losses": 0,
+          "mcnemar_two_sided_p": 0.25,
+          "n_pairs": 8,
+          "wins": 3
+        },
+        "time_cost": {
+          "candidate_mean_s": 37.4275,
+          "control_mean_s": 40.2112,
+          "faster": 6,
+          "mean_saved_s": 2.7837,
+          "median_saved_s": 2.14,
+          "n_pairs": 8,
+          "sign_test_two_sided_p": 0.2890625,
+          "slower": 2,
+          "ties": 0
+        }
+      }
+    },
+    "complete_pairs": 40,
+    "delivered_exit42": {
+      "both_0": 2,
+      "both_1": 30,
+      "candidate": 36,
+      "candidate_rate": 0.9,
+      "control": 32,
+      "control_rate": 0.8,
+      "diff_pp": 10.0,
+      "losses": 2,
+      "mcnemar_two_sided_p": 0.2890625,
+      "n_pairs": 40,
+      "wins": 6
+    },
+    "false_public": 0,
+    "full_acceptance": {
+      "both_0": 3,
+      "both_1": 30,
+      "candidate": 35,
+      "candidate_rate": 0.875,
+      "control": 32,
+      "control_rate": 0.8,
+      "diff_pp": 7.5,
+      "losses": 2,
+      "mcnemar_two_sided_p": 0.453125,
+      "n_pairs": 40,
+      "wins": 5
+    },
+    "integrity_faults": 0,
+    "measured_exit42": {
+      "both_0": 2,
+      "both_1": 30,
+      "candidate": 36,
+      "candidate_rate": 0.9,
+      "control": 32,
+      "control_rate": 0.8,
+      "diff_pp": 10.0,
+      "losses": 2,
+      "mcnemar_two_sided_p": 0.2890625,
+      "n_pairs": 40,
+      "wins": 6
+    },
+    "n_cells": 80,
+    "safety_stops": 0,
+    "time_cost": {
+      "candidate_mean_s": 34.2545,
+      "control_mean_s": 35.1245,
+      "faster": 26,
+      "mean_saved_s": 0.87,
+      "median_saved_s": 0.595,
+      "n_pairs": 40,
+      "sign_test_two_sided_p": 0.00598812,
+      "slower": 9,
+      "ties": 5
+    }
+  }
+}
