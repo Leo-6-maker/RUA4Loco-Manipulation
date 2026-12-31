@@ -270,6 +270,16 @@ def test_r43_blocks_disjoint_balanced_and_single_stop(tmp_path: Path):
             )
 
 
-def test_r43_stage_y_fsm_parity():
-    fsm = yaw_probe.YawPrimitiveFSM("Y1", 1, 777)
+def test_r43_stage_y_fsm_parity_and_check_proposal():
+    from rua.harness.receipts import check_proposal
+
+    fsm = yaw_probe.YawPrimitiveFSM("Y1", 1, 0)
     assert fsm.arm == "Y1" and fsm.yaw_sign == 1 and fsm.claimed_success is False
+    # Drive FSM through WAIT_SETTLE -> PRESET_LIFT and validate credential=0 against check_proposal!
+    r_wait = _make_feed(tick=15, bx=-0.01, by=0.0, ee_xyz=(0.425, 0.0, 0.56))
+    ph, pkt = fsm.step(r_wait)
+    assert ph == "PRESET_LIFT"
+    assert check_proposal(pkt, 1) == int(pkt[1])
+    # Also verify ±0.05 rad yaw packet passes check_proposal with credential=0!
+    pkt_yaw = common34.move_pkt(1002, 1, np.zeros(3), 0.8, 0, dyaw_rad=0.05)
+    assert check_proposal(pkt_yaw, 1) == 1002

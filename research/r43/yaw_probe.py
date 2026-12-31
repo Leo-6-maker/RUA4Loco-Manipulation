@@ -10,8 +10,10 @@ import csv
 import os
 import secrets
 import socket
+import struct
 import subprocess
 import time
+from copy import deepcopy
 from pathlib import Path
 
 from research.r35b import xr
@@ -30,6 +32,7 @@ from research.r42b.yaw_probe import (
     relative_yaw_delta_rad,
 )
 from rua.backends.go2x5_wire import FrameError, SafetyStop
+from rua.harness.receipts import Withdrawn
 
 from . import design
 
@@ -86,15 +89,17 @@ def run_y_cell(fd: int, root: Path, cell: dict, assets_expected: dict) -> tuple[
         )
         key = secrets.randbelow(2**27) + 1
         channel, child = socket.socketpair(socket.AF_UNIX, socket.SOCK_SEQPACKET)
-        fsm = YawPrimitiveFSM(cell["arm"], int(cell["yaw_sign"]), key)
+        # Unprivileged policy MUST pass credential=0; WitnessSession injects `key` inside writer!
+        fsm = YawPrimitiveFSM(cell["arm"], int(cell["yaw_sign"]), 0)
         sent_packets: list[dict] = []
         exit_code = None
         err = ""
+        s = None
+        proc = None
         try:
             with channel, child:
                 s = WitnessSession(channel, key, folder, cell_y)
                 host = s.host = xr.XRHost(s.dispatch_callback)
-                proc = None
                 with host:
                     s.bind(cell["run_id"])
                     g1_grade._write(
@@ -132,7 +137,22 @@ def run_y_cell(fd: int, root: Path, cell: dict, assets_expected: dict) -> tuple[
                             break
                         if row[29]:
                             break
+                        snap = deepcopy(fsm)
                         ph, pkt = fsm.step(row)
+                        try:
+                            s.propose(row, pkt, ph)
+                        except Withdrawn as exc:
+                            fsm = snap
+                            fsm.log.append(
+                                dict(
+                                    tick=int(round(row[0])),
+                                    stage="withdrawn",
+                                    phase=ph,
+                                    cid=int(pkt[1]),
+                                    reason=str(exc),
+                                )
+                            )
+                            continue
                         if pkt[0] != 0:
                             sent_packets.append(
                                 dict(
@@ -142,10 +162,14 @@ def run_y_cell(fd: int, root: Path, cell: dict, assets_expected: dict) -> tuple[
                                     pkt_redacted=list(pkt[:8]) + [0.0] + list(pkt[9:]),
                                 )
                             )
-                        s.propose(row, pkt, ph)
                 if proc is not None:
                     exit_code = proc.wait(timeout=30)
+                fd_pack = struct.Struct("<52dQ")
+                with (folder / "feed.bin").open("wb") as fh:
+                    for r_row, r_ns in s.rows:
+                        fh.write(fd_pack.pack(*r_row, r_ns))
                 s.close()
+                s = None
                 save(
                     folder / "y_record.json",
                     dict(
@@ -165,7 +189,16 @@ def run_y_cell(fd: int, root: Path, cell: dict, assets_expected: dict) -> tuple[
                 )
         except Exception as exc:
             err = f"{type(exc).__name__}: {exc}"
+            if proc is not None and proc.poll() is None:
+                proc.terminate()
+                try:
+                    exit_code = proc.wait(timeout=10)
+                except Exception:
+                    proc.kill()
             save(folder / "y_error.json", dict(error=err, exit_code=exit_code))
+        finally:
+            if s is not None:
+                s.close()
         return err == "" and exit_code == 0
 
     ok = island._enter(folder, fd, work)
