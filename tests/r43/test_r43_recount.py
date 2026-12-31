@@ -154,6 +154,52 @@ def test_sec4_audits_and_safety_and_rua_llm_handoff():
     assert llm["extra_physics_runs"] == 0
     assert llm["r43_receipt_handoff"]["all_bindings_ok"] is True
     assert llm["r43_all224_archived_evidence_projection"]["counts"]["rows"] == 224
+    assert llm["auto_settlement_binding_audit"]["all_auto_passed"] is True
+    assert llm["auto_settlement_binding_audit"]["all_negatives_rejected"] is True
+
+
+def test_pr3_errata_audits_and_raw_indices():
+    err = json.loads((REPORT / "errata_r43_audit.json").read_text(encoding="utf-8"))
+    e1 = err["erratum_1_timeline_and_allocation"]
+    assert e1["pr2_merged_utc"] == "2026-12-31T07:38:23Z"
+    assert e1["r2_commit_8e3a06e9_utc"] == "2026-12-31T07:49:19Z"
+    assert e1["delta_after_pr2_merge_s"] == 656
+    assert e1["executed_matched_initial_identity"] == 128
+    assert e1["executed_changed_or_added"] == 112
+
+    e2 = err["erratum_2_plant_and_raw_index"]
+    assert e2["frozen_plant_binary_sha256_verified_on_host"].startswith("56174811")
+    assert e2["matches_tail_BINARY_SHA"] is True
+    assert e2["raw_archive_index_rows"] == 241
+
+    dc = err["erratum_2_stage_decompositions"]
+    assert dc["stage_c_21_J_wins"] == dict(
+        total=21,
+        r2_only_delivery=14,
+        both_delivered_b_unexited=3,
+        both_delivered_and_exited_b_unaccepted=4,
+    )
+    assert dc["stage_c_18_at42_wins"]["r2_only_b_relift"] == 9
+    assert dc["stage_c_18_at42_wins"]["both_b_relift"] == 9
+    assert dc["stage_c_r2_37_non_J"]["undelivered"] == 28
+    assert dc["stage_c_r2_37_non_J"]["deadline_in_placement_already_relifted"] == 9
+    assert dc["stage_m_m31_v_false_done_split"]["internal_false_done"] == 1
+    assert dc["stage_m_m31_v_false_done_split"]["false_public"] == 0
+    assert dc["stage_sv1_both_reached_b"]["both_reached_table_b_pairs"] == 6
+    assert dc["stage_sv1_both_reached_b"]["v_cube_disp_range_mm"] == [16.61, 126.87]
+
+    tv = err["erratum_3_tv43_strict_continuous_window"]
+    assert tv["total_tv_fast_done"] == 43
+    assert tv["all_J1"] == 43
+    assert tv["all_false_public"] == 0
+    assert tv["cases_with_any_bad_state"] == 0
+
+    for fname, expected_rows in (("allocation_diff_map.csv", 280), ("raw_archive_index.csv", 241)):
+        p = REPORT / fname
+        raw = p.read_bytes()
+        assert b"\r\n" not in raw, f"CRLF in {fname}"
+        with p.open(encoding="utf-8", newline="") as fh:
+            assert len(list(csv.DictReader(fh))) == expected_rows
 
 
 def test_manifest_digests_and_zero_host_path_leaks():

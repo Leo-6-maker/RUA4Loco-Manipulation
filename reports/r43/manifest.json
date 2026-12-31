@@ -1,6 +1,8 @@
 {
   "accounting": {
     "allocated_cells_in_current_blocks_csv": 280,
+    "executed_changed_or_added_under_9cea0494": 112,
+    "executed_matched_initial_494ac548_identity": 128,
     "false_public_claims": 0,
     "global_stop_triggered": false,
     "hard_cap_cells_r43_agy_12h": 264,
@@ -38,12 +40,16 @@
   "deadline_utc": "2026-12-31T19:15:00Z",
   "deliverables": {
     "reports/r43/REPORT.md": {
-      "bytes": 46957,
-      "sha256": "b44f8101c311b872227307d9b98d26b51dae1ba059afc04da0884a238a7a6c29"
+      "bytes": 39429,
+      "sha256": "6a8460241a73dad66bff8a3249b4e5bee69a88da65a4f3a4fa00dd72ddfbc969"
     },
     "reports/r43/STATUS.md": {
-      "bytes": 4165,
-      "sha256": "6ebdfe221af874d7f7d38a44c9611a93003e2ef716377e954ae51c7aeae99c7e"
+      "bytes": 4691,
+      "sha256": "23275979de28cfda2da3dacfce275a4bbfad0e460b944c1a143a44e920ba2067"
+    },
+    "reports/r43/allocation_diff_map.csv": {
+      "bytes": 20860,
+      "sha256": "af44a3427e7d309b88e57b85a7eb315437d396f9c183c2715e7d0f1a02f3bd03"
     },
     "reports/r43/allocation_status.csv": {
       "bytes": 30150,
@@ -57,13 +63,17 @@
       "bytes": 264701,
       "sha256": "257147cacaadd72a283187a5d6a94741d7857b13230f2954bd2fd60906719022"
     },
+    "reports/r43/errata_r43_audit.json": {
+      "bytes": 48445,
+      "sha256": "f047629f55801feeb89b45a4b13ddb62b40c865f588f240111dd8f75260bcddd"
+    },
     "reports/r43/figures/fig1_r43_stage_c_and_m_funnel.png": {
-      "bytes": 465492,
-      "sha256": "010eb7b17c7c01429e4f337aedb0e25af3c764e22e52253a9b1ab71aaa787a6d"
+      "bytes": 469300,
+      "sha256": "96cf280d6089c2708390b402e91c5e93515845cd055d0fd3cd521eb2f984c288"
     },
     "reports/r43/figures/fig2_finger_caging_and_retract_timing.png": {
-      "bytes": 579158,
-      "sha256": "c3c48b5905422738549904072bc82c39c981cce6760615500512cfd625aff10d"
+      "bytes": 593266,
+      "sha256": "998d356722f35eb30269b574faad8241d8498e258a141e861e6d6c1af9630519"
     },
     "reports/r43/figures/fig3_stage_y_yaw_and_safety.png": {
       "bytes": 530162,
@@ -89,13 +99,17 @@
       "bytes": 3209,
       "sha256": "bc52b8d31d3595d55e87c582b3bdc198d466f410aa00adef25799646494ef2c1"
     },
+    "reports/r43/raw_archive_index.csv": {
+      "bytes": 86280,
+      "sha256": "ba986d61f258341c74ed281ac35ef81b5b617dca7b72fccad27793d9076866b8"
+    },
     "reports/r43/recount.json": {
       "bytes": 26465,
       "sha256": "d2b40466457fff28e232a10a59b2440074296f4c2c5e262d72a36c8f5b797568"
     },
     "reports/r43/rua_llm_handoff_check.json": {
-      "bytes": 9322,
-      "sha256": "c7a1c0f11f688cc483c9fd34e51a0edf7ae635377e23409a38c0e30cb4d0df9a"
+      "bytes": 14715,
+      "sha256": "5f4c21dafeb5e4a9850572a2e03b088c97af9f9c1a1ad38571b8438ddc9a6d54"
     },
     "reports/r43/s_v1_finger_caging_autopsy.json": {
       "bytes": 6798,

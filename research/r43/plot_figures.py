@@ -55,7 +55,6 @@ def _load_csv(path: Path) -> list[dict[str, str]]:
 def plot_fig1(recount: dict, deep: dict) -> None:
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.6, 5.4), dpi=300)
     sc = recount["stage_c"]
-    sm = recount["stage_m"]
 
     # Panel A: Confirmatory Stage C (64 pairs, B vs R2)
     metrics = [
@@ -278,10 +277,9 @@ def plot_fig1(recount: dict, deep: dict) -> None:
         fontsize=8.1,
     )
 
-    m_j = sm["J"]
     fig.suptitle(
-        f"R43 Execution Harness Breakthrough: Confirmatory Stage C (J +{sc['J']['diff_pp']:.1f} pp, p=6.6e-5) & Stage M Funnel ({fm_v['at42_to_J_rate'] * 100:.1f}% -> {fm_r2['at42_to_J_rate'] * 100:.1f}%, J +{m_j['diff_pp']:.1f} pp)",
-        fontsize=12,
+        f"R43 Confirmatory Stage C (B vs R2: J +{sc['J']['diff_pp']:.1f} pp, p=6.6e-5) & Post-Delivery Funnel Breakdown (Stage M overall J: 12/32 -> 16/32, p=0.289)",
+        fontsize=11.3,
         fontweight="bold",
         y=0.99,
     )
@@ -357,20 +355,20 @@ def plot_fig2(recount: dict, deep: dict, autopsy: dict) -> None:
     ax1.text(
         549,
         255,
-        "Open finger traps\ncube at +920 ms\nwrench (17-49 mm)",
+        "Hypothesis: open finger\ndamps cube at +920 ms\n(6/8 B-reached: 16.6-126.9 mm)",
         ha="center",
         va="center",
-        fontsize=8.0,
+        fontsize=7.6,
         color="#1e3a8a",
         bbox=dict(boxstyle="round,pad=0.25", facecolor="white", edgecolor="#93c5fd"),
     )
     ax1.text(
         594.5,
         240,
-        "Unobstructed\nwrench launches\ncube (320-393 mm)",
+        "Unobstructed\nwrench launches\ncube (319.6-393.1 mm)",
         ha="center",
         va="center",
-        fontsize=8.0,
+        fontsize=7.8,
         color="#991b1b",
         bbox=dict(boxstyle="round,pad=0.25", facecolor="white", edgecolor="#fca5a5"),
     )
@@ -380,7 +378,7 @@ def plot_fig2(recount: dict, deep: dict, autopsy: dict) -> None:
     ax1.set_xlim(535, 610)
     ax1.set_ylim(0, 430)
     ax1.grid(True, zorder=0)
-    ax1.set_title("A. Stage S-v1 Discovery: Passive Finger-Caging -> Horizon Gate (t>=3940)")
+    ax1.set_title("A. Stage S-v1 (6/8 Pairs Reached Table B): Finger-Caging Hypothesis")
     ax1.legend(loc="upper left", frameon=True, facecolor="white", fontsize=8.1)
 
     # Panel B: Paired Time Saved (Control - R2) on Stage M & Stage C, colored by R2 mechanism
@@ -474,8 +472,8 @@ def plot_fig2(recount: dict, deep: dict, autopsy: dict) -> None:
     )
 
     fig.suptitle(
-        "Physical Mechanism Behind R2: Preserving Passive Finger-Caging Early While Accelerating Late Retract & Verification",
-        fontsize=12,
+        "Stage S-v1 Finger-Caging Hypothesis (6/8 B-Reached Pairs) & Stage C Paired Acceptance Time Savings by Active R2 Module",
+        fontsize=11.4,
         fontweight="bold",
         y=0.99,
     )
