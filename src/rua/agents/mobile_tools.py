@@ -4,10 +4,11 @@ from __future__ import annotations
 
 import re
 from collections.abc import Callable, Mapping
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from secrets import token_hex
 from threading import Lock, Thread
 
+from rua.agents.mobile_feedback import feedback
 from rua.harness.mobile import MobileRequest, MobileTask, TaskResult
 
 
@@ -276,6 +277,10 @@ class MobileTools:
             self._final = _unknown("cancel_error")
 
     def _snapshot(self):
+        view = self._raw_snapshot()
+        return dict(view, feedback=feedback(view))
+
+    def _raw_snapshot(self):
         view = dict(mode=self._mode, goal_id=self._goal, cancel_requested=self._cancelled)
         if self._task is not None and self._task.query().status == "safety":
             return dict(view, status="safety", complete=False)
@@ -297,6 +302,28 @@ class MobileTools:
         """Trusted UI read. No model output or task ID is needed."""
         with self._lock:
             return self._snapshot()
+
+    def renew_after_cancel(self, goal_id, *, task_id, prepare):
+        """Host-only renewal, after confirmed retirement. Never starts the replacement."""
+        with self._lock:
+            view = self._raw_snapshot()
+            if (
+                self._closed
+                or not self._cancelled
+                or self._final is None
+                or view["status"] != "cancelled"
+                or view.get("reason") not in ("before_start", "control_released")
+                or view.get("at42") is True
+                or self._worker.is_alive()
+                or goal_id == self._goal
+                or goal_id not in self._goals
+                or task_id in {r.task_id for r in self._goals.values()}
+            ):
+                raise ValueError("no confirmed cancellation or invalid replacement")
+            request = replace(self._goals[goal_id], task_id=task_id)
+            fresh = MobileTools({goal_id: request}, prepare, mode=self._mode, allow_submit=True)
+            self._closed = True
+            return fresh
 
     def close(self):
         """Retire this grant. The existing host remains responsible for safe termination."""
