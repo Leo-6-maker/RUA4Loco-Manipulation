@@ -1,0 +1,165 @@
+{
+  "accounting": {
+    "allocated_cells_in_current_blocks_csv": 280,
+    "false_public_claims": 0,
+    "global_stop_triggered": false,
+    "hard_cap_cells_r43_agy_12h": 264,
+    "integrity_faults": 0,
+    "prefault0_attempts": 1,
+    "prefault0_detail": "r43-agy-v1-Y-prefault0 (R43_Y01 Y1 under 4b1a8542: 5,888 MuJoCo settle steps / 11.776 s sim / 7.251 s wall, 0 accepted commands; preserved untouched)",
+    "safety_stops": 0,
+    "stage_c_completed": 128,
+    "stage_m_completed": 64,
+    "stage_s2_completed": 16,
+    "stage_sv1_completed": 16,
+    "stage_x_started": 0,
+    "stage_y_completed": 16,
+    "started_completed_clean_cells": 240,
+    "total_physical_starts_including_prefault0": 241,
+    "unknown_cells": 0,
+    "unstarted_cells": 40,
+    "unstarted_stage": "X (40 cells, intentionally not started to respect 264-cell cap)"
+  },
+  "active_blocks_8e3a06e_sha256": "9cea049483bc509f5dbd16fb9a72a7db44bb5e1d194162f309c88be44c379092",
+  "branch": "research/r43-agy",
+  "campaign": "r43-agy-v1",
+  "commit_timeline": {
+    "initial_r43_lock_sha": "4b1a85425ef1fc86b98ba9f50a8c0c1043707cb9",
+    "origin_main_handoff_sha": "c7c431bb9d079955a9359122d8ea334ea92f6b14",
+    "parent_r42b_sha": "eb25847087f2aab0605122f2fde1594cc2ae4601",
+    "stage_c_sealed_sha": "afbfc2680d07b9b2b4050fdbc7a8958503dd4303",
+    "stage_m_sealed_sha": "f264e6edaced3a90ecd7ded233f4d5e97f6fd24e",
+    "stage_s2_sealed_sha": "6a610ec696c27fb5667a7bbe320055e0a8ed7a03",
+    "stage_sv1_and_r2_pivot_sha": "8e3a06e9cebd7e0f696b88a6dacae665285a1b0f",
+    "stage_y_sealed_sha": "0b0ba31f09f69a2e6414e76998d104559005034f",
+    "yaw_credential_fix_sha": "535613c4ee99ab8dfb1e072938115f933d38cbbf",
+    "yaw_rescore_fix_sha": "33838bd52e4355ffb954fb645bff85003842fb6f"
+  },
+  "deadline_utc": "2026-12-31T19:15:00Z",
+  "deliverables": {
+    "reports/r43/REPORT.md": {
+      "bytes": 46957,
+      "sha256": "b44f8101c311b872227307d9b98d26b51dae1ba059afc04da0884a238a7a6c29"
+    },
+    "reports/r43/STATUS.md": {
+      "bytes": 4165,
+      "sha256": "6ebdfe221af874d7f7d38a44c9611a93003e2ef716377e954ae51c7aeae99c7e"
+    },
+    "reports/r43/allocation_status.csv": {
+      "bytes": 30150,
+      "sha256": "0daa464b93271008cf19256ea36ebcc5842496a11ea3d84a06e48f1272dfee9a"
+    },
+    "reports/r43/byaw_r42b_audit.json": {
+      "bytes": 2159,
+      "sha256": "7e29fe060fa8b5bd553910e77320935399305916e9c0867162b9a6f63cd4a237"
+    },
+    "reports/r43/c_and_m_deep_analysis.json": {
+      "bytes": 264701,
+      "sha256": "257147cacaadd72a283187a5d6a94741d7857b13230f2954bd2fd60906719022"
+    },
+    "reports/r43/figures/fig1_r43_stage_c_and_m_funnel.png": {
+      "bytes": 465492,
+      "sha256": "010eb7b17c7c01429e4f337aedb0e25af3c764e22e52253a9b1ab71aaa787a6d"
+    },
+    "reports/r43/figures/fig2_finger_caging_and_retract_timing.png": {
+      "bytes": 579158,
+      "sha256": "c3c48b5905422738549904072bc82c39c981cce6760615500512cfd625aff10d"
+    },
+    "reports/r43/figures/fig3_stage_y_yaw_and_safety.png": {
+      "bytes": 530162,
+      "sha256": "28187f3459faf5bce253a32fcb11339191d91ec6d389e4af223a7713aae9fabd"
+    },
+    "reports/r43/ledgers/C.csv": {
+      "bytes": 45156,
+      "sha256": "d76f816b3e84afb20d3ad2c9b4ede717fdc999d76bbbec71e17c031e974597f1"
+    },
+    "reports/r43/ledgers/M.csv": {
+      "bytes": 22897,
+      "sha256": "0fc0ff56d3b25d8ae0334057e7d4d0aed3401dfede1101fad59b7ac4b9cf8e20"
+    },
+    "reports/r43/ledgers/S2.csv": {
+      "bytes": 6906,
+      "sha256": "220b1bbfdbde0abfd660a9f7e90cb9bed92eba68ec2d065e59e82fd9c90301d7"
+    },
+    "reports/r43/ledgers/S_v1.csv": {
+      "bytes": 6872,
+      "sha256": "1ebc3569029ab993573f62b7849789be693291ebc5960af3c136f478ff03ead7"
+    },
+    "reports/r43/ledgers/Y.csv": {
+      "bytes": 3209,
+      "sha256": "bc52b8d31d3595d55e87c582b3bdc198d466f410aa00adef25799646494ef2c1"
+    },
+    "reports/r43/recount.json": {
+      "bytes": 26465,
+      "sha256": "d2b40466457fff28e232a10a59b2440074296f4c2c5e262d72a36c8f5b797568"
+    },
+    "reports/r43/rua_llm_handoff_check.json": {
+      "bytes": 9322,
+      "sha256": "c7a1c0f11f688cc483c9fd34e51a0edf7ae635377e23409a38c0e30cb4d0df9a"
+    },
+    "reports/r43/s_v1_finger_caging_autopsy.json": {
+      "bytes": 6798,
+      "sha256": "4f5ed7ca74ba16a5bf611fe008a1fd2cd1ba1ad8ab62bfff2e01ab4d301e06f2"
+    },
+    "reports/r43/safety_ab_all240.json": {
+      "bytes": 1730,
+      "sha256": "9684532d587c9816f57575107ced31ba504df40c89e8e09a29bdb0979b3f6cc3"
+    },
+    "reports/r43/sec4_byaw_and_yaw_audit.json": {
+      "bytes": 44624,
+      "sha256": "ae21d36028bb8780098242addec23e75e656577f9650b6f5a3ad310af7a034e9"
+    },
+    "reports/r43/y_all_details.json": {
+      "bytes": 35988,
+      "sha256": "9a04e601af41d54970c6927932d988d3f6617b9202ca70bc2f8c04b98204d5a9"
+    }
+  },
+  "frozen_plant_binary_sha256": "56174811836ce7f95e439f939f397eb23386672a3a2cde29ec0566046bd52bc7",
+  "host_path_leaks": 0,
+  "launch_utc": "2026-12-31T07:15:00Z",
+  "locked_execution_files": {
+    "research/r43/audit_r42b_byaw.py": {
+      "bytes": 6494,
+      "sha256": "590518e40220a52539f8f10e01438af83bdf8ae52ec2f1bab9c45f65af385cec",
+      "unchanged": true
+    },
+    "research/r43/blocks.csv": {
+      "bytes": 6064,
+      "sha256": "9cea049483bc509f5dbd16fb9a72a7db44bb5e1d194162f309c88be44c379092",
+      "unchanged": true
+    },
+    "research/r43/design.py": {
+      "bytes": 8165,
+      "sha256": "1c671fb900f1e723bf46bbd4f68f7de23a83a3cb06789eb528d7b7137bef55b3",
+      "unchanged": true
+    },
+    "research/r43/policy.py": {
+      "bytes": 33344,
+      "sha256": "550fe75b81fe368ff4196566dee026cdc75bc83d2ae96710385090ac3778d927",
+      "unchanged": true
+    },
+    "research/r43/recount.py": {
+      "bytes": 16030,
+      "sha256": "3282edb9ec0eeb11a9e95379f58136437a0e272070e68ab4a7031641d4e2c7b3",
+      "unchanged": true
+    },
+    "research/r43/runner.py": {
+      "bytes": 19413,
+      "sha256": "5dd713e66aeff006ba31f199c63c2372b5b47e9d1a78672de8b6c318b908559b",
+      "unchanged": true
+    },
+    "research/r43/runtime.py": {
+      "bytes": 11514,
+      "sha256": "b966e35cd4d187601196c60e9b29c3b919c300040959907f76a80425d35ff793",
+      "unchanged": true
+    },
+    "research/r43/yaw_probe.py": {
+      "bytes": 20518,
+      "sha256": "a08688f7e24c3f3b8aa2268951019eead7dc61a39264030d4ae4528adac464b4",
+      "unchanged": true
+    }
+  },
+  "no_new_cell_cutoff_utc": "2026-12-31T18:30:00Z",
+  "original_blocks_4b1a854_sha256": "494ac548af8f7b77d915ff972bfd9fcd086047e59fe883b5e8f65a45f65a507a",
+  "user_grant_note": "Explicit user handoff (2026-12-31T07:07Z) to continue Route A Execution Harness development following GPT-Chat R42-B audit: fix byaw row[40]->row[42] + audit impact, fix 4200-tick deadline race, execute Stage Y wrist-yaw diagnostic, and validate R43 clean retract & evidence-gated terminal acceptance on isolated branch research/r43-agy."
+}

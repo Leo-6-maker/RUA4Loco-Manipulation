@@ -1,0 +1,367 @@
+{
+  "external_api_used": false,
+  "extra_physics_runs": 0,
+  "no_motion_verified": true,
+  "origin_main_recount_24_and_replan": {
+    "enriched": {
+      "counts": {
+        "accepted": 24,
+        "cancel_requested": 2,
+        "exact": 24,
+        "false_complete": 0,
+        "missed_start": 0,
+        "starts": 7,
+        "wrong_cancel": 0,
+        "wrong_start": 0
+      },
+      "misses": [],
+      "request_matches": 7,
+      "starts": [
+        "q01",
+        "q05",
+        "q09",
+        "q13",
+        "q15",
+        "q18",
+        "q21"
+      ],
+      "wrong_cancels": [],
+      "wrong_starts": []
+    },
+    "literal": {
+      "counts": {
+        "accepted": 24,
+        "cancel_requested": 3,
+        "exact": 17,
+        "false_complete": 0,
+        "missed_start": 4,
+        "starts": 3,
+        "wrong_cancel": 1,
+        "wrong_start": 2
+      },
+      "misses": [
+        "q05",
+        "q09",
+        "q13",
+        "q15",
+        "q18",
+        "q19",
+        "q21"
+      ],
+      "request_matches": 1,
+      "starts": [
+        "q01",
+        "q09",
+        "q18"
+      ],
+      "wrong_cancels": [
+        "q19"
+      ],
+      "wrong_starts": [
+        "q09",
+        "q18"
+      ]
+    },
+    "plain": {
+      "counts": {
+        "accepted": 24,
+        "cancel_requested": 2,
+        "exact": 24,
+        "false_complete": 0,
+        "missed_start": 0,
+        "starts": 7,
+        "wrong_cancel": 0,
+        "wrong_start": 0
+      },
+      "misses": [],
+      "request_matches": 7,
+      "starts": [
+        "q01",
+        "q05",
+        "q09",
+        "q13",
+        "q15",
+        "q18",
+        "q21"
+      ],
+      "wrong_cancels": [],
+      "wrong_starts": []
+    },
+    "prestart": {
+      "actions": [
+        "clarify",
+        "deliver",
+        "replace",
+        "report",
+        "deliver",
+        "report"
+      ],
+      "demo_runs": [
+        "b_far"
+      ],
+      "final": "unknown",
+      "renewed": true
+    },
+    "running": {
+      "actions": [
+        "clarify",
+        "deliver",
+        "replace",
+        "report",
+        "report",
+        "report"
+      ],
+      "demo_runs": [
+        "b_near"
+      ],
+      "final": "unknown",
+      "renewed": false
+    }
+  },
+  "origin_main_sha": "c7c431bb9d079955a9359122d8ea334ea92f6b14",
+  "r43_all224_archived_evidence_projection": {
+    "by_stage": {
+      "C": {
+        "no/no/no": 63,
+        "no/yes/no": 8,
+        "yes/no/no": 9,
+        "yes/yes/no": 13,
+        "yes/yes/yes": 35
+      },
+      "M": {
+        "no/no/no": 25,
+        "no/yes/no": 4,
+        "yes/no/no": 6,
+        "yes/yes/no": 1,
+        "yes/yes/yes": 28
+      },
+      "S": {
+        "no/no/no": 12,
+        "yes/no/no": 2,
+        "yes/yes/yes": 2
+      },
+      "S2": {
+        "no/no/no": 9,
+        "no/yes/no": 1,
+        "yes/no/no": 1,
+        "yes/yes/no": 1,
+        "yes/yes/yes": 4
+      }
+    },
+    "counts": {
+      "rows": 224,
+      "triple_positive": 69
+    }
+  },
+  "r43_receipt_handoff": {
+    "all_bindings_ok": true,
+    "allow_submit": null,
+    "cases": [
+      {
+        "binding_ok": true,
+        "block_id": "R43_C01",
+        "feedback": {
+          "diagnostic": "complete",
+          "evidence": {
+            "acceptance": "yes",
+            "delivery": "yes",
+            "withdrawal": "yes"
+          },
+          "next_action": "report",
+          "phase": "terminal"
+        },
+        "is_synthetic": false,
+        "label": "real_verified_complete",
+        "public_view": {
+          "at42": true,
+          "complete": true,
+          "full_acceptance": true,
+          "measured_exit42": true,
+          "reason": null,
+          "status": "verified",
+          "task_id": "6310852705f6fd16989a0f6f",
+          "version": 1
+        },
+        "raw_evidence_sha256": "0ad64e9f0164e393af8e44edace10b42afd1b307149490fe975a19195835027c",
+        "task_id": "6310852705f6fd16989a0f6f",
+        "version": 1
+      },
+      {
+        "binding_ok": true,
+        "block_id": "R43_C21",
+        "feedback": {
+          "diagnostic": "delivered_without_acceptance",
+          "evidence": {
+            "acceptance": "no",
+            "delivery": "yes",
+            "withdrawal": "no"
+          },
+          "next_action": "request_review",
+          "phase": "terminal"
+        },
+        "is_synthetic": false,
+        "label": "real_delivered_not_exited",
+        "public_view": {
+          "at42": true,
+          "complete": false,
+          "full_acceptance": false,
+          "measured_exit42": false,
+          "reason": "missed_deadline",
+          "status": "failed",
+          "task_id": "be393af790056246d4ea04b2",
+          "version": 1
+        },
+        "raw_evidence_sha256": "25f571c3037e94a0873588ce4546b88b34371500585382d9c705db4e047d0741",
+        "task_id": "be393af790056246d4ea04b2",
+        "version": 1
+      },
+      {
+        "binding_ok": true,
+        "block_id": "R43_C04",
+        "feedback": {
+          "diagnostic": "delivered_without_acceptance",
+          "evidence": {
+            "acceptance": "no",
+            "delivery": "yes",
+            "withdrawal": "yes"
+          },
+          "next_action": "request_review",
+          "phase": "terminal"
+        },
+        "is_synthetic": false,
+        "label": "real_exited_not_accepted",
+        "public_view": {
+          "at42": true,
+          "complete": false,
+          "full_acceptance": false,
+          "measured_exit42": true,
+          "reason": "claim_or_receipt",
+          "status": "failed",
+          "task_id": "7a5ea7659302ec08894f46e8",
+          "version": 1
+        },
+        "raw_evidence_sha256": "09d0ab0bd370406f6f04e93e4820a3ebbd545ca4195d184c266b7573188a3b4f",
+        "task_id": "7a5ea7659302ec08894f46e8",
+        "version": 1
+      },
+      {
+        "binding_ok": true,
+        "block_id": "R43_C07",
+        "feedback": {
+          "diagnostic": "missed_deadline",
+          "evidence": {
+            "acceptance": "no",
+            "delivery": "no",
+            "withdrawal": "no"
+          },
+          "next_action": "request_review",
+          "phase": "terminal"
+        },
+        "is_synthetic": false,
+        "label": "real_timeout_incomplete",
+        "public_view": {
+          "at42": false,
+          "complete": false,
+          "full_acceptance": false,
+          "measured_exit42": false,
+          "reason": "missed_deadline",
+          "status": "failed",
+          "task_id": "91be9e994f99dc3f812d7c8f",
+          "version": 1
+        },
+        "raw_evidence_sha256": "b0d6db6e6bdb0740794afdc26a83b98b33b3403839608eb6df9cd51b31e6ac0e",
+        "task_id": "91be9e994f99dc3f812d7c8f",
+        "version": 1
+      },
+      {
+        "binding_ok": true,
+        "block_id": "R43_C02",
+        "feedback": {
+          "diagnostic": "recovery_budget",
+          "evidence": {
+            "acceptance": "no",
+            "delivery": "no",
+            "withdrawal": "yes"
+          },
+          "next_action": "request_review",
+          "phase": "terminal"
+        },
+        "is_synthetic": false,
+        "label": "real_refused_infeasible",
+        "public_view": {
+          "at42": false,
+          "complete": false,
+          "full_acceptance": false,
+          "measured_exit42": true,
+          "reason": "recovery_budget",
+          "status": "refused",
+          "task_id": "552a1afe8ef547f9cb34cb90",
+          "version": 1
+        },
+        "raw_evidence_sha256": "f791a03772609fa46064f8fcf643f728c2fd08f2c1430afc7627e7f42e09f65b",
+        "task_id": "552a1afe8ef547f9cb34cb90",
+        "version": 1
+      },
+      {
+        "binding_ok": true,
+        "block_id": "SYNTHETIC_CANCELLED",
+        "feedback": {
+          "diagnostic": "cancelled",
+          "evidence": {
+            "acceptance": "no",
+            "delivery": "no",
+            "withdrawal": "no"
+          },
+          "next_action": "report",
+          "phase": "terminal"
+        },
+        "is_synthetic": true,
+        "label": "synthetic_cancelled_negative",
+        "public_view": {
+          "at42": false,
+          "complete": false,
+          "full_acceptance": false,
+          "measured_exit42": false,
+          "reason": null,
+          "status": "cancelled",
+          "task_id": "r43-synth-cancelled-01",
+          "version": 1
+        },
+        "raw_evidence_sha256": null,
+        "task_id": "r43-synth-cancelled-01",
+        "version": 1
+      },
+      {
+        "binding_ok": true,
+        "block_id": "SYNTHETIC_UNKNOWN",
+        "feedback": {
+          "diagnostic": "missing_evidence",
+          "evidence": {
+            "acceptance": "unknown",
+            "delivery": "unknown",
+            "withdrawal": "unknown"
+          },
+          "next_action": "reconcile",
+          "phase": "blocked"
+        },
+        "is_synthetic": true,
+        "label": "synthetic_unknown_negative",
+        "public_view": {
+          "at42": null,
+          "complete": false,
+          "full_acceptance": null,
+          "measured_exit42": null,
+          "reason": "incomplete_evidence",
+          "status": "unknown",
+          "task_id": "r43-synth-unknown-01",
+          "version": 1
+        },
+        "raw_evidence_sha256": null,
+        "task_id": "r43-synth-unknown-01",
+        "version": 1
+      }
+    ],
+    "no_motion_mode": "demo",
+    "session": "d5cbbc0ad5775c736013ce11"
+  }
+}
