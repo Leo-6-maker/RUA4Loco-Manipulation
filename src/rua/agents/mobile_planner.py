@@ -132,7 +132,6 @@ class MobilePlanner:
     def begin(self, instruction: str, *, with_feedback=True) -> Turn:
         with self._lock:
             self._revision += 1
-            self._replacement = None
             caps = self._tools.call("rua_capabilities", {})
             del caps["session"]
             view = self._tools.snapshot()
@@ -154,21 +153,33 @@ class MobilePlanner:
             view = self._tools.snapshot()
             allowed = {g["goal_id"] for g in caps["goals"]}
             action, goal = decision.action, decision.goal_id
-            self._clarification = (
-                json.loads(turn.payload)["instruction"] if action == "clarify" else None
-            )
+            prior = json.loads(turn.payload)
+            if action != "report":
+                self._replacement = None
+            self._clarification = prior["instruction"] if action == "clarify" else None
             if goal and goal not in allowed:
                 raise ValueError("unlisted goal")
             if action == "deliver":
-                if view["status"] != "ready" or not caps["can_submit"]:
+                if (
+                    not prior["catalog"]["can_submit"]
+                    or view["status"] != "ready"
+                    or not caps["can_submit"]
+                ):
                     raise ValueError("no fresh grant")
                 view = self._tools.call("rua_deliver", dict(session, goal_id=goal))
             elif action in ("cancel", "replace"):
-                if view["status"] not in ("queued", "running") or goal == view["goal_id"]:
+                if (
+                    prior["state"]["status"] not in ("queued", "running")
+                    or prior["state"]["goal_id"] != view["goal_id"]
+                    or view["status"] not in ("queued", "running")
+                    or goal == view["goal_id"]
+                ):
                     raise ValueError("no matching active task")
                 view = self._tools.call("rua_cancel", session)
                 if view.get("cancel_requested") and action == "replace":
                     self._replacement = (turn.revision, goal)
+            if view["status"] == "error":
+                raise ValueError("dispatch rejected")
             result = dict(action=action, state=view, outcome=conclusion(view))
             if action == "report":
                 result["model_match"] = decision.outcome == result["outcome"]
@@ -179,10 +190,15 @@ class MobilePlanner:
     def approve_replacement(self, revision: int, goal_id: str, *, task_id: str, prepare):
         """Trusted host only. A new, separately funded task always needs a fresh turn."""
         with self._lock:
-            if self._replacement != (revision, goal_id) or self._revision != revision:
+            if self._replacement != (revision, goal_id) or self._turn is not None:
                 raise ValueError("superseded replacement")
             self._tools = self._tools.renew_after_cancel(goal_id, task_id=task_id, prepare=prepare)
             self._replacement = None
+            return self._tools
+
+    def snapshot(self):
+        with self._lock:
+            return self._tools.snapshot()
 
     def close(self):
         with self._lock:

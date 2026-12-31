@@ -81,4 +81,43 @@ def conversation(client, model, instruction):
 
 [接口测试](../tests/test_mobile_agent_tools.py)覆盖权限、并发、错绑、取消、发布到签收之间的窗口和缺证据。R42-B 的 251 行检查使用合成的乐观回执和已有账本字段，对照历史 `J` 验证显示逻辑。它不重算动力学，也不独立复核原始签收。[MCP 测试](../tests/test_mobile_mcp.py)使用可选的真实 SDK 和子进程。默认仓库环境没有 MCP 依赖时跳过该项。
 
-下一步先固定任务集比较脚本与真实模型的目标选择、澄清、取消和错误宣告。另行授权的仿真应先比较相同目标下脚本与模型生成的 `MobileRequest` 及执行行为，再考察有语义分歧的任务。保持控制器、技能、策略和物理裁判一致，单列模型耗时、交付、实退及验收。
+## 5. 任务决策与改派
+
+[实验记录](../reports/rua_llm/REPORT.md) · [决策器](../src/rua/agents/mobile_planner.py) · [证据解释](../src/rua/agents/mobile_feedback.py) · [可交互示例](../research/rua_llm/dialogue.py)
+
+B0 的四个工具仍可供 MCP 和 Chat 客户端直接调用。需要按用户轮次约束改派的宿主，可改用 Python 的 `MobilePlanner`。它给模型一个结构化决策函数 `choose_mobile_action`，支持提交、澄清、拒绝、查询、取消和提议换目标。为规划器单独绑定 `MobileTools`，避免同时给模型开放另一条直接写入路径。
+
+```python
+from rua.agents.mobile_demo import demo_tools
+from rua.agents.mobile_planner import MobilePlanner
+
+
+def decide_once(complete, instruction):
+    planner = MobilePlanner(demo_tools())
+    turn = planner.begin(instruction)
+    proposal = turn.infer(complete)
+    return planner, planner.apply(turn, proposal)
+```
+
+`complete` 接收 Chat 风格的关键字参数并返回字典。多轮调用时保留同一个 planner。先对新指令调用 `begin` 使旧推理失效，再异步请求模型。`apply` 只消费当前轮次一次。上轮要求澄清时，下一轮会带上原问题。`report` 不改变任务状态，模型的判断通过 `model_match` 单独比较，向用户报告应读取宿主计算的 `outcome` 和 `state`。
+
+`replace` 只提出候选目标和取消原任务。执行器先结束，宿主检查撤销终态、实际设备条件、独立预算及新许可。宿主可对原工具实例调用 `wait`，再用 `planner.snapshot()` 查询。保留提议轮次号。只有受信宿主才能调用 `planner.approve_replacement(revision, goal_id, task_id=new_id, prepare=new_factory)`。该函数返回一个新的单目标会话，原会话失效。新目标需要下一轮明确选择。只读查询保留待审提议，其他新决定使旧提议失效。不得用改派延长同一轮 42 秒实验。
+
+每次状态查询都返回 `feedback`，含 `phase`、`diagnostic`、`evidence` 和 `next_action`。三项证据分别取 `yes/no/unknown`。`next_action` 只用于向上层解释当前状态。即使传入模型的状态表明设备空闲，写入时仍检查当前任务和宿主许可。语义选择仍可能出错，严格任务应从宿主限制可选目标。
+
+### 复算及模型接入
+
+```bash
+uv run --locked python -m research.rua_llm.recount
+uv run --locked python -m research.rua_llm.feedback_audit
+uv run --locked --with mcp==1.29.0 python -m pytest -q tests/test_mobile_agent_tools.py tests/test_mobile_feedback.py tests/test_mobile_mcp.py tests/test_mobile_planner.py
+```
+
+若要接入已配置凭据并获准使用的 OpenAI 兼容 Chat 模型，`research.rua_llm.pilot --model` 走 SDK 客户端。单次会把 24 份公开场景逐案发给所选服务，可能产生费用。下面的网络步骤与离线复算分开。请先在环境中指定 `RUA_MODEL`，并使用新的输出文件名。省略 `--enriched` 时得到原始状态组。
+
+```bash
+uv run --locked --with openai==2.54.0 python -m research.rua_llm.pilot --model "$RUA_MODEL" --enriched > new_replies.json
+uv run --locked python -m research.rua_llm.pilot --score new_replies.json --enriched
+```
+
+`--export` 可离线导出同一组公开输入。计分在无运动宿主上执行。上述命令无权启动 Go2 实验。
