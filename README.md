@@ -2,9 +2,9 @@
 
 [![CPU checks](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/actions/workflows/ci.yml)
 
-## R43 · Can a successful placement become a verified handoff?
+## R44 · Can faster withdrawal improve verified delivery?
 
-[Current assignment](NEXT.md) · [WSL study plan](docs/plans/R43_AGY_12H.md) · [Integrated revisions](docs/history/R35_R42_REFS.md) · [Language interface](docs/MOBILE_LLM.md)
+[Current assignment](NEXT.md) · [WSL study plan](docs/plans/R44_AGY_OVERNIGHT.md) · [Integrated revisions](docs/history/R35_R42_REFS.md) · [Language interface](docs/MOBILE_LLM.md)
 
 The [R42-B simulation](reports/r42b/REPORT.md) tested two harness policies
 with frozen Go2-X5 controllers. On 64 pairs with a compound slip disturbance,
@@ -15,9 +15,11 @@ met all acceptance criteria. The joint endpoint increased from 14 to 21
 start 251. The batch is closed.
 
 Main includes the research history through R42-B and a [no-motion task
-interface pilot](reports/rua_llm/REPORT.md). [R43](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/tree/research/r43-agy)
-remains a separate WSL study of withdrawal and verification. The language
-pilot has no authorization to move a robot.
+interface pilot](reports/rua_llm/REPORT.md). [R43](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/blob/dc184f9e665f170ebd9ce7e88ca8c3d7888c79c0/reports/r43/REPORT.md)
+is closed. Its revised slip study found 36/64 safe deliveries for R2 versus
+21/64 for B. In the separate comparison with V, R2 delivered 17/32 versus 18/32.
+The [R44 study](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/tree/f08390606af528a6230f57567ba7496b863df7da/research/r44) compares B, V and R2 on the same new blocks.
+The language pilot has no authorization to move a robot.
 
 ## R35 results and R36 joint study
 

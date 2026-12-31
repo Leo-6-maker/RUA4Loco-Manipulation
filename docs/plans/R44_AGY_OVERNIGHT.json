@@ -1,0 +1,101 @@
+{
+  "schema": "rua.r44.overnight.v1",
+  "campaign": "r44-agy-v1",
+  "status": "conditional_single_campaign",
+  "executor": "agy",
+  "repository": "Leo-6-maker/RUA4Loco-Manipulation",
+  "branch": "research/r44-agy",
+  "scope": "original_wsl_isolated_mujoco_only",
+  "charter_path": "docs/plans/R44_AGY_OVERNIGHT.md",
+  "source_main_sha": "c7c431bb9d079955a9359122d8ea334ea92f6b14",
+  "r43_errata_sha": "dc184f9e665f170ebd9ce7e88ca8c3d7888c79c0",
+  "prelock_sha": "f08390606af528a6230f57567ba7496b863df7da",
+  "not_before_utc": "2026-12-31T13:10:00Z",
+  "effective_from": "later_of_not_before_and_charter_publication_on_main",
+  "no_new_start_utc": "2026-12-31T23:15:00Z",
+  "deadline_utc": "2027-01-01T00:00:00Z",
+  "timezone": "Asia/Tokyo",
+  "max_starts_including_aborts": 556,
+  "lock": "$HOME/.cache/rua/r35-physics.lock",
+  "stop": "$HOME/rua-experiments/r44-agy-v1-STOP.json",
+  "root": "$HOME/rua-experiments",
+  "parallel_plants": 1,
+  "binding": {
+    "mode": "delegate_first_qualifying_pushed_execution_sha_to_agy_before_any_start",
+    "prelock_runnable": false,
+    "require_execution_ci_success": true,
+    "receipt_path": "reports/r44/LAUNCH_RECEIPT.json",
+    "receipt_only_commit_after_execution": true,
+    "one_execution_sha_for_all_physics": true,
+    "freeze_after_first_start": true,
+    "allow_reruns": false,
+    "allow_seed_or_arm_substitution": false,
+    "allow_budget_transfer": false
+  },
+  "plant_sha256": "56174811836ce7f95e439f939f397eb23386672a3a2cde29ec0566046bd52bc7",
+  "policy_sha256": "bb3850de7b82a35e611753c80181846a5d0638dbf755848c0a21fbd8f6a2ced6",
+  "stage_order": [
+    "G2",
+    "G1",
+    "G3"
+  ],
+  "stages": {
+    "G2": {
+      "blocks": 144,
+      "arms_per_block": 3,
+      "max_starts": 432,
+      "matrix": "research/r44/blocks_g2.csv",
+      "sha256": "cb1d258b541ec1f3a61c006f3633777634f9011d758742208a29c694b893ac29",
+      "mode": "async_xr_primary"
+    },
+    "G1": {
+      "blocks": 16,
+      "arms_per_block": 4,
+      "max_starts": 64,
+      "matrix": "research/r44/blocks_g1.csv",
+      "sha256": "c4530a96822f10db1e65574b09a279119cbdce22f557108d3a48c48ed0eb1b13",
+      "mode": "sync_diagnostic_if_replayable"
+    },
+    "G3": {
+      "blocks": 20,
+      "arms_per_block": 3,
+      "max_starts": 60,
+      "matrix": "research/r44/blocks_g3.csv",
+      "sha256": "32ddc4136cf762218bf47efc7a482a32c31bdd60bf7abe9811a644f99e799f0c",
+      "mode": "async_xr_transfer"
+    }
+  },
+  "reserve_seconds": 2700,
+  "whole_block_min_seconds_per_cell": 60,
+  "whole_block_extra_seconds": 30,
+  "adoption": {
+    "stage": "G2",
+    "comparison": "R2_minus_V",
+    "primary": "J",
+    "complete_pairs_required": 144,
+    "delta_J_pp_min_exclusive": 0,
+    "exact_mcnemar_two_sided_p_max_exclusive": 0.05,
+    "delta_at42_pp_min_inclusive": 0,
+    "bootstrap_at42_lower95_one_sided_pp_min_exclusive": -5,
+    "bootstrap_iterations": 20000,
+    "bootstrap_seed": 440044,
+    "bootstrap_strata": [
+      "xr_added_ms",
+      "relative_rl_phase"
+    ],
+    "public_false_success_max": 0,
+    "safety_stop_max": 0,
+    "integrity_fault_max": 0
+  },
+  "forbid": [
+    "hardware",
+    "installed_ros_whole_robot",
+    "controller_or_guard_changes",
+    "paid_api",
+    "cluster",
+    "additional_physics",
+    "old_campaign_restart",
+    "self_merge",
+    "force_push"
+  ]
+}

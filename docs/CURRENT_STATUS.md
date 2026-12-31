@@ -20,9 +20,11 @@ main 已整合 R35–R42-B 研究树和无动作语言接口，保留 R34 CPU �
 
 [R42-A](../reports/r42a/REPORT.md) 和 [R42-B](../reports/r42b/REPORT.md) 均已停批。B 的 C 组 64 对 SL 安全交付 25→39，实退并交付 17→29，联合验收 14→21。物理交付配对 p=0.00258，联合终点 p=0.0923。第 251 格发生截止竞态，后续未运行。
 
-## R43 交接
+## R43 关闭，R44 夜间接手
 
-[agy 原机 WSL 任务书](plans/R43_AGY_12H.md)按既有分配比较 V/R 和 B/R，单独审计偏航、握持和撤臂。旧许可不重启。[语言决策试点](../reports/rua_llm/REPORT.md)尚未接入整机物理闭环。
+[R43 勘误](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/blob/dc184f9e665f170ebd9ce7e88ca8c3d7888c79c0/reports/r43/REPORT.md)记录 240 格正式实验和 1 次启动中断。修订后 C 的 SL 交付为 B 21/64、R2 36/64。另一个 M 组的 V 与 R2 交付为 18/32、17/32，联合验收为 12/32、16/32。原 X 未开。R2 仍为候选，禁止续跑。
+
+[R44 任务书](plans/R44_AGY_OVERNIGHT.md)由 agy 在原机 WSL 独立执行。优先新样本三臂比较。预锁与启动分开，须有最终执行 SHA 和一次性回执。到北京时间 2027-01-01 08:00 全部结束。[语言决策试点](../reports/rua_llm/REPORT.md)尚未接入整机物理闭环。
 
 ## R35 结项与 R36 G1
 

@@ -26,7 +26,8 @@ controller fixed when comparing these mechanisms. Preserve the original safety r
 6. [R40 review](reports/SYS0_R40_REVIEW.md) found a promising delivery signal. The pooled safety claim did not account for paired observations and targeted development cases.
 7. [R41 review](reports/SYS0_R41_REVIEW.md) finds a promising SL subgroup in a stopped comparison. The other five templates together had one fewer delivery. The separate Q exploration cannot complete the primary sample.
 8. [R42-A](reports/r42a/REPORT.md) and [R42-B](reports/r42b/REPORT.md) are closed. R42-B improved delivery on the compound slip challenge. The joint endpoint remains unresolved.
-9. [R43](docs/plans/R43_AGY_12H.md) compares the incremental effect of withdrawal and verification in M and the combined policy against a strong baseline in C. Wrist yaw is a separate diagnostic. Keep the [language interface](docs/MOBILE_LLM.md) on a no-motion host until independently validated.
+9. [R43](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/blob/dc184f9e665f170ebd9ce7e88ca8c3d7888c79c0/reports/r43/REPORT.md) is closed. Its revised comparison supports the combined policy against B on the slip task. The incremental effect over V remains open.
+10. [R44](docs/plans/R44_AGY_OVERNIGHT.md) tests B, V and R2 on matched asynchronous tasks. Separate mechanism diagnostics from transfer screening. Keep the [language interface](docs/MOBILE_LLM.md) on a no-motion host.
 
 ## Historical baseline roadmap
 

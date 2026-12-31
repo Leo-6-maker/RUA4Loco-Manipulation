@@ -5,14 +5,13 @@ Check newer research refs and local worktrees before starting another run. Updat
 with reviewed evidence and pinned revisions when publishing a new research milestone.
 
 Read [NEXT.md](NEXT.md) from the current origin/main before writing.
-R35 through R42-B are closed. Never resume a batch or reuse old permissions.
-For [R43](docs/plans/R43_AGY_12H.md), agy owns the existing research/r43-agy
-worktree and the original WSL window. Read the latest assignment via git show
-origin/main:docs/plans/R43_AGY_12H.md without merging into a running checkout.
-Keep the original time window, allocation, global STOP, exclusive physics lock,
-native protections and all attempted starts. Do not launch a second session.
-Only an existing verified grant on the original host covers isolated simulation.
-No other agent has a parallel allocation. The reviewer owns main and merges.
+R35 through R43 are closed. Never resume a batch or reuse old permissions.
+For [R44](docs/plans/R44_AGY_OVERNIGHT.md), agy alone owns the original WSL simulation
+and research/r44-agy. Read the plan and [parameters](docs/plans/R44_AGY_OVERNIGHT.json)
+from current origin/main via git show. Leave frozen worktrees intact. Follow the
+one-time execution SHA binding, original clock, shared lock, global STOP and fixed matrix.
+No new starts from 2026-12-31 23:15 UTC. All work ends by 2027-01-01 00:00 UTC.
+Other agents have no physical allocation. The reviewer owns main and merges.
 
 Read [current status](docs/CURRENT_STATUS.md), [start here](docs/START_HERE.md),
 [the roadmap](ROADMAP.md) and the relevant experiment protocol before changing code.
