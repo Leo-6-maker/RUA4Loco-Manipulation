@@ -1,0 +1,387 @@
+{
+  "stage": "R35-A2-T1-S2",
+  "scope": "conditional_prefix_screen_only",
+  "plan": "docs/plans/R35A_T1_REVIEWED.md",
+  "base": "ade9330dd27391d9af9612379387613add78d67a",
+  "source_anchor": "A2C_31",
+  "source_slot_m": [
+    0.425,
+    0.96
+  ],
+  "source_candidates_sha256": "489afa7eae2564b8836ce96772695717f1dfe8caa839775fb02a581b1cf55f08",
+  "testbed_sha256": "c5a5650126cb86e8fe176da6ff91e82351b71b2de8ccbc9fee5f707485dc236a",
+  "scene": "research/r34/scenes/scene_two_station.xml",
+  "controller": "frozen H1/G1",
+  "layout": "parallel_two_station",
+  "obs_mode": "oracle",
+  "init_grip": 0.044,
+  "deadline_tick": 4200,
+  "freeze_tick": 4200,
+  "prefix_screen_stop": true,
+  "async_realtime": false,
+  "extend_hold": false,
+  "extra_cycles": 0,
+  "independent_phase_shift_blocks": 4,
+  "max_prefix_starts": 16,
+  "reruns": 0,
+  "counterfactual_starts": 0,
+  "stop_rule": "complete four fixed blocks unless a stop condition in the review plan is met; no quota stopping or outcome selection",
+  "eligible_t1_fork_ticks_inclusive": [
+    3001,
+    3120
+  ],
+  "cells": [
+    {
+      "rank": 1,
+      "candidate_id": "T1S2_01",
+      "block": 1,
+      "phase": 0,
+      "shift": -24,
+      "relative_rl_phase": 0,
+      "origin_step": 5690,
+      "public_task": {
+        "slot_b_xy": [
+          0.425,
+          1.12
+        ]
+      },
+      "disturbances": [
+        "CUBE_INIT 0.435 0.000 0.522",
+        "ON_EVENT carry_walk_start 0 210 GRIP_SLIP 0.044",
+        "ON_EVENT carry_walk_start 210 35 WRENCH target_cube 0.0 -0.60 0.0 0 0 0",
+        "ON_EVENT release_b 460 60 WRENCH target_cube 0.0 -1.25 0.0 0 0 0"
+      ],
+      "nominal_release_Jy_Ns": -0.15
+    },
+    {
+      "rank": 2,
+      "candidate_id": "T1S2_02",
+      "block": 1,
+      "phase": 0,
+      "shift": -24,
+      "relative_rl_phase": 0,
+      "origin_step": 5690,
+      "public_task": {
+        "slot_b_xy": [
+          0.425,
+          1.12
+        ]
+      },
+      "disturbances": [
+        "CUBE_INIT 0.435 0.000 0.522",
+        "ON_EVENT carry_walk_start 0 210 GRIP_SLIP 0.044",
+        "ON_EVENT carry_walk_start 210 35 WRENCH target_cube 0.0 -0.60 0.0 0 0 0",
+        "ON_EVENT release_b 460 60 WRENCH target_cube 0.0 -1.55 0.0 0 0 0"
+      ],
+      "nominal_release_Jy_Ns": -0.186
+    },
+    {
+      "rank": 3,
+      "candidate_id": "T1S2_03",
+      "block": 1,
+      "phase": 0,
+      "shift": -24,
+      "relative_rl_phase": 0,
+      "origin_step": 5690,
+      "public_task": {
+        "slot_b_xy": [
+          0.425,
+          1.18
+        ]
+      },
+      "disturbances": [
+        "CUBE_INIT 0.435 0.000 0.522",
+        "ON_EVENT carry_walk_start 0 210 GRIP_SLIP 0.044",
+        "ON_EVENT carry_walk_start 210 35 WRENCH target_cube 0.0 -0.60 0.0 0 0 0",
+        "ON_EVENT release_b 460 60 WRENCH target_cube 0.0 -1.55 0.0 0 0 0"
+      ],
+      "nominal_release_Jy_Ns": -0.186
+    },
+    {
+      "rank": 4,
+      "candidate_id": "T1S2_04",
+      "block": 1,
+      "phase": 0,
+      "shift": -24,
+      "relative_rl_phase": 0,
+      "origin_step": 5690,
+      "public_task": {
+        "slot_b_xy": [
+          0.425,
+          1.18
+        ]
+      },
+      "disturbances": [
+        "CUBE_INIT 0.435 0.000 0.522",
+        "ON_EVENT carry_walk_start 0 210 GRIP_SLIP 0.044",
+        "ON_EVENT carry_walk_start 210 35 WRENCH target_cube 0.0 -0.60 0.0 0 0 0",
+        "ON_EVENT release_b 460 60 WRENCH target_cube 0.0 -1.25 0.0 0 0 0"
+      ],
+      "nominal_release_Jy_Ns": -0.15
+    },
+    {
+      "rank": 5,
+      "candidate_id": "T1S2_05",
+      "block": 2,
+      "phase": 1,
+      "shift": 28,
+      "relative_rl_phase": 1,
+      "origin_step": 5820,
+      "public_task": {
+        "slot_b_xy": [
+          0.425,
+          1.12
+        ]
+      },
+      "disturbances": [
+        "CUBE_INIT 0.435 0.000 0.522",
+        "ON_EVENT carry_walk_start 0 210 GRIP_SLIP 0.044",
+        "ON_EVENT carry_walk_start 210 35 WRENCH target_cube 0.0 -0.60 0.0 0 0 0",
+        "ON_EVENT release_b 460 60 WRENCH target_cube 0.0 -1.55 0.0 0 0 0"
+      ],
+      "nominal_release_Jy_Ns": -0.186
+    },
+    {
+      "rank": 6,
+      "candidate_id": "T1S2_06",
+      "block": 2,
+      "phase": 1,
+      "shift": 28,
+      "relative_rl_phase": 1,
+      "origin_step": 5820,
+      "public_task": {
+        "slot_b_xy": [
+          0.425,
+          1.18
+        ]
+      },
+      "disturbances": [
+        "CUBE_INIT 0.435 0.000 0.522",
+        "ON_EVENT carry_walk_start 0 210 GRIP_SLIP 0.044",
+        "ON_EVENT carry_walk_start 210 35 WRENCH target_cube 0.0 -0.60 0.0 0 0 0",
+        "ON_EVENT release_b 460 60 WRENCH target_cube 0.0 -1.25 0.0 0 0 0"
+      ],
+      "nominal_release_Jy_Ns": -0.15
+    },
+    {
+      "rank": 7,
+      "candidate_id": "T1S2_07",
+      "block": 2,
+      "phase": 1,
+      "shift": 28,
+      "relative_rl_phase": 1,
+      "origin_step": 5820,
+      "public_task": {
+        "slot_b_xy": [
+          0.425,
+          1.12
+        ]
+      },
+      "disturbances": [
+        "CUBE_INIT 0.435 0.000 0.522",
+        "ON_EVENT carry_walk_start 0 210 GRIP_SLIP 0.044",
+        "ON_EVENT carry_walk_start 210 35 WRENCH target_cube 0.0 -0.60 0.0 0 0 0",
+        "ON_EVENT release_b 460 60 WRENCH target_cube 0.0 -1.25 0.0 0 0 0"
+      ],
+      "nominal_release_Jy_Ns": -0.15
+    },
+    {
+      "rank": 8,
+      "candidate_id": "T1S2_08",
+      "block": 2,
+      "phase": 1,
+      "shift": 28,
+      "relative_rl_phase": 1,
+      "origin_step": 5820,
+      "public_task": {
+        "slot_b_xy": [
+          0.425,
+          1.18
+        ]
+      },
+      "disturbances": [
+        "CUBE_INIT 0.435 0.000 0.522",
+        "ON_EVENT carry_walk_start 0 210 GRIP_SLIP 0.044",
+        "ON_EVENT carry_walk_start 210 35 WRENCH target_cube 0.0 -0.60 0.0 0 0 0",
+        "ON_EVENT release_b 460 60 WRENCH target_cube 0.0 -1.55 0.0 0 0 0"
+      ],
+      "nominal_release_Jy_Ns": -0.186
+    },
+    {
+      "rank": 9,
+      "candidate_id": "T1S2_09",
+      "block": 3,
+      "phase": 2,
+      "shift": 24,
+      "relative_rl_phase": 2,
+      "origin_step": 5810,
+      "public_task": {
+        "slot_b_xy": [
+          0.425,
+          1.18
+        ]
+      },
+      "disturbances": [
+        "CUBE_INIT 0.435 0.000 0.522",
+        "ON_EVENT carry_walk_start 0 210 GRIP_SLIP 0.044",
+        "ON_EVENT carry_walk_start 210 35 WRENCH target_cube 0.0 -0.60 0.0 0 0 0",
+        "ON_EVENT release_b 460 60 WRENCH target_cube 0.0 -1.25 0.0 0 0 0"
+      ],
+      "nominal_release_Jy_Ns": -0.15
+    },
+    {
+      "rank": 10,
+      "candidate_id": "T1S2_10",
+      "block": 3,
+      "phase": 2,
+      "shift": 24,
+      "relative_rl_phase": 2,
+      "origin_step": 5810,
+      "public_task": {
+        "slot_b_xy": [
+          0.425,
+          1.18
+        ]
+      },
+      "disturbances": [
+        "CUBE_INIT 0.435 0.000 0.522",
+        "ON_EVENT carry_walk_start 0 210 GRIP_SLIP 0.044",
+        "ON_EVENT carry_walk_start 210 35 WRENCH target_cube 0.0 -0.60 0.0 0 0 0",
+        "ON_EVENT release_b 460 60 WRENCH target_cube 0.0 -1.55 0.0 0 0 0"
+      ],
+      "nominal_release_Jy_Ns": -0.186
+    },
+    {
+      "rank": 11,
+      "candidate_id": "T1S2_11",
+      "block": 3,
+      "phase": 2,
+      "shift": 24,
+      "relative_rl_phase": 2,
+      "origin_step": 5810,
+      "public_task": {
+        "slot_b_xy": [
+          0.425,
+          1.12
+        ]
+      },
+      "disturbances": [
+        "CUBE_INIT 0.435 0.000 0.522",
+        "ON_EVENT carry_walk_start 0 210 GRIP_SLIP 0.044",
+        "ON_EVENT carry_walk_start 210 35 WRENCH target_cube 0.0 -0.60 0.0 0 0 0",
+        "ON_EVENT release_b 460 60 WRENCH target_cube 0.0 -1.55 0.0 0 0 0"
+      ],
+      "nominal_release_Jy_Ns": -0.186
+    },
+    {
+      "rank": 12,
+      "candidate_id": "T1S2_12",
+      "block": 3,
+      "phase": 2,
+      "shift": 24,
+      "relative_rl_phase": 2,
+      "origin_step": 5810,
+      "public_task": {
+        "slot_b_xy": [
+          0.425,
+          1.12
+        ]
+      },
+      "disturbances": [
+        "CUBE_INIT 0.435 0.000 0.522",
+        "ON_EVENT carry_walk_start 0 210 GRIP_SLIP 0.044",
+        "ON_EVENT carry_walk_start 210 35 WRENCH target_cube 0.0 -0.60 0.0 0 0 0",
+        "ON_EVENT release_b 460 60 WRENCH target_cube 0.0 -1.25 0.0 0 0 0"
+      ],
+      "nominal_release_Jy_Ns": -0.15
+    },
+    {
+      "rank": 13,
+      "candidate_id": "T1S2_13",
+      "block": 4,
+      "phase": 3,
+      "shift": -28,
+      "relative_rl_phase": 3,
+      "origin_step": 5680,
+      "public_task": {
+        "slot_b_xy": [
+          0.425,
+          1.18
+        ]
+      },
+      "disturbances": [
+        "CUBE_INIT 0.435 0.000 0.522",
+        "ON_EVENT carry_walk_start 0 210 GRIP_SLIP 0.044",
+        "ON_EVENT carry_walk_start 210 35 WRENCH target_cube 0.0 -0.60 0.0 0 0 0",
+        "ON_EVENT release_b 460 60 WRENCH target_cube 0.0 -1.55 0.0 0 0 0"
+      ],
+      "nominal_release_Jy_Ns": -0.186
+    },
+    {
+      "rank": 14,
+      "candidate_id": "T1S2_14",
+      "block": 4,
+      "phase": 3,
+      "shift": -28,
+      "relative_rl_phase": 3,
+      "origin_step": 5680,
+      "public_task": {
+        "slot_b_xy": [
+          0.425,
+          1.12
+        ]
+      },
+      "disturbances": [
+        "CUBE_INIT 0.435 0.000 0.522",
+        "ON_EVENT carry_walk_start 0 210 GRIP_SLIP 0.044",
+        "ON_EVENT carry_walk_start 210 35 WRENCH target_cube 0.0 -0.60 0.0 0 0 0",
+        "ON_EVENT release_b 460 60 WRENCH target_cube 0.0 -1.25 0.0 0 0 0"
+      ],
+      "nominal_release_Jy_Ns": -0.15
+    },
+    {
+      "rank": 15,
+      "candidate_id": "T1S2_15",
+      "block": 4,
+      "phase": 3,
+      "shift": -28,
+      "relative_rl_phase": 3,
+      "origin_step": 5680,
+      "public_task": {
+        "slot_b_xy": [
+          0.425,
+          1.18
+        ]
+      },
+      "disturbances": [
+        "CUBE_INIT 0.435 0.000 0.522",
+        "ON_EVENT carry_walk_start 0 210 GRIP_SLIP 0.044",
+        "ON_EVENT carry_walk_start 210 35 WRENCH target_cube 0.0 -0.60 0.0 0 0 0",
+        "ON_EVENT release_b 460 60 WRENCH target_cube 0.0 -1.25 0.0 0 0 0"
+      ],
+      "nominal_release_Jy_Ns": -0.15
+    },
+    {
+      "rank": 16,
+      "candidate_id": "T1S2_16",
+      "block": 4,
+      "phase": 3,
+      "shift": -28,
+      "relative_rl_phase": 3,
+      "origin_step": 5680,
+      "public_task": {
+        "slot_b_xy": [
+          0.425,
+          1.12
+        ]
+      },
+      "disturbances": [
+        "CUBE_INIT 0.435 0.000 0.522",
+        "ON_EVENT carry_walk_start 0 210 GRIP_SLIP 0.044",
+        "ON_EVENT carry_walk_start 210 35 WRENCH target_cube 0.0 -0.60 0.0 0 0 0",
+        "ON_EVENT release_b 460 60 WRENCH target_cube 0.0 -1.55 0.0 0 0 0"
+      ],
+      "nominal_release_Jy_Ns": -0.186
+    }
+  ]
+}

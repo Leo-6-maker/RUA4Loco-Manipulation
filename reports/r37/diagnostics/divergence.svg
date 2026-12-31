@@ -1,0 +1,250 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" width="1216" height="861" viewBox="0 0 1216 861" aria-labelledby="title desc">
+<title id="title">同样提前识别风险，实际放手时机不同</title>
+<desc id="desc">每行从第一条受理下降开始。实心点标记真实绑定，空心环标记额外等待。右侧读出本段首撤最小腕隙与整格按时声明。</desc>
+<style>text{font-family:"Microsoft YaHei","Noto Sans CJK SC","PingFang SC",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect x="0" y="0" width="1216" height="861" rx="0" fill="#ffffff"/>
+<rect x="0" y="0" width="1216" height="6" rx="0" fill="#046853"/>
+<text x="40" y="38" fill="#046853" font-size="16" font-weight="700" text-anchor="start">RUA   /   R37     ·     D   /   对照区组    ·    两种交接</text>
+<text x="1176" y="38" fill="#476478" font-size="15" font-weight="500" text-anchor="end">Go2-X5     /     MuJoCo    ·    500 Hz</text>
+<text x="40" y="84" fill="#152e42" font-size="30" font-weight="700" text-anchor="start">同样提前识别风险，实际放手时机不同</text>
+<text x="40" y="118" fill="#476478" font-size="17" font-weight="400" text-anchor="start">每行从第一条受理下降开始。实心点标记真实绑定，空心环标记额外等待。右侧读出本段首撤最小腕隙与整格按时声明。</text>
+<path d="M40,139L1176,139" stroke="#cddce4" stroke-width="1" fill="none"/>
+<text x="40" y="177" fill="#152e42" font-size="18" font-weight="700" text-anchor="start">D01</text>
+<text x="103" y="177" fill="#152e42" font-size="17" font-weight="600" text-anchor="start">首次放置   ·   C2 与 C3 同拍等待，同拍转放手，比 C1 早 930 ms 开爪。</text>
+<text x="139.0" y="216" fill="#476478" font-size="14" font-weight="400" text-anchor="middle">19 s</text>
+<path d="M139.0,227L139.0,405" stroke="#e6edf2" stroke-width="1" fill="none"/>
+<text x="248.0" y="216" fill="#476478" font-size="14" font-weight="400" text-anchor="middle">20 s</text>
+<path d="M248.0,227L248.0,405" stroke="#e6edf2" stroke-width="1" fill="none"/>
+<text x="357.0" y="216" fill="#476478" font-size="14" font-weight="400" text-anchor="middle">21 s</text>
+<path d="M357.0,227L357.0,405" stroke="#e6edf2" stroke-width="1" fill="none"/>
+<text x="466.0" y="216" fill="#476478" font-size="14" font-weight="400" text-anchor="middle">22 s</text>
+<path d="M466.0,227L466.0,405" stroke="#e6edf2" stroke-width="1" fill="none"/>
+<text x="575.0" y="216" fill="#476478" font-size="14" font-weight="400" text-anchor="middle">23 s</text>
+<path d="M575.0,227L575.0,405" stroke="#e6edf2" stroke-width="1" fill="none"/>
+<text x="684.0" y="216" fill="#476478" font-size="14" font-weight="400" text-anchor="middle">24 s</text>
+<path d="M684.0,227L684.0,405" stroke="#e6edf2" stroke-width="1" fill="none"/>
+<text x="793.0" y="216" fill="#476478" font-size="14" font-weight="400" text-anchor="middle">25 s</text>
+<path d="M793.0,227L793.0,405" stroke="#e6edf2" stroke-width="1" fill="none"/>
+<text x="860" y="216" fill="#476478" font-size="14" font-weight="400" text-anchor="middle">开爪时刻</text>
+<text x="989" y="216" fill="#476478" font-size="14" font-weight="400" text-anchor="middle">最小腕隙</text>
+<text x="1117" y="216" fill="#476478" font-size="14" font-weight="400" text-anchor="middle">整格声明</text>
+<text x="40" y="256" fill="#476478" font-size="17" font-weight="700" text-anchor="start">C0</text>
+<text x="79" y="256" fill="#476478" font-size="14" font-weight="400" text-anchor="start">8 次</text>
+<path d="M198.95,251L678.55,251" stroke="#476478" stroke-width="2" fill="none"/>
+<rect x="674.55" y="244" width="8" height="14" rx="0" fill="#476478"/>
+<path d="M678.55,251L716.7,251" stroke="#cddce4" stroke-width="2" fill="none"/>
+<g><title>受理 19550 ms · 1081</title>
+<circle cx="198.95" cy="251.00" r="5.5" fill="#476478" />
+</g>
+<g><title>受理 20650 ms · 1082</title>
+<circle cx="318.85" cy="251.00" r="5.5" fill="#476478" />
+</g>
+<g><title>受理 21120 ms · 1083</title>
+<circle cx="370.08" cy="251.00" r="5.5" fill="#476478" />
+</g>
+<g><title>受理 21590 ms · 1084</title>
+<circle cx="421.31" cy="251.00" r="5.5" fill="#476478" />
+</g>
+<g><title>受理 22060 ms · 1085</title>
+<circle cx="472.54" cy="251.00" r="5.5" fill="#476478" />
+</g>
+<g><title>受理 22530 ms · 1086</title>
+<circle cx="523.77" cy="251.00" r="5.5" fill="#476478" />
+</g>
+<g><title>受理 23000 ms · 1087</title>
+<circle cx="575.00" cy="251.00" r="5.5" fill="#476478" />
+</g>
+<g><title>受理 23470 ms · 1088</title>
+<circle cx="626.23" cy="251.00" r="5.5" fill="#476478" />
+</g>
+<text x="860" y="256" fill="#476478" font-size="16" font-weight="600" text-anchor="middle">23.95 s</text>
+<text x="989" y="256" fill="#476478" font-size="16" font-weight="600" text-anchor="middle">6.10 mm</text>
+<text x="1117" y="256" fill="#885915" font-size="16" font-weight="600" text-anchor="middle">短拒绝</text>
+<text x="40" y="301" fill="#476478" font-size="17" font-weight="700" text-anchor="start">C1</text>
+<text x="79" y="301" fill="#476478" font-size="14" font-weight="400" text-anchor="start">5 次</text>
+<path d="M196.77,296L522.68,296" stroke="#476478" stroke-width="2" fill="none"/>
+<rect x="518.68" y="289" width="8" height="14" rx="0" fill="#476478"/>
+<path d="M522.68,296L560.83,296" stroke="#cddce4" stroke-width="2" fill="none"/>
+<g><title>受理 19530 ms · 1081</title>
+<circle cx="196.77" cy="296.00" r="5.5" fill="#476478" />
+</g>
+<g><title>受理 20630 ms · 1082</title>
+<circle cx="316.67" cy="296.00" r="5.5" fill="#476478" />
+</g>
+<g><title>受理 21100 ms · 1083</title>
+<circle cx="367.90" cy="296.00" r="5.5" fill="#476478" />
+</g>
+<g><title>受理 21570 ms · 1084</title>
+<circle cx="419.13" cy="296.00" r="5.5" fill="#476478" />
+</g>
+<g><title>受理 22040 ms · 1085</title>
+<circle cx="470.36" cy="296.00" r="5.5" fill="#476478" />
+</g>
+<text x="860" y="301" fill="#476478" font-size="16" font-weight="600" text-anchor="middle">22.52 s</text>
+<text x="989" y="301" fill="#476478" font-size="16" font-weight="600" text-anchor="middle">10.73 mm</text>
+<text x="1117" y="301" fill="#476478" font-size="16" font-weight="600" text-anchor="middle">39.36 s</text>
+<text x="40" y="346" fill="#355caa" font-size="17" font-weight="700" text-anchor="start">C2</text>
+<text x="79" y="346" fill="#476478" font-size="14" font-weight="400" text-anchor="start">3 次</text>
+<path d="M196.77,341L421.31,341" stroke="#355caa" stroke-width="2" fill="none"/>
+<rect x="417.31" y="334" width="8" height="14" rx="0" fill="#355caa"/>
+<path d="M421.31,341L459.46,341" stroke="#cddce4" stroke-width="2" fill="none"/>
+<g><title>受理 19530 ms · 1081</title>
+<circle cx="196.77" cy="341.00" r="5.5" fill="#355caa" />
+</g>
+<g><title>受理 20630 ms · 1082</title>
+<circle cx="316.67" cy="341.00" r="5.5" fill="#355caa" />
+</g>
+<g><title>受理 21100 ms · 1083</title>
+<circle cx="367.90" cy="341.00" r="5.5" fill="#355caa" />
+</g>
+<g><title>等待 21550 ms</title>
+<circle cx="416.95" cy="331.00" r="5" fill="#885915" />
+<circle cx="416.95" cy="331.00" r="2.6" fill="white" />
+</g>
+<text x="860" y="346" fill="#355caa" font-size="16" font-weight="600" text-anchor="middle">21.59 s</text>
+<text x="989" y="346" fill="#355caa" font-size="16" font-weight="600" text-anchor="middle">16.65 mm</text>
+<text x="1117" y="346" fill="#355caa" font-size="16" font-weight="600" text-anchor="middle">36.88 s</text>
+<text x="40" y="391" fill="#046853" font-size="17" font-weight="700" text-anchor="start">C3</text>
+<text x="79" y="391" fill="#476478" font-size="14" font-weight="400" text-anchor="start">3 次</text>
+<path d="M196.77,386L421.31,386" stroke="#046853" stroke-width="2" fill="none"/>
+<rect x="417.31" y="379" width="8" height="14" rx="0" fill="#046853"/>
+<path d="M421.31,386L459.46,386" stroke="#cddce4" stroke-width="2" fill="none"/>
+<g><title>受理 19530 ms · 1081</title>
+<circle cx="196.77" cy="386.00" r="5.5" fill="#046853" />
+</g>
+<g><title>受理 20630 ms · 1082</title>
+<circle cx="316.67" cy="386.00" r="5.5" fill="#046853" />
+</g>
+<g><title>受理 21100 ms · 1083</title>
+<circle cx="367.90" cy="386.00" r="5.5" fill="#046853" />
+</g>
+<g><title>等待 21550 ms</title>
+<circle cx="416.95" cy="376.00" r="5" fill="#885915" />
+<circle cx="416.95" cy="376.00" r="2.6" fill="white" />
+</g>
+<text x="860" y="391" fill="#046853" font-size="16" font-weight="600" text-anchor="middle">21.59 s</text>
+<text x="989" y="391" fill="#046853" font-size="16" font-weight="600" text-anchor="middle">16.65 mm</text>
+<text x="1117" y="391" fill="#046853" font-size="16" font-weight="600" text-anchor="middle">36.85 s</text>
+<path d="M40,430L1176,430" stroke="#cddce4" stroke-width="1" fill="none"/>
+<text x="40" y="476" fill="#152e42" font-size="18" font-weight="700" text-anchor="start">D04</text>
+<text x="103" y="476" fill="#152e42" font-size="17" font-weight="600" text-anchor="start">再次放置   ·   C3 先等一拍，重复图像使它回退，最终比 C2 晚 2470 ms 开爪。</text>
+<text x="139.0" y="515" fill="#476478" font-size="14" font-weight="400" text-anchor="middle">34 s</text>
+<path d="M139.0,526L139.0,704" stroke="#e6edf2" stroke-width="1" fill="none"/>
+<text x="248.0" y="515" fill="#476478" font-size="14" font-weight="400" text-anchor="middle">35 s</text>
+<path d="M248.0,526L248.0,704" stroke="#e6edf2" stroke-width="1" fill="none"/>
+<text x="357.0" y="515" fill="#476478" font-size="14" font-weight="400" text-anchor="middle">36 s</text>
+<path d="M357.0,526L357.0,704" stroke="#e6edf2" stroke-width="1" fill="none"/>
+<text x="466.0" y="515" fill="#476478" font-size="14" font-weight="400" text-anchor="middle">37 s</text>
+<path d="M466.0,526L466.0,704" stroke="#e6edf2" stroke-width="1" fill="none"/>
+<text x="575.0" y="515" fill="#476478" font-size="14" font-weight="400" text-anchor="middle">38 s</text>
+<path d="M575.0,526L575.0,704" stroke="#e6edf2" stroke-width="1" fill="none"/>
+<text x="684.0" y="515" fill="#476478" font-size="14" font-weight="400" text-anchor="middle">39 s</text>
+<path d="M684.0,526L684.0,704" stroke="#e6edf2" stroke-width="1" fill="none"/>
+<text x="793.0" y="515" fill="#476478" font-size="14" font-weight="400" text-anchor="middle">40 s</text>
+<path d="M793.0,526L793.0,704" stroke="#e6edf2" stroke-width="1" fill="none"/>
+<text x="860" y="515" fill="#476478" font-size="14" font-weight="400" text-anchor="middle">开爪时刻</text>
+<text x="989" y="515" fill="#476478" font-size="14" font-weight="400" text-anchor="middle">最小腕隙</text>
+<text x="1117" y="515" fill="#476478" font-size="14" font-weight="400" text-anchor="middle">整格声明</text>
+<text x="40" y="555" fill="#476478" font-size="17" font-weight="700" text-anchor="start">C0</text>
+<text x="79" y="555" fill="#476478" font-size="14" font-weight="400" text-anchor="start">3 次</text>
+<path d="M180.42,550L418.04,550" stroke="#476478" stroke-width="2" fill="none"/>
+<rect x="414.04" y="543" width="8" height="14" rx="0" fill="#476478"/>
+<path d="M418.04,550L456.19,550" stroke="#cddce4" stroke-width="2" fill="none"/>
+<g><title>受理 34380 ms · 1103</title>
+<circle cx="180.42" cy="550.00" r="5.5" fill="#476478" />
+</g>
+<g><title>受理 35530 ms · 1104</title>
+<circle cx="305.77" cy="550.00" r="5.5" fill="#476478" />
+</g>
+<g><title>受理 36040 ms · 1105</title>
+<circle cx="361.36" cy="550.00" r="5.5" fill="#476478" />
+</g>
+<text x="860" y="555" fill="#476478" font-size="16" font-weight="600" text-anchor="middle">36.56 s</text>
+<text x="989" y="555" fill="#476478" font-size="16" font-weight="600" text-anchor="middle">21.59 mm</text>
+<text x="1117" y="555" fill="#476478" font-size="16" font-weight="600" text-anchor="middle">39.27 s</text>
+<text x="40" y="600" fill="#476478" font-size="17" font-weight="700" text-anchor="start">C1</text>
+<text x="79" y="600" fill="#476478" font-size="14" font-weight="400" text-anchor="start">5 次</text>
+<path d="M173.88,595L521.59,595" stroke="#476478" stroke-width="2" fill="none"/>
+<rect x="517.59" y="588" width="8" height="14" rx="0" fill="#476478"/>
+<path d="M521.59,595L559.74,595" stroke="#cddce4" stroke-width="2" fill="none"/>
+<g><title>受理 34320 ms · 1103</title>
+<circle cx="173.88" cy="595.00" r="5.5" fill="#476478" />
+</g>
+<g><title>受理 35460 ms · 1104</title>
+<circle cx="298.14" cy="595.00" r="5.5" fill="#476478" />
+</g>
+<g><title>受理 35970 ms · 1105</title>
+<circle cx="353.73" cy="595.00" r="5.5" fill="#476478" />
+</g>
+<g><title>受理 36480 ms · 1106</title>
+<circle cx="409.32" cy="595.00" r="5.5" fill="#476478" />
+</g>
+<g><title>受理 36990 ms · 1107</title>
+<circle cx="464.91" cy="595.00" r="5.5" fill="#476478" />
+</g>
+<text x="860" y="600" fill="#476478" font-size="16" font-weight="600" text-anchor="middle">37.51 s</text>
+<text x="989" y="600" fill="#476478" font-size="16" font-weight="600" text-anchor="middle">12.16 mm</text>
+<text x="1117" y="600" fill="#476478" font-size="16" font-weight="600" text-anchor="middle">40.47 s</text>
+<text x="40" y="645" fill="#355caa" font-size="17" font-weight="700" text-anchor="start">C2</text>
+<text x="79" y="645" fill="#476478" font-size="14" font-weight="400" text-anchor="start">3 次</text>
+<path d="M154.26,640L394.06,640" stroke="#355caa" stroke-width="2" fill="none"/>
+<rect x="390.06" y="633" width="8" height="14" rx="0" fill="#355caa"/>
+<path d="M394.06,640L432.21,640" stroke="#cddce4" stroke-width="2" fill="none"/>
+<g><title>受理 34140 ms · 1103</title>
+<circle cx="154.26" cy="640.00" r="5.5" fill="#355caa" />
+</g>
+<g><title>受理 35290 ms · 1104</title>
+<circle cx="279.61" cy="640.00" r="5.5" fill="#355caa" />
+</g>
+<g><title>受理 35800 ms · 1105</title>
+<circle cx="335.20" cy="640.00" r="5.5" fill="#355caa" />
+</g>
+<g><title>等待 36250 ms</title>
+<circle cx="384.25" cy="630.00" r="5" fill="#885915" />
+<circle cx="384.25" cy="630.00" r="2.6" fill="white" />
+</g>
+<g><title>等待 36260 ms</title>
+<circle cx="385.34" cy="630.00" r="5" fill="#885915" />
+<circle cx="385.34" cy="630.00" r="2.6" fill="white" />
+</g>
+<text x="860" y="645" fill="#355caa" font-size="16" font-weight="600" text-anchor="middle">36.34 s</text>
+<text x="989" y="645" fill="#355caa" font-size="16" font-weight="600" text-anchor="middle">24.83 mm</text>
+<text x="1117" y="645" fill="#355caa" font-size="16" font-weight="600" text-anchor="middle">39.14 s</text>
+<text x="40" y="690" fill="#046853" font-size="17" font-weight="700" text-anchor="start">C3</text>
+<text x="79" y="690" fill="#476478" font-size="14" font-weight="400" text-anchor="start">7 次</text>
+<path d="M195.68,685L663.29,685" stroke="#046853" stroke-width="2" fill="none"/>
+<rect x="659.29" y="678" width="8" height="14" rx="0" fill="#046853"/>
+<path d="M663.29,685L701.44,685" stroke="#cddce4" stroke-width="2" fill="none"/>
+<g><title>受理 34520 ms · 1104</title>
+<circle cx="195.68" cy="685.00" r="5.5" fill="#046853" />
+</g>
+<g><title>受理 35660 ms · 1106</title>
+<circle cx="319.94" cy="685.00" r="5.5" fill="#046853" />
+</g>
+<g><title>等待 36180 ms</title>
+<circle cx="376.62" cy="675.00" r="5" fill="#885915" />
+<circle cx="376.62" cy="675.00" r="2.6" fill="white" />
+</g>
+<g><title>受理 36250 ms · 1107</title>
+<circle cx="384.25" cy="685.00" r="5.5" fill="#046853" />
+</g>
+<g><title>受理 36760 ms · 1108</title>
+<circle cx="439.84" cy="685.00" r="5.5" fill="#046853" />
+</g>
+<g><title>受理 37270 ms · 1109</title>
+<circle cx="495.43" cy="685.00" r="5.5" fill="#046853" />
+</g>
+<g><title>受理 37780 ms · 1110</title>
+<circle cx="551.02" cy="685.00" r="5.5" fill="#046853" />
+</g>
+<g><title>受理 38290 ms · 1111</title>
+<circle cx="606.61" cy="685.00" r="5.5" fill="#046853" />
+</g>
+<text x="860" y="690" fill="#046853" font-size="16" font-weight="600" text-anchor="middle">38.81 s</text>
+<text x="989" y="690" fill="#046853" font-size="16" font-weight="600" text-anchor="middle">6.25 mm</text>
+<text x="1117" y="690" fill="#046853" font-size="16" font-weight="600" text-anchor="middle">41.92 s</text>
+<path d="M40,729L1176,729" stroke="#cddce4" stroke-width="1" fill="none"/>
+<text x="40" y="770" fill="#476478" font-size="15" font-weight="400" text-anchor="start">竖条为开爪接收，灰线到首次撤臂接收。实心点不包括撤回、等待及转入放手时的空拍。</text>
+<text x="40" y="803" fill="#152e42" font-size="16" font-weight="600" text-anchor="start">D01 的 C1 与 C3 在 21.55 s 的局部输入相同。D04 的 C2 与 C3 在 2.83 s 已出现物理差。</text>
+<text x="40" y="831" fill="#476478" font-size="15" font-weight="400" text-anchor="start">两组均未观察到 C3 将已知物理失败变成成功。D01 的 C0 没有完整末窗。</text>
+</svg>

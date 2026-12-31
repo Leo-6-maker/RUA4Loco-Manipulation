@@ -1,0 +1,17 @@
+transport,delay_ms,endpoint,win,tie,loss,unknown,evaluable,lower,upper,R0_triggered,witnesses
+direct,0,physical_window_42,0,3,0,0,3,0.0,0.0,0,0
+direct,0,credible_on_time_claim,0,3,0,0,3,0.0,0.0,0,0
+direct,0,full_acceptance,0,3,0,0,3,0.0,0.0,0,0
+direct,0,terminal_busy_count,0,3,0,0,3,,,0,0
+direct,40,physical_window_42,0,3,0,0,3,0.0,0.0,0,0
+direct,40,credible_on_time_claim,0,3,0,0,3,0.0,0.0,0,0
+direct,40,full_acceptance,0,3,0,0,3,0.0,0.0,0,0
+direct,40,terminal_busy_count,0,3,0,0,3,,,0,0
+xr,0,physical_window_42,0,3,0,0,3,0.0,0.0,0,0
+xr,0,credible_on_time_claim,0,3,0,0,3,0.0,0.0,0,0
+xr,0,full_acceptance,0,3,0,0,3,0.0,0.0,0,0
+xr,0,terminal_busy_count,0,3,0,0,3,,,0,0
+xr,40,physical_window_42,0,3,0,0,3,0.0,0.0,3,3
+xr,40,credible_on_time_claim,0,3,0,0,3,0.0,0.0,3,3
+xr,40,full_acceptance,3,0,0,0,3,1.0,1.0,3,3
+xr,40,terminal_busy_count,3,0,0,0,3,,,3,3

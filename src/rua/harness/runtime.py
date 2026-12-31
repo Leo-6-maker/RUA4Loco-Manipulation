@@ -43,6 +43,13 @@ EPS = 1e-9
 
 
 class Runtime:
+    @staticmethod
+    def mobile(request, session, policy):
+        """Bind a single public mobile task to an exclusive System0 session."""
+        from rua.harness.mobile import MobileTask
+
+        return MobileTask(request, session, policy)
+
     prepare_handoff = staticmethod(prepare)
     dispatch_handoff = staticmethod(dispatch)
     execute_evidenced = staticmethod(execute_evidenced)
@@ -66,6 +73,7 @@ class Runtime:
     ) -> SkillResult:
         initial = self.backend.observe()
         start = initial.timestamp
+        last_capture = initial.obs_timestamp
         caps = self.backend.capabilities
         cfg = self.config
         accepted = completed = False
@@ -179,6 +187,14 @@ class Runtime:
                     return finish(step.failure)
                 if not isfinite(after.timestamp) or after.timestamp <= now:
                     return finish(F.BACKEND_ERROR)
+                if cfg.fault_diagnosis and cfg.max_obs_age_s is not None:
+                    if error := check_freshness(after, cfg.max_obs_age_s):
+                        return finish(error)
+                    if last_capture is not None and (
+                        after.obs_timestamp is None or after.obs_timestamp <= last_capture
+                    ):
+                        return finish(F.STALE_OBSERVATION)
+                    last_capture = after.obs_timestamp
                 if after.timestamp > self.deadline + EPS:
                     return finish(F.BUDGET)
                 if after.timestamp > start + req.timeout_s + EPS:
@@ -271,7 +287,7 @@ class Runtime:
                 result = self.call(
                     action, {} if action == "observe" else {"object_id": arguments["object_id"]}
                 )
-                if not result.ok:
+                if not (result.verified if self.config.outcome_verification else result.ok):
                     return result
             result = self.call(name, arguments)
         return result

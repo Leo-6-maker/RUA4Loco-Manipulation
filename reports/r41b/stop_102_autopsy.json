@@ -1,0 +1,185 @@
+{
+  "contact_autopsy": {
+    "alarm_contacts": [
+      {
+        "distance_m": "-0.00058229336691168615",
+        "geom1": "0",
+        "geom2": "20",
+        "kind1": "0",
+        "kind2": "1",
+        "step": "19567"
+      },
+      {
+        "distance_m": "-0.00087202129906911036",
+        "geom1": "0",
+        "geom2": "32",
+        "kind1": "0",
+        "kind2": "1",
+        "step": "19567"
+      },
+      {
+        "distance_m": "-0.00022588426384648891",
+        "geom1": "0",
+        "geom2": "44",
+        "kind1": "0",
+        "kind2": "1",
+        "step": "19567"
+      },
+      {
+        "distance_m": "-0.00032529010719598711",
+        "geom1": "0",
+        "geom2": "56",
+        "kind1": "0",
+        "kind2": "1",
+        "step": "19567"
+      },
+      {
+        "distance_m": "0.00097693378749878768",
+        "geom1": "8",
+        "geom2": "74",
+        "kind1": "3",
+        "kind2": "6",
+        "step": "19567"
+      },
+      {
+        "distance_m": "-0.00054631022868454943",
+        "geom1": "70",
+        "geom2": "76",
+        "kind1": "2",
+        "kind2": "5",
+        "step": "19567"
+      },
+      {
+        "distance_m": "-0.00047374081441142621",
+        "geom1": "70",
+        "geom2": "76",
+        "kind1": "2",
+        "kind2": "5",
+        "step": "19567"
+      },
+      {
+        "distance_m": "-0.00045951371693882367",
+        "geom1": "70",
+        "geom2": "76",
+        "kind1": "2",
+        "kind2": "5",
+        "step": "19567"
+      },
+      {
+        "distance_m": "-0.00038694430266570046",
+        "geom1": "70",
+        "geom2": "76",
+        "kind1": "2",
+        "kind2": "5",
+        "step": "19567"
+      },
+      {
+        "distance_m": "-0.00054471710846006342",
+        "geom1": "72",
+        "geom2": "76",
+        "kind1": "2",
+        "kind2": "5",
+        "step": "19567"
+      },
+      {
+        "distance_m": "-0.00047214769418694021",
+        "geom1": "72",
+        "geom2": "76",
+        "kind1": "2",
+        "kind2": "5",
+        "step": "19567"
+      },
+      {
+        "distance_m": "-0.00045792059671433767",
+        "geom1": "72",
+        "geom2": "76",
+        "kind1": "2",
+        "kind2": "5",
+        "step": "19567"
+      },
+      {
+        "distance_m": "-0.00038535118244121446",
+        "geom1": "72",
+        "geom2": "76",
+        "kind1": "2",
+        "kind2": "5",
+        "step": "19567"
+      }
+    ],
+    "chain_clean": true,
+    "collision_step": 19567,
+    "final_phase": "PRE_PLACE",
+    "origin_step": 5825,
+    "paired_v_outcome": {
+      "arm": "V",
+      "at42": 1,
+      "block_id": "R41A_C51",
+      "final_phase": "RETRACT",
+      "final_xy_mm": 4.354,
+      "measured_exit_ms": 41934.0,
+      "run_id": "f911399e67b7b2a7a9caede8",
+      "safety_stop": 0
+    },
+    "post_stop_command_writes": 0,
+    "relative_ms": 27484,
+    "stops": [
+      [
+        19567,
+        "table_collision"
+      ]
+    ],
+    "trigger_distance_mm": 0.9769,
+    "trigger_geom1_body": "base_link",
+    "trigger_geom1_id": 8,
+    "trigger_geom1_role": "Go2 front nose sphere (local [0.293, 0, -0.06], r=47 mm)",
+    "trigger_geom2_id": 74,
+    "trigger_geom2_name": "table_b_top",
+    "unauthorized": false
+  },
+  "stop_event": {
+    "arm": "B",
+    "block_id": "R41A_C51",
+    "order": 102,
+    "reason": "native_safety_protection",
+    "run_id": "4dd4e6f65221bb31e5d16a68",
+    "stage": "C",
+    "started_in_stage": 102,
+    "unstarted_in_stage": 26,
+    "utc": "2026-12-30T07:49:58.557906+00:00"
+  },
+  "wg_v2_table_a_summary": {
+    "b_table_b_nose_stops": 1,
+    "median_wrist_a_mm_overall": 16.825,
+    "min_wrist_a_mm_non_b": 2.747,
+    "min_wrist_a_mm_overall": 2.747,
+    "non_b_safety_stops": 0,
+    "s0_falsification_proof": [
+      {
+        "abort_reason": "r41b_windup_safe_retract_abort",
+        "at42": 0,
+        "block_id": "R41B_S0_01_A03",
+        "final_phase": "ABORTED",
+        "full_acceptance": 0,
+        "min_wrist_a_mm": 22.827,
+        "safety_stop": 0,
+        "wg_safe_retract_lifts": 2,
+        "wg_triggers": 1
+      },
+      {
+        "abort_reason": "",
+        "at42": 1,
+        "block_id": "R41B_S0_02_A106",
+        "final_phase": "DONE",
+        "full_acceptance": 1,
+        "min_wrist_a_mm": 21.845,
+        "safety_stop": 0,
+        "wg_safe_retract_lifts": 0,
+        "wg_triggers": 1
+      }
+    ],
+    "table_a_safety_stops": 0,
+    "total_started_cells": 192,
+    "wg_safe_retract_lifts_total": 6,
+    "wg_triggers_total": 68
+  }
+}

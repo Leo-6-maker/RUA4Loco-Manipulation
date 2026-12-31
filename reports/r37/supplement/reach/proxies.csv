@@ -1,0 +1,5 @@
+stage,arm,down,pad_proxy,real_dual,support_positive,support_off,support_missed,real_support,estimated,min_static_mm,min_lower_mm,local_C3_negative,local_C3_nonnegative,keep_negative,keep_nonnegative
+D,all,194,194,194,133,71,0,62,142,-73.5564776244286,-77.31213491208774,23,4,10,105
+D,C0,43,43,43,28,17,0,11,31,-57.754937970297334,-58.816036637878454,4,1,3,23
+V,all,70,70,70,43,41,0,2,44,6.492924626463466,5.746867491460975,0,0,0,44
+V,C0,17,17,17,11,9,0,2,11,6.492924626463466,5.746867491460975,0,0,0,11

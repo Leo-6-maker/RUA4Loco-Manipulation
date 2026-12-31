@@ -1,0 +1,20 @@
+{
+  "version": "B1.2-v1",
+  "source_commit": "3e1ef948f1b02eaeb658642f348551ee163fccc4",
+  "evidence_sha256": "a24027293055eba1d9b615ee7661ff42fe260bc3c77f3d7bfbdc476a1439650c",
+  "summary": {
+    "commands": 1132,
+    "arms": 270,
+    "admitted": 266,
+    "busy": 4,
+    "delayed": 180,
+    "public_arm": 211,
+    "public_commands": 899,
+    "write_receive_overlap": 1
+  },
+  "files": {
+    "all_commands.csv": "78337572ce9d9c117039f068cffd7ed57700310f9fd363cfe9a7d1783f9f1249",
+    "busy_timeline.csv": "2e323f94908f99718c9091f76ededfba09c34547b780c811dfdcf2f4b9b4ca98",
+    "delays.csv": "e25edb9592e1854e23bc1770dc7354bef556ce2bd1a551614f7742107e13a725"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "errors": [
+    "ValueError: unbound termination"
+  ],
+  "gate_terminal_cause": null,
+  "gate_terminal_ns": null,
+  "last_decision": 3776,
+  "last_saved_step": 24727,
+  "missing": [
+    "assessment",
+    "causal",
+    "settlement",
+    "published",
+    "recovered",
+    "caller"
+  ],
+  "normal_last_s": 49.45000000001447,
+  "observed_after_all_writes": true,
+  "reason": "safety_stop:table_collision",
+  "runtime_reason": "plant_stop",
+  "runtime_status": "safety",
+  "stop_arrival_to_publication_us": 8.761,
+  "stop_ms": 37766,
+  "stop_packet_to_arrival_us": 278.576,
+  "stop_publication_to_observe_us": 182.65,
+  "stop_s": 49.45600000001448,
+  "terminal_frame_tick": 3776,
+  "terminal_step": 24728
+}

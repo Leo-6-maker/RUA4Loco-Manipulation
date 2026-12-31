@@ -1,0 +1,147 @@
+{
+  "session": {
+    "session": "47c9e92a1557483cbf82e219e54fdf82",
+    "owners": [
+      "f8559b39a7974663b1103d34455b47e4",
+      "25114416f40340b88e872a2feb09b52c"
+    ],
+    "requests": [
+      {
+        "cid": 1,
+        "epoch": 1,
+        "tool": "walk",
+        "payload_sha256": "f6f3bfa5f58f74c43579c642a213728fe80a041600b7deee8e3ef7e8eb0cb5e4",
+        "request_id": "r35b-47c9e92a1557483cbf82e219e54fdf82-1",
+        "owner": "f8559b39a7974663b1103d34455b47e4",
+        "attempted": true,
+        "sent": true,
+        "err_code": "",
+        "states": [
+          "running",
+          "running",
+          "succeeded"
+        ],
+        "terminal": "succeeded",
+        "completion": "commands_sent",
+        "correlated": true,
+        "start_ns": 1240864936396,
+        "dispatch_ns": 1240885842301,
+        "send_end_ns": 1240885844955,
+        "latency_ms": 26.736837,
+        "end_ns": 1240892137435
+      },
+      {
+        "cid": 2,
+        "epoch": 1,
+        "tool": "walk",
+        "payload_sha256": "86f700fc308a80339971a01fbfdd7a17fc814442cd644ebccf2098363279bcec",
+        "request_id": "r35b-47c9e92a1557483cbf82e219e54fdf82-2",
+        "owner": "f8559b39a7974663b1103d34455b47e4",
+        "attempted": true,
+        "sent": true,
+        "err_code": "",
+        "states": [
+          "running",
+          "running",
+          "succeeded"
+        ],
+        "terminal": "succeeded",
+        "completion": "commands_sent",
+        "correlated": true,
+        "start_ns": 1240892190438,
+        "dispatch_ns": 1240896899403,
+        "send_end_ns": 1240896901175,
+        "latency_ms": 8.842675,
+        "end_ns": 1240901347313
+      },
+      {
+        "cid": 3,
+        "epoch": 1,
+        "tool": "walk",
+        "payload_sha256": "19a2f84bc9b3040a8ed74610fe439348d015e756e8f10a8b50079cc4eb2a1615",
+        "request_id": "r35b-47c9e92a1557483cbf82e219e54fdf82-3",
+        "owner": "f8559b39a7974663b1103d34455b47e4",
+        "attempted": false,
+        "sent": false,
+        "err_code": "PERMISSION_DENIED",
+        "states": [],
+        "terminal": "",
+        "completion": "",
+        "correlated": true,
+        "start_ns": 1240901677979,
+        "latency_ms": 1.818776,
+        "end_ns": 1240903800063
+      },
+      {
+        "cid": 4,
+        "epoch": 1,
+        "tool": "cancel",
+        "payload_sha256": "eeb533ea60102d72841dce905e94b62554e68a4ef1eb723ce36e815663d787db",
+        "request_id": "r35b-47c9e92a1557483cbf82e219e54fdf82-4",
+        "owner": "25114416f40340b88e872a2feb09b52c",
+        "attempted": true,
+        "sent": true,
+        "err_code": "",
+        "states": [
+          "running",
+          "running",
+          "succeeded"
+        ],
+        "terminal": "succeeded",
+        "completion": "commands_sent",
+        "correlated": true,
+        "start_ns": 1240904099677,
+        "dispatch_ns": 1240909024588,
+        "send_end_ns": 1240909026791,
+        "latency_ms": 8.729044,
+        "end_ns": 1240913087448
+      }
+    ],
+    "transitions": [
+      {
+        "kind": "revoke",
+        "owner": "f8559b39a7974663b1103d34455b47e4",
+        "ok": true
+      },
+      {
+        "kind": "reauthorize",
+        "owner": "25114416f40340b88e872a2feb09b52c",
+        "ok": true
+      }
+    ],
+    "child_rc": 0
+  },
+  "failed_socket": {
+    "session": "8ebad13a22844d14b7daf314189fb8ce",
+    "owners": [
+      "ca37cfc0f413467fa8f4d21292aa81ed"
+    ],
+    "requests": [
+      {
+        "cid": 5,
+        "epoch": 1,
+        "tool": "walk",
+        "payload_sha256": "35528590c45b18f1c70eb049d6ef426574135aa78dd491630c3385e095fd225d",
+        "request_id": "r35b-8ebad13a22844d14b7daf314189fb8ce-5",
+        "owner": "ca37cfc0f413467fa8f4d21292aa81ed",
+        "attempted": true,
+        "sent": false,
+        "err_code": "",
+        "states": [
+          "running",
+          "failed"
+        ],
+        "terminal": "failed",
+        "completion": "",
+        "correlated": false,
+        "start_ns": 1241286076569,
+        "dispatch_ns": 1241308536357,
+        "send_end_ns": 1241308538680,
+        "latency_ms": 26.513317,
+        "end_ns": 1241312864457
+      }
+    ],
+    "transitions": [],
+    "child_rc": 0
+  }
+}

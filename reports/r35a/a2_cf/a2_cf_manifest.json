@@ -1,0 +1,41 @@
+{
+  "schema_version": "r35a_a2_cf_manifest_v1",
+  "stage": "R35-A2-CF",
+  "campaign_tag": "v1_20261226",
+  "baseline_sha": "f56f27d4dbbbdd56c860f34ba8a39629f308632b",
+  "screen_sha": "910eb2bfd4cbdab61d5c1b09548ab648e8bec5fc",
+  "execution_code_sha": "9a62f7bdcce3af094e9732d29c0e3e32ddbe57dd",
+  "matrix_sha256": "6d3dd17d15e66d0236afb7ed8874b1be16b3a432dc0fa1918609d691cdf4f3ac",
+  "a2_cf_lock_manifest_sha256": "2e6c248b2721dedb6cb528e31bf0350d449f1ba609c332aaf364575bd981bd70",
+  "binary_sha256": "c5a5650126cb86e8fe176da6ff91e82351b71b2de8ccbc9fee5f707485dc236a",
+  "frozen_assets_sha256": {
+    "frozen:N1_s29_175632/policy.pt": "b07c2d494a47cdae2a97fd9b2471d8f6f243049741e949414a5d099fa5148e3a",
+    "frozen:WbcBridgeCore.cpp.o": "0c96d22781e42c0f62ad9d3641d6840e2a793a9cc99799b09347148773325a83",
+    "frozen:arx5_ac1_floating.urdf": "403ce252c525437d66aa361a8a65b90bfe2b69dad0fcb1f7a17109582c7261bc",
+    "frozen:base.yaml": "b42c80faa2bb9e910cba0de65e0de9952d9c27643a9184a2475972bc1b642381",
+    "frozen:go2_x5.xml": "866fdf1fe40d81f72f430efa49254506588a86e3fc82b8ec60933e8f2c7e997a",
+    "frozen:scene.xml": "f85a5138ea76e4f60fead6281dc6b03b91455c738e4a0266875d3854aef7cec1",
+    "frozen:task_floating.info": "0b69bd58db364a01e87331b0e4e777a9684fda18a4f67fa60aee55174f72dcca",
+    "research/r34/PROTOCOL34.md": "9128714293fe43af5b775eb1a4839abeec0489f54ad6b42c30e424dc33fdb6b5",
+    "research/r34/scenes/scene_l_station.xml": "e381ef098b1bae8b85b8687a3aed872435efeed41f68a567bf594947dd9dc19c",
+    "research/r34/scenes/scene_two_station.xml": "a24203efa44762cf10bb0c60d44de2ef8650e2fc95fb7837a167a2ae5f98275a"
+  },
+  "physics_lock_mode": "self_held_flock_ex",
+  "dirty_at_launch": false,
+  "allocated_cells": 25,
+  "executed_cells": 25,
+  "missing_cells": 0,
+  "reruns": 0,
+  "additional_screen_starts": 0,
+  "safety_stops_count": 0,
+  "all_7_states_homology_ok": true,
+  "all_7_parity_pairs_exact": true,
+  "files_sha256": {
+    "episodes_a2_cf.csv": "769f2986e0e422f93729da938c3109d1ce2fd7e4baf8cd38daa75ab81d1b4f22",
+    "paired_7state_summary.csv": "b96d06ae222f02fed5e3e0e5b907f8164ab50e1507edb89cd313d7bdea9a8f12",
+    "homology_and_parity_audit.csv": "0240e1af5adf34dcdcc2590840af66b95212fb0b43fd555396b5f5a6ddf2bbc5",
+    "events_a2_cf.jsonl": "41a535c66ee5c038a4f017f6a94539a6f0b57f4e85e39106ea9952839cd878f1",
+    "A2_CF_REPORT.md": "0640b1613d8a0c188a981bb80ac340abcb4039caec423a8aace39533c542427d",
+    "T1_PAPER_DESIGN.md": "24fb2a2105d90b3efe47a40e5f175ab652a3a6aec807ce430f32d62a2eabdd87"
+  }
+}

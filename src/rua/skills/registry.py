@@ -1,6 +1,6 @@
 from collections.abc import Callable
 from dataclasses import dataclass, replace
-from math import dist
+from math import cos, dist, sin
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -25,6 +25,12 @@ class Lift(Target):
 
 class Move(Args):
     x: float
+    y: float = 0.0
+    yaw: float = 0.0
+
+
+def planar_goal(o: Observation, a: Move) -> Pose:
+    return Pose(a.x, a.y, 0.0, (0.0, 0.0, sin(a.yaw / 2), cos(a.yaw / 2)))
 
 
 @dataclass(frozen=True)
@@ -52,7 +58,7 @@ def home(o: Observation, _: Args) -> Pose:
 
 REGISTRY = {
     "observe": Skill(Args, lambda o, a: None),
-    "move_base": Skill(Move, lambda o, a: Pose(a.x)),
+    "move_base": Skill(Move, planar_goal),
     "approach_object": Skill(Approach, approach),
     "reach": Skill(Target, target),
     "grasp": Skill(Target, target),

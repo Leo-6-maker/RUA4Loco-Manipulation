@@ -1,0 +1,1370 @@
+{
+  "common_sha256": "7c596c54fde214dd531349b2cfa06715e1966eaf42e2a21ef2e633e56b0a88ca",
+  "expected_at_source": null,
+  "fixtures": [
+    {
+      "B1": [
+        {
+          "after": {
+            "attempts": 0,
+            "cid": 1005,
+            "goal": [
+              0.425,
+              0.9
+            ],
+            "last_cmd": 2628,
+            "phase": "DESCEND_PLACE",
+            "phase_enter": 2336,
+            "sent": false,
+            "sub_iters": 5,
+            "walk": 0
+          },
+          "before": {
+            "attempts": 0,
+            "cid": 1004,
+            "goal": [
+              0.425,
+              0.9
+            ],
+            "last_cmd": 2583,
+            "phase": "DESCEND_PLACE",
+            "phase_enter": 2336,
+            "sent": false,
+            "sub_iters": 4,
+            "walk": 0
+          },
+          "command_id": 1005,
+          "controller_sha256": "213cfdcdddeddec57e56350a0b4387ec094c925d0b67126d01132f033636d616",
+          "epoch": 1,
+          "goal_version": 1,
+          "packet": [
+            1.0,
+            1005.0,
+            1.0,
+            0.01400000000000001,
+            -0.002650000000000002,
+            -0.02145999999999989,
+            0.45,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "publication_tick": 2628,
+          "source_tick": 2625,
+          "stable_count": 7,
+          "tick": 2628,
+          "time_error_s": 0.0
+        }
+      ],
+      "H1": [
+        {
+          "after": {
+            "attempts": 0,
+            "cid": 1005,
+            "goal": [
+              0.425,
+              0.9
+            ],
+            "last_cmd": 2628,
+            "phase": "DESCEND_PLACE",
+            "phase_enter": 2336,
+            "sent": false,
+            "sub_iters": 5,
+            "walk": 0
+          },
+          "before": {
+            "attempts": 0,
+            "cid": 1004,
+            "goal": [
+              0.425,
+              0.9
+            ],
+            "last_cmd": 2583,
+            "phase": "DESCEND_PLACE",
+            "phase_enter": 2336,
+            "sent": false,
+            "sub_iters": 4,
+            "walk": 0
+          },
+          "command_id": 1005,
+          "controller_sha256": "89d524792c5f4656bd97d5539e7203433a90b39a52aedafa8e66876e26e0deee",
+          "epoch": 1,
+          "goal_version": 1,
+          "packet": [
+            1.0,
+            1005.0,
+            1.0,
+            0.01400000000000001,
+            -0.002650000000000002,
+            -0.02145999999999989,
+            0.45,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "publication_tick": 2628,
+          "source_tick": 2625,
+          "stable_count": 7,
+          "tick": 2628,
+          "time_error_s": 0.0
+        }
+      ],
+      "H2_forced_inherit": [
+        {
+          "after": {
+            "attempts": 0,
+            "cid": 1005,
+            "goal": [
+              0.425,
+              0.9
+            ],
+            "last_cmd": 2628,
+            "phase": "DESCEND_PLACE",
+            "phase_enter": 2336,
+            "sent": false,
+            "sub_iters": 5,
+            "walk": 0
+          },
+          "before": {
+            "attempts": 0,
+            "cid": 1004,
+            "goal": [
+              0.425,
+              0.9
+            ],
+            "last_cmd": 2583,
+            "phase": "DESCEND_PLACE",
+            "phase_enter": 2336,
+            "sent": false,
+            "sub_iters": 4,
+            "walk": 0
+          },
+          "command_id": 1005,
+          "controller_sha256": "89d524792c5f4656bd97d5539e7203433a90b39a52aedafa8e66876e26e0deee",
+          "epoch": 1,
+          "goal_version": 1,
+          "packet": [
+            1.0,
+            1005.0,
+            1.0,
+            0.01400000000000001,
+            -0.002650000000000002,
+            -0.02145999999999989,
+            0.45,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "publication_tick": 2628,
+          "source_tick": 2625,
+          "stable_count": 7,
+          "tick": 2628,
+          "time_error_s": 0.0
+        }
+      ],
+      "fixture_id": "FX01",
+      "prior_z_only": {
+        "ack_tick": 2584,
+        "cmd_id": 1004,
+        "epoch": 1,
+        "goal_version": 1,
+        "sent_tick": 2583,
+        "start_ee_z_m": 0.5451,
+        "status": "applied",
+        "target_ref_dz_m": -0.0219
+      }
+    },
+    {
+      "B1": [
+        {
+          "after": {
+            "attempts": 0,
+            "cid": 1003,
+            "goal": [
+              0.425,
+              0.9
+            ],
+            "last_cmd": 2049,
+            "phase": "DESCEND_PLACE",
+            "phase_enter": 1893,
+            "sent": false,
+            "sub_iters": 3,
+            "walk": 0
+          },
+          "before": {
+            "attempts": 0,
+            "cid": 1002,
+            "goal": [
+              0.425,
+              0.9
+            ],
+            "last_cmd": 2004,
+            "phase": "DESCEND_PLACE",
+            "phase_enter": 1893,
+            "sent": false,
+            "sub_iters": 2,
+            "walk": 0
+          },
+          "command_id": 1003,
+          "controller_sha256": "97e6d7925dad15a033ae48cb8c60bc2bb3e55b4f05b02b5cee7ec2b774650ba9",
+          "epoch": 1,
+          "goal_version": 1,
+          "packet": [
+            1.0,
+            1003.0,
+            1.0,
+            0.01400000000000001,
+            0.010600000000000009,
+            -0.008844999999999992,
+            0.45,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "publication_tick": 2049,
+          "source_tick": 2046,
+          "stable_count": 1,
+          "tick": 2049,
+          "time_error_s": -3.552713678800501e-15
+        }
+      ],
+      "H1": [
+        {
+          "after": {
+            "attempts": 0,
+            "cid": 1002,
+            "goal": [
+              0.425,
+              0.9
+            ],
+            "last_cmd": 2004,
+            "phase": "RELEASE",
+            "phase_enter": 2049,
+            "sent": false,
+            "sub_iters": 0,
+            "walk": 0
+          },
+          "before": {
+            "attempts": 0,
+            "cid": 1002,
+            "goal": [
+              0.425,
+              0.9
+            ],
+            "last_cmd": 2004,
+            "phase": "DESCEND_PLACE",
+            "phase_enter": 1893,
+            "sent": false,
+            "sub_iters": 2,
+            "walk": 0
+          },
+          "command_id": null,
+          "controller_sha256": "fb97d40cc7b2bc3b70855a5b93d57bc71e89a8e96cfbf909ad7d30aa6373c54b",
+          "epoch": 1,
+          "goal_version": 1,
+          "packet": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "publication_tick": 2049,
+          "source_tick": 2046,
+          "stable_count": 1,
+          "tick": 2049,
+          "time_error_s": -3.552713678800501e-15
+        },
+        {
+          "after": {
+            "attempts": 0,
+            "cid": 1003,
+            "goal": [
+              0.425,
+              0.9
+            ],
+            "last_cmd": 2004,
+            "phase": "RELEASE",
+            "phase_enter": 2049,
+            "sent": true,
+            "sub_iters": 0,
+            "walk": 0
+          },
+          "before": {
+            "attempts": 0,
+            "cid": 1002,
+            "goal": [
+              0.425,
+              0.9
+            ],
+            "last_cmd": 2004,
+            "phase": "RELEASE",
+            "phase_enter": 2049,
+            "sent": false,
+            "sub_iters": 0,
+            "walk": 0
+          },
+          "command_id": 1003,
+          "controller_sha256": "78473a6f31d22459fef277e589cc9afd387fc9eb3012119a5e97e614397e4f10",
+          "epoch": 1,
+          "goal_version": 1,
+          "packet": [
+            3.0,
+            1003.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.044,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "publication_tick": 2050,
+          "source_tick": 2047,
+          "stable_count": 2,
+          "tick": 2050,
+          "time_error_s": 0.0
+        }
+      ],
+      "H2_forced_inherit": [
+        {
+          "after": {
+            "attempts": 0,
+            "cid": 1002,
+            "goal": [
+              0.425,
+              0.9
+            ],
+            "last_cmd": 2004,
+            "phase": "RELEASE",
+            "phase_enter": 2049,
+            "sent": false,
+            "sub_iters": 0,
+            "walk": 0
+          },
+          "before": {
+            "attempts": 0,
+            "cid": 1002,
+            "goal": [
+              0.425,
+              0.9
+            ],
+            "last_cmd": 2004,
+            "phase": "DESCEND_PLACE",
+            "phase_enter": 1893,
+            "sent": false,
+            "sub_iters": 2,
+            "walk": 0
+          },
+          "command_id": null,
+          "controller_sha256": "fb97d40cc7b2bc3b70855a5b93d57bc71e89a8e96cfbf909ad7d30aa6373c54b",
+          "epoch": 1,
+          "goal_version": 1,
+          "packet": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "publication_tick": 2049,
+          "source_tick": 2046,
+          "stable_count": 1,
+          "tick": 2049,
+          "time_error_s": -3.552713678800501e-15
+        },
+        {
+          "after": {
+            "attempts": 0,
+            "cid": 1003,
+            "goal": [
+              0.425,
+              0.9
+            ],
+            "last_cmd": 2004,
+            "phase": "RELEASE",
+            "phase_enter": 2049,
+            "sent": true,
+            "sub_iters": 0,
+            "walk": 0
+          },
+          "before": {
+            "attempts": 0,
+            "cid": 1002,
+            "goal": [
+              0.425,
+              0.9
+            ],
+            "last_cmd": 2004,
+            "phase": "RELEASE",
+            "phase_enter": 2049,
+            "sent": false,
+            "sub_iters": 0,
+            "walk": 0
+          },
+          "command_id": 1003,
+          "controller_sha256": "78473a6f31d22459fef277e589cc9afd387fc9eb3012119a5e97e614397e4f10",
+          "epoch": 1,
+          "goal_version": 1,
+          "packet": [
+            3.0,
+            1003.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.044,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "publication_tick": 2050,
+          "source_tick": 2047,
+          "stable_count": 2,
+          "tick": 2050,
+          "time_error_s": 0.0
+        }
+      ],
+      "fixture_id": "FX02",
+      "prior_z_only": {
+        "ack_tick": 2005,
+        "cmd_id": 1002,
+        "epoch": 1,
+        "goal_version": 1,
+        "sent_tick": 2004,
+        "start_ee_z_m": 0.5472,
+        "status": "applied",
+        "target_ref_dz_m": -0.025
+      }
+    },
+    {
+      "B1": [
+        {
+          "after": {
+            "attempts": 0,
+            "cid": 1003,
+            "goal": [
+              0.425,
+              0.9
+            ],
+            "last_cmd": 2250,
+            "phase": "RELEASE",
+            "phase_enter": 2300,
+            "sent": false,
+            "sub_iters": 0,
+            "walk": 0
+          },
+          "before": {
+            "attempts": 0,
+            "cid": 1003,
+            "goal": [
+              0.425,
+              0.9
+            ],
+            "last_cmd": 2250,
+            "phase": "DESCEND_PLACE",
+            "phase_enter": 2100,
+            "sent": false,
+            "sub_iters": 3,
+            "walk": 0
+          },
+          "command_id": null,
+          "controller_sha256": "4ba33552d2105bc43a4c0218a137ad293c8703b1b972332e970a05b8ad9d2682",
+          "epoch": 1,
+          "goal_version": 1,
+          "packet": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "publication_tick": 2297,
+          "source_tick": 2294,
+          "stable_count": 0,
+          "tick": 2300,
+          "time_error_s": 0.0
+        },
+        {
+          "after": {
+            "attempts": 0,
+            "cid": 1004,
+            "goal": [
+              0.425,
+              0.9
+            ],
+            "last_cmd": 2250,
+            "phase": "RELEASE",
+            "phase_enter": 2300,
+            "sent": true,
+            "sub_iters": 0,
+            "walk": 0
+          },
+          "before": {
+            "attempts": 0,
+            "cid": 1003,
+            "goal": [
+              0.425,
+              0.9
+            ],
+            "last_cmd": 2250,
+            "phase": "RELEASE",
+            "phase_enter": 2300,
+            "sent": false,
+            "sub_iters": 0,
+            "walk": 0
+          },
+          "command_id": 1004,
+          "controller_sha256": "7a467b92ba79991ae3cb0f025f44eb8a5835ecf79c7bb3aa59b7b80cc2052c71",
+          "epoch": 1,
+          "goal_version": 1,
+          "packet": [
+            3.0,
+            1004.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.044,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "publication_tick": 2301,
+          "source_tick": 2298,
+          "stable_count": 1,
+          "tick": 2301,
+          "time_error_s": 0.0
+        }
+      ],
+      "H1": [
+        {
+          "after": {
+            "attempts": 0,
+            "cid": 1003,
+            "goal": [
+              0.425,
+              0.9
+            ],
+            "last_cmd": 2250,
+            "phase": "RELEASE",
+            "phase_enter": 2300,
+            "sent": false,
+            "sub_iters": 0,
+            "walk": 0
+          },
+          "before": {
+            "attempts": 0,
+            "cid": 1003,
+            "goal": [
+              0.425,
+              0.9
+            ],
+            "last_cmd": 2250,
+            "phase": "DESCEND_PLACE",
+            "phase_enter": 2100,
+            "sent": false,
+            "sub_iters": 3,
+            "walk": 0
+          },
+          "command_id": null,
+          "controller_sha256": "9f47a011291c927451ef2d4501d8f122fc5d05eec61866213f7f274eee9bb281",
+          "epoch": 1,
+          "goal_version": 1,
+          "packet": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "publication_tick": 2297,
+          "source_tick": 2294,
+          "stable_count": 0,
+          "tick": 2300,
+          "time_error_s": 0.0
+        },
+        {
+          "after": {
+            "attempts": 0,
+            "cid": 1004,
+            "goal": [
+              0.425,
+              0.9
+            ],
+            "last_cmd": 2250,
+            "phase": "RELEASE",
+            "phase_enter": 2300,
+            "sent": true,
+            "sub_iters": 0,
+            "walk": 0
+          },
+          "before": {
+            "attempts": 0,
+            "cid": 1003,
+            "goal": [
+              0.425,
+              0.9
+            ],
+            "last_cmd": 2250,
+            "phase": "RELEASE",
+            "phase_enter": 2300,
+            "sent": false,
+            "sub_iters": 0,
+            "walk": 0
+          },
+          "command_id": 1004,
+          "controller_sha256": "20a794595c9940cefdb949a984b49563405aadd5d970ff1236a3bb4980caef0a",
+          "epoch": 1,
+          "goal_version": 1,
+          "packet": [
+            3.0,
+            1004.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.044,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "publication_tick": 2301,
+          "source_tick": 2298,
+          "stable_count": 1,
+          "tick": 2301,
+          "time_error_s": 0.0
+        }
+      ],
+      "H2_forced_inherit": [
+        {
+          "after": {
+            "attempts": 0,
+            "cid": 1003,
+            "goal": [
+              0.425,
+              0.9
+            ],
+            "last_cmd": 2250,
+            "phase": "RELEASE",
+            "phase_enter": 2300,
+            "sent": false,
+            "sub_iters": 0,
+            "walk": 0
+          },
+          "before": {
+            "attempts": 0,
+            "cid": 1003,
+            "goal": [
+              0.425,
+              0.9
+            ],
+            "last_cmd": 2250,
+            "phase": "DESCEND_PLACE",
+            "phase_enter": 2100,
+            "sent": false,
+            "sub_iters": 3,
+            "walk": 0
+          },
+          "command_id": null,
+          "controller_sha256": "9f47a011291c927451ef2d4501d8f122fc5d05eec61866213f7f274eee9bb281",
+          "epoch": 1,
+          "goal_version": 1,
+          "packet": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "publication_tick": 2297,
+          "source_tick": 2294,
+          "stable_count": 0,
+          "tick": 2300,
+          "time_error_s": 0.0
+        },
+        {
+          "after": {
+            "attempts": 0,
+            "cid": 1004,
+            "goal": [
+              0.425,
+              0.9
+            ],
+            "last_cmd": 2250,
+            "phase": "RELEASE",
+            "phase_enter": 2300,
+            "sent": true,
+            "sub_iters": 0,
+            "walk": 0
+          },
+          "before": {
+            "attempts": 0,
+            "cid": 1003,
+            "goal": [
+              0.425,
+              0.9
+            ],
+            "last_cmd": 2250,
+            "phase": "RELEASE",
+            "phase_enter": 2300,
+            "sent": false,
+            "sub_iters": 0,
+            "walk": 0
+          },
+          "command_id": 1004,
+          "controller_sha256": "20a794595c9940cefdb949a984b49563405aadd5d970ff1236a3bb4980caef0a",
+          "epoch": 1,
+          "goal_version": 1,
+          "packet": [
+            3.0,
+            1004.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.044,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "publication_tick": 2301,
+          "source_tick": 2298,
+          "stable_count": 1,
+          "tick": 2301,
+          "time_error_s": 0.0
+        }
+      ],
+      "fixture_id": "FX03",
+      "prior_z_only": {
+        "ack_tick": 2251,
+        "cmd_id": 1003,
+        "epoch": 1,
+        "goal_version": 1,
+        "sent_tick": 2250,
+        "start_ee_z_m": 0.538,
+        "status": "applied",
+        "target_ref_dz_m": -0.0116
+      }
+    },
+    {
+      "B1": [
+        {
+          "after": {
+            "attempts": 1,
+            "cid": 1010,
+            "goal": [
+              0.425,
+              0.9
+            ],
+            "last_cmd": 2690,
+            "phase": "WALK_EXEC",
+            "phase_enter": 2740,
+            "sent": false,
+            "sub_iters": 0,
+            "walk": 0
+          },
+          "before": {
+            "attempts": 0,
+            "cid": 1010,
+            "goal": [
+              0.425,
+              0.9
+            ],
+            "last_cmd": 2690,
+            "phase": "VERIFY_TERMINAL",
+            "phase_enter": 2700,
+            "sent": false,
+            "sub_iters": 0,
+            "walk": 0
+          },
+          "command_id": null,
+          "controller_sha256": "92450ec8d2a6908ec21927ee36c8ba936277cc51039a20e245e6760b2546544e",
+          "epoch": 2,
+          "goal_version": 1,
+          "packet": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "publication_tick": 2735,
+          "source_tick": 2732,
+          "stable_count": 0,
+          "tick": 2740,
+          "time_error_s": 0.0
+        },
+        {
+          "after": {
+            "attempts": 1,
+            "cid": 1011,
+            "goal": [
+              0.425,
+              0.9
+            ],
+            "last_cmd": 2741,
+            "phase": "WALK_EXEC",
+            "phase_enter": 2740,
+            "sent": false,
+            "sub_iters": 0,
+            "walk": 0
+          },
+          "before": {
+            "attempts": 1,
+            "cid": 1010,
+            "goal": [
+              0.425,
+              0.9
+            ],
+            "last_cmd": 2690,
+            "phase": "WALK_EXEC",
+            "phase_enter": 2740,
+            "sent": false,
+            "sub_iters": 0,
+            "walk": 0
+          },
+          "command_id": 1011,
+          "controller_sha256": "a4ed234e69c5993a158e471a7ef22e4ad62cb3ba36cd6dd303a2606389317df4",
+          "epoch": 2,
+          "goal_version": 1,
+          "packet": [
+            5.0,
+            1011.0,
+            2.0,
+            -0.145,
+            0.0,
+            0.0,
+            0.28,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "publication_tick": 2741,
+          "source_tick": 2738,
+          "stable_count": 1,
+          "tick": 2741,
+          "time_error_s": -7.105427357601002e-15
+        }
+      ],
+      "H1": [
+        {
+          "after": {
+            "attempts": 1,
+            "cid": 1010,
+            "goal": [
+              0.425,
+              0.9
+            ],
+            "last_cmd": 2690,
+            "phase": "REGRASP_B_OPEN",
+            "phase_enter": 2740,
+            "sent": false,
+            "sub_iters": 0,
+            "walk": 0
+          },
+          "before": {
+            "attempts": 0,
+            "cid": 1010,
+            "goal": [
+              0.425,
+              0.9
+            ],
+            "last_cmd": 2690,
+            "phase": "VERIFY_TERMINAL",
+            "phase_enter": 2700,
+            "sent": false,
+            "sub_iters": 0,
+            "walk": 0
+          },
+          "command_id": null,
+          "controller_sha256": "9b5452fae4960b4abdcc12135871c3c56663371dede6fd10590d7c062a6dfd01",
+          "epoch": 2,
+          "goal_version": 1,
+          "packet": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "publication_tick": 2735,
+          "source_tick": 2732,
+          "stable_count": 0,
+          "tick": 2740,
+          "time_error_s": 0.0
+        },
+        {
+          "after": {
+            "attempts": 1,
+            "cid": 1011,
+            "goal": [
+              0.425,
+              0.9
+            ],
+            "last_cmd": 2690,
+            "phase": "REGRASP_B_OPEN",
+            "phase_enter": 2740,
+            "sent": true,
+            "sub_iters": 0,
+            "walk": 0
+          },
+          "before": {
+            "attempts": 1,
+            "cid": 1010,
+            "goal": [
+              0.425,
+              0.9
+            ],
+            "last_cmd": 2690,
+            "phase": "REGRASP_B_OPEN",
+            "phase_enter": 2740,
+            "sent": false,
+            "sub_iters": 0,
+            "walk": 0
+          },
+          "command_id": 1011,
+          "controller_sha256": "6cf10551ba7b2cb1a6527db6802a364eab793672fd48d26737a1d2ca9659240b",
+          "epoch": 2,
+          "goal_version": 1,
+          "packet": [
+            3.0,
+            1011.0,
+            2.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.044,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "publication_tick": 2741,
+          "source_tick": 2738,
+          "stable_count": 1,
+          "tick": 2741,
+          "time_error_s": -7.105427357601002e-15
+        }
+      ],
+      "H2_forced_inherit": [
+        {
+          "after": {
+            "attempts": 1,
+            "cid": 1010,
+            "goal": [
+              0.425,
+              0.9
+            ],
+            "last_cmd": 2690,
+            "phase": "REGRASP_B_OPEN",
+            "phase_enter": 2740,
+            "sent": false,
+            "sub_iters": 0,
+            "walk": 0
+          },
+          "before": {
+            "attempts": 0,
+            "cid": 1010,
+            "goal": [
+              0.425,
+              0.9
+            ],
+            "last_cmd": 2690,
+            "phase": "VERIFY_TERMINAL",
+            "phase_enter": 2700,
+            "sent": false,
+            "sub_iters": 0,
+            "walk": 0
+          },
+          "command_id": null,
+          "controller_sha256": "9b5452fae4960b4abdcc12135871c3c56663371dede6fd10590d7c062a6dfd01",
+          "epoch": 2,
+          "goal_version": 1,
+          "packet": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "publication_tick": 2735,
+          "source_tick": 2732,
+          "stable_count": 0,
+          "tick": 2740,
+          "time_error_s": 0.0
+        },
+        {
+          "after": {
+            "attempts": 1,
+            "cid": 1011,
+            "goal": [
+              0.425,
+              0.9
+            ],
+            "last_cmd": 2690,
+            "phase": "REGRASP_B_OPEN",
+            "phase_enter": 2740,
+            "sent": true,
+            "sub_iters": 0,
+            "walk": 0
+          },
+          "before": {
+            "attempts": 1,
+            "cid": 1010,
+            "goal": [
+              0.425,
+              0.9
+            ],
+            "last_cmd": 2690,
+            "phase": "REGRASP_B_OPEN",
+            "phase_enter": 2740,
+            "sent": false,
+            "sub_iters": 0,
+            "walk": 0
+          },
+          "command_id": 1011,
+          "controller_sha256": "6cf10551ba7b2cb1a6527db6802a364eab793672fd48d26737a1d2ca9659240b",
+          "epoch": 2,
+          "goal_version": 1,
+          "packet": [
+            3.0,
+            1011.0,
+            2.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.044,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "publication_tick": 2741,
+          "source_tick": 2738,
+          "stable_count": 1,
+          "tick": 2741,
+          "time_error_s": -7.105427357601002e-15
+        }
+      ],
+      "fixture_id": "FX04",
+      "prior_z_only": null
+    },
+    {
+      "B1": [
+        {
+          "after": {
+            "attempts": 1,
+            "cid": 1012,
+            "goal": [
+              0.425,
+              0.9
+            ],
+            "last_cmd": 2950,
+            "phase": "WALK_EXEC",
+            "phase_enter": 3000,
+            "sent": false,
+            "sub_iters": 0,
+            "walk": 0
+          },
+          "before": {
+            "attempts": 0,
+            "cid": 1012,
+            "goal": [
+              0.425,
+              0.9
+            ],
+            "last_cmd": 2950,
+            "phase": "VERIFY_TERMINAL",
+            "phase_enter": 2960,
+            "sent": false,
+            "sub_iters": 0,
+            "walk": 0
+          },
+          "command_id": null,
+          "controller_sha256": "00b98976396e9155e41fd91e031b02eea828cca0542a749b1bd4b8d0df40ef5d",
+          "epoch": 2,
+          "goal_version": 1,
+          "packet": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "publication_tick": 3000,
+          "source_tick": 2997,
+          "stable_count": 1,
+          "tick": 3000,
+          "time_error_s": 0.0
+        },
+        {
+          "after": {
+            "attempts": 1,
+            "cid": 1013,
+            "goal": [
+              0.425,
+              0.9
+            ],
+            "last_cmd": 3001,
+            "phase": "WALK_EXEC",
+            "phase_enter": 3000,
+            "sent": false,
+            "sub_iters": 0,
+            "walk": 0
+          },
+          "before": {
+            "attempts": 1,
+            "cid": 1012,
+            "goal": [
+              0.425,
+              0.9
+            ],
+            "last_cmd": 2950,
+            "phase": "WALK_EXEC",
+            "phase_enter": 3000,
+            "sent": false,
+            "sub_iters": 0,
+            "walk": 0
+          },
+          "command_id": 1013,
+          "controller_sha256": "8cfd166a5fb9869acb79e65b5bf0e32eb537c5699b0ab2cb1f674badc495bd08",
+          "epoch": 2,
+          "goal_version": 1,
+          "packet": [
+            5.0,
+            1013.0,
+            2.0,
+            -0.145,
+            0.0,
+            0.0,
+            0.28,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "publication_tick": 3001,
+          "source_tick": 2998,
+          "stable_count": 2,
+          "tick": 3001,
+          "time_error_s": 0.0
+        }
+      ],
+      "H1": [
+        {
+          "after": {
+            "attempts": 0,
+            "cid": 1013,
+            "goal": [
+              0.425,
+              0.9
+            ],
+            "last_cmd": 2950,
+            "phase": "ABORTED",
+            "phase_enter": 3000,
+            "sent": false,
+            "sub_iters": 0,
+            "walk": 0
+          },
+          "before": {
+            "attempts": 0,
+            "cid": 1012,
+            "goal": [
+              0.425,
+              0.9
+            ],
+            "last_cmd": 2950,
+            "phase": "VERIFY_TERMINAL",
+            "phase_enter": 2960,
+            "sent": false,
+            "sub_iters": 0,
+            "walk": 0
+          },
+          "command_id": 1013,
+          "controller_sha256": "65d5a1dc214061769a0fa808945b3a6232f75d27e630ce455205f5008c543c82",
+          "epoch": 2,
+          "goal_version": 1,
+          "packet": [
+            4.0,
+            1013.0,
+            2.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "publication_tick": 3000,
+          "source_tick": 2997,
+          "stable_count": 1,
+          "tick": 3000,
+          "time_error_s": 0.0
+        }
+      ],
+      "H2_forced_inherit": [
+        {
+          "after": {
+            "attempts": 0,
+            "cid": 1013,
+            "goal": [
+              0.425,
+              0.9
+            ],
+            "last_cmd": 2950,
+            "phase": "ABORTED",
+            "phase_enter": 3000,
+            "sent": false,
+            "sub_iters": 0,
+            "walk": 0
+          },
+          "before": {
+            "attempts": 0,
+            "cid": 1012,
+            "goal": [
+              0.425,
+              0.9
+            ],
+            "last_cmd": 2950,
+            "phase": "VERIFY_TERMINAL",
+            "phase_enter": 2960,
+            "sent": false,
+            "sub_iters": 0,
+            "walk": 0
+          },
+          "command_id": 1013,
+          "controller_sha256": "65d5a1dc214061769a0fa808945b3a6232f75d27e630ce455205f5008c543c82",
+          "epoch": 2,
+          "goal_version": 1,
+          "packet": [
+            4.0,
+            1013.0,
+            2.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "publication_tick": 3000,
+          "source_tick": 2997,
+          "stable_count": 1,
+          "tick": 3000,
+          "time_error_s": 0.0
+        }
+      ],
+      "fixture_id": "FX05",
+      "prior_z_only": null
+    }
+  ],
+  "frames_followed_to": "first staged nonempty packet or bounded terminal",
+  "frozen_equal": 10,
+  "h1_inheritance_equal": 5,
+  "input_limits": "No prior XY. Z-only history kept outside selector. Held images do not count as fresh.",
+  "inputs_git_blob": "4405b428586acd17b40e8a0d4f509fb45c85e66b",
+  "inputs_sha256": "32699ec03a0f23bf96ab06ada08ce0e471ee8dea6717671ccc80f087bc5b1d33",
+  "physical_starts": 0,
+  "policy_sha256": "79240c9e577fc33687b3334f12a983740edb2716b88a8fe653df0ceab436f854",
+  "scope": "CPU fixture with H1 forced inheritance. No dispatch or H2 decision validation.",
+  "source": "7ec92c197b47bd41699c828b6f3c361c1512c243",
+  "synthetic_rejections": {
+    "empty_transition_as_packet": "FX02/H1: tape ended before first packet",
+    "foreign_origin": "fixture binding",
+    "incorrect_publication": "fixture observation"
+  }
+}

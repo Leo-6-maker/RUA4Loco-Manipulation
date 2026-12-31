@@ -1,0 +1,266 @@
+{
+  "Nehalem": {
+    "header": {
+      "blas": {
+        "actual_core": "Nehalem",
+        "actual_threads": 1,
+        "build": "OpenBLAS 0.3.29  USE64BITINT DYNAMIC_ARCH NO_AFFINITY Haswell MAX_THREADS=64",
+        "name": "libscipy_openblas64_-56d6093b.so",
+        "runtime": "OpenBLAS 0.3.29  USE64BITINT DYNAMIC_ARCH NO_AFFINITY Nehalem MAX_THREADS=64",
+        "sha256": "0bd815d04b6b54990e3cccc7528fbb696456d09569f533d0390c13f0cdc4dd4a"
+      },
+      "first_nonempty_difference": {
+        "arm": null,
+        "base": null,
+        "extended": {
+          "H1": [
+            53,
+            [
+              3.0,
+              1003.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.044,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          ],
+          "H2": [
+            71,
+            [
+              3.0,
+              1003.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.044,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          ],
+          "common": 2
+        },
+        "hold": null,
+        "late_arm": {
+          "H1": [
+            3150,
+            [
+              4.0,
+              1004.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          ],
+          "H2": [
+            3151,
+            [
+              3.0,
+              1004.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.044,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          ],
+          "common": 3
+        },
+        "neutral": null,
+        "stall": {
+          "H1": [
+            144,
+            [
+              1.0,
+              1005.0,
+              1.0,
+              -0.0033734249825561613,
+              -0.005936883898750738,
+              -0.02145999999999989,
+              0.45,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          ],
+          "H2": [
+            145,
+            [
+              3.0,
+              1005.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.044,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          ],
+          "common": 4
+        }
+      },
+      "mode": "isolated SDK, synthetic feedback, no physical or execution success",
+      "physical_starts": 0
+    },
+    "sha256": "7f0c0ec79333aff1edab30e2b02732e117cda9eb3af1beb17c8f3b89d7a0f66d"
+  },
+  "SkylakeX": {
+    "header": {
+      "blas": {
+        "actual_core": "SkylakeX",
+        "actual_threads": 1,
+        "build": "OpenBLAS 0.3.29  USE64BITINT DYNAMIC_ARCH NO_AFFINITY Haswell MAX_THREADS=64",
+        "name": "libscipy_openblas64_-56d6093b.so",
+        "runtime": "OpenBLAS 0.3.29  USE64BITINT DYNAMIC_ARCH NO_AFFINITY SkylakeX MAX_THREADS=64",
+        "sha256": "0bd815d04b6b54990e3cccc7528fbb696456d09569f533d0390c13f0cdc4dd4a"
+      },
+      "first_nonempty_difference": {
+        "arm": null,
+        "base": null,
+        "extended": {
+          "H1": [
+            53,
+            [
+              3.0,
+              1003.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.044,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          ],
+          "H2": [
+            71,
+            [
+              3.0,
+              1003.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.044,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          ],
+          "common": 2
+        },
+        "hold": null,
+        "late_arm": {
+          "H1": [
+            3150,
+            [
+              4.0,
+              1004.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          ],
+          "H2": [
+            3151,
+            [
+              3.0,
+              1004.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.044,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          ],
+          "common": 3
+        },
+        "neutral": null,
+        "stall": {
+          "H1": [
+            144,
+            [
+              1.0,
+              1005.0,
+              1.0,
+              -0.0033734249825561613,
+              -0.005936883898750738,
+              -0.02145999999999989,
+              0.45,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          ],
+          "H2": [
+            145,
+            [
+              3.0,
+              1005.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.044,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          ],
+          "common": 4
+        }
+      },
+      "mode": "isolated SDK, synthetic feedback, no physical or execution success",
+      "physical_starts": 0
+    },
+    "sha256": "1bb07e1497946b8996669ba05f46953d1cfb68b07800b008d08a03584c53bea4"
+  }
+}

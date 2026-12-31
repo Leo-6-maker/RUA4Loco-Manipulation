@@ -1,0 +1,36 @@
+session,scenario,block,arm,policy,scheduler,delay_ms,decisions,sink_cids,writer_rollback_ids,prior_owner_denied_cid,release_grip_ticks,H2_choices,replay_eof_pending,sdk_requests,technical
+0,start,P08,S,B1,R0,0,4,1001,,,,,True,1,synthetic_eof_only
+1,start,P08,00,H1,R0,0,4,1001 1002,,,,,True,2,synthetic_eof_only
+2,start,P08,10,H2,R0,0,4,1001 1002,,,,,True,2,synthetic_eof_only
+3,start,P08,11,H2,R1,0,4,1001 1002,,,,,True,2,synthetic_eof_only
+4,start,P08,01,H1,R1,0,4,1001 1002,,,,,True,2,synthetic_eof_only
+5,start,P02,S,B1,R0,40,4,1001,,,,,True,1,synthetic_eof_only
+6,start,P02,10,H2,R0,40,4,1001 1002,,,,,True,2,synthetic_eof_only
+7,start,P02,00,H1,R0,40,4,1001 1002,,,,,True,2,synthetic_eof_only
+8,start,P02,11,H2,R1,40,4,1001 1002,,,,,True,2,synthetic_eof_only
+9,start,P02,01,H1,R1,40,4,1001 1002,,,,,True,2,synthetic_eof_only
+10,D2,P02,S,B1,R0,40,57,1001 1002 1003,,,53,,True,3,synthetic_eof_only
+11,D2,P02,10,H2,R0,40,57,1001 1002,,,,WAIT WAIT WAIT WAIT WAIT,True,2,synthetic_eof_only
+12,D2,P02,00,H1,R0,40,57,1001 1002 1003,,,53,,True,3,synthetic_eof_only
+13,D2,P02,11,H2,R1,40,57,1001 1002,,,,WAIT WAIT WAIT WAIT WAIT,True,2,synthetic_eof_only
+14,D2,P02,01,H1,R1,40,57,1001 1002 1003,,,53,,True,3,synthetic_eof_only
+15,race,P02,00,H1,R0,40,4,1001 1002,,,,,True,2,synthetic_eof_only
+16,race,P02,01,H1,R1,40,4,1001,1002,,,,True,2,synthetic_eof_only
+17,race,P02,10,H2,R0,40,4,1001 1002,,,,,True,2,synthetic_eof_only
+18,race,P02,11,H2,R1,40,4,1001,1002,,,,True,2,synthetic_eof_only
+19,revoke,P02,01,H1,R1,40,4,1001 1003 1004,,1002,,,True,4,synthetic_eof_only
+20,revoke,P02,11,H2,R1,40,4,1001 1003 1004,,1002,,,True,4,synthetic_eof_only
+21,extended,P02,00,H1,R0,40,73,1001 1002 1003,,,53,,True,3,synthetic_eof_only
+22,extended,P02,10,H2,R0,40,73,1001 1002 1003,,,71,WAIT WAIT WAIT WAIT WAIT WAIT WAIT WAIT WAIT WAIT WAIT WAIT WAIT WAIT WAIT WAIT WAIT WAIT H1,True,3,synthetic_eof_only
+23,stall,P02,00,H1,R0,40,146,1001 1002 1003 1004 1005,,,,,True,5,synthetic_eof_only
+24,stall,P02,10,H2,R0,40,146,1001 1002 1003 1004 1005,,,145,H1 H1 RELEASE,True,5,synthetic_eof_only
+25,arm,P02,00,H1,R0,40,136,1001 1002 1003 1004,,,64,,True,4,synthetic_eof_only
+26,arm,P02,10,H2,R0,40,136,1001 1002 1003 1004,,,64,H1 ARM,True,4,synthetic_eof_only
+27,base,P02,00,H1,R0,40,136,1001 1002 1003 1004,,,64,,True,4,synthetic_eof_only
+28,base,P02,10,H2,R0,40,136,1001 1002 1003 1004,,,64,H1 BASE,True,4,synthetic_eof_only
+29,hold,P02,00,H1,R0,40,136,1001 1002 1003 1004,,,64,,True,4,synthetic_eof_only
+30,hold,P02,10,H2,R0,40,136,1001 1002 1003 1004,,,64,H1 HOLD,True,4,synthetic_eof_only
+31,late_arm,P02,00,H1,R0,40,136,1001 1002 1003 1004,,,64,,True,4,synthetic_eof_only
+32,late_arm,P02,10,H2,R0,40,136,1001 1002 1003 1004 1005 1006,,,64,H1 ARM,True,6,synthetic_eof_only
+33,neutral,P02,00,H1,R0,40,136,1001 1002 1003,,,64,,True,3,synthetic_eof_only
+34,neutral,P02,10,H2,R0,40,136,1001 1002 1003,,,64,H1,True,3,synthetic_eof_only

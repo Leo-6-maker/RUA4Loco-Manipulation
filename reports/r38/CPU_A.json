@@ -1,0 +1,204 @@
+{
+  "isolated_memory_only": true,
+  "r34_rows": 404,
+  "regression_sha256": "12ec0c9307e00e73a080144ec14678152c4d8063e3f766183f101b47169f6e4d",
+  "sdk_sha256": "2be73f20cdeaa73badd44a986f05460440417df3486afd8f4c702f2875be7043",
+  "sessions": [
+    {
+      "arm": "C2",
+      "book": "2c944b81b34a085bd039b40c23785f5ee5de0197c1a0738ec41402e6b0642356",
+      "choices": [
+        [
+          52,
+          "KEEP",
+          0
+        ],
+        [
+          98,
+          "WAIT",
+          1
+        ],
+        [
+          99,
+          "KEEP",
+          1
+        ]
+      ],
+      "delay_ms": 0,
+      "denied": null,
+      "mode": "plateau",
+      "received": [
+        1001,
+        1002,
+        1003,
+        1004
+      ],
+      "rejected_mutations": 10,
+      "revision": "6865484ca739228f814a6a1485e0d66db23846c5",
+      "terminal": "eof",
+      "withdrawals": []
+    },
+    {
+      "arm": "A2",
+      "book": "4fa636e861b7e4ad2d76d373c87980a1d35b87b8c1dbf2cc8dfc9ed8bcba6a19",
+      "choices": [
+        [
+          52,
+          "KEEP",
+          0
+        ],
+        [
+          98,
+          "WAIT",
+          1
+        ],
+        [
+          99,
+          "KEEP",
+          1
+        ],
+        [
+          100,
+          "WAIT",
+          1
+        ]
+      ],
+      "delay_ms": 0,
+      "denied": null,
+      "mode": "plateau",
+      "received": [
+        1001,
+        1002,
+        1003
+      ],
+      "rejected_mutations": 10,
+      "revision": "6865484ca739228f814a6a1485e0d66db23846c5",
+      "terminal": "eof",
+      "withdrawals": []
+    },
+    {
+      "arm": "A2",
+      "book": "05666ea3433b818463e6bfc1c160b5a04361d1890de99ada46e6a4f17ca4bbf5",
+      "choices": [
+        [
+          52,
+          "KEEP",
+          0
+        ],
+        [
+          98,
+          "WAIT",
+          1
+        ],
+        [
+          99,
+          "KEEP",
+          1
+        ],
+        [
+          100,
+          "WAIT",
+          1
+        ]
+      ],
+      "delay_ms": 40,
+      "denied": null,
+      "mode": "plateau",
+      "received": [
+        1001,
+        1002,
+        1003
+      ],
+      "rejected_mutations": 10,
+      "revision": "6865484ca739228f814a6a1485e0d66db23846c5",
+      "terminal": "eof",
+      "withdrawals": []
+    },
+    {
+      "arm": "C2",
+      "book": "c89d5a74fb91972d82051b4ca7ce95263c3a1b4230657ad1f72a2fdd7dc9b2b9",
+      "choices": [
+        [
+          52,
+          "KEEP",
+          0
+        ],
+        [
+          98,
+          "WAIT",
+          1
+        ],
+        [
+          99,
+          "KEEP",
+          1
+        ]
+      ],
+      "delay_ms": 40,
+      "denied": null,
+      "mode": "plateau",
+      "received": [
+        1001,
+        1002,
+        1003,
+        1004
+      ],
+      "rejected_mutations": 10,
+      "revision": "6865484ca739228f814a6a1485e0d66db23846c5",
+      "terminal": "eof",
+      "withdrawals": []
+    },
+    {
+      "arm": "A2",
+      "book": "0f2e8b19ef8ce0d558d9042c6b01c1e9f3b8e951a4a0ab053457aeef72d8dac3",
+      "choices": [],
+      "delay_ms": 40,
+      "denied": null,
+      "mode": "race",
+      "received": [
+        1001
+      ],
+      "rejected_mutations": 10,
+      "revision": "6865484ca739228f814a6a1485e0d66db23846c5",
+      "terminal": "eof",
+      "withdrawals": [
+        1002
+      ]
+    },
+    {
+      "arm": "A2",
+      "book": "514a333aa179df12df3757eb02d2c884fb318edb24d39c4f31f93b4d12e7514c",
+      "choices": [],
+      "delay_ms": 40,
+      "denied": "PERMISSION_DENIED",
+      "mode": "revoke",
+      "received": [
+        1001,
+        1003,
+        1004
+      ],
+      "rejected_mutations": 10,
+      "revision": "6865484ca739228f814a6a1485e0d66db23846c5",
+      "terminal": "eof",
+      "withdrawals": []
+    },
+    {
+      "arm": "A2",
+      "book": "e5a4ce537eca56f99d18eaf16ec1886210f1f73ed80817ab423d30822a5ad12b",
+      "choices": [],
+      "delay_ms": 40,
+      "denied": null,
+      "mode": "alarm",
+      "received": [
+        1001,
+        1002
+      ],
+      "rejected_mutations": 10,
+      "revision": "6865484ca739228f814a6a1485e0d66db23846c5",
+      "terminal": "native_protection",
+      "withdrawals": []
+    }
+  ],
+  "skipped": 8,
+  "tests": 1678
+}

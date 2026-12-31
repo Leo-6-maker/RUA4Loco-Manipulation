@@ -1,0 +1,790 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" width="1216" height="1233" viewBox="0 0 1216 1233" aria-labelledby="title desc">
+<title id="title">V 批 · 42 秒安全物理交付</title>
+<desc id="desc">每行是一次四臂配对。左侧为原始判定，右侧给出已证分差和第一次放置额外干预时的可比性。</desc>
+<style>text{font-family:"Microsoft YaHei","Noto Sans CJK SC","PingFang SC",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect x="0" y="0" width="1216" height="1233" rx="0" fill="#ffffff"/>
+<rect x="0" y="0" width="1216" height="6" rx="0" fill="#046853"/>
+<text x="36" y="39" fill="#046853" font-size="16" font-weight="700" text-anchor="start">RUA   /   R37     ·     新输入留出     /     24 区组  ×  4 臂</text>
+<text x="36" y="83" fill="#152e42" font-size="31" font-weight="700" text-anchor="start">V 批 · 42 秒安全物理交付</text>
+<text x="1180" y="38" fill="#476478" font-size="15" font-weight="500" text-anchor="end">Go2-X5    ·    G1    /    H1    /    XR    /    R1</text>
+<text x="1180" y="82" fill="#152e42" font-size="17" font-weight="600" text-anchor="end">已启动 17 / 96 格</text>
+<path d="M36,104L1180,104" stroke="#cddce4" stroke-width="1" fill="none"/>
+<text x="36" y="139" fill="#152e42" font-size="17" font-weight="700" text-anchor="start">输入条件</text>
+<text x="36" y="180" fill="#476478" font-size="14" font-weight="400" text-anchor="start">区组</text>
+<text x="110" y="180" fill="#476478" font-size="14" font-weight="400" text-anchor="start">模板</text>
+<text x="172" y="180" fill="#476478" font-size="14" font-weight="400" text-anchor="start">时延</text>
+<text x="662" y="138" fill="#152e42" font-size="17" font-weight="700" text-anchor="start">C3 减对照的已证分差及初次介入条件</text>
+<text x="275" y="138" fill="#152e42" font-size="15" font-weight="700" text-anchor="middle">C0  原策略</text>
+<text x="275" y="181" fill="#152e42" font-size="25" font-weight="700" text-anchor="middle">3/24</text>
+<text x="744" y="180" fill="#476478" font-size="16" font-weight="600" text-anchor="middle">C3 − C0</text>
+<text x="380" y="138" fill="#152e42" font-size="15" font-weight="700" text-anchor="middle">C1  五次上限</text>
+<text x="380" y="181" fill="#152e42" font-size="25" font-weight="700" text-anchor="middle">3/24</text>
+<text x="915" y="180" fill="#476478" font-size="16" font-weight="600" text-anchor="middle">C3 − C1</text>
+<text x="485" y="138" fill="#152e42" font-size="15" font-weight="700" text-anchor="middle">C2  单步停滞</text>
+<text x="485" y="181" fill="#152e42" font-size="25" font-weight="700" text-anchor="middle">3/24</text>
+<text x="1086" y="180" fill="#476478" font-size="16" font-weight="600" text-anchor="middle">C3 − C2</text>
+<text x="590" y="138" fill="#046853" font-size="15" font-weight="700" text-anchor="middle">C3  参考余量</text>
+<text x="590" y="181" fill="#046853" font-size="25" font-weight="700" text-anchor="middle">3/24</text>
+<path d="M36,195L1180,195" stroke="#cddce4" stroke-width="1" fill="none"/>
+<rect x="29" y="204" width="1158" height="36" rx="0" fill="#f5f8fa"/>
+<text x="36" y="228" fill="#152e42" font-size="16" font-weight="700" text-anchor="start">V01</text>
+<text x="111" y="228" fill="#152e42" font-size="15" font-weight="400" text-anchor="start">F2</text>
+<text x="172" y="228" fill="#476478" font-size="14" font-weight="400" text-anchor="start">0 ms</text>
+<g><title>V01 / C0   #1  交付   delivered   NA</title>
+<rect x="229" y="207" width="92" height="30" rx="4" fill="#dcf2e9"/>
+<text x="275" y="227" fill="#046853" font-size="15" font-weight="600" text-anchor="middle">交付</text>
+</g>
+<g><title>V01 / C1   #2  交付   delivered   NA</title>
+<rect x="334" y="207" width="92" height="30" rx="4" fill="#dcf2e9"/>
+<text x="380" y="227" fill="#046853" font-size="15" font-weight="600" text-anchor="middle">交付</text>
+</g>
+<g><title>V01 / C2   #4  交付   delivered   NA</title>
+<rect x="439" y="207" width="92" height="30" rx="4" fill="#dcf2e9"/>
+<text x="485" y="227" fill="#046853" font-size="15" font-weight="600" text-anchor="middle">交付</text>
+</g>
+<g><title>V01 / C3   #3  交付   delivered   NA</title>
+<rect x="544" y="207" width="92" height="30" rx="4" fill="#dcf2e9"/>
+<text x="590" y="227" fill="#046853" font-size="15" font-weight="600" text-anchor="middle">交付</text>
+</g>
+<g><title>C3 vs C0 · both_delivered · 首次额外干预 NA ms · 物理首差 19340 ms</title>
+<text x="670" y="228" fill="#476478" font-size="16" font-weight="700" text-anchor="start">0</text>
+<text x="708" y="228" fill="#476478" font-size="14" font-weight="400" text-anchor="start">未介入</text>
+</g>
+<g><title>C3 vs C1 · both_delivered · 首次额外干预 NA ms · 物理首差 33480 ms</title>
+<text x="841" y="228" fill="#476478" font-size="16" font-weight="700" text-anchor="start">0</text>
+<text x="879" y="228" fill="#476478" font-size="14" font-weight="400" text-anchor="start">未介入</text>
+</g>
+<g><title>C3 vs C2 · both_delivered · 首次额外干预 NA ms · 物理首差 33480 ms</title>
+<text x="1012" y="228" fill="#476478" font-size="16" font-weight="700" text-anchor="start">0</text>
+<text x="1050" y="228" fill="#476478" font-size="14" font-weight="400" text-anchor="start">未介入</text>
+</g>
+<text x="36" y="265" fill="#152e42" font-size="16" font-weight="700" text-anchor="start">V02</text>
+<text x="111" y="265" fill="#152e42" font-size="15" font-weight="400" text-anchor="start">F3</text>
+<text x="172" y="265" fill="#476478" font-size="14" font-weight="400" text-anchor="start">40 ms</text>
+<g><title>V02 / C0   #6  未知   refusal_short_window   unrecoverable_time_infeasible_b</title>
+<rect x="229" y="244" width="92" height="30" rx="4" fill="#fff0d2"/>
+<text x="275" y="264" fill="#885915" font-size="15" font-weight="600" text-anchor="middle">未知</text>
+</g>
+<g><title>V02 / C1   #8  未知   refusal_short_window   unrecoverable_time_infeasible_b</title>
+<rect x="334" y="244" width="92" height="30" rx="4" fill="#fff0d2"/>
+<text x="380" y="264" fill="#885915" font-size="15" font-weight="600" text-anchor="middle">未知</text>
+</g>
+<g><title>V02 / C2   #7  交付   delivered   NA</title>
+<rect x="439" y="244" width="92" height="30" rx="4" fill="#dcf2e9"/>
+<text x="485" y="264" fill="#046853" font-size="15" font-weight="600" text-anchor="middle">交付</text>
+</g>
+<g><title>V02 / C3   #5  未知   refusal_short_window   unrecoverable_time_infeasible_b</title>
+<rect x="544" y="244" width="92" height="30" rx="4" fill="#fff0d2"/>
+<text x="590" y="264" fill="#885915" font-size="15" font-weight="600" text-anchor="middle">未知</text>
+</g>
+<g><title>C3 vs C0 · unknown · 首次额外干预 NA ms · 物理首差 13610 ms</title>
+<text x="670" y="265" fill="#476478" font-size="16" font-weight="700" text-anchor="start">0</text>
+<text x="708" y="265" fill="#476478" font-size="14" font-weight="400" text-anchor="start">未介入</text>
+</g>
+<g><title>C3 vs C1 · unknown · 首次额外干预 NA ms · 物理首差 24196 ms</title>
+<text x="841" y="265" fill="#476478" font-size="16" font-weight="700" text-anchor="start">0</text>
+<text x="879" y="265" fill="#476478" font-size="14" font-weight="400" text-anchor="start">未介入</text>
+</g>
+<g><title>C3 vs C2 · unknown · 首次额外干预 NA ms · 物理首差 3770 ms</title>
+<text x="1012" y="265" fill="#a53b20" font-size="16" font-weight="700" text-anchor="start">−1</text>
+<text x="1050" y="265" fill="#476478" font-size="14" font-weight="400" text-anchor="start">未介入</text>
+</g>
+<rect x="29" y="278" width="1158" height="36" rx="0" fill="#f5f8fa"/>
+<text x="36" y="302" fill="#152e42" font-size="16" font-weight="700" text-anchor="start">V03</text>
+<text x="111" y="302" fill="#152e42" font-size="15" font-weight="400" text-anchor="start">F4</text>
+<text x="172" y="302" fill="#476478" font-size="14" font-weight="400" text-anchor="start">0 ms</text>
+<g><title>V03 / C0   #11  交付   delivered   NA</title>
+<rect x="229" y="281" width="92" height="30" rx="4" fill="#dcf2e9"/>
+<text x="275" y="301" fill="#046853" font-size="15" font-weight="600" text-anchor="middle">交付</text>
+</g>
+<g><title>V03 / C1   #9  交付   delivered   NA</title>
+<rect x="334" y="281" width="92" height="30" rx="4" fill="#dcf2e9"/>
+<text x="380" y="301" fill="#046853" font-size="15" font-weight="600" text-anchor="middle">交付</text>
+</g>
+<g><title>V03 / C2   #10  未知   refusal_short_window   unrecoverable_time_infeasible_b</title>
+<rect x="439" y="281" width="92" height="30" rx="4" fill="#fff0d2"/>
+<text x="485" y="301" fill="#885915" font-size="15" font-weight="600" text-anchor="middle">未知</text>
+</g>
+<g><title>V03 / C3   #12  交付   delivered   NA</title>
+<rect x="544" y="281" width="92" height="30" rx="4" fill="#dcf2e9"/>
+<text x="590" y="301" fill="#046853" font-size="15" font-weight="600" text-anchor="middle">交付</text>
+</g>
+<g><title>C3 vs C0 · both_delivered · 首次额外干预 NA ms · 物理首差 7740 ms</title>
+<text x="670" y="302" fill="#476478" font-size="16" font-weight="700" text-anchor="start">0</text>
+<text x="708" y="302" fill="#476478" font-size="14" font-weight="400" text-anchor="start">未介入</text>
+</g>
+<g><title>C3 vs C1 · both_delivered · 首次额外干预 NA ms · 物理首差 7740 ms</title>
+<text x="841" y="302" fill="#476478" font-size="16" font-weight="700" text-anchor="start">0</text>
+<text x="879" y="302" fill="#476478" font-size="14" font-weight="400" text-anchor="start">未介入</text>
+</g>
+<g><title>C3 vs C2 · unknown · 首次额外干预 NA ms · 物理首差 7740 ms</title>
+<text x="1012" y="302" fill="#046853" font-size="16" font-weight="700" text-anchor="start">+1</text>
+<text x="1050" y="302" fill="#476478" font-size="14" font-weight="400" text-anchor="start">未介入</text>
+</g>
+<text x="36" y="339" fill="#152e42" font-size="16" font-weight="700" text-anchor="start">V04</text>
+<text x="111" y="339" fill="#152e42" font-size="15" font-weight="400" text-anchor="start">F1</text>
+<text x="172" y="339" fill="#476478" font-size="14" font-weight="400" text-anchor="start">40 ms</text>
+<g><title>V04 / C0   #16  交付   delivered   NA</title>
+<rect x="229" y="318" width="92" height="30" rx="4" fill="#dcf2e9"/>
+<text x="275" y="338" fill="#046853" font-size="15" font-weight="600" text-anchor="middle">交付</text>
+</g>
+<g><title>V04 / C1   #15  交付   delivered   NA</title>
+<rect x="334" y="318" width="92" height="30" rx="4" fill="#dcf2e9"/>
+<text x="380" y="338" fill="#046853" font-size="15" font-weight="600" text-anchor="middle">交付</text>
+</g>
+<g><title>V04 / C2   #13  交付   delivered   NA</title>
+<rect x="439" y="318" width="92" height="30" rx="4" fill="#dcf2e9"/>
+<text x="485" y="338" fill="#046853" font-size="15" font-weight="600" text-anchor="middle">交付</text>
+</g>
+<g><title>V04 / C3   #14  交付   delivered   NA</title>
+<rect x="544" y="318" width="92" height="30" rx="4" fill="#dcf2e9"/>
+<text x="590" y="338" fill="#046853" font-size="15" font-weight="600" text-anchor="middle">交付</text>
+</g>
+<g><title>C3 vs C0 · both_delivered · 首次额外干预 NA ms · 物理首差 5830 ms</title>
+<text x="670" y="339" fill="#476478" font-size="16" font-weight="700" text-anchor="start">0</text>
+<text x="708" y="339" fill="#476478" font-size="14" font-weight="400" text-anchor="start">未介入</text>
+</g>
+<g><title>C3 vs C1 · both_delivered · 首次额外干预 NA ms · 物理首差 5830 ms</title>
+<text x="841" y="339" fill="#476478" font-size="16" font-weight="700" text-anchor="start">0</text>
+<text x="879" y="339" fill="#476478" font-size="14" font-weight="400" text-anchor="start">未介入</text>
+</g>
+<g><title>C3 vs C2 · both_delivered · 首次额外干预 NA ms · 物理首差 5830 ms</title>
+<text x="1012" y="339" fill="#476478" font-size="16" font-weight="700" text-anchor="start">0</text>
+<text x="1050" y="339" fill="#476478" font-size="14" font-weight="400" text-anchor="start">未介入</text>
+</g>
+<rect x="29" y="352" width="1158" height="36" rx="0" fill="#f5f8fa"/>
+<text x="36" y="376" fill="#152e42" font-size="16" font-weight="700" text-anchor="start">V05</text>
+<text x="111" y="376" fill="#152e42" font-size="15" font-weight="400" text-anchor="start">SL</text>
+<text x="172" y="376" fill="#476478" font-size="14" font-weight="400" text-anchor="start">0 ms</text>
+<g><title>V05 / C0   #18  未启   not_started   NA</title>
+<rect x="229" y="355" width="92" height="30" rx="4" fill="#e9eff3"/>
+<text x="275" y="375" fill="#476478" font-size="15" font-weight="600" text-anchor="middle">未启</text>
+</g>
+<g><title>V05 / C1   #20  未启   not_started   NA</title>
+<rect x="334" y="355" width="92" height="30" rx="4" fill="#e9eff3"/>
+<text x="380" y="375" fill="#476478" font-size="15" font-weight="600" text-anchor="middle">未启</text>
+</g>
+<g><title>V05 / C2   #19  未启   not_started   NA</title>
+<rect x="439" y="355" width="92" height="30" rx="4" fill="#e9eff3"/>
+<text x="485" y="375" fill="#476478" font-size="15" font-weight="600" text-anchor="middle">未启</text>
+</g>
+<g><title>V05 / C3   #17  失败   safety   NA</title>
+<rect x="544" y="355" width="92" height="30" rx="4" fill="#fce7df"/>
+<text x="590" y="375" fill="#a53b20" font-size="15" font-weight="600" text-anchor="middle">失败</text>
+</g>
+<g><title>C3 vs C0 · unknown · 首次额外干预 NA ms · 物理首差 NA ms</title>
+<text x="670" y="376" fill="#476478" font-size="16" font-weight="700" text-anchor="start">0</text>
+<text x="708" y="376" fill="#476478" font-size="14" font-weight="400" text-anchor="start">缺配对</text>
+</g>
+<g><title>C3 vs C1 · unknown · 首次额外干预 NA ms · 物理首差 NA ms</title>
+<text x="841" y="376" fill="#476478" font-size="16" font-weight="700" text-anchor="start">0</text>
+<text x="879" y="376" fill="#476478" font-size="14" font-weight="400" text-anchor="start">缺配对</text>
+</g>
+<g><title>C3 vs C2 · unknown · 首次额外干预 NA ms · 物理首差 NA ms</title>
+<text x="1012" y="376" fill="#476478" font-size="16" font-weight="700" text-anchor="start">0</text>
+<text x="1050" y="376" fill="#476478" font-size="14" font-weight="400" text-anchor="start">缺配对</text>
+</g>
+<text x="36" y="413" fill="#152e42" font-size="16" font-weight="700" text-anchor="start">V06</text>
+<text x="111" y="413" fill="#152e42" font-size="15" font-weight="400" text-anchor="start">F6</text>
+<text x="172" y="413" fill="#476478" font-size="14" font-weight="400" text-anchor="start">40 ms</text>
+<g><title>V06 / C0   #23  未启   not_started   NA</title>
+<rect x="229" y="392" width="92" height="30" rx="4" fill="#e9eff3"/>
+<text x="275" y="412" fill="#476478" font-size="15" font-weight="600" text-anchor="middle">未启</text>
+</g>
+<g><title>V06 / C1   #21  未启   not_started   NA</title>
+<rect x="334" y="392" width="92" height="30" rx="4" fill="#e9eff3"/>
+<text x="380" y="412" fill="#476478" font-size="15" font-weight="600" text-anchor="middle">未启</text>
+</g>
+<g><title>V06 / C2   #22  未启   not_started   NA</title>
+<rect x="439" y="392" width="92" height="30" rx="4" fill="#e9eff3"/>
+<text x="485" y="412" fill="#476478" font-size="15" font-weight="600" text-anchor="middle">未启</text>
+</g>
+<g><title>V06 / C3   #24  未启   not_started   NA</title>
+<rect x="544" y="392" width="92" height="30" rx="4" fill="#e9eff3"/>
+<text x="590" y="412" fill="#476478" font-size="15" font-weight="600" text-anchor="middle">未启</text>
+</g>
+<g><title>C3 vs C0 · unknown · 首次额外干预 NA ms · 物理首差 NA ms</title>
+<text x="670" y="413" fill="#476478" font-size="16" font-weight="700" text-anchor="start">0</text>
+<text x="708" y="413" fill="#476478" font-size="14" font-weight="400" text-anchor="start">缺配对</text>
+</g>
+<g><title>C3 vs C1 · unknown · 首次额外干预 NA ms · 物理首差 NA ms</title>
+<text x="841" y="413" fill="#476478" font-size="16" font-weight="700" text-anchor="start">0</text>
+<text x="879" y="413" fill="#476478" font-size="14" font-weight="400" text-anchor="start">缺配对</text>
+</g>
+<g><title>C3 vs C2 · unknown · 首次额外干预 NA ms · 物理首差 NA ms</title>
+<text x="1012" y="413" fill="#476478" font-size="16" font-weight="700" text-anchor="start">0</text>
+<text x="1050" y="413" fill="#476478" font-size="14" font-weight="400" text-anchor="start">缺配对</text>
+</g>
+<rect x="29" y="426" width="1158" height="36" rx="0" fill="#f5f8fa"/>
+<text x="36" y="450" fill="#152e42" font-size="16" font-weight="700" text-anchor="start">V07</text>
+<text x="111" y="450" fill="#152e42" font-size="15" font-weight="400" text-anchor="start">F1</text>
+<text x="172" y="450" fill="#476478" font-size="14" font-weight="400" text-anchor="start">0 ms</text>
+<g><title>V07 / C0   #28  未启   not_started   NA</title>
+<rect x="229" y="429" width="92" height="30" rx="4" fill="#e9eff3"/>
+<text x="275" y="449" fill="#476478" font-size="15" font-weight="600" text-anchor="middle">未启</text>
+</g>
+<g><title>V07 / C1   #27  未启   not_started   NA</title>
+<rect x="334" y="429" width="92" height="30" rx="4" fill="#e9eff3"/>
+<text x="380" y="449" fill="#476478" font-size="15" font-weight="600" text-anchor="middle">未启</text>
+</g>
+<g><title>V07 / C2   #25  未启   not_started   NA</title>
+<rect x="439" y="429" width="92" height="30" rx="4" fill="#e9eff3"/>
+<text x="485" y="449" fill="#476478" font-size="15" font-weight="600" text-anchor="middle">未启</text>
+</g>
+<g><title>V07 / C3   #26  未启   not_started   NA</title>
+<rect x="544" y="429" width="92" height="30" rx="4" fill="#e9eff3"/>
+<text x="590" y="449" fill="#476478" font-size="15" font-weight="600" text-anchor="middle">未启</text>
+</g>
+<g><title>C3 vs C0 · unknown · 首次额外干预 NA ms · 物理首差 NA ms</title>
+<text x="670" y="450" fill="#476478" font-size="16" font-weight="700" text-anchor="start">0</text>
+<text x="708" y="450" fill="#476478" font-size="14" font-weight="400" text-anchor="start">缺配对</text>
+</g>
+<g><title>C3 vs C1 · unknown · 首次额外干预 NA ms · 物理首差 NA ms</title>
+<text x="841" y="450" fill="#476478" font-size="16" font-weight="700" text-anchor="start">0</text>
+<text x="879" y="450" fill="#476478" font-size="14" font-weight="400" text-anchor="start">缺配对</text>
+</g>
+<g><title>C3 vs C2 · unknown · 首次额外干预 NA ms · 物理首差 NA ms</title>
+<text x="1012" y="450" fill="#476478" font-size="16" font-weight="700" text-anchor="start">0</text>
+<text x="1050" y="450" fill="#476478" font-size="14" font-weight="400" text-anchor="start">缺配对</text>
+</g>
+<text x="36" y="487" fill="#152e42" font-size="16" font-weight="700" text-anchor="start">V08</text>
+<text x="111" y="487" fill="#152e42" font-size="15" font-weight="400" text-anchor="start">F4</text>
+<text x="172" y="487" fill="#476478" font-size="14" font-weight="400" text-anchor="start">40 ms</text>
+<g><title>V08 / C0   #29  未启   not_started   NA</title>
+<rect x="229" y="466" width="92" height="30" rx="4" fill="#e9eff3"/>
+<text x="275" y="486" fill="#476478" font-size="15" font-weight="600" text-anchor="middle">未启</text>
+</g>
+<g><title>V08 / C1   #30  未启   not_started   NA</title>
+<rect x="334" y="466" width="92" height="30" rx="4" fill="#e9eff3"/>
+<text x="380" y="486" fill="#476478" font-size="15" font-weight="600" text-anchor="middle">未启</text>
+</g>
+<g><title>V08 / C2   #32  未启   not_started   NA</title>
+<rect x="439" y="466" width="92" height="30" rx="4" fill="#e9eff3"/>
+<text x="485" y="486" fill="#476478" font-size="15" font-weight="600" text-anchor="middle">未启</text>
+</g>
+<g><title>V08 / C3   #31  未启   not_started   NA</title>
+<rect x="544" y="466" width="92" height="30" rx="4" fill="#e9eff3"/>
+<text x="590" y="486" fill="#476478" font-size="15" font-weight="600" text-anchor="middle">未启</text>
+</g>
+<g><title>C3 vs C0 · unknown · 首次额外干预 NA ms · 物理首差 NA ms</title>
+<text x="670" y="487" fill="#476478" font-size="16" font-weight="700" text-anchor="start">0</text>
+<text x="708" y="487" fill="#476478" font-size="14" font-weight="400" text-anchor="start">缺配对</text>
+</g>
+<g><title>C3 vs C1 · unknown · 首次额外干预 NA ms · 物理首差 NA ms</title>
+<text x="841" y="487" fill="#476478" font-size="16" font-weight="700" text-anchor="start">0</text>
+<text x="879" y="487" fill="#476478" font-size="14" font-weight="400" text-anchor="start">缺配对</text>
+</g>
+<g><title>C3 vs C2 · unknown · 首次额外干预 NA ms · 物理首差 NA ms</title>
+<text x="1012" y="487" fill="#476478" font-size="16" font-weight="700" text-anchor="start">0</text>
+<text x="1050" y="487" fill="#476478" font-size="14" font-weight="400" text-anchor="start">缺配对</text>
+</g>
+<rect x="29" y="500" width="1158" height="36" rx="0" fill="#f5f8fa"/>
+<text x="36" y="524" fill="#152e42" font-size="16" font-weight="700" text-anchor="start">V09</text>
+<text x="111" y="524" fill="#152e42" font-size="15" font-weight="400" text-anchor="start">F6</text>
+<text x="172" y="524" fill="#476478" font-size="14" font-weight="400" text-anchor="start">0 ms</text>
+<g><title>V09 / C0   #36  未启   not_started   NA</title>
+<rect x="229" y="503" width="92" height="30" rx="4" fill="#e9eff3"/>
+<text x="275" y="523" fill="#476478" font-size="15" font-weight="600" text-anchor="middle">未启</text>
+</g>
+<g><title>V09 / C1   #35  未启   not_started   NA</title>
+<rect x="334" y="503" width="92" height="30" rx="4" fill="#e9eff3"/>
+<text x="380" y="523" fill="#476478" font-size="15" font-weight="600" text-anchor="middle">未启</text>
+</g>
+<g><title>V09 / C2   #33  未启   not_started   NA</title>
+<rect x="439" y="503" width="92" height="30" rx="4" fill="#e9eff3"/>
+<text x="485" y="523" fill="#476478" font-size="15" font-weight="600" text-anchor="middle">未启</text>
+</g>
+<g><title>V09 / C3   #34  未启   not_started   NA</title>
+<rect x="544" y="503" width="92" height="30" rx="4" fill="#e9eff3"/>
+<text x="590" y="523" fill="#476478" font-size="15" font-weight="600" text-anchor="middle">未启</text>
+</g>
+<g><title>C3 vs C0 · unknown · 首次额外干预 NA ms · 物理首差 NA ms</title>
+<text x="670" y="524" fill="#476478" font-size="16" font-weight="700" text-anchor="start">0</text>
+<text x="708" y="524" fill="#476478" font-size="14" font-weight="400" text-anchor="start">缺配对</text>
+</g>
+<g><title>C3 vs C1 · unknown · 首次额外干预 NA ms · 物理首差 NA ms</title>
+<text x="841" y="524" fill="#476478" font-size="16" font-weight="700" text-anchor="start">0</text>
+<text x="879" y="524" fill="#476478" font-size="14" font-weight="400" text-anchor="start">缺配对</text>
+</g>
+<g><title>C3 vs C2 · unknown · 首次额外干预 NA ms · 物理首差 NA ms</title>
+<text x="1012" y="524" fill="#476478" font-size="16" font-weight="700" text-anchor="start">0</text>
+<text x="1050" y="524" fill="#476478" font-size="14" font-weight="400" text-anchor="start">缺配对</text>
+</g>
+<text x="36" y="561" fill="#152e42" font-size="16" font-weight="700" text-anchor="start">V10</text>
+<text x="111" y="561" fill="#152e42" font-size="15" font-weight="400" text-anchor="start">F2</text>
+<text x="172" y="561" fill="#476478" font-size="14" font-weight="400" text-anchor="start">40 ms</text>
+<g><title>V10 / C0   #39  未启   not_started   NA</title>
+<rect x="229" y="540" width="92" height="30" rx="4" fill="#e9eff3"/>
+<text x="275" y="560" fill="#476478" font-size="15" font-weight="600" text-anchor="middle">未启</text>
+</g>
+<g><title>V10 / C1   #37  未启   not_started   NA</title>
+<rect x="334" y="540" width="92" height="30" rx="4" fill="#e9eff3"/>
+<text x="380" y="560" fill="#476478" font-size="15" font-weight="600" text-anchor="middle">未启</text>
+</g>
+<g><title>V10 / C2   #38  未启   not_started   NA</title>
+<rect x="439" y="540" width="92" height="30" rx="4" fill="#e9eff3"/>
+<text x="485" y="560" fill="#476478" font-size="15" font-weight="600" text-anchor="middle">未启</text>
+</g>
+<g><title>V10 / C3   #40  未启   not_started   NA</title>
+<rect x="544" y="540" width="92" height="30" rx="4" fill="#e9eff3"/>
+<text x="590" y="560" fill="#476478" font-size="15" font-weight="600" text-anchor="middle">未启</text>
+</g>
+<g><title>C3 vs C0 · unknown · 首次额外干预 NA ms · 物理首差 NA ms</title>
+<text x="670" y="561" fill="#476478" font-size="16" font-weight="700" text-anchor="start">0</text>
+<text x="708" y="561" fill="#476478" font-size="14" font-weight="400" text-anchor="start">缺配对</text>
+</g>
+<g><title>C3 vs C1 · unknown · 首次额外干预 NA ms · 物理首差 NA ms</title>
+<text x="841" y="561" fill="#476478" font-size="16" font-weight="700" text-anchor="start">0</text>
+<text x="879" y="561" fill="#476478" font-size="14" font-weight="400" text-anchor="start">缺配对</text>
+</g>
+<g><title>C3 vs C2 · unknown · 首次额外干预 NA ms · 物理首差 NA ms</title>
+<text x="1012" y="561" fill="#476478" font-size="16" font-weight="700" text-anchor="start">0</text>
+<text x="1050" y="561" fill="#476478" font-size="14" font-weight="400" text-anchor="start">缺配对</text>
+</g>
+<rect x="29" y="574" width="1158" height="36" rx="0" fill="#f5f8fa"/>
+<text x="36" y="598" fill="#152e42" font-size="16" font-weight="700" text-anchor="start">V11</text>
+<text x="111" y="598" fill="#152e42" font-size="15" font-weight="400" text-anchor="start">F3</text>
+<text x="172" y="598" fill="#476478" font-size="14" font-weight="400" text-anchor="start">0 ms</text>
+<g><title>V11 / C0   #41  未启   not_started   NA</title>
+<rect x="229" y="577" width="92" height="30" rx="4" fill="#e9eff3"/>
+<text x="275" y="597" fill="#476478" font-size="15" font-weight="600" text-anchor="middle">未启</text>
+</g>
+<g><title>V11 / C1   #42  未启   not_started   NA</title>
+<rect x="334" y="577" width="92" height="30" rx="4" fill="#e9eff3"/>
+<text x="380" y="597" fill="#476478" font-size="15" font-weight="600" text-anchor="middle">未启</text>
+</g>
+<g><title>V11 / C2   #44  未启   not_started   NA</title>
+<rect x="439" y="577" width="92" height="30" rx="4" fill="#e9eff3"/>
+<text x="485" y="597" fill="#476478" font-size="15" font-weight="600" text-anchor="middle">未启</text>
+</g>
+<g><title>V11 / C3   #43  未启   not_started   NA</title>
+<rect x="544" y="577" width="92" height="30" rx="4" fill="#e9eff3"/>
+<text x="590" y="597" fill="#476478" font-size="15" font-weight="600" text-anchor="middle">未启</text>
+</g>
+<g><title>C3 vs C0 · unknown · 首次额外干预 NA ms · 物理首差 NA ms</title>
+<text x="670" y="598" fill="#476478" font-size="16" font-weight="700" text-anchor="start">0</text>
+<text x="708" y="598" fill="#476478" font-size="14" font-weight="400" text-anchor="start">缺配对</text>
+</g>
+<g><title>C3 vs C1 · unknown · 首次额外干预 NA ms · 物理首差 NA ms</title>
+<text x="841" y="598" fill="#476478" font-size="16" font-weight="700" text-anchor="start">0</text>
+<text x="879" y="598" fill="#476478" font-size="14" font-weight="400" text-anchor="start">缺配对</text>
+</g>
+<g><title>C3 vs C2 · unknown · 首次额外干预 NA ms · 物理首差 NA ms</title>
+<text x="1012" y="598" fill="#476478" font-size="16" font-weight="700" text-anchor="start">0</text>
+<text x="1050" y="598" fill="#476478" font-size="14" font-weight="400" text-anchor="start">缺配对</text>
+</g>
+<text x="36" y="635" fill="#152e42" font-size="16" font-weight="700" text-anchor="start">V12</text>
+<text x="111" y="635" fill="#152e42" font-size="15" font-weight="400" text-anchor="start">SL</text>
+<text x="172" y="635" fill="#476478" font-size="14" font-weight="400" text-anchor="start">40 ms</text>
+<g><title>V12 / C0   #46  未启   not_started   NA</title>
+<rect x="229" y="614" width="92" height="30" rx="4" fill="#e9eff3"/>
+<text x="275" y="634" fill="#476478" font-size="15" font-weight="600" text-anchor="middle">未启</text>
+</g>
+<g><title>V12 / C1   #48  未启   not_started   NA</title>
+<rect x="334" y="614" width="92" height="30" rx="4" fill="#e9eff3"/>
+<text x="380" y="634" fill="#476478" font-size="15" font-weight="600" text-anchor="middle">未启</text>
+</g>
+<g><title>V12 / C2   #47  未启   not_started   NA</title>
+<rect x="439" y="614" width="92" height="30" rx="4" fill="#e9eff3"/>
+<text x="485" y="634" fill="#476478" font-size="15" font-weight="600" text-anchor="middle">未启</text>
+</g>
+<g><title>V12 / C3   #45  未启   not_started   NA</title>
+<rect x="544" y="614" width="92" height="30" rx="4" fill="#e9eff3"/>
+<text x="590" y="634" fill="#476478" font-size="15" font-weight="600" text-anchor="middle">未启</text>
+</g>
+<g><title>C3 vs C0 · unknown · 首次额外干预 NA ms · 物理首差 NA ms</title>
+<text x="670" y="635" fill="#476478" font-size="16" font-weight="700" text-anchor="start">0</text>
+<text x="708" y="635" fill="#476478" font-size="14" font-weight="400" text-anchor="start">缺配对</text>
+</g>
+<g><title>C3 vs C1 · unknown · 首次额外干预 NA ms · 物理首差 NA ms</title>
+<text x="841" y="635" fill="#476478" font-size="16" font-weight="700" text-anchor="start">0</text>
+<text x="879" y="635" fill="#476478" font-size="14" font-weight="400" text-anchor="start">缺配对</text>
+</g>
+<g><title>C3 vs C2 · unknown · 首次额外干预 NA ms · 物理首差 NA ms</title>
+<text x="1012" y="635" fill="#476478" font-size="16" font-weight="700" text-anchor="start">0</text>
+<text x="1050" y="635" fill="#476478" font-size="14" font-weight="400" text-anchor="start">缺配对</text>
+</g>
+<rect x="29" y="648" width="1158" height="36" rx="0" fill="#f5f8fa"/>
+<text x="36" y="672" fill="#152e42" font-size="16" font-weight="700" text-anchor="start">V13</text>
+<text x="111" y="672" fill="#152e42" font-size="15" font-weight="400" text-anchor="start">F6</text>
+<text x="172" y="672" fill="#476478" font-size="14" font-weight="400" text-anchor="start">40 ms</text>
+<g><title>V13 / C0   #50  未启   not_started   NA</title>
+<rect x="229" y="651" width="92" height="30" rx="4" fill="#e9eff3"/>
+<text x="275" y="671" fill="#476478" font-size="15" font-weight="600" text-anchor="middle">未启</text>
+</g>
+<g><title>V13 / C1   #52  未启   not_started   NA</title>
+<rect x="334" y="651" width="92" height="30" rx="4" fill="#e9eff3"/>
+<text x="380" y="671" fill="#476478" font-size="15" font-weight="600" text-anchor="middle">未启</text>
+</g>
+<g><title>V13 / C2   #51  未启   not_started   NA</title>
+<rect x="439" y="651" width="92" height="30" rx="4" fill="#e9eff3"/>
+<text x="485" y="671" fill="#476478" font-size="15" font-weight="600" text-anchor="middle">未启</text>
+</g>
+<g><title>V13 / C3   #49  未启   not_started   NA</title>
+<rect x="544" y="651" width="92" height="30" rx="4" fill="#e9eff3"/>
+<text x="590" y="671" fill="#476478" font-size="15" font-weight="600" text-anchor="middle">未启</text>
+</g>
+<g><title>C3 vs C0 · unknown · 首次额外干预 NA ms · 物理首差 NA ms</title>
+<text x="670" y="672" fill="#476478" font-size="16" font-weight="700" text-anchor="start">0</text>
+<text x="708" y="672" fill="#476478" font-size="14" font-weight="400" text-anchor="start">缺配对</text>
+</g>
+<g><title>C3 vs C1 · unknown · 首次额外干预 NA ms · 物理首差 NA ms</title>
+<text x="841" y="672" fill="#476478" font-size="16" font-weight="700" text-anchor="start">0</text>
+<text x="879" y="672" fill="#476478" font-size="14" font-weight="400" text-anchor="start">缺配对</text>
+</g>
+<g><title>C3 vs C2 · unknown · 首次额外干预 NA ms · 物理首差 NA ms</title>
+<text x="1012" y="672" fill="#476478" font-size="16" font-weight="700" text-anchor="start">0</text>
+<text x="1050" y="672" fill="#476478" font-size="14" font-weight="400" text-anchor="start">缺配对</text>
+</g>
+<text x="36" y="709" fill="#152e42" font-size="16" font-weight="700" text-anchor="start">V14</text>
+<text x="111" y="709" fill="#152e42" font-size="15" font-weight="400" text-anchor="start">SL</text>
+<text x="172" y="709" fill="#476478" font-size="14" font-weight="400" text-anchor="start">0 ms</text>
+<g><title>V14 / C0   #55  未启   not_started   NA</title>
+<rect x="229" y="688" width="92" height="30" rx="4" fill="#e9eff3"/>
+<text x="275" y="708" fill="#476478" font-size="15" font-weight="600" text-anchor="middle">未启</text>
+</g>
+<g><title>V14 / C1   #53  未启   not_started   NA</title>
+<rect x="334" y="688" width="92" height="30" rx="4" fill="#e9eff3"/>
+<text x="380" y="708" fill="#476478" font-size="15" font-weight="600" text-anchor="middle">未启</text>
+</g>
+<g><title>V14 / C2   #54  未启   not_started   NA</title>
+<rect x="439" y="688" width="92" height="30" rx="4" fill="#e9eff3"/>
+<text x="485" y="708" fill="#476478" font-size="15" font-weight="600" text-anchor="middle">未启</text>
+</g>
+<g><title>V14 / C3   #56  未启   not_started   NA</title>
+<rect x="544" y="688" width="92" height="30" rx="4" fill="#e9eff3"/>
+<text x="590" y="708" fill="#476478" font-size="15" font-weight="600" text-anchor="middle">未启</text>
+</g>
+<g><title>C3 vs C0 · unknown · 首次额外干预 NA ms · 物理首差 NA ms</title>
+<text x="670" y="709" fill="#476478" font-size="16" font-weight="700" text-anchor="start">0</text>
+<text x="708" y="709" fill="#476478" font-size="14" font-weight="400" text-anchor="start">缺配对</text>
+</g>
+<g><title>C3 vs C1 · unknown · 首次额外干预 NA ms · 物理首差 NA ms</title>
+<text x="841" y="709" fill="#476478" font-size="16" font-weight="700" text-anchor="start">0</text>
+<text x="879" y="709" fill="#476478" font-size="14" font-weight="400" text-anchor="start">缺配对</text>
+</g>
+<g><title>C3 vs C2 · unknown · 首次额外干预 NA ms · 物理首差 NA ms</title>
+<text x="1012" y="709" fill="#476478" font-size="16" font-weight="700" text-anchor="start">0</text>
+<text x="1050" y="709" fill="#476478" font-size="14" font-weight="400" text-anchor="start">缺配对</text>
+</g>
+<rect x="29" y="722" width="1158" height="36" rx="0" fill="#f5f8fa"/>
+<text x="36" y="746" fill="#152e42" font-size="16" font-weight="700" text-anchor="start">V15</text>
+<text x="111" y="746" fill="#152e42" font-size="15" font-weight="400" text-anchor="start">F1</text>
+<text x="172" y="746" fill="#476478" font-size="14" font-weight="400" text-anchor="start">40 ms</text>
+<g><title>V15 / C0   #57  未启   not_started   NA</title>
+<rect x="229" y="725" width="92" height="30" rx="4" fill="#e9eff3"/>
+<text x="275" y="745" fill="#476478" font-size="15" font-weight="600" text-anchor="middle">未启</text>
+</g>
+<g><title>V15 / C1   #58  未启   not_started   NA</title>
+<rect x="334" y="725" width="92" height="30" rx="4" fill="#e9eff3"/>
+<text x="380" y="745" fill="#476478" font-size="15" font-weight="600" text-anchor="middle">未启</text>
+</g>
+<g><title>V15 / C2   #60  未启   not_started   NA</title>
+<rect x="439" y="725" width="92" height="30" rx="4" fill="#e9eff3"/>
+<text x="485" y="745" fill="#476478" font-size="15" font-weight="600" text-anchor="middle">未启</text>
+</g>
+<g><title>V15 / C3   #59  未启   not_started   NA</title>
+<rect x="544" y="725" width="92" height="30" rx="4" fill="#e9eff3"/>
+<text x="590" y="745" fill="#476478" font-size="15" font-weight="600" text-anchor="middle">未启</text>
+</g>
+<g><title>C3 vs C0 · unknown · 首次额外干预 NA ms · 物理首差 NA ms</title>
+<text x="670" y="746" fill="#476478" font-size="16" font-weight="700" text-anchor="start">0</text>
+<text x="708" y="746" fill="#476478" font-size="14" font-weight="400" text-anchor="start">缺配对</text>
+</g>
+<g><title>C3 vs C1 · unknown · 首次额外干预 NA ms · 物理首差 NA ms</title>
+<text x="841" y="746" fill="#476478" font-size="16" font-weight="700" text-anchor="start">0</text>
+<text x="879" y="746" fill="#476478" font-size="14" font-weight="400" text-anchor="start">缺配对</text>
+</g>
+<g><title>C3 vs C2 · unknown · 首次额外干预 NA ms · 物理首差 NA ms</title>
+<text x="1012" y="746" fill="#476478" font-size="16" font-weight="700" text-anchor="start">0</text>
+<text x="1050" y="746" fill="#476478" font-size="14" font-weight="400" text-anchor="start">缺配对</text>
+</g>
+<text x="36" y="783" fill="#152e42" font-size="16" font-weight="700" text-anchor="start">V16</text>
+<text x="111" y="783" fill="#152e42" font-size="15" font-weight="400" text-anchor="start">F4</text>
+<text x="172" y="783" fill="#476478" font-size="14" font-weight="400" text-anchor="start">0 ms</text>
+<g><title>V16 / C0   #64  未启   not_started   NA</title>
+<rect x="229" y="762" width="92" height="30" rx="4" fill="#e9eff3"/>
+<text x="275" y="782" fill="#476478" font-size="15" font-weight="600" text-anchor="middle">未启</text>
+</g>
+<g><title>V16 / C1   #63  未启   not_started   NA</title>
+<rect x="334" y="762" width="92" height="30" rx="4" fill="#e9eff3"/>
+<text x="380" y="782" fill="#476478" font-size="15" font-weight="600" text-anchor="middle">未启</text>
+</g>
+<g><title>V16 / C2   #61  未启   not_started   NA</title>
+<rect x="439" y="762" width="92" height="30" rx="4" fill="#e9eff3"/>
+<text x="485" y="782" fill="#476478" font-size="15" font-weight="600" text-anchor="middle">未启</text>
+</g>
+<g><title>V16 / C3   #62  未启   not_started   NA</title>
+<rect x="544" y="762" width="92" height="30" rx="4" fill="#e9eff3"/>
+<text x="590" y="782" fill="#476478" font-size="15" font-weight="600" text-anchor="middle">未启</text>
+</g>
+<g><title>C3 vs C0 · unknown · 首次额外干预 NA ms · 物理首差 NA ms</title>
+<text x="670" y="783" fill="#476478" font-size="16" font-weight="700" text-anchor="start">0</text>
+<text x="708" y="783" fill="#476478" font-size="14" font-weight="400" text-anchor="start">缺配对</text>
+</g>
+<g><title>C3 vs C1 · unknown · 首次额外干预 NA ms · 物理首差 NA ms</title>
+<text x="841" y="783" fill="#476478" font-size="16" font-weight="700" text-anchor="start">0</text>
+<text x="879" y="783" fill="#476478" font-size="14" font-weight="400" text-anchor="start">缺配对</text>
+</g>
+<g><title>C3 vs C2 · unknown · 首次额外干预 NA ms · 物理首差 NA ms</title>
+<text x="1012" y="783" fill="#476478" font-size="16" font-weight="700" text-anchor="start">0</text>
+<text x="1050" y="783" fill="#476478" font-size="14" font-weight="400" text-anchor="start">缺配对</text>
+</g>
+<rect x="29" y="796" width="1158" height="36" rx="0" fill="#f5f8fa"/>
+<text x="36" y="820" fill="#152e42" font-size="16" font-weight="700" text-anchor="start">V17</text>
+<text x="111" y="820" fill="#152e42" font-size="15" font-weight="400" text-anchor="start">F3</text>
+<text x="172" y="820" fill="#476478" font-size="14" font-weight="400" text-anchor="start">40 ms</text>
+<g><title>V17 / C0   #68  未启   not_started   NA</title>
+<rect x="229" y="799" width="92" height="30" rx="4" fill="#e9eff3"/>
+<text x="275" y="819" fill="#476478" font-size="15" font-weight="600" text-anchor="middle">未启</text>
+</g>
+<g><title>V17 / C1   #67  未启   not_started   NA</title>
+<rect x="334" y="799" width="92" height="30" rx="4" fill="#e9eff3"/>
+<text x="380" y="819" fill="#476478" font-size="15" font-weight="600" text-anchor="middle">未启</text>
+</g>
+<g><title>V17 / C2   #65  未启   not_started   NA</title>
+<rect x="439" y="799" width="92" height="30" rx="4" fill="#e9eff3"/>
+<text x="485" y="819" fill="#476478" font-size="15" font-weight="600" text-anchor="middle">未启</text>
+</g>
+<g><title>V17 / C3   #66  未启   not_started   NA</title>
+<rect x="544" y="799" width="92" height="30" rx="4" fill="#e9eff3"/>
+<text x="590" y="819" fill="#476478" font-size="15" font-weight="600" text-anchor="middle">未启</text>
+</g>
+<g><title>C3 vs C0 · unknown · 首次额外干预 NA ms · 物理首差 NA ms</title>
+<text x="670" y="820" fill="#476478" font-size="16" font-weight="700" text-anchor="start">0</text>
+<text x="708" y="820" fill="#476478" font-size="14" font-weight="400" text-anchor="start">缺配对</text>
+</g>
+<g><title>C3 vs C1 · unknown · 首次额外干预 NA ms · 物理首差 NA ms</title>
+<text x="841" y="820" fill="#476478" font-size="16" font-weight="700" text-anchor="start">0</text>
+<text x="879" y="820" fill="#476478" font-size="14" font-weight="400" text-anchor="start">缺配对</text>
+</g>
+<g><title>C3 vs C2 · unknown · 首次额外干预 NA ms · 物理首差 NA ms</title>
+<text x="1012" y="820" fill="#476478" font-size="16" font-weight="700" text-anchor="start">0</text>
+<text x="1050" y="820" fill="#476478" font-size="14" font-weight="400" text-anchor="start">缺配对</text>
+</g>
+<text x="36" y="857" fill="#152e42" font-size="16" font-weight="700" text-anchor="start">V18</text>
+<text x="111" y="857" fill="#152e42" font-size="15" font-weight="400" text-anchor="start">F2</text>
+<text x="172" y="857" fill="#476478" font-size="14" font-weight="400" text-anchor="start">0 ms</text>
+<g><title>V18 / C0   #70  未启   not_started   NA</title>
+<rect x="229" y="836" width="92" height="30" rx="4" fill="#e9eff3"/>
+<text x="275" y="856" fill="#476478" font-size="15" font-weight="600" text-anchor="middle">未启</text>
+</g>
+<g><title>V18 / C1   #72  未启   not_started   NA</title>
+<rect x="334" y="836" width="92" height="30" rx="4" fill="#e9eff3"/>
+<text x="380" y="856" fill="#476478" font-size="15" font-weight="600" text-anchor="middle">未启</text>
+</g>
+<g><title>V18 / C2   #71  未启   not_started   NA</title>
+<rect x="439" y="836" width="92" height="30" rx="4" fill="#e9eff3"/>
+<text x="485" y="856" fill="#476478" font-size="15" font-weight="600" text-anchor="middle">未启</text>
+</g>
+<g><title>V18 / C3   #69  未启   not_started   NA</title>
+<rect x="544" y="836" width="92" height="30" rx="4" fill="#e9eff3"/>
+<text x="590" y="856" fill="#476478" font-size="15" font-weight="600" text-anchor="middle">未启</text>
+</g>
+<g><title>C3 vs C0 · unknown · 首次额外干预 NA ms · 物理首差 NA ms</title>
+<text x="670" y="857" fill="#476478" font-size="16" font-weight="700" text-anchor="start">0</text>
+<text x="708" y="857" fill="#476478" font-size="14" font-weight="400" text-anchor="start">缺配对</text>
+</g>
+<g><title>C3 vs C1 · unknown · 首次额外干预 NA ms · 物理首差 NA ms</title>
+<text x="841" y="857" fill="#476478" font-size="16" font-weight="700" text-anchor="start">0</text>
+<text x="879" y="857" fill="#476478" font-size="14" font-weight="400" text-anchor="start">缺配对</text>
+</g>
+<g><title>C3 vs C2 · unknown · 首次额外干预 NA ms · 物理首差 NA ms</title>
+<text x="1012" y="857" fill="#476478" font-size="16" font-weight="700" text-anchor="start">0</text>
+<text x="1050" y="857" fill="#476478" font-size="14" font-weight="400" text-anchor="start">缺配对</text>
+</g>
+<rect x="29" y="870" width="1158" height="36" rx="0" fill="#f5f8fa"/>
+<text x="36" y="894" fill="#152e42" font-size="16" font-weight="700" text-anchor="start">V19</text>
+<text x="111" y="894" fill="#152e42" font-size="15" font-weight="400" text-anchor="start">F3</text>
+<text x="172" y="894" fill="#476478" font-size="14" font-weight="400" text-anchor="start">0 ms</text>
+<g><title>V19 / C0   #75  未启   not_started   NA</title>
+<rect x="229" y="873" width="92" height="30" rx="4" fill="#e9eff3"/>
+<text x="275" y="893" fill="#476478" font-size="15" font-weight="600" text-anchor="middle">未启</text>
+</g>
+<g><title>V19 / C1   #73  未启   not_started   NA</title>
+<rect x="334" y="873" width="92" height="30" rx="4" fill="#e9eff3"/>
+<text x="380" y="893" fill="#476478" font-size="15" font-weight="600" text-anchor="middle">未启</text>
+</g>
+<g><title>V19 / C2   #74  未启   not_started   NA</title>
+<rect x="439" y="873" width="92" height="30" rx="4" fill="#e9eff3"/>
+<text x="485" y="893" fill="#476478" font-size="15" font-weight="600" text-anchor="middle">未启</text>
+</g>
+<g><title>V19 / C3   #76  未启   not_started   NA</title>
+<rect x="544" y="873" width="92" height="30" rx="4" fill="#e9eff3"/>
+<text x="590" y="893" fill="#476478" font-size="15" font-weight="600" text-anchor="middle">未启</text>
+</g>
+<g><title>C3 vs C0 · unknown · 首次额外干预 NA ms · 物理首差 NA ms</title>
+<text x="670" y="894" fill="#476478" font-size="16" font-weight="700" text-anchor="start">0</text>
+<text x="708" y="894" fill="#476478" font-size="14" font-weight="400" text-anchor="start">缺配对</text>
+</g>
+<g><title>C3 vs C1 · unknown · 首次额外干预 NA ms · 物理首差 NA ms</title>
+<text x="841" y="894" fill="#476478" font-size="16" font-weight="700" text-anchor="start">0</text>
+<text x="879" y="894" fill="#476478" font-size="14" font-weight="400" text-anchor="start">缺配对</text>
+</g>
+<g><title>C3 vs C2 · unknown · 首次额外干预 NA ms · 物理首差 NA ms</title>
+<text x="1012" y="894" fill="#476478" font-size="16" font-weight="700" text-anchor="start">0</text>
+<text x="1050" y="894" fill="#476478" font-size="14" font-weight="400" text-anchor="start">缺配对</text>
+</g>
+<text x="36" y="931" fill="#152e42" font-size="16" font-weight="700" text-anchor="start">V20</text>
+<text x="111" y="931" fill="#152e42" font-size="15" font-weight="400" text-anchor="start">F2</text>
+<text x="172" y="931" fill="#476478" font-size="14" font-weight="400" text-anchor="start">40 ms</text>
+<g><title>V20 / C0   #77  未启   not_started   NA</title>
+<rect x="229" y="910" width="92" height="30" rx="4" fill="#e9eff3"/>
+<text x="275" y="930" fill="#476478" font-size="15" font-weight="600" text-anchor="middle">未启</text>
+</g>
+<g><title>V20 / C1   #78  未启   not_started   NA</title>
+<rect x="334" y="910" width="92" height="30" rx="4" fill="#e9eff3"/>
+<text x="380" y="930" fill="#476478" font-size="15" font-weight="600" text-anchor="middle">未启</text>
+</g>
+<g><title>V20 / C2   #80  未启   not_started   NA</title>
+<rect x="439" y="910" width="92" height="30" rx="4" fill="#e9eff3"/>
+<text x="485" y="930" fill="#476478" font-size="15" font-weight="600" text-anchor="middle">未启</text>
+</g>
+<g><title>V20 / C3   #79  未启   not_started   NA</title>
+<rect x="544" y="910" width="92" height="30" rx="4" fill="#e9eff3"/>
+<text x="590" y="930" fill="#476478" font-size="15" font-weight="600" text-anchor="middle">未启</text>
+</g>
+<g><title>C3 vs C0 · unknown · 首次额外干预 NA ms · 物理首差 NA ms</title>
+<text x="670" y="931" fill="#476478" font-size="16" font-weight="700" text-anchor="start">0</text>
+<text x="708" y="931" fill="#476478" font-size="14" font-weight="400" text-anchor="start">缺配对</text>
+</g>
+<g><title>C3 vs C1 · unknown · 首次额外干预 NA ms · 物理首差 NA ms</title>
+<text x="841" y="931" fill="#476478" font-size="16" font-weight="700" text-anchor="start">0</text>
+<text x="879" y="931" fill="#476478" font-size="14" font-weight="400" text-anchor="start">缺配对</text>
+</g>
+<g><title>C3 vs C2 · unknown · 首次额外干预 NA ms · 物理首差 NA ms</title>
+<text x="1012" y="931" fill="#476478" font-size="16" font-weight="700" text-anchor="start">0</text>
+<text x="1050" y="931" fill="#476478" font-size="14" font-weight="400" text-anchor="start">缺配对</text>
+</g>
+<rect x="29" y="944" width="1158" height="36" rx="0" fill="#f5f8fa"/>
+<text x="36" y="968" fill="#152e42" font-size="16" font-weight="700" text-anchor="start">V21</text>
+<text x="111" y="968" fill="#152e42" font-size="15" font-weight="400" text-anchor="start">F6</text>
+<text x="172" y="968" fill="#476478" font-size="14" font-weight="400" text-anchor="start">0 ms</text>
+<g><title>V21 / C0   #82  未启   not_started   NA</title>
+<rect x="229" y="947" width="92" height="30" rx="4" fill="#e9eff3"/>
+<text x="275" y="967" fill="#476478" font-size="15" font-weight="600" text-anchor="middle">未启</text>
+</g>
+<g><title>V21 / C1   #84  未启   not_started   NA</title>
+<rect x="334" y="947" width="92" height="30" rx="4" fill="#e9eff3"/>
+<text x="380" y="967" fill="#476478" font-size="15" font-weight="600" text-anchor="middle">未启</text>
+</g>
+<g><title>V21 / C2   #83  未启   not_started   NA</title>
+<rect x="439" y="947" width="92" height="30" rx="4" fill="#e9eff3"/>
+<text x="485" y="967" fill="#476478" font-size="15" font-weight="600" text-anchor="middle">未启</text>
+</g>
+<g><title>V21 / C3   #81  未启   not_started   NA</title>
+<rect x="544" y="947" width="92" height="30" rx="4" fill="#e9eff3"/>
+<text x="590" y="967" fill="#476478" font-size="15" font-weight="600" text-anchor="middle">未启</text>
+</g>
+<g><title>C3 vs C0 · unknown · 首次额外干预 NA ms · 物理首差 NA ms</title>
+<text x="670" y="968" fill="#476478" font-size="16" font-weight="700" text-anchor="start">0</text>
+<text x="708" y="968" fill="#476478" font-size="14" font-weight="400" text-anchor="start">缺配对</text>
+</g>
+<g><title>C3 vs C1 · unknown · 首次额外干预 NA ms · 物理首差 NA ms</title>
+<text x="841" y="968" fill="#476478" font-size="16" font-weight="700" text-anchor="start">0</text>
+<text x="879" y="968" fill="#476478" font-size="14" font-weight="400" text-anchor="start">缺配对</text>
+</g>
+<g><title>C3 vs C2 · unknown · 首次额外干预 NA ms · 物理首差 NA ms</title>
+<text x="1012" y="968" fill="#476478" font-size="16" font-weight="700" text-anchor="start">0</text>
+<text x="1050" y="968" fill="#476478" font-size="14" font-weight="400" text-anchor="start">缺配对</text>
+</g>
+<text x="36" y="1005" fill="#152e42" font-size="16" font-weight="700" text-anchor="start">V22</text>
+<text x="111" y="1005" fill="#152e42" font-size="15" font-weight="400" text-anchor="start">SL</text>
+<text x="172" y="1005" fill="#476478" font-size="14" font-weight="400" text-anchor="start">40 ms</text>
+<g><title>V22 / C0   #87  未启   not_started   NA</title>
+<rect x="229" y="984" width="92" height="30" rx="4" fill="#e9eff3"/>
+<text x="275" y="1004" fill="#476478" font-size="15" font-weight="600" text-anchor="middle">未启</text>
+</g>
+<g><title>V22 / C1   #85  未启   not_started   NA</title>
+<rect x="334" y="984" width="92" height="30" rx="4" fill="#e9eff3"/>
+<text x="380" y="1004" fill="#476478" font-size="15" font-weight="600" text-anchor="middle">未启</text>
+</g>
+<g><title>V22 / C2   #86  未启   not_started   NA</title>
+<rect x="439" y="984" width="92" height="30" rx="4" fill="#e9eff3"/>
+<text x="485" y="1004" fill="#476478" font-size="15" font-weight="600" text-anchor="middle">未启</text>
+</g>
+<g><title>V22 / C3   #88  未启   not_started   NA</title>
+<rect x="544" y="984" width="92" height="30" rx="4" fill="#e9eff3"/>
+<text x="590" y="1004" fill="#476478" font-size="15" font-weight="600" text-anchor="middle">未启</text>
+</g>
+<g><title>C3 vs C0 · unknown · 首次额外干预 NA ms · 物理首差 NA ms</title>
+<text x="670" y="1005" fill="#476478" font-size="16" font-weight="700" text-anchor="start">0</text>
+<text x="708" y="1005" fill="#476478" font-size="14" font-weight="400" text-anchor="start">缺配对</text>
+</g>
+<g><title>C3 vs C1 · unknown · 首次额外干预 NA ms · 物理首差 NA ms</title>
+<text x="841" y="1005" fill="#476478" font-size="16" font-weight="700" text-anchor="start">0</text>
+<text x="879" y="1005" fill="#476478" font-size="14" font-weight="400" text-anchor="start">缺配对</text>
+</g>
+<g><title>C3 vs C2 · unknown · 首次额外干预 NA ms · 物理首差 NA ms</title>
+<text x="1012" y="1005" fill="#476478" font-size="16" font-weight="700" text-anchor="start">0</text>
+<text x="1050" y="1005" fill="#476478" font-size="14" font-weight="400" text-anchor="start">缺配对</text>
+</g>
+<rect x="29" y="1018" width="1158" height="36" rx="0" fill="#f5f8fa"/>
+<text x="36" y="1042" fill="#152e42" font-size="16" font-weight="700" text-anchor="start">V23</text>
+<text x="111" y="1042" fill="#152e42" font-size="15" font-weight="400" text-anchor="start">F1</text>
+<text x="172" y="1042" fill="#476478" font-size="14" font-weight="400" text-anchor="start">0 ms</text>
+<g><title>V23 / C0   #89  未启   not_started   NA</title>
+<rect x="229" y="1021" width="92" height="30" rx="4" fill="#e9eff3"/>
+<text x="275" y="1041" fill="#476478" font-size="15" font-weight="600" text-anchor="middle">未启</text>
+</g>
+<g><title>V23 / C1   #90  未启   not_started   NA</title>
+<rect x="334" y="1021" width="92" height="30" rx="4" fill="#e9eff3"/>
+<text x="380" y="1041" fill="#476478" font-size="15" font-weight="600" text-anchor="middle">未启</text>
+</g>
+<g><title>V23 / C2   #92  未启   not_started   NA</title>
+<rect x="439" y="1021" width="92" height="30" rx="4" fill="#e9eff3"/>
+<text x="485" y="1041" fill="#476478" font-size="15" font-weight="600" text-anchor="middle">未启</text>
+</g>
+<g><title>V23 / C3   #91  未启   not_started   NA</title>
+<rect x="544" y="1021" width="92" height="30" rx="4" fill="#e9eff3"/>
+<text x="590" y="1041" fill="#476478" font-size="15" font-weight="600" text-anchor="middle">未启</text>
+</g>
+<g><title>C3 vs C0 · unknown · 首次额外干预 NA ms · 物理首差 NA ms</title>
+<text x="670" y="1042" fill="#476478" font-size="16" font-weight="700" text-anchor="start">0</text>
+<text x="708" y="1042" fill="#476478" font-size="14" font-weight="400" text-anchor="start">缺配对</text>
+</g>
+<g><title>C3 vs C1 · unknown · 首次额外干预 NA ms · 物理首差 NA ms</title>
+<text x="841" y="1042" fill="#476478" font-size="16" font-weight="700" text-anchor="start">0</text>
+<text x="879" y="1042" fill="#476478" font-size="14" font-weight="400" text-anchor="start">缺配对</text>
+</g>
+<g><title>C3 vs C2 · unknown · 首次额外干预 NA ms · 物理首差 NA ms</title>
+<text x="1012" y="1042" fill="#476478" font-size="16" font-weight="700" text-anchor="start">0</text>
+<text x="1050" y="1042" fill="#476478" font-size="14" font-weight="400" text-anchor="start">缺配对</text>
+</g>
+<text x="36" y="1079" fill="#152e42" font-size="16" font-weight="700" text-anchor="start">V24</text>
+<text x="111" y="1079" fill="#152e42" font-size="15" font-weight="400" text-anchor="start">F4</text>
+<text x="172" y="1079" fill="#476478" font-size="14" font-weight="400" text-anchor="start">40 ms</text>
+<g><title>V24 / C0   #96  未启   not_started   NA</title>
+<rect x="229" y="1058" width="92" height="30" rx="4" fill="#e9eff3"/>
+<text x="275" y="1078" fill="#476478" font-size="15" font-weight="600" text-anchor="middle">未启</text>
+</g>
+<g><title>V24 / C1   #95  未启   not_started   NA</title>
+<rect x="334" y="1058" width="92" height="30" rx="4" fill="#e9eff3"/>
+<text x="380" y="1078" fill="#476478" font-size="15" font-weight="600" text-anchor="middle">未启</text>
+</g>
+<g><title>V24 / C2   #93  未启   not_started   NA</title>
+<rect x="439" y="1058" width="92" height="30" rx="4" fill="#e9eff3"/>
+<text x="485" y="1078" fill="#476478" font-size="15" font-weight="600" text-anchor="middle">未启</text>
+</g>
+<g><title>V24 / C3   #94  未启   not_started   NA</title>
+<rect x="544" y="1058" width="92" height="30" rx="4" fill="#e9eff3"/>
+<text x="590" y="1078" fill="#476478" font-size="15" font-weight="600" text-anchor="middle">未启</text>
+</g>
+<g><title>C3 vs C0 · unknown · 首次额外干预 NA ms · 物理首差 NA ms</title>
+<text x="670" y="1079" fill="#476478" font-size="16" font-weight="700" text-anchor="start">0</text>
+<text x="708" y="1079" fill="#476478" font-size="14" font-weight="400" text-anchor="start">缺配对</text>
+</g>
+<g><title>C3 vs C1 · unknown · 首次额外干预 NA ms · 物理首差 NA ms</title>
+<text x="841" y="1079" fill="#476478" font-size="16" font-weight="700" text-anchor="start">0</text>
+<text x="879" y="1079" fill="#476478" font-size="14" font-weight="400" text-anchor="start">缺配对</text>
+</g>
+<g><title>C3 vs C2 · unknown · 首次额外干预 NA ms · 物理首差 NA ms</title>
+<text x="1012" y="1079" fill="#476478" font-size="16" font-weight="700" text-anchor="start">0</text>
+<text x="1050" y="1079" fill="#476478" font-size="14" font-weight="400" text-anchor="start">缺配对</text>
+</g>
+<path d="M36,1100L1180,1100" stroke="#cddce4" stroke-width="1" fill="none"/>
+<rect x="37" y="1123" width="9" height="9" rx="2" fill="#355caa"/>
+<text x="57" y="1133" fill="#152e42" font-size="15" font-weight="400" text-anchor="start">发生额外等待或转放手。未介入表示两臂都没改变放置动作。时延为额外 XR 延迟。</text>
+<text x="36" y="1163" fill="#152e42" font-size="15" font-weight="400" text-anchor="start">仅交付记 1 分。未知与未启动保留在分母，分差不能直接当作救回。星号表示交付但缺少符合标准的物理撤离。</text>
+<text x="36" y="1193" fill="#476478" font-size="15" font-weight="400" text-anchor="start">同输入只核对该拍观测、特征和近期命令。两臂按各自时钟冷启动，未证明全部隐状态一致。</text>
+</svg>

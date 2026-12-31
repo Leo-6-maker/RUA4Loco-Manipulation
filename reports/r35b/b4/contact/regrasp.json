@@ -1,0 +1,716 @@
+[
+  {
+    "run_id": "ea6234ef328294e8bfe366a5",
+    "transport": "reference",
+    "clip": [
+      19890,
+      22245
+    ],
+    "clip_sha": "2ccb6e23a9ce68f4adf97a30b185501fbb8a1041319c88d4ac098c06d67c0343",
+    "close_id": 1096,
+    "open_id": 1103,
+    "lift_arm_id": 1097,
+    "events": {
+      "preclose": {
+        "step": 19889,
+        "relative_ms": 28278,
+        "relative_to_close_ms": -2,
+        "pad": 0,
+        "support": 4,
+        "cube_mm": [
+          432.87579731,
+          920.396545982,
+          521.787756266
+        ],
+        "aperture_mm": 89.02927434224546
+      },
+      "close": {
+        "step": 19890,
+        "relative_ms": 28280,
+        "relative_to_close_ms": 0,
+        "pad": 0,
+        "support": 4,
+        "cube_mm": [
+          432.876397036,
+          920.394964374,
+          521.792835333
+        ],
+        "aperture_mm": 89.02909866006955
+      },
+      "shrink": {
+        "step": 19891,
+        "relative_ms": 28282,
+        "relative_to_close_ms": 2,
+        "pad": 0,
+        "support": 4,
+        "cube_mm": [
+          432.87697354,
+          920.393443985,
+          521.7977192
+        ],
+        "aperture_mm": 89.01070093888667
+      },
+      "first_single": {
+        "step": 19980,
+        "relative_ms": 28460,
+        "relative_to_close_ms": 180,
+        "pad": 2,
+        "support": 4,
+        "cube_mm": [
+          433.340256554,
+          920.390607017,
+          522.230479832
+        ],
+        "aperture_mm": 44.10918419325216
+      },
+      "first_dual": {
+        "step": 19985,
+        "relative_ms": 28470,
+        "relative_to_close_ms": 190,
+        "pad": 3,
+        "support": 0,
+        "cube_mm": [
+          433.568666648,
+          920.671054086,
+          522.42923004
+        ],
+        "aperture_mm": 41.91415851101702
+      },
+      "first_air": {
+        "step": 19985,
+        "relative_ms": 28470,
+        "relative_to_close_ms": 190,
+        "pad": 3,
+        "support": 0,
+        "cube_mm": [
+          433.568666648,
+          920.671054086,
+          522.42923004
+        ],
+        "aperture_mm": 41.91415851101702
+      },
+      "lift_arm": {
+        "step": 20100,
+        "relative_ms": 28700,
+        "relative_to_close_ms": 420,
+        "pad": 3,
+        "support": 0,
+        "cube_mm": [
+          433.11609034,
+          920.937555745,
+          522.487162549
+        ],
+        "aperture_mm": 39.3990267235616
+      },
+      "first_lift": {
+        "step": 20537,
+        "relative_ms": 29574,
+        "relative_to_close_ms": 1294,
+        "pad": 3,
+        "support": 0,
+        "cube_mm": [
+          437.505414935,
+          921.623225715,
+          580.064277836
+        ],
+        "aperture_mm": 38.78555512085557
+      },
+      "last_in_first": {
+        "step": 21520,
+        "relative_ms": 31540,
+        "relative_to_close_ms": 3260,
+        "pad": 3,
+        "support": 0,
+        "cube_mm": [
+          417.108290571,
+          900.080385844,
+          580.075115089
+        ],
+        "aperture_mm": 37.57279998045528
+      },
+      "after_first": {
+        "step": 21521,
+        "relative_ms": 31542,
+        "relative_to_close_ms": 3262,
+        "pad": 3,
+        "support": 0,
+        "cube_mm": [
+          417.074745506,
+          900.075031238,
+          579.869567203
+        ],
+        "aperture_mm": 37.571576539942455
+      },
+      "reopen": {
+        "step": 22245,
+        "relative_ms": 32990,
+        "relative_to_close_ms": 4710,
+        "pad": 3,
+        "support": 0,
+        "cube_mm": [
+          430.279244916,
+          900.637366166,
+          530.722029939
+        ],
+        "aperture_mm": 36.815131219740024
+      },
+      "dual_lost": {
+        "step": 22319,
+        "relative_ms": 33138,
+        "relative_to_close_ms": 4858,
+        "pad": 1,
+        "support": 0,
+        "cube_mm": [
+          430.333947853,
+          900.862444961,
+          529.750804975
+        ],
+        "aperture_mm": 39.424759134040954
+      },
+      "pads_lost": {
+        "step": 22321,
+        "relative_ms": 33142,
+        "relative_to_close_ms": 4862,
+        "pad": 0,
+        "support": 0,
+        "cube_mm": [
+          430.331148909,
+          900.896151238,
+          529.314677596
+        ],
+        "aperture_mm": 40.05920944926921
+      },
+      "b_support": {
+        "step": 22334,
+        "relative_ms": 33168,
+        "relative_to_close_ms": 4888,
+        "pad": 0,
+        "support": 4,
+        "cube_mm": [
+          430.25312938,
+          901.183920273,
+          522.793766406
+        ],
+        "aperture_mm": 45.838845951125904
+      }
+    },
+    "lift_runs": [
+      [
+        20537,
+        21521
+      ]
+    ],
+    "first": {
+      "start": 20537,
+      "end_exclusive": 21521,
+      "start_relative_ms": 29574,
+      "end_relative_ms": 31542,
+      "frames": 984,
+      "duration_ms": 1968,
+      "min_z_m": 0.5800642778363061,
+      "max_z_m": 0.621053770511414
+    },
+    "longest": {
+      "start": 20537,
+      "end_exclusive": 21521,
+      "start_relative_ms": 29574,
+      "end_relative_ms": 31542,
+      "frames": 984,
+      "duration_ms": 1968,
+      "min_z_m": 0.5800642778363061,
+      "max_z_m": 0.621053770511414
+    },
+    "contiguous_preclose_b_ms": 5504,
+    "at42": {
+      "start": 26650,
+      "end_exclusive": 26750,
+      "xy_mm": 6.035723199570947,
+      "speed_mm_s": 2.2969041743133687e-11,
+      "passed": true
+    },
+    "at_claim": {
+      "start": 23435,
+      "end_exclusive": 23535,
+      "xy_mm": 6.035723199570947,
+      "speed_mm_s": 2.2969040421469917e-11,
+      "passed": true
+    },
+    "claim_tick": 3557
+  },
+  {
+    "run_id": "3afeec4e8b4cf29b3f2bd7a1",
+    "transport": "direct",
+    "clip": [
+      19890,
+      22245
+    ],
+    "clip_sha": "764e1e17d1485ee3e9351f66742c748a3cf15fbed5185cae2524d4bac57d6f50",
+    "close_id": 1096,
+    "open_id": 1103,
+    "lift_arm_id": 1097,
+    "events": {
+      "preclose": {
+        "step": 19889,
+        "relative_ms": 28278,
+        "relative_to_close_ms": -2,
+        "pad": 0,
+        "support": 4,
+        "cube_mm": [
+          432.87579731,
+          920.396545982,
+          521.787756266
+        ],
+        "aperture_mm": 89.02927434224546
+      },
+      "close": {
+        "step": 19890,
+        "relative_ms": 28280,
+        "relative_to_close_ms": 0,
+        "pad": 0,
+        "support": 4,
+        "cube_mm": [
+          432.876397036,
+          920.394964374,
+          521.792835333
+        ],
+        "aperture_mm": 89.02909866006955
+      },
+      "shrink": {
+        "step": 19891,
+        "relative_ms": 28282,
+        "relative_to_close_ms": 2,
+        "pad": 0,
+        "support": 4,
+        "cube_mm": [
+          432.87697354,
+          920.393443985,
+          521.7977192
+        ],
+        "aperture_mm": 89.01070093888667
+      },
+      "first_single": {
+        "step": 19980,
+        "relative_ms": 28460,
+        "relative_to_close_ms": 180,
+        "pad": 2,
+        "support": 4,
+        "cube_mm": [
+          433.340256554,
+          920.390607017,
+          522.230479832
+        ],
+        "aperture_mm": 44.10918419325216
+      },
+      "first_dual": {
+        "step": 19985,
+        "relative_ms": 28470,
+        "relative_to_close_ms": 190,
+        "pad": 3,
+        "support": 0,
+        "cube_mm": [
+          433.568666648,
+          920.671054086,
+          522.42923004
+        ],
+        "aperture_mm": 41.91415851101702
+      },
+      "first_air": {
+        "step": 19985,
+        "relative_ms": 28470,
+        "relative_to_close_ms": 190,
+        "pad": 3,
+        "support": 0,
+        "cube_mm": [
+          433.568666648,
+          920.671054086,
+          522.42923004
+        ],
+        "aperture_mm": 41.91415851101702
+      },
+      "lift_arm": {
+        "step": 20100,
+        "relative_ms": 28700,
+        "relative_to_close_ms": 420,
+        "pad": 3,
+        "support": 0,
+        "cube_mm": [
+          433.11609034,
+          920.937555745,
+          522.487162549
+        ],
+        "aperture_mm": 39.3990267235616
+      },
+      "first_lift": {
+        "step": 20537,
+        "relative_ms": 29574,
+        "relative_to_close_ms": 1294,
+        "pad": 3,
+        "support": 0,
+        "cube_mm": [
+          437.505414935,
+          921.623225715,
+          580.064277836
+        ],
+        "aperture_mm": 38.78555512085557
+      },
+      "last_in_first": {
+        "step": 21520,
+        "relative_ms": 31540,
+        "relative_to_close_ms": 3260,
+        "pad": 3,
+        "support": 0,
+        "cube_mm": [
+          417.108290571,
+          900.080385844,
+          580.075115089
+        ],
+        "aperture_mm": 37.57279998045528
+      },
+      "after_first": {
+        "step": 21521,
+        "relative_ms": 31542,
+        "relative_to_close_ms": 3262,
+        "pad": 3,
+        "support": 0,
+        "cube_mm": [
+          417.074745506,
+          900.075031238,
+          579.869567203
+        ],
+        "aperture_mm": 37.571576539942455
+      },
+      "reopen": {
+        "step": 22245,
+        "relative_ms": 32990,
+        "relative_to_close_ms": 4710,
+        "pad": 3,
+        "support": 0,
+        "cube_mm": [
+          430.279244916,
+          900.637366166,
+          530.722029939
+        ],
+        "aperture_mm": 36.815131219740024
+      },
+      "dual_lost": {
+        "step": 22319,
+        "relative_ms": 33138,
+        "relative_to_close_ms": 4858,
+        "pad": 1,
+        "support": 0,
+        "cube_mm": [
+          430.333947853,
+          900.862444961,
+          529.750804975
+        ],
+        "aperture_mm": 39.424759134040954
+      },
+      "pads_lost": {
+        "step": 22321,
+        "relative_ms": 33142,
+        "relative_to_close_ms": 4862,
+        "pad": 0,
+        "support": 0,
+        "cube_mm": [
+          430.331148909,
+          900.896151238,
+          529.314677596
+        ],
+        "aperture_mm": 40.05920944926921
+      },
+      "b_support": {
+        "step": 22334,
+        "relative_ms": 33168,
+        "relative_to_close_ms": 4888,
+        "pad": 0,
+        "support": 4,
+        "cube_mm": [
+          430.25312938,
+          901.183920273,
+          522.793766406
+        ],
+        "aperture_mm": 45.838845951125904
+      }
+    },
+    "lift_runs": [
+      [
+        20537,
+        21521
+      ]
+    ],
+    "first": {
+      "start": 20537,
+      "end_exclusive": 21521,
+      "start_relative_ms": 29574,
+      "end_relative_ms": 31542,
+      "frames": 984,
+      "duration_ms": 1968,
+      "min_z_m": 0.5800642778363061,
+      "max_z_m": 0.621053770511414
+    },
+    "longest": {
+      "start": 20537,
+      "end_exclusive": 21521,
+      "start_relative_ms": 29574,
+      "end_relative_ms": 31542,
+      "frames": 984,
+      "duration_ms": 1968,
+      "min_z_m": 0.5800642778363061,
+      "max_z_m": 0.621053770511414
+    },
+    "contiguous_preclose_b_ms": 5504,
+    "at42": {
+      "start": 26650,
+      "end_exclusive": 26750,
+      "xy_mm": 6.035723199570947,
+      "speed_mm_s": 2.2969041743133687e-11,
+      "passed": true
+    },
+    "at_claim": {
+      "start": 23435,
+      "end_exclusive": 23535,
+      "xy_mm": 6.035723199570947,
+      "speed_mm_s": 2.2969040421469917e-11,
+      "passed": true
+    },
+    "claim_tick": 3557
+  },
+  {
+    "run_id": "01055062be051190528a0de6",
+    "transport": "xr",
+    "clip": [
+      19890,
+      22245
+    ],
+    "clip_sha": "ba4181fb5f3c8aeef0dc428e78795c0db9c95c3b4379f514cea42766ef3a6eb9",
+    "close_id": 1096,
+    "open_id": 1103,
+    "lift_arm_id": 1097,
+    "events": {
+      "preclose": {
+        "step": 19889,
+        "relative_ms": 28278,
+        "relative_to_close_ms": -2,
+        "pad": 0,
+        "support": 4,
+        "cube_mm": [
+          432.87579731,
+          920.396545982,
+          521.787756266
+        ],
+        "aperture_mm": 89.02927434224546
+      },
+      "close": {
+        "step": 19890,
+        "relative_ms": 28280,
+        "relative_to_close_ms": 0,
+        "pad": 0,
+        "support": 4,
+        "cube_mm": [
+          432.876397036,
+          920.394964374,
+          521.792835333
+        ],
+        "aperture_mm": 89.02909866006955
+      },
+      "shrink": {
+        "step": 19891,
+        "relative_ms": 28282,
+        "relative_to_close_ms": 2,
+        "pad": 0,
+        "support": 4,
+        "cube_mm": [
+          432.87697354,
+          920.393443985,
+          521.7977192
+        ],
+        "aperture_mm": 89.01070093888667
+      },
+      "first_single": {
+        "step": 19980,
+        "relative_ms": 28460,
+        "relative_to_close_ms": 180,
+        "pad": 2,
+        "support": 4,
+        "cube_mm": [
+          433.340256554,
+          920.390607017,
+          522.230479832
+        ],
+        "aperture_mm": 44.10918419325216
+      },
+      "first_dual": {
+        "step": 19985,
+        "relative_ms": 28470,
+        "relative_to_close_ms": 190,
+        "pad": 3,
+        "support": 0,
+        "cube_mm": [
+          433.568666648,
+          920.671054086,
+          522.42923004
+        ],
+        "aperture_mm": 41.91415851101702
+      },
+      "first_air": {
+        "step": 19985,
+        "relative_ms": 28470,
+        "relative_to_close_ms": 190,
+        "pad": 3,
+        "support": 0,
+        "cube_mm": [
+          433.568666648,
+          920.671054086,
+          522.42923004
+        ],
+        "aperture_mm": 41.91415851101702
+      },
+      "lift_arm": {
+        "step": 20100,
+        "relative_ms": 28700,
+        "relative_to_close_ms": 420,
+        "pad": 3,
+        "support": 0,
+        "cube_mm": [
+          433.11609034,
+          920.937555745,
+          522.487162549
+        ],
+        "aperture_mm": 39.3990267235616
+      },
+      "first_lift": {
+        "step": 20537,
+        "relative_ms": 29574,
+        "relative_to_close_ms": 1294,
+        "pad": 3,
+        "support": 0,
+        "cube_mm": [
+          437.505414935,
+          921.623225715,
+          580.064277836
+        ],
+        "aperture_mm": 38.78555512085557
+      },
+      "last_in_first": {
+        "step": 21520,
+        "relative_ms": 31540,
+        "relative_to_close_ms": 3260,
+        "pad": 3,
+        "support": 0,
+        "cube_mm": [
+          417.108290571,
+          900.080385844,
+          580.075115089
+        ],
+        "aperture_mm": 37.57279998045528
+      },
+      "after_first": {
+        "step": 21521,
+        "relative_ms": 31542,
+        "relative_to_close_ms": 3262,
+        "pad": 3,
+        "support": 0,
+        "cube_mm": [
+          417.074745506,
+          900.075031238,
+          579.869567203
+        ],
+        "aperture_mm": 37.571576539942455
+      },
+      "reopen": {
+        "step": 22245,
+        "relative_ms": 32990,
+        "relative_to_close_ms": 4710,
+        "pad": 3,
+        "support": 0,
+        "cube_mm": [
+          430.279244916,
+          900.637366166,
+          530.722029939
+        ],
+        "aperture_mm": 36.815131219740024
+      },
+      "dual_lost": {
+        "step": 22319,
+        "relative_ms": 33138,
+        "relative_to_close_ms": 4858,
+        "pad": 1,
+        "support": 0,
+        "cube_mm": [
+          430.333947853,
+          900.862444961,
+          529.750804975
+        ],
+        "aperture_mm": 39.424759134040954
+      },
+      "pads_lost": {
+        "step": 22321,
+        "relative_ms": 33142,
+        "relative_to_close_ms": 4862,
+        "pad": 0,
+        "support": 0,
+        "cube_mm": [
+          430.331148909,
+          900.896151238,
+          529.314677596
+        ],
+        "aperture_mm": 40.05920944926921
+      },
+      "b_support": {
+        "step": 22334,
+        "relative_ms": 33168,
+        "relative_to_close_ms": 4888,
+        "pad": 0,
+        "support": 4,
+        "cube_mm": [
+          430.25312938,
+          901.183920273,
+          522.793766406
+        ],
+        "aperture_mm": 45.838845951125904
+      }
+    },
+    "lift_runs": [
+      [
+        20537,
+        21521
+      ]
+    ],
+    "first": {
+      "start": 20537,
+      "end_exclusive": 21521,
+      "start_relative_ms": 29574,
+      "end_relative_ms": 31542,
+      "frames": 984,
+      "duration_ms": 1968,
+      "min_z_m": 0.5800642778363061,
+      "max_z_m": 0.621053770511414
+    },
+    "longest": {
+      "start": 20537,
+      "end_exclusive": 21521,
+      "start_relative_ms": 29574,
+      "end_relative_ms": 31542,
+      "frames": 984,
+      "duration_ms": 1968,
+      "min_z_m": 0.5800642778363061,
+      "max_z_m": 0.621053770511414
+    },
+    "contiguous_preclose_b_ms": 5504,
+    "at42": {
+      "start": 26650,
+      "end_exclusive": 26750,
+      "xy_mm": 6.035723199570947,
+      "speed_mm_s": 2.2969041743133687e-11,
+      "passed": true
+    },
+    "at_claim": {
+      "start": 23435,
+      "end_exclusive": 23535,
+      "xy_mm": 6.035723199570947,
+      "speed_mm_s": 2.2969040421469917e-11,
+      "passed": true
+    },
+    "claim_tick": 3557
+  }
+]

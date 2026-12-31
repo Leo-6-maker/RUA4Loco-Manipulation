@@ -1,0 +1,21 @@
+checked hashes (22, 19)
+event vs proposal max error 4.29278834701563e-12
+XR, journal, send, receive 110 Counter({'walk': 65, 'submit': 38, 'grip': 6, 'cancel': 1, 'safety_stop:table_collision': 1})
+last 3759 3760 3761 24650
+last normal timestamp 3134904299090.0 last decision_ns 3134734927244 3134905230108
+stop 3134910143479 packet arrival visibility observed 3134910144003 3134910422579 3134910431340 3134910613990
+stop - final send_end, receiver, XR return, journal stamp, final decision (ms) [156.791704, 156.215463, 152.557988, 152.546211, 4.913371]
+normal frames, observed, selected, idle 3777 3609 3608 3498
+terminal result {'task_id': '5c5605a5bea1e2eb8011aa1e', 'status': 'safety', 'reason': 'plant_stop', 'claim_tick': None, 'effect_verified': None}
+sealed errors ['ValueError: unbound termination']
+arm PD residual, evidence 0.0 Counter({'walk opportunity': 65, 'arm evidence': 39})
+jaw PD consistency 6 3.441691376337985e-14
+external wrench as configured only 17245 17309
+last recorded xy err, speed, tcp 4.6422009513364495 20.158678705284032 (0.4261039719484984, 0.9013625310643665, 0.5123132120204816)
+final 100 acquired only 51
+last move spline point count, max replay residual 51 2.7267077484793845e-12
+absolute task z start/target vs measured start/last in m 0.3537515805672236 0.46446520053421053 0.5341053221051085 0.5123132120204816
+last active id first seen at task tick 3762
+normal feedback max emitter gap ms 18.756423
+max write age ms 14.519803
+assignment P05 01 script_sha256 bffdda207d3a645d8175a85a8ef99320bfbac033c3fcb0ab29c513eb1876ebc2

@@ -1,0 +1,4577 @@
+[
+  {
+    "both_achieved": true,
+    "comparison": {
+      "action_changed": true,
+      "cells": [
+        {
+          "action_complete": true,
+          "cid": 1006,
+          "epoch": 1,
+          "fsm_prefix_sha256": "b98a8ef2a550126d4d77ead936a4aad7b99556c8de6ac075eefee2f774f8ff50",
+          "run_id": "b4_01",
+          "seal": "a4696205e2a5a638ce727353ce9168febfc49fc5cf2ff9eac67ccece75c902eb",
+          "target_tick": 411,
+          "visibility_complete": true
+        },
+        {
+          "action_complete": true,
+          "cid": 1006,
+          "epoch": 1,
+          "fsm_prefix_sha256": "b98a8ef2a550126d4d77ead936a4aad7b99556c8de6ac075eefee2f774f8ff50",
+          "run_id": "b4_02",
+          "seal": "f7ffb6611bb4af97080cd5482af2a6fca7c6c5b7563bb1f154dba7b8eb588b36",
+          "target_tick": 411,
+          "visibility_complete": true
+        }
+      ],
+      "discrete_changed": false,
+      "first_action_difference": {
+        "field": "rx_delta",
+        "left": 53,
+        "left_action": {
+          "apply_delta": 265,
+          "epoch": 1,
+          "event": "submit",
+          "level": "drive",
+          "op": 1,
+          "phase": "DESCEND_GRASP",
+          "relative_id": 1,
+          "rx_delta": 53,
+          "tick": 51,
+          "veto": null
+        },
+        "right": 54,
+        "right_action": {
+          "apply_delta": 270,
+          "epoch": 1,
+          "event": "submit",
+          "level": "drive",
+          "op": 1,
+          "phase": "DESCEND_GRASP",
+          "relative_id": 1,
+          "rx_delta": 54,
+          "tick": 51,
+          "veto": null
+        },
+        "row": 1
+      },
+      "first_discrete_difference": null,
+      "first_payload_difference": {
+        "field": "payload",
+        "left": "6a24c55f25cb85bff67152d1e8c46b3fe30baf2ad2f087bfcdccccccccccdc3f00000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "left_action": {
+          "payload": "6a24c55f25cb85bff67152d1e8c46b3fe30baf2ad2f087bfcdccccccccccdc3f00000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "right": "31c384cc36f385bfde92dc1830c76b3f83f39923630288bfcdccccccccccdc3f00000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "right_action": {
+          "payload": "31c384cc36f385bfde92dc1830c76b3f83f39923630288bfcdccccccccccdc3f00000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "row": 2
+      },
+      "matched": true,
+      "ordinal": 2,
+      "status": "matched",
+      "streams": {
+        "authority": {
+          "counts": [
+            6,
+            6
+          ],
+          "equal": true,
+          "first": null,
+          "sha256": [
+            "9207d662844da6f7ba77b532cabcba098047b306e0b571892ec5c542358f7eb3",
+            "9207d662844da6f7ba77b532cabcba098047b306e0b571892ec5c542358f7eb3"
+          ]
+        },
+        "controls": {
+          "counts": [
+            3122,
+            3122
+          ],
+          "equal": true,
+          "first": null,
+          "sha256": [
+            "5f7a2d7ff6030c224b4ea6d23cd15efce231ac1e91d2686e141197bc142ccc5e",
+            "5f7a2d7ff6030c224b4ea6d23cd15efce231ac1e91d2686e141197bc142ccc5e"
+          ]
+        },
+        "fsm": {
+          "counts": [
+            405,
+            405
+          ],
+          "equal": true,
+          "first": null,
+          "sha256": [
+            "a3043fb4c19f6f7880a44dec6cc98c2f2efa3ef4234f856e129ed0e346284969",
+            "a3043fb4c19f6f7880a44dec6cc98c2f2efa3ef4234f856e129ed0e346284969"
+          ]
+        },
+        "gates": {
+          "counts": [
+            5,
+            5
+          ],
+          "equal": true,
+          "first": null,
+          "sha256": [
+            "c7f6fe4604e8cbdb23846b2e2cc3a95c32217645c73d4fa3b80bf487840eb9d2",
+            "c7f6fe4604e8cbdb23846b2e2cc3a95c32217645c73d4fa3b80bf487840eb9d2"
+          ]
+        },
+        "observed": {
+          "counts": [
+            405,
+            405
+          ],
+          "equal": true,
+          "first": null,
+          "sha256": [
+            "22e23052f81ea9ec823ae38f459d7c25f2f590cfc079c4ddf71ea6018256eb85",
+            "22e23052f81ea9ec823ae38f459d7c25f2f590cfc079c4ddf71ea6018256eb85"
+          ]
+        },
+        "pre_drain": {
+          "counts": [
+            1,
+            1
+          ],
+          "equal": true,
+          "first": null,
+          "sha256": [
+            "6d4d83a0a4d0ce439e69033ea3491bcc06ce47c5e88a2084e779bb8e3ba6bff8",
+            "6d4d83a0a4d0ce439e69033ea3491bcc06ce47c5e88a2084e779bb8e3ba6bff8"
+          ]
+        },
+        "receipts": {
+          "counts": [
+            5,
+            5
+          ],
+          "equal": true,
+          "first": null,
+          "sha256": [
+            "7b9367b980c40d6d01ec7cee2cff579a1685eee100d209057246d1bb91f40278",
+            "7b9367b980c40d6d01ec7cee2cff579a1685eee100d209057246d1bb91f40278"
+          ]
+        },
+        "states": {
+          "counts": [
+            7805,
+            7805
+          ],
+          "equal": true,
+          "first": null,
+          "sha256": [
+            "e6c4518e2b4037860ff7b154c635079df13d110325ca657324e84f2e02b9ab75",
+            "e6c4518e2b4037860ff7b154c635079df13d110325ca657324e84f2e02b9ab75"
+          ]
+        },
+        "visible": {
+          "counts": [
+            412,
+            412
+          ],
+          "equal": true,
+          "first": null,
+          "sha256": [
+            "c9d6b86e56f9a1469d09e17d511d0fb24356946dfb4e22482394c2fb962c66c5",
+            "c9d6b86e56f9a1469d09e17d511d0fb24356946dfb4e22482394c2fb962c66c5"
+          ]
+        }
+      }
+    },
+    "comparison_axis": "scheduler",
+    "delta_second_minus_first": {
+      "claim_tick": -4,
+      "credible_on_time_claim": 0,
+      "dual_error_mm": 0.018541094430815086,
+      "effective_descents": 0,
+      "full_acceptance": 0,
+      "lift": 0,
+      "physical_window_42": 0,
+      "slack_ms": 40,
+      "terminal_busy_count": 0
+    },
+    "no_scheduler_action_change": false,
+    "phase_prediction_rejected": null,
+    "runs": [
+      "b4_01",
+      "b4_02"
+    ],
+    "same_state_comparison": true,
+    "status": "matched",
+    "unchanged_chain": false
+  },
+  {
+    "both_achieved": true,
+    "comparison": {
+      "action_changed": true,
+      "cells": [
+        {
+          "action_complete": true,
+          "cid": 1009,
+          "epoch": 1,
+          "fsm_prefix_sha256": "92e38e8e30ce17186550fb9ebe81fced596de5ce8aae84aaa0ab75046e5a1ccf",
+          "run_id": "b4_04",
+          "seal": "1f3908fb2be7f2000c17193862f0fdfaddce3505790da0c626d9ed85728db7db",
+          "target_tick": 553,
+          "visibility_complete": true
+        },
+        {
+          "action_complete": true,
+          "cid": 1009,
+          "epoch": 1,
+          "fsm_prefix_sha256": "13116c370f03642a5b73832d00b9608cddc8fbe9a04a774f91e647cfbb5a91af",
+          "run_id": "b4_03",
+          "seal": "84c82bec1f5ae7834fec322869437c9912a71fcca32c80e11ca5d10262c010cb",
+          "target_tick": 552,
+          "visibility_complete": true
+        }
+      ],
+      "discrete_changed": true,
+      "first_action_difference": {
+        "field": "rx_delta",
+        "left": 9,
+        "left_action": {
+          "apply_delta": null,
+          "epoch": 1,
+          "event": "busy",
+          "level": "rejected",
+          "op": 1,
+          "phase": "DESCEND_GRASP",
+          "relative_id": 1,
+          "rx_delta": 9,
+          "tick": 7,
+          "veto": null
+        },
+        "right": null,
+        "right_action": {
+          "apply_delta": null,
+          "epoch": 1,
+          "event": "withdrawn",
+          "level": null,
+          "op": 1,
+          "phase": "DESCEND_GRASP",
+          "relative_id": 1,
+          "rx_delta": null,
+          "tick": 7,
+          "veto": "arm_busy"
+        },
+        "row": 1
+      },
+      "first_discrete_difference": {
+        "field": "event",
+        "left": "busy",
+        "left_action": {
+          "epoch": 1,
+          "event": "busy",
+          "level": "rejected",
+          "op": 1,
+          "phase": "DESCEND_GRASP",
+          "relative_id": 1,
+          "veto": null
+        },
+        "right": "withdrawn",
+        "right_action": {
+          "epoch": 1,
+          "event": "withdrawn",
+          "level": null,
+          "op": 1,
+          "phase": "DESCEND_GRASP",
+          "relative_id": 1,
+          "veto": "arm_busy"
+        },
+        "row": 1
+      },
+      "first_payload_difference": {
+        "field": "payload",
+        "left": "36af2ab7562057bf140a1ae9d2786cbf563aa8eb8037893fcdccccccccccdc3f00000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "left_action": {
+          "payload": "36af2ab7562057bf140a1ae9d2786cbf563aa8eb8037893fcdccccccccccdc3f00000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "right": "ccf443808c6c57bf6c3210703a8b6cbf06ccfd26b94c893fcdccccccccccdc3f00000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "right_action": {
+          "payload": "ccf443808c6c57bf6c3210703a8b6cbf06ccfd26b94c893fcdccccccccccdc3f00000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "row": 0
+      },
+      "matched": false,
+      "ordinal": 5,
+      "status": "conditional",
+      "streams": {
+        "authority": {
+          "counts": [
+            9,
+            9
+          ],
+          "equal": true,
+          "first": null,
+          "sha256": [
+            "b9ba1a9b824042ee1922e6ba6ef6fb0da7bbff3c9eaa6536056100f57f91f588",
+            "b9ba1a9b824042ee1922e6ba6ef6fb0da7bbff3c9eaa6536056100f57f91f588"
+          ]
+        },
+        "controls": {
+          "counts": [
+            3406,
+            3404
+          ],
+          "equal": false,
+          "first": {
+            "field": 7,
+            "left": 14.560000000001532,
+            "right": 15.630000000001889,
+            "row": 3126
+          },
+          "sha256": [
+            "d0290a5dc45e92b87fd4aebcdda5d093e20cee12d3cbf02f7f27e1b86db9624a",
+            "155094cd24fa13fd10777eb294a1c69dce85e6d52a8c369d87d5260a7f249524"
+          ]
+        },
+        "fsm": {
+          "counts": [
+            539,
+            543
+          ],
+          "equal": false,
+          "first": {
+            "field": "tick",
+            "left": 259,
+            "right": 258,
+            "row": 252
+          },
+          "sha256": [
+            "28f86f451434d58e6d812c2d5128412ce127558596a104bd6dee5ce90dd72f8b",
+            "764112d2f042f0e5168b90228656cd7e4f5a69b8601ec28f30d64bdc621d42a8"
+          ]
+        },
+        "gates": {
+          "counts": [
+            8,
+            8
+          ],
+          "equal": false,
+          "first": {
+            "field": "proposal_tick",
+            "left": 459,
+            "right": 458,
+            "row": 6
+          },
+          "sha256": [
+            "e44b3ca5311d1c295c6db98da53378d37848711c9052a2842f80e53941d36f23",
+            "df050bfb2e35c732c8031d1beaca75e9b304400ba23811e632c44ac66531fa84"
+          ]
+        },
+        "observed": {
+          "counts": [
+            539,
+            543
+          ],
+          "equal": false,
+          "first": {
+            "field": "tick",
+            "left": 259,
+            "right": 258,
+            "row": 252
+          },
+          "sha256": [
+            "97500becbbcd12d40bd27c1285535f14f3982606666e17f0f6e8931182c4e863",
+            "3cc08d817902a29dc8f415f04d1f7b6b1923c11508d9ee46e695a1c284fc60f2"
+          ]
+        },
+        "pre_drain": {
+          "counts": [
+            1,
+            1
+          ],
+          "equal": false,
+          "first": {
+            "field": 0,
+            "left": 8515.0,
+            "right": 8510.0,
+            "row": 0
+          },
+          "sha256": [
+            "4a465ca79db4a05f62d4f4344d5712dfe95a2e1f8980aaa84977f98f73a6cd02",
+            "1a4226717639092b0df3eb3850fb1dad74bbc5226441a60ac8d319f859a23474"
+          ]
+        },
+        "receipts": {
+          "counts": [
+            8,
+            8
+          ],
+          "equal": false,
+          "first": {
+            "field": "tick",
+            "left": "414",
+            "right": "413",
+            "row": 5
+          },
+          "sha256": [
+            "3f83680f650fdab12e6694c9bedd944e3d364989036bf8d0705bea68a4beeb66",
+            "24f8e6e8ed329b6ed2686e92286ec998ef92162f91eaa29c492b2b4ad362c644"
+          ]
+        },
+        "states": {
+          "counts": [
+            8515,
+            8510
+          ],
+          "equal": false,
+          "first": {
+            "field": 39,
+            "left": 0.0411724081854547,
+            "right": -0.007280073442009594,
+            "row": 7815
+          },
+          "sha256": [
+            "168d6d21a1bb2470fcac35e248800c7b488576292f1c9a60c5df1b4bb737a067",
+            "b7f7401f2b1f9a7803b5078450393f6651d1aa5adea959a49dd002b7f8c54943"
+          ]
+        },
+        "visible": {
+          "counts": [
+            554,
+            553
+          ],
+          "equal": false,
+          "first": {
+            "field": 6,
+            "left": 1005.0,
+            "right": 1006.0,
+            "row": 414
+          },
+          "sha256": [
+            "ab13a53e990b01db900a399eb39d28db9e25bb18c9cda421d121a3d9423adf1c",
+            "60c0769d704c4f8473f3693587272d362f29875e23a8d1eaa9aab74bc8647f87"
+          ]
+        }
+      }
+    },
+    "comparison_axis": "scheduler",
+    "delta_second_minus_first": {
+      "claim_tick": 10,
+      "credible_on_time_claim": 0,
+      "dual_error_mm": -0.012544779041443688,
+      "effective_descents": 0,
+      "full_acceptance": 1,
+      "lift": 0,
+      "physical_window_42": 0,
+      "slack_ms": -100,
+      "terminal_busy_count": -1
+    },
+    "no_scheduler_action_change": false,
+    "phase_prediction_rejected": null,
+    "runs": [
+      "b4_04",
+      "b4_03"
+    ],
+    "same_state_comparison": false,
+    "status": "conditional",
+    "unchanged_chain": false
+  },
+  {
+    "both_achieved": true,
+    "comparison": {
+      "action_changed": true,
+      "cells": [
+        {
+          "action_complete": true,
+          "cid": 1006,
+          "epoch": 1,
+          "fsm_prefix_sha256": "5bcf794affe79e4fb2e66f2ad63b0a597a7f594941a4988547e905e2d7a767d0",
+          "run_id": "b4_06",
+          "seal": "d03b273c79b74f5f3b40cafd317c0ebb2069598345c35ba4337ea0db70e69712",
+          "target_tick": 411,
+          "visibility_complete": true
+        },
+        {
+          "action_complete": true,
+          "cid": 1006,
+          "epoch": 1,
+          "fsm_prefix_sha256": "d9a8627b9685a2e02d39eed3db9f680f3f8a9197293ced3ab702d41234c88771",
+          "run_id": "b4_05",
+          "seal": "e54355baa737c726d180edd7384a105568ec5ae71c77be257095d3d15556dc1b",
+          "target_tick": 412,
+          "visibility_complete": true
+        }
+      ],
+      "discrete_changed": true,
+      "first_action_difference": {
+        "field": "rx_delta",
+        "left": 10,
+        "left_action": {
+          "apply_delta": null,
+          "epoch": 1,
+          "event": "busy",
+          "level": "rejected",
+          "op": 1,
+          "phase": "DESCEND_GRASP",
+          "relative_id": 1,
+          "rx_delta": 10,
+          "tick": 8,
+          "veto": null
+        },
+        "right": null,
+        "right_action": {
+          "apply_delta": null,
+          "epoch": 1,
+          "event": "withdrawn",
+          "level": null,
+          "op": 1,
+          "phase": "DESCEND_GRASP",
+          "relative_id": 1,
+          "rx_delta": null,
+          "tick": 8,
+          "veto": "arm_busy"
+        },
+        "row": 1
+      },
+      "first_discrete_difference": {
+        "field": "event",
+        "left": "busy",
+        "left_action": {
+          "epoch": 1,
+          "event": "busy",
+          "level": "rejected",
+          "op": 1,
+          "phase": "DESCEND_GRASP",
+          "relative_id": 1,
+          "veto": null
+        },
+        "right": "withdrawn",
+        "right_action": {
+          "epoch": 1,
+          "event": "withdrawn",
+          "level": null,
+          "op": 1,
+          "phase": "DESCEND_GRASP",
+          "relative_id": 1,
+          "veto": "arm_busy"
+        },
+        "row": 1
+      },
+      "first_payload_difference": {
+        "field": "payload",
+        "left": "06394b7248bca03fb1df1e4a7c366bbf6850a53d98279abfcdccccccccccdc3f00000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "left_action": {
+          "payload": "06394b7248bca03fb1df1e4a7c366bbf6850a53d98279abfcdccccccccccdc3f00000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "right": "66645ce9f4c1a03fa9c3fbcdcc366bbf902c1f0a64229abfcdccccccccccdc3f00000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "right_action": {
+          "payload": "66645ce9f4c1a03fa9c3fbcdcc366bbf902c1f0a64229abfcdccccccccccdc3f00000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "row": 0
+      },
+      "matched": false,
+      "ordinal": 2,
+      "status": "conditional",
+      "streams": {
+        "authority": {
+          "counts": [
+            6,
+            6
+          ],
+          "equal": true,
+          "first": null,
+          "sha256": [
+            "9207d662844da6f7ba77b532cabcba098047b306e0b571892ec5c542358f7eb3",
+            "9207d662844da6f7ba77b532cabcba098047b306e0b571892ec5c542358f7eb3"
+          ]
+        },
+        "controls": {
+          "counts": [
+            3122,
+            3124
+          ],
+          "equal": false,
+          "first": {
+            "field": 7,
+            "left": 12.870000000000967,
+            "right": 11.570000000000533,
+            "row": 2574
+          },
+          "sha256": [
+            "5f7a2d7ff6030c224b4ea6d23cd15efce231ac1e91d2686e141197bc142ccc5e",
+            "080bc620c97f57db10d7462f7e2f107530acba82108d49ff1444b7f917953e31"
+          ]
+        },
+        "fsm": {
+          "counts": [
+            404,
+            405
+          ],
+          "equal": false,
+          "first": {
+            "field": "tick",
+            "left": 137,
+            "right": 138,
+            "row": 132
+          },
+          "sha256": [
+            "ba1b6f8ba2672780e7f25688f63f6ddbd64a0087c4c827ba4a8ce7a6755a6aaf",
+            "3ae7594d402999ec9fa08d03d3cad30c10e5a08330ddf6a72675dbddd1bc00f4"
+          ]
+        },
+        "gates": {
+          "counts": [
+            5,
+            5
+          ],
+          "equal": false,
+          "first": {
+            "field": "latest_tick",
+            "left": 136,
+            "right": 137,
+            "row": 2
+          },
+          "sha256": [
+            "c7f6fe4604e8cbdb23846b2e2cc3a95c32217645c73d4fa3b80bf487840eb9d2",
+            "d615917186c6d7a86dd25ea45aad54c32888df3bf900c215012b00c7ef81aa56"
+          ]
+        },
+        "observed": {
+          "counts": [
+            404,
+            405
+          ],
+          "equal": false,
+          "first": {
+            "field": "tick",
+            "left": 137,
+            "right": 138,
+            "row": 132
+          },
+          "sha256": [
+            "7f67078f544499d5d595a3ce34a6fb861581c04e04e624a5f49ecc076596a29d",
+            "aa0d6f7cfdbc474a35adc02f7f1e9e7d2241e3988fd14c59f86bc405ff8c8ff8"
+          ]
+        },
+        "pre_drain": {
+          "counts": [
+            1,
+            1
+          ],
+          "equal": false,
+          "first": {
+            "field": 0,
+            "left": 7805.0,
+            "right": 7810.0,
+            "row": 0
+          },
+          "sha256": [
+            "6d4d83a0a4d0ce439e69033ea3491bcc06ce47c5e88a2084e779bb8e3ba6bff8",
+            "1ac3627d46ec186547acdc5a990128e9ae86a403b5a5059ea471818300e26d21"
+          ]
+        },
+        "receipts": {
+          "counts": [
+            5,
+            5
+          ],
+          "equal": false,
+          "first": {
+            "field": "tick",
+            "left": "137",
+            "right": "138",
+            "row": 2
+          },
+          "sha256": [
+            "7b9367b980c40d6d01ec7cee2cff579a1685eee100d209057246d1bb91f40278",
+            "9a16c228c666bc289fff34b0c12198e7d6b874785b9b5feee35f4efd2681c8c4"
+          ]
+        },
+        "states": {
+          "counts": [
+            7805,
+            7810
+          ],
+          "equal": false,
+          "first": {
+            "field": 39,
+            "left": -0.005710299611372149,
+            "right": 0.029441360830980146,
+            "row": 6435
+          },
+          "sha256": [
+            "e6c4518e2b4037860ff7b154c635079df13d110325ca657324e84f2e02b9ab75",
+            "7b916e0d2072bbe6a898403fafb35c6a2a0f9f166c52a1e93023a52f5a5049f5"
+          ]
+        },
+        "visible": {
+          "counts": [
+            412,
+            413
+          ],
+          "equal": false,
+          "first": {
+            "field": 6,
+            "left": 1003.0,
+            "right": 1002.0,
+            "row": 138
+          },
+          "sha256": [
+            "c9d6b86e56f9a1469d09e17d511d0fb24356946dfb4e22482394c2fb962c66c5",
+            "f9b7d5f616f63d1faced195f5ec4b7837b147222014a9fac0bc777b8297c1d15"
+          ]
+        }
+      }
+    },
+    "comparison_axis": "scheduler",
+    "delta_second_minus_first": {
+      "claim_tick": 1,
+      "credible_on_time_claim": 0,
+      "dual_error_mm": 0.006661043275525191,
+      "effective_descents": 0,
+      "full_acceptance": 1,
+      "lift": 0,
+      "physical_window_42": 0,
+      "slack_ms": -10,
+      "terminal_busy_count": -1
+    },
+    "no_scheduler_action_change": false,
+    "phase_prediction_rejected": null,
+    "runs": [
+      "b4_06",
+      "b4_05"
+    ],
+    "same_state_comparison": false,
+    "status": "conditional",
+    "unchanged_chain": false
+  },
+  {
+    "both_achieved": true,
+    "comparison": {
+      "action_changed": false,
+      "cells": [
+        {
+          "action_complete": true,
+          "cid": 1009,
+          "epoch": 1,
+          "fsm_prefix_sha256": "a51c2172e7ad9f70938d616e54abe07b2d21d2db882c85176a1deaf5f50c6ea0",
+          "run_id": "b4_07",
+          "seal": "9210a484112fd269e4876ede2123694d9abc23c2b3824cbdc378071eb0988088",
+          "target_tick": 554,
+          "visibility_complete": true
+        },
+        {
+          "action_complete": true,
+          "cid": 1009,
+          "epoch": 1,
+          "fsm_prefix_sha256": "82553cb11fa8c17caaa7ad78d6b4195388d0c111598e55a717e3e3dd56a1c2b1",
+          "run_id": "b4_08",
+          "seal": "c9c5c023fce7e4e92676c022ef70dfe96f326de8e7d1c0ba7f2e2c972532b25a",
+          "target_tick": 554,
+          "visibility_complete": true
+        }
+      ],
+      "discrete_changed": false,
+      "first_action_difference": null,
+      "first_discrete_difference": null,
+      "first_payload_difference": {
+        "field": "payload",
+        "left": "94a91ffddfe156bfb4d10706ce8f6cbf93e595f17649893fcdccccccccccdc3f00000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "left_action": {
+          "payload": "94a91ffddfe156bfb4d10706ce8f6cbf93e595f17649893fcdccccccccccdc3f00000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "right": "082bcd43944a57bf3d7e4b53a0896cbf1943d3ef3d4a893fcdccccccccccdc3f00000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "right_action": {
+          "payload": "082bcd43944a57bf3d7e4b53a0896cbf1943d3ef3d4a893fcdccccccccccdc3f00000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "row": 0
+      },
+      "matched": false,
+      "ordinal": 5,
+      "status": "conditional",
+      "streams": {
+        "authority": {
+          "counts": [
+            9,
+            9
+          ],
+          "equal": true,
+          "first": null,
+          "sha256": [
+            "b9ba1a9b824042ee1922e6ba6ef6fb0da7bbff3c9eaa6536056100f57f91f588",
+            "b9ba1a9b824042ee1922e6ba6ef6fb0da7bbff3c9eaa6536056100f57f91f588"
+          ]
+        },
+        "controls": {
+          "counts": [
+            3408,
+            3408
+          ],
+          "equal": false,
+          "first": {
+            "field": 6,
+            "left": 1.0,
+            "right": 51.0,
+            "row": 2312
+          },
+          "sha256": [
+            "e7c44f65606805c088b6e5e308738069860d4032013ebf69c07fb1333ffba2a6",
+            "4d9a61787a23d36257e15176c9e4183fb57f1758cd408b15d0d60991ebb6b8a9"
+          ]
+        },
+        "fsm": {
+          "counts": [
+            542,
+            541
+          ],
+          "equal": false,
+          "first": {
+            "field": "tick",
+            "left": 4,
+            "right": 3,
+            "row": 1
+          },
+          "sha256": [
+            "cdc11f6bd027d5e3101f670e340716aef24d7b1d88198b2ee4f998468f2ed499",
+            "7ef4e7503b92a512e5c61184661758b4b6527f37cc1f189fc190261f0f76ab17"
+          ]
+        },
+        "gates": {
+          "counts": [
+            8,
+            8
+          ],
+          "equal": false,
+          "first": {
+            "field": "latest_tick",
+            "left": 3,
+            "right": 2,
+            "row": 0
+          },
+          "sha256": [
+            "410ec53de239c877ca67da1b8c8ce967672330bf1e701236fe0164d9c82120ae",
+            "63ec1206ff0c4a0075b59928746a2f057ddbd4d1d41969b0d579849a341804ab"
+          ]
+        },
+        "observed": {
+          "counts": [
+            542,
+            541
+          ],
+          "equal": false,
+          "first": {
+            "field": "tick",
+            "left": 4,
+            "right": 3,
+            "row": 1
+          },
+          "sha256": [
+            "ceb82ef955350435f5b95af54fb9ee2917b401d1fa6882e004d9ceeaa1000740",
+            "9cd5da338aa644554cc09e22a0ce56416a9c8eb151c4ec8b866fe478a624d4af"
+          ]
+        },
+        "pre_drain": {
+          "counts": [
+            1,
+            1
+          ],
+          "equal": false,
+          "first": {
+            "field": 8,
+            "left": 0.017216902274856907,
+            "right": 0.017218696900392187,
+            "row": 0
+          },
+          "sha256": [
+            "069be4a2148ecefa3095d0ad9117b823654e5aca921b488855dc375c3a79bdbb",
+            "c86bf6a71ba1ff91c04f3e351aeb1a8c6e8dd628ca2c34fe5e221a18e1ff319d"
+          ]
+        },
+        "receipts": {
+          "counts": [
+            8,
+            8
+          ],
+          "equal": false,
+          "first": {
+            "field": "tick",
+            "left": "4",
+            "right": "3",
+            "row": 0
+          },
+          "sha256": [
+            "3cf1159af9a0023d7c0d7223e60be3792e901702018d82063856a5ece28512d5",
+            "15fac32fadc5b268e3edffc61fc2de5dacee6777bd2ae7102e5ed377d9b70617"
+          ]
+        },
+        "states": {
+          "counts": [
+            8520,
+            8520
+          ],
+          "equal": false,
+          "first": {
+            "field": 39,
+            "left": 0.026842314447894755,
+            "right": -0.007327906099926619,
+            "row": 5780
+          },
+          "sha256": [
+            "fa11e037fee6ff0b367394c1eeff789fc3a6e60d832892f2e69289712064a6a5",
+            "b53533922ae1ba84d83ba87ef8b0b7517fe19dc67eb7983d3b0e80474ec6ef6f"
+          ]
+        },
+        "visible": {
+          "counts": [
+            555,
+            555
+          ],
+          "equal": false,
+          "first": {
+            "field": 6,
+            "left": 0.0,
+            "right": 1002.0,
+            "row": 7
+          },
+          "sha256": [
+            "32da12f270d49297653456a0d6435190ecdbd7e5843b2e494a2b7ceea5078a1d",
+            "6f62a7fe2aa9e9b70fe485de6c661b20ce17fb43e4290968fda45b310c98c7a7"
+          ]
+        }
+      }
+    },
+    "comparison_axis": "scheduler",
+    "delta_second_minus_first": {
+      "claim_tick": 1,
+      "credible_on_time_claim": 0,
+      "dual_error_mm": -0.023043558014446353,
+      "effective_descents": 0,
+      "full_acceptance": 0,
+      "lift": 0,
+      "physical_window_42": 0,
+      "slack_ms": -10,
+      "terminal_busy_count": 0
+    },
+    "no_scheduler_action_change": false,
+    "phase_prediction_rejected": null,
+    "runs": [
+      "b4_07",
+      "b4_08"
+    ],
+    "same_state_comparison": false,
+    "status": "conditional",
+    "unchanged_chain": false
+  },
+  {
+    "both_achieved": true,
+    "comparison": {
+      "action_changed": true,
+      "cells": [
+        {
+          "action_complete": true,
+          "cid": 1006,
+          "epoch": 1,
+          "fsm_prefix_sha256": "7e1fa334451bd84437fd94276e10a486e461dd2d9d6b80e58c7f79d41ad5e2bc",
+          "run_id": "b4_09",
+          "seal": "027c1ebe865d710bd91e85bf93ea5377b920067f098ed21b6db23beaf615d6f9",
+          "target_tick": 422,
+          "visibility_complete": true
+        },
+        {
+          "action_complete": true,
+          "cid": 1006,
+          "epoch": 1,
+          "fsm_prefix_sha256": "01220e3ef1ff2172d0787a4684d96bc5fabdcf0eb7e994464ae010413aa1c329",
+          "run_id": "b4_10",
+          "seal": "03b3e52f9a75324f2ef39c2871924aa410cd29f9e0db212de865ec2cb52216fc",
+          "target_tick": 412,
+          "visibility_complete": true
+        }
+      ],
+      "discrete_changed": true,
+      "first_action_difference": {
+        "field": "rx_delta",
+        "left": 10,
+        "left_action": {
+          "apply_delta": null,
+          "epoch": 1,
+          "event": "busy",
+          "level": "rejected",
+          "op": 1,
+          "phase": "DESCEND_GRASP",
+          "relative_id": 1,
+          "rx_delta": 10,
+          "tick": 7,
+          "veto": null
+        },
+        "right": null,
+        "right_action": {
+          "apply_delta": null,
+          "epoch": 1,
+          "event": "withdrawn",
+          "level": null,
+          "op": 1,
+          "phase": "DESCEND_GRASP",
+          "relative_id": 1,
+          "rx_delta": null,
+          "tick": 7,
+          "veto": "arm_busy"
+        },
+        "row": 1
+      },
+      "first_discrete_difference": {
+        "field": "event",
+        "left": "busy",
+        "left_action": {
+          "epoch": 1,
+          "event": "busy",
+          "level": "rejected",
+          "op": 1,
+          "phase": "DESCEND_GRASP",
+          "relative_id": 1,
+          "veto": null
+        },
+        "right": "withdrawn",
+        "right_action": {
+          "epoch": 1,
+          "event": "withdrawn",
+          "level": null,
+          "op": 1,
+          "phase": "DESCEND_GRASP",
+          "relative_id": 1,
+          "veto": "arm_busy"
+        },
+        "row": 1
+      },
+      "first_payload_difference": {
+        "field": "payload",
+        "left": "4e209f3ab5bea03fb130c5cdfb2f6bbffe9291230b269abfcdccccccccccdc3f00000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "left_action": {
+          "payload": "4e209f3ab5bea03fb130c5cdfb2f6bbffe9291230b269abfcdccccccccccdc3f00000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "right": "8f2e9fc57cada03f9ecc0a1ba7f56abff8ff50c4ad3f9abfcdccccccccccdc3f00000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "right_action": {
+          "payload": "8f2e9fc57cada03f9ecc0a1ba7f56abff8ff50c4ad3f9abfcdccccccccccdc3f00000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "row": 0
+      },
+      "matched": false,
+      "ordinal": 2,
+      "status": "conditional",
+      "streams": {
+        "authority": {
+          "counts": [
+            6,
+            6
+          ],
+          "equal": true,
+          "first": null,
+          "sha256": [
+            "9207d662844da6f7ba77b532cabcba098047b306e0b571892ec5c542358f7eb3",
+            "9207d662844da6f7ba77b532cabcba098047b306e0b571892ec5c542358f7eb3"
+          ]
+        },
+        "controls": {
+          "counts": [
+            3144,
+            3124
+          ],
+          "equal": false,
+          "first": {
+            "field": 6,
+            "left": 1.0,
+            "right": 51.0,
+            "row": 2314
+          },
+          "sha256": [
+            "36263aca78a30ac90e0f73476fe7ea661f1e95be6a8b01287f74bd9a8ae793f1",
+            "92c96fa5aa458add181df7384270f97bd27837ce3d869fe85573d16615fcee7f"
+          ]
+        },
+        "fsm": {
+          "counts": [
+            402,
+            404
+          ],
+          "equal": false,
+          "first": {
+            "field": "tick",
+            "left": 8,
+            "right": 4,
+            "row": 1
+          },
+          "sha256": [
+            "8d0bfd6d94756b99251024df513c1cbd17f991a7026807d738abee3cb93343c6",
+            "78b7c1cbeb64e3bae60c536da5b6f4a58d5d4487e58bdbacc7c5eae88ddd04c8"
+          ]
+        },
+        "gates": {
+          "counts": [
+            5,
+            5
+          ],
+          "equal": false,
+          "first": {
+            "field": "latest_tick",
+            "left": 7,
+            "right": 3,
+            "row": 0
+          },
+          "sha256": [
+            "9fbac2ab84def1ebb1237b92ad51a0778b23596ef0165096c264315371f8f92c",
+            "a469cdb66dba00b5691143c777afe0c0ffd577b2904a98979fa99f9733e88894"
+          ]
+        },
+        "observed": {
+          "counts": [
+            402,
+            404
+          ],
+          "equal": false,
+          "first": {
+            "field": "tick",
+            "left": 8,
+            "right": 4,
+            "row": 1
+          },
+          "sha256": [
+            "d0bd06ea8d62f05aa0c525339433ee41a1c9654b3f1e44a434ef84ff57778f25",
+            "6bca781ac94d8e67a68a39716a9a9f7e479cb263646ee775250f301c5f83d2eb"
+          ]
+        },
+        "pre_drain": {
+          "counts": [
+            1,
+            1
+          ],
+          "equal": false,
+          "first": {
+            "field": 0,
+            "left": 7860.0,
+            "right": 7810.0,
+            "row": 0
+          },
+          "sha256": [
+            "fcda71807763afc7819963d5a5b6ee07945e6b479dd4cd1645d743dd886935da",
+            "95334482ea95318d819c3b207905f052e75f3b861c6e9e4e417be545c381d962"
+          ]
+        },
+        "receipts": {
+          "counts": [
+            5,
+            5
+          ],
+          "equal": false,
+          "first": {
+            "field": "tick",
+            "left": "8",
+            "right": "4",
+            "row": 0
+          },
+          "sha256": [
+            "cdfacf32886a642cceac11b97e59114c3a4deb258fc79a53303d2f1b5b8cb3c3",
+            "1f34c25831aa24c01253b137053db40495be2b5b3b788234a1fc3bafabacf2a5"
+          ]
+        },
+        "states": {
+          "counts": [
+            7860,
+            7810
+          ],
+          "equal": false,
+          "first": {
+            "field": 39,
+            "left": 0.02674085980430394,
+            "right": -0.0073568340562269125,
+            "row": 5785
+          },
+          "sha256": [
+            "562e08cd618195134dcfda73afde2f648ef56cc9964084eb483b72148fd6bec9",
+            "722952595c02574045213f512128ee9feedb21f766b44235508d966ad1cb90f0"
+          ]
+        },
+        "visible": {
+          "counts": [
+            423,
+            413
+          ],
+          "equal": false,
+          "first": {
+            "field": 6,
+            "left": 0.0,
+            "right": 1002.0,
+            "row": 8
+          },
+          "sha256": [
+            "43620c68c0eac7f6295e75294d646b27c3091d1f9da0b852188fe54d44e91e42",
+            "4f31c8bc9c4aaf379feb8a860f9ef9279794a44f0e4eb8a0ad3a061ab0cd3790"
+          ]
+        }
+      }
+    },
+    "comparison_axis": "scheduler",
+    "delta_second_minus_first": {
+      "claim_tick": -13,
+      "credible_on_time_claim": 0,
+      "dual_error_mm": -0.002208819773364068,
+      "effective_descents": 0,
+      "full_acceptance": 1,
+      "lift": 0,
+      "physical_window_42": 0,
+      "slack_ms": 130,
+      "terminal_busy_count": -1
+    },
+    "no_scheduler_action_change": false,
+    "phase_prediction_rejected": null,
+    "runs": [
+      "b4_09",
+      "b4_10"
+    ],
+    "same_state_comparison": false,
+    "status": "conditional",
+    "unchanged_chain": false
+  },
+  {
+    "both_achieved": true,
+    "comparison": {
+      "action_changed": true,
+      "cells": [
+        {
+          "action_complete": true,
+          "cid": 1009,
+          "epoch": 1,
+          "fsm_prefix_sha256": "679f2e8d8cc76ac7f96b08171cb6abf483cbe7fcbf1f33e525a8eaeb6ff3a7ed",
+          "run_id": "b4_12",
+          "seal": "ec1eec44df51c199f62d83a2c0e008e691ccaf5b7c0a44534a63bab26c8d41ed",
+          "target_tick": 556,
+          "visibility_complete": true
+        },
+        {
+          "action_complete": true,
+          "cid": 1009,
+          "epoch": 1,
+          "fsm_prefix_sha256": "6ff7b7087c127c917ed8c05a76349d9946a3ed09a836ef60585edb0d933c3bd9",
+          "run_id": "b4_11",
+          "seal": "b5acae113dd232d8ccc64867643f8bc13f07b4099a112bd0406c12e5ce9f37ad",
+          "target_tick": 552,
+          "visibility_complete": true
+        }
+      ],
+      "discrete_changed": true,
+      "first_action_difference": {
+        "field": "rx_delta",
+        "left": 11,
+        "left_action": {
+          "apply_delta": null,
+          "epoch": 1,
+          "event": "busy",
+          "level": "rejected",
+          "op": 1,
+          "phase": "DESCEND_GRASP",
+          "relative_id": 1,
+          "rx_delta": 11,
+          "tick": 8,
+          "veto": null
+        },
+        "right": null,
+        "right_action": {
+          "apply_delta": null,
+          "epoch": 1,
+          "event": "withdrawn",
+          "level": null,
+          "op": 1,
+          "phase": "DESCEND_GRASP",
+          "relative_id": 1,
+          "rx_delta": null,
+          "tick": 8,
+          "veto": "arm_busy"
+        },
+        "row": 1
+      },
+      "first_discrete_difference": {
+        "field": "event",
+        "left": "busy",
+        "left_action": {
+          "epoch": 1,
+          "event": "busy",
+          "level": "rejected",
+          "op": 1,
+          "phase": "DESCEND_GRASP",
+          "relative_id": 1,
+          "veto": null
+        },
+        "right": "withdrawn",
+        "right_action": {
+          "epoch": 1,
+          "event": "withdrawn",
+          "level": null,
+          "op": 1,
+          "phase": "DESCEND_GRASP",
+          "relative_id": 1,
+          "veto": "arm_busy"
+        },
+        "row": 1
+      },
+      "first_payload_difference": {
+        "field": "payload",
+        "left": "db9011489d1a58bfe3305d7a43fe6cbf40108699d7a6893fcdccccccccccdc3f00000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "left_action": {
+          "payload": "db9011489d1a58bfe3305d7a43fe6cbf40108699d7a6893fcdccccccccccdc3f00000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "right": "ccf443808c6c57bf6c3210703a8b6cbf06ccfd26b94c893fcdccccccccccdc3f00000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "right_action": {
+          "payload": "ccf443808c6c57bf6c3210703a8b6cbf06ccfd26b94c893fcdccccccccccdc3f00000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "row": 0
+      },
+      "matched": false,
+      "ordinal": 5,
+      "status": "conditional",
+      "streams": {
+        "authority": {
+          "counts": [
+            9,
+            9
+          ],
+          "equal": true,
+          "first": null,
+          "sha256": [
+            "b9ba1a9b824042ee1922e6ba6ef6fb0da7bbff3c9eaa6536056100f57f91f588",
+            "b9ba1a9b824042ee1922e6ba6ef6fb0da7bbff3c9eaa6536056100f57f91f588"
+          ]
+        },
+        "controls": {
+          "counts": [
+            3412,
+            3404
+          ],
+          "equal": false,
+          "first": {
+            "field": 6,
+            "left": 1.0,
+            "right": 51.0,
+            "row": 2314
+          },
+          "sha256": [
+            "ff3a9e9906382701f4afcd2c22220bbd6ad7baacfa4ca6fb8b03e845bbae5040",
+            "155094cd24fa13fd10777eb294a1c69dce85e6d52a8c369d87d5260a7f249524"
+          ]
+        },
+        "fsm": {
+          "counts": [
+            536,
+            542
+          ],
+          "equal": false,
+          "first": {
+            "field": "tick",
+            "left": 5,
+            "right": 4,
+            "row": 1
+          },
+          "sha256": [
+            "5400c156c7d566edd0f06be1ad685450ced2a472e637df89077971496017b446",
+            "29e6428909f7c4a39c7355f39724ffc24269c4910532c766256359c65a2037d2"
+          ]
+        },
+        "gates": {
+          "counts": [
+            8,
+            8
+          ],
+          "equal": false,
+          "first": {
+            "field": "latest_tick",
+            "left": 4,
+            "right": 3,
+            "row": 0
+          },
+          "sha256": [
+            "0bfb2fe840c4ed97e8e07acb288da4595a8d3f83485766b7a8c4b3c5a0fd0555",
+            "df050bfb2e35c732c8031d1beaca75e9b304400ba23811e632c44ac66531fa84"
+          ]
+        },
+        "observed": {
+          "counts": [
+            536,
+            542
+          ],
+          "equal": false,
+          "first": {
+            "field": "tick",
+            "left": 5,
+            "right": 4,
+            "row": 1
+          },
+          "sha256": [
+            "998d372cf79792eb4f20b0cd96ffce63e1a1053bfc3b1d9f01f1a364bf85a41f",
+            "d6f0edbc72769cd9e9aa8d90fcd2bf0bb2fd9dca5bf7d403c4bd0c7020747aab"
+          ]
+        },
+        "pre_drain": {
+          "counts": [
+            1,
+            1
+          ],
+          "equal": false,
+          "first": {
+            "field": 0,
+            "left": 8530.0,
+            "right": 8510.0,
+            "row": 0
+          },
+          "sha256": [
+            "7ce9106393663c5c6c0987cbd0333d885648036c515fa578bcc8ea57a47ddd38",
+            "1a4226717639092b0df3eb3850fb1dad74bbc5226441a60ac8d319f859a23474"
+          ]
+        },
+        "receipts": {
+          "counts": [
+            8,
+            8
+          ],
+          "equal": false,
+          "first": {
+            "field": "tick",
+            "left": "5",
+            "right": "4",
+            "row": 0
+          },
+          "sha256": [
+            "fc8585b4c0a628d59ccf6849ff1503c923b14a97a04429fe35e4dc7326dfa08f",
+            "24f8e6e8ed329b6ed2686e92286ec998ef92162f91eaa29c492b2b4ad362c644"
+          ]
+        },
+        "states": {
+          "counts": [
+            8530,
+            8510
+          ],
+          "equal": false,
+          "first": {
+            "field": 39,
+            "left": 0.02674085980430394,
+            "right": -0.0073568340562269125,
+            "row": 5785
+          },
+          "sha256": [
+            "356e5eb56d1e54a85637419888efd424e8946b8a21340405d8e8b9152e9288ea",
+            "b7f7401f2b1f9a7803b5078450393f6651d1aa5adea959a49dd002b7f8c54943"
+          ]
+        },
+        "visible": {
+          "counts": [
+            557,
+            553
+          ],
+          "equal": false,
+          "first": {
+            "field": 6,
+            "left": 0.0,
+            "right": 1002.0,
+            "row": 8
+          },
+          "sha256": [
+            "812a5b08cfe25d4ab1a2cfdf2cca3b9dff194a0621b2c9a044f339a7c10e34c9",
+            "60c0769d704c4f8473f3693587272d362f29875e23a8d1eaa9aab74bc8647f87"
+          ]
+        }
+      }
+    },
+    "comparison_axis": "scheduler",
+    "delta_second_minus_first": {
+      "claim_tick": -84,
+      "credible_on_time_claim": 0,
+      "dual_error_mm": -0.002275346611732232,
+      "effective_descents": 0,
+      "full_acceptance": 1,
+      "lift": 0,
+      "physical_window_42": 0,
+      "slack_ms": 840,
+      "terminal_busy_count": -1
+    },
+    "no_scheduler_action_change": false,
+    "phase_prediction_rejected": null,
+    "runs": [
+      "b4_12",
+      "b4_11"
+    ],
+    "same_state_comparison": false,
+    "status": "conditional",
+    "unchanged_chain": false
+  },
+  {
+    "both_achieved": true,
+    "comparison": {
+      "action_changed": true,
+      "cells": [
+        {
+          "action_complete": true,
+          "cid": 1006,
+          "epoch": 1,
+          "fsm_prefix_sha256": "b98a8ef2a550126d4d77ead936a4aad7b99556c8de6ac075eefee2f774f8ff50",
+          "run_id": "b4_01",
+          "seal": "a4696205e2a5a638ce727353ce9168febfc49fc5cf2ff9eac67ccece75c902eb",
+          "target_tick": 411,
+          "visibility_complete": true
+        },
+        {
+          "action_complete": true,
+          "cid": 1006,
+          "epoch": 1,
+          "fsm_prefix_sha256": "7e1fa334451bd84437fd94276e10a486e461dd2d9d6b80e58c7f79d41ad5e2bc",
+          "run_id": "b4_09",
+          "seal": "027c1ebe865d710bd91e85bf93ea5377b920067f098ed21b6db23beaf615d6f9",
+          "target_tick": 422,
+          "visibility_complete": true
+        }
+      ],
+      "discrete_changed": true,
+      "first_action_difference": {
+        "field": "tick",
+        "left": 51,
+        "left_action": {
+          "apply_delta": 265,
+          "epoch": 1,
+          "event": "submit",
+          "level": "drive",
+          "op": 1,
+          "phase": "DESCEND_GRASP",
+          "relative_id": 1,
+          "rx_delta": 53,
+          "tick": 51,
+          "veto": null
+        },
+        "right": 7,
+        "right_action": {
+          "apply_delta": null,
+          "epoch": 1,
+          "event": "busy",
+          "level": "rejected",
+          "op": 1,
+          "phase": "DESCEND_GRASP",
+          "relative_id": 1,
+          "rx_delta": 10,
+          "tick": 7,
+          "veto": null
+        },
+        "row": 1
+      },
+      "first_discrete_difference": {
+        "field": "event",
+        "left": "submit",
+        "left_action": {
+          "epoch": 1,
+          "event": "submit",
+          "level": "drive",
+          "op": 1,
+          "phase": "DESCEND_GRASP",
+          "relative_id": 1,
+          "veto": null
+        },
+        "right": "busy",
+        "right_action": {
+          "epoch": 1,
+          "event": "busy",
+          "level": "rejected",
+          "op": 1,
+          "phase": "DESCEND_GRASP",
+          "relative_id": 1,
+          "veto": null
+        },
+        "row": 1
+      },
+      "first_payload_difference": {
+        "field": "payload",
+        "left": "06394b7248bca03fb1df1e4a7c366bbf6850a53d98279abfcdccccccccccdc3f00000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "left_action": {
+          "payload": "06394b7248bca03fb1df1e4a7c366bbf6850a53d98279abfcdccccccccccdc3f00000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "right": "4e209f3ab5bea03fb130c5cdfb2f6bbffe9291230b269abfcdccccccccccdc3f00000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "right_action": {
+          "payload": "4e209f3ab5bea03fb130c5cdfb2f6bbffe9291230b269abfcdccccccccccdc3f00000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "row": 0
+      },
+      "matched": false,
+      "ordinal": 2,
+      "status": "conditional",
+      "streams": {
+        "authority": {
+          "counts": [
+            6,
+            6
+          ],
+          "equal": true,
+          "first": null,
+          "sha256": [
+            "9207d662844da6f7ba77b532cabcba098047b306e0b571892ec5c542358f7eb3",
+            "9207d662844da6f7ba77b532cabcba098047b306e0b571892ec5c542358f7eb3"
+          ]
+        },
+        "controls": {
+          "counts": [
+            3122,
+            3144
+          ],
+          "equal": false,
+          "first": {
+            "field": 6,
+            "left": 51.0,
+            "right": 1.0,
+            "row": 2314
+          },
+          "sha256": [
+            "5f7a2d7ff6030c224b4ea6d23cd15efce231ac1e91d2686e141197bc142ccc5e",
+            "36263aca78a30ac90e0f73476fe7ea661f1e95be6a8b01287f74bd9a8ae793f1"
+          ]
+        },
+        "fsm": {
+          "counts": [
+            405,
+            402
+          ],
+          "equal": false,
+          "first": {
+            "field": "tick",
+            "left": 4,
+            "right": 8,
+            "row": 1
+          },
+          "sha256": [
+            "a3043fb4c19f6f7880a44dec6cc98c2f2efa3ef4234f856e129ed0e346284969",
+            "8d0bfd6d94756b99251024df513c1cbd17f991a7026807d738abee3cb93343c6"
+          ]
+        },
+        "gates": {
+          "counts": [
+            5,
+            5
+          ],
+          "equal": false,
+          "first": {
+            "field": "latest_tick",
+            "left": 3,
+            "right": 7,
+            "row": 0
+          },
+          "sha256": [
+            "c7f6fe4604e8cbdb23846b2e2cc3a95c32217645c73d4fa3b80bf487840eb9d2",
+            "9fbac2ab84def1ebb1237b92ad51a0778b23596ef0165096c264315371f8f92c"
+          ]
+        },
+        "observed": {
+          "counts": [
+            405,
+            402
+          ],
+          "equal": false,
+          "first": {
+            "field": "tick",
+            "left": 4,
+            "right": 8,
+            "row": 1
+          },
+          "sha256": [
+            "22e23052f81ea9ec823ae38f459d7c25f2f590cfc079c4ddf71ea6018256eb85",
+            "d0bd06ea8d62f05aa0c525339433ee41a1c9654b3f1e44a434ef84ff57778f25"
+          ]
+        },
+        "pre_drain": {
+          "counts": [
+            1,
+            1
+          ],
+          "equal": false,
+          "first": {
+            "field": 0,
+            "left": 7805.0,
+            "right": 7860.0,
+            "row": 0
+          },
+          "sha256": [
+            "6d4d83a0a4d0ce439e69033ea3491bcc06ce47c5e88a2084e779bb8e3ba6bff8",
+            "fcda71807763afc7819963d5a5b6ee07945e6b479dd4cd1645d743dd886935da"
+          ]
+        },
+        "receipts": {
+          "counts": [
+            5,
+            5
+          ],
+          "equal": false,
+          "first": {
+            "field": "tick",
+            "left": "4",
+            "right": "8",
+            "row": 0
+          },
+          "sha256": [
+            "7b9367b980c40d6d01ec7cee2cff579a1685eee100d209057246d1bb91f40278",
+            "cdfacf32886a642cceac11b97e59114c3a4deb258fc79a53303d2f1b5b8cb3c3"
+          ]
+        },
+        "states": {
+          "counts": [
+            7805,
+            7860
+          ],
+          "equal": false,
+          "first": {
+            "field": 39,
+            "left": -0.0073568340562269125,
+            "right": 0.02674085980430394,
+            "row": 5785
+          },
+          "sha256": [
+            "e6c4518e2b4037860ff7b154c635079df13d110325ca657324e84f2e02b9ab75",
+            "562e08cd618195134dcfda73afde2f648ef56cc9964084eb483b72148fd6bec9"
+          ]
+        },
+        "visible": {
+          "counts": [
+            412,
+            423
+          ],
+          "equal": false,
+          "first": {
+            "field": 6,
+            "left": 1002.0,
+            "right": 0.0,
+            "row": 8
+          },
+          "sha256": [
+            "c9d6b86e56f9a1469d09e17d511d0fb24356946dfb4e22482394c2fb962c66c5",
+            "43620c68c0eac7f6295e75294d646b27c3091d1f9da0b852188fe54d44e91e42"
+          ]
+        }
+      }
+    },
+    "comparison_axis": "phase",
+    "delta_second_minus_first": {
+      "claim_tick": 13,
+      "credible_on_time_claim": 0,
+      "dual_error_mm": -0.01683131941997207,
+      "effective_descents": 0,
+      "full_acceptance": -1,
+      "lift": 0,
+      "physical_window_42": 0,
+      "slack_ms": -130,
+      "terminal_busy_count": 1
+    },
+    "no_scheduler_action_change": null,
+    "phase_prediction_rejected": false,
+    "runs": [
+      "b4_01",
+      "b4_09"
+    ],
+    "same_state_comparison": false,
+    "status": "conditional",
+    "unchanged_chain": false
+  },
+  {
+    "both_achieved": true,
+    "comparison": {
+      "action_changed": true,
+      "cells": [
+        {
+          "action_complete": true,
+          "cid": 1006,
+          "epoch": 1,
+          "fsm_prefix_sha256": "b98a8ef2a550126d4d77ead936a4aad7b99556c8de6ac075eefee2f774f8ff50",
+          "run_id": "b4_01",
+          "seal": "a4696205e2a5a638ce727353ce9168febfc49fc5cf2ff9eac67ccece75c902eb",
+          "target_tick": 411,
+          "visibility_complete": true
+        },
+        {
+          "action_complete": true,
+          "cid": 1006,
+          "epoch": 1,
+          "fsm_prefix_sha256": "5bcf794affe79e4fb2e66f2ad63b0a597a7f594941a4988547e905e2d7a767d0",
+          "run_id": "b4_06",
+          "seal": "d03b273c79b74f5f3b40cafd317c0ebb2069598345c35ba4337ea0db70e69712",
+          "target_tick": 411,
+          "visibility_complete": true
+        }
+      ],
+      "discrete_changed": true,
+      "first_action_difference": {
+        "field": "tick",
+        "left": 51,
+        "left_action": {
+          "apply_delta": 265,
+          "epoch": 1,
+          "event": "submit",
+          "level": "drive",
+          "op": 1,
+          "phase": "DESCEND_GRASP",
+          "relative_id": 1,
+          "rx_delta": 53,
+          "tick": 51,
+          "veto": null
+        },
+        "right": 8,
+        "right_action": {
+          "apply_delta": null,
+          "epoch": 1,
+          "event": "busy",
+          "level": "rejected",
+          "op": 1,
+          "phase": "DESCEND_GRASP",
+          "relative_id": 1,
+          "rx_delta": 10,
+          "tick": 8,
+          "veto": null
+        },
+        "row": 1
+      },
+      "first_discrete_difference": {
+        "field": "event",
+        "left": "submit",
+        "left_action": {
+          "epoch": 1,
+          "event": "submit",
+          "level": "drive",
+          "op": 1,
+          "phase": "DESCEND_GRASP",
+          "relative_id": 1,
+          "veto": null
+        },
+        "right": "busy",
+        "right_action": {
+          "epoch": 1,
+          "event": "busy",
+          "level": "rejected",
+          "op": 1,
+          "phase": "DESCEND_GRASP",
+          "relative_id": 1,
+          "veto": null
+        },
+        "row": 1
+      },
+      "first_payload_difference": {
+        "field": "payload",
+        "left": "a8632e3138cb76bf8e3c5f069400673f239ab7d9513587bfcdccccccccccdc3f00000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "left_action": {
+          "payload": "a8632e3138cb76bf8e3c5f069400673f239ab7d9513587bfcdccccccccccdc3f00000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "right": "6c2ea3df74b0a03f88d1a56d92706bbf60ec3cbc638b99bfcdccccccccccdc3f00000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "right_action": {
+          "payload": "6c2ea3df74b0a03f88d1a56d92706bbf60ec3cbc638b99bfcdccccccccccdc3f00000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "row": 1
+      },
+      "matched": false,
+      "ordinal": 2,
+      "status": "conditional",
+      "streams": {
+        "authority": {
+          "counts": [
+            6,
+            6
+          ],
+          "equal": true,
+          "first": null,
+          "sha256": [
+            "9207d662844da6f7ba77b532cabcba098047b306e0b571892ec5c542358f7eb3",
+            "9207d662844da6f7ba77b532cabcba098047b306e0b571892ec5c542358f7eb3"
+          ]
+        },
+        "controls": {
+          "counts": [
+            3122,
+            3122
+          ],
+          "equal": true,
+          "first": null,
+          "sha256": [
+            "5f7a2d7ff6030c224b4ea6d23cd15efce231ac1e91d2686e141197bc142ccc5e",
+            "5f7a2d7ff6030c224b4ea6d23cd15efce231ac1e91d2686e141197bc142ccc5e"
+          ]
+        },
+        "fsm": {
+          "counts": [
+            405,
+            404
+          ],
+          "equal": false,
+          "first": {
+            "field": "tick",
+            "left": 306,
+            "right": 307,
+            "row": 299
+          },
+          "sha256": [
+            "a3043fb4c19f6f7880a44dec6cc98c2f2efa3ef4234f856e129ed0e346284969",
+            "ba1b6f8ba2672780e7f25688f63f6ddbd64a0087c4c827ba4a8ce7a6755a6aaf"
+          ]
+        },
+        "gates": {
+          "counts": [
+            5,
+            5
+          ],
+          "equal": true,
+          "first": null,
+          "sha256": [
+            "c7f6fe4604e8cbdb23846b2e2cc3a95c32217645c73d4fa3b80bf487840eb9d2",
+            "c7f6fe4604e8cbdb23846b2e2cc3a95c32217645c73d4fa3b80bf487840eb9d2"
+          ]
+        },
+        "observed": {
+          "counts": [
+            405,
+            404
+          ],
+          "equal": false,
+          "first": {
+            "field": "tick",
+            "left": 306,
+            "right": 307,
+            "row": 299
+          },
+          "sha256": [
+            "22e23052f81ea9ec823ae38f459d7c25f2f590cfc079c4ddf71ea6018256eb85",
+            "7f67078f544499d5d595a3ce34a6fb861581c04e04e624a5f49ecc076596a29d"
+          ]
+        },
+        "pre_drain": {
+          "counts": [
+            1,
+            1
+          ],
+          "equal": true,
+          "first": null,
+          "sha256": [
+            "6d4d83a0a4d0ce439e69033ea3491bcc06ce47c5e88a2084e779bb8e3ba6bff8",
+            "6d4d83a0a4d0ce439e69033ea3491bcc06ce47c5e88a2084e779bb8e3ba6bff8"
+          ]
+        },
+        "receipts": {
+          "counts": [
+            5,
+            5
+          ],
+          "equal": true,
+          "first": null,
+          "sha256": [
+            "7b9367b980c40d6d01ec7cee2cff579a1685eee100d209057246d1bb91f40278",
+            "7b9367b980c40d6d01ec7cee2cff579a1685eee100d209057246d1bb91f40278"
+          ]
+        },
+        "states": {
+          "counts": [
+            7805,
+            7805
+          ],
+          "equal": true,
+          "first": null,
+          "sha256": [
+            "e6c4518e2b4037860ff7b154c635079df13d110325ca657324e84f2e02b9ab75",
+            "e6c4518e2b4037860ff7b154c635079df13d110325ca657324e84f2e02b9ab75"
+          ]
+        },
+        "visible": {
+          "counts": [
+            412,
+            412
+          ],
+          "equal": true,
+          "first": null,
+          "sha256": [
+            "c9d6b86e56f9a1469d09e17d511d0fb24356946dfb4e22482394c2fb962c66c5",
+            "c9d6b86e56f9a1469d09e17d511d0fb24356946dfb4e22482394c2fb962c66c5"
+          ]
+        }
+      }
+    },
+    "comparison_axis": "phase",
+    "delta_second_minus_first": {
+      "claim_tick": 1,
+      "credible_on_time_claim": 0,
+      "dual_error_mm": -0.006794590148265334,
+      "effective_descents": 0,
+      "full_acceptance": -1,
+      "lift": 0,
+      "physical_window_42": 0,
+      "slack_ms": -10,
+      "terminal_busy_count": 1
+    },
+    "no_scheduler_action_change": null,
+    "phase_prediction_rejected": false,
+    "runs": [
+      "b4_01",
+      "b4_06"
+    ],
+    "same_state_comparison": false,
+    "status": "conditional",
+    "unchanged_chain": false
+  },
+  {
+    "both_achieved": true,
+    "comparison": {
+      "action_changed": true,
+      "cells": [
+        {
+          "action_complete": true,
+          "cid": 1006,
+          "epoch": 1,
+          "fsm_prefix_sha256": "7e1fa334451bd84437fd94276e10a486e461dd2d9d6b80e58c7f79d41ad5e2bc",
+          "run_id": "b4_09",
+          "seal": "027c1ebe865d710bd91e85bf93ea5377b920067f098ed21b6db23beaf615d6f9",
+          "target_tick": 422,
+          "visibility_complete": true
+        },
+        {
+          "action_complete": true,
+          "cid": 1006,
+          "epoch": 1,
+          "fsm_prefix_sha256": "5bcf794affe79e4fb2e66f2ad63b0a597a7f594941a4988547e905e2d7a767d0",
+          "run_id": "b4_06",
+          "seal": "d03b273c79b74f5f3b40cafd317c0ebb2069598345c35ba4337ea0db70e69712",
+          "target_tick": 411,
+          "visibility_complete": true
+        }
+      ],
+      "discrete_changed": false,
+      "first_action_difference": {
+        "field": "tick",
+        "left": 7,
+        "left_action": {
+          "apply_delta": null,
+          "epoch": 1,
+          "event": "busy",
+          "level": "rejected",
+          "op": 1,
+          "phase": "DESCEND_GRASP",
+          "relative_id": 1,
+          "rx_delta": 10,
+          "tick": 7,
+          "veto": null
+        },
+        "right": 8,
+        "right_action": {
+          "apply_delta": null,
+          "epoch": 1,
+          "event": "busy",
+          "level": "rejected",
+          "op": 1,
+          "phase": "DESCEND_GRASP",
+          "relative_id": 1,
+          "rx_delta": 10,
+          "tick": 8,
+          "veto": null
+        },
+        "row": 1
+      },
+      "first_discrete_difference": null,
+      "first_payload_difference": {
+        "field": "payload",
+        "left": "4e209f3ab5bea03fb130c5cdfb2f6bbffe9291230b269abfcdccccccccccdc3f00000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "left_action": {
+          "payload": "4e209f3ab5bea03fb130c5cdfb2f6bbffe9291230b269abfcdccccccccccdc3f00000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "right": "06394b7248bca03fb1df1e4a7c366bbf6850a53d98279abfcdccccccccccdc3f00000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "right_action": {
+          "payload": "06394b7248bca03fb1df1e4a7c366bbf6850a53d98279abfcdccccccccccdc3f00000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "row": 0
+      },
+      "matched": false,
+      "ordinal": 2,
+      "status": "conditional",
+      "streams": {
+        "authority": {
+          "counts": [
+            6,
+            6
+          ],
+          "equal": true,
+          "first": null,
+          "sha256": [
+            "9207d662844da6f7ba77b532cabcba098047b306e0b571892ec5c542358f7eb3",
+            "9207d662844da6f7ba77b532cabcba098047b306e0b571892ec5c542358f7eb3"
+          ]
+        },
+        "controls": {
+          "counts": [
+            3144,
+            3122
+          ],
+          "equal": false,
+          "first": {
+            "field": 6,
+            "left": 1.0,
+            "right": 51.0,
+            "row": 2314
+          },
+          "sha256": [
+            "36263aca78a30ac90e0f73476fe7ea661f1e95be6a8b01287f74bd9a8ae793f1",
+            "5f7a2d7ff6030c224b4ea6d23cd15efce231ac1e91d2686e141197bc142ccc5e"
+          ]
+        },
+        "fsm": {
+          "counts": [
+            402,
+            404
+          ],
+          "equal": false,
+          "first": {
+            "field": "tick",
+            "left": 8,
+            "right": 4,
+            "row": 1
+          },
+          "sha256": [
+            "8d0bfd6d94756b99251024df513c1cbd17f991a7026807d738abee3cb93343c6",
+            "ba1b6f8ba2672780e7f25688f63f6ddbd64a0087c4c827ba4a8ce7a6755a6aaf"
+          ]
+        },
+        "gates": {
+          "counts": [
+            5,
+            5
+          ],
+          "equal": false,
+          "first": {
+            "field": "latest_tick",
+            "left": 7,
+            "right": 3,
+            "row": 0
+          },
+          "sha256": [
+            "9fbac2ab84def1ebb1237b92ad51a0778b23596ef0165096c264315371f8f92c",
+            "c7f6fe4604e8cbdb23846b2e2cc3a95c32217645c73d4fa3b80bf487840eb9d2"
+          ]
+        },
+        "observed": {
+          "counts": [
+            402,
+            404
+          ],
+          "equal": false,
+          "first": {
+            "field": "tick",
+            "left": 8,
+            "right": 4,
+            "row": 1
+          },
+          "sha256": [
+            "d0bd06ea8d62f05aa0c525339433ee41a1c9654b3f1e44a434ef84ff57778f25",
+            "7f67078f544499d5d595a3ce34a6fb861581c04e04e624a5f49ecc076596a29d"
+          ]
+        },
+        "pre_drain": {
+          "counts": [
+            1,
+            1
+          ],
+          "equal": false,
+          "first": {
+            "field": 0,
+            "left": 7860.0,
+            "right": 7805.0,
+            "row": 0
+          },
+          "sha256": [
+            "fcda71807763afc7819963d5a5b6ee07945e6b479dd4cd1645d743dd886935da",
+            "6d4d83a0a4d0ce439e69033ea3491bcc06ce47c5e88a2084e779bb8e3ba6bff8"
+          ]
+        },
+        "receipts": {
+          "counts": [
+            5,
+            5
+          ],
+          "equal": false,
+          "first": {
+            "field": "tick",
+            "left": "8",
+            "right": "4",
+            "row": 0
+          },
+          "sha256": [
+            "cdfacf32886a642cceac11b97e59114c3a4deb258fc79a53303d2f1b5b8cb3c3",
+            "7b9367b980c40d6d01ec7cee2cff579a1685eee100d209057246d1bb91f40278"
+          ]
+        },
+        "states": {
+          "counts": [
+            7860,
+            7805
+          ],
+          "equal": false,
+          "first": {
+            "field": 39,
+            "left": 0.02674085980430394,
+            "right": -0.0073568340562269125,
+            "row": 5785
+          },
+          "sha256": [
+            "562e08cd618195134dcfda73afde2f648ef56cc9964084eb483b72148fd6bec9",
+            "e6c4518e2b4037860ff7b154c635079df13d110325ca657324e84f2e02b9ab75"
+          ]
+        },
+        "visible": {
+          "counts": [
+            423,
+            412
+          ],
+          "equal": false,
+          "first": {
+            "field": 6,
+            "left": 0.0,
+            "right": 1002.0,
+            "row": 8
+          },
+          "sha256": [
+            "43620c68c0eac7f6295e75294d646b27c3091d1f9da0b852188fe54d44e91e42",
+            "c9d6b86e56f9a1469d09e17d511d0fb24356946dfb4e22482394c2fb962c66c5"
+          ]
+        }
+      }
+    },
+    "comparison_axis": "phase",
+    "delta_second_minus_first": {
+      "claim_tick": -12,
+      "credible_on_time_claim": 0,
+      "dual_error_mm": 0.010036729271706735,
+      "effective_descents": 0,
+      "full_acceptance": 0,
+      "lift": 0,
+      "physical_window_42": 0,
+      "slack_ms": 120,
+      "terminal_busy_count": 0
+    },
+    "no_scheduler_action_change": null,
+    "phase_prediction_rejected": false,
+    "runs": [
+      "b4_09",
+      "b4_06"
+    ],
+    "same_state_comparison": false,
+    "status": "conditional",
+    "unchanged_chain": false
+  },
+  {
+    "both_achieved": true,
+    "comparison": {
+      "action_changed": true,
+      "cells": [
+        {
+          "action_complete": true,
+          "cid": 1006,
+          "epoch": 1,
+          "fsm_prefix_sha256": "b98a8ef2a550126d4d77ead936a4aad7b99556c8de6ac075eefee2f774f8ff50",
+          "run_id": "b4_02",
+          "seal": "f7ffb6611bb4af97080cd5482af2a6fca7c6c5b7563bb1f154dba7b8eb588b36",
+          "target_tick": 411,
+          "visibility_complete": true
+        },
+        {
+          "action_complete": true,
+          "cid": 1006,
+          "epoch": 1,
+          "fsm_prefix_sha256": "01220e3ef1ff2172d0787a4684d96bc5fabdcf0eb7e994464ae010413aa1c329",
+          "run_id": "b4_10",
+          "seal": "03b3e52f9a75324f2ef39c2871924aa410cd29f9e0db212de865ec2cb52216fc",
+          "target_tick": 412,
+          "visibility_complete": true
+        }
+      ],
+      "discrete_changed": true,
+      "first_action_difference": {
+        "field": "tick",
+        "left": 51,
+        "left_action": {
+          "apply_delta": 270,
+          "epoch": 1,
+          "event": "submit",
+          "level": "drive",
+          "op": 1,
+          "phase": "DESCEND_GRASP",
+          "relative_id": 1,
+          "rx_delta": 54,
+          "tick": 51,
+          "veto": null
+        },
+        "right": 7,
+        "right_action": {
+          "apply_delta": null,
+          "epoch": 1,
+          "event": "withdrawn",
+          "level": null,
+          "op": 1,
+          "phase": "DESCEND_GRASP",
+          "relative_id": 1,
+          "rx_delta": null,
+          "tick": 7,
+          "veto": "arm_busy"
+        },
+        "row": 1
+      },
+      "first_discrete_difference": {
+        "field": "event",
+        "left": "submit",
+        "left_action": {
+          "epoch": 1,
+          "event": "submit",
+          "level": "drive",
+          "op": 1,
+          "phase": "DESCEND_GRASP",
+          "relative_id": 1,
+          "veto": null
+        },
+        "right": "withdrawn",
+        "right_action": {
+          "epoch": 1,
+          "event": "withdrawn",
+          "level": null,
+          "op": 1,
+          "phase": "DESCEND_GRASP",
+          "relative_id": 1,
+          "veto": "arm_busy"
+        },
+        "row": 1
+      },
+      "first_payload_difference": {
+        "field": "payload",
+        "left": "06394b7248bca03fb1df1e4a7c366bbf6850a53d98279abfcdccccccccccdc3f00000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "left_action": {
+          "payload": "06394b7248bca03fb1df1e4a7c366bbf6850a53d98279abfcdccccccccccdc3f00000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "right": "8f2e9fc57cada03f9ecc0a1ba7f56abff8ff50c4ad3f9abfcdccccccccccdc3f00000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "right_action": {
+          "payload": "8f2e9fc57cada03f9ecc0a1ba7f56abff8ff50c4ad3f9abfcdccccccccccdc3f00000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "row": 0
+      },
+      "matched": false,
+      "ordinal": 2,
+      "status": "conditional",
+      "streams": {
+        "authority": {
+          "counts": [
+            6,
+            6
+          ],
+          "equal": true,
+          "first": null,
+          "sha256": [
+            "9207d662844da6f7ba77b532cabcba098047b306e0b571892ec5c542358f7eb3",
+            "9207d662844da6f7ba77b532cabcba098047b306e0b571892ec5c542358f7eb3"
+          ]
+        },
+        "controls": {
+          "counts": [
+            3122,
+            3124
+          ],
+          "equal": false,
+          "first": {
+            "field": 7,
+            "left": 14.080000000001371,
+            "right": 12.870000000000967,
+            "row": 2816
+          },
+          "sha256": [
+            "5f7a2d7ff6030c224b4ea6d23cd15efce231ac1e91d2686e141197bc142ccc5e",
+            "92c96fa5aa458add181df7384270f97bd27837ce3d869fe85573d16615fcee7f"
+          ]
+        },
+        "fsm": {
+          "counts": [
+            405,
+            404
+          ],
+          "equal": false,
+          "first": {
+            "field": "tick",
+            "left": 258,
+            "right": 259,
+            "row": 252
+          },
+          "sha256": [
+            "a3043fb4c19f6f7880a44dec6cc98c2f2efa3ef4234f856e129ed0e346284969",
+            "78b7c1cbeb64e3bae60c536da5b6f4a58d5d4487e58bdbacc7c5eae88ddd04c8"
+          ]
+        },
+        "gates": {
+          "counts": [
+            5,
+            5
+          ],
+          "equal": false,
+          "first": {
+            "field": "latest_tick",
+            "left": 257,
+            "right": 258,
+            "row": 3
+          },
+          "sha256": [
+            "c7f6fe4604e8cbdb23846b2e2cc3a95c32217645c73d4fa3b80bf487840eb9d2",
+            "a469cdb66dba00b5691143c777afe0c0ffd577b2904a98979fa99f9733e88894"
+          ]
+        },
+        "observed": {
+          "counts": [
+            405,
+            404
+          ],
+          "equal": false,
+          "first": {
+            "field": "tick",
+            "left": 258,
+            "right": 259,
+            "row": 252
+          },
+          "sha256": [
+            "22e23052f81ea9ec823ae38f459d7c25f2f590cfc079c4ddf71ea6018256eb85",
+            "6bca781ac94d8e67a68a39716a9a9f7e479cb263646ee775250f301c5f83d2eb"
+          ]
+        },
+        "pre_drain": {
+          "counts": [
+            1,
+            1
+          ],
+          "equal": false,
+          "first": {
+            "field": 0,
+            "left": 7805.0,
+            "right": 7810.0,
+            "row": 0
+          },
+          "sha256": [
+            "6d4d83a0a4d0ce439e69033ea3491bcc06ce47c5e88a2084e779bb8e3ba6bff8",
+            "95334482ea95318d819c3b207905f052e75f3b861c6e9e4e417be545c381d962"
+          ]
+        },
+        "receipts": {
+          "counts": [
+            5,
+            5
+          ],
+          "equal": false,
+          "first": {
+            "field": "tick",
+            "left": "258",
+            "right": "259",
+            "row": 3
+          },
+          "sha256": [
+            "7b9367b980c40d6d01ec7cee2cff579a1685eee100d209057246d1bb91f40278",
+            "1f34c25831aa24c01253b137053db40495be2b5b3b788234a1fc3bafabacf2a5"
+          ]
+        },
+        "states": {
+          "counts": [
+            7805,
+            7810
+          ],
+          "equal": false,
+          "first": {
+            "field": 39,
+            "left": 0.08035459254880295,
+            "right": 0.05449683849711762,
+            "row": 7040
+          },
+          "sha256": [
+            "e6c4518e2b4037860ff7b154c635079df13d110325ca657324e84f2e02b9ab75",
+            "722952595c02574045213f512128ee9feedb21f766b44235508d966ad1cb90f0"
+          ]
+        },
+        "visible": {
+          "counts": [
+            412,
+            413
+          ],
+          "equal": false,
+          "first": {
+            "field": 6,
+            "left": 1004.0,
+            "right": 1003.0,
+            "row": 259
+          },
+          "sha256": [
+            "c9d6b86e56f9a1469d09e17d511d0fb24356946dfb4e22482394c2fb962c66c5",
+            "4f31c8bc9c4aaf379feb8a860f9ef9279794a44f0e4eb8a0ad3a061ab0cd3790"
+          ]
+        }
+      }
+    },
+    "comparison_axis": "phase",
+    "delta_second_minus_first": {
+      "claim_tick": 4,
+      "credible_on_time_claim": 0,
+      "dual_error_mm": -0.03758123362415122,
+      "effective_descents": 0,
+      "full_acceptance": 0,
+      "lift": 0,
+      "physical_window_42": 0,
+      "slack_ms": -40,
+      "terminal_busy_count": 0
+    },
+    "no_scheduler_action_change": null,
+    "phase_prediction_rejected": false,
+    "runs": [
+      "b4_02",
+      "b4_10"
+    ],
+    "same_state_comparison": false,
+    "status": "conditional",
+    "unchanged_chain": false
+  },
+  {
+    "both_achieved": true,
+    "comparison": {
+      "action_changed": true,
+      "cells": [
+        {
+          "action_complete": true,
+          "cid": 1006,
+          "epoch": 1,
+          "fsm_prefix_sha256": "b98a8ef2a550126d4d77ead936a4aad7b99556c8de6ac075eefee2f774f8ff50",
+          "run_id": "b4_02",
+          "seal": "f7ffb6611bb4af97080cd5482af2a6fca7c6c5b7563bb1f154dba7b8eb588b36",
+          "target_tick": 411,
+          "visibility_complete": true
+        },
+        {
+          "action_complete": true,
+          "cid": 1006,
+          "epoch": 1,
+          "fsm_prefix_sha256": "d9a8627b9685a2e02d39eed3db9f680f3f8a9197293ced3ab702d41234c88771",
+          "run_id": "b4_05",
+          "seal": "e54355baa737c726d180edd7384a105568ec5ae71c77be257095d3d15556dc1b",
+          "target_tick": 412,
+          "visibility_complete": true
+        }
+      ],
+      "discrete_changed": true,
+      "first_action_difference": {
+        "field": "tick",
+        "left": 51,
+        "left_action": {
+          "apply_delta": 270,
+          "epoch": 1,
+          "event": "submit",
+          "level": "drive",
+          "op": 1,
+          "phase": "DESCEND_GRASP",
+          "relative_id": 1,
+          "rx_delta": 54,
+          "tick": 51,
+          "veto": null
+        },
+        "right": 8,
+        "right_action": {
+          "apply_delta": null,
+          "epoch": 1,
+          "event": "withdrawn",
+          "level": null,
+          "op": 1,
+          "phase": "DESCEND_GRASP",
+          "relative_id": 1,
+          "rx_delta": null,
+          "tick": 8,
+          "veto": "arm_busy"
+        },
+        "row": 1
+      },
+      "first_discrete_difference": {
+        "field": "event",
+        "left": "submit",
+        "left_action": {
+          "epoch": 1,
+          "event": "submit",
+          "level": "drive",
+          "op": 1,
+          "phase": "DESCEND_GRASP",
+          "relative_id": 1,
+          "veto": null
+        },
+        "right": "withdrawn",
+        "right_action": {
+          "epoch": 1,
+          "event": "withdrawn",
+          "level": null,
+          "op": 1,
+          "phase": "DESCEND_GRASP",
+          "relative_id": 1,
+          "veto": "arm_busy"
+        },
+        "row": 1
+      },
+      "first_payload_difference": {
+        "field": "payload",
+        "left": "06394b7248bca03fb1df1e4a7c366bbf6850a53d98279abfcdccccccccccdc3f00000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "left_action": {
+          "payload": "06394b7248bca03fb1df1e4a7c366bbf6850a53d98279abfcdccccccccccdc3f00000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "right": "66645ce9f4c1a03fa9c3fbcdcc366bbf902c1f0a64229abfcdccccccccccdc3f00000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "right_action": {
+          "payload": "66645ce9f4c1a03fa9c3fbcdcc366bbf902c1f0a64229abfcdccccccccccdc3f00000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "row": 0
+      },
+      "matched": false,
+      "ordinal": 2,
+      "status": "conditional",
+      "streams": {
+        "authority": {
+          "counts": [
+            6,
+            6
+          ],
+          "equal": true,
+          "first": null,
+          "sha256": [
+            "9207d662844da6f7ba77b532cabcba098047b306e0b571892ec5c542358f7eb3",
+            "9207d662844da6f7ba77b532cabcba098047b306e0b571892ec5c542358f7eb3"
+          ]
+        },
+        "controls": {
+          "counts": [
+            3122,
+            3124
+          ],
+          "equal": false,
+          "first": {
+            "field": 7,
+            "left": 12.870000000000967,
+            "right": 11.570000000000533,
+            "row": 2574
+          },
+          "sha256": [
+            "5f7a2d7ff6030c224b4ea6d23cd15efce231ac1e91d2686e141197bc142ccc5e",
+            "080bc620c97f57db10d7462f7e2f107530acba82108d49ff1444b7f917953e31"
+          ]
+        },
+        "fsm": {
+          "counts": [
+            405,
+            405
+          ],
+          "equal": false,
+          "first": {
+            "field": "tick",
+            "left": 137,
+            "right": 138,
+            "row": 132
+          },
+          "sha256": [
+            "a3043fb4c19f6f7880a44dec6cc98c2f2efa3ef4234f856e129ed0e346284969",
+            "3ae7594d402999ec9fa08d03d3cad30c10e5a08330ddf6a72675dbddd1bc00f4"
+          ]
+        },
+        "gates": {
+          "counts": [
+            5,
+            5
+          ],
+          "equal": false,
+          "first": {
+            "field": "latest_tick",
+            "left": 136,
+            "right": 137,
+            "row": 2
+          },
+          "sha256": [
+            "c7f6fe4604e8cbdb23846b2e2cc3a95c32217645c73d4fa3b80bf487840eb9d2",
+            "d615917186c6d7a86dd25ea45aad54c32888df3bf900c215012b00c7ef81aa56"
+          ]
+        },
+        "observed": {
+          "counts": [
+            405,
+            405
+          ],
+          "equal": false,
+          "first": {
+            "field": "tick",
+            "left": 137,
+            "right": 138,
+            "row": 132
+          },
+          "sha256": [
+            "22e23052f81ea9ec823ae38f459d7c25f2f590cfc079c4ddf71ea6018256eb85",
+            "aa0d6f7cfdbc474a35adc02f7f1e9e7d2241e3988fd14c59f86bc405ff8c8ff8"
+          ]
+        },
+        "pre_drain": {
+          "counts": [
+            1,
+            1
+          ],
+          "equal": false,
+          "first": {
+            "field": 0,
+            "left": 7805.0,
+            "right": 7810.0,
+            "row": 0
+          },
+          "sha256": [
+            "6d4d83a0a4d0ce439e69033ea3491bcc06ce47c5e88a2084e779bb8e3ba6bff8",
+            "1ac3627d46ec186547acdc5a990128e9ae86a403b5a5059ea471818300e26d21"
+          ]
+        },
+        "receipts": {
+          "counts": [
+            5,
+            5
+          ],
+          "equal": false,
+          "first": {
+            "field": "tick",
+            "left": "137",
+            "right": "138",
+            "row": 2
+          },
+          "sha256": [
+            "7b9367b980c40d6d01ec7cee2cff579a1685eee100d209057246d1bb91f40278",
+            "9a16c228c666bc289fff34b0c12198e7d6b874785b9b5feee35f4efd2681c8c4"
+          ]
+        },
+        "states": {
+          "counts": [
+            7805,
+            7810
+          ],
+          "equal": false,
+          "first": {
+            "field": 39,
+            "left": -0.005710299611372149,
+            "right": 0.029441360830980146,
+            "row": 6435
+          },
+          "sha256": [
+            "e6c4518e2b4037860ff7b154c635079df13d110325ca657324e84f2e02b9ab75",
+            "7b916e0d2072bbe6a898403fafb35c6a2a0f9f166c52a1e93023a52f5a5049f5"
+          ]
+        },
+        "visible": {
+          "counts": [
+            412,
+            413
+          ],
+          "equal": false,
+          "first": {
+            "field": 6,
+            "left": 1003.0,
+            "right": 1002.0,
+            "row": 138
+          },
+          "sha256": [
+            "c9d6b86e56f9a1469d09e17d511d0fb24356946dfb4e22482394c2fb962c66c5",
+            "f9b7d5f616f63d1faced195f5ec4b7837b147222014a9fac0bc777b8297c1d15"
+          ]
+        }
+      }
+    },
+    "comparison_axis": "phase",
+    "delta_second_minus_first": {
+      "claim_tick": 6,
+      "credible_on_time_claim": 0,
+      "dual_error_mm": -0.01867464130355523,
+      "effective_descents": 0,
+      "full_acceptance": 0,
+      "lift": 0,
+      "physical_window_42": 0,
+      "slack_ms": -60,
+      "terminal_busy_count": 0
+    },
+    "no_scheduler_action_change": null,
+    "phase_prediction_rejected": false,
+    "runs": [
+      "b4_02",
+      "b4_05"
+    ],
+    "same_state_comparison": false,
+    "status": "conditional",
+    "unchanged_chain": false
+  },
+  {
+    "both_achieved": true,
+    "comparison": {
+      "action_changed": true,
+      "cells": [
+        {
+          "action_complete": true,
+          "cid": 1006,
+          "epoch": 1,
+          "fsm_prefix_sha256": "01220e3ef1ff2172d0787a4684d96bc5fabdcf0eb7e994464ae010413aa1c329",
+          "run_id": "b4_10",
+          "seal": "03b3e52f9a75324f2ef39c2871924aa410cd29f9e0db212de865ec2cb52216fc",
+          "target_tick": 412,
+          "visibility_complete": true
+        },
+        {
+          "action_complete": true,
+          "cid": 1006,
+          "epoch": 1,
+          "fsm_prefix_sha256": "d9a8627b9685a2e02d39eed3db9f680f3f8a9197293ced3ab702d41234c88771",
+          "run_id": "b4_05",
+          "seal": "e54355baa737c726d180edd7384a105568ec5ae71c77be257095d3d15556dc1b",
+          "target_tick": 412,
+          "visibility_complete": true
+        }
+      ],
+      "discrete_changed": false,
+      "first_action_difference": {
+        "field": "tick",
+        "left": 7,
+        "left_action": {
+          "apply_delta": null,
+          "epoch": 1,
+          "event": "withdrawn",
+          "level": null,
+          "op": 1,
+          "phase": "DESCEND_GRASP",
+          "relative_id": 1,
+          "rx_delta": null,
+          "tick": 7,
+          "veto": "arm_busy"
+        },
+        "right": 8,
+        "right_action": {
+          "apply_delta": null,
+          "epoch": 1,
+          "event": "withdrawn",
+          "level": null,
+          "op": 1,
+          "phase": "DESCEND_GRASP",
+          "relative_id": 1,
+          "rx_delta": null,
+          "tick": 8,
+          "veto": "arm_busy"
+        },
+        "row": 1
+      },
+      "first_discrete_difference": null,
+      "first_payload_difference": {
+        "field": "payload",
+        "left": "8f2e9fc57cada03f9ecc0a1ba7f56abff8ff50c4ad3f9abfcdccccccccccdc3f00000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "left_action": {
+          "payload": "8f2e9fc57cada03f9ecc0a1ba7f56abff8ff50c4ad3f9abfcdccccccccccdc3f00000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "right": "66645ce9f4c1a03fa9c3fbcdcc366bbf902c1f0a64229abfcdccccccccccdc3f00000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "right_action": {
+          "payload": "66645ce9f4c1a03fa9c3fbcdcc366bbf902c1f0a64229abfcdccccccccccdc3f00000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "row": 0
+      },
+      "matched": false,
+      "ordinal": 2,
+      "status": "conditional",
+      "streams": {
+        "authority": {
+          "counts": [
+            6,
+            6
+          ],
+          "equal": true,
+          "first": null,
+          "sha256": [
+            "9207d662844da6f7ba77b532cabcba098047b306e0b571892ec5c542358f7eb3",
+            "9207d662844da6f7ba77b532cabcba098047b306e0b571892ec5c542358f7eb3"
+          ]
+        },
+        "controls": {
+          "counts": [
+            3124,
+            3124
+          ],
+          "equal": false,
+          "first": {
+            "field": 7,
+            "left": 12.870000000000967,
+            "right": 11.570000000000533,
+            "row": 2574
+          },
+          "sha256": [
+            "92c96fa5aa458add181df7384270f97bd27837ce3d869fe85573d16615fcee7f",
+            "080bc620c97f57db10d7462f7e2f107530acba82108d49ff1444b7f917953e31"
+          ]
+        },
+        "fsm": {
+          "counts": [
+            404,
+            405
+          ],
+          "equal": false,
+          "first": {
+            "field": "tick",
+            "left": 137,
+            "right": 138,
+            "row": 132
+          },
+          "sha256": [
+            "78b7c1cbeb64e3bae60c536da5b6f4a58d5d4487e58bdbacc7c5eae88ddd04c8",
+            "3ae7594d402999ec9fa08d03d3cad30c10e5a08330ddf6a72675dbddd1bc00f4"
+          ]
+        },
+        "gates": {
+          "counts": [
+            5,
+            5
+          ],
+          "equal": false,
+          "first": {
+            "field": "latest_tick",
+            "left": 136,
+            "right": 137,
+            "row": 2
+          },
+          "sha256": [
+            "a469cdb66dba00b5691143c777afe0c0ffd577b2904a98979fa99f9733e88894",
+            "d615917186c6d7a86dd25ea45aad54c32888df3bf900c215012b00c7ef81aa56"
+          ]
+        },
+        "observed": {
+          "counts": [
+            404,
+            405
+          ],
+          "equal": false,
+          "first": {
+            "field": "tick",
+            "left": 137,
+            "right": 138,
+            "row": 132
+          },
+          "sha256": [
+            "6bca781ac94d8e67a68a39716a9a9f7e479cb263646ee775250f301c5f83d2eb",
+            "aa0d6f7cfdbc474a35adc02f7f1e9e7d2241e3988fd14c59f86bc405ff8c8ff8"
+          ]
+        },
+        "pre_drain": {
+          "counts": [
+            1,
+            1
+          ],
+          "equal": false,
+          "first": {
+            "field": 8,
+            "left": 0.019214536648700924,
+            "right": 0.01922467276244562,
+            "row": 0
+          },
+          "sha256": [
+            "95334482ea95318d819c3b207905f052e75f3b861c6e9e4e417be545c381d962",
+            "1ac3627d46ec186547acdc5a990128e9ae86a403b5a5059ea471818300e26d21"
+          ]
+        },
+        "receipts": {
+          "counts": [
+            5,
+            5
+          ],
+          "equal": false,
+          "first": {
+            "field": "tick",
+            "left": "137",
+            "right": "138",
+            "row": 2
+          },
+          "sha256": [
+            "1f34c25831aa24c01253b137053db40495be2b5b3b788234a1fc3bafabacf2a5",
+            "9a16c228c666bc289fff34b0c12198e7d6b874785b9b5feee35f4efd2681c8c4"
+          ]
+        },
+        "states": {
+          "counts": [
+            7810,
+            7810
+          ],
+          "equal": false,
+          "first": {
+            "field": 39,
+            "left": -0.005710299611372149,
+            "right": 0.029441360830980146,
+            "row": 6435
+          },
+          "sha256": [
+            "722952595c02574045213f512128ee9feedb21f766b44235508d966ad1cb90f0",
+            "7b916e0d2072bbe6a898403fafb35c6a2a0f9f166c52a1e93023a52f5a5049f5"
+          ]
+        },
+        "visible": {
+          "counts": [
+            413,
+            413
+          ],
+          "equal": false,
+          "first": {
+            "field": 6,
+            "left": 1003.0,
+            "right": 1002.0,
+            "row": 138
+          },
+          "sha256": [
+            "4f31c8bc9c4aaf379feb8a860f9ef9279794a44f0e4eb8a0ad3a061ab0cd3790",
+            "f9b7d5f616f63d1faced195f5ec4b7837b147222014a9fac0bc777b8297c1d15"
+          ]
+        }
+      }
+    },
+    "comparison_axis": "phase",
+    "delta_second_minus_first": {
+      "claim_tick": 2,
+      "credible_on_time_claim": 0,
+      "dual_error_mm": 0.018906592320595994,
+      "effective_descents": 0,
+      "full_acceptance": 0,
+      "lift": 0,
+      "physical_window_42": 0,
+      "slack_ms": -20,
+      "terminal_busy_count": 0
+    },
+    "no_scheduler_action_change": null,
+    "phase_prediction_rejected": false,
+    "runs": [
+      "b4_10",
+      "b4_05"
+    ],
+    "same_state_comparison": false,
+    "status": "conditional",
+    "unchanged_chain": false
+  },
+  {
+    "both_achieved": true,
+    "comparison": {
+      "action_changed": true,
+      "cells": [
+        {
+          "action_complete": true,
+          "cid": 1009,
+          "epoch": 1,
+          "fsm_prefix_sha256": "a51c2172e7ad9f70938d616e54abe07b2d21d2db882c85176a1deaf5f50c6ea0",
+          "run_id": "b4_07",
+          "seal": "9210a484112fd269e4876ede2123694d9abc23c2b3824cbdc378071eb0988088",
+          "target_tick": 554,
+          "visibility_complete": true
+        },
+        {
+          "action_complete": true,
+          "cid": 1009,
+          "epoch": 1,
+          "fsm_prefix_sha256": "92e38e8e30ce17186550fb9ebe81fced596de5ce8aae84aaa0ab75046e5a1ccf",
+          "run_id": "b4_04",
+          "seal": "1f3908fb2be7f2000c17193862f0fdfaddce3505790da0c626d9ed85728db7db",
+          "target_tick": 553,
+          "visibility_complete": true
+        }
+      ],
+      "discrete_changed": true,
+      "first_action_difference": {
+        "field": "tick",
+        "left": 51,
+        "left_action": {
+          "apply_delta": null,
+          "epoch": 1,
+          "event": null,
+          "level": null,
+          "op": 0,
+          "phase": "CLOSE_GRIP",
+          "relative_id": null,
+          "rx_delta": null,
+          "tick": 51,
+          "veto": null
+        },
+        "right": 7,
+        "right_action": {
+          "apply_delta": null,
+          "epoch": 1,
+          "event": "busy",
+          "level": "rejected",
+          "op": 1,
+          "phase": "DESCEND_GRASP",
+          "relative_id": 1,
+          "rx_delta": 9,
+          "tick": 7,
+          "veto": null
+        },
+        "row": 1
+      },
+      "first_discrete_difference": {
+        "field": "op",
+        "left": 0,
+        "left_action": {
+          "epoch": 1,
+          "event": null,
+          "level": null,
+          "op": 0,
+          "phase": "CLOSE_GRIP",
+          "relative_id": null,
+          "veto": null
+        },
+        "right": 1,
+        "right_action": {
+          "epoch": 1,
+          "event": "busy",
+          "level": "rejected",
+          "op": 1,
+          "phase": "DESCEND_GRASP",
+          "relative_id": 1,
+          "veto": null
+        },
+        "row": 1
+      },
+      "first_payload_difference": {
+        "field": "payload",
+        "left": "94a91ffddfe156bfb4d10706ce8f6cbf93e595f17649893fcdccccccccccdc3f00000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "left_action": {
+          "payload": "94a91ffddfe156bfb4d10706ce8f6cbf93e595f17649893fcdccccccccccdc3f00000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "right": "36af2ab7562057bf140a1ae9d2786cbf563aa8eb8037893fcdccccccccccdc3f00000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "right_action": {
+          "payload": "36af2ab7562057bf140a1ae9d2786cbf563aa8eb8037893fcdccccccccccdc3f00000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "row": 0
+      },
+      "matched": false,
+      "ordinal": 5,
+      "status": "conditional",
+      "streams": {
+        "authority": {
+          "counts": [
+            9,
+            9
+          ],
+          "equal": true,
+          "first": null,
+          "sha256": [
+            "b9ba1a9b824042ee1922e6ba6ef6fb0da7bbff3c9eaa6536056100f57f91f588",
+            "b9ba1a9b824042ee1922e6ba6ef6fb0da7bbff3c9eaa6536056100f57f91f588"
+          ]
+        },
+        "controls": {
+          "counts": [
+            3408,
+            3406
+          ],
+          "equal": false,
+          "first": {
+            "field": 7,
+            "left": 15.640000000001892,
+            "right": 16.11000000000195,
+            "row": 3222
+          },
+          "sha256": [
+            "e7c44f65606805c088b6e5e308738069860d4032013ebf69c07fb1333ffba2a6",
+            "d0290a5dc45e92b87fd4aebcdda5d093e20cee12d3cbf02f7f27e1b86db9624a"
+          ]
+        },
+        "fsm": {
+          "counts": [
+            542,
+            539
+          ],
+          "equal": false,
+          "first": {
+            "field": "tick",
+            "left": 258,
+            "right": 259,
+            "row": 252
+          },
+          "sha256": [
+            "cdc11f6bd027d5e3101f670e340716aef24d7b1d88198b2ee4f998468f2ed499",
+            "28f86f451434d58e6d812c2d5128412ce127558596a104bd6dee5ce90dd72f8b"
+          ]
+        },
+        "gates": {
+          "counts": [
+            8,
+            8
+          ],
+          "equal": false,
+          "first": {
+            "field": "latest_tick",
+            "left": 413,
+            "right": 412,
+            "row": 5
+          },
+          "sha256": [
+            "410ec53de239c877ca67da1b8c8ce967672330bf1e701236fe0164d9c82120ae",
+            "e44b3ca5311d1c295c6db98da53378d37848711c9052a2842f80e53941d36f23"
+          ]
+        },
+        "observed": {
+          "counts": [
+            542,
+            539
+          ],
+          "equal": false,
+          "first": {
+            "field": "tick",
+            "left": 258,
+            "right": 259,
+            "row": 252
+          },
+          "sha256": [
+            "ceb82ef955350435f5b95af54fb9ee2917b401d1fa6882e004d9ceeaa1000740",
+            "97500becbbcd12d40bd27c1285535f14f3982606666e17f0f6e8931182c4e863"
+          ]
+        },
+        "pre_drain": {
+          "counts": [
+            1,
+            1
+          ],
+          "equal": false,
+          "first": {
+            "field": 0,
+            "left": 8520.0,
+            "right": 8515.0,
+            "row": 0
+          },
+          "sha256": [
+            "069be4a2148ecefa3095d0ad9117b823654e5aca921b488855dc375c3a79bdbb",
+            "4a465ca79db4a05f62d4f4344d5712dfe95a2e1f8980aaa84977f98f73a6cd02"
+          ]
+        },
+        "receipts": {
+          "counts": [
+            8,
+            8
+          ],
+          "equal": false,
+          "first": {
+            "field": "tick",
+            "left": "462",
+            "right": "461",
+            "row": 6
+          },
+          "sha256": [
+            "3cf1159af9a0023d7c0d7223e60be3792e901702018d82063856a5ece28512d5",
+            "3f83680f650fdab12e6694c9bedd944e3d364989036bf8d0705bea68a4beeb66"
+          ]
+        },
+        "states": {
+          "counts": [
+            8520,
+            8515
+          ],
+          "equal": false,
+          "first": {
+            "field": 39,
+            "left": 0.054035029230638854,
+            "right": 0.07683715116791379,
+            "row": 8055
+          },
+          "sha256": [
+            "fa11e037fee6ff0b367394c1eeff789fc3a6e60d832892f2e69289712064a6a5",
+            "168d6d21a1bb2470fcac35e248800c7b488576292f1c9a60c5df1b4bb737a067"
+          ]
+        },
+        "visible": {
+          "counts": [
+            555,
+            554
+          ],
+          "equal": false,
+          "first": {
+            "field": 6,
+            "left": 1006.0,
+            "right": 1007.0,
+            "row": 462
+          },
+          "sha256": [
+            "32da12f270d49297653456a0d6435190ecdbd7e5843b2e494a2b7ceea5078a1d",
+            "ab13a53e990b01db900a399eb39d28db9e25bb18c9cda421d121a3d9423adf1c"
+          ]
+        }
+      }
+    },
+    "comparison_axis": "phase",
+    "delta_second_minus_first": {
+      "claim_tick": -1,
+      "credible_on_time_claim": 0,
+      "dual_error_mm": -0.0047609018427552385,
+      "effective_descents": 0,
+      "full_acceptance": -1,
+      "lift": 0,
+      "physical_window_42": 0,
+      "slack_ms": 10,
+      "terminal_busy_count": 1
+    },
+    "no_scheduler_action_change": null,
+    "phase_prediction_rejected": false,
+    "runs": [
+      "b4_07",
+      "b4_04"
+    ],
+    "same_state_comparison": false,
+    "status": "conditional",
+    "unchanged_chain": false
+  },
+  {
+    "both_achieved": true,
+    "comparison": {
+      "action_changed": true,
+      "cells": [
+        {
+          "action_complete": true,
+          "cid": 1009,
+          "epoch": 1,
+          "fsm_prefix_sha256": "a51c2172e7ad9f70938d616e54abe07b2d21d2db882c85176a1deaf5f50c6ea0",
+          "run_id": "b4_07",
+          "seal": "9210a484112fd269e4876ede2123694d9abc23c2b3824cbdc378071eb0988088",
+          "target_tick": 554,
+          "visibility_complete": true
+        },
+        {
+          "action_complete": true,
+          "cid": 1009,
+          "epoch": 1,
+          "fsm_prefix_sha256": "679f2e8d8cc76ac7f96b08171cb6abf483cbe7fcbf1f33e525a8eaeb6ff3a7ed",
+          "run_id": "b4_12",
+          "seal": "ec1eec44df51c199f62d83a2c0e008e691ccaf5b7c0a44534a63bab26c8d41ed",
+          "target_tick": 556,
+          "visibility_complete": true
+        }
+      ],
+      "discrete_changed": true,
+      "first_action_difference": {
+        "field": "tick",
+        "left": 51,
+        "left_action": {
+          "apply_delta": null,
+          "epoch": 1,
+          "event": null,
+          "level": null,
+          "op": 0,
+          "phase": "CLOSE_GRIP",
+          "relative_id": null,
+          "rx_delta": null,
+          "tick": 51,
+          "veto": null
+        },
+        "right": 8,
+        "right_action": {
+          "apply_delta": null,
+          "epoch": 1,
+          "event": "busy",
+          "level": "rejected",
+          "op": 1,
+          "phase": "DESCEND_GRASP",
+          "relative_id": 1,
+          "rx_delta": 11,
+          "tick": 8,
+          "veto": null
+        },
+        "row": 1
+      },
+      "first_discrete_difference": {
+        "field": "op",
+        "left": 0,
+        "left_action": {
+          "epoch": 1,
+          "event": null,
+          "level": null,
+          "op": 0,
+          "phase": "CLOSE_GRIP",
+          "relative_id": null,
+          "veto": null
+        },
+        "right": 1,
+        "right_action": {
+          "epoch": 1,
+          "event": "busy",
+          "level": "rejected",
+          "op": 1,
+          "phase": "DESCEND_GRASP",
+          "relative_id": 1,
+          "veto": null
+        },
+        "row": 1
+      },
+      "first_payload_difference": {
+        "field": "payload",
+        "left": "94a91ffddfe156bfb4d10706ce8f6cbf93e595f17649893fcdccccccccccdc3f00000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "left_action": {
+          "payload": "94a91ffddfe156bfb4d10706ce8f6cbf93e595f17649893fcdccccccccccdc3f00000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "right": "db9011489d1a58bfe3305d7a43fe6cbf40108699d7a6893fcdccccccccccdc3f00000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "right_action": {
+          "payload": "db9011489d1a58bfe3305d7a43fe6cbf40108699d7a6893fcdccccccccccdc3f00000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "row": 0
+      },
+      "matched": false,
+      "ordinal": 5,
+      "status": "conditional",
+      "streams": {
+        "authority": {
+          "counts": [
+            9,
+            9
+          ],
+          "equal": true,
+          "first": null,
+          "sha256": [
+            "b9ba1a9b824042ee1922e6ba6ef6fb0da7bbff3c9eaa6536056100f57f91f588",
+            "b9ba1a9b824042ee1922e6ba6ef6fb0da7bbff3c9eaa6536056100f57f91f588"
+          ]
+        },
+        "controls": {
+          "counts": [
+            3408,
+            3412
+          ],
+          "equal": false,
+          "first": {
+            "field": 6,
+            "left": 51.0,
+            "right": 1.0,
+            "row": 2314
+          },
+          "sha256": [
+            "e7c44f65606805c088b6e5e308738069860d4032013ebf69c07fb1333ffba2a6",
+            "ff3a9e9906382701f4afcd2c22220bbd6ad7baacfa4ca6fb8b03e845bbae5040"
+          ]
+        },
+        "fsm": {
+          "counts": [
+            542,
+            536
+          ],
+          "equal": false,
+          "first": {
+            "field": "tick",
+            "left": 4,
+            "right": 5,
+            "row": 1
+          },
+          "sha256": [
+            "cdc11f6bd027d5e3101f670e340716aef24d7b1d88198b2ee4f998468f2ed499",
+            "5400c156c7d566edd0f06be1ad685450ced2a472e637df89077971496017b446"
+          ]
+        },
+        "gates": {
+          "counts": [
+            8,
+            8
+          ],
+          "equal": false,
+          "first": {
+            "field": "latest_tick",
+            "left": 3,
+            "right": 4,
+            "row": 0
+          },
+          "sha256": [
+            "410ec53de239c877ca67da1b8c8ce967672330bf1e701236fe0164d9c82120ae",
+            "0bfb2fe840c4ed97e8e07acb288da4595a8d3f83485766b7a8c4b3c5a0fd0555"
+          ]
+        },
+        "observed": {
+          "counts": [
+            542,
+            536
+          ],
+          "equal": false,
+          "first": {
+            "field": "tick",
+            "left": 4,
+            "right": 5,
+            "row": 1
+          },
+          "sha256": [
+            "ceb82ef955350435f5b95af54fb9ee2917b401d1fa6882e004d9ceeaa1000740",
+            "998d372cf79792eb4f20b0cd96ffce63e1a1053bfc3b1d9f01f1a364bf85a41f"
+          ]
+        },
+        "pre_drain": {
+          "counts": [
+            1,
+            1
+          ],
+          "equal": false,
+          "first": {
+            "field": 0,
+            "left": 8520.0,
+            "right": 8530.0,
+            "row": 0
+          },
+          "sha256": [
+            "069be4a2148ecefa3095d0ad9117b823654e5aca921b488855dc375c3a79bdbb",
+            "7ce9106393663c5c6c0987cbd0333d885648036c515fa578bcc8ea57a47ddd38"
+          ]
+        },
+        "receipts": {
+          "counts": [
+            8,
+            8
+          ],
+          "equal": false,
+          "first": {
+            "field": "tick",
+            "left": "4",
+            "right": "5",
+            "row": 0
+          },
+          "sha256": [
+            "3cf1159af9a0023d7c0d7223e60be3792e901702018d82063856a5ece28512d5",
+            "fc8585b4c0a628d59ccf6849ff1503c923b14a97a04429fe35e4dc7326dfa08f"
+          ]
+        },
+        "states": {
+          "counts": [
+            8520,
+            8530
+          ],
+          "equal": false,
+          "first": {
+            "field": 39,
+            "left": -0.0073568340562269125,
+            "right": 0.02674085980430394,
+            "row": 5785
+          },
+          "sha256": [
+            "fa11e037fee6ff0b367394c1eeff789fc3a6e60d832892f2e69289712064a6a5",
+            "356e5eb56d1e54a85637419888efd424e8946b8a21340405d8e8b9152e9288ea"
+          ]
+        },
+        "visible": {
+          "counts": [
+            555,
+            557
+          ],
+          "equal": false,
+          "first": {
+            "field": 6,
+            "left": 1002.0,
+            "right": 0.0,
+            "row": 8
+          },
+          "sha256": [
+            "32da12f270d49297653456a0d6435190ecdbd7e5843b2e494a2b7ceea5078a1d",
+            "812a5b08cfe25d4ab1a2cfdf2cca3b9dff194a0621b2c9a044f339a7c10e34c9"
+          ]
+        }
+      }
+    },
+    "comparison_axis": "phase",
+    "delta_second_minus_first": {
+      "claim_tick": 99,
+      "credible_on_time_claim": 0,
+      "dual_error_mm": -0.022591017429724136,
+      "effective_descents": 0,
+      "full_acceptance": -1,
+      "lift": 0,
+      "physical_window_42": 0,
+      "slack_ms": -990,
+      "terminal_busy_count": 1
+    },
+    "no_scheduler_action_change": null,
+    "phase_prediction_rejected": false,
+    "runs": [
+      "b4_07",
+      "b4_12"
+    ],
+    "same_state_comparison": false,
+    "status": "conditional",
+    "unchanged_chain": false
+  },
+  {
+    "both_achieved": true,
+    "comparison": {
+      "action_changed": true,
+      "cells": [
+        {
+          "action_complete": true,
+          "cid": 1009,
+          "epoch": 1,
+          "fsm_prefix_sha256": "92e38e8e30ce17186550fb9ebe81fced596de5ce8aae84aaa0ab75046e5a1ccf",
+          "run_id": "b4_04",
+          "seal": "1f3908fb2be7f2000c17193862f0fdfaddce3505790da0c626d9ed85728db7db",
+          "target_tick": 553,
+          "visibility_complete": true
+        },
+        {
+          "action_complete": true,
+          "cid": 1009,
+          "epoch": 1,
+          "fsm_prefix_sha256": "679f2e8d8cc76ac7f96b08171cb6abf483cbe7fcbf1f33e525a8eaeb6ff3a7ed",
+          "run_id": "b4_12",
+          "seal": "ec1eec44df51c199f62d83a2c0e008e691ccaf5b7c0a44534a63bab26c8d41ed",
+          "target_tick": 556,
+          "visibility_complete": true
+        }
+      ],
+      "discrete_changed": false,
+      "first_action_difference": {
+        "field": "tick",
+        "left": 7,
+        "left_action": {
+          "apply_delta": null,
+          "epoch": 1,
+          "event": "busy",
+          "level": "rejected",
+          "op": 1,
+          "phase": "DESCEND_GRASP",
+          "relative_id": 1,
+          "rx_delta": 9,
+          "tick": 7,
+          "veto": null
+        },
+        "right": 8,
+        "right_action": {
+          "apply_delta": null,
+          "epoch": 1,
+          "event": "busy",
+          "level": "rejected",
+          "op": 1,
+          "phase": "DESCEND_GRASP",
+          "relative_id": 1,
+          "rx_delta": 11,
+          "tick": 8,
+          "veto": null
+        },
+        "row": 1
+      },
+      "first_discrete_difference": null,
+      "first_payload_difference": {
+        "field": "payload",
+        "left": "36af2ab7562057bf140a1ae9d2786cbf563aa8eb8037893fcdccccccccccdc3f00000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "left_action": {
+          "payload": "36af2ab7562057bf140a1ae9d2786cbf563aa8eb8037893fcdccccccccccdc3f00000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "right": "db9011489d1a58bfe3305d7a43fe6cbf40108699d7a6893fcdccccccccccdc3f00000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "right_action": {
+          "payload": "db9011489d1a58bfe3305d7a43fe6cbf40108699d7a6893fcdccccccccccdc3f00000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "row": 0
+      },
+      "matched": false,
+      "ordinal": 5,
+      "status": "conditional",
+      "streams": {
+        "authority": {
+          "counts": [
+            9,
+            9
+          ],
+          "equal": true,
+          "first": null,
+          "sha256": [
+            "b9ba1a9b824042ee1922e6ba6ef6fb0da7bbff3c9eaa6536056100f57f91f588",
+            "b9ba1a9b824042ee1922e6ba6ef6fb0da7bbff3c9eaa6536056100f57f91f588"
+          ]
+        },
+        "controls": {
+          "counts": [
+            3406,
+            3412
+          ],
+          "equal": false,
+          "first": {
+            "field": 6,
+            "left": 51.0,
+            "right": 1.0,
+            "row": 2314
+          },
+          "sha256": [
+            "d0290a5dc45e92b87fd4aebcdda5d093e20cee12d3cbf02f7f27e1b86db9624a",
+            "ff3a9e9906382701f4afcd2c22220bbd6ad7baacfa4ca6fb8b03e845bbae5040"
+          ]
+        },
+        "fsm": {
+          "counts": [
+            539,
+            536
+          ],
+          "equal": false,
+          "first": {
+            "field": "tick",
+            "left": 4,
+            "right": 5,
+            "row": 1
+          },
+          "sha256": [
+            "28f86f451434d58e6d812c2d5128412ce127558596a104bd6dee5ce90dd72f8b",
+            "5400c156c7d566edd0f06be1ad685450ced2a472e637df89077971496017b446"
+          ]
+        },
+        "gates": {
+          "counts": [
+            8,
+            8
+          ],
+          "equal": false,
+          "first": {
+            "field": "latest_tick",
+            "left": 3,
+            "right": 4,
+            "row": 0
+          },
+          "sha256": [
+            "e44b3ca5311d1c295c6db98da53378d37848711c9052a2842f80e53941d36f23",
+            "0bfb2fe840c4ed97e8e07acb288da4595a8d3f83485766b7a8c4b3c5a0fd0555"
+          ]
+        },
+        "observed": {
+          "counts": [
+            539,
+            536
+          ],
+          "equal": false,
+          "first": {
+            "field": "tick",
+            "left": 4,
+            "right": 5,
+            "row": 1
+          },
+          "sha256": [
+            "97500becbbcd12d40bd27c1285535f14f3982606666e17f0f6e8931182c4e863",
+            "998d372cf79792eb4f20b0cd96ffce63e1a1053bfc3b1d9f01f1a364bf85a41f"
+          ]
+        },
+        "pre_drain": {
+          "counts": [
+            1,
+            1
+          ],
+          "equal": false,
+          "first": {
+            "field": 0,
+            "left": 8515.0,
+            "right": 8530.0,
+            "row": 0
+          },
+          "sha256": [
+            "4a465ca79db4a05f62d4f4344d5712dfe95a2e1f8980aaa84977f98f73a6cd02",
+            "7ce9106393663c5c6c0987cbd0333d885648036c515fa578bcc8ea57a47ddd38"
+          ]
+        },
+        "receipts": {
+          "counts": [
+            8,
+            8
+          ],
+          "equal": false,
+          "first": {
+            "field": "tick",
+            "left": "4",
+            "right": "5",
+            "row": 0
+          },
+          "sha256": [
+            "3f83680f650fdab12e6694c9bedd944e3d364989036bf8d0705bea68a4beeb66",
+            "fc8585b4c0a628d59ccf6849ff1503c923b14a97a04429fe35e4dc7326dfa08f"
+          ]
+        },
+        "states": {
+          "counts": [
+            8515,
+            8530
+          ],
+          "equal": false,
+          "first": {
+            "field": 39,
+            "left": -0.0073568340562269125,
+            "right": 0.02674085980430394,
+            "row": 5785
+          },
+          "sha256": [
+            "168d6d21a1bb2470fcac35e248800c7b488576292f1c9a60c5df1b4bb737a067",
+            "356e5eb56d1e54a85637419888efd424e8946b8a21340405d8e8b9152e9288ea"
+          ]
+        },
+        "visible": {
+          "counts": [
+            554,
+            557
+          ],
+          "equal": false,
+          "first": {
+            "field": 6,
+            "left": 1002.0,
+            "right": 0.0,
+            "row": 8
+          },
+          "sha256": [
+            "ab13a53e990b01db900a399eb39d28db9e25bb18c9cda421d121a3d9423adf1c",
+            "812a5b08cfe25d4ab1a2cfdf2cca3b9dff194a0621b2c9a044f339a7c10e34c9"
+          ]
+        }
+      }
+    },
+    "comparison_axis": "phase",
+    "delta_second_minus_first": {
+      "claim_tick": 100,
+      "credible_on_time_claim": 0,
+      "dual_error_mm": -0.017830115586968898,
+      "effective_descents": 0,
+      "full_acceptance": 0,
+      "lift": 0,
+      "physical_window_42": 0,
+      "slack_ms": -1000,
+      "terminal_busy_count": 0
+    },
+    "no_scheduler_action_change": null,
+    "phase_prediction_rejected": false,
+    "runs": [
+      "b4_04",
+      "b4_12"
+    ],
+    "same_state_comparison": false,
+    "status": "conditional",
+    "unchanged_chain": false
+  },
+  {
+    "both_achieved": true,
+    "comparison": {
+      "action_changed": true,
+      "cells": [
+        {
+          "action_complete": true,
+          "cid": 1009,
+          "epoch": 1,
+          "fsm_prefix_sha256": "82553cb11fa8c17caaa7ad78d6b4195388d0c111598e55a717e3e3dd56a1c2b1",
+          "run_id": "b4_08",
+          "seal": "c9c5c023fce7e4e92676c022ef70dfe96f326de8e7d1c0ba7f2e2c972532b25a",
+          "target_tick": 554,
+          "visibility_complete": true
+        },
+        {
+          "action_complete": true,
+          "cid": 1009,
+          "epoch": 1,
+          "fsm_prefix_sha256": "13116c370f03642a5b73832d00b9608cddc8fbe9a04a774f91e647cfbb5a91af",
+          "run_id": "b4_03",
+          "seal": "84c82bec1f5ae7834fec322869437c9912a71fcca32c80e11ca5d10262c010cb",
+          "target_tick": 552,
+          "visibility_complete": true
+        }
+      ],
+      "discrete_changed": true,
+      "first_action_difference": {
+        "field": "tick",
+        "left": 51,
+        "left_action": {
+          "apply_delta": null,
+          "epoch": 1,
+          "event": null,
+          "level": null,
+          "op": 0,
+          "phase": "CLOSE_GRIP",
+          "relative_id": null,
+          "rx_delta": null,
+          "tick": 51,
+          "veto": null
+        },
+        "right": 7,
+        "right_action": {
+          "apply_delta": null,
+          "epoch": 1,
+          "event": "withdrawn",
+          "level": null,
+          "op": 1,
+          "phase": "DESCEND_GRASP",
+          "relative_id": 1,
+          "rx_delta": null,
+          "tick": 7,
+          "veto": "arm_busy"
+        },
+        "row": 1
+      },
+      "first_discrete_difference": {
+        "field": "op",
+        "left": 0,
+        "left_action": {
+          "epoch": 1,
+          "event": null,
+          "level": null,
+          "op": 0,
+          "phase": "CLOSE_GRIP",
+          "relative_id": null,
+          "veto": null
+        },
+        "right": 1,
+        "right_action": {
+          "epoch": 1,
+          "event": "withdrawn",
+          "level": null,
+          "op": 1,
+          "phase": "DESCEND_GRASP",
+          "relative_id": 1,
+          "veto": "arm_busy"
+        },
+        "row": 1
+      },
+      "first_payload_difference": {
+        "field": "payload",
+        "left": "082bcd43944a57bf3d7e4b53a0896cbf1943d3ef3d4a893fcdccccccccccdc3f00000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "left_action": {
+          "payload": "082bcd43944a57bf3d7e4b53a0896cbf1943d3ef3d4a893fcdccccccccccdc3f00000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "right": "ccf443808c6c57bf6c3210703a8b6cbf06ccfd26b94c893fcdccccccccccdc3f00000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "right_action": {
+          "payload": "ccf443808c6c57bf6c3210703a8b6cbf06ccfd26b94c893fcdccccccccccdc3f00000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "row": 0
+      },
+      "matched": false,
+      "ordinal": 5,
+      "status": "conditional",
+      "streams": {
+        "authority": {
+          "counts": [
+            9,
+            9
+          ],
+          "equal": true,
+          "first": null,
+          "sha256": [
+            "b9ba1a9b824042ee1922e6ba6ef6fb0da7bbff3c9eaa6536056100f57f91f588",
+            "b9ba1a9b824042ee1922e6ba6ef6fb0da7bbff3c9eaa6536056100f57f91f588"
+          ]
+        },
+        "controls": {
+          "counts": [
+            3408,
+            3404
+          ],
+          "equal": false,
+          "first": {
+            "field": 6,
+            "left": 51.0,
+            "right": 1.0,
+            "row": 2312
+          },
+          "sha256": [
+            "4d9a61787a23d36257e15176c9e4183fb57f1758cd408b15d0d60991ebb6b8a9",
+            "155094cd24fa13fd10777eb294a1c69dce85e6d52a8c369d87d5260a7f249524"
+          ]
+        },
+        "fsm": {
+          "counts": [
+            541,
+            543
+          ],
+          "equal": false,
+          "first": {
+            "field": "tick",
+            "left": 3,
+            "right": 4,
+            "row": 1
+          },
+          "sha256": [
+            "7ef4e7503b92a512e5c61184661758b4b6527f37cc1f189fc190261f0f76ab17",
+            "764112d2f042f0e5168b90228656cd7e4f5a69b8601ec28f30d64bdc621d42a8"
+          ]
+        },
+        "gates": {
+          "counts": [
+            8,
+            8
+          ],
+          "equal": false,
+          "first": {
+            "field": "latest_tick",
+            "left": 2,
+            "right": 3,
+            "row": 0
+          },
+          "sha256": [
+            "63ec1206ff0c4a0075b59928746a2f057ddbd4d1d41969b0d579849a341804ab",
+            "df050bfb2e35c732c8031d1beaca75e9b304400ba23811e632c44ac66531fa84"
+          ]
+        },
+        "observed": {
+          "counts": [
+            541,
+            543
+          ],
+          "equal": false,
+          "first": {
+            "field": "tick",
+            "left": 3,
+            "right": 4,
+            "row": 1
+          },
+          "sha256": [
+            "9cd5da338aa644554cc09e22a0ce56416a9c8eb151c4ec8b866fe478a624d4af",
+            "3cc08d817902a29dc8f415f04d1f7b6b1923c11508d9ee46e695a1c284fc60f2"
+          ]
+        },
+        "pre_drain": {
+          "counts": [
+            1,
+            1
+          ],
+          "equal": false,
+          "first": {
+            "field": 0,
+            "left": 8520.0,
+            "right": 8510.0,
+            "row": 0
+          },
+          "sha256": [
+            "c86bf6a71ba1ff91c04f3e351aeb1a8c6e8dd628ca2c34fe5e221a18e1ff319d",
+            "1a4226717639092b0df3eb3850fb1dad74bbc5226441a60ac8d319f859a23474"
+          ]
+        },
+        "receipts": {
+          "counts": [
+            8,
+            8
+          ],
+          "equal": false,
+          "first": {
+            "field": "tick",
+            "left": "3",
+            "right": "4",
+            "row": 0
+          },
+          "sha256": [
+            "15fac32fadc5b268e3edffc61fc2de5dacee6777bd2ae7102e5ed377d9b70617",
+            "24f8e6e8ed329b6ed2686e92286ec998ef92162f91eaa29c492b2b4ad362c644"
+          ]
+        },
+        "states": {
+          "counts": [
+            8520,
+            8510
+          ],
+          "equal": false,
+          "first": {
+            "field": 39,
+            "left": -0.007327906099926619,
+            "right": 0.026842314447894755,
+            "row": 5780
+          },
+          "sha256": [
+            "b53533922ae1ba84d83ba87ef8b0b7517fe19dc67eb7983d3b0e80474ec6ef6f",
+            "b7f7401f2b1f9a7803b5078450393f6651d1aa5adea959a49dd002b7f8c54943"
+          ]
+        },
+        "visible": {
+          "counts": [
+            555,
+            553
+          ],
+          "equal": false,
+          "first": {
+            "field": 6,
+            "left": 1002.0,
+            "right": 0.0,
+            "row": 7
+          },
+          "sha256": [
+            "6f62a7fe2aa9e9b70fe485de6c661b20ce17fb43e4290968fda45b310c98c7a7",
+            "60c0769d704c4f8473f3693587272d362f29875e23a8d1eaa9aab74bc8647f87"
+          ]
+        }
+      }
+    },
+    "comparison_axis": "phase",
+    "delta_second_minus_first": {
+      "claim_tick": 8,
+      "credible_on_time_claim": 0,
+      "dual_error_mm": 0.005737877130247426,
+      "effective_descents": 0,
+      "full_acceptance": 0,
+      "lift": 0,
+      "physical_window_42": 0,
+      "slack_ms": -80,
+      "terminal_busy_count": 0
+    },
+    "no_scheduler_action_change": null,
+    "phase_prediction_rejected": false,
+    "runs": [
+      "b4_08",
+      "b4_03"
+    ],
+    "same_state_comparison": false,
+    "status": "conditional",
+    "unchanged_chain": false
+  },
+  {
+    "both_achieved": true,
+    "comparison": {
+      "action_changed": true,
+      "cells": [
+        {
+          "action_complete": true,
+          "cid": 1009,
+          "epoch": 1,
+          "fsm_prefix_sha256": "82553cb11fa8c17caaa7ad78d6b4195388d0c111598e55a717e3e3dd56a1c2b1",
+          "run_id": "b4_08",
+          "seal": "c9c5c023fce7e4e92676c022ef70dfe96f326de8e7d1c0ba7f2e2c972532b25a",
+          "target_tick": 554,
+          "visibility_complete": true
+        },
+        {
+          "action_complete": true,
+          "cid": 1009,
+          "epoch": 1,
+          "fsm_prefix_sha256": "6ff7b7087c127c917ed8c05a76349d9946a3ed09a836ef60585edb0d933c3bd9",
+          "run_id": "b4_11",
+          "seal": "b5acae113dd232d8ccc64867643f8bc13f07b4099a112bd0406c12e5ce9f37ad",
+          "target_tick": 552,
+          "visibility_complete": true
+        }
+      ],
+      "discrete_changed": true,
+      "first_action_difference": {
+        "field": "tick",
+        "left": 51,
+        "left_action": {
+          "apply_delta": null,
+          "epoch": 1,
+          "event": null,
+          "level": null,
+          "op": 0,
+          "phase": "CLOSE_GRIP",
+          "relative_id": null,
+          "rx_delta": null,
+          "tick": 51,
+          "veto": null
+        },
+        "right": 8,
+        "right_action": {
+          "apply_delta": null,
+          "epoch": 1,
+          "event": "withdrawn",
+          "level": null,
+          "op": 1,
+          "phase": "DESCEND_GRASP",
+          "relative_id": 1,
+          "rx_delta": null,
+          "tick": 8,
+          "veto": "arm_busy"
+        },
+        "row": 1
+      },
+      "first_discrete_difference": {
+        "field": "op",
+        "left": 0,
+        "left_action": {
+          "epoch": 1,
+          "event": null,
+          "level": null,
+          "op": 0,
+          "phase": "CLOSE_GRIP",
+          "relative_id": null,
+          "veto": null
+        },
+        "right": 1,
+        "right_action": {
+          "epoch": 1,
+          "event": "withdrawn",
+          "level": null,
+          "op": 1,
+          "phase": "DESCEND_GRASP",
+          "relative_id": 1,
+          "veto": "arm_busy"
+        },
+        "row": 1
+      },
+      "first_payload_difference": {
+        "field": "payload",
+        "left": "082bcd43944a57bf3d7e4b53a0896cbf1943d3ef3d4a893fcdccccccccccdc3f00000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "left_action": {
+          "payload": "082bcd43944a57bf3d7e4b53a0896cbf1943d3ef3d4a893fcdccccccccccdc3f00000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "right": "ccf443808c6c57bf6c3210703a8b6cbf06ccfd26b94c893fcdccccccccccdc3f00000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "right_action": {
+          "payload": "ccf443808c6c57bf6c3210703a8b6cbf06ccfd26b94c893fcdccccccccccdc3f00000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "row": 0
+      },
+      "matched": false,
+      "ordinal": 5,
+      "status": "conditional",
+      "streams": {
+        "authority": {
+          "counts": [
+            9,
+            9
+          ],
+          "equal": true,
+          "first": null,
+          "sha256": [
+            "b9ba1a9b824042ee1922e6ba6ef6fb0da7bbff3c9eaa6536056100f57f91f588",
+            "b9ba1a9b824042ee1922e6ba6ef6fb0da7bbff3c9eaa6536056100f57f91f588"
+          ]
+        },
+        "controls": {
+          "counts": [
+            3408,
+            3404
+          ],
+          "equal": false,
+          "first": {
+            "field": 6,
+            "left": 51.0,
+            "right": 1.0,
+            "row": 2312
+          },
+          "sha256": [
+            "4d9a61787a23d36257e15176c9e4183fb57f1758cd408b15d0d60991ebb6b8a9",
+            "155094cd24fa13fd10777eb294a1c69dce85e6d52a8c369d87d5260a7f249524"
+          ]
+        },
+        "fsm": {
+          "counts": [
+            541,
+            542
+          ],
+          "equal": false,
+          "first": {
+            "field": "tick",
+            "left": 3,
+            "right": 4,
+            "row": 1
+          },
+          "sha256": [
+            "7ef4e7503b92a512e5c61184661758b4b6527f37cc1f189fc190261f0f76ab17",
+            "29e6428909f7c4a39c7355f39724ffc24269c4910532c766256359c65a2037d2"
+          ]
+        },
+        "gates": {
+          "counts": [
+            8,
+            8
+          ],
+          "equal": false,
+          "first": {
+            "field": "latest_tick",
+            "left": 2,
+            "right": 3,
+            "row": 0
+          },
+          "sha256": [
+            "63ec1206ff0c4a0075b59928746a2f057ddbd4d1d41969b0d579849a341804ab",
+            "df050bfb2e35c732c8031d1beaca75e9b304400ba23811e632c44ac66531fa84"
+          ]
+        },
+        "observed": {
+          "counts": [
+            541,
+            542
+          ],
+          "equal": false,
+          "first": {
+            "field": "tick",
+            "left": 3,
+            "right": 4,
+            "row": 1
+          },
+          "sha256": [
+            "9cd5da338aa644554cc09e22a0ce56416a9c8eb151c4ec8b866fe478a624d4af",
+            "d6f0edbc72769cd9e9aa8d90fcd2bf0bb2fd9dca5bf7d403c4bd0c7020747aab"
+          ]
+        },
+        "pre_drain": {
+          "counts": [
+            1,
+            1
+          ],
+          "equal": false,
+          "first": {
+            "field": 0,
+            "left": 8520.0,
+            "right": 8510.0,
+            "row": 0
+          },
+          "sha256": [
+            "c86bf6a71ba1ff91c04f3e351aeb1a8c6e8dd628ca2c34fe5e221a18e1ff319d",
+            "1a4226717639092b0df3eb3850fb1dad74bbc5226441a60ac8d319f859a23474"
+          ]
+        },
+        "receipts": {
+          "counts": [
+            8,
+            8
+          ],
+          "equal": false,
+          "first": {
+            "field": "tick",
+            "left": "3",
+            "right": "4",
+            "row": 0
+          },
+          "sha256": [
+            "15fac32fadc5b268e3edffc61fc2de5dacee6777bd2ae7102e5ed377d9b70617",
+            "24f8e6e8ed329b6ed2686e92286ec998ef92162f91eaa29c492b2b4ad362c644"
+          ]
+        },
+        "states": {
+          "counts": [
+            8520,
+            8510
+          ],
+          "equal": false,
+          "first": {
+            "field": 39,
+            "left": -0.007327906099926619,
+            "right": 0.026842314447894755,
+            "row": 5780
+          },
+          "sha256": [
+            "b53533922ae1ba84d83ba87ef8b0b7517fe19dc67eb7983d3b0e80474ec6ef6f",
+            "b7f7401f2b1f9a7803b5078450393f6651d1aa5adea959a49dd002b7f8c54943"
+          ]
+        },
+        "visible": {
+          "counts": [
+            555,
+            553
+          ],
+          "equal": false,
+          "first": {
+            "field": 6,
+            "left": 1002.0,
+            "right": 0.0,
+            "row": 7
+          },
+          "sha256": [
+            "6f62a7fe2aa9e9b70fe485de6c661b20ce17fb43e4290968fda45b310c98c7a7",
+            "60c0769d704c4f8473f3693587272d362f29875e23a8d1eaa9aab74bc8647f87"
+          ]
+        }
+      }
+    },
+    "comparison_axis": "phase",
+    "delta_second_minus_first": {
+      "claim_tick": 14,
+      "credible_on_time_claim": 0,
+      "dual_error_mm": -0.0018228060270100155,
+      "effective_descents": 0,
+      "full_acceptance": 0,
+      "lift": 0,
+      "physical_window_42": 0,
+      "slack_ms": -140,
+      "terminal_busy_count": 0
+    },
+    "no_scheduler_action_change": null,
+    "phase_prediction_rejected": false,
+    "runs": [
+      "b4_08",
+      "b4_11"
+    ],
+    "same_state_comparison": false,
+    "status": "conditional",
+    "unchanged_chain": false
+  },
+  {
+    "both_achieved": true,
+    "comparison": {
+      "action_changed": true,
+      "cells": [
+        {
+          "action_complete": true,
+          "cid": 1009,
+          "epoch": 1,
+          "fsm_prefix_sha256": "13116c370f03642a5b73832d00b9608cddc8fbe9a04a774f91e647cfbb5a91af",
+          "run_id": "b4_03",
+          "seal": "84c82bec1f5ae7834fec322869437c9912a71fcca32c80e11ca5d10262c010cb",
+          "target_tick": 552,
+          "visibility_complete": true
+        },
+        {
+          "action_complete": true,
+          "cid": 1009,
+          "epoch": 1,
+          "fsm_prefix_sha256": "6ff7b7087c127c917ed8c05a76349d9946a3ed09a836ef60585edb0d933c3bd9",
+          "run_id": "b4_11",
+          "seal": "b5acae113dd232d8ccc64867643f8bc13f07b4099a112bd0406c12e5ce9f37ad",
+          "target_tick": 552,
+          "visibility_complete": true
+        }
+      ],
+      "discrete_changed": false,
+      "first_action_difference": {
+        "field": "tick",
+        "left": 7,
+        "left_action": {
+          "apply_delta": null,
+          "epoch": 1,
+          "event": "withdrawn",
+          "level": null,
+          "op": 1,
+          "phase": "DESCEND_GRASP",
+          "relative_id": 1,
+          "rx_delta": null,
+          "tick": 7,
+          "veto": "arm_busy"
+        },
+        "right": 8,
+        "right_action": {
+          "apply_delta": null,
+          "epoch": 1,
+          "event": "withdrawn",
+          "level": null,
+          "op": 1,
+          "phase": "DESCEND_GRASP",
+          "relative_id": 1,
+          "rx_delta": null,
+          "tick": 8,
+          "veto": "arm_busy"
+        },
+        "row": 1
+      },
+      "first_discrete_difference": null,
+      "first_payload_difference": {
+        "field": "payload",
+        "left": "0b2d1993bee75cbf83df5cfa659b6abfb06a26e57331873fcdccccccccccdc3f00000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "left_action": {
+          "payload": "0b2d1993bee75cbf83df5cfa659b6abfb06a26e57331873fcdccccccccccdc3f00000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "right": "6b9a92a8836e5dbff01783ecba546abf33603f6550e4863fcdccccccccccdc3f00000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "right_action": {
+          "payload": "6b9a92a8836e5dbff01783ecba546abf33603f6550e4863fcdccccccccccdc3f00000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "row": 1
+      },
+      "matched": false,
+      "ordinal": 5,
+      "status": "conditional",
+      "streams": {
+        "authority": {
+          "counts": [
+            9,
+            9
+          ],
+          "equal": true,
+          "first": null,
+          "sha256": [
+            "b9ba1a9b824042ee1922e6ba6ef6fb0da7bbff3c9eaa6536056100f57f91f588",
+            "b9ba1a9b824042ee1922e6ba6ef6fb0da7bbff3c9eaa6536056100f57f91f588"
+          ]
+        },
+        "controls": {
+          "counts": [
+            3404,
+            3404
+          ],
+          "equal": true,
+          "first": null,
+          "sha256": [
+            "155094cd24fa13fd10777eb294a1c69dce85e6d52a8c369d87d5260a7f249524",
+            "155094cd24fa13fd10777eb294a1c69dce85e6d52a8c369d87d5260a7f249524"
+          ]
+        },
+        "fsm": {
+          "counts": [
+            543,
+            542
+          ],
+          "equal": false,
+          "first": {
+            "field": "tick",
+            "left": 413,
+            "right": 414,
+            "row": 405
+          },
+          "sha256": [
+            "764112d2f042f0e5168b90228656cd7e4f5a69b8601ec28f30d64bdc621d42a8",
+            "29e6428909f7c4a39c7355f39724ffc24269c4910532c766256359c65a2037d2"
+          ]
+        },
+        "gates": {
+          "counts": [
+            8,
+            8
+          ],
+          "equal": true,
+          "first": null,
+          "sha256": [
+            "df050bfb2e35c732c8031d1beaca75e9b304400ba23811e632c44ac66531fa84",
+            "df050bfb2e35c732c8031d1beaca75e9b304400ba23811e632c44ac66531fa84"
+          ]
+        },
+        "observed": {
+          "counts": [
+            543,
+            542
+          ],
+          "equal": false,
+          "first": {
+            "field": "tick",
+            "left": 413,
+            "right": 414,
+            "row": 405
+          },
+          "sha256": [
+            "3cc08d817902a29dc8f415f04d1f7b6b1923c11508d9ee46e695a1c284fc60f2",
+            "d6f0edbc72769cd9e9aa8d90fcd2bf0bb2fd9dca5bf7d403c4bd0c7020747aab"
+          ]
+        },
+        "pre_drain": {
+          "counts": [
+            1,
+            1
+          ],
+          "equal": true,
+          "first": null,
+          "sha256": [
+            "1a4226717639092b0df3eb3850fb1dad74bbc5226441a60ac8d319f859a23474",
+            "1a4226717639092b0df3eb3850fb1dad74bbc5226441a60ac8d319f859a23474"
+          ]
+        },
+        "receipts": {
+          "counts": [
+            8,
+            8
+          ],
+          "equal": true,
+          "first": null,
+          "sha256": [
+            "24f8e6e8ed329b6ed2686e92286ec998ef92162f91eaa29c492b2b4ad362c644",
+            "24f8e6e8ed329b6ed2686e92286ec998ef92162f91eaa29c492b2b4ad362c644"
+          ]
+        },
+        "states": {
+          "counts": [
+            8510,
+            8510
+          ],
+          "equal": true,
+          "first": null,
+          "sha256": [
+            "b7f7401f2b1f9a7803b5078450393f6651d1aa5adea959a49dd002b7f8c54943",
+            "b7f7401f2b1f9a7803b5078450393f6651d1aa5adea959a49dd002b7f8c54943"
+          ]
+        },
+        "visible": {
+          "counts": [
+            553,
+            553
+          ],
+          "equal": true,
+          "first": null,
+          "sha256": [
+            "60c0769d704c4f8473f3693587272d362f29875e23a8d1eaa9aab74bc8647f87",
+            "60c0769d704c4f8473f3693587272d362f29875e23a8d1eaa9aab74bc8647f87"
+          ]
+        }
+      }
+    },
+    "comparison_axis": "phase",
+    "delta_second_minus_first": {
+      "claim_tick": 6,
+      "credible_on_time_claim": 0,
+      "dual_error_mm": -0.007560683157257442,
+      "effective_descents": 0,
+      "full_acceptance": 0,
+      "lift": 0,
+      "physical_window_42": 0,
+      "slack_ms": -60,
+      "terminal_busy_count": 0
+    },
+    "no_scheduler_action_change": null,
+    "phase_prediction_rejected": false,
+    "runs": [
+      "b4_03",
+      "b4_11"
+    ],
+    "same_state_comparison": false,
+    "status": "conditional",
+    "unchanged_chain": false
+  }
+]

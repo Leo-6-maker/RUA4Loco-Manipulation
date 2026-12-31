@@ -1,0 +1,24 @@
+{
+  "historical": {
+    "rejections": {
+      "alarm_observed_after_export": "event after export",
+      "backfill_legacy_termination": "expected historical unbound termination",
+      "changed_pose_reaches_camera": "camera 13",
+      "claim_at_alarm": "safety clock or claim",
+      "cross_session": "legacy binding",
+      "duplicate_stop": "missing or duplicate alarm",
+      "foreign_active_id": "alarm and final state",
+      "late_send": "safety clock or claim",
+      "wrong_epoch": "alarm and final state"
+    },
+    "unchanged_when_replacing_both_raw_contact_fields": 3777
+  },
+  "screen": {
+    "advance_public_effect": "active ID clocks",
+    "attach_original_suffix": "zip() argument 2 is longer than argument 1",
+    "extend_stable_streak": "categorical witness",
+    "include_departing_packet": "common prefix matched",
+    "invented_alternate_success": "invalid departure or outcome",
+    "unchanged_op_at_departure": "invalid departure or outcome"
+  }
+}

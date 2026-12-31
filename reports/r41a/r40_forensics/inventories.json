@@ -1,0 +1,125 @@
+{
+  "early_diagnostic_4cell": {
+    "cells": [
+      {
+        "arm": "BASE_REC",
+        "at42": "0",
+        "block_id": "R40M1_01",
+        "errors": "",
+        "integrity_fault": 0,
+        "order": 1,
+        "run_id": "668a455165cc330e7b4fb67c",
+        "safety_stop": 1
+      },
+      {
+        "arm": "WG_ONLY",
+        "at42": "1",
+        "block_id": "R40M1_01",
+        "errors": "",
+        "integrity_fault": 0,
+        "order": 2,
+        "run_id": "c78cade213e0992476eb9592",
+        "safety_stop": 0
+      },
+      {
+        "arm": "BASE_REC",
+        "at42": "0",
+        "block_id": "R40M1_02",
+        "errors": "",
+        "integrity_fault": 0,
+        "order": 3,
+        "run_id": "2face830e5a880de7340e229",
+        "safety_stop": 1
+      },
+      {
+        "arm": "WG_ONLY",
+        "at42": "0",
+        "block_id": "R40M1_02",
+        "errors": "ValueError: not a normal EOF",
+        "integrity_fault": 1,
+        "order": 4,
+        "run_id": "f81c4be7f91be9fb726a712b",
+        "safety_stop": 0
+      }
+    ],
+    "complete": false,
+    "exists": true,
+    "rel_dir": "r40-agy-v1-40M1-diag-stance",
+    "run_dirs": 4,
+    "started_tickets": 4,
+    "utc_preflight": "2026-12-30T01:29:59.764244+00:00",
+    "utc_summary": "2026-12-30T01:32:00.210848+00:00"
+  },
+  "formal_stages": {
+    "40A1": {
+      "binary_sha": "56174811836ce7f95e439f939f397eb23386672a3a2cde29ec0566046bd52bc7",
+      "complete": true,
+      "host_matches_public_ledger": false,
+      "ledger_sha256": "0af4ca225f0ff8a387998a8a3d0cc6362908f98ec9bc5b52b634e0b10952e1f2",
+      "planned": 32,
+      "public_ledger_sha256": "20d28a97cdd71487db742248c8fcbf6839430a6e53ba03e20942d98bd239212b",
+      "rel_dir": "r40-agy-v1-40A1",
+      "run_dirs": 32,
+      "started_tickets": 32,
+      "utc_preflight": "2026-12-30T03:02:36.868259+00:00",
+      "utc_summary": "2026-12-30T03:29:11.107586+00:00"
+    },
+    "40H1": {
+      "binary_sha": "56174811836ce7f95e439f939f397eb23386672a3a2cde29ec0566046bd52bc7",
+      "complete": true,
+      "host_matches_public_ledger": false,
+      "ledger_sha256": "b0b0e09b9c4799ee1ce31311ec3374876eaa6414e777385ee8379ad90cea913c",
+      "planned": 40,
+      "public_ledger_sha256": "49967a852c2efe21cf291be1742f535920fe9718595c240ad98360a2efea200f",
+      "rel_dir": "r40-agy-v1-40H1",
+      "run_dirs": 40,
+      "started_tickets": 40,
+      "utc_preflight": "2026-12-30T01:44:42.614750+00:00",
+      "utc_summary": "2026-12-30T02:17:56.193868+00:00"
+    },
+    "40H2": {
+      "binary_sha": "56174811836ce7f95e439f939f397eb23386672a3a2cde29ec0566046bd52bc7",
+      "complete": true,
+      "host_matches_public_ledger": false,
+      "ledger_sha256": "6d8d8128accf3281df5a1dbb4d6383deb2eeef3edc58b2f298a2e94fd6325e3c",
+      "planned": 40,
+      "public_ledger_sha256": "1e33e1573d75878781fe98da498a4b20e04a03f88ba0eb07718fbc4dc1c89454",
+      "rel_dir": "r40-agy-v1-40H2",
+      "run_dirs": 40,
+      "started_tickets": 40,
+      "utc_preflight": "2026-12-30T02:29:27.492048+00:00",
+      "utc_summary": "2026-12-30T03:01:40.695419+00:00"
+    },
+    "40M1": {
+      "binary_sha": "56174811836ce7f95e439f939f397eb23386672a3a2cde29ec0566046bd52bc7",
+      "complete": true,
+      "host_matches_public_ledger": false,
+      "ledger_sha256": "e8a213462635029ed6361d8b14562d6f8acfd4570cd7c856da4440d740397639",
+      "planned": 12,
+      "public_ledger_sha256": "9f508b54bbb2ba82f2ec7e87671460a69b2a81be90ab2409f3d50697ce903f1d",
+      "rel_dir": "r40-agy-v1-40M1",
+      "run_dirs": 12,
+      "started_tickets": 12,
+      "utc_preflight": "2026-12-30T01:35:05.004801+00:00",
+      "utc_summary": "2026-12-30T01:43:44.725558+00:00"
+    },
+    "40M2": {
+      "binary_sha": "56174811836ce7f95e439f939f397eb23386672a3a2cde29ec0566046bd52bc7",
+      "complete": true,
+      "host_matches_public_ledger": false,
+      "ledger_sha256": "d3b3f89468dd00d5ef911aa7d876e0872ae4d9bec66b858483add5e2191d6ad4",
+      "planned": 6,
+      "public_ledger_sha256": "97bf5dcc3c42a8633a530027ae974596935536e2b3ec27da9296eee01787f346",
+      "rel_dir": "r40-agy-v1-40M2",
+      "run_dirs": 6,
+      "started_tickets": 6,
+      "utc_preflight": "2026-12-30T02:23:12.195509+00:00",
+      "utc_summary": "2026-12-30T02:28:13.064870+00:00"
+    }
+  },
+  "provenance": {
+    "note": "R40 was launched under a direct interactive user session instruction ('接手后续实验任务，自主审核研发') without a separate committed origin/main authorization file; per SYS0_R40_REVIEW.md it is treated as exploratory.",
+    "r40_binary_sha_matches_frozen": true,
+    "r40_main_branch_authorization": "unknown"
+  }
+}

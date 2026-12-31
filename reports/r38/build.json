@@ -1,0 +1,40 @@
+{
+  "environment": {
+    "assets": "a4a059f901529dd896328a03eb2fff76486536301fb0f5c5db1a9bc5265a7d85",
+    "codegen": "695227f3796be38880c4f08e5313930ca2e09fc5ff163d72592b9eb4215deb30",
+    "libraries": "111e33d34dc9e3d174173bb66ddcd6c5f9f1cfd237e373dd5909404d92ded6d9",
+    "loaded": 35,
+    "reference": "97c438312914e9091c19c0d0def95589499abe2c4853796e658f48bb64855958",
+    "runtime": "e38a5c51c1a44f58f74b2cb4495418291c83e9c70d06c5cbd6471092975963bd",
+    "sdk": "32578f2a2117ec88e0964ea26d97b462a252292b810e5813115194e7e8d6f4e8",
+    "sources": "1092aba3ad86861e40d48fcfc63bdb6a00ffa5b10ab6afb790f010cd54ca002e"
+  },
+  "proof": {
+    "builder": "fb2ad65622edf164423ea3d19c4ecf3be7eb7980032b22ec0f45a4cd73678f4b",
+    "extended": {
+      "plant34.cpp": "9e0f8ea7089fa59c3454335559087ab65d66478b7d5dd7301d3fdbd73c5c1f35",
+      "plant34.o": "2cf64b46e1e81fb9ca1a405fd654c179c078e29da10e6b489244c20f08fbf665",
+      "solver34.o": "37b8b77ce1ca2f2f76e24b581f239e854157920b806d8d62449836d78b10155e",
+      "testbed34": "56174811836ce7f95e439f939f397eb23386672a3a2cde29ec0566046bd52bc7"
+    },
+    "original": {
+      "WbcBridgeCore.cpp.o": "0c96d22781e42c0f62ad9d3641d6840e2a793a9cc99799b09347148773325a83",
+      "arx5_ac1_floating.urdf": "403ce252c525437d66aa361a8a65b90bfe2b69dad0fcb1f7a17109582c7261bc",
+      "base.yaml": "b42c80faa2bb9e910cba0de65e0de9952d9c27643a9184a2475972bc1b642381",
+      "go2_x5.xml": "866fdf1fe40d81f72f430efa49254506588a86e3fc82b8ec60933e8f2c7e997a",
+      "plant34.cpp": "3547caaed83b9a923369532c35c6fa919f1f563570a0fd8ad4653064afb7a8ba",
+      "policy.pt": "b07c2d494a47cdae2a97fd9b2471d8f6f243049741e949414a5d099fa5148e3a",
+      "scene.xml": "f85a5138ea76e4f60fead6281dc6b03b91455c738e4a0266875d3854aef7cec1",
+      "scene_two_station.xml": "a24203efa44762cf10bb0c60d44de2ef8650e2fc95fb7837a167a2ae5f98275a",
+      "solver34.cpp": "f2eb427fe39125df5240f04eec5da537cd2ec942dd5d6fb1da3830a69691956d",
+      "task_floating.info": "0b69bd58db364a01e87331b0e4e777a9684fda18a4f67fa60aee55174f72dcca",
+      "testbed34": "0d555f7018d9fa3fbcfabefd4835b76a63a52766384650cc385eaa91c26a7464"
+    },
+    "stock": {
+      "plant34.cpp": "3547caaed83b9a923369532c35c6fa919f1f563570a0fd8ad4653064afb7a8ba",
+      "plant34.o": "19ec51709b7ba8e9c96dd42825a7601e5a722cd72f7745a0ce5e8055aec4cde6",
+      "solver34.o": "37b8b77ce1ca2f2f76e24b581f239e854157920b806d8d62449836d78b10155e",
+      "testbed34": "0d555f7018d9fa3fbcfabefd4835b76a63a52766384650cc385eaa91c26a7464"
+    }
+  }
+}

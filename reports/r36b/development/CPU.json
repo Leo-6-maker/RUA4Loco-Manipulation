@@ -1,0 +1,733 @@
+{
+  "families": {
+    "B1": {
+      "d1": [
+        {
+          "cid": null,
+          "epoch": 1,
+          "goal_version": 1,
+          "goal_xy": [
+            0.425,
+            0.9
+          ],
+          "packet": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "phase": "WALK_EXEC",
+          "reason": "D1_station_a=base_reposition|walk:reposition_a=execute_walk",
+          "state_sha256": "21cf778402a9f58fe4a5c36076649a3f65cf4b54a6b3028eb864bd10acc1a8c6",
+          "tick": 0
+        },
+        {
+          "cid": 1001,
+          "epoch": 1,
+          "goal_version": 1,
+          "goal_xy": [
+            0.425,
+            0.9
+          ],
+          "packet": [
+            5.0,
+            1001.0,
+            1.0,
+            -0.145,
+            0.0,
+            0.0,
+            0.28,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "phase": "WALK_EXEC",
+          "reason": "walk",
+          "state_sha256": "a6c9a8a36de648a187ce6a26e0611f13cb9ead9bdc8e15108c1034af134d5a74",
+          "tick": 1
+        },
+        {
+          "cid": null,
+          "epoch": 1,
+          "goal_version": 1,
+          "goal_xy": [
+            0.425,
+            0.9
+          ],
+          "packet": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "phase": "WALK_EXEC",
+          "reason": "idle",
+          "state_sha256": "90f58a109c9db500f4f4e7908b188f6906f331830ad4f33a2cc4e6c128139ca1",
+          "tick": 2
+        },
+        {
+          "cid": null,
+          "epoch": 1,
+          "goal_version": 1,
+          "goal_xy": [
+            0.425,
+            0.9
+          ],
+          "packet": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "phase": "WALK_EXEC",
+          "reason": "idle",
+          "state_sha256": "07c8ceda9ecb9090a4dce1479ea284dff1d5bf398190953c60efb020e685ed81",
+          "tick": 3
+        }
+      ],
+      "d2": [
+        {
+          "cid": 1003,
+          "epoch": 1,
+          "goal_version": 1,
+          "goal_xy": [
+            0.425,
+            0.9
+          ],
+          "packet": [
+            1.0,
+            1003.0,
+            1.0,
+            -0.014400000000000013,
+            0.0,
+            0.0,
+            0.45,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "phase": "DESCEND_PLACE",
+          "reason": "move",
+          "state_sha256": "20b5156aba4e25900877ae566a3d91912ea2d1b3e0ca472e022d7b7b9ead7338",
+          "tick": 58
+        },
+        {
+          "cid": null,
+          "epoch": 1,
+          "goal_version": 1,
+          "goal_xy": [
+            0.425,
+            0.9
+          ],
+          "packet": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "phase": "DESCEND_PLACE",
+          "reason": "idle",
+          "state_sha256": "1ef15cf20f0b570e470f2d7a0f1fc6480f7db412465d10264e20692f7f055be7",
+          "tick": 59
+        }
+      ],
+      "d3": {
+        "cid": null,
+        "epoch": 1,
+        "goal_version": 1,
+        "goal_xy": [
+          0.425,
+          0.9
+        ],
+        "packet": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "phase": "REGRASP_B_OPEN",
+        "reason": "D3_recover_b=attempt_regrasp_b|D1_recover_b=arm_only",
+        "state_sha256": "0a2b0a7a6421626ee5e188bcbe27c8547d3aca92bfd4a121e685916b54ca818a",
+        "tick": 3400
+      },
+      "d3_abort_reason": "",
+      "d4": {
+        "cid": 1003,
+        "epoch": 1,
+        "goal_version": 2,
+        "goal_xy": [
+          0.425,
+          0.74
+        ],
+        "packet": [
+          2.0,
+          1003.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "phase": "WALK_EXEC",
+        "reason": "D4_midwalk_switch=cancel_and_rebuild",
+        "state_sha256": "0ace7c65a451733c291b1d38e125ebb55f6c7a1f741e5f4f485338551f2a6671",
+        "tick": 1060
+      },
+      "identity": {
+        "adapter_sha256": "176c4b354ae222443a6d4ef8976e0315081de11215174dcf543d9065d5d1a1c4",
+        "base": "B1",
+        "common_sha256": "7c596c54fde214dd531349b2cfa06715e1966eaf42e2a21ef2e633e56b0a88ca",
+        "fixture": false,
+        "initial_goal_xy": [
+          0.425,
+          0.9
+        ],
+        "initial_sha256": "026c9298b9ee0b70b887794099480e81fb22628d8c0bdbfabcfe111e555d1de3",
+        "kind": "B1",
+        "max_recoveries": 3,
+        "policy_sha256": "79240c9e577fc33687b3334f12a983740edb2716b88a8fe653df0ceab436f854",
+        "request_sha256": "5655b37056242086a85fee57b412208dd90bae93ba16c374be28d176c838bf0c",
+        "selector": null,
+        "skill": "G1",
+        "task_id": "cpu"
+      }
+    },
+    "H1": {
+      "d1": [
+        {
+          "cid": 1001,
+          "epoch": 1,
+          "goal_version": 1,
+          "goal_xy": [
+            0.425,
+            0.9
+          ],
+          "packet": [
+            3.0,
+            1001.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.044,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "phase": "OPEN_GRIP",
+          "reason": "D1_station_a=arm_only",
+          "state_sha256": "972198f49df7e30c346c9ce2f1368296c570d28ad3e7808478e8e7a6d28d6dde",
+          "tick": 0
+        },
+        {
+          "cid": null,
+          "epoch": 1,
+          "goal_version": 1,
+          "goal_xy": [
+            0.425,
+            0.9
+          ],
+          "packet": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "phase": "PRE_GRASP",
+          "reason": "OPEN_GRIP->PRE_GRASP",
+          "state_sha256": "e682052d02ee034b6f623434e531661902eb2b50b1cc3b28458e22cacae4c716",
+          "tick": 1
+        },
+        {
+          "cid": 1002,
+          "epoch": 1,
+          "goal_version": 1,
+          "goal_xy": [
+            0.425,
+            0.9
+          ],
+          "packet": [
+            1.0,
+            1002.0,
+            1.0,
+            0.0,
+            -0.13985468741359616,
+            0.006377021910368383,
+            1.272727272727273,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "phase": "PRE_GRASP",
+          "reason": "move",
+          "state_sha256": "53e01f5650b5b6cb450f2f9c4192d3a8ec2e617eec55d790302732eea163ed4b",
+          "tick": 2
+        },
+        {
+          "cid": null,
+          "epoch": 1,
+          "goal_version": 1,
+          "goal_xy": [
+            0.425,
+            0.9
+          ],
+          "packet": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "phase": "PRE_GRASP",
+          "reason": "idle",
+          "state_sha256": "ba0d10357c6a8db86ec0e90a6b9bbd6ca2e06c6ce9c852b954301b6ae7a0c32a",
+          "tick": 3
+        }
+      ],
+      "d2": [
+        {
+          "cid": null,
+          "epoch": 1,
+          "goal_version": 1,
+          "goal_xy": [
+            0.425,
+            0.9
+          ],
+          "packet": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "phase": "RELEASE",
+          "reason": "D2_pre_release=release_now",
+          "state_sha256": "eb451dbf4452589b4029ebeea75569aba2af7262cec75012f76f7e11f8a1c4c1",
+          "tick": 58
+        },
+        {
+          "cid": 1003,
+          "epoch": 1,
+          "goal_version": 1,
+          "goal_xy": [
+            0.425,
+            0.9
+          ],
+          "packet": [
+            3.0,
+            1003.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.044,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "phase": "RELEASE",
+          "reason": "grip",
+          "state_sha256": "645e42134a8de86133c7b580689193b286212aeaa33f4d29586b6e3d25ccf7b3",
+          "tick": 59
+        }
+      ],
+      "d3": {
+        "cid": 1004,
+        "epoch": 1,
+        "goal_version": 1,
+        "goal_xy": [
+          0.425,
+          0.9
+        ],
+        "packet": [
+          4.0,
+          1004.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "phase": "ABORTED",
+        "reason": "refusal=abort_hold",
+        "state_sha256": "e03a40c9e152efb17fdd627210cbad2a5ee4c369adcb5256b5f8430d200c4e81",
+        "tick": 3400
+      },
+      "d3_abort_reason": "unrecoverable_time_infeasible_b",
+      "d4": {
+        "cid": 1003,
+        "epoch": 1,
+        "goal_version": 2,
+        "goal_xy": [
+          0.425,
+          0.74
+        ],
+        "packet": [
+          5.0,
+          1003.0,
+          1.0,
+          0.0,
+          0.26,
+          0.0,
+          0.28,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "phase": "WALK_EXEC",
+        "reason": "D4_midwalk_switch=in_corridor_redirect",
+        "state_sha256": "1543de6abdc600f94511185d974e217eba98216c05b48a0eacce461b428d90d6",
+        "tick": 1060
+      },
+      "identity": {
+        "adapter_sha256": "176c4b354ae222443a6d4ef8976e0315081de11215174dcf543d9065d5d1a1c4",
+        "base": "H1",
+        "common_sha256": "7c596c54fde214dd531349b2cfa06715e1966eaf42e2a21ef2e633e56b0a88ca",
+        "fixture": false,
+        "initial_goal_xy": [
+          0.425,
+          0.9
+        ],
+        "initial_sha256": "75386fb13f3688f24be959091ac7c5bbd61be56a258b2b4ba632cac57f541ebe",
+        "kind": "H1",
+        "max_recoveries": 3,
+        "policy_sha256": "79240c9e577fc33687b3334f12a983740edb2716b88a8fe653df0ceab436f854",
+        "request_sha256": "5655b37056242086a85fee57b412208dd90bae93ba16c374be28d176c838bf0c",
+        "selector": null,
+        "skill": "G1",
+        "task_id": "cpu"
+      }
+    },
+    "H2": {
+      "d1": [
+        {
+          "cid": 1001,
+          "epoch": 1,
+          "goal_version": 1,
+          "goal_xy": [
+            0.425,
+            0.9
+          ],
+          "packet": [
+            3.0,
+            1001.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.044,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "phase": "OPEN_GRIP",
+          "reason": "D1_station_a=arm_only",
+          "state_sha256": "972198f49df7e30c346c9ce2f1368296c570d28ad3e7808478e8e7a6d28d6dde",
+          "tick": 0
+        },
+        {
+          "cid": null,
+          "epoch": 1,
+          "goal_version": 1,
+          "goal_xy": [
+            0.425,
+            0.9
+          ],
+          "packet": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "phase": "PRE_GRASP",
+          "reason": "OPEN_GRIP->PRE_GRASP",
+          "state_sha256": "e682052d02ee034b6f623434e531661902eb2b50b1cc3b28458e22cacae4c716",
+          "tick": 1
+        },
+        {
+          "cid": 1002,
+          "epoch": 1,
+          "goal_version": 1,
+          "goal_xy": [
+            0.425,
+            0.9
+          ],
+          "packet": [
+            1.0,
+            1002.0,
+            1.0,
+            0.0,
+            -0.13985468741359616,
+            0.006377021910368383,
+            1.272727272727273,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "phase": "PRE_GRASP",
+          "reason": "move",
+          "state_sha256": "53e01f5650b5b6cb450f2f9c4192d3a8ec2e617eec55d790302732eea163ed4b",
+          "tick": 2
+        },
+        {
+          "cid": null,
+          "epoch": 1,
+          "goal_version": 1,
+          "goal_xy": [
+            0.425,
+            0.9
+          ],
+          "packet": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "phase": "PRE_GRASP",
+          "reason": "idle",
+          "state_sha256": "ba0d10357c6a8db86ec0e90a6b9bbd6ca2e06c6ce9c852b954301b6ae7a0c32a",
+          "tick": 3
+        }
+      ],
+      "d2": [
+        {
+          "cid": null,
+          "epoch": 1,
+          "goal_version": 1,
+          "goal_xy": [
+            0.425,
+            0.9
+          ],
+          "packet": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "phase": "DESCEND_PLACE",
+          "reason": "H2_WAIT",
+          "state_sha256": "ec0ef2fb65d71886d4504147d87eb54fccf19fd4763a328655d2b7a5313ad314",
+          "tick": 58
+        },
+        {
+          "cid": null,
+          "epoch": 1,
+          "goal_version": 1,
+          "goal_xy": [
+            0.425,
+            0.9
+          ],
+          "packet": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "phase": "RELEASE",
+          "reason": "D2_pre_release=release_now",
+          "state_sha256": "2bc4468ea01b9e769b99dc9db19c95f16bfc6a78908629b70cc7882805970313",
+          "tick": 59
+        }
+      ],
+      "d3": {
+        "cid": 1004,
+        "epoch": 1,
+        "goal_version": 1,
+        "goal_xy": [
+          0.425,
+          0.9
+        ],
+        "packet": [
+          4.0,
+          1004.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "phase": "ABORTED",
+        "reason": "refusal=abort_hold",
+        "state_sha256": "53a8ac18704472541bf5c0286d66f11851305f496d8a06b6179bc83010d5d0c9",
+        "tick": 3400
+      },
+      "d3_abort_reason": "unrecoverable_time_infeasible_b",
+      "d4": {
+        "cid": 1003,
+        "epoch": 1,
+        "goal_version": 2,
+        "goal_xy": [
+          0.425,
+          0.74
+        ],
+        "packet": [
+          5.0,
+          1003.0,
+          1.0,
+          0.0,
+          0.26,
+          0.0,
+          0.28,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "phase": "WALK_EXEC",
+        "reason": "D4_midwalk_switch=in_corridor_redirect",
+        "state_sha256": "1543de6abdc600f94511185d974e217eba98216c05b48a0eacce461b428d90d6",
+        "tick": 1060
+      },
+      "identity": {
+        "adapter_sha256": "176c4b354ae222443a6d4ef8976e0315081de11215174dcf543d9065d5d1a1c4",
+        "base": "H1",
+        "common_sha256": "7c596c54fde214dd531349b2cfa06715e1966eaf42e2a21ef2e633e56b0a88ca",
+        "fixture": true,
+        "initial_goal_xy": [
+          0.425,
+          0.9
+        ],
+        "initial_sha256": "75386fb13f3688f24be959091ac7c5bbd61be56a258b2b4ba632cac57f541ebe",
+        "kind": "H2",
+        "max_recoveries": 3,
+        "policy_sha256": "79240c9e577fc33687b3334f12a983740edb2716b88a8fe653df0ceab436f854",
+        "request_sha256": "5655b37056242086a85fee57b412208dd90bae93ba16c374be28d176c838bf0c",
+        "selector": {
+          "max_wait": 1,
+          "name": "_one_wait",
+          "sha256": "176c4b354ae222443a6d4ef8976e0315081de11215174dcf543d9065d5d1a1c4"
+        },
+        "skill": "G1",
+        "task_id": "cpu"
+      }
+    }
+  },
+  "scope": "Synthetic discontinuous CPU observations only, no plant, no delivery score. H2 is a one-wait fixture.",
+  "test_sha256": "2fc58165fd8a41f39ef5de8432c630ecb302749956690d569ccac0ac905d4831"
+}

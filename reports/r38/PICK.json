@@ -1,0 +1,23 @@
+{
+  "selected": null,
+  "status": "cancelled_global_stop",
+  "authority": "748a998b4e6cf303ead0db06742315189a52a65a",
+  "evidence": "NR03_STOP.json",
+  "stop_sha256": "d570f6be9071e24e883f0de6179bae3798f235e1d46b7f53b04350e4a3c719ca",
+  "candidates": [
+    {"method": "A2", "completed_natural_pairs": 4, "sustained": [], "reason": "no natural fork"},
+    {"method": "REC", "completed_natural_pairs": 2, "sustained": ["NR02"], "reason": "NR03 technical interruption before the first grasp"},
+    {"method": "OPEN", "completed_natural_pairs": 0, "sustained": [], "reason": "B not started"}
+  ],
+  "unstarted": {
+    "38R1": ["NR04"],
+    "38R2": ["NR05–08"],
+    "38B1": ["NB01–04"],
+    "38B2": ["NB05–08"],
+    "38X": ["NX01–04"],
+    "38V": ["NV01–24"]
+  },
+  "X_status": "ineligible_before_stop",
+  "V_status": "unassigned",
+  "restarts_allowed": false
+}

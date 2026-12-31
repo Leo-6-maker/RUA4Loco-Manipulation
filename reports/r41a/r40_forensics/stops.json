@@ -1,0 +1,186 @@
+[
+  {
+    "alarm_contacts_sha256": "6acea0f2a5f1d531fc3bf3e3a326a27ccb4d10a7f7ed075234c62b69279b8a1d",
+    "alarm_reason": "safety_stop:table_collision",
+    "alarm_rel_s": 6.034,
+    "alarm_rel_step": 3017,
+    "alarm_sim_s": 17.554,
+    "alarm_step": 8777,
+    "alarm_tick": 603,
+    "all_alarm_contacts_count": 9,
+    "block_id": "R40M1_01",
+    "causal_controls_status": "protected_prefix",
+    "colliding_pairs": [
+      {
+        "distance_mm": -0.3697,
+        "geom1": 68,
+        "geom2": 73,
+        "kind1": 3,
+        "kind2": 4,
+        "name1": "x5_link6",
+        "name2": "table_a_top",
+        "step": 8777
+      }
+    ],
+    "delay_ms": 0,
+    "events_sha256": "5ca94c682322f79c976b50693fed45eee25d7259d83e45d58b280d1231753f04",
+    "ind_safety_reasons": [
+      "table_collision"
+    ],
+    "last_command_before_stop": {
+      "cid": 1009,
+      "dur_s": 0.45,
+      "dz_mm": -13.071,
+      "event": "submit",
+      "step": 8590,
+      "tick": 566
+    },
+    "origin_step": 5760,
+    "post_stop_event_writes": 0,
+    "post_stop_nonzero_proposals": 0,
+    "regular_states_min_wrist_a_mm": 0.061,
+    "rel_dir": "r40-agy-v1-40M1/668a455165cc330e7b4fb67c",
+    "run_id": "668a455165cc330e7b4fb67c",
+    "stage": "40M1",
+    "template": "F1",
+    "unauthorized": false
+  },
+  {
+    "alarm_contacts_sha256": "464afdb075abb3a577e211780968faca1a333c715800ac35cfe3a18b80eceff0",
+    "alarm_reason": "safety_stop:table_collision",
+    "alarm_rel_s": 6.13,
+    "alarm_rel_step": 3065,
+    "alarm_sim_s": 17.77,
+    "alarm_step": 8885,
+    "alarm_tick": 613,
+    "all_alarm_contacts_count": 9,
+    "block_id": "R40M1_02",
+    "causal_controls_status": "protected_prefix",
+    "colliding_pairs": [
+      {
+        "distance_mm": -0.3961,
+        "geom1": 68,
+        "geom2": 73,
+        "kind1": 3,
+        "kind2": 4,
+        "name1": "x5_link6",
+        "name2": "table_a_top",
+        "step": 8885
+      }
+    ],
+    "delay_ms": 0,
+    "events_sha256": "4f4db14a8cf0a00498462eae66cab56637e3f70e46a455bbce9efb844e20d98a",
+    "ind_safety_reasons": [
+      "table_collision"
+    ],
+    "last_command_before_stop": {
+      "cid": 1010,
+      "dur_s": 0.0,
+      "dz_mm": 0.0,
+      "event": "grip",
+      "step": 8860,
+      "tick": 608
+    },
+    "origin_step": 5820,
+    "post_stop_event_writes": 0,
+    "post_stop_nonzero_proposals": 0,
+    "regular_states_min_wrist_a_mm": 0.014,
+    "rel_dir": "r40-agy-v1-40M1/2face830e5a880de7340e229",
+    "run_id": "2face830e5a880de7340e229",
+    "stage": "40M1",
+    "template": "SL",
+    "unauthorized": false
+  },
+  {
+    "alarm_contacts_sha256": "db3d4bf4472809aa6c626d05d461c518215896e57e0e4c95cf5b83f6d504129f",
+    "alarm_reason": "safety_stop:table_collision",
+    "alarm_rel_s": 6.484,
+    "alarm_rel_step": 3242,
+    "alarm_sim_s": 18.184,
+    "alarm_step": 9092,
+    "alarm_tick": 648,
+    "all_alarm_contacts_count": 9,
+    "block_id": "R40H2_08",
+    "causal_controls_status": "protected_prefix",
+    "colliding_pairs": [
+      {
+        "distance_mm": -0.1177,
+        "geom1": 68,
+        "geom2": 73,
+        "kind1": 3,
+        "kind2": 4,
+        "name1": "x5_link6",
+        "name2": "table_a_top",
+        "step": 9092
+      }
+    ],
+    "delay_ms": 40,
+    "events_sha256": "ea372876371639fe279636b47133a29f1eb1ebd658b1b014345cd0f101db5884",
+    "ind_safety_reasons": [
+      "table_collision"
+    ],
+    "last_command_before_stop": {
+      "cid": 1009,
+      "dur_s": 0.45,
+      "dz_mm": -13.496,
+      "event": "submit",
+      "step": 8850,
+      "tick": 600
+    },
+    "origin_step": 5850,
+    "post_stop_event_writes": 0,
+    "post_stop_nonzero_proposals": 0,
+    "regular_states_min_wrist_a_mm": 0.404,
+    "rel_dir": "r40-agy-v1-40H2/402859c7ed2d9f70e7b01d2d",
+    "run_id": "402859c7ed2d9f70e7b01d2d",
+    "stage": "40H2",
+    "template": "SL",
+    "unauthorized": false
+  },
+  {
+    "alarm_contacts_sha256": "54581141ed1e5d7ecdb661694c18baee35cad7a36b4393f98e04cf835e8710bf",
+    "alarm_reason": "safety_stop:table_collision",
+    "alarm_rel_s": 6.152,
+    "alarm_rel_step": 3076,
+    "alarm_sim_s": 17.642,
+    "alarm_step": 8821,
+    "alarm_tick": 615,
+    "all_alarm_contacts_count": 9,
+    "block_id": "R40H2_19",
+    "causal_controls_status": "protected_prefix",
+    "colliding_pairs": [
+      {
+        "distance_mm": -0.0051,
+        "geom1": 68,
+        "geom2": 73,
+        "kind1": 3,
+        "kind2": 4,
+        "name1": "x5_link6",
+        "name2": "table_a_top",
+        "step": 8821
+      }
+    ],
+    "delay_ms": 0,
+    "events_sha256": "05713198b7e41157520bb129155fd3ea2dfc581a0a2a9661c3beb966eafd17de",
+    "ind_safety_reasons": [
+      "table_collision"
+    ],
+    "last_command_before_stop": {
+      "cid": 1010,
+      "dur_s": 0.45,
+      "dz_mm": -8.48,
+      "event": "submit",
+      "step": 8790,
+      "tick": 609
+    },
+    "origin_step": 5745,
+    "post_stop_event_writes": 0,
+    "post_stop_nonzero_proposals": 0,
+    "regular_states_min_wrist_a_mm": 0.489,
+    "rel_dir": "r40-agy-v1-40H2/f7ade46d4a80414a3729a60a",
+    "run_id": "f7ade46d4a80414a3729a60a",
+    "stage": "40H2",
+    "template": "F1",
+    "unauthorized": false
+  }
+]

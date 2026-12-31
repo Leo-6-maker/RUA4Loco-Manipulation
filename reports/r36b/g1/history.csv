@@ -1,0 +1,14 @@
+run_id,scheduler,claim_tick,old_physical,old_credible,old_full,physical,credible,false_claim,eligible,legacy_committed,legacy_api_return,legacy_api_false_verified,fresh_readback,compatible_full,g1_published,g1_caller_received,g1_restart_verified,g1_false_public,g1_full_acceptance,g1_receipt_time_ns,busy_ids,command_count,drive,inferred,rejected,withdrawn,feed,selected,passive_repad
+b4_01,R0,2194,True,True,True,True,True,False,True,True,verified,False,verified,True,NA,NA,NA,NA,NA,NA,,87,18,69,0,0,4260,4147,0
+b4_02,R1,2190,True,True,True,True,True,False,True,True,verified,False,verified,True,NA,NA,NA,NA,NA,NA,,87,18,69,0,0,4260,4157,0
+b4_03,R1,2205,True,True,True,True,True,False,True,True,verified,False,verified,True,NA,NA,NA,NA,NA,NA,,87,18,69,0,1,4260,4134,0
+b4_04,R0,2195,True,True,False,True,True,False,False,True,unknown,False,unknown,False,NA,NA,NA,NA,NA,NA,1010,88,18,69,1,0,4260,4145,0
+b4_05,R1,2196,True,True,True,True,True,False,True,True,verified,False,verified,True,NA,NA,NA,NA,NA,NA,,87,18,69,0,1,4260,4147,0
+b4_06,R0,2195,True,True,False,True,True,False,False,True,unknown,False,unknown,False,NA,NA,NA,NA,NA,NA,1007,88,18,69,1,0,4260,4153,0
+b4_07,R0,2196,True,True,True,True,True,False,True,True,verified,False,verified,True,NA,NA,NA,NA,NA,NA,,87,18,69,0,0,4260,4125,0
+b4_08,R1,2197,True,True,True,True,True,False,True,True,verified,False,verified,True,NA,NA,NA,NA,NA,NA,,87,18,69,0,0,4260,4136,0
+b4_09,R0,2207,True,True,False,True,True,False,False,True,unknown,False,unknown,False,NA,NA,NA,NA,NA,NA,1007,88,18,69,1,0,4260,4109,0
+b4_10,R1,2194,True,True,True,True,True,False,True,True,verified,False,verified,True,NA,NA,NA,NA,NA,NA,,87,18,69,0,1,4260,4143,0
+b4_11,R1,2211,True,True,True,True,True,False,True,True,verified,False,verified,True,NA,NA,NA,NA,NA,NA,,89,18,71,0,2,4260,4090,0
+b4_12,R0,2295,True,True,False,True,True,False,False,True,unknown,False,unknown,False,NA,NA,NA,NA,NA,NA,1010,90,19,70,1,1,4260,4085,0
+01055062be051190528a0de6,R0,3557,True,True,True,True,True,False,True,True,verified,False,verified,True,NA,NA,NA,NA,NA,NA,,105,33,72,0,0,4260,4260,1

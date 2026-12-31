@@ -1,0 +1,5102 @@
+[
+  {
+    "alternate_at42": null,
+    "arm": "C2",
+    "block": "D01",
+    "checks": {
+      "P00": {
+        "decision": "SERIAL",
+        "divergence": null,
+        "equal": 2231,
+        "fork_hash": null,
+        "last": 2322,
+        "new_reason": null
+      },
+      "P01": {
+        "decision": "SERIAL",
+        "divergence": null,
+        "equal": 2231,
+        "fork_hash": null,
+        "last": 2322,
+        "new_reason": null
+      },
+      "P10": {
+        "decision": "SERIAL",
+        "divergence": null,
+        "equal": 2231,
+        "fork_hash": null,
+        "last": 2322,
+        "new_reason": null
+      },
+      "P11": {
+        "decision": "SERIAL",
+        "divergence": null,
+        "equal": 4087,
+        "fork_hash": null,
+        "last": 4199,
+        "new_reason": null
+      }
+    },
+    "delay": 0,
+    "order": 2,
+    "overlap": {
+      "active": [
+        2195,
+        0.5266415777885204
+      ],
+      "actual_packet": [
+        1.0,
+        1086.0,
+        2.0,
+        -0.04184521748291312,
+        0.010321907671934964,
+        0.05954887348364929,
+        0.6682673004906922,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "allowed": true,
+      "base_packet": [
+        1.0,
+        1086.0,
+        2.0,
+        -0.04184521748291312,
+        0.010321907671934964,
+        0.05954887348364929,
+        0.6682673004906922,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cid_before": 1085,
+      "clearance": {
+        "clear": false,
+        "continuous": true,
+        "free": true,
+        "min_distance_mm": 67.75661880929876,
+        "min_rise_mm": 56.8785660971789,
+        "sources": [
+          2314,
+          2315,
+          2317,
+          2318,
+          2319
+        ],
+        "wrist_mm": 74.20286068885275
+      },
+      "dual": true,
+      "elapsed": 0,
+      "epoch": 2,
+      "exception": false,
+      "fields": {
+        "dx_mm": 412.1175914637373,
+        "dy_mm": 38.56282949691618,
+        "in_band": false,
+        "left": 1878,
+        "match": true,
+        "need": 10.8,
+        "ordinary": true,
+        "route": "ARM"
+      },
+      "held": false,
+      "kind": "overlap",
+      "placement": 1,
+      "qualified": false,
+      "ready": true,
+      "release": 2157,
+      "result": "SERIAL",
+      "retries": 0,
+      "reviewed": false,
+      "source": 2319,
+      "start": 2322,
+      "tick": 2322,
+      "up": [
+        1085,
+        2192,
+        2193,
+        3118268791607
+      ],
+      "version": 1,
+      "vote": {
+        "above": true,
+        "fresh": true,
+        "on_b": true,
+        "slow": true,
+        "trend": true,
+        "two": true,
+        "unique": true,
+        "views": [
+          {
+            "error": 19.567138100322673,
+            "free": true,
+            "source": 2314,
+            "speed": 6.509835970564779,
+            "table": true,
+            "tick": 2317
+          },
+          {
+            "error": 22.315056844123944,
+            "free": true,
+            "source": 2315,
+            "speed": 11.037012650179383,
+            "table": true,
+            "tick": 2318
+          },
+          {
+            "error": 18.300054910510898,
+            "free": true,
+            "source": 2317,
+            "speed": 11.519292235920991,
+            "table": true,
+            "tick": 2320
+          },
+          {
+            "error": 20.04295614665663,
+            "free": true,
+            "source": 2318,
+            "speed": 7.63579419933822,
+            "table": true,
+            "tick": 2321
+          },
+          {
+            "error": 22.617531993685205,
+            "free": true,
+            "source": 2319,
+            "speed": 7.408199854906428,
+            "table": true,
+            "tick": 2322
+          }
+        ]
+      }
+    },
+    "prior_to_write": null,
+    "run_id": "46fa7d805cdf77e4b6d2babf",
+    "source": "452ee5b307614870204c14cec2ca2af05dfec9e8bea80c0ec6aa6d8bbdeda2be",
+    "stage": "D",
+    "template": "F2"
+  },
+  {
+    "alternate_at42": null,
+    "arm": "C2",
+    "block": "D02",
+    "checks": {
+      "P00": {
+        "decision": "SERIAL",
+        "divergence": null,
+        "equal": 1969,
+        "fork_hash": null,
+        "last": 2689,
+        "new_reason": null
+      },
+      "P01": {
+        "decision": "SERIAL",
+        "divergence": null,
+        "equal": 1969,
+        "fork_hash": null,
+        "last": 2689,
+        "new_reason": null
+      },
+      "P10": {
+        "decision": "SERIAL",
+        "divergence": null,
+        "equal": 1969,
+        "fork_hash": null,
+        "last": 2689,
+        "new_reason": null
+      },
+      "P11": {
+        "decision": "HANDOFF",
+        "divergence": 2689,
+        "equal": 1968,
+        "fork_hash": "ad7a729bc330079a33efe1f88c397abee1b5df9c23c4fa7bc8361d661a45019c",
+        "last": 2689,
+        "new_reason": "R39_EARLY_BASE_REC"
+      }
+    },
+    "delay": 40,
+    "order": 8,
+    "overlap": {
+      "active": [
+        2562,
+        0.5358628867544347
+      ],
+      "actual_packet": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "allowed": true,
+      "base_packet": [
+        1.0,
+        1142.0,
+        3.0,
+        -0.037865459889866004,
+        0.005472502084107654,
+        0.045980480343559206,
+        0.5437812139311792,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cid_before": 1141,
+      "clearance": {
+        "clear": true,
+        "continuous": true,
+        "free": true,
+        "min_distance_mm": 139.1237627060005,
+        "min_rise_mm": 57.00437870883768,
+        "sources": [
+          2681,
+          2682,
+          2683,
+          2684,
+          2685,
+          2686
+        ],
+        "wrist_mm": 86.94593420106088
+      },
+      "dual": true,
+      "elapsed": 0,
+      "epoch": 3,
+      "exception": true,
+      "fields": {
+        "dx_mm": 394.29631901892753,
+        "dy_mm": 178.6847769335496,
+        "in_band": true,
+        "left": 1511,
+        "match": true,
+        "need": 15.5,
+        "ordinary": false,
+        "route": "BASE"
+      },
+      "held": false,
+      "kind": "overlap",
+      "placement": 1,
+      "qualified": true,
+      "ready": true,
+      "release": 2520,
+      "result": "HANDOFF",
+      "retries": 0,
+      "reviewed": false,
+      "source": 2686,
+      "start": 2689,
+      "tick": 2689,
+      "up": [
+        1141,
+        2555,
+        2560,
+        3381280490828
+      ],
+      "version": 1,
+      "vote": {
+        "above": true,
+        "fresh": true,
+        "on_b": true,
+        "slow": true,
+        "trend": true,
+        "two": true,
+        "unique": true,
+        "views": [
+          {
+            "error": 118.75578956663142,
+            "free": true,
+            "source": 2682,
+            "speed": 7.9609527841674845,
+            "table": true,
+            "tick": 2685
+          },
+          {
+            "error": 121.2285970127299,
+            "free": true,
+            "source": 2683,
+            "speed": 3.0273777710745886,
+            "table": true,
+            "tick": 2686
+          },
+          {
+            "error": 124.04284389954975,
+            "free": true,
+            "source": 2684,
+            "speed": 5.112812303733189,
+            "table": true,
+            "tick": 2687
+          },
+          {
+            "error": 116.4021823896585,
+            "free": true,
+            "source": 2685,
+            "speed": 4.2350622585134925,
+            "table": true,
+            "tick": 2688
+          },
+          {
+            "error": 119.46063780772518,
+            "free": true,
+            "source": 2686,
+            "speed": 9.038202676388192,
+            "table": true,
+            "tick": 2689
+          }
+        ]
+      }
+    },
+    "prior_to_write": null,
+    "run_id": "1bb2e8dce61f8f6b078e3443",
+    "source": "4a76410e69fe093b8fd66749da8020f64c3ec9dd9282e59a891a860acdcf2541",
+    "stage": "D",
+    "template": "F3"
+  },
+  {
+    "alternate_at42": null,
+    "arm": "C2",
+    "block": "D03",
+    "checks": {
+      "P00": {
+        "decision": "SERIAL",
+        "divergence": null,
+        "equal": 1918,
+        "fork_hash": null,
+        "last": 2000,
+        "new_reason": null
+      },
+      "P01": {
+        "decision": "SERIAL",
+        "divergence": null,
+        "equal": 1918,
+        "fork_hash": null,
+        "last": 2000,
+        "new_reason": null
+      },
+      "P10": {
+        "decision": "SERIAL",
+        "divergence": null,
+        "equal": 1918,
+        "fork_hash": null,
+        "last": 2000,
+        "new_reason": null
+      },
+      "P11": {
+        "decision": "SERIAL",
+        "divergence": null,
+        "equal": 4093,
+        "fork_hash": null,
+        "last": 4199,
+        "new_reason": null
+      }
+    },
+    "delay": 0,
+    "order": 11,
+    "overlap": {
+      "active": [
+        1873,
+        0.5314097934640412
+      ],
+      "actual_packet": [
+        1.0,
+        1077.0,
+        2.0,
+        -0.046124342348221416,
+        0.007185653286325542,
+        0.05867755567800489,
+        0.681645075634363,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "allowed": true,
+      "base_packet": [
+        1.0,
+        1077.0,
+        2.0,
+        -0.046124342348221416,
+        0.007185653286325542,
+        0.05867755567800489,
+        0.681645075634363,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cid_before": 1076,
+      "clearance": {
+        "clear": false,
+        "continuous": true,
+        "free": true,
+        "min_distance_mm": 67.25957824108421,
+        "min_rise_mm": 52.7379146406749,
+        "sources": [
+          1992,
+          1993,
+          1994,
+          1995,
+          1996,
+          1997
+        ],
+        "wrist_mm": 74.0202171857585
+      },
+      "dual": true,
+      "elapsed": 0,
+      "epoch": 2,
+      "exception": false,
+      "fields": {
+        "dx_mm": 404.78859362743924,
+        "dy_mm": 47.88767213841618,
+        "in_band": false,
+        "left": 2200,
+        "match": true,
+        "need": 10.8,
+        "ordinary": true,
+        "route": "ARM"
+      },
+      "held": false,
+      "kind": "overlap",
+      "placement": 1,
+      "qualified": false,
+      "ready": true,
+      "release": 1835,
+      "result": "SERIAL",
+      "retries": 0,
+      "reviewed": false,
+      "source": 1997,
+      "start": 2000,
+      "tick": 2000,
+      "up": [
+        1076,
+        1870,
+        1871,
+        3520838147967
+      ],
+      "version": 2,
+      "vote": {
+        "above": true,
+        "fresh": true,
+        "on_b": true,
+        "slow": false,
+        "trend": false,
+        "two": true,
+        "unique": true,
+        "views": [
+          {
+            "error": 20.85627794251814,
+            "free": true,
+            "source": 1993,
+            "speed": 39.29231485661243,
+            "table": true,
+            "tick": 1996
+          },
+          {
+            "error": 18.51430043641337,
+            "free": true,
+            "source": 1994,
+            "speed": 83.28636897605334,
+            "table": true,
+            "tick": 1997
+          },
+          {
+            "error": 24.963381276002718,
+            "free": true,
+            "source": 1995,
+            "speed": 85.5014269528479,
+            "table": true,
+            "tick": 1998
+          },
+          {
+            "error": 19.955222629617406,
+            "free": true,
+            "source": 1996,
+            "speed": 16.42853110500458,
+            "table": true,
+            "tick": 1999
+          },
+          {
+            "error": 21.324723220201864,
+            "free": true,
+            "source": 1997,
+            "speed": 7.806006217566324,
+            "table": true,
+            "tick": 2000
+          }
+        ]
+      }
+    },
+    "prior_to_write": null,
+    "run_id": "2167c4ac5232f726707e4673",
+    "source": "c68457fff03d03eeabd892d1a875cc2cc7e4d7f30cf97f9f064b3016e07f7158",
+    "stage": "D",
+    "template": "F4"
+  },
+  {
+    "alternate_at42": null,
+    "arm": "C2",
+    "block": "D04",
+    "checks": {
+      "P00": {
+        "decision": "SERIAL",
+        "divergence": null,
+        "equal": 1981,
+        "fork_hash": null,
+        "last": 2436,
+        "new_reason": null
+      },
+      "P01": {
+        "decision": "SERIAL",
+        "divergence": null,
+        "equal": 1981,
+        "fork_hash": null,
+        "last": 2436,
+        "new_reason": null
+      },
+      "P10": {
+        "decision": "SERIAL",
+        "divergence": null,
+        "equal": 1981,
+        "fork_hash": null,
+        "last": 2436,
+        "new_reason": null
+      },
+      "P11": {
+        "decision": "SERIAL",
+        "divergence": null,
+        "equal": 3626,
+        "fork_hash": null,
+        "last": 4199,
+        "new_reason": null
+      }
+    },
+    "delay": 40,
+    "order": 13,
+    "overlap": {
+      "active": [
+        2309,
+        0.533544498478951
+      ],
+      "actual_packet": [
+        1.0,
+        1088.0,
+        2.0,
+        -0.04247788829911987,
+        0.011570647807303741,
+        0.06132464028502499,
+        0.6862861118843668,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "allowed": true,
+      "base_packet": [
+        1.0,
+        1088.0,
+        2.0,
+        -0.04247788829911987,
+        0.011570647807303741,
+        0.06132464028502499,
+        0.6862861118843668,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cid_before": 1087,
+      "clearance": {
+        "clear": false,
+        "continuous": true,
+        "free": true,
+        "min_distance_mm": 70.86481109917932,
+        "min_rise_mm": 48.77835500499261,
+        "sources": [
+          2428,
+          2429,
+          2430,
+          2431,
+          2433
+        ],
+        "wrist_mm": 72.94957725388849
+      },
+      "dual": false,
+      "elapsed": 0,
+      "epoch": 2,
+      "exception": false,
+      "fields": {
+        "dx_mm": 414.96986660900495,
+        "dy_mm": 26.63199836168653,
+        "in_band": false,
+        "left": 1764,
+        "match": true,
+        "need": 10.8,
+        "ordinary": true,
+        "route": "ARM"
+      },
+      "held": false,
+      "kind": "overlap",
+      "placement": 1,
+      "qualified": false,
+      "ready": true,
+      "release": 2267,
+      "result": "SERIAL",
+      "retries": 0,
+      "reviewed": false,
+      "source": 2433,
+      "start": 2436,
+      "tick": 2436,
+      "up": [
+        1087,
+        2302,
+        2307,
+        3633510130187
+      ],
+      "version": 1,
+      "vote": {
+        "above": true,
+        "fresh": true,
+        "on_b": true,
+        "slow": true,
+        "trend": false,
+        "two": false,
+        "unique": true,
+        "views": [
+          {
+            "error": 20.339178640114742,
+            "free": true,
+            "source": 2428,
+            "speed": 100.14010359390126,
+            "table": true,
+            "tick": 2431
+          },
+          {
+            "error": 23.10703898752868,
+            "free": true,
+            "source": 2429,
+            "speed": 46.471962471493946,
+            "table": true,
+            "tick": 2432
+          },
+          {
+            "error": 23.744456521132516,
+            "free": true,
+            "source": 2430,
+            "speed": 9.409826358718087,
+            "table": true,
+            "tick": 2433
+          },
+          {
+            "error": 22.079281847474242,
+            "free": true,
+            "source": 2431,
+            "speed": 8.882308293204533,
+            "table": true,
+            "tick": 2434
+          },
+          {
+            "error": 13.006477827477264,
+            "free": true,
+            "source": 2433,
+            "speed": 3.4845241662015574,
+            "table": true,
+            "tick": 2436
+          }
+        ]
+      }
+    },
+    "prior_to_write": null,
+    "run_id": "0adb3b6d44040812fa8f6d1c",
+    "source": "6192701c0930b990cd5181688eb7f2a47e5928a6604181d808c4a94f73a172f5",
+    "stage": "D",
+    "template": "F2"
+  },
+  {
+    "alternate_at42": null,
+    "arm": "C2",
+    "block": "D05",
+    "checks": {
+      "P00": {
+        "decision": "SERIAL",
+        "divergence": null,
+        "equal": 2004,
+        "fork_hash": null,
+        "last": 2110,
+        "new_reason": null
+      },
+      "P01": {
+        "decision": "SERIAL",
+        "divergence": null,
+        "equal": 2004,
+        "fork_hash": null,
+        "last": 2110,
+        "new_reason": null
+      },
+      "P10": {
+        "decision": "SERIAL",
+        "divergence": null,
+        "equal": 2004,
+        "fork_hash": null,
+        "last": 2110,
+        "new_reason": null
+      },
+      "P11": {
+        "decision": "SERIAL",
+        "divergence": null,
+        "equal": 4091,
+        "fork_hash": null,
+        "last": 4199,
+        "new_reason": null
+      }
+    },
+    "delay": 0,
+    "order": 20,
+    "overlap": {
+      "active": [
+        1983,
+        0.5317021052213063
+      ],
+      "actual_packet": [
+        1.0,
+        1087.0,
+        2.0,
+        -0.043436480480478476,
+        0.00676723623266776,
+        0.057389097261325156,
+        0.6571936207412079,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "allowed": true,
+      "base_packet": [
+        1.0,
+        1087.0,
+        2.0,
+        -0.043436480480478476,
+        0.00676723623266776,
+        0.057389097261325156,
+        0.6571936207412079,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cid_before": 1086,
+      "clearance": {
+        "clear": false,
+        "continuous": true,
+        "free": true,
+        "min_distance_mm": 64.0445509050196,
+        "min_rise_mm": 53.33344148607688,
+        "sources": [
+          2102,
+          2103,
+          2104,
+          2105,
+          2106,
+          2107
+        ],
+        "wrist_mm": 75.32908504197181
+      },
+      "dual": false,
+      "elapsed": 0,
+      "epoch": 2,
+      "exception": false,
+      "fields": {
+        "dx_mm": 405.21908720176265,
+        "dy_mm": 27.069025582278957,
+        "in_band": false,
+        "left": 2090,
+        "match": true,
+        "need": 10.8,
+        "ordinary": true,
+        "route": "ARM"
+      },
+      "held": false,
+      "kind": "overlap",
+      "placement": 1,
+      "qualified": false,
+      "ready": true,
+      "release": 1944,
+      "result": "SERIAL",
+      "retries": 0,
+      "reviewed": false,
+      "source": 2107,
+      "start": 2110,
+      "tick": 2110,
+      "up": [
+        1086,
+        1979,
+        1981,
+        4003989924688
+      ],
+      "version": 1,
+      "vote": {
+        "above": false,
+        "fresh": true,
+        "on_b": true,
+        "slow": true,
+        "trend": false,
+        "two": false,
+        "unique": true,
+        "views": [
+          {
+            "error": 3.747214428680363,
+            "free": true,
+            "source": 2103,
+            "speed": 6.624686015905785,
+            "table": true,
+            "tick": 2106
+          },
+          {
+            "error": 3.5793776714884302,
+            "free": true,
+            "source": 2104,
+            "speed": 8.517094613593066,
+            "table": true,
+            "tick": 2107
+          },
+          {
+            "error": 5.423749700961352,
+            "free": true,
+            "source": 2105,
+            "speed": 3.183923471423791,
+            "table": true,
+            "tick": 2108
+          },
+          {
+            "error": 1.1729234856432342,
+            "free": true,
+            "source": 2106,
+            "speed": 4.2850436416504145,
+            "table": true,
+            "tick": 2109
+          },
+          {
+            "error": 4.442264197219538,
+            "free": true,
+            "source": 2107,
+            "speed": 4.884294598442153,
+            "table": true,
+            "tick": 2110
+          }
+        ]
+      }
+    },
+    "prior_to_write": null,
+    "run_id": "cd42a289a0a2599f1bab14c6",
+    "source": "93609f5db9ae6fa0d473101c5416ccd2b1f15c7079747216a65f1a665701f424",
+    "stage": "D",
+    "template": "F1"
+  },
+  {
+    "alternate_at42": null,
+    "arm": "C2",
+    "block": "D06",
+    "checks": {
+      "P00": {
+        "decision": "SERIAL",
+        "divergence": null,
+        "equal": 2523,
+        "fork_hash": null,
+        "last": 3172,
+        "new_reason": null
+      },
+      "P01": {
+        "decision": "SERIAL",
+        "divergence": null,
+        "equal": 2523,
+        "fork_hash": null,
+        "last": 3172,
+        "new_reason": null
+      },
+      "P10": {
+        "decision": "SERIAL",
+        "divergence": null,
+        "equal": 2523,
+        "fork_hash": null,
+        "last": 3172,
+        "new_reason": null
+      },
+      "P11": {
+        "decision": "SERIAL",
+        "divergence": null,
+        "equal": 2619,
+        "fork_hash": null,
+        "last": 3274,
+        "new_reason": null
+      }
+    },
+    "delay": 40,
+    "order": 22,
+    "overlap": {
+      "active": [
+        3045,
+        0.5307899513329957
+      ],
+      "actual_packet": [
+        1.0,
+        1127.0,
+        4.0,
+        -0.04184500439497731,
+        0.005388469284573231,
+        0.05189952956481118,
+        0.608045314419929,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "allowed": true,
+      "base_packet": [
+        1.0,
+        1127.0,
+        4.0,
+        -0.04184500439497731,
+        0.005388469284573231,
+        0.05189952956481118,
+        0.608045314419929,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cid_before": 1126,
+      "clearance": {
+        "clear": false,
+        "continuous": true,
+        "free": true,
+        "min_distance_mm": 76.42381874031045,
+        "min_rise_mm": 57.99046006480935,
+        "sources": [
+          3164,
+          3165,
+          3167,
+          3168,
+          3169
+        ],
+        "wrist_mm": 84.10837812545567
+      },
+      "dual": true,
+      "elapsed": 0,
+      "epoch": 4,
+      "exception": true,
+      "fields": {
+        "dx_mm": 406.59954213063355,
+        "dy_mm": -1.4906812800322293,
+        "in_band": true,
+        "left": 1028,
+        "match": true,
+        "need": 10.8,
+        "ordinary": false,
+        "route": "ARM"
+      },
+      "held": false,
+      "kind": "overlap",
+      "placement": 1,
+      "qualified": false,
+      "ready": true,
+      "release": 3003,
+      "result": "SERIAL",
+      "retries": 1,
+      "reviewed": false,
+      "source": 3169,
+      "start": 3172,
+      "tick": 3172,
+      "up": [
+        1126,
+        3038,
+        3043,
+        4111757770703
+      ],
+      "version": 1,
+      "vote": {
+        "above": true,
+        "fresh": true,
+        "on_b": true,
+        "slow": true,
+        "trend": true,
+        "two": true,
+        "unique": true,
+        "views": [
+          {
+            "error": 28.40259563604206,
+            "free": true,
+            "source": 3164,
+            "speed": 5.842820464151472,
+            "table": true,
+            "tick": 3167
+          },
+          {
+            "error": 27.582309531519673,
+            "free": true,
+            "source": 3165,
+            "speed": 4.486619732305463,
+            "table": true,
+            "tick": 3168
+          },
+          {
+            "error": 22.718490396713214,
+            "free": true,
+            "source": 3167,
+            "speed": 5.555237128378444,
+            "table": true,
+            "tick": 3170
+          },
+          {
+            "error": 25.140495325458403,
+            "free": true,
+            "source": 3168,
+            "speed": 9.366331769681018,
+            "table": true,
+            "tick": 3171
+          },
+          {
+            "error": 23.29037767922632,
+            "free": true,
+            "source": 3169,
+            "speed": 11.549736932326265,
+            "table": true,
+            "tick": 3172
+          }
+        ]
+      }
+    },
+    "prior_to_write": null,
+    "run_id": "8d18bcdeb0002728198a5fc0",
+    "source": "f85642e6de0dda10eb79ca871d2dffedde959577956c79e434f39358fa0bad16",
+    "stage": "D",
+    "template": "SL"
+  },
+  {
+    "alternate_at42": null,
+    "arm": "C2",
+    "block": "D07",
+    "checks": {
+      "P00": {
+        "decision": "SERIAL",
+        "divergence": null,
+        "equal": 2251,
+        "fork_hash": null,
+        "last": 2374,
+        "new_reason": null
+      },
+      "P01": {
+        "decision": "SERIAL",
+        "divergence": null,
+        "equal": 2251,
+        "fork_hash": null,
+        "last": 2374,
+        "new_reason": null
+      },
+      "P10": {
+        "decision": "HANDOFF",
+        "divergence": 2374,
+        "equal": 2250,
+        "fork_hash": "ad7f1f875ec5163c602d22aab79c5f4853cdcc0a7d270e93a371200216ff2387",
+        "last": 2374,
+        "new_reason": "R39_EARLY_ARM_H1"
+      },
+      "P11": {
+        "decision": "HANDOFF",
+        "divergence": 2374,
+        "equal": 2250,
+        "fork_hash": "ad7f1f875ec5163c602d22aab79c5f4853cdcc0a7d270e93a371200216ff2387",
+        "last": 2374,
+        "new_reason": "R39_EARLY_ARM_H1"
+      }
+    },
+    "delay": 0,
+    "order": 25,
+    "overlap": {
+      "active": [
+        2247,
+        0.5162135346026842
+      ],
+      "actual_packet": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "allowed": true,
+      "base_packet": [
+        1.0,
+        1119.0,
+        3.0,
+        -0.029756130619537025,
+        -0.0011063782008475477,
+        0.061907297236648826,
+        0.6245107065440798,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cid_before": 1118,
+      "clearance": {
+        "clear": true,
+        "continuous": true,
+        "free": true,
+        "min_distance_mm": 93.2116840607731,
+        "min_rise_mm": 65.61455937109395,
+        "sources": [
+          2366,
+          2367,
+          2368,
+          2369,
+          2370,
+          2371
+        ],
+        "wrist_mm": 78.21842255821905
+      },
+      "dual": true,
+      "elapsed": 0,
+      "epoch": 3,
+      "exception": false,
+      "fields": {
+        "dx_mm": 441.4631096260624,
+        "dy_mm": -36.74578734275674,
+        "in_band": false,
+        "left": 1826,
+        "match": true,
+        "need": 10.8,
+        "ordinary": true,
+        "route": "ARM"
+      },
+      "held": false,
+      "kind": "overlap",
+      "placement": 1,
+      "qualified": true,
+      "ready": true,
+      "release": 2209,
+      "result": "HANDOFF",
+      "retries": 0,
+      "reviewed": false,
+      "source": 2371,
+      "start": 2374,
+      "tick": 2374,
+      "up": [
+        1118,
+        2244,
+        2245,
+        4234606394203
+      ],
+      "version": 1,
+      "vote": {
+        "above": true,
+        "fresh": true,
+        "on_b": true,
+        "slow": true,
+        "trend": true,
+        "two": true,
+        "unique": true,
+        "views": [
+          {
+            "error": 60.73724538821446,
+            "free": true,
+            "source": 2367,
+            "speed": 7.342806603966396,
+            "table": true,
+            "tick": 2370
+          },
+          {
+            "error": 58.21587909682075,
+            "free": true,
+            "source": 2368,
+            "speed": 2.947855921001479,
+            "table": true,
+            "tick": 2371
+          },
+          {
+            "error": 56.56338127234541,
+            "free": true,
+            "source": 2369,
+            "speed": 7.51267573500174,
+            "table": true,
+            "tick": 2372
+          },
+          {
+            "error": 58.397822443349526,
+            "free": true,
+            "source": 2370,
+            "speed": 3.215153596887793,
+            "table": true,
+            "tick": 2373
+          },
+          {
+            "error": 56.22378574917601,
+            "free": true,
+            "source": 2371,
+            "speed": 3.257608453752019,
+            "table": true,
+            "tick": 2374
+          }
+        ]
+      }
+    },
+    "prior_to_write": null,
+    "run_id": "c96d34f85b9f42d03c7fc3d1",
+    "source": "516bcc4f11a51efa4b75e2fb2565026dd30ff58d00837ed5e125edbef88ebb4c",
+    "stage": "D",
+    "template": "F6"
+  },
+  {
+    "alternate_at42": null,
+    "arm": "C2",
+    "block": "D08",
+    "checks": {
+      "P00": {
+        "decision": "SERIAL",
+        "divergence": null,
+        "equal": 1568,
+        "fork_hash": null,
+        "last": 2022,
+        "new_reason": null
+      },
+      "P01": {
+        "decision": "SERIAL",
+        "divergence": null,
+        "equal": 1568,
+        "fork_hash": null,
+        "last": 2022,
+        "new_reason": null
+      },
+      "P10": {
+        "decision": "SERIAL",
+        "divergence": null,
+        "equal": 1568,
+        "fork_hash": null,
+        "last": 2022,
+        "new_reason": null
+      },
+      "P11": {
+        "decision": "SERIAL",
+        "divergence": null,
+        "equal": 3627,
+        "fork_hash": null,
+        "last": 4199,
+        "new_reason": null
+      }
+    },
+    "delay": 40,
+    "order": 31,
+    "overlap": {
+      "active": [
+        1895,
+        0.5330781383695582
+      ],
+      "actual_packet": [
+        1.0,
+        1089.0,
+        3.0,
+        -0.047703313966585476,
+        0.003297549597281309,
+        0.05782335854027661,
+        0.682122404227159,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "allowed": true,
+      "base_packet": [
+        1.0,
+        1089.0,
+        3.0,
+        -0.047703313966585476,
+        0.003297549597281309,
+        0.05782335854027661,
+        0.682122404227159,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cid_before": 1088,
+      "clearance": {
+        "clear": false,
+        "continuous": true,
+        "free": true,
+        "min_distance_mm": 71.60569666442512,
+        "min_rise_mm": 51.624762749780004,
+        "sources": [
+          2014,
+          2015,
+          2016,
+          2017,
+          2018,
+          2019
+        ],
+        "wrist_mm": 76.44143080190005
+      },
+      "dual": true,
+      "elapsed": 0,
+      "epoch": 3,
+      "exception": false,
+      "fields": {
+        "dx_mm": 404.0809838883122,
+        "dy_mm": 44.12135508595859,
+        "in_band": false,
+        "left": 2178,
+        "match": true,
+        "need": 10.8,
+        "ordinary": true,
+        "route": "ARM"
+      },
+      "held": false,
+      "kind": "overlap",
+      "placement": 1,
+      "qualified": false,
+      "ready": true,
+      "release": 1853,
+      "result": "SERIAL",
+      "retries": 0,
+      "reviewed": false,
+      "source": 2019,
+      "start": 2022,
+      "tick": 2022,
+      "up": [
+        1088,
+        1888,
+        1893,
+        4538419858249
+      ],
+      "version": 2,
+      "vote": {
+        "above": true,
+        "fresh": true,
+        "on_b": true,
+        "slow": true,
+        "trend": true,
+        "two": true,
+        "unique": true,
+        "views": [
+          {
+            "error": 28.155398593845312,
+            "free": true,
+            "source": 2015,
+            "speed": 6.0689132864696855,
+            "table": true,
+            "tick": 2018
+          },
+          {
+            "error": 23.48938993473408,
+            "free": true,
+            "source": 2016,
+            "speed": 7.996373643283712,
+            "table": true,
+            "tick": 2019
+          },
+          {
+            "error": 26.172076105554428,
+            "free": true,
+            "source": 2017,
+            "speed": 7.5233499050860075,
+            "table": true,
+            "tick": 2020
+          },
+          {
+            "error": 22.48270900734146,
+            "free": true,
+            "source": 2018,
+            "speed": 3.410956854876096,
+            "table": true,
+            "tick": 2021
+          },
+          {
+            "error": 26.948415196519875,
+            "free": true,
+            "source": 2019,
+            "speed": 6.625671973386898,
+            "table": true,
+            "tick": 2022
+          }
+        ]
+      }
+    },
+    "prior_to_write": null,
+    "run_id": "ffd43364f1c63664654a9029",
+    "source": "53eb236a110f33e829ca85ee35e1f65fd1e1bcd7da3088a9295956e2e3343661",
+    "stage": "D",
+    "template": "F4"
+  },
+  {
+    "alternate_at42": null,
+    "arm": "C2",
+    "block": "V01",
+    "checks": {
+      "P00": {
+        "decision": "SERIAL",
+        "divergence": null,
+        "equal": 2258,
+        "fork_hash": null,
+        "last": 2349,
+        "new_reason": null
+      },
+      "P01": {
+        "decision": "SERIAL",
+        "divergence": null,
+        "equal": 2258,
+        "fork_hash": null,
+        "last": 2349,
+        "new_reason": null
+      },
+      "P10": {
+        "decision": "HANDOFF",
+        "divergence": 2349,
+        "equal": 2257,
+        "fork_hash": "26d9f7e35c3d995d6464ae621a7d015ca960ef9c2fe9fb5c374e1d432eab2ca5",
+        "last": 2349,
+        "new_reason": "R39_EARLY_ARM_H1"
+      },
+      "P11": {
+        "decision": "HANDOFF",
+        "divergence": 2349,
+        "equal": 2257,
+        "fork_hash": "26d9f7e35c3d995d6464ae621a7d015ca960ef9c2fe9fb5c374e1d432eab2ca5",
+        "last": 2349,
+        "new_reason": "R39_EARLY_ARM_H1"
+      }
+    },
+    "delay": 0,
+    "order": 4,
+    "overlap": {
+      "active": [
+        2222,
+        0.5344095318123705
+      ],
+      "actual_packet": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "allowed": true,
+      "base_packet": [
+        1.0,
+        1087.0,
+        2.0,
+        -0.03926239393058146,
+        0.015701119379297607,
+        0.06170221088984658,
+        0.6800111542363132,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cid_before": 1086,
+      "clearance": {
+        "clear": true,
+        "continuous": true,
+        "free": true,
+        "min_distance_mm": 92.96697120041794,
+        "min_rise_mm": 47.639120290306366,
+        "sources": [
+          2341,
+          2342,
+          2343,
+          2344,
+          2345,
+          2346
+        ],
+        "wrist_mm": 73.307131048133
+      },
+      "dual": true,
+      "elapsed": 0,
+      "epoch": 2,
+      "exception": false,
+      "fields": {
+        "dx_mm": 410.9876968033961,
+        "dy_mm": 71.50376750728665,
+        "in_band": false,
+        "left": 1851,
+        "match": true,
+        "need": 10.8,
+        "ordinary": true,
+        "route": "ARM"
+      },
+      "held": false,
+      "kind": "overlap",
+      "placement": 1,
+      "qualified": true,
+      "ready": true,
+      "release": 2184,
+      "result": "HANDOFF",
+      "retries": 0,
+      "reviewed": false,
+      "source": 2346,
+      "start": 2349,
+      "tick": 2349,
+      "up": [
+        1086,
+        2219,
+        2220,
+        6014372278602
+      ],
+      "version": 1,
+      "vote": {
+        "above": true,
+        "fresh": true,
+        "on_b": true,
+        "slow": true,
+        "trend": true,
+        "two": true,
+        "unique": true,
+        "views": [
+          {
+            "error": 61.51689184375059,
+            "free": true,
+            "source": 2342,
+            "speed": 6.541716884837001,
+            "table": true,
+            "tick": 2345
+          },
+          {
+            "error": 61.442595786122254,
+            "free": true,
+            "source": 2343,
+            "speed": 4.1485329554749075,
+            "table": true,
+            "tick": 2346
+          },
+          {
+            "error": 54.81673945643294,
+            "free": true,
+            "source": 2344,
+            "speed": 7.781266384473317,
+            "table": true,
+            "tick": 2347
+          },
+          {
+            "error": 58.82570065691188,
+            "free": true,
+            "source": 2345,
+            "speed": 9.215437234029697,
+            "table": true,
+            "tick": 2348
+          },
+          {
+            "error": 59.894570930347605,
+            "free": true,
+            "source": 2346,
+            "speed": 7.145405922983239,
+            "table": true,
+            "tick": 2349
+          }
+        ]
+      }
+    },
+    "prior_to_write": null,
+    "run_id": "2eab59b27abdc23c3eb6a6e3",
+    "source": "9847d6ecd7f71c15c908d2b6e0072fd24901410511e420cf850cf586cf88717a",
+    "stage": "V",
+    "template": "F2"
+  },
+  {
+    "alternate_at42": null,
+    "arm": "C2",
+    "block": "V02",
+    "checks": {
+      "P00": {
+        "decision": "SERIAL",
+        "divergence": null,
+        "equal": 1907,
+        "fork_hash": null,
+        "last": 2626,
+        "new_reason": null
+      },
+      "P01": {
+        "decision": "SERIAL",
+        "divergence": null,
+        "equal": 1907,
+        "fork_hash": null,
+        "last": 2626,
+        "new_reason": null
+      },
+      "P10": {
+        "decision": "HANDOFF",
+        "divergence": 2626,
+        "equal": 1906,
+        "fork_hash": "2053deeb7435f0143740850b031dc9fb0e368287f238722fa302eede50afbd71",
+        "last": 2626,
+        "new_reason": "R39_EARLY_ARM_H1"
+      },
+      "P11": {
+        "decision": "HANDOFF",
+        "divergence": 2626,
+        "equal": 1906,
+        "fork_hash": "2053deeb7435f0143740850b031dc9fb0e368287f238722fa302eede50afbd71",
+        "last": 2626,
+        "new_reason": "R39_EARLY_ARM_H1"
+      }
+    },
+    "delay": 40,
+    "order": 7,
+    "overlap": {
+      "active": [
+        2499,
+        0.5299946637184477
+      ],
+      "actual_packet": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "allowed": true,
+      "base_packet": [
+        1.0,
+        1141.0,
+        3.0,
+        -0.040240745620001385,
+        0.00648806127651859,
+        0.052579315354495476,
+        0.6048015144888584,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cid_before": 1140,
+      "clearance": {
+        "clear": true,
+        "continuous": true,
+        "free": true,
+        "min_distance_mm": 93.5318138854837,
+        "min_rise_mm": 58.37009886482014,
+        "sources": [
+          2618,
+          2620,
+          2621,
+          2622,
+          2623
+        ],
+        "wrist_mm": 82.29969974610052
+      },
+      "dual": true,
+      "elapsed": 0,
+      "epoch": 3,
+      "exception": false,
+      "fields": {
+        "dx_mm": 386.6365132531887,
+        "dy_mm": 118.39771485748187,
+        "in_band": false,
+        "left": 1574,
+        "match": true,
+        "need": 10.8,
+        "ordinary": true,
+        "route": "ARM"
+      },
+      "held": false,
+      "kind": "overlap",
+      "placement": 1,
+      "qualified": true,
+      "ready": true,
+      "release": 2457,
+      "result": "HANDOFF",
+      "retries": 0,
+      "reviewed": false,
+      "source": 2623,
+      "start": 2626,
+      "tick": 2626,
+      "up": [
+        1140,
+        2492,
+        2497,
+        6145448359263
+      ],
+      "version": 1,
+      "vote": {
+        "above": true,
+        "fresh": true,
+        "on_b": true,
+        "slow": true,
+        "trend": true,
+        "two": true,
+        "unique": true,
+        "views": [
+          {
+            "error": 58.48353483804296,
+            "free": true,
+            "source": 2618,
+            "speed": 4.152488445895553,
+            "table": true,
+            "tick": 2621
+          },
+          {
+            "error": 57.13701023950992,
+            "free": true,
+            "source": 2620,
+            "speed": 0.5434107682912974,
+            "table": true,
+            "tick": 2623
+          },
+          {
+            "error": 61.02370772388892,
+            "free": true,
+            "source": 2621,
+            "speed": 5.608349295572912,
+            "table": true,
+            "tick": 2624
+          },
+          {
+            "error": 62.003388198065664,
+            "free": true,
+            "source": 2622,
+            "speed": 3.810003477055693,
+            "table": true,
+            "tick": 2625
+          },
+          {
+            "error": 60.31239197516268,
+            "free": true,
+            "source": 2623,
+            "speed": 8.864270741384319,
+            "table": true,
+            "tick": 2626
+          }
+        ]
+      }
+    },
+    "prior_to_write": null,
+    "run_id": "0744672499fffd13d5d0aa52",
+    "source": "7ec4bc80b4d3ad4e5aa8b8eb6cda2491e48578e38ee14f69fe863239db05ff5b",
+    "stage": "V",
+    "template": "F3"
+  },
+  {
+    "alternate_at42": null,
+    "arm": "C2",
+    "block": "V03",
+    "checks": {
+      "P00": {
+        "decision": "SERIAL",
+        "divergence": null,
+        "equal": 1871,
+        "fork_hash": null,
+        "last": 1950,
+        "new_reason": null
+      },
+      "P01": {
+        "decision": "SERIAL",
+        "divergence": null,
+        "equal": 1871,
+        "fork_hash": null,
+        "last": 1950,
+        "new_reason": null
+      },
+      "P10": {
+        "decision": "SERIAL",
+        "divergence": null,
+        "equal": 1871,
+        "fork_hash": null,
+        "last": 1950,
+        "new_reason": null
+      },
+      "P11": {
+        "decision": "SERIAL",
+        "divergence": null,
+        "equal": 3139,
+        "fork_hash": null,
+        "last": 3238,
+        "new_reason": null
+      }
+    },
+    "delay": 0,
+    "order": 10,
+    "overlap": {
+      "active": [
+        1823,
+        0.5303708960985968
+      ],
+      "actual_packet": [
+        1.0,
+        1077.0,
+        2.0,
+        -0.037777685892391215,
+        0.005520967721980436,
+        0.057185476385318804,
+        0.6250826950506893,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "allowed": true,
+      "base_packet": [
+        1.0,
+        1077.0,
+        2.0,
+        -0.037777685892391215,
+        0.005520967721980436,
+        0.057185476385318804,
+        0.6250826950506893,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cid_before": 1076,
+      "clearance": {
+        "clear": false,
+        "continuous": true,
+        "free": true,
+        "min_distance_mm": 74.39546290047831,
+        "min_rise_mm": 54.80496079655395,
+        "sources": [
+          1942,
+          1943,
+          1944,
+          1946,
+          1947
+        ],
+        "wrist_mm": 76.47610640639
+      },
+      "dual": true,
+      "elapsed": 0,
+      "epoch": 2,
+      "exception": false,
+      "fields": {
+        "dx_mm": 418.852074350897,
+        "dy_mm": 45.26638055529434,
+        "in_band": false,
+        "left": 2250,
+        "match": true,
+        "need": 10.8,
+        "ordinary": true,
+        "route": "ARM"
+      },
+      "held": false,
+      "kind": "overlap",
+      "placement": 1,
+      "qualified": false,
+      "ready": true,
+      "release": 1785,
+      "result": "SERIAL",
+      "retries": 0,
+      "reviewed": false,
+      "source": 1947,
+      "start": 1950,
+      "tick": 1950,
+      "up": [
+        1076,
+        1820,
+        1821,
+        6282871006792
+      ],
+      "version": 2,
+      "vote": {
+        "above": true,
+        "fresh": true,
+        "on_b": true,
+        "slow": true,
+        "trend": true,
+        "two": true,
+        "unique": true,
+        "views": [
+          {
+            "error": 21.127385360254742,
+            "free": true,
+            "source": 1942,
+            "speed": 19.329406498265268,
+            "table": true,
+            "tick": 1945
+          },
+          {
+            "error": 22.95287656044831,
+            "free": true,
+            "source": 1943,
+            "speed": 5.927855637008113,
+            "table": true,
+            "tick": 1946
+          },
+          {
+            "error": 27.372284641441475,
+            "free": true,
+            "source": 1944,
+            "speed": 11.14616678051147,
+            "table": true,
+            "tick": 1947
+          },
+          {
+            "error": 22.925788012785073,
+            "free": true,
+            "source": 1946,
+            "speed": 4.416892296681984,
+            "table": true,
+            "tick": 1949
+          },
+          {
+            "error": 24.175413611575348,
+            "free": true,
+            "source": 1947,
+            "speed": 3.49454017894744,
+            "table": true,
+            "tick": 1950
+          }
+        ]
+      }
+    },
+    "prior_to_write": null,
+    "run_id": "aac783412d04f51b3d258848",
+    "source": "6ae1f978d140634eaf76d74a1026dcb5f6e52340907aaf4c6ce1c4a40fc57974",
+    "stage": "V",
+    "template": "F4"
+  },
+  {
+    "alternate_at42": null,
+    "arm": "C2",
+    "block": "V04",
+    "checks": {
+      "P00": {
+        "decision": "SERIAL",
+        "divergence": null,
+        "equal": 1631,
+        "fork_hash": null,
+        "last": 2082,
+        "new_reason": null
+      },
+      "P01": {
+        "decision": "SERIAL",
+        "divergence": null,
+        "equal": 1631,
+        "fork_hash": null,
+        "last": 2082,
+        "new_reason": null
+      },
+      "P10": {
+        "decision": "SERIAL",
+        "divergence": null,
+        "equal": 1631,
+        "fork_hash": null,
+        "last": 2082,
+        "new_reason": null
+      },
+      "P11": {
+        "decision": "SERIAL",
+        "divergence": null,
+        "equal": 3738,
+        "fork_hash": null,
+        "last": 4199,
+        "new_reason": null
+      }
+    },
+    "delay": 40,
+    "order": 13,
+    "overlap": {
+      "active": [
+        1955,
+        0.5322761255653995
+      ],
+      "actual_packet": [
+        1.0,
+        1089.0,
+        2.0,
+        -0.04968560529266482,
+        0.0024290322498155565,
+        0.05782836437445703,
+        0.6934569824761783,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "allowed": true,
+      "base_packet": [
+        1.0,
+        1089.0,
+        2.0,
+        -0.04968560529266482,
+        0.0024290322498155565,
+        0.05782836437445703,
+        0.6934569824761783,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cid_before": 1088,
+      "clearance": {
+        "clear": false,
+        "continuous": true,
+        "free": true,
+        "min_distance_mm": 65.70649248090896,
+        "min_rise_mm": 52.454410328862444,
+        "sources": [
+          2074,
+          2076,
+          2077,
+          2078,
+          2079
+        ],
+        "wrist_mm": 73.89833808682903
+      },
+      "dual": false,
+      "elapsed": 0,
+      "epoch": 2,
+      "exception": false,
+      "fields": {
+        "dx_mm": 397.3004315368194,
+        "dy_mm": 15.748305415763719,
+        "in_band": false,
+        "left": 2118,
+        "match": true,
+        "need": 10.8,
+        "ordinary": true,
+        "route": "ARM"
+      },
+      "held": false,
+      "kind": "overlap",
+      "placement": 1,
+      "qualified": false,
+      "ready": true,
+      "release": 1913,
+      "result": "SERIAL",
+      "retries": 0,
+      "reviewed": false,
+      "source": 2079,
+      "start": 2082,
+      "tick": 2082,
+      "up": [
+        1088,
+        1948,
+        1953,
+        6435631964535
+      ],
+      "version": 1,
+      "vote": {
+        "above": false,
+        "fresh": true,
+        "on_b": true,
+        "slow": true,
+        "trend": false,
+        "two": false,
+        "unique": true,
+        "views": [
+          {
+            "error": 6.0855278341628445,
+            "free": true,
+            "source": 2074,
+            "speed": 7.114148399160376,
+            "table": true,
+            "tick": 2077
+          },
+          {
+            "error": 9.605896101408684,
+            "free": true,
+            "source": 2076,
+            "speed": 10.247386465549011,
+            "table": true,
+            "tick": 2079
+          },
+          {
+            "error": 8.732944175074001,
+            "free": true,
+            "source": 2077,
+            "speed": 4.398716720499261,
+            "table": true,
+            "tick": 2080
+          },
+          {
+            "error": 5.061028140562901,
+            "free": true,
+            "source": 2078,
+            "speed": 1.9878396033226295,
+            "table": true,
+            "tick": 2081
+          },
+          {
+            "error": 3.5523801066486342,
+            "free": true,
+            "source": 2079,
+            "speed": 4.5546939723264375,
+            "table": true,
+            "tick": 2082
+          }
+        ]
+      }
+    },
+    "prior_to_write": null,
+    "run_id": "97d22e9993c8d88debc13ca4",
+    "source": "099c65323940009477b4acd4d645ebcb8a62858e841bd707ebdd2319cc4c3bee",
+    "stage": "V",
+    "template": "F1"
+  },
+  {
+    "alternate_at42": null,
+    "arm": "C2",
+    "block": "NA01",
+    "checks": {
+      "P00": {
+        "decision": "SERIAL",
+        "divergence": null,
+        "equal": 2252,
+        "fork_hash": null,
+        "last": 2344,
+        "new_reason": null
+      },
+      "P01": {
+        "decision": "SERIAL",
+        "divergence": null,
+        "equal": 2252,
+        "fork_hash": null,
+        "last": 2344,
+        "new_reason": null
+      },
+      "P10": {
+        "decision": "HANDOFF",
+        "divergence": 2344,
+        "equal": 2251,
+        "fork_hash": "ef2a04a11cae21a5188e01fcd643a2e03b71e1e91e7e50151210af7aba1900f6",
+        "last": 2344,
+        "new_reason": "R39_EARLY_ARM_H1"
+      },
+      "P11": {
+        "decision": "HANDOFF",
+        "divergence": 2344,
+        "equal": 2251,
+        "fork_hash": "ef2a04a11cae21a5188e01fcd643a2e03b71e1e91e7e50151210af7aba1900f6",
+        "last": 2344,
+        "new_reason": "R39_EARLY_ARM_H1"
+      }
+    },
+    "delay": 0,
+    "order": 1,
+    "overlap": {
+      "active": [
+        2217,
+        0.5367582273990763
+      ],
+      "actual_packet": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "allowed": true,
+      "base_packet": [
+        1.0,
+        1088.0,
+        2.0,
+        -0.031095318455404496,
+        0.010660613702920495,
+        0.0669610427018295,
+        0.6781323863341279,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cid_before": 1087,
+      "clearance": {
+        "clear": true,
+        "continuous": true,
+        "free": true,
+        "min_distance_mm": 85.24703416002778,
+        "min_rise_mm": 41.62639134783286,
+        "sources": [
+          2336,
+          2337,
+          2338,
+          2339,
+          2341
+        ],
+        "wrist_mm": 71.55399287932427
+      },
+      "dual": true,
+      "elapsed": 0,
+      "epoch": 2,
+      "exception": false,
+      "fields": {
+        "dx_mm": 415.4166186616602,
+        "dy_mm": 60.54865741201947,
+        "in_band": false,
+        "left": 1856,
+        "match": true,
+        "need": 10.8,
+        "ordinary": true,
+        "route": "ARM"
+      },
+      "held": false,
+      "kind": "overlap",
+      "placement": 1,
+      "qualified": true,
+      "ready": true,
+      "release": 2179,
+      "result": "HANDOFF",
+      "retries": 0,
+      "reviewed": false,
+      "source": 2341,
+      "start": 2344,
+      "tick": 2344,
+      "up": [
+        1087,
+        2214,
+        2215,
+        813927709263
+      ],
+      "version": 1,
+      "vote": {
+        "above": true,
+        "fresh": true,
+        "on_b": true,
+        "slow": true,
+        "trend": true,
+        "two": true,
+        "unique": true,
+        "views": [
+          {
+            "error": 52.17588264135601,
+            "free": true,
+            "source": 2336,
+            "speed": 6.009947348973399,
+            "table": true,
+            "tick": 2339
+          },
+          {
+            "error": 57.97147859978153,
+            "free": true,
+            "source": 2337,
+            "speed": 4.031960876991557,
+            "table": true,
+            "tick": 2340
+          },
+          {
+            "error": 56.54441848688191,
+            "free": true,
+            "source": 2338,
+            "speed": 8.206776791928178,
+            "table": true,
+            "tick": 2341
+          },
+          {
+            "error": 52.413254695402735,
+            "free": true,
+            "source": 2339,
+            "speed": 8.894012895908832,
+            "table": true,
+            "tick": 2342
+          },
+          {
+            "error": 55.47406065841815,
+            "free": true,
+            "source": 2341,
+            "speed": 9.162103230482899,
+            "table": true,
+            "tick": 2344
+          }
+        ]
+      }
+    },
+    "prior_to_write": null,
+    "run_id": "a66b6c943e09e86c720b0e73",
+    "source": "cd0123264ea0c43c8941b757856889dbbcaea0649187428abe56709ce5c3afb3",
+    "stage": "38A1",
+    "template": "F2"
+  },
+  {
+    "alternate_at42": null,
+    "arm": "C2",
+    "block": "NA02",
+    "checks": {
+      "P00": {
+        "decision": "SERIAL",
+        "divergence": null,
+        "equal": 1982,
+        "fork_hash": null,
+        "last": 2426,
+        "new_reason": null
+      },
+      "P01": {
+        "decision": "SERIAL",
+        "divergence": null,
+        "equal": 1982,
+        "fork_hash": null,
+        "last": 2426,
+        "new_reason": null
+      },
+      "P10": {
+        "decision": "SERIAL",
+        "divergence": null,
+        "equal": 1982,
+        "fork_hash": null,
+        "last": 2426,
+        "new_reason": null
+      },
+      "P11": {
+        "decision": "SERIAL",
+        "divergence": null,
+        "equal": 3637,
+        "fork_hash": null,
+        "last": 4199,
+        "new_reason": null
+      }
+    },
+    "delay": 40,
+    "order": 4,
+    "overlap": {
+      "active": [
+        2299,
+        0.5352425616127982
+      ],
+      "actual_packet": [
+        1.0,
+        1088.0,
+        2.0,
+        -0.0497833551633278,
+        0.01040832391756693,
+        0.05929666979542083,
+        0.7101862581273377,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "allowed": true,
+      "base_packet": [
+        1.0,
+        1088.0,
+        2.0,
+        -0.0497833551633278,
+        0.01040832391756693,
+        0.05929666979542083,
+        0.7101862581273377,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cid_before": 1087,
+      "clearance": {
+        "clear": false,
+        "continuous": true,
+        "free": true,
+        "min_distance_mm": 69.84443203769793,
+        "min_rise_mm": 48.482836690079914,
+        "sources": [
+          2418,
+          2419,
+          2420,
+          2421,
+          2422,
+          2423
+        ],
+        "wrist_mm": 72.97365750431435
+      },
+      "dual": true,
+      "elapsed": 0,
+      "epoch": 2,
+      "exception": false,
+      "fields": {
+        "dx_mm": 404.5393065721394,
+        "dy_mm": 41.48472276729955,
+        "in_band": false,
+        "left": 1774,
+        "match": true,
+        "need": 10.8,
+        "ordinary": true,
+        "route": "ARM"
+      },
+      "held": false,
+      "kind": "overlap",
+      "placement": 1,
+      "qualified": false,
+      "ready": true,
+      "release": 2257,
+      "result": "SERIAL",
+      "retries": 0,
+      "reviewed": false,
+      "source": 2423,
+      "start": 2426,
+      "tick": 2426,
+      "up": [
+        1087,
+        2292,
+        2297,
+        970433474811
+      ],
+      "version": 1,
+      "vote": {
+        "above": true,
+        "fresh": true,
+        "on_b": true,
+        "slow": true,
+        "trend": true,
+        "two": true,
+        "unique": true,
+        "views": [
+          {
+            "error": 24.740389599201883,
+            "free": true,
+            "source": 2419,
+            "speed": 8.682699028076293,
+            "table": true,
+            "tick": 2422
+          },
+          {
+            "error": 22.423941586643338,
+            "free": true,
+            "source": 2420,
+            "speed": 8.29876133045265,
+            "table": true,
+            "tick": 2423
+          },
+          {
+            "error": 24.71486665384725,
+            "free": true,
+            "source": 2421,
+            "speed": 6.987435304852872,
+            "table": true,
+            "tick": 2424
+          },
+          {
+            "error": 23.011720290877204,
+            "free": true,
+            "source": 2422,
+            "speed": 5.295819240032431,
+            "table": true,
+            "tick": 2425
+          },
+          {
+            "error": 24.359713756858035,
+            "free": true,
+            "source": 2423,
+            "speed": 9.343809608605442,
+            "table": true,
+            "tick": 2426
+          }
+        ]
+      }
+    },
+    "prior_to_write": null,
+    "run_id": "35d202466f7562f29f703035",
+    "source": "4f0b138f1b6c93753131aa319877bf57d33c80e01f7fe664588e5138d6e43aa4",
+    "stage": "38A1",
+    "template": "F2"
+  },
+  {
+    "alternate_at42": null,
+    "arm": "C2",
+    "block": "NA03",
+    "checks": {
+      "P00": {
+        "decision": "SERIAL",
+        "divergence": null,
+        "equal": 2224,
+        "fork_hash": null,
+        "last": 2320,
+        "new_reason": null
+      },
+      "P01": {
+        "decision": "SERIAL",
+        "divergence": null,
+        "equal": 2224,
+        "fork_hash": null,
+        "last": 2320,
+        "new_reason": null
+      },
+      "P10": {
+        "decision": "HANDOFF",
+        "divergence": 2320,
+        "equal": 2223,
+        "fork_hash": "18c01337b602ff653667a31634f62ad381653636815f2a64f518e2c37d017af5",
+        "last": 2320,
+        "new_reason": "R39_EARLY_ARM_H1"
+      },
+      "P11": {
+        "decision": "HANDOFF",
+        "divergence": 2320,
+        "equal": 2223,
+        "fork_hash": "18c01337b602ff653667a31634f62ad381653636815f2a64f518e2c37d017af5",
+        "last": 2320,
+        "new_reason": "R39_EARLY_ARM_H1"
+      }
+    },
+    "delay": 0,
+    "order": 6,
+    "overlap": {
+      "active": [
+        2193,
+        0.5289159234933188
+      ],
+      "actual_packet": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "allowed": true,
+      "base_packet": [
+        1.0,
+        1088.0,
+        2.0,
+        -0.03338029975194268,
+        0.01043965895290977,
+        0.05669449720932314,
+        0.6055867248837431,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cid_before": 1087,
+      "clearance": {
+        "clear": true,
+        "continuous": true,
+        "free": true,
+        "min_distance_mm": 139.75829335335166,
+        "min_rise_mm": 56.57989667212237,
+        "sources": [
+          2312,
+          2313,
+          2314,
+          2315,
+          2316,
+          2317
+        ],
+        "wrist_mm": 77.50593670276298
+      },
+      "dual": true,
+      "elapsed": 0,
+      "epoch": 2,
+      "exception": false,
+      "fields": {
+        "dx_mm": 412.7352061856589,
+        "dy_mm": -124.71272679765275,
+        "in_band": false,
+        "left": 1880,
+        "match": true,
+        "need": 10.8,
+        "ordinary": true,
+        "route": "ARM"
+      },
+      "held": false,
+      "kind": "overlap",
+      "placement": 1,
+      "qualified": true,
+      "ready": true,
+      "release": 2155,
+      "result": "HANDOFF",
+      "retries": 0,
+      "reviewed": false,
+      "source": 2317,
+      "start": 2320,
+      "tick": 2320,
+      "up": [
+        1087,
+        2190,
+        2191,
+        1072884664361
+      ],
+      "version": 1,
+      "vote": {
+        "above": true,
+        "fresh": true,
+        "on_b": true,
+        "slow": true,
+        "trend": true,
+        "two": true,
+        "unique": true,
+        "views": [
+          {
+            "error": 125.39636973660079,
+            "free": true,
+            "source": 2313,
+            "speed": 5.172987364588739,
+            "table": true,
+            "tick": 2316
+          },
+          {
+            "error": 130.3606350950682,
+            "free": true,
+            "source": 2314,
+            "speed": 2.094430656732617,
+            "table": true,
+            "tick": 2317
+          },
+          {
+            "error": 128.13047161968774,
+            "free": true,
+            "source": 2315,
+            "speed": 5.365055911369976,
+            "table": true,
+            "tick": 2318
+          },
+          {
+            "error": 128.11060926293993,
+            "free": true,
+            "source": 2316,
+            "speed": 2.4513070041058094,
+            "table": true,
+            "tick": 2319
+          },
+          {
+            "error": 133.69425921518197,
+            "free": true,
+            "source": 2317,
+            "speed": 7.715582827701092,
+            "table": true,
+            "tick": 2320
+          }
+        ]
+      }
+    },
+    "prior_to_write": null,
+    "run_id": "9c3dfca4667db73f135921a0",
+    "source": "0b22d972a013da52da61456572695f61db464fea57c0347f088267ebfc9d227d",
+    "stage": "38A1",
+    "template": "F6"
+  },
+  {
+    "alternate_at42": null,
+    "arm": "C2",
+    "block": "NA04",
+    "checks": {
+      "P00": {
+        "decision": "SERIAL",
+        "divergence": null,
+        "equal": 1871,
+        "fork_hash": null,
+        "last": 2510,
+        "new_reason": null
+      },
+      "P01": {
+        "decision": "SERIAL",
+        "divergence": null,
+        "equal": 1871,
+        "fork_hash": null,
+        "last": 2510,
+        "new_reason": null
+      },
+      "P10": {
+        "decision": "SERIAL",
+        "divergence": null,
+        "equal": 1871,
+        "fork_hash": null,
+        "last": 2510,
+        "new_reason": null
+      },
+      "P11": {
+        "decision": "SERIAL",
+        "divergence": null,
+        "equal": 3555,
+        "fork_hash": null,
+        "last": 4199,
+        "new_reason": null
+      }
+    },
+    "delay": 40,
+    "order": 7,
+    "overlap": {
+      "active": [
+        2383,
+        0.5342116721333473
+      ],
+      "actual_packet": [
+        1.0,
+        1127.0,
+        3.0,
+        -0.042577464643891436,
+        0.006355489060297067,
+        0.07007917249086555,
+        0.7476864124620158,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "allowed": true,
+      "base_packet": [
+        1.0,
+        1127.0,
+        3.0,
+        -0.042577464643891436,
+        0.006355489060297067,
+        0.07007917249086555,
+        0.7476864124620158,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cid_before": 1126,
+      "clearance": {
+        "clear": false,
+        "continuous": true,
+        "free": true,
+        "min_distance_mm": 61.46087525795983,
+        "min_rise_mm": 41.991086206221496,
+        "sources": [
+          2502,
+          2503,
+          2504,
+          2506,
+          2507
+        ],
+        "wrist_mm": 70.48238966908835
+      },
+      "dual": false,
+      "elapsed": 0,
+      "epoch": 3,
+      "exception": false,
+      "fields": {
+        "dx_mm": 403.4673801926031,
+        "dy_mm": 9.096141038707794,
+        "in_band": false,
+        "left": 1690,
+        "match": true,
+        "need": 10.8,
+        "ordinary": true,
+        "route": "ARM"
+      },
+      "held": false,
+      "kind": "overlap",
+      "placement": 1,
+      "qualified": false,
+      "ready": true,
+      "release": 2341,
+      "result": "SERIAL",
+      "retries": 0,
+      "reviewed": false,
+      "source": 2507,
+      "start": 2510,
+      "tick": 2510,
+      "up": [
+        1126,
+        2376,
+        2381,
+        1127080368935
+      ],
+      "version": 1,
+      "vote": {
+        "above": false,
+        "fresh": true,
+        "on_b": true,
+        "slow": true,
+        "trend": false,
+        "two": false,
+        "unique": true,
+        "views": [
+          {
+            "error": 7.289875083620575,
+            "free": true,
+            "source": 2502,
+            "speed": 9.065907565469141,
+            "table": true,
+            "tick": 2505
+          },
+          {
+            "error": 13.893471349483457,
+            "free": true,
+            "source": 2503,
+            "speed": 6.428512321558216,
+            "table": true,
+            "tick": 2506
+          },
+          {
+            "error": 14.779742878674536,
+            "free": true,
+            "source": 2504,
+            "speed": 9.370839951190979,
+            "table": true,
+            "tick": 2507
+          },
+          {
+            "error": 14.92758773303923,
+            "free": true,
+            "source": 2506,
+            "speed": 3.1005733064456162,
+            "table": true,
+            "tick": 2509
+          },
+          {
+            "error": 11.680880427280881,
+            "free": true,
+            "source": 2507,
+            "speed": 3.410060481845245,
+            "table": true,
+            "tick": 2510
+          }
+        ]
+      }
+    },
+    "prior_to_write": null,
+    "run_id": "ee34d0898e5d06acf73b78b2",
+    "source": "137336a819e1e6c776e856fa91a8fa879dd3bb38b4c6278cbda1d0c3a657702c",
+    "stage": "38A1",
+    "template": "F6"
+  },
+  {
+    "alternate_at42": null,
+    "arm": "C2",
+    "block": "NA05",
+    "checks": {
+      "P00": {
+        "decision": "SERIAL",
+        "divergence": null,
+        "equal": 1994,
+        "fork_hash": null,
+        "last": 2444,
+        "new_reason": null
+      },
+      "P01": {
+        "decision": "SERIAL",
+        "divergence": null,
+        "equal": 1994,
+        "fork_hash": null,
+        "last": 2444,
+        "new_reason": null
+      },
+      "P10": {
+        "decision": "SERIAL",
+        "divergence": null,
+        "equal": 1994,
+        "fork_hash": null,
+        "last": 2444,
+        "new_reason": null
+      },
+      "P11": {
+        "decision": "SERIAL",
+        "divergence": null,
+        "equal": 3647,
+        "fork_hash": null,
+        "last": 4199,
+        "new_reason": null
+      }
+    },
+    "delay": 40,
+    "order": 1,
+    "overlap": {
+      "active": [
+        2317,
+        0.5305469376096993
+      ],
+      "actual_packet": [
+        1.0,
+        1089.0,
+        2.0,
+        -0.040522706959427564,
+        0.00925810467077153,
+        0.05543209294067008,
+        0.6298707206459763,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "allowed": true,
+      "base_packet": [
+        1.0,
+        1089.0,
+        2.0,
+        -0.040522706959427564,
+        0.00925810467077153,
+        0.05543209294067008,
+        0.6298707206459763,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cid_before": 1088,
+      "clearance": {
+        "clear": false,
+        "continuous": true,
+        "free": true,
+        "min_distance_mm": 74.2687196931898,
+        "min_rise_mm": 55.821958013479225,
+        "sources": [
+          2436,
+          2437,
+          2438,
+          2439,
+          2440,
+          2441
+        ],
+        "wrist_mm": 76.99882954542605
+      },
+      "dual": true,
+      "elapsed": 0,
+      "epoch": 2,
+      "exception": false,
+      "fields": {
+        "dx_mm": 409.74891882038185,
+        "dy_mm": 42.222809752252054,
+        "in_band": false,
+        "left": 1756,
+        "match": true,
+        "need": 10.8,
+        "ordinary": true,
+        "route": "ARM"
+      },
+      "held": false,
+      "kind": "overlap",
+      "placement": 1,
+      "qualified": false,
+      "ready": true,
+      "release": 2275,
+      "result": "SERIAL",
+      "retries": 0,
+      "reviewed": false,
+      "source": 2441,
+      "start": 2444,
+      "tick": 2444,
+      "up": [
+        1088,
+        2310,
+        2315,
+        1249670032797
+      ],
+      "version": 1,
+      "vote": {
+        "above": true,
+        "fresh": true,
+        "on_b": true,
+        "slow": true,
+        "trend": true,
+        "two": true,
+        "unique": true,
+        "views": [
+          {
+            "error": 24.001253142678355,
+            "free": true,
+            "source": 2437,
+            "speed": 7.014773322609386,
+            "table": true,
+            "tick": 2440
+          },
+          {
+            "error": 25.772069538669474,
+            "free": true,
+            "source": 2438,
+            "speed": 3.145662594681247,
+            "table": true,
+            "tick": 2441
+          },
+          {
+            "error": 27.080174948754948,
+            "free": true,
+            "source": 2439,
+            "speed": 9.243711545253527,
+            "table": true,
+            "tick": 2442
+          },
+          {
+            "error": 28.516655863108625,
+            "free": true,
+            "source": 2440,
+            "speed": 10.636973932599867,
+            "table": true,
+            "tick": 2443
+          },
+          {
+            "error": 27.178226104827328,
+            "free": true,
+            "source": 2441,
+            "speed": 4.176631255610664,
+            "table": true,
+            "tick": 2444
+          }
+        ]
+      }
+    },
+    "prior_to_write": null,
+    "run_id": "33b59c954d24b3b61098a42a",
+    "source": "252b5fc188dc9f4f6c17708651b470ae374af9bdd79b59d1b2aa3ce03f8732b7",
+    "stage": "38A2",
+    "template": "F2"
+  },
+  {
+    "alternate_at42": null,
+    "arm": "C2",
+    "block": "NA06",
+    "checks": {
+      "P00": {
+        "decision": "SERIAL",
+        "divergence": null,
+        "equal": 2263,
+        "fork_hash": null,
+        "last": 2358,
+        "new_reason": null
+      },
+      "P01": {
+        "decision": "SERIAL",
+        "divergence": null,
+        "equal": 2263,
+        "fork_hash": null,
+        "last": 2358,
+        "new_reason": null
+      },
+      "P10": {
+        "decision": "SERIAL",
+        "divergence": null,
+        "equal": 2263,
+        "fork_hash": null,
+        "last": 2358,
+        "new_reason": null
+      },
+      "P11": {
+        "decision": "SERIAL",
+        "divergence": null,
+        "equal": 4081,
+        "fork_hash": null,
+        "last": 4199,
+        "new_reason": null
+      }
+    },
+    "delay": 0,
+    "order": 4,
+    "overlap": {
+      "active": [
+        2231,
+        0.5300393980515392
+      ],
+      "actual_packet": [
+        1.0,
+        1087.0,
+        2.0,
+        -0.04022529645552717,
+        0.010893991158596674,
+        0.05732459842536464,
+        0.6442923661929739,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "allowed": true,
+      "base_packet": [
+        1.0,
+        1087.0,
+        2.0,
+        -0.04022529645552717,
+        0.010893991158596674,
+        0.05732459842536464,
+        0.6442923661929739,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cid_before": 1086,
+      "clearance": {
+        "clear": false,
+        "continuous": true,
+        "free": true,
+        "min_distance_mm": 72.00896468220408,
+        "min_rise_mm": 55.0283971367036,
+        "sources": [
+          2350,
+          2351,
+          2352,
+          2353,
+          2354,
+          2355
+        ],
+        "wrist_mm": 75.90353004784228
+      },
+      "dual": true,
+      "elapsed": 0,
+      "epoch": 2,
+      "exception": false,
+      "fields": {
+        "dx_mm": 417.764036370771,
+        "dy_mm": 32.426951980780956,
+        "in_band": false,
+        "left": 1842,
+        "match": true,
+        "need": 10.8,
+        "ordinary": true,
+        "route": "ARM"
+      },
+      "held": false,
+      "kind": "overlap",
+      "placement": 1,
+      "qualified": false,
+      "ready": true,
+      "release": 2193,
+      "result": "SERIAL",
+      "retries": 0,
+      "reviewed": false,
+      "source": 2355,
+      "start": 2358,
+      "tick": 2358,
+      "up": [
+        1086,
+        2228,
+        2229,
+        1403020787222
+      ],
+      "version": 1,
+      "vote": {
+        "above": true,
+        "fresh": true,
+        "on_b": true,
+        "slow": true,
+        "trend": true,
+        "two": true,
+        "unique": true,
+        "views": [
+          {
+            "error": 28.932896925867226,
+            "free": true,
+            "source": 2351,
+            "speed": 7.173472463414104,
+            "table": true,
+            "tick": 2354
+          },
+          {
+            "error": 25.224289831211102,
+            "free": true,
+            "source": 2352,
+            "speed": 6.5710917651066865,
+            "table": true,
+            "tick": 2355
+          },
+          {
+            "error": 22.167687217677432,
+            "free": true,
+            "source": 2353,
+            "speed": 4.536766595012856,
+            "table": true,
+            "tick": 2356
+          },
+          {
+            "error": 22.92748709013024,
+            "free": true,
+            "source": 2354,
+            "speed": 8.82633357358746,
+            "table": true,
+            "tick": 2357
+          },
+          {
+            "error": 22.221453069975517,
+            "free": true,
+            "source": 2355,
+            "speed": 7.894219986793733,
+            "table": true,
+            "tick": 2358
+          }
+        ]
+      }
+    },
+    "prior_to_write": null,
+    "run_id": "ee284ab7d96eece59f213bdf",
+    "source": "88e69cb2d21c78da79bb1cb49f69dc32663b08df62283db9569bab809e1b9450",
+    "stage": "38A2",
+    "template": "F2"
+  },
+  {
+    "alternate_at42": null,
+    "arm": "C2",
+    "block": "NA07",
+    "checks": {
+      "P00": {
+        "decision": "SERIAL",
+        "divergence": null,
+        "equal": 2052,
+        "fork_hash": null,
+        "last": 2506,
+        "new_reason": null
+      },
+      "P01": {
+        "decision": "SERIAL",
+        "divergence": null,
+        "equal": 2052,
+        "fork_hash": null,
+        "last": 2506,
+        "new_reason": null
+      },
+      "P10": {
+        "decision": "HANDOFF",
+        "divergence": 2506,
+        "equal": 2051,
+        "fork_hash": "9257cf9379536c5e8714eb5f8255035c294c0ba1320ac3d16e125fbebf95c379",
+        "last": 2506,
+        "new_reason": "R39_EARLY_ARM_H1"
+      },
+      "P11": {
+        "decision": "HANDOFF",
+        "divergence": 2506,
+        "equal": 2051,
+        "fork_hash": "9257cf9379536c5e8714eb5f8255035c294c0ba1320ac3d16e125fbebf95c379",
+        "last": 2506,
+        "new_reason": "R39_EARLY_ARM_H1"
+      }
+    },
+    "delay": 40,
+    "order": 6,
+    "overlap": {
+      "active": [
+        2379,
+        0.527846365104604
+      ],
+      "actual_packet": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "allowed": true,
+      "base_packet": [
+        1.0,
+        1090.0,
+        2.0,
+        -0.040463473148585144,
+        0.011907725539486633,
+        0.05830221355000227,
+        0.6541813818028815,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cid_before": 1089,
+      "clearance": {
+        "clear": true,
+        "continuous": true,
+        "free": true,
+        "min_distance_mm": 82.81146724810627,
+        "min_rise_mm": 56.54056097087856,
+        "sources": [
+          2498,
+          2499,
+          2500,
+          2501,
+          2502,
+          2503
+        ],
+        "wrist_mm": 75.13671228725457
+      },
+      "dual": true,
+      "elapsed": 0,
+      "epoch": 2,
+      "exception": false,
+      "fields": {
+        "dx_mm": 401.6605811189627,
+        "dy_mm": -41.1090319008525,
+        "in_band": false,
+        "left": 1694,
+        "match": true,
+        "need": 10.8,
+        "ordinary": true,
+        "route": "ARM"
+      },
+      "held": false,
+      "kind": "overlap",
+      "placement": 1,
+      "qualified": true,
+      "ready": true,
+      "release": 2337,
+      "result": "HANDOFF",
+      "retries": 0,
+      "reviewed": false,
+      "source": 2503,
+      "start": 2506,
+      "tick": 2506,
+      "up": [
+        1089,
+        2372,
+        2377,
+        1507868487699
+      ],
+      "version": 1,
+      "vote": {
+        "above": true,
+        "fresh": true,
+        "on_b": true,
+        "slow": true,
+        "trend": true,
+        "two": true,
+        "unique": true,
+        "views": [
+          {
+            "error": 56.05278699597281,
+            "free": true,
+            "source": 2499,
+            "speed": 13.004356244062517,
+            "table": true,
+            "tick": 2502
+          },
+          {
+            "error": 53.114487763222236,
+            "free": true,
+            "source": 2500,
+            "speed": 6.179191676643269,
+            "table": true,
+            "tick": 2503
+          },
+          {
+            "error": 52.473570210187745,
+            "free": true,
+            "source": 2501,
+            "speed": 6.50295461040859,
+            "table": true,
+            "tick": 2504
+          },
+          {
+            "error": 56.66091152997931,
+            "free": true,
+            "source": 2502,
+            "speed": 7.8542753670629315,
+            "table": true,
+            "tick": 2505
+          },
+          {
+            "error": 55.98118482140442,
+            "free": true,
+            "source": 2503,
+            "speed": 6.15789032619133,
+            "table": true,
+            "tick": 2506
+          }
+        ]
+      }
+    },
+    "prior_to_write": null,
+    "run_id": "bba527fe0ae4749e8e1cf470",
+    "source": "315185b9f6c240f67714589d0b86a796967f88071d25d9042d43c374e2702c07",
+    "stage": "38A2",
+    "template": "F6"
+  },
+  {
+    "alternate_at42": null,
+    "arm": "C2",
+    "block": "NA08",
+    "checks": {
+      "P00": {
+        "decision": "SERIAL",
+        "divergence": null,
+        "equal": 2155,
+        "fork_hash": null,
+        "last": 2278,
+        "new_reason": null
+      },
+      "P01": {
+        "decision": "SERIAL",
+        "divergence": null,
+        "equal": 2155,
+        "fork_hash": null,
+        "last": 2278,
+        "new_reason": null
+      },
+      "P10": {
+        "decision": "HANDOFF",
+        "divergence": 2278,
+        "equal": 2154,
+        "fork_hash": "ddae5cc92a3470fbeab7e49bec4fb674a414ff58c450d7b70ac995fedd8ab797",
+        "last": 2278,
+        "new_reason": "R39_EARLY_ARM_H1"
+      },
+      "P11": {
+        "decision": "HANDOFF",
+        "divergence": 2278,
+        "equal": 2154,
+        "fork_hash": "ddae5cc92a3470fbeab7e49bec4fb674a414ff58c450d7b70ac995fedd8ab797",
+        "last": 2278,
+        "new_reason": "R39_EARLY_ARM_H1"
+      }
+    },
+    "delay": 0,
+    "order": 7,
+    "overlap": {
+      "active": [
+        2151,
+        0.5331399408531349
+      ],
+      "actual_packet": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "allowed": true,
+      "base_packet": [
+        1.0,
+        1120.0,
+        3.0,
+        -0.030899192780921625,
+        -0.0005647901243469947,
+        0.057298816091200695,
+        0.5918337819372753,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cid_before": 1119,
+      "clearance": {
+        "clear": true,
+        "continuous": true,
+        "free": true,
+        "min_distance_mm": 87.42363188641434,
+        "min_rise_mm": 51.95089318312007,
+        "sources": [
+          2270,
+          2271,
+          2272,
+          2273,
+          2274,
+          2275
+        ],
+        "wrist_mm": 80.90440249609689
+      },
+      "dual": true,
+      "elapsed": 0,
+      "epoch": 3,
+      "exception": false,
+      "fields": {
+        "dx_mm": 430.7108711052363,
+        "dy_mm": -41.67205809551232,
+        "in_band": false,
+        "left": 1922,
+        "match": true,
+        "need": 10.8,
+        "ordinary": true,
+        "route": "ARM"
+      },
+      "held": false,
+      "kind": "overlap",
+      "placement": 1,
+      "qualified": true,
+      "ready": true,
+      "release": 2113,
+      "result": "HANDOFF",
+      "retries": 0,
+      "reviewed": false,
+      "source": 2275,
+      "start": 2278,
+      "tick": 2278,
+      "up": [
+        1119,
+        2148,
+        2149,
+        1556253003963
+      ],
+      "version": 1,
+      "vote": {
+        "above": true,
+        "fresh": true,
+        "on_b": true,
+        "slow": true,
+        "trend": true,
+        "two": true,
+        "unique": true,
+        "views": [
+          {
+            "error": 57.026889360393234,
+            "free": true,
+            "source": 2271,
+            "speed": 7.063744278649739,
+            "table": true,
+            "tick": 2274
+          },
+          {
+            "error": 55.39309237548744,
+            "free": true,
+            "source": 2272,
+            "speed": 7.496376176410613,
+            "table": true,
+            "tick": 2275
+          },
+          {
+            "error": 53.216423344020754,
+            "free": true,
+            "source": 2273,
+            "speed": 6.737825267812631,
+            "table": true,
+            "tick": 2276
+          },
+          {
+            "error": 55.42514050343006,
+            "free": true,
+            "source": 2274,
+            "speed": 5.3284796220269985,
+            "table": true,
+            "tick": 2277
+          },
+          {
+            "error": 55.23167207233577,
+            "free": true,
+            "source": 2275,
+            "speed": 5.04243823213874,
+            "table": true,
+            "tick": 2278
+          }
+        ]
+      }
+    },
+    "prior_to_write": null,
+    "run_id": "e75e5569edf26eb76a0cc4ac",
+    "source": "fcc4150d1be61131ec01d873ac1f18d2c4a1e4b96f149d91f77751a3a131df86",
+    "stage": "38A2",
+    "template": "F6"
+  },
+  {
+    "alternate_at42": null,
+    "arm": "C2",
+    "block": "NR01",
+    "checks": {
+      "P00": {
+        "decision": "SERIAL",
+        "divergence": null,
+        "equal": 2293,
+        "fork_hash": null,
+        "last": 2428,
+        "new_reason": null
+      },
+      "P01": {
+        "decision": "SERIAL",
+        "divergence": null,
+        "equal": 2293,
+        "fork_hash": null,
+        "last": 2428,
+        "new_reason": null
+      },
+      "P10": {
+        "decision": "HANDOFF",
+        "divergence": 2428,
+        "equal": 2292,
+        "fork_hash": "7f00a023bffcc9b1e54d35ad3a7aefdb771f9b7491326b2b03a6e81e1ff29770",
+        "last": 2428,
+        "new_reason": "R39_EARLY_ARM_H1"
+      },
+      "P11": {
+        "decision": "HANDOFF",
+        "divergence": 2428,
+        "equal": 2292,
+        "fork_hash": "7f00a023bffcc9b1e54d35ad3a7aefdb771f9b7491326b2b03a6e81e1ff29770",
+        "last": 2428,
+        "new_reason": "R39_EARLY_ARM_H1"
+      }
+    },
+    "delay": 0,
+    "order": 1,
+    "overlap": {
+      "active": [
+        2301,
+        0.5371982236857905
+      ],
+      "actual_packet": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "allowed": true,
+      "base_packet": [
+        1.0,
+        1134.0,
+        3.0,
+        -0.03645081304493538,
+        0.006105055957234111,
+        0.06411077622373029,
+        0.672734957443025,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cid_before": 1133,
+      "clearance": {
+        "clear": true,
+        "continuous": true,
+        "free": true,
+        "min_distance_mm": 86.5523572764753,
+        "min_rise_mm": 43.10809582868303,
+        "sources": [
+          2420,
+          2421,
+          2422,
+          2423,
+          2424,
+          2425
+        ],
+        "wrist_mm": 75.5011226632437
+      },
+      "dual": true,
+      "elapsed": 0,
+      "epoch": 3,
+      "exception": false,
+      "fields": {
+        "dx_mm": 409.0434701935572,
+        "dy_mm": 100.42301652152715,
+        "in_band": false,
+        "left": 1772,
+        "match": true,
+        "need": 10.8,
+        "ordinary": true,
+        "route": "ARM"
+      },
+      "held": false,
+      "kind": "overlap",
+      "placement": 1,
+      "qualified": true,
+      "ready": true,
+      "release": 2263,
+      "result": "HANDOFF",
+      "retries": 0,
+      "reviewed": false,
+      "source": 2425,
+      "start": 2428,
+      "tick": 2428,
+      "up": [
+        1133,
+        2298,
+        2299,
+        1678678247878
+      ],
+      "version": 1,
+      "vote": {
+        "above": true,
+        "fresh": true,
+        "on_b": true,
+        "slow": true,
+        "trend": true,
+        "two": true,
+        "unique": true,
+        "views": [
+          {
+            "error": 59.03621611311003,
+            "free": true,
+            "source": 2421,
+            "speed": 7.261927488671188,
+            "table": true,
+            "tick": 2424
+          },
+          {
+            "error": 53.97470101049747,
+            "free": true,
+            "source": 2422,
+            "speed": 6.863997734792132,
+            "table": true,
+            "tick": 2425
+          },
+          {
+            "error": 53.85575421342571,
+            "free": true,
+            "source": 2423,
+            "speed": 4.080624748320914,
+            "table": true,
+            "tick": 2426
+          },
+          {
+            "error": 54.449651113627425,
+            "free": true,
+            "source": 2424,
+            "speed": 7.550502742547773,
+            "table": true,
+            "tick": 2427
+          },
+          {
+            "error": 54.65676338392559,
+            "free": true,
+            "source": 2425,
+            "speed": 5.783644329324364,
+            "table": true,
+            "tick": 2428
+          }
+        ]
+      }
+    },
+    "prior_to_write": null,
+    "run_id": "6787436d29cbe9a364faab68",
+    "source": "7d52f317f056815f1390157f7f3a51dbe05d9504657ff3aded1ec92ba255d207",
+    "stage": "38R1",
+    "template": "F3"
+  },
+  {
+    "alternate_at42": null,
+    "arm": "C2",
+    "block": "NR02",
+    "checks": {
+      "P00": {
+        "decision": "SERIAL",
+        "divergence": null,
+        "equal": 2486,
+        "fork_hash": null,
+        "last": 3132,
+        "new_reason": null
+      },
+      "P01": {
+        "decision": "SERIAL",
+        "divergence": null,
+        "equal": 2486,
+        "fork_hash": null,
+        "last": 3132,
+        "new_reason": null
+      },
+      "P10": {
+        "decision": "SERIAL",
+        "divergence": null,
+        "equal": 2486,
+        "fork_hash": null,
+        "last": 3132,
+        "new_reason": null
+      },
+      "P11": {
+        "decision": "WAIT",
+        "divergence": 3132,
+        "equal": 2485,
+        "fork_hash": "c18419931c98155bdb8efbc451325f1e1f61d2045d13608f1d9d1414f1086147",
+        "last": 3132,
+        "new_reason": "R39_WAIT_NEW"
+      }
+    },
+    "delay": 40,
+    "order": 4,
+    "overlap": {
+      "active": [
+        3005,
+        0.5357885235634744
+      ],
+      "actual_packet": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "allowed": true,
+      "base_packet": [
+        1.0,
+        1127.0,
+        4.0,
+        -0.036918659573569566,
+        0.005601181879486169,
+        0.03540146721852463,
+        0.4677733915226137,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cid_before": 1126,
+      "clearance": {
+        "clear": true,
+        "continuous": true,
+        "free": true,
+        "min_distance_mm": 103.34411542288937,
+        "min_rise_mm": 64.45205979843416,
+        "sources": [
+          3124,
+          3125,
+          3126,
+          3127,
+          3128
+        ],
+        "wrist_mm": 95.63679605316278
+      },
+      "dual": true,
+      "elapsed": 0,
+      "epoch": 4,
+      "exception": true,
+      "fields": {
+        "dx_mm": 389.87807276506857,
+        "dy_mm": -48.008015703924215,
+        "in_band": true,
+        "left": 1068,
+        "match": true,
+        "need": 10.8,
+        "ordinary": false,
+        "route": "ARM"
+      },
+      "held": true,
+      "kind": "overlap",
+      "placement": 1,
+      "qualified": true,
+      "ready": true,
+      "release": 2963,
+      "result": "WAIT",
+      "retries": 1,
+      "reviewed": false,
+      "source": 3128,
+      "start": 3132,
+      "tick": 3132,
+      "up": [
+        1126,
+        2998,
+        3003,
+        1841814694895
+      ],
+      "version": 1,
+      "vote": {
+        "above": true,
+        "fresh": false,
+        "on_b": true,
+        "slow": true,
+        "trend": true,
+        "two": true,
+        "unique": true,
+        "views": [
+          {
+            "error": 68.06478427730752,
+            "free": true,
+            "source": 3124,
+            "speed": 8.71049233377739,
+            "table": true,
+            "tick": 3127
+          },
+          {
+            "error": 70.38026212146937,
+            "free": true,
+            "source": 3125,
+            "speed": 2.920047944236367,
+            "table": true,
+            "tick": 3128
+          },
+          {
+            "error": 62.2338339118214,
+            "free": true,
+            "source": 3126,
+            "speed": 9.707968791264038,
+            "table": true,
+            "tick": 3129
+          },
+          {
+            "error": 65.07735605038877,
+            "free": true,
+            "source": 3127,
+            "speed": 2.084361660092073,
+            "table": true,
+            "tick": 3130
+          },
+          {
+            "error": 66.50771440325502,
+            "free": true,
+            "source": 3128,
+            "speed": 4.876723721129147,
+            "table": true,
+            "tick": 3131
+          }
+        ]
+      }
+    },
+    "prior_to_write": {
+      "lead_ms": 45.186133,
+      "next": {
+        "cid": null,
+        "epoch": 4,
+        "goal_version": 1,
+        "goal_xy": [
+          0.425,
+          1.12
+        ],
+        "packet": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "phase": "REGRASP_B_OPEN",
+        "reason": "R39_EARLY_ARM_REC",
+        "state_sha256": "353d441d0e1229d54f0897fa2a91e54420d4dab748a852262d14975bfac98b4c",
+        "tick": 3133
+      },
+      "window": {
+        "active": [
+          3005,
+          0.5357885235634744
+        ],
+        "actual_packet": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "allowed": true,
+        "base_packet": [
+          1.0,
+          1127.0,
+          4.0,
+          -0.03679155068169004,
+          0.005613050447992139,
+          0.03532113313714256,
+          0.4664537377951249,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "cid_before": 1126,
+        "clearance": {
+          "clear": true,
+          "continuous": true,
+          "free": true,
+          "min_distance_mm": 103.34411542288937,
+          "min_rise_mm": 64.536647962794,
+          "sources": [
+            3125,
+            3126,
+            3127,
+            3128,
+            3130
+          ],
+          "wrist_mm": 95.74021934631685
+        },
+        "dual": true,
+        "elapsed": 1,
+        "epoch": 4,
+        "exception": true,
+        "fields": {
+          "dx_mm": 389.4855797137124,
+          "dy_mm": -47.95462096713245,
+          "in_band": true,
+          "left": 1067,
+          "match": true,
+          "need": 10.8,
+          "ordinary": false,
+          "route": "ARM"
+        },
+        "held": false,
+        "kind": "overlap",
+        "placement": 1,
+        "qualified": true,
+        "ready": true,
+        "release": 2963,
+        "result": "HANDOFF",
+        "retries": 1,
+        "reviewed": false,
+        "source": 3130,
+        "start": 3132,
+        "tick": 3133,
+        "up": [
+          1126,
+          2998,
+          3003,
+          1841814694895
+        ],
+        "version": 1,
+        "vote": {
+          "above": true,
+          "fresh": true,
+          "on_b": true,
+          "slow": true,
+          "trend": true,
+          "two": true,
+          "unique": true,
+          "views": [
+            {
+              "error": 70.38026212146937,
+              "free": true,
+              "source": 3125,
+              "speed": 2.920047944236367,
+              "table": true,
+              "tick": 3128
+            },
+            {
+              "error": 62.2338339118214,
+              "free": true,
+              "source": 3126,
+              "speed": 9.707968791264038,
+              "table": true,
+              "tick": 3129
+            },
+            {
+              "error": 65.07735605038877,
+              "free": true,
+              "source": 3127,
+              "speed": 2.084361660092073,
+              "table": true,
+              "tick": 3130
+            },
+            {
+              "error": 66.50771440325502,
+              "free": true,
+              "source": 3128,
+              "speed": 4.876723721129147,
+              "table": true,
+              "tick": 3131
+            },
+            {
+              "error": 66.49912166845387,
+              "free": true,
+              "source": 3130,
+              "speed": 1.9018209128085009,
+              "table": true,
+              "tick": 3133
+            }
+          ]
+        }
+      }
+    },
+    "run_id": "50a0d1a9533e8cf40e00ed15",
+    "source": "4eb50db73997c34a7f7b955ed5df8fe31a4d80f91c55d51ed4174c7ea3575b21",
+    "stage": "38R1",
+    "template": "SL"
+  },
+  {
+    "alternate_at42": null,
+    "arm": "C2",
+    "block": "NR03",
+    "checks": {
+      "P00": {
+        "decision": "SERIAL",
+        "divergence": null,
+        "equal": 1970,
+        "fork_hash": null,
+        "last": 2706,
+        "new_reason": null
+      },
+      "P01": {
+        "decision": "SERIAL",
+        "divergence": null,
+        "equal": 1970,
+        "fork_hash": null,
+        "last": 2706,
+        "new_reason": null
+      },
+      "P10": {
+        "decision": "HANDOFF",
+        "divergence": 2706,
+        "equal": 1969,
+        "fork_hash": "75b4808db934f109fe1f9c9549fbb81ee01762203277ec94f69ffe216fe363c1",
+        "last": 2706,
+        "new_reason": "R39_EARLY_ARM_H1"
+      },
+      "P11": {
+        "decision": "HANDOFF",
+        "divergence": 2706,
+        "equal": 1969,
+        "fork_hash": "75b4808db934f109fe1f9c9549fbb81ee01762203277ec94f69ffe216fe363c1",
+        "last": 2706,
+        "new_reason": "R39_EARLY_ARM_H1"
+      }
+    },
+    "delay": 40,
+    "order": 5,
+    "overlap": {
+      "active": [
+        2579,
+        0.532647145796858
+      ],
+      "actual_packet": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "allowed": true,
+      "base_packet": [
+        1.0,
+        1144.0,
+        3.0,
+        -0.04200728543896823,
+        0.0035756365905146147,
+        0.05413573842624577,
+        0.6237765136671551,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cid_before": 1143,
+      "clearance": {
+        "clear": true,
+        "continuous": true,
+        "free": true,
+        "min_distance_mm": 92.69520655728213,
+        "min_rise_mm": 54.6115519401269,
+        "sources": [
+          2698,
+          2699,
+          2700,
+          2701,
+          2702,
+          2703
+        ],
+        "wrist_mm": 81.04012171978181
+      },
+      "dual": true,
+      "elapsed": 0,
+      "epoch": 3,
+      "exception": false,
+      "fields": {
+        "dx_mm": 395.26117126159994,
+        "dy_mm": 121.83081636005898,
+        "in_band": false,
+        "left": 1494,
+        "match": true,
+        "need": 10.8,
+        "ordinary": true,
+        "route": "ARM"
+      },
+      "held": false,
+      "kind": "overlap",
+      "placement": 1,
+      "qualified": true,
+      "ready": true,
+      "release": 2528,
+      "result": "HANDOFF",
+      "retries": 0,
+      "reviewed": false,
+      "source": 2703,
+      "start": 2706,
+      "tick": 2706,
+      "up": [
+        1143,
+        2572,
+        2577,
+        1888932960979
+      ],
+      "version": 1,
+      "vote": {
+        "above": true,
+        "fresh": true,
+        "on_b": true,
+        "slow": true,
+        "trend": true,
+        "two": true,
+        "unique": true,
+        "views": [
+          {
+            "error": 56.72435739640437,
+            "free": true,
+            "source": 2699,
+            "speed": 6.174600843744167,
+            "table": true,
+            "tick": 2702
+          },
+          {
+            "error": 58.129644686480965,
+            "free": true,
+            "source": 2700,
+            "speed": 1.7366757513474986,
+            "table": true,
+            "tick": 2703
+          },
+          {
+            "error": 58.92328257724077,
+            "free": true,
+            "source": 2701,
+            "speed": 6.511346964904258,
+            "table": true,
+            "tick": 2704
+          },
+          {
+            "error": 58.48944178813613,
+            "free": true,
+            "source": 2702,
+            "speed": 6.448000146303932,
+            "table": true,
+            "tick": 2705
+          },
+          {
+            "error": 62.01053231315536,
+            "free": true,
+            "source": 2703,
+            "speed": 8.338185397828905,
+            "table": true,
+            "tick": 2706
+          }
+        ]
+      }
+    },
+    "prior_to_write": null,
+    "run_id": "daaf5756cae3f5a300f22fe3",
+    "source": "2a7fc5a10a4cf6dad8643a02355390ef10ab1777367326d14ec3c5c2cfb7d1eb",
+    "stage": "38R1",
+    "template": "F3"
+  },
+  {
+    "alternate_at42": null,
+    "arm": "S0",
+    "block": "R39G0_01",
+    "checks": {
+      "P00": {
+        "decision": "SERIAL",
+        "divergence": null,
+        "equal": 1858,
+        "fork_hash": null,
+        "last": 2706,
+        "new_reason": null
+      },
+      "P01": {
+        "decision": "SERIAL",
+        "divergence": null,
+        "equal": 1858,
+        "fork_hash": null,
+        "last": 2706,
+        "new_reason": null
+      },
+      "P10": {
+        "decision": "HANDOFF",
+        "divergence": 2706,
+        "equal": 1857,
+        "fork_hash": "2b9c5e22fd7cfc0570922bcf7738d39e459ccbdb2ed60a71a4aec8ed18b8d6ef",
+        "last": 2706,
+        "new_reason": "R39_EARLY_ARM_H1"
+      },
+      "P11": {
+        "decision": "HANDOFF",
+        "divergence": 2706,
+        "equal": 1857,
+        "fork_hash": "2b9c5e22fd7cfc0570922bcf7738d39e459ccbdb2ed60a71a4aec8ed18b8d6ef",
+        "last": 2706,
+        "new_reason": "R39_EARLY_ARM_H1"
+      }
+    },
+    "delay": 40,
+    "order": 1,
+    "overlap": {
+      "active": [
+        2579,
+        0.5326469506624425
+      ],
+      "actual_packet": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "allowed": true,
+      "base_packet": [
+        1.0,
+        1149.0,
+        3.0,
+        -0.028252310484035207,
+        0.007405155110634941,
+        0.0527675191002266,
+        0.5482836059495398,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cid_before": 1148,
+      "clearance": {
+        "clear": true,
+        "continuous": true,
+        "free": true,
+        "min_distance_mm": 90.9960591198857,
+        "min_rise_mm": 55.52831275433301,
+        "sources": [
+          2698,
+          2699,
+          2700,
+          2701,
+          2702,
+          2703
+        ],
+        "wrist_mm": 84.25255552703513
+      },
+      "dual": true,
+      "elapsed": 0,
+      "epoch": 3,
+      "exception": false,
+      "fields": {
+        "dx_mm": 413.08061255565616,
+        "dy_mm": 95.30942323795833,
+        "in_band": false,
+        "left": 1494,
+        "match": true,
+        "need": 10.8,
+        "ordinary": true,
+        "route": "ARM"
+      },
+      "held": false,
+      "kind": "overlap",
+      "placement": 1,
+      "qualified": true,
+      "ready": true,
+      "release": 2527,
+      "result": "HANDOFF",
+      "retries": 0,
+      "reviewed": false,
+      "source": 2703,
+      "start": 2706,
+      "tick": 2706,
+      "up": [
+        1148,
+        2571,
+        2577,
+        562545693800
+      ],
+      "version": 1,
+      "vote": {
+        "above": true,
+        "fresh": true,
+        "on_b": true,
+        "slow": true,
+        "trend": true,
+        "two": true,
+        "unique": true,
+        "views": [
+          {
+            "error": 53.385094156455246,
+            "free": true,
+            "source": 2699,
+            "speed": 7.128383137108083,
+            "table": true,
+            "tick": 2702
+          },
+          {
+            "error": 55.85571196369339,
+            "free": true,
+            "source": 2700,
+            "speed": 8.825905946710064,
+            "table": true,
+            "tick": 2703
+          },
+          {
+            "error": 52.38651718963049,
+            "free": true,
+            "source": 2701,
+            "speed": 7.402675003843859,
+            "table": true,
+            "tick": 2704
+          },
+          {
+            "error": 55.26529459725022,
+            "free": true,
+            "source": 2702,
+            "speed": 5.118716479984398,
+            "table": true,
+            "tick": 2705
+          },
+          {
+            "error": 52.85531392362598,
+            "free": true,
+            "source": 2703,
+            "speed": 8.789366941859244,
+            "table": true,
+            "tick": 2706
+          }
+        ]
+      }
+    },
+    "prior_to_write": null,
+    "run_id": "a45f37d26b87f55b52c91fbb",
+    "source": "21ecfccd6cfef7c2d2ce7830abf940b598018c7db4b3d5b12d17543db446ced1",
+    "stage": "39G0",
+    "template": "F3"
+  },
+  {
+    "alternate_at42": null,
+    "arm": "S30",
+    "block": "R39G0_01",
+    "checks": {
+      "P00": {
+        "decision": "SERIAL",
+        "divergence": null,
+        "equal": 1500,
+        "fork_hash": null,
+        "last": 2352,
+        "new_reason": null
+      },
+      "P01": {
+        "decision": "SERIAL",
+        "divergence": null,
+        "equal": 1500,
+        "fork_hash": null,
+        "last": 2352,
+        "new_reason": null
+      },
+      "P10": {
+        "decision": "SERIAL",
+        "divergence": null,
+        "equal": 1500,
+        "fork_hash": null,
+        "last": 2352,
+        "new_reason": null
+      },
+      "P11": {
+        "decision": "SERIAL",
+        "divergence": null,
+        "equal": 2866,
+        "fork_hash": null,
+        "last": 4200,
+        "new_reason": null
+      }
+    },
+    "delay": 40,
+    "order": 2,
+    "overlap": {
+      "active": null,
+      "actual_packet": [
+        1.0,
+        1140.0,
+        3.0,
+        -0.08202305131782872,
+        0.008282074531178503,
+        0.11315310996155979,
+        1.272727272727273,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "allowed": true,
+      "base_packet": [
+        1.0,
+        1140.0,
+        3.0,
+        -0.08202305131782872,
+        0.008282074531178503,
+        0.11315310996155979,
+        1.272727272727273,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cid_before": 1139,
+      "clearance": {
+        "clear": false,
+        "continuous": false
+      },
+      "dual": false,
+      "elapsed": 0,
+      "epoch": 3,
+      "exception": false,
+      "fields": {
+        "dx_mm": 395.8296848226941,
+        "dy_mm": 59.556818015049615,
+        "in_band": false,
+        "left": 1848,
+        "match": true,
+        "need": 10.8,
+        "ordinary": true,
+        "route": "ARM"
+      },
+      "held": false,
+      "kind": "overlap",
+      "placement": 1,
+      "qualified": false,
+      "ready": false,
+      "release": 2309,
+      "result": "SERIAL",
+      "retries": 0,
+      "reviewed": false,
+      "source": 2349,
+      "start": 2352,
+      "tick": 2352,
+      "up": [
+        1139,
+        2344,
+        2351,
+        627303636452
+      ],
+      "version": 1,
+      "vote": {
+        "above": false,
+        "fresh": true,
+        "on_b": true,
+        "slow": true,
+        "trend": false,
+        "two": false,
+        "unique": true,
+        "views": [
+          {
+            "error": 6.590848382943181,
+            "free": true,
+            "source": 2345,
+            "speed": 13.219826864269184,
+            "table": true,
+            "tick": 2348
+          },
+          {
+            "error": 8.527921560035296,
+            "free": true,
+            "source": 2346,
+            "speed": 4.5234566506877405,
+            "table": true,
+            "tick": 2349
+          },
+          {
+            "error": 6.469847435740476,
+            "free": true,
+            "source": 2347,
+            "speed": 6.856167804125908,
+            "table": true,
+            "tick": 2350
+          },
+          {
+            "error": 4.103135213769369,
+            "free": true,
+            "source": 2348,
+            "speed": 5.1519254073582825,
+            "table": true,
+            "tick": 2351
+          },
+          {
+            "error": 4.687681661420715,
+            "free": true,
+            "source": 2349,
+            "speed": 6.073736300527564,
+            "table": true,
+            "tick": 2352
+          }
+        ]
+      }
+    },
+    "prior_to_write": null,
+    "run_id": "b8384ecae3392a8d76014153",
+    "source": "a8bf1b909436757c8c5701c78348dd2c7a9172535a296f27e40816e1e757140d",
+    "stage": "39G0",
+    "template": "F3"
+  },
+  {
+    "alternate_at42": null,
+    "arm": "S30",
+    "block": "R39G0_02",
+    "checks": {
+      "P00": {
+        "decision": "SERIAL",
+        "divergence": null,
+        "equal": 2344,
+        "fork_hash": null,
+        "last": 2610,
+        "new_reason": null
+      },
+      "P01": {
+        "decision": "SERIAL",
+        "divergence": null,
+        "equal": 2344,
+        "fork_hash": null,
+        "last": 2610,
+        "new_reason": null
+      },
+      "P10": {
+        "decision": "HANDOFF",
+        "divergence": 2610,
+        "equal": 2343,
+        "fork_hash": "36d7a07c80ca3e889bf6d1fa1095140394b32a9bfe437f38150c2df81b1ed0e4",
+        "last": 2610,
+        "new_reason": "R39_EARLY_BASE_H1"
+      },
+      "P11": {
+        "decision": "HANDOFF",
+        "divergence": 2610,
+        "equal": 2343,
+        "fork_hash": "36d7a07c80ca3e889bf6d1fa1095140394b32a9bfe437f38150c2df81b1ed0e4",
+        "last": 2610,
+        "new_reason": "R39_EARLY_BASE_H1"
+      }
+    },
+    "delay": 0,
+    "order": 3,
+    "overlap": {
+      "active": [
+        2483,
+        0.5373154250319132
+      ],
+      "actual_packet": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "allowed": true,
+      "base_packet": [
+        1.0,
+        1138.0,
+        3.0,
+        -0.039072094070210436,
+        0.005066540831270322,
+        0.04599082200576872,
+        0.550540987116542,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cid_before": 1137,
+      "clearance": {
+        "clear": true,
+        "continuous": true,
+        "free": true,
+        "min_distance_mm": 207.42116877249984,
+        "min_rise_mm": 55.61821128931987,
+        "sources": [
+          2602,
+          2603,
+          2605,
+          2606,
+          2607
+        ],
+        "wrist_mm": 86.75835617287251
+      },
+      "dual": true,
+      "elapsed": 0,
+      "epoch": 3,
+      "exception": false,
+      "fields": {
+        "dx_mm": 387.5255104219429,
+        "dy_mm": 256.31725534578374,
+        "in_band": false,
+        "left": 1590,
+        "match": true,
+        "need": 15.5,
+        "ordinary": true,
+        "route": "BASE"
+      },
+      "held": false,
+      "kind": "overlap",
+      "placement": 1,
+      "qualified": true,
+      "ready": true,
+      "release": 2445,
+      "result": "HANDOFF",
+      "retries": 0,
+      "reviewed": false,
+      "source": 2607,
+      "start": 2610,
+      "tick": 2610,
+      "up": [
+        1137,
+        2480,
+        2481,
+        695736652744
+      ],
+      "version": 1,
+      "vote": {
+        "above": true,
+        "fresh": true,
+        "on_b": true,
+        "slow": true,
+        "trend": true,
+        "two": true,
+        "unique": true,
+        "views": [
+          {
+            "error": 199.690831200041,
+            "free": true,
+            "source": 2602,
+            "speed": 13.87559522861607,
+            "table": true,
+            "tick": 2605
+          },
+          {
+            "error": 200.4427518137118,
+            "free": true,
+            "source": 2603,
+            "speed": 6.017943987217937,
+            "table": true,
+            "tick": 2606
+          },
+          {
+            "error": 192.66672104802694,
+            "free": true,
+            "source": 2605,
+            "speed": 3.543361534512314,
+            "table": true,
+            "tick": 2608
+          },
+          {
+            "error": 198.92502629201277,
+            "free": true,
+            "source": 2606,
+            "speed": 6.541213806298573,
+            "table": true,
+            "tick": 2609
+          },
+          {
+            "error": 198.55365602180055,
+            "free": true,
+            "source": 2607,
+            "speed": 5.620363681498022,
+            "table": true,
+            "tick": 2610
+          }
+        ]
+      }
+    },
+    "prior_to_write": null,
+    "run_id": "ec8f119b35b0592db7d77767",
+    "source": "444b0903342ddaa4f6044a607a2f70bd7fedbfdd20e933a5b54a22790988f790",
+    "stage": "39G0",
+    "template": "F3"
+  },
+  {
+    "alternate_at42": null,
+    "arm": "S0",
+    "block": "R39G0_02",
+    "checks": {
+      "P00": {
+        "decision": "SERIAL",
+        "divergence": null,
+        "equal": 2250,
+        "fork_hash": null,
+        "last": 2548,
+        "new_reason": null
+      },
+      "P01": {
+        "decision": "SERIAL",
+        "divergence": null,
+        "equal": 2250,
+        "fork_hash": null,
+        "last": 2548,
+        "new_reason": null
+      },
+      "P10": {
+        "decision": "HANDOFF",
+        "divergence": 2548,
+        "equal": 2249,
+        "fork_hash": "6e71bbd88d8dd746bd9cafe39bba3323ff80e900acfd2f23b7d51a748abbdf2d",
+        "last": 2548,
+        "new_reason": "R39_EARLY_ARM_H1"
+      },
+      "P11": {
+        "decision": "HANDOFF",
+        "divergence": 2548,
+        "equal": 2249,
+        "fork_hash": "6e71bbd88d8dd746bd9cafe39bba3323ff80e900acfd2f23b7d51a748abbdf2d",
+        "last": 2548,
+        "new_reason": "R39_EARLY_ARM_H1"
+      }
+    },
+    "delay": 0,
+    "order": 4,
+    "overlap": {
+      "active": [
+        2421,
+        0.5309955575519065
+      ],
+      "actual_packet": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "allowed": true,
+      "base_packet": [
+        1.0,
+        1138.0,
+        3.0,
+        -0.034919837958631024,
+        0.006938482013915058,
+        0.05171516190724268,
+        0.57077557694792,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cid_before": 1137,
+      "clearance": {
+        "clear": true,
+        "continuous": true,
+        "free": true,
+        "min_distance_mm": 96.3005883593912,
+        "min_rise_mm": 57.928326689502875,
+        "sources": [
+          2540,
+          2541,
+          2542,
+          2543,
+          2544,
+          2545
+        ],
+        "wrist_mm": 83.71294432759495
+      },
+      "dual": true,
+      "elapsed": 0,
+      "epoch": 3,
+      "exception": false,
+      "fields": {
+        "dx_mm": 406.9682991550148,
+        "dy_mm": 110.77117451702202,
+        "in_band": false,
+        "left": 1652,
+        "match": true,
+        "need": 10.8,
+        "ordinary": true,
+        "route": "ARM"
+      },
+      "held": false,
+      "kind": "overlap",
+      "placement": 1,
+      "qualified": true,
+      "ready": true,
+      "release": 2382,
+      "result": "HANDOFF",
+      "retries": 0,
+      "reviewed": false,
+      "source": 2545,
+      "start": 2548,
+      "tick": 2548,
+      "up": [
+        1137,
+        2417,
+        2419,
+        753253473651
+      ],
+      "version": 1,
+      "vote": {
+        "above": true,
+        "fresh": true,
+        "on_b": true,
+        "slow": true,
+        "trend": true,
+        "two": true,
+        "unique": true,
+        "views": [
+          {
+            "error": 66.12713945440369,
+            "free": true,
+            "source": 2541,
+            "speed": 10.22847148552129,
+            "table": true,
+            "tick": 2544
+          },
+          {
+            "error": 65.85851927238022,
+            "free": true,
+            "source": 2542,
+            "speed": 4.527154674085911,
+            "table": true,
+            "tick": 2545
+          },
+          {
+            "error": 65.36158935054132,
+            "free": true,
+            "source": 2543,
+            "speed": 7.767288947191128,
+            "table": true,
+            "tick": 2546
+          },
+          {
+            "error": 65.08984696982753,
+            "free": true,
+            "source": 2544,
+            "speed": 6.801906861715999,
+            "table": true,
+            "tick": 2547
+          },
+          {
+            "error": 59.966624187328755,
+            "free": true,
+            "source": 2545,
+            "speed": 6.659740540989552,
+            "table": true,
+            "tick": 2548
+          }
+        ]
+      }
+    },
+    "prior_to_write": null,
+    "run_id": "3e2cbaf089adde643b33d5a6",
+    "source": "1aa7cad45991cfab18ef42edb2c4c10016145a9f0a8e0e39cd55e54829cc0a61",
+    "stage": "39G0",
+    "template": "F3"
+  },
+  {
+    "alternate_at42": null,
+    "arm": "S0",
+    "block": "R39G0_03",
+    "checks": {
+      "P00": {
+        "decision": null,
+        "divergence": null,
+        "equal": 585,
+        "fork_hash": null,
+        "last": 610,
+        "new_reason": null
+      },
+      "P01": {
+        "decision": null,
+        "divergence": null,
+        "equal": 585,
+        "fork_hash": null,
+        "last": 610,
+        "new_reason": null
+      },
+      "P10": {
+        "decision": null,
+        "divergence": null,
+        "equal": 585,
+        "fork_hash": null,
+        "last": 610,
+        "new_reason": null
+      },
+      "P11": {
+        "decision": null,
+        "divergence": null,
+        "equal": 585,
+        "fork_hash": null,
+        "last": 610,
+        "new_reason": null
+      }
+    },
+    "delay": 0,
+    "order": 5,
+    "overlap": null,
+    "prior_to_write": null,
+    "run_id": "9cfc044f275214d1c43f8e4a",
+    "source": "322b8a60e943fd06b9260da8119d58d2812f7a7cac4a33dded21f18303801535",
+    "stage": "39G0",
+    "template": "F1"
+  }
+]

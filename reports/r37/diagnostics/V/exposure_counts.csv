@@ -1,0 +1,7 @@
+comparison,exposure,n,credit_positive,credit_negative,net,known_discordant,blocks
+C3-C0,no_intervention,4,0,0,0,0,V01 V02 V03 V04
+C3-C0,unmeasured,20,0,0,0,0,V05 V06 V07 V08 V09 V10 V11 V12 V13 V14 V15 V16 V17 V18 V19 V20 V21 V22 V23 V24
+C3-C1,no_intervention,4,0,0,0,0,V01 V02 V03 V04
+C3-C1,unmeasured,20,0,0,0,0,V05 V06 V07 V08 V09 V10 V11 V12 V13 V14 V15 V16 V17 V18 V19 V20 V21 V22 V23 V24
+C3-C2,no_intervention,4,1,1,0,0,V01 V02 V03 V04
+C3-C2,unmeasured,20,0,0,0,0,V05 V06 V07 V08 V09 V10 V11 V12 V13 V14 V15 V16 V17 V18 V19 V20 V21 V22 V23 V24

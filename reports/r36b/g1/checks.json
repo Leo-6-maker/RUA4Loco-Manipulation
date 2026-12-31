@@ -1,0 +1,27 @@
+{
+  "ci": {
+    "id": 51960018135,
+    "passed": 1544,
+    "skipped": 9,
+    "status": "success"
+  },
+  "implementation": "817c8c844ea32e3f8673b6703ba3a37c23f6eb99",
+  "joint_sha": null,
+  "local": "1545 passed, 8 skipped in 46.38s",
+  "physical_grant": null,
+  "r34": 404,
+  "r36_new_simulations": 0,
+  "real_h2": false,
+  "skipped": [
+    "SKIPPED [1] tests/integration/test_e003.py:126: External native MJCF opt-in",
+    "SKIPPED [1] tests/r35b/b4/test_adjudicate.py:180: optional raw B3 originals",
+    "SKIPPED [1] tests/unit/test_harness_v2.py:260: got empty parameter set for (row)",
+    "SKIPPED [1] tests/unit/test_r10_expert.py:37: requires local pinned R10 numerical source and planner",
+    "SKIPPED [1] tests/unit/test_r10_expert.py:61: requires local pinned R10 numerical source and planner",
+    "SKIPPED [1] tests/unit/test_r10_expert.py:81: requires local pinned R10 numerical source and planner",
+    "SKIPPED [1] tests/unit/test_r11_handoff.py:23: requires pinned local inputs",
+    "SKIPPED [1] tests/unit/test_r11_life.py:53: local trace"
+  ],
+  "xr_sdk_native_cpu": 12,
+  "xr_sdk_nehalem_cpu": 12
+}

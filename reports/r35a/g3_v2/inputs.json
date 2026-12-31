@@ -1,0 +1,62 @@
+{
+  "schema_version": "r35a_g3_v2_inputs",
+  "g3_online_tasks": [
+    {
+      "task_slot_id": "g3_task_04",
+      "policy_visible": {
+        "task_id": "g3_task_04",
+        "layout": "parallel_two_station",
+        "obs_mode": "oracle",
+        "duration_ticks": 4200,
+        "public_task": {
+          "slot_b_xy": [
+            0.425,
+            0.9
+          ]
+        }
+      },
+      "simulator_only": {
+        "warning": "SIMULATOR ONLY - POLICY MUST NEVER READ THIS OBJECT",
+        "required_testbed": "testbed34",
+        "required_policy_for_g3": "frozen_H1",
+        "scene_file": "research/r34/scenes/scene_two_station.xml",
+        "scene_file_sha256": "a24203efa44762cf10bb0c60d44de2ef8650e2fc95fb7837a167a2ae5f98275a",
+        "phase": 0,
+        "shift": 0,
+        "init_grip": 0.044,
+        "disturbance_lines": [
+          "CUBE_INIT 0.435 0.000 0.522",
+          "ON_EVENT carry_walk_start 0 250 GRIP_SLIP 0.044",
+          "ON_EVENT carry_walk_start 250 45 WRENCH target_cube 0.0 -1.20 0.0 0 0 0",
+          "ON_EVENT release_b 460 64 WRENCH target_cube 0.0 1.32 0.0 0 0 0"
+        ],
+        "disturbance_lines_sha256": "47da5cca0d34fe3e7e04540bd5f470ee1a103d02e7238dfd4de4e5d7af162266",
+        "extend_hold": false,
+        "extra_cycles": 0
+      }
+    }
+  ],
+  "non_g3_diagnostic_catalog": [
+    {
+      "diagnostic_id": "v1_legacy_diagnostic_bundle",
+      "path": "reports/r35a/codex_g3_fixture.json",
+      "g3_eligible": false,
+      "reason": "Legacy v1 diagnostic export (6-decimal rounded, 160-row truncated, includes non-G3 L-station, deployable, and counterfactual traces)."
+    },
+    {
+      "diagnostic_id": "r35a_lstation_oracle",
+      "g3_eligible": false,
+      "reason": "90-deg L-station geometry outside Codex B current G3 parallel target domain."
+    },
+    {
+      "diagnostic_id": "r35a_deployable_noisy",
+      "g3_eligible": false,
+      "reason": "Deployable observation noise outside G3 sync oracle parity gate."
+    },
+    {
+      "diagnostic_id": "r35a_counterfactual_arm_base_ext_hold",
+      "g3_eligible": false,
+      "reason": "Single-decision counterfactual interventions and testbed35a extended HOLD; not online G3 policies or testbed34 short HOLD."
+    }
+  ]
+}

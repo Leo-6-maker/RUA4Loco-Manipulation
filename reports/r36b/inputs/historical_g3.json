@@ -1,0 +1,56 @@
+{
+  "kind": "historical G3 XR F2, exogenous R36 camera replay only",
+  "source_seal": "14ab6f4d5372d837ea6f0068e522e139a26f823f1f97562f0b558b02d110f703",
+  "calls": 4260,
+  "noise_seed": 167116589,
+  "noise_tape_sha256": "94b4297688c688e8c14543c2b26ded6b5616ccda53fedeb1c846aa3816dd71d8",
+  "passed": true,
+  "row_sha256": "202b4eacff4b75887bb79c8f81aa8a5f924a7c1ad1dd0c27ee94dbd8180307d1",
+  "audit_sha256": "2edc3819846384e263315b73cdb468920f08c048eebf11e5e55943138fb12f53",
+  "lag_ticks": {
+    "0": 1,
+    "1": 1,
+    "2": 1,
+    "3": 4050,
+    "4": 201,
+    "5": 6
+  },
+  "simulated_drops": 207,
+  "disturbance": [
+    {
+      "trigger": "release_b",
+      "kind": "WRENCH",
+      "body": "target_cube",
+      "force_xyz_n": [
+        0.0,
+        1.32,
+        0.0
+      ],
+      "configured_offset": 460,
+      "configured_steps": 64,
+      "first_possible_offset": 460,
+      "end_offset_exclusive": 524,
+      "status": "active",
+      "anchor_step": 16495,
+      "first_step": 16955,
+      "end_exclusive": 17019,
+      "observed_offset": 460,
+      "active_steps": 64,
+      "impulse_xyz_ns": [
+        0.0,
+        0.16896,
+        0.0
+      ],
+      "release_retouch_step": 16979,
+      "release_repad_step": 16992,
+      "force_retouch_step": 16979,
+      "force_repad_step": 16992,
+      "overlap": false,
+      "goal_at_trigger": [
+        0.425,
+        0.9
+      ],
+      "goal_version": 1
+    }
+  ]
+}

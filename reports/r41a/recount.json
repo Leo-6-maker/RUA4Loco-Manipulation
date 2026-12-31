@@ -1,0 +1,122 @@
+{
+  "campaign": "r41a-agy-v1",
+  "blocks_sha256": "d253f151f85333140d351b4ef6eb2064f560e76604a1c757f171eb250e945eec",
+  "global_stop_active": true,
+  "stop_trigger": {
+    "stage": "A",
+    "order": 5,
+    "block_id": "R41A_A03",
+    "arm": "V_A",
+    "run_id": "112d889fb1a17d6543f9f312",
+    "reason": "native_safety_protection",
+    "wg_decision": "SAFE_ABORT",
+    "z_above_target_mm": 12.047,
+    "dt_after_release_ms": 338,
+    "wrist_at_release_mm": 22.987,
+    "regular_min_wrist_a_mm": 0.144,
+    "tcp_z_drop_after_release_mm": 27.376,
+    "post_stop_writes": 0
+  },
+  "totals": {
+    "planned": 216,
+    "started": 5,
+    "unstarted": 211,
+    "unknown_started": 0,
+    "integrity_faults": 0,
+    "false_public": 0,
+    "safety_stops": 1,
+    "at42": 4,
+    "delivered_exit42": 4,
+    "credible_claim": 3,
+    "full_acceptance": 3,
+    "wall_s": 215.304,
+    "final_phases": {
+      "RETRACT": 1,
+      "DONE": 3,
+      "ABORTED": 1
+    }
+  },
+  "by_stage": {
+    "A": {
+      "planned": 8,
+      "started": 5,
+      "unstarted": 3,
+      "unknown_started": 0,
+      "at42_known": 4,
+      "safety_stops": 1
+    },
+    "F": {
+      "planned": 64,
+      "started": 0,
+      "unstarted": 64,
+      "unknown_started": 0,
+      "at42_known": 0,
+      "safety_stops": 0
+    },
+    "C": {
+      "planned": 128,
+      "started": 0,
+      "unstarted": 128,
+      "unknown_started": 0,
+      "at42_known": 0,
+      "safety_stops": 0
+    },
+    "Q": {
+      "planned": 16,
+      "started": 0,
+      "unstarted": 16,
+      "unknown_started": 0,
+      "at42_known": 0,
+      "safety_stops": 0
+    }
+  },
+  "stage_A": {
+    "planned_pairs": 4,
+    "completed_pairs": 2,
+    "half_started_stopped_pairs": 1,
+    "unstarted_pairs": 1,
+    "completed_pair_ids": [
+      "R41A_A01",
+      "R41A_A02"
+    ],
+    "fixed_prefix_all_identical": true,
+    "completed_pairs_at42_diff_vb_minus_va": 0,
+    "completed_pairs_exit42_diff_vb_minus_va": 0,
+    "completed_pairs_full_diff_vb_minus_va": 1,
+    "all_4pairs_at42_vb_minus_va_bounds_count": [
+      -1,
+      2
+    ],
+    "all_4pairs_at42_vb_minus_va_bounds_pp": [
+      -25.0,
+      50.0
+    ]
+  },
+  "stage_C_primary": {
+    "planned_pairs": 64,
+    "started_pairs": 0,
+    "unstarted_pairs": 64,
+    "status": "unstarted_due_to_global_stop_in_stage_A",
+    "v_minus_b_at42_bounds_count": [
+      -64,
+      64
+    ],
+    "v_minus_b_at42_bounds_pp": [
+      -100.0,
+      100.0
+    ],
+    "primary_test_run": false
+  },
+  "r40_stage0_forensics": {
+    "stops_verified": 4,
+    "stops_all_geom68_vs_73": true,
+    "stops_all_zero_post_write": true,
+    "h2_a1_pairs_audited": 28,
+    "h2_a1_pre_policy_async_div_count": 22,
+    "r40_40A1_h40v2_cd_eo_handoffs_recovered": 2,
+    "r40_40H2_h40v2_wh_arm_admits_recovered": 2,
+    "r40_40A1_h40v2_wh_arm_admits_recovered": 2,
+    "r40_all_130_pd_evals": 0,
+    "r40_all_130_stance_holds": 0
+  }
+}

@@ -1,0 +1,1039 @@
+{
+  "execution_sha": "641cb64f34b5495aa064413d1d08fbabdb8294a4",
+  "group": "xr",
+  "pass": true,
+  "records": [
+    {
+      "actual": {
+        "candidates": 2110,
+        "diagnostic": {
+          "blas": "Nehalem",
+          "choices": {
+            "arm": [
+              "H1",
+              "ARM"
+            ],
+            "base": [
+              "H1",
+              "BASE"
+            ],
+            "extended": [
+              "WAIT",
+              "WAIT",
+              "WAIT",
+              "WAIT",
+              "WAIT",
+              "WAIT",
+              "WAIT",
+              "WAIT",
+              "WAIT",
+              "WAIT",
+              "WAIT",
+              "WAIT",
+              "WAIT",
+              "WAIT",
+              "WAIT",
+              "WAIT",
+              "WAIT",
+              "WAIT",
+              "H1"
+            ],
+            "hold": [
+              "H1",
+              "HOLD"
+            ],
+            "late_arm": [
+              "H1",
+              "ARM"
+            ],
+            "neutral": [
+              "H1"
+            ],
+            "stall": [
+              "H1",
+              "H1",
+              "RELEASE"
+            ]
+          },
+          "clocks": {
+            "0": {
+              "observations": 9,
+              "wall_age_range_ms": [
+                5.571201,
+                22.887653
+              ],
+              "writer_wait_range_ms": [
+                0.000736,
+                0.002118
+              ]
+            },
+            "40": {
+              "observations": 92,
+              "wall_age_range_ms": [
+                45.474503,
+                69.884283
+              ],
+              "writer_wait_range_ms": [
+                40.092087,
+                40.484658
+              ]
+            }
+          },
+          "contrasts": {
+            "arm": null,
+            "base": null,
+            "extended": {
+              "H1": [
+                53,
+                [
+                  3.0,
+                  1003.0,
+                  1.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.044,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              ],
+              "H2": [
+                71,
+                [
+                  3.0,
+                  1003.0,
+                  1.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.044,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              ],
+              "common": 2
+            },
+            "hold": null,
+            "late_arm": {
+              "H1": [
+                3150,
+                [
+                  4.0,
+                  1004.0,
+                  1.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              ],
+              "H2": [
+                3151,
+                [
+                  3.0,
+                  1004.0,
+                  1.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.044,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              ],
+              "common": 3
+            },
+            "neutral": null,
+            "stall": {
+              "H1": [
+                144,
+                [
+                  1.0,
+                  1005.0,
+                  1.0,
+                  -0.0033734249825561613,
+                  -0.005936883898750738,
+                  -0.02145999999999989,
+                  0.45,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              ],
+              "H2": [
+                145,
+                [
+                  3.0,
+                  1005.0,
+                  1.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.044,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              ],
+              "common": 4
+            }
+          },
+          "decisions": 2147,
+          "negative_replays": 252,
+          "physical_starts": 0,
+          "requests": 103,
+          "revisions": {
+            "6865484ca739228f814a6a1485e0d66db23846c5": 35
+          },
+          "sent": 99,
+          "sessions": 35
+        },
+        "differences": [
+          {
+            "cid": 1002,
+            "component": 3,
+            "diagnostic": -0.005239891558627058,
+            "key": [
+              "start",
+              "00",
+              0
+            ],
+            "primary": -0.005239891558627059,
+            "t": 2,
+            "ulp": 1.0
+          },
+          {
+            "cid": 1002,
+            "component": 4,
+            "diagnostic": -0.1397441721987645,
+            "key": [
+              "start",
+              "00",
+              0
+            ],
+            "primary": -0.13974417219876453,
+            "t": 2,
+            "ulp": 1.0
+          },
+          {
+            "cid": 1002,
+            "component": 5,
+            "diagnostic": 0.006641526401052994,
+            "key": [
+              "start",
+              "00",
+              0
+            ],
+            "primary": 0.006641526401052995,
+            "t": 2,
+            "ulp": 1.0
+          },
+          {
+            "cid": 1002,
+            "component": 3,
+            "diagnostic": -0.005239891558627058,
+            "key": [
+              "start",
+              "10",
+              0
+            ],
+            "primary": -0.005239891558627059,
+            "t": 2,
+            "ulp": 1.0
+          },
+          {
+            "cid": 1002,
+            "component": 4,
+            "diagnostic": -0.1397441721987645,
+            "key": [
+              "start",
+              "10",
+              0
+            ],
+            "primary": -0.13974417219876453,
+            "t": 2,
+            "ulp": 1.0
+          },
+          {
+            "cid": 1002,
+            "component": 5,
+            "diagnostic": 0.006641526401052994,
+            "key": [
+              "start",
+              "10",
+              0
+            ],
+            "primary": 0.006641526401052995,
+            "t": 2,
+            "ulp": 1.0
+          },
+          {
+            "cid": 1002,
+            "component": 3,
+            "diagnostic": -0.005239891558627058,
+            "key": [
+              "start",
+              "11",
+              0
+            ],
+            "primary": -0.005239891558627059,
+            "t": 2,
+            "ulp": 1.0
+          },
+          {
+            "cid": 1002,
+            "component": 4,
+            "diagnostic": -0.1397441721987645,
+            "key": [
+              "start",
+              "11",
+              0
+            ],
+            "primary": -0.13974417219876453,
+            "t": 2,
+            "ulp": 1.0
+          },
+          {
+            "cid": 1002,
+            "component": 5,
+            "diagnostic": 0.006641526401052994,
+            "key": [
+              "start",
+              "11",
+              0
+            ],
+            "primary": 0.006641526401052995,
+            "t": 2,
+            "ulp": 1.0
+          },
+          {
+            "cid": 1002,
+            "component": 3,
+            "diagnostic": -0.005239891558627058,
+            "key": [
+              "start",
+              "01",
+              0
+            ],
+            "primary": -0.005239891558627059,
+            "t": 2,
+            "ulp": 1.0
+          },
+          {
+            "cid": 1002,
+            "component": 4,
+            "diagnostic": -0.1397441721987645,
+            "key": [
+              "start",
+              "01",
+              0
+            ],
+            "primary": -0.13974417219876453,
+            "t": 2,
+            "ulp": 1.0
+          },
+          {
+            "cid": 1002,
+            "component": 5,
+            "diagnostic": 0.006641526401052994,
+            "key": [
+              "start",
+              "01",
+              0
+            ],
+            "primary": 0.006641526401052995,
+            "t": 2,
+            "ulp": 1.0
+          }
+        ],
+        "primary": {
+          "blas": "SkylakeX",
+          "choices": {
+            "arm": [
+              "H1",
+              "ARM"
+            ],
+            "base": [
+              "H1",
+              "BASE"
+            ],
+            "extended": [
+              "WAIT",
+              "WAIT",
+              "WAIT",
+              "WAIT",
+              "WAIT",
+              "WAIT",
+              "WAIT",
+              "WAIT",
+              "WAIT",
+              "WAIT",
+              "WAIT",
+              "WAIT",
+              "WAIT",
+              "WAIT",
+              "WAIT",
+              "WAIT",
+              "WAIT",
+              "WAIT",
+              "H1"
+            ],
+            "hold": [
+              "H1",
+              "HOLD"
+            ],
+            "late_arm": [
+              "H1",
+              "ARM"
+            ],
+            "neutral": [
+              "H1"
+            ],
+            "stall": [
+              "H1",
+              "H1",
+              "RELEASE"
+            ]
+          },
+          "clocks": {
+            "0": {
+              "observations": 9,
+              "wall_age_range_ms": [
+                5.199715,
+                22.234563
+              ],
+              "writer_wait_range_ms": [
+                0.000814,
+                0.004116
+              ]
+            },
+            "40": {
+              "observations": 92,
+              "wall_age_range_ms": [
+                45.242717,
+                65.493418
+              ],
+              "writer_wait_range_ms": [
+                40.077333,
+                40.382844
+              ]
+            }
+          },
+          "contrasts": {
+            "arm": null,
+            "base": null,
+            "extended": {
+              "H1": [
+                53,
+                [
+                  3.0,
+                  1003.0,
+                  1.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.044,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              ],
+              "H2": [
+                71,
+                [
+                  3.0,
+                  1003.0,
+                  1.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.044,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              ],
+              "common": 2
+            },
+            "hold": null,
+            "late_arm": {
+              "H1": [
+                3150,
+                [
+                  4.0,
+                  1004.0,
+                  1.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              ],
+              "H2": [
+                3151,
+                [
+                  3.0,
+                  1004.0,
+                  1.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.044,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              ],
+              "common": 3
+            },
+            "neutral": null,
+            "stall": {
+              "H1": [
+                144,
+                [
+                  1.0,
+                  1005.0,
+                  1.0,
+                  -0.0033734249825561613,
+                  -0.005936883898750738,
+                  -0.02145999999999989,
+                  0.45,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              ],
+              "H2": [
+                145,
+                [
+                  3.0,
+                  1005.0,
+                  1.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.044,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              ],
+              "common": 4
+            }
+          },
+          "decisions": 2147,
+          "negative_replays": 252,
+          "physical_starts": 0,
+          "requests": 103,
+          "revisions": {
+            "6865484ca739228f814a6a1485e0d66db23846c5": 35
+          },
+          "sent": 99,
+          "sessions": 35
+        },
+        "sequence_changes": []
+      },
+      "expected": "35 isolated SDK sessions per kernel; all trajectories replayed against own clock",
+      "runs": [
+        {
+          "command": "python -B research/r36_joint/sdk.py",
+          "elapsed_ms": 26725.616479,
+          "exit": 0,
+          "sha256": "a58ddfa51c07e20cd22f17a9fc57e0b16c80d2eab6039cd8d968815167da4a99",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "command": "python -B research/r36_joint/sdk.py --portable-cpu",
+          "elapsed_ms": 26776.555503,
+          "exit": 0,
+          "sha256": "e082f839fe3b91c47c69bc4e4ac34a8109c2d039268ec877def997dc203f07e2",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "session_index": [
+        {
+          "arm": "S",
+          "audit": "d4d0f618e79e6995dc7051b3093094887b4277d9866c1fefc6eaf5633d7d6503",
+          "delay_ms": 0,
+          "frames": "ef4d6aadf25b02e913efb7af1f5ea6db1532ab68e5846f9ff71814c6c78c0395",
+          "proposals": "12b05c7da70937cf11cada2d78e34be15c8c5e1044caf8598178373c6a6ca21c",
+          "scenario": "start",
+          "sink": [
+            1001
+          ]
+        },
+        {
+          "arm": "00",
+          "audit": "bb6ddf51d209a7223f83a768ce33a03d99c1467bf75012592149e7a9ae45233b",
+          "delay_ms": 0,
+          "frames": "ef4d6aadf25b02e913efb7af1f5ea6db1532ab68e5846f9ff71814c6c78c0395",
+          "proposals": "18a311c1fb505d95416eae66401d5f10145002ff91e8d8dd156e799c162ac025",
+          "scenario": "start",
+          "sink": [
+            1001,
+            1002
+          ]
+        },
+        {
+          "arm": "10",
+          "audit": "f6f0e22798be51bb6c65214973bc136ecacfcead1917878abe693fd75dc52cdf",
+          "delay_ms": 0,
+          "frames": "ef4d6aadf25b02e913efb7af1f5ea6db1532ab68e5846f9ff71814c6c78c0395",
+          "proposals": "18a311c1fb505d95416eae66401d5f10145002ff91e8d8dd156e799c162ac025",
+          "scenario": "start",
+          "sink": [
+            1001,
+            1002
+          ]
+        },
+        {
+          "arm": "11",
+          "audit": "04383d676b359f77cb1b77dc57e2a4a1aa78f40dae4912667167a9d014803e9d",
+          "delay_ms": 0,
+          "frames": "ef4d6aadf25b02e913efb7af1f5ea6db1532ab68e5846f9ff71814c6c78c0395",
+          "proposals": "18a311c1fb505d95416eae66401d5f10145002ff91e8d8dd156e799c162ac025",
+          "scenario": "start",
+          "sink": [
+            1001,
+            1002
+          ]
+        },
+        {
+          "arm": "01",
+          "audit": "3cadaa88cb2ff84d9ccbf226c0809ffa0b5518f2a06dda46514cf5862dc7b2ea",
+          "delay_ms": 0,
+          "frames": "ef4d6aadf25b02e913efb7af1f5ea6db1532ab68e5846f9ff71814c6c78c0395",
+          "proposals": "18a311c1fb505d95416eae66401d5f10145002ff91e8d8dd156e799c162ac025",
+          "scenario": "start",
+          "sink": [
+            1001,
+            1002
+          ]
+        },
+        {
+          "arm": "S",
+          "audit": "35bb330a8fd9699ce8af4ac30909eeb25320e26c3cafefac0af15003ae5e149d",
+          "delay_ms": 40,
+          "frames": "147df940cec905bdb000af5a8252141066154ea4aedb8ac02d9b8e17163eb08b",
+          "proposals": "bdd40f6631a5eb9323c3f97c0dd390be287c8646703d4ac623a72a3e186b9384",
+          "scenario": "start",
+          "sink": [
+            1001
+          ]
+        },
+        {
+          "arm": "10",
+          "audit": "8c76bc95af788f03420c10896497770b0493d7d5b5a6420c30d0cfea79bed549",
+          "delay_ms": 40,
+          "frames": "147df940cec905bdb000af5a8252141066154ea4aedb8ac02d9b8e17163eb08b",
+          "proposals": "cc3ee920f3f550c9a4a2e4f4892c68772e3f39a68d9db4e5f4134d96e64c2030",
+          "scenario": "start",
+          "sink": [
+            1001,
+            1002
+          ]
+        },
+        {
+          "arm": "00",
+          "audit": "5e01d1ef5018a4022e1492cb0d727ff0ca3a9d59b2bade32df1af963e1feea72",
+          "delay_ms": 40,
+          "frames": "147df940cec905bdb000af5a8252141066154ea4aedb8ac02d9b8e17163eb08b",
+          "proposals": "cc3ee920f3f550c9a4a2e4f4892c68772e3f39a68d9db4e5f4134d96e64c2030",
+          "scenario": "start",
+          "sink": [
+            1001,
+            1002
+          ]
+        },
+        {
+          "arm": "11",
+          "audit": "35e9f9c7916bbf8cf749b56d61708a4a11aff06f4745eeb5a7fbedc60b4f1475",
+          "delay_ms": 40,
+          "frames": "147df940cec905bdb000af5a8252141066154ea4aedb8ac02d9b8e17163eb08b",
+          "proposals": "cc3ee920f3f550c9a4a2e4f4892c68772e3f39a68d9db4e5f4134d96e64c2030",
+          "scenario": "start",
+          "sink": [
+            1001,
+            1002
+          ]
+        },
+        {
+          "arm": "01",
+          "audit": "e934afc04603f766110006f0db34bf87280f654c911923bda9e23c03b3c15cb8",
+          "delay_ms": 40,
+          "frames": "147df940cec905bdb000af5a8252141066154ea4aedb8ac02d9b8e17163eb08b",
+          "proposals": "cc3ee920f3f550c9a4a2e4f4892c68772e3f39a68d9db4e5f4134d96e64c2030",
+          "scenario": "start",
+          "sink": [
+            1001,
+            1002
+          ]
+        },
+        {
+          "arm": "S",
+          "audit": "d154528f07606803e42758ba9000d3c313b46354ceab3bde5c376c8245eabeac",
+          "delay_ms": 40,
+          "frames": "16253124dabb0a90880bba92b2612d4edcbdeed18d39f253f11ff26637932b6a",
+          "proposals": "1516fb7eec8c086c16944c7315381c966205902bc9e2a2b61be13099e2650dc6",
+          "scenario": "D2",
+          "sink": [
+            1001,
+            1002,
+            1003
+          ]
+        },
+        {
+          "arm": "10",
+          "audit": "741e0a7cc96705af9e32497a72afa9698b0e955b15259a4ab15e0e7e409f07fe",
+          "delay_ms": 40,
+          "frames": "16253124dabb0a90880bba92b2612d4edcbdeed18d39f253f11ff26637932b6a",
+          "proposals": "a3f010b11297aa274a2d9310e84e62bd493d651ff86988a34e3ba2b60082872f",
+          "scenario": "D2",
+          "sink": [
+            1001,
+            1002
+          ]
+        },
+        {
+          "arm": "00",
+          "audit": "599124b4b30e927af45243fbf173af0a484f6358f93af26c228a70f335d41ead",
+          "delay_ms": 40,
+          "frames": "16253124dabb0a90880bba92b2612d4edcbdeed18d39f253f11ff26637932b6a",
+          "proposals": "b3f0662a2a605eb5118057ae9bd900a9e88004a12d5c2837f0a7d37b2b4aa5f6",
+          "scenario": "D2",
+          "sink": [
+            1001,
+            1002,
+            1003
+          ]
+        },
+        {
+          "arm": "11",
+          "audit": "ff73897d5302cdaf0d3a19ab5d952a292daf0a673ab180292ba8228a1b32e30e",
+          "delay_ms": 40,
+          "frames": "16253124dabb0a90880bba92b2612d4edcbdeed18d39f253f11ff26637932b6a",
+          "proposals": "a3f010b11297aa274a2d9310e84e62bd493d651ff86988a34e3ba2b60082872f",
+          "scenario": "D2",
+          "sink": [
+            1001,
+            1002
+          ]
+        },
+        {
+          "arm": "01",
+          "audit": "0ff7d0f2f97121b6ed6e563cf3531b879fbe4d190f756967716e7a20f57d4e10",
+          "delay_ms": 40,
+          "frames": "16253124dabb0a90880bba92b2612d4edcbdeed18d39f253f11ff26637932b6a",
+          "proposals": "b3f0662a2a605eb5118057ae9bd900a9e88004a12d5c2837f0a7d37b2b4aa5f6",
+          "scenario": "D2",
+          "sink": [
+            1001,
+            1002,
+            1003
+          ]
+        },
+        {
+          "arm": "00",
+          "audit": "76aa597c12f841e9c2af7531875136c7ab28107094ee7e66043b715037bd6296",
+          "delay_ms": 40,
+          "frames": "59581994033cdcade6edc52f041505ec5a244d425cd41952a1d69bb7778f059f",
+          "proposals": "cc3ee920f3f550c9a4a2e4f4892c68772e3f39a68d9db4e5f4134d96e64c2030",
+          "scenario": "race",
+          "sink": [
+            1001,
+            1002
+          ]
+        },
+        {
+          "arm": "01",
+          "audit": "0406ca7d912e7656357d76ab2a11fd92f25ead4745548536177e46d83b8f8557",
+          "delay_ms": 40,
+          "frames": "59581994033cdcade6edc52f041505ec5a244d425cd41952a1d69bb7778f059f",
+          "proposals": "30c08138aef59b6670c0c56f3340a68475449e476183d2ba2da162a1ae540197",
+          "scenario": "race",
+          "sink": [
+            1001
+          ]
+        },
+        {
+          "arm": "10",
+          "audit": "9c0e148dcc79d59576422fed8b9508cb6417a83c1113e55e5faae440435246c4",
+          "delay_ms": 40,
+          "frames": "59581994033cdcade6edc52f041505ec5a244d425cd41952a1d69bb7778f059f",
+          "proposals": "cc3ee920f3f550c9a4a2e4f4892c68772e3f39a68d9db4e5f4134d96e64c2030",
+          "scenario": "race",
+          "sink": [
+            1001,
+            1002
+          ]
+        },
+        {
+          "arm": "11",
+          "audit": "ef88f19195adb18c5cfbecd637e684b8b53b186162de499ce7815b3b622f0a42",
+          "delay_ms": 40,
+          "frames": "59581994033cdcade6edc52f041505ec5a244d425cd41952a1d69bb7778f059f",
+          "proposals": "30c08138aef59b6670c0c56f3340a68475449e476183d2ba2da162a1ae540197",
+          "scenario": "race",
+          "sink": [
+            1001
+          ]
+        },
+        {
+          "arm": "01",
+          "audit": "4aa5b09c9ff66e502338ef947ddf6fac92311c2644d50fbf0d06535fa21f527d",
+          "delay_ms": 40,
+          "frames": "68ce35bfb761908a73f6bb330b8bc776e3beeca39d7039cbe99af9858f35b7fa",
+          "proposals": "7713b8a9b4650324fad84a86513c99e116198d49cc968f4edac0ed40f9487592",
+          "scenario": "revoke",
+          "sink": [
+            1001,
+            1003,
+            1004
+          ]
+        },
+        {
+          "arm": "11",
+          "audit": "553ff663c24533fb9c3ac2d59eaec7eb86c714d8c5622934cfeb907a82fe0c90",
+          "delay_ms": 40,
+          "frames": "68ce35bfb761908a73f6bb330b8bc776e3beeca39d7039cbe99af9858f35b7fa",
+          "proposals": "7713b8a9b4650324fad84a86513c99e116198d49cc968f4edac0ed40f9487592",
+          "scenario": "revoke",
+          "sink": [
+            1001,
+            1003,
+            1004
+          ]
+        },
+        {
+          "arm": "00",
+          "audit": "b735b400a51a58d11450379571577a1067801e92f26d60da61492b9a8b7a47f6",
+          "delay_ms": 40,
+          "frames": "38f01a311e824704110e3d8b42745b2a78c256d0aaec6acd2934072cbac6f819",
+          "proposals": "aa351e3aad202e203a117de375f376095864ebf1fa3dff55af9c8d13227178ca",
+          "scenario": "extended",
+          "sink": [
+            1001,
+            1002,
+            1003
+          ]
+        },
+        {
+          "arm": "10",
+          "audit": "d6ed7cefd5406e8c22d134dc0ded9412add96273b988af078610de5603a799ea",
+          "delay_ms": 40,
+          "frames": "38f01a311e824704110e3d8b42745b2a78c256d0aaec6acd2934072cbac6f819",
+          "proposals": "f0947753949a61899dae87d3ad7ac4d4671a20d0782303091623d982b85c52a3",
+          "scenario": "extended",
+          "sink": [
+            1001,
+            1002,
+            1003
+          ]
+        },
+        {
+          "arm": "00",
+          "audit": "60584670cef463b5795b376d3fe2cebb3a6b41e2303d4581a3477cc804277f0f",
+          "delay_ms": 40,
+          "frames": "e6c772bf619d27fbf6140404426320b356b21023fe1527933415aa98a07ad250",
+          "proposals": "8be308bcb5a4d1d7b90256f4215c4b9cee9fb45fc754e35888c54e4449adfe46",
+          "scenario": "stall",
+          "sink": [
+            1001,
+            1002,
+            1003,
+            1004,
+            1005
+          ]
+        },
+        {
+          "arm": "10",
+          "audit": "6afaa2ec00e3f98510a92132f98cc059966d98de7b5a657619e63e502f077647",
+          "delay_ms": 40,
+          "frames": "c2ccb00f6cfc2251d49bbd3d4b60d29147a0172b05ec789c42cf5aa11cf20b4e",
+          "proposals": "0d036a0dc55b6ea267a30cd26e27e0c6a5525e13fff6361091cd8f09d21e2264",
+          "scenario": "stall",
+          "sink": [
+            1001,
+            1002,
+            1003,
+            1004,
+            1005
+          ]
+        },
+        {
+          "arm": "00",
+          "audit": "5f14345595230a12594516851d3916ded44266ffe4de071fa6fbbb3e3017c544",
+          "delay_ms": 40,
+          "frames": "71bfa2f051a99f959ad8df3c55cec2181f39f746b73cbde54898ee8725099f69",
+          "proposals": "48672ceb0f57196d69140cc41b77e8bb7a3232ad00c5afe0c4ca2ca43399fd2c",
+          "scenario": "arm",
+          "sink": [
+            1001,
+            1002,
+            1003,
+            1004
+          ]
+        },
+        {
+          "arm": "10",
+          "audit": "2a6c05cda5cd7fa2f4cca984f6fbd641d11e82d54117da4df5055ac704f14668",
+          "delay_ms": 40,
+          "frames": "71bfa2f051a99f959ad8df3c55cec2181f39f746b73cbde54898ee8725099f69",
+          "proposals": "c31bd3d6e614174a411607dcb5ec73d23f0f95c2147ed208683f86f35d3c118c",
+          "scenario": "arm",
+          "sink": [
+            1001,
+            1002,
+            1003,
+            1004
+          ]
+        },
+        {
+          "arm": "00",
+          "audit": "09dcc8dac6d8d685da3095732967c1150f3d993bfeb441a8c968c0c2145d26ac",
+          "delay_ms": 40,
+          "frames": "613513306971243eaf65cbb8ab89ce3f5c16f351d1d80f1d2f284e17b9a38b6b",
+          "proposals": "d975102e879308acbcf249be182ebe56240b5b369b500c5e7c053d00370efd56",
+          "scenario": "base",
+          "sink": [
+            1001,
+            1002,
+            1003,
+            1004
+          ]
+        },
+        {
+          "arm": "10",
+          "audit": "10f1c0d37e2f3df2419a5fe28975ffe5d40609b25165e7f6b6e26c7af3c36403",
+          "delay_ms": 40,
+          "frames": "613513306971243eaf65cbb8ab89ce3f5c16f351d1d80f1d2f284e17b9a38b6b",
+          "proposals": "4ce318cad3b504aaea0319708e399b4bed3ef009ff31b6e1c56cba9cf0619adc",
+          "scenario": "base",
+          "sink": [
+            1001,
+            1002,
+            1003,
+            1004
+          ]
+        },
+        {
+          "arm": "00",
+          "audit": "fe1b23451c40347bd8368c0bdb6014c0c8efbf4e7667f62b0da00a1bd7b8c35e",
+          "delay_ms": 40,
+          "frames": "00708533b6edfd5a17c5210b24a0edfc0dc38f384a5c56af925eb1984177ffb9",
+          "proposals": "23057d743208bab0d3ec5a97f2073d332468ed02bbbbf7cc0baa2194c7500ac1",
+          "scenario": "hold",
+          "sink": [
+            1001,
+            1002,
+            1003,
+            1004
+          ]
+        },
+        {
+          "arm": "10",
+          "audit": "5fdf5cbd9c1c870ae2528c63544cf78ec4685cd5a563284cd1800a7cca2b165b",
+          "delay_ms": 40,
+          "frames": "00708533b6edfd5a17c5210b24a0edfc0dc38f384a5c56af925eb1984177ffb9",
+          "proposals": "98416ca116c6bc0d51bfa1fdc19fe964c2f9bee13b17fd16c369c780761d2960",
+          "scenario": "hold",
+          "sink": [
+            1001,
+            1002,
+            1003,
+            1004
+          ]
+        },
+        {
+          "arm": "00",
+          "audit": "600ed01ec25d0070bbd80330d043ce608006bdfa6a987581ec5929187492fff9",
+          "delay_ms": 40,
+          "frames": "f1efd7a56eac95cf8a955d745f424b2823f26c6cae83a008e15d91d97384f460",
+          "proposals": "3c35b4aa05743fea7e413b45d52d585f15490fd4cec794e3f85b3c619fe9fa98",
+          "scenario": "late_arm",
+          "sink": [
+            1001,
+            1002,
+            1003,
+            1004
+          ]
+        },
+        {
+          "arm": "10",
+          "audit": "e2ca24dfc45b26b4e50b99b3cd991736f7e8ec9c0a0bda6e89ceb3d90fd2b618",
+          "delay_ms": 40,
+          "frames": "f1efd7a56eac95cf8a955d745f424b2823f26c6cae83a008e15d91d97384f460",
+          "proposals": "c67c73c6150c84a419a0841cfbb979f44b51e037fd6d1d0f5b2bad14e9dd2028",
+          "scenario": "late_arm",
+          "sink": [
+            1001,
+            1002,
+            1003,
+            1004,
+            1005,
+            1006
+          ]
+        },
+        {
+          "arm": "00",
+          "audit": "2c48bec2bae8eebb3551c67435ed94d894bc0ab2572e64403a9263e475bf6a8a",
+          "delay_ms": 40,
+          "frames": "4082e10d1f9946d0409894f0e22476bfd176f61a18ea8ac8dcc028f2cc0c7ff7",
+          "proposals": "cad7dd24f8d07aeaab5d6241a8a53f850c7b8600229e91d73ca0898364dfd0fb",
+          "scenario": "neutral",
+          "sink": [
+            1001,
+            1002,
+            1003
+          ]
+        },
+        {
+          "arm": "10",
+          "audit": "7f0541bb54bccfad536c8e4a219d0fdd78a5a9b0a2120959b0403e80cf155321",
+          "delay_ms": 40,
+          "frames": "4082e10d1f9946d0409894f0e22476bfd176f61a18ea8ac8dcc028f2cc0c7ff7",
+          "proposals": "8b11d6adb16c1bff2665e42512dc625cabdf977a80ce17610e5e6bb968005222",
+          "scenario": "neutral",
+          "sink": [
+            1001,
+            1002,
+            1003
+          ]
+        }
+      ]
+    }
+  ]
+}

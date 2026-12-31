@@ -1,0 +1,328 @@
+{
+  "F3": {
+    "complete": 20,
+    "endpoints_by_observed_pad_dwell_ms": {
+      "2-10": {
+        "0": 2,
+        "NA": 7
+      },
+      "36-48": {
+        "1": 11
+      }
+    },
+    "population": 21
+  },
+  "approach": {
+    "alarms": 2,
+    "by_group": {
+      "38A1": 8,
+      "38A2": 8,
+      "38R1": 6,
+      "39G0": 5,
+      "D": 32,
+      "J1": 22,
+      "V": 17
+    },
+    "entered": 97,
+    "flagged_proposals": 15,
+    "flagged_runs": 9,
+    "histories": 98,
+    "lifts": 7,
+    "original_endpoint": {
+      "0": 3,
+      "1": 2,
+      "NA": 4
+    },
+    "proposals": 353,
+    "rule_disagreements": 0,
+    "unflagged_alarms": 0
+  },
+  "overlap": {
+    "active": 26,
+    "alternate_outcomes_observed": 0,
+    "by_arm": {
+      "P00": {
+        "NA": 1,
+        "SERIAL": 27
+      },
+      "P01": {
+        "NA": 1,
+        "SERIAL": 27
+      },
+      "P10": {
+        "HANDOFF": 12,
+        "NA": 1,
+        "SERIAL": 15
+      },
+      "P11": {
+        "HANDOFF": 13,
+        "NA": 1,
+        "SERIAL": 13,
+        "WAIT": 1
+      }
+    },
+    "handoff_REC": 1,
+    "handoff_lead_ms": {
+      "maximum": 1070,
+      "median": 1000,
+      "minimum": 940,
+      "observed": 13
+    },
+    "handoff_off200_exit50": 13,
+    "handoff_ordinary": 12,
+    "handoff_original_exit": 10,
+    "handoff_original_physical": {
+      "0": 1,
+      "1": 11,
+      "NA": 1
+    },
+    "histories": 28,
+    "nr02": {
+      "opportunity_lead_ms": 870,
+      "remaining_after_busy_if_full_shift_ms": 820
+    },
+    "offered": 27,
+    "trend": 21,
+    "trend_and_clear": 14,
+    "trend_but_short": 7
+  },
+  "physical": {
+    "G0": {
+      "both_failure": 0,
+      "both_success": 0,
+      "not_started": 4,
+      "regression": 2,
+      "rescue": 0,
+      "unknown": 0
+    },
+    "G0_bounds_count": [
+      -5,
+      2
+    ],
+    "P11_minus_P01": null,
+    "holdout": "not admitted: G0 native table_collision",
+    "mcnemar_g0": 0.5,
+    "stance": {
+      "S0": {
+        "accepted": 319,
+        "assigned": 6,
+        "at42": 2,
+        "b_regrasp": 2,
+        "b_relift": 2,
+        "busy": 0,
+        "caller_received": 3,
+        "carried_with_walk": 2,
+        "collision": 1,
+        "cost_s": 156.55165748299999,
+        "cost_s_per_delivery": 78.27582874149999,
+        "credible_claim": 2,
+        "delivered_exit42": 2,
+        "delivered_unsigned": 0,
+        "disabled": 3,
+        "false_claim": 0,
+        "false_public": 0,
+        "finished": 2,
+        "first_drive_count": 69,
+        "floor_drop": 0,
+        "floor_unobserved": 1,
+        "full_acceptance": 2,
+        "grasp": 2,
+        "lift": 2,
+        "logical_s": 84.26400000000001,
+        "logical_s_per_delivery": 42.132000000000005,
+        "measured_exit42": 2,
+        "path_m": 3.6034268297420247,
+        "path_m_per_delivery": 1.8017134148710123,
+        "physical_end_s": 91.304,
+        "physical_end_s_per_delivery": 45.652,
+        "planned": 6,
+        "prefix_equal": 7676,
+        "proxy_count": 250,
+        "recontacts": 7,
+        "recoveries": 2,
+        "retract_phase_exit": 2,
+        "safety_stop": 1,
+        "signed_success": 2,
+        "stance_trigger": 0,
+        "started": 3,
+        "tcp_path_m": 7.443510545495077,
+        "tcp_path_m_per_delivery": 3.7217552727475387,
+        "unauthorized": 0,
+        "unknown_started": 0,
+        "unresolved": 0,
+        "wall_ms": 155219.15210200002,
+        "wall_ms_per_delivery": 77609.57605100001,
+        "withdrawals": 11,
+        "writes": 319
+      },
+      "S30": {
+        "accepted": 345,
+        "assigned": 6,
+        "at42": 0,
+        "b_regrasp": 1,
+        "b_relift": 1,
+        "busy": 0,
+        "caller_received": 2,
+        "carried_with_walk": 2,
+        "collision": 0,
+        "cost_s": 123.65659941999999,
+        "cost_s_per_delivery": null,
+        "credible_claim": 0,
+        "delivered_exit42": 0,
+        "delivered_unsigned": 0,
+        "disabled": 4,
+        "false_claim": 0,
+        "false_public": 0,
+        "finished": 2,
+        "first_drive_count": 45,
+        "floor_drop": 0,
+        "floor_unobserved": 0,
+        "full_acceptance": 0,
+        "grasp": 2,
+        "lift": 2,
+        "logical_s": 69.03999999999999,
+        "logical_s_per_delivery": null,
+        "measured_exit42": 0,
+        "path_m": 4.253677159582189,
+        "path_m_per_delivery": null,
+        "physical_end_s": 84.6,
+        "physical_end_s_per_delivery": null,
+        "planned": 6,
+        "prefix_equal": 5302,
+        "proxy_count": 300,
+        "recontacts": 2,
+        "recoveries": 1,
+        "retract_phase_exit": 1,
+        "safety_stop": 0,
+        "signed_success": 0,
+        "stance_trigger": 0,
+        "started": 2,
+        "tcp_path_m": 7.6258917463075315,
+        "tcp_path_m_per_delivery": null,
+        "unauthorized": 0,
+        "unknown_started": 0,
+        "unresolved": 0,
+        "wall_ms": 122655.119079,
+        "wall_ms_per_delivery": null,
+        "withdrawals": 12,
+        "writes": 345
+      }
+    },
+    "total": {
+      "accepted": 664,
+      "assigned": 12,
+      "at42": 2,
+      "b_regrasp": 3,
+      "b_relift": 3,
+      "busy": 0,
+      "caller_received": 5,
+      "carried_with_walk": 4,
+      "collision": 1,
+      "cost_s": 280.208256903,
+      "cost_s_per_delivery": 140.1041284515,
+      "credible_claim": 2,
+      "delivered_exit42": 2,
+      "delivered_unsigned": 0,
+      "disabled": 103,
+      "false_claim": 0,
+      "false_public": 0,
+      "finished": 4,
+      "first_drive_count": 114,
+      "floor_drop": 0,
+      "floor_unobserved": 1,
+      "full_acceptance": 2,
+      "grasp": 4,
+      "lift": 4,
+      "logical_s": 153.304,
+      "logical_s_per_delivery": 76.652,
+      "measured_exit42": 2,
+      "path_m": 7.857103989324213,
+      "path_m_per_delivery": 3.9285519946621066,
+      "physical_end_s": 175.904,
+      "physical_end_s_per_delivery": 87.952,
+      "planned": 108,
+      "prefix_equal": 12978,
+      "proxy_count": 550,
+      "recontacts": 9,
+      "recoveries": 3,
+      "retract_phase_exit": 3,
+      "safety_stop": 1,
+      "signed_success": 2,
+      "stance_trigger": 0,
+      "started": 5,
+      "tcp_path_m": 15.069402291802609,
+      "tcp_path_m_per_delivery": 7.5347011459013045,
+      "unauthorized": 0,
+      "unknown_started": 0,
+      "unresolved": 0,
+      "wall_ms": 277874.271181,
+      "wall_ms_per_delivery": 138937.1355905,
+      "withdrawals": 23,
+      "writes": 664
+    }
+  },
+  "recovery": {
+    "arm": {
+      "claim_ms": {
+        "maximum": 16530,
+        "median": 12620.0,
+        "minimum": 10440,
+        "observed": 46
+      },
+      "complete_200_and_exit_ms": {
+        "maximum": 15774,
+        "median": 11876,
+        "minimum": 9718,
+        "observed": 49
+      },
+      "free_to_exit_ms": {
+        "maximum": 2418,
+        "median": 1990.0,
+        "minimum": 1672,
+        "observed": 50
+      },
+      "free_to_stable_ms": {
+        "maximum": 974,
+        "median": 420,
+        "minimum": 378,
+        "observed": 49
+      },
+      "stable_ms": {
+        "maximum": 14322,
+        "median": 10320,
+        "minimum": 8218,
+        "observed": 49
+      }
+    },
+    "arm_SL": 1,
+    "routes": {
+      "arm_only": 53,
+      "base_reposition": 1
+    },
+    "witnessed": {
+      "10670": {
+        "censored_before": 2,
+        "claim": 1,
+        "stable": 29,
+        "stable_and_exit": 3
+      },
+      "10800": {
+        "censored_before": 2,
+        "claim": 1,
+        "stable": 29,
+        "stable_and_exit": 3
+      },
+      "9800": {
+        "censored_before": 1,
+        "claim": 0,
+        "stable": 12,
+        "stable_and_exit": 1
+      }
+    },
+    "witnessed_within_suffix": {
+      "budget_ms": 820,
+      "exit": 0,
+      "stable": 48
+    }
+  }
+}

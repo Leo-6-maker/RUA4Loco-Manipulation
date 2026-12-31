@@ -1,0 +1,43 @@
+{
+  "schema_version": "r35a_g3_v2_1_inputs",
+  "g3_online_tasks": [
+    {
+      "task_slot_id": "g3_task_04",
+      "policy_visible": {
+        "task_id": "g3_task_04",
+        "layout": "parallel",
+        "obs_mode": "oracle",
+        "duration_ticks": 4200,
+        "public_task": {
+          "slot_b_xy": [
+            0.425,
+            0.9
+          ]
+        }
+      },
+      "simulator_only": {
+        "warning": "SIMULATOR ONLY - POLICY MUST NEVER READ THIS OBJECT",
+        "seed": 0,
+        "phase": 0,
+        "shift": 0,
+        "layout": "parallel",
+        "layout_legacy_alias": "parallel_two_station",
+        "arm": "H1",
+        "required_policy_for_g3": "frozen_H1",
+        "required_testbed": "testbed34",
+        "scene_file": "research/r34/scenes/scene_two_station.xml",
+        "scene_file_sha256": "a24203efa44762cf10bb0c60d44de2ef8650e2fc95fb7837a167a2ae5f98275a",
+        "init_grip": 0.044,
+        "disturbance_lines": [
+          "CUBE_INIT 0.435 0.000 0.522",
+          "ON_EVENT carry_walk_start 0 250 GRIP_SLIP 0.044",
+          "ON_EVENT carry_walk_start 250 45 WRENCH target_cube 0.0 -1.20 0.0 0 0 0",
+          "ON_EVENT release_b 460 64 WRENCH target_cube 0.0 1.32 0.0 0 0 0"
+        ],
+        "disturbance_lines_sha256": "47da5cca0d34fe3e7e04540bd5f470ee1a103d02e7238dfd4de4e5d7af162266",
+        "extend_hold": false,
+        "extra_cycles": 0
+      }
+    }
+  ]
+}

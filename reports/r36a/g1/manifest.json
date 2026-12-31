@@ -1,0 +1,56 @@
+{
+  "schema_version": "r36a_g1_manifest_v2",
+  "contract_version": 2,
+  "parent_g0_sha": "ccff4b01fd915f930f1a6473ce95b8f4941cc1c0",
+  "main_gate_sha": "041a27f22999d2f000b165526c8cb35815063980",
+  "new_simulation_starts": 0,
+  "physical_authorized": 0,
+  "first_failed_case": null,
+  "summary_counts": {
+    "fx_cases": 5,
+    "b1_h1_controls": 10,
+    "d34_all48_post_origin": 47,
+    "d34_all48_pre_origin": 1,
+    "d34_all48_exact_reconstructed": 47,
+    "d34_recoverable_tasks": 36,
+    "d34_h2_full_categories": {
+      "H1_fail_no_diff": 6,
+      "H1_win_no_diff": 7,
+      "H1_win_action_changed_risk": 18,
+      "H1_fail_action_changed_before_failure": 4,
+      "not_reconstructible_pre_origin": 1
+    },
+    "age_sweep_rows": 90,
+    "t1_s2_contact_rows": 16,
+    "a3_cells_audited": 8,
+    "a3_all_strict_raw_pass": true,
+    "a3_all_driven_ok": true,
+    "a3_all_screen_comparisons_exact": true,
+    "a3_any_endpoint_flip": false,
+    "a3_synthetic_probes": {
+      "normal": "pass",
+      "gap": "fail",
+      "ref": "fail",
+      "ghost": "fail"
+    }
+  },
+  "code_sha256": {
+    "research/r36a/g1/PROTOCOL_R36A_G1.md": "0e80b43880dc744ea346026e289c69cff27bd21353045d44f17a5a657fed2322",
+    "research/r36a/g1/contract_v2.py": "9b5f214cec0d910fbe9f9c1ce7edd496fd490cf9e27fb657e65b439d540e97b5",
+    "research/r36a/g1/selector_h2_v2.py": "2e58491096795ead520936aed01c62a668ed46299c874067f41d98b194bd85bd",
+    "research/r36a/g1/audit_a3_readonly.py": "85165033b3917cc078e87b3431059bc852a3b51b5672e1102e39f3edc52a1392",
+    "research/r36a/g1/verify_r36a_g1.py": "5e0f4fe02ce289e74aa28b60459aae4ab58819382b2df42ab9ac5e8e082ab4b3"
+  },
+  "files_sha256": {
+    "inputs.json": "933f2041b64e1be08a934550410d8c6ffa7b70d4cc00b79195a318dc7a7f3571",
+    "audit_labels.json": "ebc05be102fce72fc6879038ad9b4c386d3668c24629b845e49ac5ef70c8ff6b",
+    "params_v2.json": "f37b13fd8312856ab62cb26bd168983b5473124f1147cb534d8a9c7e3735fa9b",
+    "expected.json": "09d74c635f2456c86415b62f48bd5a320fbbb3dae9169117aa58f7f1ffa3abf4",
+    "first_differences.csv": "77d6d0b7c27eab9344c26f7e3ee89802fcc3dcd64e6db0e532532e8931954d39",
+    "age_sweep.csv": "2917c8220a97912e13938390ad67979ef900dd30ea4f28ff4b6f873ed44cd06c",
+    "t1_s2_contact_v2.csv": "15459a7b3a44988d55be542fe9a6ae198c19a44538cb7c0cab28f15f68e73925",
+    "a3_readonly.csv": "bfbafdfa275b593d1614f8f4aa0d003b3220443c96d77e806ec94e5fc5d1cb78",
+    "a3_screen_manifest.json": "67578e15d38efadddd4907adf11336875b4e8c70506be91d386a502247085ea4",
+    "REPORT.md": "a6f8a7ca8af4c253bb3acdd7455b1c6dcf5190f6f6453efd9356f1d0f5c385fa"
+  }
+}

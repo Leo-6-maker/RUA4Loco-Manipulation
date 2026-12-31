@@ -139,6 +139,17 @@ class SkillResult:
     retryable: bool
 
     @property
+    def verified(self) -> bool:
+        """Physical effect contract. The historical .ok also accepts mere completion."""
+        return (
+            self.status == SkillStatus.VERIFIED
+            and self.accepted
+            and self.execution_completed
+            and self.effect_verified is True
+            and self.failure_code is None
+        )
+
+    @property
     def ok(self) -> bool:
         return self.status in (SkillStatus.COMPLETED, SkillStatus.VERIFIED)
 

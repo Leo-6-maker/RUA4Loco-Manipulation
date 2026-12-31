@@ -1,0 +1,35 @@
+{
+  "assigned": 24,
+  "at42": {
+    "0": 2,
+    "1": 19,
+    "NA": 1
+  },
+  "exits": {
+    "0": 3,
+    "1": 18,
+    "NA": 1
+  },
+  "finished": 21,
+  "not_started": 90,
+  "pairs": {
+    "both_no": 1,
+    "both_yes": 9,
+    "not_started": 41,
+    "unknown": 1
+  },
+  "planned": 112,
+  "prior_cut": {
+    "0": 1,
+    "1": 18,
+    "NA": 3
+  },
+  "selected": null,
+  "signed": {
+    "0": 3,
+    "1": 18,
+    "NA": 1
+  },
+  "started": 22,
+  "stopped": "NR03/REC"
+}

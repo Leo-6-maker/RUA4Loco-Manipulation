@@ -1,0 +1,312 @@
+[
+  {
+    "stage": "A",
+    "order": 1,
+    "block_id": "R41A_A01",
+    "arm": "V_A",
+    "run_id": "980cdbe8f548d9cab7d5e4f5",
+    "safety_stop": 0,
+    "at42": 1,
+    "files": [
+      {
+        "rel_path": "r41a-agy-v1-A/980cdbe8f548d9cab7d5e4f5/inputs.json",
+        "size_bytes": 2110,
+        "sha256": "c279196336753a2343d6d8ac955a852f4d398a120784baf17a85753d9261b586"
+      },
+      {
+        "rel_path": "r41a-agy-v1-A/980cdbe8f548d9cab7d5e4f5/dispatch.json",
+        "size_bytes": 170,
+        "sha256": "75eb55a798efe7dcc2caf56d193e18c0287c19c36b365d604ab755018dc93268"
+      },
+      {
+        "rel_path": "r41a-agy-v1-A/980cdbe8f548d9cab7d5e4f5/binding.json",
+        "size_bytes": 285,
+        "sha256": "19f150c0abb016be6a826a62d95474c1df02f4e25a5195234faae228dc0c7806"
+      },
+      {
+        "rel_path": "r41a-agy-v1-A/980cdbe8f548d9cab7d5e4f5/physical.json",
+        "size_bytes": 5454,
+        "sha256": "2abe06fb734b5b6a5dce0b0fd23da3998342176f33d654695c2fa306a0fe42e1"
+      },
+      {
+        "rel_path": "r41a-agy-v1-A/980cdbe8f548d9cab7d5e4f5/independent.json",
+        "size_bytes": 3715,
+        "sha256": "cade6def97e95322765fbc15b7afe85748e98faafbb09344fc48aedafdd9b81d"
+      },
+      {
+        "rel_path": "r41a-agy-v1-A/980cdbe8f548d9cab7d5e4f5/termination.json",
+        "size_bytes": 143,
+        "sha256": "cf6ae71b6fb8cb1b292ca339d379efd0d6c3a1767e76d64f51b4d39fab25ee7a"
+      },
+      {
+        "rel_path": "r41a-agy-v1-A/980cdbe8f548d9cab7d5e4f5/assessment.json",
+        "size_bytes": 83233,
+        "sha256": "2c36be4b5216a9d0f642cd6b1d93affa06882386c94adcf4511daa078d2cde28"
+      },
+      {
+        "rel_path": "r41a-agy-v1-A/980cdbe8f548d9cab7d5e4f5/grade.json",
+        "size_bytes": 6129,
+        "sha256": "15d348f579f6be02da468fdb163cf4bb611862b99bf43fe6044d4a4698bb5f5e"
+      },
+      {
+        "rel_path": "r41a-agy-v1-A/980cdbe8f548d9cab7d5e4f5/causal.json",
+        "size_bytes": 108594,
+        "sha256": "a0919bb2fbc23bac75b82402a95e1f12a9ffbdb74eb0d96a1739c0c7226f75ae"
+      },
+      {
+        "rel_path": "r41a-agy-v1-A/980cdbe8f548d9cab7d5e4f5/events.csv",
+        "size_bytes": 12904,
+        "sha256": "7c106b06c2a87aebb91571f983888a496824e76d9bcfffdf2dfdc6f29c007814"
+      }
+    ]
+  },
+  {
+    "stage": "A",
+    "order": 2,
+    "block_id": "R41A_A01",
+    "arm": "V_B",
+    "run_id": "e0f26ae441c07adbc20429c6",
+    "safety_stop": 0,
+    "at42": 1,
+    "files": [
+      {
+        "rel_path": "r41a-agy-v1-A/e0f26ae441c07adbc20429c6/inputs.json",
+        "size_bytes": 2110,
+        "sha256": "176285d681c89b56c8f607e85b72132de4b956827e0f07ef421b777ee5f8e686"
+      },
+      {
+        "rel_path": "r41a-agy-v1-A/e0f26ae441c07adbc20429c6/dispatch.json",
+        "size_bytes": 171,
+        "sha256": "82fe103453982a6b8b823315778a1b95cea4a9a977b6da6d1c29e730a0844aba"
+      },
+      {
+        "rel_path": "r41a-agy-v1-A/e0f26ae441c07adbc20429c6/binding.json",
+        "size_bytes": 285,
+        "sha256": "1f110488dc6703695694f053f40809ade7c4d6b6296eb29f902c01332e267c45"
+      },
+      {
+        "rel_path": "r41a-agy-v1-A/e0f26ae441c07adbc20429c6/physical.json",
+        "size_bytes": 5763,
+        "sha256": "181482e476298a30aaf7deb3707b2057ad68f4f3e50e530479a70edac7d4c051"
+      },
+      {
+        "rel_path": "r41a-agy-v1-A/e0f26ae441c07adbc20429c6/independent.json",
+        "size_bytes": 3716,
+        "sha256": "80dcf97e3a009fcc57fc903c5379f8af2f876a0fc7881eccd53f8a9c84e967ca"
+      },
+      {
+        "rel_path": "r41a-agy-v1-A/e0f26ae441c07adbc20429c6/termination.json",
+        "size_bytes": 144,
+        "sha256": "22b50e48a9d21e3b69c2ae64f2322f2374664d74fd77bccdb261a9c9e833c76a"
+      },
+      {
+        "rel_path": "r41a-agy-v1-A/e0f26ae441c07adbc20429c6/assessment.json",
+        "size_bytes": 81386,
+        "sha256": "0663903413b1470e9b13b3dcdeded73faf1a4708cdb80466457358cb70ead672"
+      },
+      {
+        "rel_path": "r41a-agy-v1-A/e0f26ae441c07adbc20429c6/grade.json",
+        "size_bytes": 6435,
+        "sha256": "e95481db6205d73847724e9b40a1bd29c916d10cc47030ac6a68f774c1eb8352"
+      },
+      {
+        "rel_path": "r41a-agy-v1-A/e0f26ae441c07adbc20429c6/causal.json",
+        "size_bytes": 106626,
+        "sha256": "87aa9d6818cebec79d4cb4180b3adf1a372eab17241ab6d9b47709cf4be85a68"
+      },
+      {
+        "rel_path": "r41a-agy-v1-A/e0f26ae441c07adbc20429c6/events.csv",
+        "size_bytes": 12596,
+        "sha256": "21673572af630cc84c502ec488544e5d12559d30add1b2f845dae61f3cc1a4e0"
+      }
+    ]
+  },
+  {
+    "stage": "A",
+    "order": 3,
+    "block_id": "R41A_A02",
+    "arm": "V_A",
+    "run_id": "ca14e2d652361d3e196c25de",
+    "safety_stop": 0,
+    "at42": 1,
+    "files": [
+      {
+        "rel_path": "r41a-agy-v1-A/ca14e2d652361d3e196c25de/inputs.json",
+        "size_bytes": 2054,
+        "sha256": "276ede35275f27923329f82c1115ead094044c50a0cef8d6231b47544343b560"
+      },
+      {
+        "rel_path": "r41a-agy-v1-A/ca14e2d652361d3e196c25de/dispatch.json",
+        "size_bytes": 172,
+        "sha256": "c381e2a7220a3f4aa5225a5dea2ac49fbc881b21825371b106f328ce887fc79e"
+      },
+      {
+        "rel_path": "r41a-agy-v1-A/ca14e2d652361d3e196c25de/binding.json",
+        "size_bytes": 285,
+        "sha256": "13eab505c9e065ff49093c77cf8a83ba0914a9c180c565fc137fab28373faaf3"
+      },
+      {
+        "rel_path": "r41a-agy-v1-A/ca14e2d652361d3e196c25de/physical.json",
+        "size_bytes": 4360,
+        "sha256": "ec0b8d3ccec8b5b85b0db79abde53625a1c6f753036b8027e3fc8295ba50abde"
+      },
+      {
+        "rel_path": "r41a-agy-v1-A/ca14e2d652361d3e196c25de/independent.json",
+        "size_bytes": 3004,
+        "sha256": "21daeb948712e8281463b07b467d034bdf1085a2960bc19cb314b8492d98f8c5"
+      },
+      {
+        "rel_path": "r41a-agy-v1-A/ca14e2d652361d3e196c25de/termination.json",
+        "size_bytes": 144,
+        "sha256": "097d5329c56f036e71542407e194ceac8187ef188a930061cc3c48ae72343654"
+      },
+      {
+        "rel_path": "r41a-agy-v1-A/ca14e2d652361d3e196c25de/assessment.json",
+        "size_bytes": 93343,
+        "sha256": "f110c33490d7e483692b7d96544a108269cfdb3942f17539d938b1e40dc8c9aa"
+      },
+      {
+        "rel_path": "r41a-agy-v1-A/ca14e2d652361d3e196c25de/grade.json",
+        "size_bytes": 5032,
+        "sha256": "7438a1d07218497cf137ae5e40750d278df071e016b41501f263420cdbaaf58c"
+      },
+      {
+        "rel_path": "r41a-agy-v1-A/ca14e2d652361d3e196c25de/causal.json",
+        "size_bytes": 120493,
+        "sha256": "f3fc1665fba897671e85b7f225e7ef66774c4786c390bff2a28c496fda03ed3f"
+      },
+      {
+        "rel_path": "r41a-agy-v1-A/ca14e2d652361d3e196c25de/events.csv",
+        "size_bytes": 15125,
+        "sha256": "7ac5bdd9c03fe905ff35c40549abb763fb3b07d169d48b1f426c7551cfa394e0"
+      }
+    ]
+  },
+  {
+    "stage": "A",
+    "order": 4,
+    "block_id": "R41A_A02",
+    "arm": "V_B",
+    "run_id": "7904ca38c136bc7fa84eb67d",
+    "safety_stop": 0,
+    "at42": 1,
+    "files": [
+      {
+        "rel_path": "r41a-agy-v1-A/7904ca38c136bc7fa84eb67d/inputs.json",
+        "size_bytes": 2054,
+        "sha256": "98e01ccb5ab394443c628ba5746ce09595955fddeea98bfac1bb01fdf3890334"
+      },
+      {
+        "rel_path": "r41a-agy-v1-A/7904ca38c136bc7fa84eb67d/dispatch.json",
+        "size_bytes": 172,
+        "sha256": "ce8b907d5079f5e60ca585fa757a7328a10c7db8407e912ec778c5c7e7b1f741"
+      },
+      {
+        "rel_path": "r41a-agy-v1-A/7904ca38c136bc7fa84eb67d/binding.json",
+        "size_bytes": 285,
+        "sha256": "5751b600856d209dc35204e88c23117d7ae9aad3586e44cf7c3f5c848b70158b"
+      },
+      {
+        "rel_path": "r41a-agy-v1-A/7904ca38c136bc7fa84eb67d/physical.json",
+        "size_bytes": 4556,
+        "sha256": "30a1180859a715e7a4bc3b4489dc8b5f82ce62a85b5fd1d7cfa25add3f00a404"
+      },
+      {
+        "rel_path": "r41a-agy-v1-A/7904ca38c136bc7fa84eb67d/independent.json",
+        "size_bytes": 3004,
+        "sha256": "6c68d83b1c8c886d4761f43e44a93846167a91fc6f745dd93d27d30aae407a17"
+      },
+      {
+        "rel_path": "r41a-agy-v1-A/7904ca38c136bc7fa84eb67d/termination.json",
+        "size_bytes": 144,
+        "sha256": "35a1f169718371d4894ff3c2c3420453a73e3ef9cc8879e126f366bf21c8f3d3"
+      },
+      {
+        "rel_path": "r41a-agy-v1-A/7904ca38c136bc7fa84eb67d/assessment.json",
+        "size_bytes": 93343,
+        "sha256": "95f667f9c1ef306d77a60659c393e4b9fc44e080b2f2c7aaf0db409b6e92bfa6"
+      },
+      {
+        "rel_path": "r41a-agy-v1-A/7904ca38c136bc7fa84eb67d/grade.json",
+        "size_bytes": 5228,
+        "sha256": "6f875b3f30507ddac2c347046156864f5106601d403730731ef91a558ae66dc8"
+      },
+      {
+        "rel_path": "r41a-agy-v1-A/7904ca38c136bc7fa84eb67d/causal.json",
+        "size_bytes": 120674,
+        "sha256": "9e9281134f8ac4cec682e648b7d6169cad6804ca441c30ea15fb562d9173f07b"
+      },
+      {
+        "rel_path": "r41a-agy-v1-A/7904ca38c136bc7fa84eb67d/events.csv",
+        "size_bytes": 15130,
+        "sha256": "fcb65531f0cca9053230fbaaecfb7703b7c30cf5148d84dfb30a14e55ed3c17d"
+      }
+    ]
+  },
+  {
+    "stage": "A",
+    "order": 5,
+    "block_id": "R41A_A03",
+    "arm": "V_A",
+    "run_id": "112d889fb1a17d6543f9f312",
+    "safety_stop": 1,
+    "at42": 0,
+    "files": [
+      {
+        "rel_path": "r41a-agy-v1-A/112d889fb1a17d6543f9f312/inputs.json",
+        "size_bytes": 2114,
+        "sha256": "d4ec0b4a94ee02d0fd45e6fd3d35f8b295c12a4556b4c3a4f799dae5bbd29df5"
+      },
+      {
+        "rel_path": "r41a-agy-v1-A/112d889fb1a17d6543f9f312/dispatch.json",
+        "size_bytes": 172,
+        "sha256": "3f1d8504de8675e0e770a6b2e66946b7fb364de918c2968fe0f933147c394ca0"
+      },
+      {
+        "rel_path": "r41a-agy-v1-A/112d889fb1a17d6543f9f312/binding.json",
+        "size_bytes": 285,
+        "sha256": "3749b3294786b936d361dc2937a6da325c50c5273dc6df35fe21d30c5dcb95cc"
+      },
+      {
+        "rel_path": "r41a-agy-v1-A/112d889fb1a17d6543f9f312/physical.json",
+        "size_bytes": 1283,
+        "sha256": "4b47408d63b3e2c28a857a642af527aab9069f4c8f81f5c94cb7ac5dc4c13006"
+      },
+      {
+        "rel_path": "r41a-agy-v1-A/112d889fb1a17d6543f9f312/independent.json",
+        "size_bytes": 1450,
+        "sha256": "61c63da4ded8e78089adfdd2d1ff93a4208dfb996e9a9d617ccca874935ce466"
+      },
+      {
+        "rel_path": "r41a-agy-v1-A/112d889fb1a17d6543f9f312/termination.json",
+        "size_bytes": 144,
+        "sha256": "a1ed0af5303ba9f9d8d6e31bfa0c629afebb312171ab90a6cb03ed9484003e07"
+      },
+      {
+        "rel_path": "r41a-agy-v1-A/112d889fb1a17d6543f9f312/assessment.json",
+        "size_bytes": 5573,
+        "sha256": "ca657c003ef592a7ff67c8d3f0d65759e16dbff229d87c165ba1ef17af186889"
+      },
+      {
+        "rel_path": "r41a-agy-v1-A/112d889fb1a17d6543f9f312/grade.json",
+        "size_bytes": 1943,
+        "sha256": "7dd75ea4014278c9f58075e7c9435c325004d622737479b84a19007ee4285332"
+      },
+      {
+        "rel_path": "r41a-agy-v1-A/112d889fb1a17d6543f9f312/causal.json",
+        "size_bytes": 8951,
+        "sha256": "e76c9ac42e20c11feb764418c24acd168dce7d0ddc1abf7cafb7dc774afc1a8c"
+      },
+      {
+        "rel_path": "r41a-agy-v1-A/112d889fb1a17d6543f9f312/events.csv",
+        "size_bytes": 880,
+        "sha256": "8484cf4ce71c2be61c7a550768772d43ad8ffef3f8761ed0c5cc2b4b9cf92091"
+      },
+      {
+        "rel_path": "r41a-agy-v1-A/112d889fb1a17d6543f9f312/alarm-contacts.csv",
+        "size_bytes": 464,
+        "sha256": "fb21eea8324517c9daeb20aac844b78caa415256b1db305bc9ec5ef77cfeca18"
+      }
+    ]
+  }
+]

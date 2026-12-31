@@ -1,0 +1,173 @@
+{
+  "G4": "727e4c877560715357e73b3c37403b0067db6a72",
+  "binary_crosscheck": [
+    "D 32 2000 0 [] [(('C0', '1'), 5), (('C0', 'NA'), 3), (('C1', '1'), 4), (('C1', 'NA'), 4), (('C2', '1'), 6), (('C2', 'NA'), 2), (('C3', '1'), 5), (('C3', 'NA'), 3)]",
+    "V 17 1200 0 [(8885, 'SAFETY_STOP:table_collision')] [(('C0', '1'), 3), (('C0', 'NA'), 1), (('C0', 'missing'), 20), (('C1', '1'), 3), (('C1', 'NA'), 1), (('C1', 'missing'), 20), (('C2', '1'), 3), (('C2', 'NA'), 1), (('C2', 'missing'), 20), (('C3', '0'), 1), (('C3', '1'), 3), (('C3', 'NA'), 1), (('C3', 'missing'), 19)]"
+  ],
+  "ci": {
+    "DE": {
+      "conclusion": "success",
+      "event": "push",
+      "head_branch": "research/r37-progress-codex",
+      "head_sha": "f745ef91167a1109774c2d00bd3f9407a488bb01",
+      "html_url": "https://github.com/Leo-6-maker/RUA4Loco-Manipulation/actions/runs/52433225457",
+      "id": 52433225457,
+      "path": ".github/workflows/ci.yml",
+      "run_attempt": 1,
+      "updated_at": "2026-12-29T02:28:49Z"
+    },
+    "DQ": {
+      "conclusion": "success",
+      "event": "push",
+      "head_branch": "research/r37-progress-codex",
+      "head_sha": "223fb3af0fb6aded004a9891141073d3b2563087",
+      "html_url": "https://github.com/Leo-6-maker/RUA4Loco-Manipulation/actions/runs/52433889284",
+      "id": 52433889284,
+      "path": ".github/workflows/ci.yml",
+      "run_attempt": 1,
+      "updated_at": "2026-12-29T02:33:39Z"
+    },
+    "G4": {
+      "conclusion": "success",
+      "event": "push",
+      "head_branch": "research/r37-progress-codex",
+      "head_sha": "727e4c877560715357e73b3c37403b0067db6a72",
+      "html_url": "https://github.com/Leo-6-maker/RUA4Loco-Manipulation/actions/runs/52450917000",
+      "id": 52450917000,
+      "path": ".github/workflows/ci.yml",
+      "run_attempt": 1,
+      "updated_at": "2026-12-29T04:44:53Z"
+    },
+    "H": {
+      "conclusion": "success",
+      "event": "push",
+      "head_branch": "integration/r36-joint",
+      "head_sha": "2c96a32a1418bb014a66586560719bb211b25f24",
+      "html_url": "https://github.com/Leo-6-maker/RUA4Loco-Manipulation/actions/runs/51983846454",
+      "id": 51983846454,
+      "path": ".github/workflows/ci.yml",
+      "run_attempt": 1,
+      "updated_at": "2026-12-26T17:39:20Z"
+    },
+    "M": {
+      "conclusion": "success",
+      "event": "push",
+      "head_branch": "main",
+      "head_sha": "0966b6017a98f16559a4295efe35fbfff68f886d",
+      "html_url": "https://github.com/Leo-6-maker/RUA4Loco-Manipulation/actions/runs/52425160738",
+      "id": 52425160738,
+      "path": ".github/workflows/ci.yml",
+      "run_attempt": 1,
+      "updated_at": "2026-12-29T01:27:22Z"
+    },
+    "RD": {
+      "conclusion": "failure",
+      "event": "push",
+      "head_branch": "research/r37-progress-codex",
+      "head_sha": "36c7526329cba0f3aeac6afdca16ff9b0c6a5199",
+      "html_url": "https://github.com/Leo-6-maker/RUA4Loco-Manipulation/actions/runs/52438854762",
+      "id": 52438854762,
+      "path": ".github/workflows/ci.yml",
+      "run_attempt": 1,
+      "updated_at": "2026-12-29T03:11:15Z"
+    },
+    "RV": {
+      "conclusion": "success",
+      "event": "push",
+      "head_branch": "research/r37-progress-codex",
+      "head_sha": "b574e6536e0d50538ad8854d3b2463e5c6fe6c7f",
+      "html_url": "https://github.com/Leo-6-maker/RUA4Loco-Manipulation/actions/runs/52442519723",
+      "id": 52442519723,
+      "path": ".github/workflows/ci.yml",
+      "run_attempt": 1,
+      "updated_at": "2026-12-29T03:39:11Z"
+    },
+    "VE": {
+      "conclusion": "success",
+      "event": "push",
+      "head_branch": "research/r37-progress-codex",
+      "head_sha": "f61284a9623ca158092d3fa530c096a2f4e95315",
+      "html_url": "https://github.com/Leo-6-maker/RUA4Loco-Manipulation/actions/runs/52439409586",
+      "id": 52439409586,
+      "path": ".github/workflows/ci.yml",
+      "run_attempt": 1,
+      "updated_at": "2026-12-29T03:15:30Z"
+    },
+    "VQ": {
+      "conclusion": "success",
+      "event": "push",
+      "head_branch": "research/r37-progress-codex",
+      "head_sha": "ffef419d83a721606ed165b9e158b54b9f416be0",
+      "html_url": "https://github.com/Leo-6-maker/RUA4Loco-Manipulation/actions/runs/52440006875",
+      "id": 52440006875,
+      "path": ".github/workflows/ci.yml",
+      "run_attempt": 1,
+      "updated_at": "2026-12-29T03:20:22Z"
+    }
+  },
+  "elapsed_seconds_at_verification": 11369.658,
+  "local_regression": {
+    "official_R34_rows": 404,
+    "optional_B3_separate": 1,
+    "optional_log_sha256": "399a0c42625a7da1fdd3950f81e8b318a77dec942ea298bd51772bb476cb0773",
+    "passed": 1666,
+    "raw_log_sha256": "aa3097ca539b2d3142929259cd3aa0745c64d876ef26c070b5bfc4b7a94d72b8",
+    "skipped": 8
+  },
+  "lock_free": true,
+  "no_launch_or_worker": true,
+  "old_J1": {
+    "batch": "50d28865b8b9d7a49d84d2edb9e30b01ef2695ef7166002128fe2ca35c442182",
+    "bytes": 573815912,
+    "files": 1362,
+    "index": "60e29c781286074a0e71fd33a2f8ebc28bcde13f7dac33bda8f1b14b841a7091",
+    "spent": "21ad0e63981ca0f8b8fb446d345bfa166f6d77888ed50fd7bbdaf48bc5d3ca6b"
+  },
+  "physics_processes": 0,
+  "raw_reconstruction": {
+    "log_sha256": "a33ca6d6a460e68f3f593cdb6de671751a4f55c17b42ca16a1fb8f329e04e4de",
+    "rebuilt": 112,
+    "separate_supervisor_logs": 2
+  },
+  "schema": "rua.r37.closeout.v1",
+  "session": "0f699d9e9c5294d60848f48d24ceca5ee9c6e57fc828d61910799b95a723c4d4",
+  "source_additions_as_of_G4": 226,
+  "stages": {
+    "D": {
+      "closed": 32,
+      "dispatch": 32,
+      "original_index_entries": 1987,
+      "returned": {
+        "at_utc": "2026-12-29T03:00:50.210975+00:00",
+        "consumed": true,
+        "free": true,
+        "mono_ns": 4623767451258,
+        "phase": "D",
+        "stage": "returned",
+        "stop": false
+      },
+      "stage_sha256": "6ebc06055f914b31a8bd31a87f551ab36528ecc960d1a106b87c497841962f27",
+      "unsent": 0,
+      "watch_sha256": "7d061c4f7688836089148e75a4a7ab3570791f644ba2f4f824a3b6ffa2199c9b"
+    },
+    "V": {
+      "closed": 16,
+      "dispatch": 17,
+      "original_index_entries": 1057,
+      "returned": {
+        "at_utc": "2026-12-29T03:34:25.909132+00:00",
+        "consumed": true,
+        "free": true,
+        "mono_ns": 6639465609191,
+        "phase": "V",
+        "stage": "returned",
+        "stop": true
+      },
+      "stage_sha256": "f5eb5d3a2425ceff245cc8ba3f32d11d7b78214976d85ef3fe94b5655ad16593",
+      "unsent": 79,
+      "watch_sha256": "e098bc12abe5904cf68e192f6ead2c8abb76e5b6e5e17c79a592c6548a257e55"
+    }
+  },
+  "stop": "6eddd15fa7536783f66349e84b2c0fb523294225756f1a531a2bb1c7ee6e3a0b",
+  "verified_utc": "2026-12-29T04:53:06.180219+00:00"
+}

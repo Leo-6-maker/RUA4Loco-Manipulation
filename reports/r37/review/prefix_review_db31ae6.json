@@ -1,0 +1,827 @@
+{
+  "batch_seal_sha256": "50d28865b8b9d7a49d84d2edb9e30b01ef2695ef7166002128fe2ca35c442182",
+  "comparison": {
+    "arms": 4,
+    "csv_sha256": "8d1fe4f348cdbcd607bff57d5cc80402c8a882bac338f3e978f024eae955a551",
+    "differences": 4,
+    "maximum_absolute_error_mm": 1.4210854715202004e-13,
+    "measurements": 1502,
+    "opportunities": 159,
+    "prefixes": 20,
+    "visible_input_review": {
+      "derived_pad_support": [
+        36,
+        37
+      ],
+      "literal_provider_indices": {
+        "_choose": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          29,
+          30,
+          31,
+          32,
+          36,
+          37,
+          42,
+          46,
+          48,
+          49,
+          50,
+          51
+        ],
+        "ingest": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "sent": [
+          10
+        ]
+      },
+      "noisy_delayed": [
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        48,
+        49,
+        50,
+        51
+      ],
+      "sources_sha256": {
+        "research/r36b/g1/interface.py": "f78cf87b1475e663592cdcb22cd4e8ef1b64d552a1f60ff6c5857c3e55b5231a",
+        "research/r36b/g1/port.py": "c0759742712c02d1d65273334db681d49bc24e1b301d2f8caae3a1fca9fe24f0",
+        "research/r36b/g1/provider.py": "c19faa968040f07b36f4b38501e0fc625bde802dbd34c48633f9ba536d95a3a2",
+        "research/r36b/policy.py": "bf2dabdba00d4d1e47d925cf74129568ac955c33d461fbe46149a51b5a913265",
+        "research/r36b/runtime.py": "ae2470909dd2216edeebbf348fbfb421a4df18b07298129f16d7075b82599308",
+        "research/r36b/vision.py": "c45bb54f1e312ea05ec18db57416d64281db00d9fb454c254af8e8135c844181",
+        "research/r37/choice.py": "ff5d62720a0b5ae4eea9f22988673a5a460d8fdaab2cb13338b0dfd1f78f26cb",
+        "research/r37/prefix.py": "3e2bd77e6d87a8cce4dc5f1d61128df6d6ebfda768c95708b71a4c72db05a9e1",
+        "research/r37/provider.py": "92e288aad1c79df7550d36c88e77d1166d70df8e5e8e2dd0484e9e714ce41213",
+        "src/rua/backends/admission.py": "c698e1608acaa039e7b298f815eb27bc0f5a78d4f08637e0ccc369852e7ed92d",
+        "src/rua/harness/mobile.py": "1511d3615ca3fe07bf26ae9fd177b840b0a26b60659bd151986d9cd20bee30fd"
+      },
+      "stance_helper": [
+        28,
+        38,
+        41,
+        43,
+        45
+      ],
+      "suppressed_before_choice": [
+        3,
+        46
+      ]
+    },
+    "witnesses_sha256": "0f357aafce536eae922f08f55fbdef2901af972017a601206b2e1d14f6e70ae8"
+  },
+  "counterfactual_boundary": "Stop each alternate arm at its first changed proposal. Dispositions refer only to the original recorded H1 proposal.",
+  "definitions_sha256": "863ee1ce34d88d423051f632eb9de12c81545f82797fdfc08a4f7b03ed40a737",
+  "matrix": {
+    "D": {
+      "assignments_sha256": "0556d18f312f7a735131805a062bdc268504d7060035bcee0aa63fb125129dab",
+      "assignments_with_goals_sha256": "38e96f668d0f30c9748a9e38ba6e5f2446c12991117486533a1201855406df31",
+      "blocks": 8,
+      "cells": 32,
+      "csv_sha256": "e28495d0d3409d0d5ef77f9480ba55a8c96579dd811fe1a92e01575e796f9093",
+      "each_position_per_delay": 1,
+      "minimum_seconds": 2700,
+      "ordered_run_block_arm_sha256": "1ed4dacdf9c182e002938af917286a2b0ed60bb091f0c2f5ccf5bc0b3a2fd189",
+      "static_expansion_sha256": "9bd97a5d9e176ace501ab8a3e586ab547afbc2e4caa2ffd182cb5b28d12abb97"
+    },
+    "V": {
+      "assignments_sha256": "880b32f7022b9506a46f521171e567e0d966c2080330e40fab6c0d8a26ee34e3",
+      "assignments_with_goals_sha256": "0b10cf270b7827122205dfa7c3d44110178a50ef23045dd1e39344d6ce4b24be",
+      "blocks": 24,
+      "cells": 96,
+      "csv_sha256": "9ec97af385ab4807c01141b84571104e69e0df5153711dd704f3058a895b00a0",
+      "each_position_per_delay": 3,
+      "minimum_seconds": 7500,
+      "ordered_run_block_arm_sha256": "75ef47845b15a08a4cb59d86578fab427275ec4d8cb6af574b9160271fb30850",
+      "static_expansion_sha256": "b6fcb2d9e79df5f1feba6a98d34dccfa30c45d8024f62dd2d0cdbd03efc02559"
+    }
+  },
+  "permit_sha256": "f79de6d2432626c647512e487908ac034a759121ff3f6e072e2b7b736d462244",
+  "raw_index_sha256": "60e29c781286074a0e71fd33a2f8ebc28bcde13f7dac33bda8f1b14b841a7091",
+  "raw_inputs": 52,
+  "raw_subset_sha256": "98107c40f8fe7e763cff7853c58f41ae3ca52c4f5eb12480c0ca1650f41d9a6a",
+  "runs": [
+    {
+      "block": "P01",
+      "boundary": {
+        "C0": {
+          "examined": 4082,
+          "last_common_packet": 1095,
+          "matched": 4082,
+          "sent": 95,
+          "through": 4199,
+          "visible_sha256": "2d8325d0e4ef4b95f5fef24470a7f763b7ea8c3a7b0e850a99782cc854790f12",
+          "withdrawals": 0
+        },
+        "C1": {
+          "examined": 4082,
+          "last_common_packet": 1095,
+          "matched": 4082,
+          "sent": 95,
+          "through": 4199,
+          "visible_sha256": "2d8325d0e4ef4b95f5fef24470a7f763b7ea8c3a7b0e850a99782cc854790f12",
+          "withdrawals": 0
+        },
+        "C2": {
+          "examined": 4082,
+          "last_common_packet": 1095,
+          "matched": 4082,
+          "sent": 95,
+          "through": 4199,
+          "visible_sha256": "2d8325d0e4ef4b95f5fef24470a7f763b7ea8c3a7b0e850a99782cc854790f12",
+          "withdrawals": 0
+        },
+        "C3": {
+          "examined": 4082,
+          "last_common_packet": 1095,
+          "matched": 4082,
+          "sent": 95,
+          "through": 4199,
+          "visible_sha256": "2d8325d0e4ef4b95f5fef24470a7f763b7ea8c3a7b0e850a99782cc854790f12",
+          "withdrawals": 0
+        }
+      },
+      "c3_vs_control_on_common_prefix": {
+        "C0": null,
+        "C1": null,
+        "C2": null
+      },
+      "camera_drops": 222,
+      "clock_sha256": "3d31d2eb3b7690c99a8c4a451029c7cd3fe21c6723d2c1bf0eeaecabfdd185a2",
+      "final_selected_tick": 4259,
+      "first": [],
+      "h1": 4082,
+      "observations_at_first_difference": [],
+      "observations_sha256": "94cb4ac9378ad0649d28c9b1116d2d3413cf607a8fc6fc2ddd9f5cdc0aeaf037",
+      "order": 1,
+      "original_candidates": 6,
+      "original_releases": 2,
+      "phase_changes_sha256": "20ece5f5aef21b9333326cfed16631db3b5c72db728ff5c33559170a5ff2bc0d",
+      "placements": 2,
+      "protected_extra": 0,
+      "public_frames": 4260,
+      "selected": 4142,
+      "sent": 95,
+      "terminal": {
+        "kind": "normal_eof",
+        "original_placement_drives": {
+          "confirmed": 6,
+          "drive_rows": 10846,
+          "max_abs_effort_residual_Nm": 0.0,
+          "state_rows": 27115
+        }
+      },
+      "unchanged": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "withdrawn": 0
+    },
+    {
+      "block": "P02",
+      "boundary": {
+        "C0": {
+          "examined": 3686,
+          "last_common_packet": 1095,
+          "matched": 3686,
+          "sent": 90,
+          "through": 4199,
+          "visible_sha256": "3d889b3ade4d677244ea2a2493c5cf4fb05cbacbeff55dfdfd8dba1ee52f5981",
+          "withdrawals": 6
+        },
+        "C1": {
+          "examined": 3686,
+          "last_common_packet": 1095,
+          "matched": 3686,
+          "sent": 90,
+          "through": 4199,
+          "visible_sha256": "3d889b3ade4d677244ea2a2493c5cf4fb05cbacbeff55dfdfd8dba1ee52f5981",
+          "withdrawals": 6
+        },
+        "C2": {
+          "examined": 3686,
+          "last_common_packet": 1095,
+          "matched": 3686,
+          "sent": 90,
+          "through": 4199,
+          "visible_sha256": "3d889b3ade4d677244ea2a2493c5cf4fb05cbacbeff55dfdfd8dba1ee52f5981",
+          "withdrawals": 6
+        },
+        "C3": {
+          "examined": 3686,
+          "last_common_packet": 1095,
+          "matched": 3686,
+          "sent": 90,
+          "through": 4199,
+          "visible_sha256": "3d889b3ade4d677244ea2a2493c5cf4fb05cbacbeff55dfdfd8dba1ee52f5981",
+          "withdrawals": 6
+        }
+      },
+      "c3_vs_control_on_common_prefix": {
+        "C0": null,
+        "C1": null,
+        "C2": null
+      },
+      "camera_drops": 234,
+      "clock_sha256": "aabaf1652e3420a03bde7be2361ab887cd2f7657a9696b01bb2e883eb5185f94",
+      "final_selected_tick": 4259,
+      "first": [],
+      "h1": 3686,
+      "observations_at_first_difference": [],
+      "observations_sha256": "d90bc7bb21ae7c7a0b95460428821b065eb9f1fdd8e08412ee7559c347cf7017",
+      "order": 10,
+      "original_candidates": 5,
+      "original_releases": 1,
+      "phase_changes_sha256": "7648d475b439d102eb332a2912d95a5d2fd19772dbfd5f5b9214442bb9ed49a6",
+      "placements": 1,
+      "protected_extra": 0,
+      "public_frames": 4260,
+      "selected": 3746,
+      "sent": 90,
+      "terminal": {
+        "kind": "normal_eof",
+        "original_placement_drives": {
+          "confirmed": 3,
+          "drive_rows": 10846,
+          "max_abs_effort_residual_Nm": 0.0,
+          "state_rows": 27115
+        }
+      },
+      "unchanged": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "withdrawn": 6
+    },
+    {
+      "block": "P03",
+      "boundary": {
+        "C0": {
+          "examined": 4020,
+          "last_common_packet": 1151,
+          "matched": 4020,
+          "sent": 151,
+          "through": 4199,
+          "visible_sha256": "6e43441617515e2fb0f3e3baa27ad61c274e20ba6fef0a581b38c1000a206bf3",
+          "withdrawals": 0
+        },
+        "C1": {
+          "examined": 4020,
+          "last_common_packet": 1151,
+          "matched": 4020,
+          "sent": 151,
+          "through": 4199,
+          "visible_sha256": "6e43441617515e2fb0f3e3baa27ad61c274e20ba6fef0a581b38c1000a206bf3",
+          "withdrawals": 0
+        },
+        "C2": {
+          "examined": 2103,
+          "last_common_packet": 1132,
+          "matched": 2102,
+          "sent": 132,
+          "through": 2261,
+          "visible_sha256": "201adfb2b447f95478248405ef032e82df08e202057ce9526a0ed1c7f113fa05",
+          "withdrawals": 0
+        },
+        "C3": {
+          "examined": 4020,
+          "last_common_packet": 1151,
+          "matched": 4020,
+          "sent": 151,
+          "through": 4199,
+          "visible_sha256": "6e43441617515e2fb0f3e3baa27ad61c274e20ba6fef0a581b38c1000a206bf3",
+          "withdrawals": 0
+        }
+      },
+      "c3_vs_control_on_common_prefix": {
+        "C0": null,
+        "C1": null,
+        "C2": {
+          "c3": "MOVE",
+          "control": "WAIT",
+          "original_cid": 1133,
+          "tick": 2261
+        }
+      },
+      "camera_drops": 234,
+      "clock_sha256": "a48dfa17a18c8fb39aaab8ec6a95ab79364cd12655b1de89b180cf14f6e699cc",
+      "final_selected_tick": 4259,
+      "first": [
+        {
+          "action": "WAIT",
+          "arm": "C2",
+          "attempt": 1,
+          "cid": 1133,
+          "tick": 2261
+        }
+      ],
+      "h1": 4020,
+      "observations_at_first_difference": [
+        {
+          "activity": [
+            [
+              1130,
+              2056,
+              2058
+            ],
+            [
+              1131,
+              2168,
+              2170
+            ],
+            [
+              1132,
+              2215,
+              2217
+            ]
+          ],
+          "attempt": 1,
+          "choices": {
+            "C0": "MOVE",
+            "C1": "MOVE",
+            "C2": "WAIT",
+            "C3": "MOVE"
+          },
+          "cid": 1133,
+          "default": "MOVE",
+          "epoch": 3,
+          "estimate": {
+            "accumulated": 156.5386931753329,
+            "accumulated_loss": 80.15148166662175,
+            "bottom": -1.79062335227853,
+            "lower": 8.87161155841261,
+            "old_increment": 10.725267456144172,
+            "projected": 28.87161155841261,
+            "retreat": 118.52117380708603,
+            "upper": 33.87161155841261,
+            "wrist": 27.454679506201764
+          },
+          "goal_version": 1,
+          "last_common_write": 1132,
+          "now": {
+            "consecutive": 4,
+            "dual_proxy": true,
+            "progress": 0.8463357752361844,
+            "support_proxy": true,
+            "usable": true,
+            "wait_age": 0,
+            "xy": 0.9195686210153783,
+            "z": 6.550400401414969
+          },
+          "original_disposition": "sent",
+          "original_effect": {
+            "active_tick": 2264,
+            "drive_step": 17130,
+            "receive_tick": 2263
+          },
+          "original_write_tick": 2262,
+          "packet": [
+            1.0,
+            1133.0,
+            3.0,
+            -0.0012992224981712686,
+            0.0014805282129317142,
+            -0.009498080582051704,
+            0.45,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ready": true,
+          "source": 2258,
+          "sub_iters": 3,
+          "tick": 2261
+        }
+      ],
+      "observations_sha256": "ab3a4c5bcdd9a3e2c9ef66c5f222a9c23113ff85e71fb59b25c12b5b673ec217",
+      "order": 13,
+      "original_candidates": 6,
+      "original_releases": 2,
+      "phase_changes_sha256": "a57835881643ef35f355f8aad1e89c0dc4d3662c7f088407cb3e398984658ccc",
+      "placements": 2,
+      "protected_extra": 0,
+      "public_frames": 4260,
+      "selected": 4080,
+      "sent": 151,
+      "terminal": {
+        "kind": "normal_eof",
+        "original_placement_drives": {
+          "confirmed": 6,
+          "drive_rows": 10846,
+          "max_abs_effort_residual_Nm": 0.0,
+          "state_rows": 27115
+        }
+      },
+      "unchanged": [
+        "C0",
+        "C1",
+        "C3"
+      ],
+      "withdrawn": 0
+    },
+    {
+      "block": "P04",
+      "boundary": {
+        "C0": {
+          "examined": 4050,
+          "last_common_packet": 1108,
+          "matched": 4050,
+          "sent": 108,
+          "through": 4199,
+          "visible_sha256": "72513adc3977d0581554bbee6b60e79db9142b5d4ec2f343b0c9fc3909e4d05b",
+          "withdrawals": 0
+        },
+        "C1": {
+          "examined": 4050,
+          "last_common_packet": 1108,
+          "matched": 4050,
+          "sent": 108,
+          "through": 4199,
+          "visible_sha256": "72513adc3977d0581554bbee6b60e79db9142b5d4ec2f343b0c9fc3909e4d05b",
+          "withdrawals": 0
+        },
+        "C2": {
+          "examined": 4050,
+          "last_common_packet": 1108,
+          "matched": 4050,
+          "sent": 108,
+          "through": 4199,
+          "visible_sha256": "72513adc3977d0581554bbee6b60e79db9142b5d4ec2f343b0c9fc3909e4d05b",
+          "withdrawals": 0
+        },
+        "C3": {
+          "examined": 4050,
+          "last_common_packet": 1108,
+          "matched": 4050,
+          "sent": 108,
+          "through": 4199,
+          "visible_sha256": "72513adc3977d0581554bbee6b60e79db9142b5d4ec2f343b0c9fc3909e4d05b",
+          "withdrawals": 0
+        }
+      },
+      "c3_vs_control_on_common_prefix": {
+        "C0": null,
+        "C1": null,
+        "C2": null
+      },
+      "camera_drops": 207,
+      "clock_sha256": "5ae890541fccd22c7e03381e5b9bcc1c52534ec156493e7872d9956f38a4ce4f",
+      "final_selected_tick": 4259,
+      "first": [],
+      "h1": 4050,
+      "observations_at_first_difference": [],
+      "observations_sha256": "bd6659ef4c78903ab9a8812eac30c8f08ffe5261f220b41f9132ea92ccad7bf4",
+      "order": 19,
+      "original_candidates": 7,
+      "original_releases": 2,
+      "phase_changes_sha256": "8be280593c9457fb874feb69e368b3646ff4dc50da1f6ce48f53584abee8b129",
+      "placements": 2,
+      "protected_extra": 0,
+      "public_frames": 4260,
+      "selected": 4110,
+      "sent": 108,
+      "terminal": {
+        "kind": "normal_eof",
+        "original_placement_drives": {
+          "confirmed": 7,
+          "drive_rows": 10794,
+          "max_abs_effort_residual_Nm": 0.0,
+          "state_rows": 26985
+        }
+      },
+      "unchanged": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "withdrawn": 0
+    },
+    {
+      "block": "P05",
+      "boundary": {
+        "C0": {
+          "examined": 3608,
+          "last_common_packet": 1110,
+          "matched": 3608,
+          "sent": 110,
+          "through": 3776,
+          "visible_sha256": "a46d13e5874034b50529c416e2d343a3d33dcd60dd2b04d4de6e5d8dccc2d915",
+          "withdrawals": 0
+        },
+        "C1": {
+          "examined": 3419,
+          "last_common_packet": 1105,
+          "matched": 3418,
+          "sent": 105,
+          "through": 3581,
+          "visible_sha256": "9a00159edeebfa1ab845fbc2116734cbe5e4efc998c085a01d571e082eba7386",
+          "withdrawals": 0
+        },
+        "C2": {
+          "examined": 3327,
+          "last_common_packet": 1103,
+          "matched": 3326,
+          "sent": 103,
+          "through": 3487,
+          "visible_sha256": "77bb71c23538270b611447fc120f4b55ab2212f9d5e5025dd5c692db9a45e68b",
+          "withdrawals": 0
+        },
+        "C3": {
+          "examined": 3327,
+          "last_common_packet": 1103,
+          "matched": 3326,
+          "sent": 103,
+          "through": 3487,
+          "visible_sha256": "77bb71c23538270b611447fc120f4b55ab2212f9d5e5025dd5c692db9a45e68b",
+          "withdrawals": 0
+        }
+      },
+      "c3_vs_control_on_common_prefix": {
+        "C0": {
+          "c3": "WAIT",
+          "control": "MOVE",
+          "original_cid": 1104,
+          "tick": 3487
+        },
+        "C1": {
+          "c3": "WAIT",
+          "control": "MOVE",
+          "original_cid": 1104,
+          "tick": 3487
+        },
+        "C2": null
+      },
+      "camera_drops": 209,
+      "clock_sha256": "4bb144d496e36059227329cef0f0f7ca59185044ec1e69477ee0c18645c9e370",
+      "final_selected_tick": 3776,
+      "first": [
+        {
+          "action": "WAIT",
+          "arm": "C2",
+          "attempt": 2,
+          "cid": 1104,
+          "tick": 3487
+        },
+        {
+          "action": "WAIT",
+          "arm": "C3",
+          "attempt": 2,
+          "cid": 1104,
+          "tick": 3487
+        },
+        {
+          "action": "RELEASE",
+          "arm": "C1",
+          "attempt": 2,
+          "cid": 1106,
+          "tick": 3581
+        }
+      ],
+      "h1": 3608,
+      "observations_at_first_difference": [
+        {
+          "activity": [
+            [
+              1101,
+              3282,
+              3284
+            ],
+            [
+              1102,
+              3394,
+              3396
+            ],
+            [
+              1103,
+              3441,
+              3443
+            ]
+          ],
+          "attempt": 2,
+          "choices": {
+            "C0": "MOVE",
+            "C1": "MOVE",
+            "C2": "WAIT",
+            "C3": "WAIT"
+          },
+          "cid": 1104,
+          "default": "MOVE",
+          "epoch": 2,
+          "estimate": {
+            "accumulated": 165.33555550243105,
+            "accumulated_loss": 95.71371033581761,
+            "bottom": -2.7939755082593685,
+            "lower": -31.7577833980547,
+            "old_increment": 17.70903288289222,
+            "projected": -11.757783398054698,
+            "retreat": 102.34359615639849,
+            "upper": -6.757783398054698,
+            "wrist": 27.03881003594472
+          },
+          "goal_version": 1,
+          "last_common_write": 1103,
+          "now": {
+            "consecutive": 0,
+            "dual_proxy": true,
+            "progress": -0.4680250591333106,
+            "support_proxy": true,
+            "usable": true,
+            "wait_age": 0,
+            "xy": 8.030036067766149,
+            "z": 12.681151185265914
+          },
+          "original_disposition": "sent",
+          "original_effect": {
+            "active_tick": 3490,
+            "drive_step": 23290,
+            "receive_tick": 3489
+          },
+          "original_write_tick": 3488,
+          "packet": [
+            1.0,
+            1104.0,
+            2.0,
+            -0.012655838903327802,
+            -0.010308667983048567,
+            -0.018387669218635577,
+            0.45,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ready": true,
+          "source": 3484,
+          "sub_iters": 3,
+          "tick": 3487
+        },
+        {
+          "activity": [
+            [
+              1101,
+              3282,
+              3284
+            ],
+            [
+              1102,
+              3394,
+              3396
+            ],
+            [
+              1103,
+              3441,
+              3443
+            ],
+            [
+              1104,
+              3488,
+              3490
+            ],
+            [
+              1105,
+              3535,
+              3537
+            ]
+          ],
+          "attempt": 2,
+          "choices": {
+            "C0": "MOVE",
+            "C1": "RELEASE"
+          },
+          "cid": 1106,
+          "default": "MOVE",
+          "epoch": 2,
+          "estimate": {
+            "accumulated": 200.37503819733936,
+            "accumulated_loss": 128.71849100626423,
+            "bottom": -4.365098004373976,
+            "lower": -59.126656041455306,
+            "old_increment": 16.651813476272725,
+            "projected": -39.126656041455306,
+            "retreat": 105.02918624797495,
+            "upper": -34.126656041455306,
+            "wrist": 21.75493941859564
+          },
+          "goal_version": 1,
+          "last_common_write": 1105,
+          "now": {
+            "consecutive": 12,
+            "dual_proxy": true,
+            "progress": 0.8375601331770213,
+            "support_proxy": true,
+            "usable": true,
+            "wait_age": 0,
+            "xy": 6.436213718753609,
+            "z": 10.64644916080415
+          },
+          "original_disposition": "sent",
+          "original_effect": {
+            "active_tick": 3584,
+            "drive_step": 23760,
+            "receive_tick": 3583
+          },
+          "original_write_tick": 3582,
+          "packet": [
+            1.0,
+            1106.0,
+            2.0,
+            -0.009538861237137155,
+            -0.009696240270449212,
+            -0.015437351283166017,
+            0.45,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ready": true,
+          "source": 3578,
+          "sub_iters": 5,
+          "tick": 3581
+        }
+      ],
+      "observations_sha256": "b65900e4d174dbe7cb11dd11198bdec849d357018f66fcf6c4441ebb1cded9bc",
+      "order": 22,
+      "original_candidates": 11,
+      "original_releases": 2,
+      "phase_changes_sha256": "ae52f13bcb99d7969af14db602c39b0396f976792690058bec0b0d30abe3d8bc",
+      "placements": 2,
+      "protected_extra": 1,
+      "public_frames": 3777,
+      "selected": 3608,
+      "sent": 110,
+      "terminal": {
+        "active_id": 1110,
+        "alternative_outcome": null,
+        "cause": "table_collision",
+        "drive_rows": 9892,
+        "epoch": 2,
+        "kind": "historical_alarm",
+        "last_state_step": 24727,
+        "legacy_termination_bound": false,
+        "normal_ticks": 3777,
+        "original_placement_drives": {
+          "confirmed": 11,
+          "drive_rows": 9892,
+          "max_abs_effort_residual_Nm": 0.0,
+          "state_rows": 24728
+        },
+        "physics_rows": 24728,
+        "relative_step": 18883,
+        "step": 24728,
+        "tick": 3776,
+        "writes_after_alarm": 0
+      },
+      "unchanged": [
+        "C0"
+      ],
+      "withdrawn": 0
+    }
+  ],
+  "schema": "rua.r37.j1_prefix_review.v1",
+  "totals": {
+    "camera_drops": 1106,
+    "candidate_moves": 35,
+    "h1": 19446,
+    "original_move_drives": 33,
+    "placements": 9,
+    "protected_extra": 1,
+    "public_frames": 20817,
+    "selected": 19686,
+    "sent": 554,
+    "withdrawn": 6
+  }
+}

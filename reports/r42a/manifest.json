@@ -1,0 +1,138 @@
+{
+  "accounting": {
+    "planned_cells": 304,
+    "planned_pairs": 152,
+    "prelaunch_zero_physics_fault_archive": "r42a-agy-v1-S-prefault0 (0 physics steps, preserved)",
+    "stage_c_completed_clean": 79,
+    "stage_c_safety_stop": 1,
+    "stage_c_unstarted": 48,
+    "stage_d_unstarted": 16,
+    "stage_l_unstarted": 48,
+    "stage_s_completed": 16,
+    "stage_x_unstarted": 80,
+    "stage_y_unstarted": 16,
+    "started_cells": 96,
+    "unknown_cells": 0,
+    "unstarted_cells": 208
+  },
+  "blocks_sha256": "7b4ff6fb3dec4f80a727ab741a3a57d289a9d2a41699920d0ff6dc226163fd9a",
+  "branch": "research/r42a-agy",
+  "campaign": "r42a-agy-v1",
+  "deadline_utc": "2026-12-30T21:08:12Z",
+  "deliverables": {
+    "reports/r42a/REPORT.md": {
+      "bytes": 30701,
+      "sha256": "6631cf5c05c9afd75ab169b1478dc8cf727b3ccdeedd04bded3e0ede80cb7d90"
+    },
+    "reports/r42a/allocation_status.csv": {
+      "bytes": 53736,
+      "sha256": "a4180445ea5803fa58395b685d07417c12b1f216ca935b6406156641bd1fb67c"
+    },
+    "reports/r42a/c_discordant_first_diff.json": {
+      "bytes": 231812,
+      "sha256": "36c1d738d568aae056480478b97b3221ecda373e6fba0c35df9bb09b1aab889e"
+    },
+    "reports/r42a/dl_offline_analysis.json": {
+      "bytes": 300742,
+      "sha256": "4090273cb4f4fe2feab5150dbf06a5b4a904bb42d285c5344f94b4e07a44605d"
+    },
+    "reports/r42a/figures/fig1_stage_c_paired_and_stop80.png": {
+      "bytes": 684029,
+      "sha256": "ccc6603aa5ef632953162c2dec99c21d0d354f6dd43d81c34d18093b4ba225e9"
+    },
+    "reports/r42a/figures/fig2_detach_to_exit_timing.png": {
+      "bytes": 756057,
+      "sha256": "4cc3ea18bc4d2adf428b7e30491dbace9ef550f51f090b5fe090a049c7317a61"
+    },
+    "reports/r42a/figures/fig3_docking_reach_and_nose.png": {
+      "bytes": 569905,
+      "sha256": "d56cebc0df90ad45d09ed553e66b4f94af711f66d31a75a650c27e563c3ab5e4"
+    },
+    "reports/r42a/g_forensics.json": {
+      "bytes": 26548,
+      "sha256": "d2442cfaff00e1a569d91df709fd3097d35311d1917cb1079f4e320ddf53e8b0"
+    },
+    "reports/r42a/ledgers/C.csv": {
+      "bytes": 24931,
+      "sha256": "f8809975e13ea8ab0cb97481ed57d37392c4b061660dfb413479cf416ba461e7"
+    },
+    "reports/r42a/ledgers/S.csv": {
+      "bytes": 5794,
+      "sha256": "d29c89090c9ee4e56f4fcf44d0504cda4f8faa51d1c44355169e6724cccafbcc"
+    },
+    "reports/r42a/recount.json": {
+      "bytes": 8933,
+      "sha256": "5b054add61a2c022cd99321bdd6f31f503df4803a77c656559e0cb2c03bc1b99"
+    },
+    "reports/r42a/stop_80_autopsy.json": {
+      "bytes": 70679,
+      "sha256": "42cf6e0460063b44fa81f385d73e6784adf5b26e742c7aa50e9dc5007263766f"
+    },
+    "reports/r42a/y_cpu_loopback.json": {
+      "bytes": 4168,
+      "sha256": "b0a67e89c8da0bb3c89a44bdc07c71a57f379cc21b6521962ea0a5eea3003676"
+    }
+  },
+  "execution_locked_sha": "65f13902662e0eab7ded2845a392d870238be043",
+  "frozen_plant_binary_sha256": "56174811836ce7f95e439f939f397eb23386672a3a2cde29ec0566046bd52bc7",
+  "frozen_scx_files": {
+    "research/r42a/blocks.csv": {
+      "bytes": 6552,
+      "sha256": "7b4ff6fb3dec4f80a727ab741a3a57d289a9d2a41699920d0ff6dc226163fd9a",
+      "unchanged": true
+    },
+    "research/r42a/design.py": {
+      "bytes": 7845,
+      "sha256": "c376c01e6a78f06238bfabc5ffdf1ba19c258cd0f373a9e335c391f0c06eaa64",
+      "unchanged": true
+    },
+    "research/r42a/docking_guard.py": {
+      "bytes": 11393,
+      "sha256": "d69d6cd293e531ef57c9bc344915026eb20d32df4ba58983e93592fcf307fe6b",
+      "unchanged": true
+    },
+    "research/r42a/policy.py": {
+      "bytes": 18423,
+      "sha256": "ee1de119a18dcda9045d8a5226a573e144b323cf0cd3ad6eb0ad9539410baa71",
+      "unchanged": true
+    },
+    "research/r42a/recount.py": {
+      "bytes": 14733,
+      "sha256": "6d138170717df93d5fa6ce97906e7065f540fa29348d3d964830dc951abcfa32",
+      "unchanged": true
+    },
+    "research/r42a/runner.py": {
+      "bytes": 18535,
+      "sha256": "5d230c6cc10cc6aa16195c5d2402121a487528727fc9fd96715e3f9bfc6018cc",
+      "unchanged": true
+    },
+    "research/r42a/runtime.py": {
+      "bytes": 11524,
+      "sha256": "262d35452a16bd60e81bf3bf143254f73d104848991b24b7165ed3eab5e566bd",
+      "unchanged": true
+    }
+  },
+  "global_stop": {
+    "arm": "V",
+    "block_id": "R42A_C40",
+    "campaign": "r42a-agy-v1",
+    "errors": "",
+    "integrity_fault": 0,
+    "order": 80,
+    "reason": "native_safety_protection",
+    "run_id": "505a88cec22b0f73b7426089",
+    "safety_stop": 1,
+    "stage": "C",
+    "started_in_stage": 80,
+    "total_started_in_campaign": 96,
+    "unstarted_in_stage": 48,
+    "utc": "2026-12-30T10:49:22.079430+00:00",
+    "wg_retract_unverified": 0
+  },
+  "host_path_leaks": 0,
+  "launch_utc": "2026-12-30T09:08:12Z",
+  "main_snapshot": "eae054e181a7dddbe18301a47ac6d6e751fe6e5d",
+  "parent_r41b": "b3161412738fdc558521d33337737075d021af8e",
+  "prelaunch_ci_run_id": "52721161148",
+  "stage_s_sealed_sha": "f0398aee763f02496555a35b941150b8a048f257"
+}

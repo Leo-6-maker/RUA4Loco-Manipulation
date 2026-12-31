@@ -1,0 +1,110 @@
+{
+  "all_bit_exact_roundtrip": true,
+  "cases": [
+    {
+      "before_write_allowed": true,
+      "bit_exact_roundtrip": true,
+      "case": "pos_0p05",
+      "cid": 101,
+      "common34_pkt_r0": 0.05,
+      "dispatched_pkt_r0": 0.05,
+      "dispatched_raw_sha256": "c4ed34e3d05ee5d9b28bb58e2032d0f3f408a5b7ec9323378922c412d4af52c2",
+      "input_dyaw_rad": 0.05,
+      "payload_py_ignores_yaw": true,
+      "solver34_ref_quat_end_xyzw": [
+        0.0,
+        0.0,
+        0.0249974,
+        0.99968752
+      ],
+      "solver34_ref_quat_mid_xyzw": [
+        0.0,
+        0.0,
+        0.01249967,
+        0.99992188
+      ],
+      "solver34_ref_yaw_delta_rad": 0.05,
+      "solver34_step_cmd_5": 0.05,
+      "solver34_unit_quat_norm": 1.0,
+      "xr_payload_sha256": "e6a21868b836cf7e066c339b6935bae6c027d87a654e3bd708ae31f2289c6f2c",
+      "xr_redacted_r0": 0.05,
+      "xr_redacted_token_zero": true,
+      "xr_rpc_sent_ok": true
+    },
+    {
+      "before_write_allowed": true,
+      "bit_exact_roundtrip": true,
+      "case": "neg_0p05",
+      "cid": 102,
+      "common34_pkt_r0": -0.05,
+      "dispatched_pkt_r0": -0.05,
+      "dispatched_raw_sha256": "133d386bc5b5b2086d643b221200a7951c9457692f8b6af4d5d64f60febb085c",
+      "input_dyaw_rad": -0.05,
+      "payload_py_ignores_yaw": true,
+      "solver34_ref_quat_end_xyzw": [
+        0.0,
+        0.0,
+        -0.0249974,
+        0.99968752
+      ],
+      "solver34_ref_quat_mid_xyzw": [
+        0.0,
+        0.0,
+        -0.01249967,
+        0.99992188
+      ],
+      "solver34_ref_yaw_delta_rad": -0.05,
+      "solver34_step_cmd_5": -0.05,
+      "solver34_unit_quat_norm": 1.0,
+      "xr_payload_sha256": "4fe92a031076e6a1af73b2ee9527291d7e429ccef77e72b196cbcf327ef07c6a",
+      "xr_redacted_r0": -0.05,
+      "xr_redacted_token_zero": true,
+      "xr_rpc_sent_ok": true
+    },
+    {
+      "before_write_allowed": true,
+      "bit_exact_roundtrip": true,
+      "case": "zero_0p00",
+      "cid": 103,
+      "common34_pkt_r0": 0.0,
+      "dispatched_pkt_r0": 0.0,
+      "dispatched_raw_sha256": "1256616044c90359663d4548514fcbd0e4c04c4f99753dececf791402e19fc80",
+      "input_dyaw_rad": 0.0,
+      "payload_py_ignores_yaw": true,
+      "solver34_ref_quat_end_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "solver34_ref_quat_mid_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "solver34_ref_yaw_delta_rad": 0.0,
+      "solver34_step_cmd_5": 0.0,
+      "solver34_unit_quat_norm": 1.0,
+      "xr_payload_sha256": "ac7968003a3dd6aa8423aebeefffe7aa689c5aaa83be7e240e38e0f1dce729f8",
+      "xr_redacted_r0": 0.0,
+      "xr_redacted_token_zero": true,
+      "xr_rpc_sent_ok": true
+    }
+  ],
+  "distinct_xr_payload_shas_across_pos_neg_zero": true,
+  "static_cpp_code_audit": {
+    "observability_gap": "research/r35b/payload.py checks only events.csv (dx,dy,dz,dur,grip) and returns True regardless of dyaw_rad; live Y audit MUST bind CID via record.json wire packet (pkt[9]) + targets.csv / ticks.bin ref7 quaternion + states.bin ee_rmat/base_quat.",
+    "plant34_cpp_line_204": "struct CmdPacket { double op, id, version, v0, v1, v2, dur_s, grip_m, token, r0, r1, r2; };",
+    "plant34_cpp_line_839": "step_cmd[5] = pkt.r0; (installed directly into solver34 bind() on OP_MOVE_ARM)",
+    "plant34_cpp_line_843": "events.csv logs ONLY dx,dy,dz,dur,grip \u2014 OMITS pkt.r0 (dyaw_rad)!",
+    "solver34_cpp_lines_99_111": "dyaw = clamp(step_cmd[5], -1.60, 1.60); mul_yaw_xyzw(anchor_pose+3, dyaw*poly, q_rot); written to targets.csv (time,x,y,z,qx,qy,qz,qw) and ticks.bin (u[18..24])."
+  },
+  "status": "PURE_CPU_LOOPBACK_ONLY_PHYSICAL_Y_HALTED_BY_GLOBAL_STOP_C80",
+  "unverified_online_items_due_to_global_stop": [
+    "Actual MuJoCo/OCS2/WBC joint-6 wrist torque response and EE yaw tracking error under \u00b10.05 rad zero-translation MOVE_ARM",
+    "Sign convention & quaternion double-cover alignment between targets.csv world-Z ref7 and states.bin body-relative EE yaw",
+    "Return-to-zero angular residual, lateral TCP drift, and nose/wrist clearances in F1 high free-space posture (16 Stage Y cells unstarted)"
+  ],
+  "xr_upstream_pinned_verified": true
+}

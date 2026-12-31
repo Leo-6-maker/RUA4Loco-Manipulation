@@ -1,0 +1,93 @@
+{
+  "B3": {
+    "alarm_after_first_spline": 0,
+    "alarm_on_lower": 0,
+    "first_splines": 24,
+    "lower": 0,
+    "opened_b": 24,
+    "proxy_disagreements": 0,
+    "smallest_margin_mm": 22.633127590209302,
+    "table_alarms": 0,
+    "trials": 24,
+    "up": 24,
+    "with_proxy": 24
+  },
+  "B43": {
+    "alarm_after_first_spline": 0,
+    "alarm_on_lower": 0,
+    "first_splines": 12,
+    "lower": 0,
+    "opened_b": 12,
+    "proxy_disagreements": 0,
+    "smallest_margin_mm": 23.066183144594852,
+    "table_alarms": 0,
+    "trials": 12,
+    "up": 12,
+    "with_proxy": 12
+  },
+  "G3": {
+    "alarm_after_first_spline": 0,
+    "alarm_on_lower": 0,
+    "first_splines": 12,
+    "lower": 0,
+    "opened_b": 12,
+    "proxy_disagreements": 0,
+    "smallest_margin_mm": 21.098734069859184,
+    "table_alarms": 0,
+    "trials": 12,
+    "up": 12,
+    "with_proxy": 8
+  },
+  "confirm34_deployable": {
+    "alarm_after_first_spline": 1,
+    "alarm_on_lower": 1,
+    "first_splines": 111,
+    "lower": 10,
+    "opened_b": 111,
+    "proxy_disagreements": 0,
+    "smallest_margin_mm": -74.7647099199587,
+    "table_alarms": 7,
+    "trials": 96,
+    "up": 111,
+    "with_proxy": 0
+  },
+  "confirm34_lstation": {
+    "alarm_after_first_spline": 0,
+    "alarm_on_lower": 0,
+    "first_splines": 40,
+    "lower": 0,
+    "opened_b": 40,
+    "proxy_disagreements": 0,
+    "smallest_margin_mm": 21.538445822723574,
+    "table_alarms": 0,
+    "trials": 40,
+    "up": 40,
+    "with_proxy": 0
+  },
+  "confirm34_oracle": {
+    "alarm_after_first_spline": 0,
+    "alarm_on_lower": 0,
+    "first_splines": 265,
+    "lower": 42,
+    "opened_b": 266,
+    "proxy_disagreements": 0,
+    "smallest_margin_mm": -128.1305811173566,
+    "table_alarms": 1,
+    "trials": 256,
+    "up": 265,
+    "with_proxy": 0
+  },
+  "xr_paired34": {
+    "alarm_after_first_spline": 0,
+    "alarm_on_lower": 0,
+    "first_splines": 10,
+    "lower": 0,
+    "opened_b": 10,
+    "proxy_disagreements": 0,
+    "smallest_margin_mm": 21.098734069859184,
+    "table_alarms": 0,
+    "trials": 12,
+    "up": 10,
+    "with_proxy": 0
+  }
+}

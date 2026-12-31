@@ -1,0 +1,99 @@
+{
+  "schema_version": "r36a_g1_a3_screen_manifest_v2",
+  "synthetic_probe_checks": {
+    "normal": "pass",
+    "gap": "fail",
+    "ref": "fail",
+    "ghost": "fail"
+  },
+  "all_strict_raw_pass": true,
+  "all_driven_ok": true,
+  "all_screen_comparisons_exact": true,
+  "any_endpoint_flip": false,
+  "screen_archives": [
+    {
+      "candidate_id": "T1S2_03",
+      "fork_tick": 3028,
+      "fork_k": 20830,
+      "files_read": {
+        "states.bin": {
+          "present": true,
+          "bytes": 10670080,
+          "sha256": "0e2bab58a0230e98e2ffc4227eb78e553d9cd2c6343b18be6efb468d5b11a06e"
+        },
+        "ticks.bin": {
+          "present": true,
+          "bytes": 1600512,
+          "sha256": "cb4934afea15fea999c039d7c09acde08fccaa85e1aa65b584383e2c698ad6b2"
+        },
+        "events.csv": {
+          "present": true,
+          "bytes": 12432,
+          "sha256": "51d3cff6598c67767ab0ac8f2e93fa35c8e36e6b99918655019cf4ec5f180e81"
+        },
+        "disturbance_log.csv": {
+          "present": true,
+          "bytes": 554,
+          "sha256": "0bd58486b1cd7f86c0ffc606ceba6f0e3868a3e91e1852ab7741e95af5c39e68"
+        },
+        "agent_stream.csv": {
+          "present": true,
+          "bytes": 895195,
+          "sha256": "6746fb4d73fe64983061f37403925e0ef2ae157399b24944d4b06189145880de"
+        },
+        "fork_checkpoint_plant_digests.json": {
+          "present": true,
+          "bytes": 1205,
+          "sha256": "ff5ff878a451ae3745c3779f06766de43d57cfb6876c7106ea558463e8f1804a"
+        },
+        "fork_checkpoint_agent_immutable.json": {
+          "present": true,
+          "bytes": 2832,
+          "sha256": "1de7c242dc0f3c7948f801da286552c9dfceeeec2024ae05532a34b512af13ac"
+        }
+      }
+    },
+    {
+      "candidate_id": "T1S2_05",
+      "fork_tick": 3022,
+      "fork_k": 20930,
+      "files_read": {
+        "states.bin": {
+          "present": true,
+          "bytes": 10721280,
+          "sha256": "b7d598fd88b547954e1bc070d762b73e73902f7c0a9b65167efe8296549db55b"
+        },
+        "ticks.bin": {
+          "present": true,
+          "bytes": 1608192,
+          "sha256": "88f9c29944d6097e7c206b2d1e7fc8f37256db8869e21a6f80589a3663b2b821"
+        },
+        "events.csv": {
+          "present": true,
+          "bytes": 12014,
+          "sha256": "ff3440a8b8e0ecb9c97263134ef20c323e7b6df65196586cad05172c8bebdde5"
+        },
+        "disturbance_log.csv": {
+          "present": true,
+          "bytes": 557,
+          "sha256": "ffc7602650c1409ae28e56f8ba5cdf411e3dcd361e95be10c724a8b2ce833535"
+        },
+        "agent_stream.csv": {
+          "present": true,
+          "bytes": 893652,
+          "sha256": "48d0f4440d63f199d106d8a7ebd257b1e1763dfb7ec23cc9d550e82cae3d62e0"
+        },
+        "fork_checkpoint_plant_digests.json": {
+          "present": true,
+          "bytes": 1205,
+          "sha256": "49d158b312ed0cbaaa78d69122300d1ac8c795eadd93075fc0dac519d707d236"
+        },
+        "fork_checkpoint_agent_immutable.json": {
+          "present": true,
+          "bytes": 2835,
+          "sha256": "f67a8e060a3b7b0accd6d990ae0af288fa0c9cc5875828d7c98e58bfd505d70f"
+        }
+      }
+    }
+  ]
+}

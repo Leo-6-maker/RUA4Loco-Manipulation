@@ -1,0 +1,147 @@
+{
+  "execution_sha": "641cb64f34b5495aa064413d1d08fbabdb8294a4",
+  "group": "controls",
+  "pass": true,
+  "records": [
+    {
+      "dependencies": {
+        "ld-linux-x86-64.so.2": "c20a2dc8917c755f02b94049356320fe1f62ac7d9f8994731f807d9df39302da",
+        "libassimp.so.5": "f5524225032201d129cac2adf305af9c7ffcf612d8662f3c87a2d891d5cd3d18",
+        "libblasfeo.so.0": "a37d0ba82bf7f4dbdbaba767a88579d76f90d7b188a74a64752492d590886865",
+        "libboost_filesystem.so.1.83.0": "d79627f7f00157521dde40d70481a871a7eb053d865679f3087f1dce1e220ca2",
+        "libboost_serialization.so.1.83.0": "13bfa5e19033157036654522c4da8c3134c6dd8c2b83684792ec21f52d7cbb39",
+        "libc.so.6": "3a15d66867d83762c7f2f1e37359cb8f6c5743edb369c65285cb0b1c4f7498bf",
+        "libc10.so": "0c3e8cb379ae30e076d818b26a5b5bbad21799da9c99e7fcd8db952335785b61",
+        "libcoal.so.3.0.3": "ece35aac64696a666159e711a2480f797261fc7e6fc39e3797719a3e01b8721a",
+        "libconsole_bridge.so.1.0": "bb9ced68ce1209c48b55ddcebe913542197dc745c71febd65205ff0a4d833651",
+        "libdl.so.2": "c2994527172cc23b7fb0f7d611b71e00a37da27af12c2e5e9e0dc1a742886c96",
+        "libdraco.so.8": "b368d354f2778606b2553037fc8a3212719ee76a82711c60f7c72de49818e781",
+        "libgcc_s.so.1": "96c052980c61f341ed58c5286b8c4f14d798ddfd83bd72a2e80a4a8262b0a76f",
+        "libgomp-98b21ff3.so.1": "6b254201cafdc5389580d77139398a298f63ce3b139cfbcceade961ac0d721cb",
+        "libgomp.so.1": "9764c1d108d206ca681320d9111fbba20797e85e021198354dbc75a256dd1402",
+        "libhpipm.so": "307b7b7f4644fac6d1416a48f5c11d7daa027e12240d2267b506f71f6ede898d",
+        "libhpipm_colcon.so": "9550e655edc5ba0a8faac1fb5d6b922a4c672980a6d681be3caa831f48cfe676",
+        "libm.so.6": "fce00b6f25f459cf4ae0b7fae4257909a1a8a86f9149e7c029a5d617baf1ccd0",
+        "libminizip.so.1": "7397458805900a67287673a7d469d1ff207525ae7694ed885e8603d0164828bf",
+        "libmujoco.so.3.2.7": "848a26ad3daccac3a56d7269ac68167ed3497f048223f8720f4e56eb432eb6c6",
+        "libocs2_pinocchio_interface.so": "2c6df32229c5a7dd9eeef9b167bd20b22e40eabc697c8bf90b113d4fd1ef21d6",
+        "liboctomap.so.1.9": "ec8bfd6cce31e7fd3dced8d5489109f6bca3d066c8ac3035b032940a8eb9ef50",
+        "liboctomath.so.1.9": "efd1dcfc111d271e13173f02153c0a950bbce9ccd53d1319990a5e6ff56c8dca",
+        "libpinocchio_default.so.4.1.0": "74ba8a3355cb0b3a1a93d3f985e9e772d055fc3c96d22bac1575ed641773ed7e",
+        "libpinocchio_parsers.so.4.1.0": "2215f45357dd0368f16e4b6590d5814f107467abe605e7727dcec5ce37b99fbc",
+        "libpthread.so.0": "90491a21ce44efcf3bd4b65ec82501c091d7ebe7f8d9b341dd01d721001d9ecd",
+        "libpugixml.so.1": "b5493d9c8c6e36e3b72e38564b7e287ad925ab717577ded997465f9ac9da1c9e",
+        "librt.so.1": "6d072187d88e092e81561a44c03a4a41397319022c6d43519757cc051c576d82",
+        "libstdc++.so.6": "a0a19f42e7000e42d63823b037626f771c2ee79be75869aed9bb16b011cc70e1",
+        "libtbb.so.12": "1e2a936d4519f2a4f2e62411a9f680f967a4742525ecf5c2dcac57f1b82501e7",
+        "libtinyxml2.so.10": "f9e01d87fb78af744a426af8c992e94abf8cd3810a256e117bcc94cd84d2be6d",
+        "libtorch.so": "aaa36e9d80c624fc796e0fd591ebe7a59262814f57bc639ec20f6ae91fadb760",
+        "libtorch_cpu.so": "d036015f398783a82d6e0acb9e747b573b1574847612abef2c04990fa0434634",
+        "liburdfdom_model.so.4.0": "b36c6a9cedb0c31ec2adb3075a13dd623edc41cc9b6ea4add0cf5b572ee37d8a",
+        "libyaml-cpp.so.0.8": "55749fdb0a78969cf15c67c326f9a506e67cace47aa8520c2ae137b9e6189e3b",
+        "libz.so.1": "f61677c7bdb7c2aa2a243ea781bfd16afcb361cede7b4ef76127a9d8eb9a5242"
+      },
+      "environment": "97c438312914e9091c19c0d0def95589499abe2c4853796e658f48bb64855958",
+      "expected": "frozen stack; 25/100 ms, 4198-4201, F4, 45 busy, 210 configured and 209 expected, close boundary",
+      "frozen": {
+        "WbcBridgeCore.cpp.o": "0c96d22781e42c0f62ad9d3641d6840e2a793a9cc99799b09347148773325a83",
+        "arx5_ac1_floating.urdf": "403ce252c525437d66aa361a8a65b90bfe2b69dad0fcb1f7a17109582c7261bc",
+        "base.yaml": "b42c80faa2bb9e910cba0de65e0de9952d9c27643a9184a2475972bc1b642381",
+        "go2_x5.xml": "866fdf1fe40d81f72f430efa49254506588a86e3fc82b8ec60933e8f2c7e997a",
+        "plant34.cpp": "3547caaed83b9a923369532c35c6fa919f1f563570a0fd8ad4653064afb7a8ba",
+        "policy.pt": "b07c2d494a47cdae2a97fd9b2471d8f6f243049741e949414a5d099fa5148e3a",
+        "scene.xml": "f85a5138ea76e4f60fead6281dc6b03b91455c738e4a0266875d3854aef7cec1",
+        "scene_two_station.xml": "a24203efa44762cf10bb0c60d44de2ef8650e2fc95fb7837a167a2ae5f98275a",
+        "solver34.cpp": "f2eb427fe39125df5240f04eec5da537cd2ec942dd5d6fb1da3830a69691956d",
+        "task_floating.info": "0b69bd58db364a01e87331b0e4e777a9684fda18a4f67fa60aee55174f72dcca",
+        "testbed34": "0d555f7018d9fa3fbcfabefd4835b76a63a52766384650cc385eaa91c26a7464"
+      },
+      "run": {
+        "command": "python -B -m pytest -q -rs tests/r36_joint tests/r36b/g1",
+        "elapsed_ms": 20398.959054,
+        "exit": 0,
+        "sha256": "6e0ff5888d774db10b8e72416d18873c41468a4814fdd92eacc331ea62a5923f",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "slip": [
+        {
+          "active": [
+            9666,
+            9875
+          ],
+          "configured": 210,
+          "covered": 209,
+          "trigger": 9665
+        },
+        {
+          "active": [
+            9666,
+            9875
+          ],
+          "configured": 210,
+          "covered": 209,
+          "trigger": 9665
+        },
+        {
+          "active": [
+            9666,
+            9875
+          ],
+          "configured": 210,
+          "covered": 209,
+          "trigger": 9665
+        },
+        {
+          "active": [
+            9666,
+            9875
+          ],
+          "configured": 210,
+          "covered": 209,
+          "trigger": 9665
+        },
+        {
+          "active": [
+            9806,
+            10015
+          ],
+          "configured": 210,
+          "covered": 209,
+          "trigger": 9805
+        },
+        {
+          "active": [
+            9806,
+            10015
+          ],
+          "configured": 210,
+          "covered": 209,
+          "trigger": 9805
+        },
+        {
+          "active": [
+            9806,
+            10015
+          ],
+          "configured": 210,
+          "covered": 209,
+          "trigger": 9805
+        },
+        {
+          "active": [
+            9806,
+            10015
+          ],
+          "configured": 210,
+          "covered": 209,
+          "trigger": 9805
+        }
+      ],
+      "stress": {
+        "match": "regenerated byte for byte",
+        "path": "reports/r36_joint/stress.json",
+        "sha256": "71a521a1e5e32e75091c64dc0c22ac63757555b5ed2cc43ede0926ef68e72252"
+      }
+    }
+  ]
+}
