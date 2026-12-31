@@ -1,0 +1,73 @@
+{
+  "bug_description": "R42-B research/r42b/policy.py:L281 read byaw = float(row[40]) (base lin_vel[1]) instead of row[42] (base_yaw), caught by GPT-Chat source review.",
+  "clamp_walk_candidates": [
+    {
+      "abs_ey_mm": 53.94,
+      "arm": "V",
+      "at42": 0,
+      "base_y_m": 0.05174,
+      "block_id": "R42B_C23",
+      "dest_y_m": -0.0022,
+      "ey_gate_mm": 32.0,
+      "reason": "zero_forward_vx_near_table_a",
+      "row40_vy": -0.11315,
+      "row42_base_yaw": -0.00287,
+      "stage": "C",
+      "station": "A",
+      "tick": 1314,
+      "would_change": false
+    }
+  ],
+  "clamp_walk_changed_after_ey_gate": 0,
+  "clamp_walk_events": 1014,
+  "clamp_walk_yaw_only_candidates": 1,
+  "early_stop_changed": 0,
+  "early_stop_details": [
+    {
+      "arm": "V",
+      "block_id": "R42B_C02",
+      "row40_vy": 0.04815,
+      "row42_base_yaw": 0.0392,
+      "stage": "C",
+      "station": "A",
+      "tick": 960,
+      "would_change": false
+    },
+    {
+      "arm": "B",
+      "block_id": "R42B_C20",
+      "row40_vy": 0.04253,
+      "row42_base_yaw": 0.04113,
+      "stage": "C",
+      "station": "A",
+      "tick": 957,
+      "would_change": false
+    },
+    {
+      "arm": "B",
+      "block_id": "R42B_C57",
+      "row40_vy": 0.04303,
+      "row42_base_yaw": 0.04079,
+      "stage": "C",
+      "station": "A",
+      "tick": 950,
+      "would_change": false
+    },
+    {
+      "arm": "V",
+      "block_id": "R42B_C57",
+      "row40_vy": 0.04303,
+      "row42_base_yaw": 0.04079,
+      "stage": "C",
+      "station": "A",
+      "tick": 950,
+      "would_change": false
+    }
+  ],
+  "early_stop_events": 4,
+  "r42b_runs_audited": 251,
+  "total_approach_guard_events": 1018,
+  "total_decisions_changed": 0,
+  "total_runs_affected": 0,
+  "verdict": "EXACT 0 / 251 runs and 0 / 1,018 approach-guard decisions changed in R42-B: all 4 early_stop events had real |base_yaw| <= 0.0411 rad <= 0.09 rad, and the sole clamp_walk candidate (R42B_C23 V tick 1314) had |ey| = 53.94 mm > 32.0 mm, short-circuiting before eyaw was evaluated. R42-B's 64/64 confirmatory PASS and 0/251 safety stops are mathematically unaffected; bug is fixed in R43 (row[42])."
+}
