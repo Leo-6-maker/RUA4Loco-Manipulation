@@ -1,7 +1,8 @@
 """Isolated R43 Stage Y non-G1 wrist-yaw primitive diagnostic (`dyaw_rad = ±0.05 rad`, 16 cells).
 
-Reuses the exact verified `YawPrimitiveFSM` and `analyze_yaw_cell` from R42-B (`yaw_probe.py`)
-under R43's unified `r43-agy-v1` campaign, disjoint `blocks.csv`, and `r43-agy-v1-STOP.json`.
+Implements a self-contained R43 Stage Y runner & offline analyzer (fixing numpy truth-value
+lookup in `analyze_yaw_cell` without touching locked `research/r42b/yaw_probe.py`) under R43's
+unified `r43-agy-v1` campaign, disjoint `blocks.csv`, and `r43-agy-v1-STOP.json`.
 """
 
 from __future__ import annotations
@@ -12,9 +13,12 @@ import secrets
 import socket
 import struct
 import subprocess
+import sys
 import time
 from copy import deepcopy
 from pathlib import Path
+
+import numpy as np
 
 from research.r35b import xr
 from research.r35b.b2.intake import digest, load
@@ -23,11 +27,14 @@ from research.r37 import authority, deadline, island
 from research.r37.records import ROOT, check, save, sha
 from research.r37.terminal import WitnessSession
 from research.r38 import tail
+from research.r40 import windup
 from research.r41a.runner import _git_head
+from research.r42b import docking_guard
 from research.r42b.yaw_probe import (
     Y_DYAW_MAG_RAD,
+    Y_SEG_DUR_S,
     YawPrimitiveFSM,
-    analyze_yaw_cell,
+    _quat_wxyz_to_rotmat,
     quat_world_z_delta_rad,
     relative_yaw_delta_rad,
 )
@@ -54,8 +61,176 @@ def _git_is_clean() -> bool:
     return out == ""
 
 
+def analyze_yaw_cell(folder: Path, cell: dict, fsm_meta: dict) -> dict:
+    """Independent offline audit binding CID -> wire pkt[9] -> targets.csv ref7 -> states.bin."""
+    origin = int(cell["origin_step"])
+    st = np.fromfile(folder / "states.bin", dtype="<f8").reshape(-1, 64)
+    ev_rows = list(csv.DictReader((folder / "events.csv").open(encoding="utf-8", newline="")))
+    tgt_rows = list(csv.DictReader((folder / "targets.csv").open(encoding="utf-8", newline="")))
+    nose_info = docking_guard.compute_both_station_nose_clearances(st, origin)
+
+    sub_all = st[st[:, 0] >= origin]
+    safety_stop = int(
+        (sub_all[:, 5] > 0.5).any()
+        or (sub_all[:, 6] > 0.5).any()
+        or any(e["event"].startswith("safety_stop") for e in ev_rows)
+    )
+    fd_struct = struct.Struct("<52dQ")
+    min_wrist_a = None
+    if (folder / "feed.bin").is_file():
+        feed_rows = list(fd_struct.iter_unpack((folder / "feed.bin").read_bytes()))
+        min_wrist_a = min(
+            (
+                float(w)
+                for r in feed_rows
+                if (w := windup.wrist_lower_box(r[8:11], r[11:15], windup.TABLE_A_BOX)) is not None
+            ),
+            default=None,
+        )
+
+    ev_by_cid = {int(e["id"]): e for e in ev_rows if int(e["id"]) > 0}
+    by_step = {int(st[i, 0]): st[i] for i in range(len(st))}
+
+    def _measure_segment(cid: int | None, expected_dyaw: float) -> dict:
+        if cid is None or cid not in ev_by_cid:
+            return dict(executed=False, cid=cid, expected_dyaw_rad=expected_dyaw)
+        ev = ev_by_cid[cid]
+        apply_step = int(ev["step"])
+        t_start_sim = float(ev["sim_time"])
+        t_end_sim = t_start_sim + Y_SEG_DUR_S
+        seg_tgts = [
+            tr for tr in tgt_rows if t_start_sim - 0.01 <= float(tr["time"]) <= t_end_sim + 0.05
+        ]
+        ref_dyaw = None
+        if len(seg_tgts) >= 2:
+            q0 = np.array([float(seg_tgts[0][k]) for k in ("qx", "qy", "qz", "qw")])
+            q1 = np.array([float(seg_tgts[-1][k]) for k in ("qx", "qy", "qz", "qw")])
+            ref_dyaw = round(quat_world_z_delta_rad(q0, q1), 6)
+
+        s0_row = by_step.get(apply_step)
+        s1_step = apply_step + int(round(Y_SEG_DUR_S / 0.002)) + 25
+        s1_row = by_step.get(s1_step, st[-1])
+        if s0_row is None:
+            return dict(executed=False, cid=cid, expected_dyaw_rad=expected_dyaw)
+
+        r_base0 = _quat_wxyz_to_rotmat(s0_row[11:15])
+        r_ee0 = s0_row[18:27].reshape(3, 3)
+        r_rel0 = r_base0.T @ r_ee0
+
+        r_base1 = _quat_wxyz_to_rotmat(s1_row[11:15])
+        r_ee1 = s1_row[18:27].reshape(3, 3)
+        r_rel1 = r_base1.T @ r_ee1
+
+        world_ee_dyaw = relative_yaw_delta_rad(r_ee0, r_ee1)
+        base_dyaw = relative_yaw_delta_rad(r_base0, r_base1)
+        body_rel_ee_dyaw = relative_yaw_delta_rad(r_rel0, r_rel1)
+        lat_drift_mm = float(np.linalg.norm(s1_row[15:17] - s0_row[15:17])) * 1000.0
+        z_drift_mm = float(abs(s1_row[17] - s0_row[17])) * 1000.0
+
+        mask_seg = (st[:, 0] >= apply_step) & (st[:, 0] <= s1_step)
+        sub_seg = st[mask_seg]
+        dq_joints = (s1_row[27:33] - s0_row[27:33]).tolist()
+        max_tau = np.max(np.abs(sub_seg[:, 39:45]), axis=0).tolist() if len(sub_seg) else [0.0] * 6
+
+        delay_ms = None
+        for sr in sub_seg:
+            rb = _quat_wxyz_to_rotmat(sr[11:15])
+            re = sr[18:27].reshape(3, 3)
+            if abs(relative_yaw_delta_rad(r_rel0, rb.T @ re)) >= 0.005:
+                delay_ms = round((int(sr[0]) - apply_step) * 2.0, 1)
+                break
+
+        return dict(
+            executed=True,
+            cid=cid,
+            apply_step=apply_step,
+            expected_dyaw_rad=round(expected_dyaw, 6),
+            targets_ref_world_z_dyaw_rad=ref_dyaw,
+            ref_matches_cmd=bool(ref_dyaw is not None and abs(ref_dyaw - expected_dyaw) <= 0.002),
+            world_ee_dyaw_rad=round(world_ee_dyaw, 6),
+            base_dyaw_rad=round(base_dyaw, 6),
+            body_rel_ee_dyaw_rad=round(body_rel_ee_dyaw, 6),
+            tcp_lateral_drift_mm=round(lat_drift_mm, 3),
+            tcp_z_drift_mm=round(z_drift_mm, 3),
+            onset_delay_ms=delay_ms,
+            joint_deltas_rad=[round(v, 5) for v in dq_joints],
+            max_abs_joint_tau_nm=[round(v, 3) for v in max_tau],
+        )
+
+    sign = int(cell["yaw_sign"])
+    exp1 = (Y_DYAW_MAG_RAD * sign) if cell["arm"] == "Y1" else 0.0
+    exp2 = (-Y_DYAW_MAG_RAD * sign) if cell["arm"] == "Y1" else 0.0
+    seg1 = _measure_segment(fsm_meta.get("seg1_cid"), exp1)
+    seg2 = _measure_segment(fsm_meta.get("seg2_cid"), exp2)
+
+    return_residual_rad = None
+    if seg1.get("executed") and seg2.get("executed"):
+        s_start = by_step.get(seg1["apply_step"])
+        s_end_step = seg2["apply_step"] + int(round(Y_SEG_DUR_S / 0.002)) + 25
+        s_end = by_step.get(s_end_step, st[-1])
+        if s_start is not None:
+            r0 = _quat_wxyz_to_rotmat(s_start[11:15]).T @ s_start[18:27].reshape(3, 3)
+            r2 = _quat_wxyz_to_rotmat(s_end[11:15]).T @ s_end[18:27].reshape(3, 3)
+            return_residual_rad = round(relative_yaw_delta_rad(r0, r2), 6)
+
+    return dict(
+        order=cell["order"],
+        stage="Y",
+        block_id=cell["block_id"],
+        position=cell["position"],
+        arm=cell["arm"],
+        template=cell["template"],
+        delay_ms=cell["delay_ms"],
+        yaw_sign=sign,
+        vision_seed=cell["vision_seed"],
+        origin_step=origin,
+        run_id=cell["run_id"],
+        non_g1_diagnostic=1,
+        safety_stop=safety_stop,
+        final_phase=fsm_meta.get("final_phase", ""),
+        skip_reason=fsm_meta.get("skip_reason", ""),
+        min_nose_a_raw_mm=nose_info["min_nose_a_raw_mm"],
+        min_wrist_a_mm=round(min_wrist_a, 3) if min_wrist_a is not None else "NA",
+        seg1_executed=int(seg1.get("executed", False)),
+        seg1_ref_dyaw_rad=seg1.get("targets_ref_world_z_dyaw_rad", "NA"),
+        seg1_ref_matches=int(seg1.get("ref_matches_cmd", False)),
+        seg1_body_rel_dyaw_rad=seg1.get("body_rel_ee_dyaw_rad", "NA"),
+        seg1_onset_delay_ms=seg1.get("onset_delay_ms", "NA"),
+        seg1_lat_drift_mm=seg1.get("tcp_lateral_drift_mm", "NA"),
+        seg2_executed=int(seg2.get("executed", False)),
+        seg2_ref_dyaw_rad=seg2.get("targets_ref_world_z_dyaw_rad", "NA"),
+        seg2_ref_matches=int(seg2.get("ref_matches_cmd", False)),
+        seg2_body_rel_dyaw_rad=seg2.get("body_rel_ee_dyaw_rad", "NA"),
+        seg2_lat_drift_mm=seg2.get("tcp_lateral_drift_mm", "NA"),
+        return_residual_rad=return_residual_rad if return_residual_rad is not None else "NA",
+        seg1_detail=seg1,
+        seg2_detail=seg2,
+    )
+
+
 def run_y_cell(fd: int, root: Path, cell: dict, assets_expected: dict) -> tuple[dict, bool, str]:
     folder = root / cell["run_id"]
+    if (
+        folder.is_dir()
+        and (folder / "y_record.json").is_file()
+        and (folder / "states.bin").is_file()
+    ):
+        # Reuse already-completed immutable physical cell without re-running physics!
+        yrec = load(folder / "y_record.json")
+        summary = analyze_yaw_cell(folder, cell, yrec)
+        summary["cost_s"] = 0.0
+        summary["exit_code"] = yrec.get("exit_code")
+        summary["integrity_fault"] = int(yrec.get("exit_code") != 0)
+        if not (folder / "y_summary.json").exists():
+            save(folder / "y_summary.json", summary)
+        halt = bool(summary["safety_stop"] or summary["integrity_fault"])
+        reason = (
+            "native_safety_protection"
+            if summary["safety_stop"]
+            else ("y_integrity_fault" if summary["integrity_fault"] else "")
+        )
+        return summary, (not halt), reason
+
     g1_grade._write(
         g1_grade._ticket(folder),
         dict(
@@ -68,7 +243,6 @@ def run_y_cell(fd: int, root: Path, cell: dict, assets_expected: dict) -> tuple[
     )
     folder.mkdir(mode=0o700, exist_ok=False)
     t0 = time.monotonic()
-
     cell_y = dict(cell, duration_ticks=650)
 
     def work(bound):
@@ -89,7 +263,6 @@ def run_y_cell(fd: int, root: Path, cell: dict, assets_expected: dict) -> tuple[
         )
         key = secrets.randbelow(2**27) + 1
         channel, child = socket.socketpair(socket.AF_UNIX, socket.SOCK_SEQPACKET)
-        # Unprivileged policy MUST pass credential=0; WitnessSession injects `key` inside writer!
         fsm = YawPrimitiveFSM(cell["arm"], int(cell["yaw_sign"]), 0)
         sent_packets: list[dict] = []
         exit_code = None
@@ -218,7 +391,9 @@ def run_y_cell(fd: int, root: Path, cell: dict, assets_expected: dict) -> tuple[
     return summary, (not halt), reason
 
 
-def run_stage_y(*, require_clean_git: bool = True, base_dir: Path | None = None) -> bool:
+def run_stage_y(
+    *, require_clean_git: bool = True, resume: bool = False, base_dir: Path | None = None
+) -> bool:
     design.verify_blocks_file()
     if require_clean_git:
         check(_git_is_clean(), "R43 Stage Y requires clean git working tree before physics launch")
@@ -227,35 +402,37 @@ def run_stage_y(*, require_clean_git: bool = True, base_dir: Path | None = None)
     assets_expected = proof["original"]
     cells = design.expand_stage("Y")
     root = design.target("Y", base=base_dir)
-    check(not root.exists(), f"R43 Stage Y output already exists: {root}")
+    if not resume:
+        check(not root.exists(), f"R43 Stage Y output already exists: {root}")
 
     rows_out: list[dict] = []
     details_out: list[dict] = []
     stop_reason = ""
     with authority.exclusive() as fd:
         win = design.check_window_and_stop("Y", needed_s=120.0, base=base_dir)
-        root.mkdir(mode=0o700, parents=True, exist_ok=False)
-        save(root / "assigned.json", cells)
-        save(
-            root / "preflight.json",
-            dict(
-                stage="Y",
-                campaign=design.CAMPAIGN,
-                contract=Y_CONTRACT,
-                parent_r42b_sha=design.PARENT_R42B,
-                parent_r42b_stop_intact=(
-                    (base_dir or design.experiments_root()) / "r42b-agy-v1-STOP.json"
-                ).exists(),
-                exec_git_sha=_git_head(),
-                git_clean=_git_is_clean(),
-                blocks_sha256=design.BLOCKS_SHA256,
-                utc=deadline.utc(time.time()),
-                window_check=win,
-                binary_sha=tail.BINARY_SHA,
-                assets=assets_expected,
-                n_cells=len(cells),
-            ),
-        )
+        if not root.exists():
+            root.mkdir(mode=0o700, parents=True, exist_ok=False)
+            save(root / "assigned.json", cells)
+            save(
+                root / "preflight.json",
+                dict(
+                    stage="Y",
+                    campaign=design.CAMPAIGN,
+                    contract=Y_CONTRACT,
+                    parent_r42b_sha=design.PARENT_R42B,
+                    parent_r42b_stop_intact=(
+                        (base_dir or design.experiments_root()) / "r42b-agy-v1-STOP.json"
+                    ).exists(),
+                    exec_git_sha=_git_head(),
+                    git_clean=_git_is_clean(),
+                    blocks_sha256=design.BLOCKS_SHA256,
+                    utc=deadline.utc(time.time()),
+                    window_check=win,
+                    binary_sha=tail.BINARY_SHA,
+                    assets=assets_expected,
+                    n_cells=len(cells),
+                ),
+            )
         ok_all = True
         for c in cells:
             design.check_window_and_stop("Y", needed_s=60.0, base=base_dir)
@@ -267,11 +444,7 @@ def run_stage_y(*, require_clean_git: bool = True, base_dir: Path | None = None)
             )
             full_s, proceed, halt_reason = run_y_cell(fd, root, c, assets_expected)
             details_out.append(full_s)
-            flat = {
-                k: v
-                for k, v in full_s.items()
-                if k not in ("seg1_detail", "seg2_detail", "wrists_sampled")
-            }
+            flat = {k: v for k, v in full_s.items() if k not in ("seg1_detail", "seg2_detail")}
             rows_out.append(flat)
             print(
                 f"  -> stop={flat['safety_stop']} seg1_ref={flat['seg1_ref_dyaw_rad']} "
@@ -324,5 +497,6 @@ def run_stage_y(*, require_clean_git: bool = True, base_dir: Path | None = None)
 
 
 if __name__ == "__main__":
-    if not run_stage_y():
+    resume_flag = "--resume" in sys.argv[1:]
+    if not run_stage_y(resume=resume_flag):
         raise SystemExit(1)
