@@ -400,13 +400,14 @@ def recount_available(ledgers_dir: Path = LEDGERS_DIR, *, n_boot: int = BOOTSTRA
     yp = ledgers_dir / "Y.csv"
     if yp.is_file():
         out["stage_y"] = summarize_stage_y(_load_csv(yp))
-    for st, ctrl, cand, with_ci in (
-        ("S", "V", "R", False),
-        ("M", "V", "R", True),
-        ("C", "B", "R", True),
-        ("X", "B", "R", False),
+    for st, fname, ctrl, cand, with_ci in (
+        ("S", "S_v1.csv", "V", "R", False),
+        ("S2", "S2.csv", "V", "R2", False),
+        ("M", "M.csv", "V", "R2", True),
+        ("C", "C.csv", "B", "R2", True),
+        ("X", "X.csv", "B", "R2", False),
     ):
-        lp = ledgers_dir / f"{st}.csv"
+        lp = ledgers_dir / fname
         if lp.is_file():
             planned = [b["block_id"] for b in blocks if b["stage"] == st]
             out[f"stage_{st.lower()}"] = summarize_paired_stage(

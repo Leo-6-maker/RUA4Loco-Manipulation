@@ -45,25 +45,29 @@ from research.r41b.policy import R41BPolicy
 from research.r42b import docking_guard
 from rua.harness.mobile import IDLE
 
-R43_ARMS = ("B", "V", "R")
+R43_ARMS = ("B", "V", "R", "R2")
 FEED_BASE_YAW_IDX = 42  # plant34.cpp:L692 `feed[42] = base_yaw;` (row[40] is lin_vel[1]!)
 DEADLINE_CMD_CUTOFF_TICK = 4192  # 80 ms prior to 42.00 s cutoff -> eliminates 40 ms late race
 WG_ACTIVE_WAIT_CAP_TICKS = 120
 MAX_NOSE_BACKOFFS_PER_EPISODE = 2
 
-# R43_RA (arm "R" only) constants — all strictly inside frozen plant34.cpp & retreat.py bounds
+# R43_RA constants — all strictly inside frozen plant34.cpp & retreat.py bounds
 R43_RETRACT_TARGET_Z_M = 0.625
 R43_RETRACT_BACK_M = 0.020
 R43_RETRACT_REF_Z_MIN_M = 0.140
 R43_RETRACT_REF_Z_MAX_M = 0.185
 R43_RETRACT_DUR_S = 0.72
+# Horizon gate for R2: only apply fast 0.72 s retract when t_rem <= 2.60 s (recovery infeasible;
+# preserves passive finger-caging discovered in Stage S-v1 during early post-release slip!)
+R43_URGENT_RETRACT_TICK = 3940
 
 R43_TV_MIN_FRESH_FRAMES = 3
 R43_TV_MIN_SPAN_TICKS = 20  # >= 200 ms continuous clean stability (matches blind 200 ms window!)
 R43_TV_MAX_ERR_MM = 12.5  # 2.5 mm margin below 15.0 mm blind grader
 R43_TV_MAX_OBJ_SPD = 0.012
 R43_TV_MIN_RISE_MM = 50.0  # +10 mm margin above retreat.RISE_MM (40 mm)
-R43_TV_MIN_DIST_MM = 90.0  # +10 mm margin above retreat.CLEAR_MM (80 mm)
+R43_TV_MIN_DIST_MM = 90.0  # arm R threshold (preserved for S-v1 replay)
+R43_TV_MIN_DIST_R2_MM = 86.0  # +6 mm margin above retreat.CLEAR_MM (80 mm) for R2
 R43_TV_MIN_WRIST_B_MM = 30.0  # +10 mm margin above retreat.WRIST_MM (20 mm)
 R43_MF_MAX_ERR_MM = 14.5
 R43_MF_BYPASS_TICK = 4195
@@ -82,7 +86,8 @@ class R43Policy(R41BPolicy):
         base_arm = "B" if arm == "B" else "V"
         super().__init__(request, base_arm)
         self.arm_r43 = arm
-        self.use_r43_ra = arm == "R"
+        self.use_r43_ra = arm in ("R", "R2")
+        self.urgent_retract_only = arm == "R2"
         self.method = arm
         self._binding["effect"].update(
             method=arm,
@@ -92,6 +97,8 @@ class R43Policy(R41BPolicy):
             r43_deadline_cutoff_tick=DEADLINE_CMD_CUTOFF_TICK,
             r43_wg_handoff="R42A_STRICT_WG_V2",
             r43_ra_enabled=self.use_r43_ra,
+            r43_urgent_retract_only=self.urgent_retract_only,
+            r43_urgent_retract_tick=R43_URGENT_RETRACT_TICK if self.urgent_retract_only else None,
             r43_policy=sha(__file__),
             r42b_docking_guard=sha(docking_guard.__file__),
         )
@@ -177,15 +184,10 @@ class R43Policy(R41BPolicy):
 
     def sent(self, p, evidence):
         super().sent(p, evidence)
-        if (
-            self.use_r43_ra
-            and p.phase == "RETRACT"
-            and p.packet[0] == 1
-            and p.packet[5] > 0
-            and self._ret_move1_cid is None
-        ):
-            self._ret_move1_cid = p.cid
-            self._ret_move1_seen = False
+        if self.use_r43_ra and p.phase == "RETRACT" and p.packet[0] == 1 and p.packet[5] > 0:
+            if self.urgent_retract_only or self._ret_move1_cid is None:
+                self._ret_move1_cid = p.cid
+                self._ret_move1_seen = False
 
     def commit(self, p):
         super().commit(p)
@@ -430,9 +432,10 @@ class R43Policy(R41BPolicy):
         dist_mm = 1000.0 * math.dist(row[8:11], row[30:33])
         wb = windup.wrist_lower_box(row[8:11], row[11:15], windup.TABLE_B_BOX)
         wrist_b_mm = float(wb) if wb is not None else -999.0
+        min_dist = R43_TV_MIN_DIST_R2_MM if self.urgent_retract_only else R43_TV_MIN_DIST_MM
         ok = (
             rise_mm >= R43_TV_MIN_RISE_MM
-            and dist_mm >= R43_TV_MIN_DIST_MM
+            and dist_mm >= min_dist
             and wrist_b_mm >= R43_TV_MIN_WRIST_B_MM
         )
         return ok, dict(
@@ -537,11 +540,15 @@ class R43Policy(R41BPolicy):
             before, after, row, packet, source, age_ms
         )
 
-        # ---- R43_RA (arm "R" ONLY): Clean Retract + Evidence-Gated Terminal Acceptance + MF Guard ----
+        # ---- R43_RA (arms "R" / "R2"): Clean Retract + Evidence-Gated Terminal Acceptance + MF Guard ----
         if self.use_r43_ra:
             # 1. Vertical-Priority Single-Shot Clean Retract on Move #1 of RETRACT
+            #    For R2 (horizon-gated): ONLY when t >= R43_URGENT_RETRACT_TICK (t_rem <= 2.60 s) so
+            #    early releases preserve passive finger-caging during post-release slip impulses!
+            retract_horizon_ok = (not self.urgent_retract_only) or (t >= R43_URGENT_RETRACT_TICK)
             if (
-                before.phase == "RETRACT"
+                retract_horizon_ok
+                and before.phase == "RETRACT"
                 and before.sub_iters == 0
                 and out_m.phase == "RETRACT"
                 and out_pkt[0] == 1

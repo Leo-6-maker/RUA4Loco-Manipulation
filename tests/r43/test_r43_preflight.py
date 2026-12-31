@@ -139,7 +139,7 @@ def test_byaw_feed_index_matches_unpack_feed_and_prevents_false_early_stop():
 def test_deadline_cutoff_blocks_hw_cmds_but_allows_idle_done_for_all_arms():
     cell = design.expand_stage("C")[0]
     req = design.request_for(cell)
-    for arm in ("B", "V", "R"):
+    for arm in ("B", "V", "R", "R2"):
         pol = policy.select(req, arm)
         before = deepcopy(pol._model)
         after = deepcopy(pol._model)
@@ -243,9 +243,9 @@ def test_r43_ra_clean_retract_and_evidence_gated_verify_only_on_arm_r():
 def test_r43_blocks_disjoint_balanced_and_single_stop(tmp_path: Path):
     assert design.verify_blocks_file() == design.BLOCKS_SHA256
     rows = design.load_blocks()
-    assert len(rows) == 132
+    assert len(rows) == 140
     seeds = {int(r["vision_seed"]) for r in rows}
-    assert len(seeds) == 132
+    assert len(seeds) == 140
 
     # Verify 0 overlap with R42-A & R42-B blocks
     for rel in ("research/r42a/blocks.csv", "research/r42b/blocks.csv"):
@@ -261,13 +261,49 @@ def test_r43_blocks_disjoint_balanced_and_single_stop(tmp_path: Path):
     ok_win = design.check_window_and_stop(
         "Y", now_utc=datetime(2026, 12, 31, 8, 0, tzinfo=UTC), base=tmp_path
     )
-    assert ok_win["remaining_cells"] == 264
+    assert ok_win["remaining_cells"] == 280
     design.stop_marker(base=tmp_path).write_text('{"stopped": true}\n', encoding="utf-8")
     for st in design.STAGES:
         with pytest.raises(ValueError, match="global STOP active"):
             design.check_window_and_stop(
                 st, now_utc=datetime(2026, 12, 31, 8, 0, tzinfo=UTC), base=tmp_path
             )
+
+
+def test_r43_r2_horizon_gate_preserves_early_retract_and_triggers_urgent():
+    """Verify R2 keeps standard 1.27 s Move #1 for t < 3940 (finger-caging) & uses 0.72 s at t >= 3940."""
+    cell = design.expand_stage("S2")[0]
+    req = design.request_for(cell)
+    pol_r2 = policy.select(req, "R2")
+    assert pol_r2.identity()["effect"]["method"] == "R2"
+    assert pol_r2.identity()["effect"]["r43_urgent_retract_only"] is True
+
+    # Early release at tick 2800 (< 3940): R2 MUST NOT override Move #1 (keeps passive finger-caging!)
+    r_early = _make_feed(tick=2800, ee_xyz=(0.425, 1.12, 0.540), obj_xyz=(0.425, 1.12, 0.522))
+    pol_r2._model.phase = "RETRACT"
+    pol_r2._model.phase_enter_tick = 2800
+    pol_r2._model.sub_iters = 0
+    pol_r2._model.last_cmd_tick = 2765
+    pol_r2._applied = 1
+    pol_r2._version = 1
+    pol_r2.ingest(_make_frame(r_early), 1)
+    dummy = common34.move_pkt(1200, 1, np.array([-0.080, 0.0, 0.115]), 1.27, pol_r2._model.token)
+    _m1, pkt1, _, rsn1 = pol_r2._choose_core(
+        deepcopy(pol_r2._model), deepcopy(pol_r2._model), r_early, dummy, 2797, 30.0
+    )
+    assert rsn1 != "R43_RT_CLEAN_RETRACT"
+    assert math.isclose(pkt1[6], 1.27, abs_tol=1e-6)
+
+    # Urgent terminal horizon at tick 3960 (>= 3940): R2 MUST emit 0.72 s vertical-priority retract!
+    r_late = _make_feed(tick=3960, ee_xyz=(0.425, 1.12, 0.540), obj_xyz=(0.425, 1.12, 0.522))
+    pol_r2._model.phase_enter_tick = 3960
+    pol_r2._model.last_cmd_tick = 3925
+    pol_r2.ingest(_make_frame(r_late), 1)
+    _m2, pkt2, _, rsn2 = pol_r2._choose_core(
+        deepcopy(pol_r2._model), deepcopy(pol_r2._model), r_late, dummy, 3957, 30.0
+    )
+    assert rsn2 == "R43_RT_CLEAN_RETRACT"
+    assert math.isclose(pkt2[6], policy.R43_RETRACT_DUR_S, abs_tol=1e-9)
 
 
 def test_r43_stage_y_fsm_parity_and_check_proposal():

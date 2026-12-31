@@ -23,12 +23,12 @@ USER_GRANT_NOTE = (
     "deadline race, execute Stage Y wrist-yaw diagnostic, and validate R43 clean retract & "
     "evidence-gated terminal acceptance on isolated branch research/r43-agy."
 )
-MAX_TOTAL_CELLS = 264
+MAX_TOTAL_CELLS = 280
 
 BLOCKS_PATH = Path(__file__).resolve().parent / "blocks.csv"
-BLOCKS_SHA256 = "494ac548af8f7b77d915ff972bfd9fcd086047e59fe883b5e8f65a45f65a507a"
-STAGES = ("Y", "S", "M", "C", "X")
-STAGE_CELL_COUNTS = {"Y": 16, "S": 16, "M": 64, "C": 128, "X": 40}
+BLOCKS_SHA256 = "9cea049483bc509f5dbd16fb9a72a7db44bb5e1d194162f309c88be44c379092"
+STAGES = ("Y", "S", "S2", "M", "C", "X")
+STAGE_CELL_COUNTS = {"Y": 16, "S": 16, "S2": 16, "M": 64, "C": 128, "X": 40}
 REPORT = ROOT / "reports/r43"
 
 
@@ -95,7 +95,7 @@ def check_window_and_stop(
     rem_s = (deadline - now).total_seconds()
     check(rem_s >= needed_s + 2700.0, f"insufficient window remaining ({rem_s:.0f}s)")
     consumed = count_started_cells(base=base)
-    check(consumed < MAX_TOTAL_CELLS, f"R43 264-cell cap reached ({consumed})")
+    check(consumed < MAX_TOTAL_CELLS, f"R43 {MAX_TOTAL_CELLS}-cell cap reached ({consumed})")
     return dict(
         utc=now.isoformat(),
         remaining_window_s=round(rem_s, 1),

@@ -1,0 +1,243 @@
+{
+  "arms": [
+    "V",
+    "R (unconditional 0.72s vertical retract)"
+  ],
+  "deadline_guard_holds_triggered": 6,
+  "discovery": "Passive Finger-Caging Effect during Post-Release Slip: In SL, the Table-B lateral wrench fires +920 ms after GRIP_OPEN. Under V standard 1.27 s retract, ee_z is only 544-551 mm (22-29 mm above cube) at wrench onset, so the open finger passively catches/damps the cube (recontact=True, displacement 17-49 mm -> stationary ARM recovery succeeds). Under R unconditional 0.72 s vertical retract, ee_z reaches 588-601 mm before wrench onset (recontact=False), letting the unobstructed wrench launch the cube 320-393 mm across Table B (forcing 15.5 s BASE recovery -> unrecoverable_time_infeasible_b ABORT). Directly motivates Horizon-Gated R2 (preserve standard 1.27 s Move #1 when t < 3940 / t_rem > 2.60 s; apply 0.72 s vertical retract ONLY in urgent terminal horizon t >= 3940 where recovery is infeasible, plus TV evidence-gated fast acceptance on all clean deliveries).",
+  "false_public": 0,
+  "integrity_faults": 0,
+  "n_pairs": 8,
+  "pairs": [
+    {
+      "R": {
+        "J": 0,
+        "abort_reason": "unrecoverable_time_infeasible_b",
+        "at42": 0,
+        "cube_disp_2p4s_mm": 319.85,
+        "delivered_exit42": 0,
+        "dl_holds": 0,
+        "ee_z_at_wrench_mm": 589.34,
+        "final_phase": "ABORTED",
+        "first_b_recontact": false,
+        "rt_cmds": 1
+      },
+      "V": {
+        "J": 0,
+        "abort_reason": "",
+        "at42": 0,
+        "cube_disp_2p4s_mm": 126.87,
+        "delivered_exit42": 0,
+        "dl_holds": 0,
+        "ee_z_at_wrench_mm": 558.4,
+        "final_phase": "PRE_PLACE",
+        "first_b_recontact": true,
+        "rt_cmds": 0
+      },
+      "block_id": "R43_S01",
+      "delay_ms": 40
+    },
+    {
+      "R": {
+        "J": 0,
+        "abort_reason": "unrecoverable_time_infeasible_b",
+        "at42": 0,
+        "cube_disp_2p4s_mm": 323.12,
+        "delivered_exit42": 0,
+        "dl_holds": 0,
+        "ee_z_at_wrench_mm": 605.08,
+        "final_phase": "ABORTED",
+        "first_b_recontact": false,
+        "rt_cmds": 1
+      },
+      "V": {
+        "J": 0,
+        "abort_reason": "unrecoverable_midgap_floor_drop",
+        "at42": 0,
+        "cube_disp_2p4s_mm": null,
+        "delivered_exit42": 0,
+        "dl_holds": 0,
+        "ee_z_at_wrench_mm": null,
+        "final_phase": "ABORTED",
+        "first_b_recontact": false,
+        "rt_cmds": 0
+      },
+      "block_id": "R43_S02",
+      "delay_ms": 40
+    },
+    {
+      "R": {
+        "J": 0,
+        "abort_reason": "unrecoverable_midgap_floor_drop",
+        "at42": 0,
+        "cube_disp_2p4s_mm": null,
+        "delivered_exit42": 0,
+        "dl_holds": 0,
+        "ee_z_at_wrench_mm": null,
+        "final_phase": "ABORTED",
+        "first_b_recontact": false,
+        "rt_cmds": 0
+      },
+      "V": {
+        "J": 0,
+        "abort_reason": "unrecoverable_midgap_floor_drop",
+        "at42": 0,
+        "cube_disp_2p4s_mm": null,
+        "delivered_exit42": 0,
+        "dl_holds": 0,
+        "ee_z_at_wrench_mm": null,
+        "final_phase": "ABORTED",
+        "first_b_recontact": false,
+        "rt_cmds": 0
+      },
+      "block_id": "R43_S03",
+      "delay_ms": 0
+    },
+    {
+      "R": {
+        "J": 0,
+        "abort_reason": "unrecoverable_time_infeasible_b",
+        "at42": 0,
+        "cube_disp_2p4s_mm": 348.5,
+        "delivered_exit42": 0,
+        "dl_holds": 0,
+        "ee_z_at_wrench_mm": 588.29,
+        "final_phase": "ABORTED",
+        "first_b_recontact": false,
+        "rt_cmds": 1
+      },
+      "V": {
+        "J": 0,
+        "abort_reason": "",
+        "at42": 1,
+        "cube_disp_2p4s_mm": 16.61,
+        "delivered_exit42": 0,
+        "dl_holds": 0,
+        "ee_z_at_wrench_mm": 544.36,
+        "final_phase": "RETRACT",
+        "first_b_recontact": true,
+        "rt_cmds": 0
+      },
+      "block_id": "R43_S04",
+      "delay_ms": 0
+    },
+    {
+      "R": {
+        "J": 0,
+        "abort_reason": "",
+        "at42": 0,
+        "cube_disp_2p4s_mm": 389.82,
+        "delivered_exit42": 0,
+        "dl_holds": 0,
+        "ee_z_at_wrench_mm": 588.8,
+        "final_phase": "PRE_PLACE",
+        "first_b_recontact": false,
+        "rt_cmds": 1
+      },
+      "V": {
+        "J": 0,
+        "abort_reason": "",
+        "at42": 1,
+        "cube_disp_2p4s_mm": 27.61,
+        "delivered_exit42": 0,
+        "dl_holds": 0,
+        "ee_z_at_wrench_mm": 540.92,
+        "final_phase": "RETRACT",
+        "first_b_recontact": true,
+        "rt_cmds": 0
+      },
+      "block_id": "R43_S05",
+      "delay_ms": 0
+    },
+    {
+      "R": {
+        "J": 0,
+        "abort_reason": "unrecoverable_time_infeasible_b",
+        "at42": 0,
+        "cube_disp_2p4s_mm": 319.57,
+        "delivered_exit42": 0,
+        "dl_holds": 0,
+        "ee_z_at_wrench_mm": 600.53,
+        "final_phase": "ABORTED",
+        "first_b_recontact": false,
+        "rt_cmds": 1
+      },
+      "V": {
+        "J": 1,
+        "abort_reason": "",
+        "at42": 1,
+        "cube_disp_2p4s_mm": 49.31,
+        "delivered_exit42": 1,
+        "dl_holds": 0,
+        "ee_z_at_wrench_mm": 550.85,
+        "final_phase": "DONE",
+        "first_b_recontact": true,
+        "rt_cmds": 0
+      },
+      "block_id": "R43_S06",
+      "delay_ms": 0
+    },
+    {
+      "R": {
+        "J": 0,
+        "abort_reason": "unrecoverable_time_infeasible_b",
+        "at42": 0,
+        "cube_disp_2p4s_mm": 393.13,
+        "delivered_exit42": 0,
+        "dl_holds": 0,
+        "ee_z_at_wrench_mm": 601.12,
+        "final_phase": "ABORTED",
+        "first_b_recontact": false,
+        "rt_cmds": 1
+      },
+      "V": {
+        "J": 1,
+        "abort_reason": "",
+        "at42": 1,
+        "cube_disp_2p4s_mm": 31.07,
+        "delivered_exit42": 1,
+        "dl_holds": 0,
+        "ee_z_at_wrench_mm": 544.67,
+        "final_phase": "DONE",
+        "first_b_recontact": true,
+        "rt_cmds": 0
+      },
+      "block_id": "R43_S07",
+      "delay_ms": 40
+    },
+    {
+      "R": {
+        "J": 0,
+        "abort_reason": "unrecoverable_time_infeasible_b",
+        "at42": 0,
+        "cube_disp_2p4s_mm": 360.35,
+        "delivered_exit42": 0,
+        "dl_holds": 0,
+        "ee_z_at_wrench_mm": 599.91,
+        "final_phase": "ABORTED",
+        "first_b_recontact": false,
+        "rt_cmds": 1
+      },
+      "V": {
+        "J": 0,
+        "abort_reason": "",
+        "at42": 0,
+        "cube_disp_2p4s_mm": 26.65,
+        "delivered_exit42": 0,
+        "dl_holds": 6,
+        "ee_z_at_wrench_mm": 538.51,
+        "final_phase": "DESCEND_PLACE",
+        "first_b_recontact": true,
+        "rt_cmds": 0
+      },
+      "block_id": "R43_S08",
+      "delay_ms": 40
+    }
+  ],
+  "r_J": 0,
+  "r_at42": 0,
+  "safety_stops": 0,
+  "stage": "S_v1",
+  "v_J": 2,
+  "v_at42": 4
+}

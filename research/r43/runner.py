@@ -360,7 +360,7 @@ def run_stage(
     require_clean_git: bool = True,
     base_dir: Path | None = None,
 ) -> bool:
-    check(stage in ("S", "M", "C", "X"), f"invalid R43 runner stage: {stage}")
+    check(stage in ("S", "S2", "M", "C", "X"), f"invalid R43 runner stage: {stage}")
     design.verify_blocks_file()
     if require_clean_git:
         check(_git_is_clean(), "R43 requires clean git working tree before physics launch")
@@ -483,8 +483,8 @@ def run_stage(
 
 if __name__ == "__main__":
     check(
-        len(sys.argv) == 2 and sys.argv[1] in ("S", "M", "C", "X"),
-        "usage: python -m research.r43.runner <S|M|C|X>",
+        len(sys.argv) == 2 and sys.argv[1] in ("S", "S2", "M", "C", "X"),
+        "usage: python -m research.r43.runner <S|S2|M|C|X>",
     )
     if not run_stage(sys.argv[1]):
         raise SystemExit(1)
