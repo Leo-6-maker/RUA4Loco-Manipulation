@@ -57,4 +57,4 @@ OPENBLAS_NUM_THREADS=1 flock -n "$HOME/.cache/rua/r35-physics.lock" .venv/bin/py
 
 原机封存后再次读取全部原始文件，冻结裁判重算 12 格与 18 对比，六份投影逐字节一致。独立标准库复算及 7 个结项测试通过，其中包括篡改身份、收包、误差、重复 ID 与错误验收。锁定环境全库 Ruff 与格式检查通过，pytest 1283 通过、8 跳过，R34 标准账本 404 条重计一致。执行器、原协议、控制器和之前的结果均无改动。[原始结果提交 c2536eab9b89a06095bc4b80efae5c40165c4f27](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/commit/c2536eab9b89a06095bc4b80efae5c40165c4f27) 的 [CI](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/actions/runs/51952039957) 通过。后续仅补充分项说明与交叉复核，等待主审独立复核。
 
-另以 R36-B 的独立匿名裁判复核本批 12 份原件，均在开爪时已有 B 桌支撑，从末次放置下降收包至开爪均为 480 ms，从开爪至完全脱垫均为 144 ms，未见放手后再触垫。物理 12/12 与合并原回执后验收 8/12 一致。复算见 [history.json](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/blob/engineering/r36b-codex/reports/r36b/history.json)，不增加样本。
+另以 R36-B 的独立匿名裁判复核本批 12 份原件，均在开爪时已有 B 桌支撑，从末次放置下降收包至开爪均为 480 ms，从开爪至完全脱垫均为 144 ms，未见放手后再触垫。物理 12/12 与合并原回执后验收 8/12 一致。复算见 [history.json](../../r36b/history.json)，不增加样本。
