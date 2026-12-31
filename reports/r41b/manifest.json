@@ -1,0 +1,85 @@
+{
+  "count": 16,
+  "files": [
+    {
+      "bytes": 21511,
+      "path": "reports/r41b/REPORT.md",
+      "sha256": "ae3110e1fb4c373d97b20179664421f16a99bc457f284474c2acf456d880c222"
+    },
+    {
+      "bytes": 1944,
+      "path": "reports/r41b/aa_variance.json",
+      "sha256": "d3e64e62fbe119adea7dcfcda818cbd844722addcc5fb991b9572457a474678c"
+    },
+    {
+      "bytes": 18934,
+      "path": "reports/r41b/allocation_status.csv",
+      "sha256": "056abfdba7df14e567c17b297f02c5cf1126ab53b9b8ec7004f807e533f20b3e"
+    },
+    {
+      "bytes": 7696,
+      "path": "reports/r41b/c_paired_analysis.json",
+      "sha256": "4d8956d88c669e84f7eda7371aef713d22e57ab32f59bb230373f97f0d4a3d34"
+    },
+    {
+      "bytes": 8311,
+      "path": "reports/r41b/f_2x2_analysis.json",
+      "sha256": "6e9932d77d1d8adfb571f3b4d6d2c06588abab40fe55ccef58f909cd0efc9d72"
+    },
+    {
+      "bytes": 406658,
+      "path": "reports/r41b/figures/fig1_stage_c_primary_and_strata.png",
+      "sha256": "369ea415be49f9efa74e0f87c2b27442e117d6b3f604c5183547d2d1a11c7bbf"
+    },
+    {
+      "bytes": 348511,
+      "path": "reports/r41b/figures/fig2_stage_f_2x2_decomposition.png",
+      "sha256": "1c9df0739df4bfcbf52d007cc5dc4f3945462fcd8610843ad7fddea157845f4a"
+    },
+    {
+      "bytes": 425676,
+      "path": "reports/r41b/figures/fig3_safety_and_stage_q.png",
+      "sha256": "f81ae6a984bc753c991a601107e8b23f84e903ba7ef6c50bc0c8c5f64e25d101"
+    },
+    {
+      "bytes": 2920,
+      "path": "reports/r41b/ledgers/A.csv",
+      "sha256": "184dc2aad22f621c5ff7fc9987c44565f093e431cdb86c1beb80d6ae7ab39dc1"
+    },
+    {
+      "bytes": 26463,
+      "path": "reports/r41b/ledgers/C.csv",
+      "sha256": "c0a2bc982139a9adf2e7ddd803b22656434f3e296a9c1623fe3a4e3d09da611c"
+    },
+    {
+      "bytes": 17031,
+      "path": "reports/r41b/ledgers/F.csv",
+      "sha256": "7532f9af48fe41b30dca26b6465c3f23b830541dd33ac51103a73588e18d1af8"
+    },
+    {
+      "bytes": 4897,
+      "path": "reports/r41b/ledgers/Q.csv",
+      "sha256": "6387a0c3d1e232586af823e653941aa12ee189602169fdc6588b60babd1d97d1"
+    },
+    {
+      "bytes": 1410,
+      "path": "reports/r41b/ledgers/S0.csv",
+      "sha256": "661283fa6f2855199e72a2a79d9fd3f38d29c43149b1300dcc545ea87158a3e5"
+    },
+    {
+      "bytes": 5622,
+      "path": "reports/r41b/q_analysis.json",
+      "sha256": "ec19eaa7b73f4b6c62fee3cd49ca83812f87e8ab9183997cec634a13b23edc91"
+    },
+    {
+      "bytes": 11591,
+      "path": "reports/r41b/recount.json",
+      "sha256": "f4e4186a8e59febed6ea257996d17323b6a3ccaa829103d858fad8b26d32425d"
+    },
+    {
+      "bytes": 4456,
+      "path": "reports/r41b/stop_102_autopsy.json",
+      "sha256": "8de14f28c3ff528db7a65763d0b43b0747539cd2457cd9aee5ee98dc09dd5e00"
+    }
+  ]
+}

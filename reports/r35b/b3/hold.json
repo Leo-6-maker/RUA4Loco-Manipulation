@@ -1,0 +1,175 @@
+{
+  "version": "B3-HOLD-v1",
+  "g2": "3e1ef948f1b02eaeb658642f348551ee163fccc4",
+  "sources": {
+    "lift": {
+      "source_sha256": "be8496717cded2d45fbcc68be7723effe1c29f1a3d50ef7ba781f1aabc062b6c",
+      "files": {
+        "markers.csv": "e88b2e1244dc40a44dfb942fcc7e4c3fbf87fa58f46aced2ec4295aa365f3aaf",
+        "events.csv": "c33678851f802e1504a714e758f2f4391f9f5f1c3dbfbb9aa61c04251d95c075",
+        "states.bin": "41a7ee8f4aaa5e3ba59b3bc6fc07122ef40ef8b296ce9c8a57450293a5ac8db3",
+        "ticks.bin": "07398399332079035292f3ffcec6104c6849eca31bc8745b8b8543188319a592"
+      }
+    },
+    "revoke_F1_sync": {
+      "source_sha256": "e6accb6ede77848ea0921d27a5309c61c17444fad7c4c1830678b7a9a202afce",
+      "files": {
+        "markers.csv": "6bc57f81f57b040161631552e6d535ffefe73ab6f31ac8e67efb159da4b75e25",
+        "events.csv": "12e766198fefeba10c62cb154c1339aed6fea371ca282beae887b9b807e1a94a",
+        "states.bin": "62c3856b65b26024981575632e39f82d8dc2c7f73d9e53f2ab736f2ecc86bce0",
+        "ticks.bin": "2e2beb8d2ffc100906522d7560bb39fa7caddfcf04da72ead2d186f5f46fd13b"
+      }
+    },
+    "revoke_F1_async": {
+      "source_sha256": "e7be1f80175c831a6a6eb84fbc0c04d39a9c122c62edcc9185eb0524d984578b",
+      "files": {
+        "markers.csv": "48fb3cab428a21fc0f4c101db914f9f5db4445cd38d77153d36d13bdfcd49687",
+        "events.csv": "8d52c06dc1ff692e3bc5b248fbb2e40b554c9adbda7d8ccdf019e1c9109441b9",
+        "states.bin": "9264e44f0098bd620688b338502a86b338d07ee68b6c4c53ae0861a3b0578952",
+        "ticks.bin": "7db1340de3f0a4f97085ae4e9cc2e0676e8fe9319531e2f7e9d23a894ccbf63e"
+      }
+    }
+  },
+  "samples": 120,
+  "interval_ms": 2,
+  "observed_span_ms": 238,
+  "drive_samples": 48,
+  "hold_csv_sha256": "304697ae969e3bfb54f00d94f8316e93950339b35bf3b8fae8c24ca32bd23f28",
+  "results": {
+    "lift": {
+      "latch_rad": [
+        -0.13023069297825787,
+        1.07821112506031,
+        0.4747960391767705,
+        0.40681616953539473,
+        -0.07750728623853563,
+        -0.0009206879067417908
+      ],
+      "last_actual_rad": [
+        -0.13213505635802755,
+        1.1028399751042819,
+        0.42167558140889894,
+        0.3495578426717307,
+        -0.0764161867127576,
+        -0.0011544690568459914
+      ],
+      "peak_joint_deviation_rad": 0.057258326863664055,
+      "peak_relative_mm": 0.16616494905870016,
+      "sensitivity_peak_mm": {
+        "lag0": 0.6440748347885981,
+        "lag2": 0.6357806698686523
+      },
+      "peak_latch_error_nm": 0.0,
+      "peak_stale_solver_error_nm": 5.148667097091677,
+      "unsupported_both_pads": 120,
+      "four_feet": 120,
+      "first_step": 8245,
+      "last_step": 8364,
+      "last": {
+        "cube_raw_z_mm": -45.675195472454135,
+        "base_z_mm": 0.1001686740764729,
+        "base_turn_z_mm": 0.21059847390390332,
+        "arm_z_mm": -45.905277329390984,
+        "tool_turn_z_mm": 0.16888823759063684,
+        "relative_z_mm": -0.06095223019716391,
+        "tcp_z_mm": -45.594510181410584,
+        "cube_aligned_z_mm": -45.486574174017136,
+        "tcp_local_change_mm": 0.16616494905870016,
+        "tool_rotation_deg": 7.707095093251946,
+        "lag0_change_mm": 0.28828764896723774,
+        "lag2_change_mm": 0.22126890834740223,
+        "vertical_speed_raw_mm_s": -82.07372345831546
+      }
+    },
+    "revoke_F1_sync": {
+      "latch_rad": [
+        -0.1405656511418023,
+        1.0854281166204445,
+        0.6248421070807963,
+        0.20328506815098343,
+        -0.06972277789982737,
+        0.006311352890843551
+      ],
+      "last_actual_rad": [
+        -0.14300598520976698,
+        1.1115185668636614,
+        0.5701577344095962,
+        0.14702077044140005,
+        -0.06847705026146851,
+        0.0060501769017380705
+      ],
+      "peak_joint_deviation_rad": 0.05626429770958338,
+      "peak_relative_mm": 0.1713952850987795,
+      "sensitivity_peak_mm": {
+        "lag0": 0.5954606413397978,
+        "lag2": 0.5963841453323286
+      },
+      "peak_latch_error_nm": 0.0,
+      "peak_stale_solver_error_nm": 4.27384525537491,
+      "unsupported_both_pads": 120,
+      "four_feet": 120,
+      "first_step": 11305,
+      "last_step": 11424,
+      "last": {
+        "cube_raw_z_mm": -37.06945637637749,
+        "base_z_mm": 11.549687773299233,
+        "base_turn_z_mm": -0.8103008164347034,
+        "arm_z_mm": -47.446759656754324,
+        "tool_turn_z_mm": -0.07680339050299724,
+        "relative_z_mm": -0.06082053564482151,
+        "tcp_z_mm": -36.707372699889774,
+        "cube_aligned_z_mm": -36.84499662603757,
+        "tcp_local_change_mm": 0.1713952850987795,
+        "tool_rotation_deg": 7.980752965654278,
+        "lag0_change_mm": 0.32623385491980555,
+        "lag2_change_mm": 0.259761560017423,
+        "vertical_speed_raw_mm_s": -62.108487965910136
+      }
+    },
+    "revoke_F1_async": {
+      "latch_rad": [
+        -0.13760890248669805,
+        1.0797425482020866,
+        0.6197716979401634,
+        0.19942045625472593,
+        -0.06968605628535023,
+        0.008297506922438021
+      ],
+      "last_actual_rad": [
+        -0.1409752442518879,
+        1.10655013733436,
+        0.5639872411517614,
+        0.14307223119288623,
+        -0.06824588251056714,
+        0.008019207766243578
+      ],
+      "peak_joint_deviation_rad": 0.056434738547477686,
+      "peak_relative_mm": 0.1822994650714429,
+      "sensitivity_peak_mm": {
+        "lag0": 0.4838108510820478,
+        "lag2": 0.4894216971353863
+      },
+      "peak_latch_error_nm": 0.0,
+      "peak_stale_solver_error_nm": 4.737859815359117,
+      "unsupported_both_pads": 120,
+      "four_feet": 120,
+      "first_step": 11295,
+      "last_step": 11414,
+      "last": {
+        "cube_raw_z_mm": -31.940324944412456,
+        "base_z_mm": 14.932255276774608,
+        "base_turn_z_mm": 1.4522867572158236,
+        "arm_z_mm": -48.222635843280166,
+        "tool_turn_z_mm": -0.0758422401839997,
+        "relative_z_mm": -0.0640662965724985,
+        "tcp_z_mm": -31.838093809289813,
+        "cube_aligned_z_mm": -31.97800234604631,
+        "tcp_local_change_mm": 0.1822994650714429,
+        "tool_rotation_deg": 7.814901703002402,
+        "lag0_change_mm": 0.1476484367773169,
+        "lag2_change_mm": 0.2318090722073649,
+        "vertical_speed_raw_mm_s": -16.681581268057315
+      }
+    }
+  }
+}

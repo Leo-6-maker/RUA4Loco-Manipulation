@@ -1,0 +1,17 @@
+{
+  "locked_files_sha256": {
+    "reports/audit_r34/forks.csv": "d7485350001a88e80807a564dde746af0acce835e64edc146719541387ad0179",
+    "research/r34/PROTOCOL34.md": "9128714293fe43af5b775eb1a4839abeec0489f54ad6b42c30e424dc33fdb6b5",
+    "research/r34/scenes/scene_l_station.xml": "e381ef098b1bae8b85b8687a3aed872435efeed41f68a567bf594947dd9dc19c",
+    "research/r34/scenes/scene_two_station.xml": "a24203efa44762cf10bb0c60d44de2ef8650e2fc95fb7837a167a2ae5f98275a",
+    "research/r35a/PROTOCOL.md": "ad997f3fda75463af7c437db5dbd1e5f4e0aa1b4207f17a7b3cd1aac2363faea",
+    "research/r35a/common35a.py": "911bc0e349a0f7f5e6b0392598145407180e693403467bc84e3e9ff4c3ed435b",
+    "research/r35a/matrix.json": "96a89b776c5993e37c8c8de01193cb1f12db74a6142404336a831646757332d3",
+    "research/r35a/policies35a.py": "f2743cca9248bed095a1e8f90e0a03a8867fcd28b98db9a1f68cc8a317b5a1d8",
+    "research/r35a/scoring35a.py": "8b98e113740b337827780f1ceee0dc3d7dc8a6413fb1b512df449e298a21ae9b",
+    "research/r35a/testbed/build35a.py": "896f16f04937f00e6ab318c9ee5473ab9ab6216cc293a8acec534aff6220b463",
+    "research/r35a/testbed/plant35a.cpp": "7e8415e57dbde2ece625f67bce93404882616ad08490041a799d06a67004a63a",
+    "research/r35a/testbed/solver35a.cpp": "eb3cadfc6f46d17f98c39b996d52cb7cca6858e096effa1d1330264177521337"
+  },
+  "protocol_version": "R35-A-v1"
+}

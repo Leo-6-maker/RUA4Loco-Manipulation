@@ -1,0 +1,130 @@
+{
+  "schema": "R35B-G3-bridge-v1",
+  "launch_allowed": false,
+  "plan_sha": "b3763674f077208a6e34db5df762e8b18a51eb81",
+  "a_sha": "86633723fa9094428cf144719dab541d23bc6d63",
+  "b_sha": "e1aaff4fc8bcf55d8fc74968e1f4d0f0225ea898",
+  "integration_sha": "30a1d361a78316cd8d42584099dde242271fa202",
+  "files": {
+    "contract.json": "8085724a88500d2908b9338bbc2270d22182948678a2b2d961a7d6f2bd76bbf4",
+    "inputs.json": "3b4d47e35aea7a30bcb9962b0888ee42bda8500cf5eef259d61c92b0499a18a1",
+    "judge.json": "c4743417a23b9c284a8bf64524b88ec448ea160c6117726bfb9846f29ca4c8bf",
+    "trace_hashes.csv": "7b4d5fd81759cd146fe1d2b23a560dfab99805bd1644a05268dce9c3f4054a53"
+  },
+  "matrix_sha256": "7baa2cf7c8cf587022f5641f6de57dd29bdb5e1de41bfa761f6f16d800dc90e6",
+  "selectors_sha256": "8ecbec13dfc25c819cdc4ff2a2b2dd4ac913aa8f5b7a388f05b2e573319e2bcb",
+  "bridge_sha256": "518bb54e1b33701268284bef4aaffd5236f07b5172488f8183d0dbb7fd018442",
+  "bundle_sha256": "95cb52a3d280ea7d3eeaab9706f96f22b7bc7c69b4afe0186c84962c1b3dd824",
+  "segments": {
+    "states_pre": "5ee9bcc67224360f0f86455bad3a031614bff3c27456f06fd19cf3a9b3032de3",
+    "states_hold": "3dfbab471b8598e33f5265c8537aba770c3d1bedadd4dcc68f1fe61a34fe6f0a",
+    "ticks_pre": "667132faa2e76886172b8820946dc40d3970653c18732331f34fb9252c420fb6"
+  },
+  "selectors": {
+    "version": [
+      "version"
+    ],
+    "opaque_id": [
+      "g3_online_tasks",
+      0,
+      "task_slot_id"
+    ],
+    "judge_id": [
+      "task_slot_id"
+    ],
+    "script": [
+      "g3_online_tasks",
+      0,
+      "simulator_only",
+      "disturbance_lines"
+    ],
+    "goal_xy": [
+      "g3_online_tasks",
+      0,
+      "policy_visible",
+      "public_task",
+      "slot_b_xy"
+    ],
+    "phase": [
+      "g3_online_tasks",
+      0,
+      "simulator_only",
+      "phase"
+    ],
+    "shift": [
+      "g3_online_tasks",
+      0,
+      "simulator_only",
+      "shift"
+    ],
+    "seed": [
+      "g3_online_tasks",
+      0,
+      "simulator_only",
+      "seed"
+    ],
+    "layout": [
+      "g3_online_tasks",
+      0,
+      "simulator_only",
+      "layout"
+    ],
+    "obs_mode": [
+      "g3_online_tasks",
+      0,
+      "policy_visible",
+      "obs_mode"
+    ],
+    "arm": [
+      "g3_online_tasks",
+      0,
+      "simulator_only",
+      "arm"
+    ],
+    "scene_sha256": [
+      "g3_online_tasks",
+      0,
+      "simulator_only",
+      "scene_file_sha256"
+    ],
+    "reason": [
+      "expected_judge_assertions",
+      "refusal_reason"
+    ],
+    "origin_step": [
+      "expected_judge_assertions",
+      "origin_step"
+    ],
+    "tick": [
+      "expected_judge_assertions",
+      "fork_tick"
+    ],
+    "step": [
+      "expected_judge_assertions",
+      "fork_step"
+    ],
+    "hold_steps": [
+      "expected_judge_assertions",
+      "hold_steps"
+    ],
+    "remaining": [
+      "expected_judge_assertions",
+      "remaining_s"
+    ],
+    "estimate": [
+      "expected_judge_assertions",
+      "d3_t_need_s"
+    ]
+  },
+  "trace_columns": {
+    "id": "id",
+    "stream": "stream",
+    "start": "start",
+    "end": "end",
+    "columns": "columns",
+    "count": "count",
+    "order": "order",
+    "sha256": "sha256"
+  },
+  "review_sha256": "764d0f187c48d8eb7935886de70b94b75d14a536f247fa9c565cae581ed42bd3"
+}

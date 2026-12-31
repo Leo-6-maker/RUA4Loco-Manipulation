@@ -1,0 +1,13 @@
+{
+  "stage": "B4.3",
+  "version": "B4.3",
+  "execution_sha": "2c52ee9cc497a9d0621127186257e615303c8f1a",
+  "plan_sha": "0b295488c3854f8d7f3ba8d8f112c91c9c0e485f",
+  "b13": "e1aaff4fc8bcf55d8fc74968e1f4d0f0225ea898",
+  "config_sha256": "96e98d755945994dee6abd392f80214eb6d50647644292363b963f5c9c46371a",
+  "matrix_sha256": "f9863b5e9f3e2fa6696604606be54efaa079392660401c3e61e1fd45432047a9",
+  "cells": 12,
+  "pairs": 6,
+  "reruns": 0,
+  "launch_allowed": false
+}

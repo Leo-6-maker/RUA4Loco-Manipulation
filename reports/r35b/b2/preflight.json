@@ -1,0 +1,49 @@
+{
+  "stage": "B2",
+  "launch_allowed": false,
+  "approved": false,
+  "physics_started": 0,
+  "blocked_by": [
+    "A1/B1 review",
+    "approved v2 map and file pins",
+    "joint integration SHA",
+    "explicit G3 decision"
+  ],
+  "matrix_sha256": "7baa2cf7c8cf587022f5641f6de57dd29bdb5e1de41bfa761f6f16d800dc90e6",
+  "pairs": 12,
+  "counts": {
+    "all": {
+      "allocated": 12,
+      "passed": 0
+    },
+    "public": {
+      "allocated": 8,
+      "passed": 0
+    },
+    "reference": {
+      "allocated": 4,
+      "passed": 0
+    },
+    "direct": {
+      "allocated": 4,
+      "passed": 0
+    },
+    "xr": {
+      "allocated": 4,
+      "passed": 0
+    },
+    "delivery": {
+      "allocated": 6,
+      "passed": 0
+    },
+    "floor_refusal": {
+      "allocated": 3,
+      "passed": 0
+    },
+    "time_refusal": {
+      "allocated": 3,
+      "passed": 0
+    }
+  },
+  "preflight": "CPU_OK"
+}

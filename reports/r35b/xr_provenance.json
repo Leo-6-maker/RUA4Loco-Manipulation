@@ -1,0 +1,122 @@
+{
+  "repository": "X-Square-Robot/xr-harness",
+  "github_commit": "6865484ca739228f814a6a1485e0d66db23846c5",
+  "rua_reviewed_commit": "54127fc2f069bc66d1b2beaec513da54396261fd",
+  "expected_source": "GitHub connector fetch_file, pinned ref, each file's blob SHA from metadata (line 1 requested).",
+  "actual_source": "git hash-object --no-filters on each local sparse archive file. Paths are relative to the upstream root.",
+  "scope": "Selected gateway, execution, runtime and protocol files only. Includes all eleven modules fingerprinted by R35-B. Does not attest the full tree, Git history, installed wheels or which files were executed.",
+  "files": [
+    {
+      "path": "rap-runtime/src/rap/adapters/mock.py",
+      "expected_git_blob_sha": "507d874cc21914f2f52f5f0571362239e78d2cc5",
+      "actual_git_blob_sha": "507d874cc21914f2f52f5f0571362239e78d2cc5",
+      "match": true
+    },
+    {
+      "path": "rap-runtime/src/rap/client.py",
+      "expected_git_blob_sha": "5320873d51ae698bd443b3f4283a6d4f65d8f86b",
+      "actual_git_blob_sha": "5320873d51ae698bd443b3f4283a6d4f65d8f86b",
+      "match": true
+    },
+    {
+      "path": "rap-runtime/src/rap/model.py",
+      "expected_git_blob_sha": "fc625b3a25837674c2be4968139312062f413cd5",
+      "actual_git_blob_sha": "fc625b3a25837674c2be4968139312062f413cd5",
+      "match": true
+    },
+    {
+      "path": "rap-runtime/src/rap/protocol/rap.proto",
+      "expected_git_blob_sha": "f6970d35e320179aec7ec119d068677caf58018a",
+      "actual_git_blob_sha": "f6970d35e320179aec7ec119d068677caf58018a",
+      "match": true
+    },
+    {
+      "path": "rap-runtime/src/rap/protocol/rap_pb2.py",
+      "expected_git_blob_sha": "63ee7eabe75446748b0db2a3ac0d9a6daf3432c8",
+      "actual_git_blob_sha": "63ee7eabe75446748b0db2a3ac0d9a6daf3432c8",
+      "match": true
+    },
+    {
+      "path": "rap-runtime/src/rap/protocol/rap_pb2_grpc.py",
+      "expected_git_blob_sha": "673d625feaf1b852c72850de56311a60e815edba",
+      "actual_git_blob_sha": "673d625feaf1b852c72850de56311a60e815edba",
+      "match": true
+    },
+    {
+      "path": "rap-runtime/src/rap/runtime.py",
+      "expected_git_blob_sha": "a06c711466a69378b467aa8a97e72b60844cd8f3",
+      "actual_git_blob_sha": "a06c711466a69378b467aa8a97e72b60844cd8f3",
+      "match": true
+    },
+    {
+      "path": "rap-runtime/src/rap/server.py",
+      "expected_git_blob_sha": "68719d2c2ae5aec1f273fbf3f1dba5f8d894a272",
+      "actual_git_blob_sha": "68719d2c2ae5aec1f273fbf3f1dba5f8d894a272",
+      "match": true
+    },
+    {
+      "path": "xr-cerebellum/cerebellum/platform/execution/gateway.py",
+      "expected_git_blob_sha": "15835eae7d7bbc381c9c1625dbc5ef4bc43b2568",
+      "actual_git_blob_sha": "15835eae7d7bbc381c9c1625dbc5ef4bc43b2568",
+      "match": true
+    },
+    {
+      "path": "xr-cerebellum/cerebellum/platform/execution/ipc.py",
+      "expected_git_blob_sha": "2984ce4923b06d4b22eff597ab0b0585092c54b0",
+      "actual_git_blob_sha": "2984ce4923b06d4b22eff597ab0b0585092c54b0",
+      "match": true
+    },
+    {
+      "path": "xr-cerebellum/cerebellum/robot/src/cerebellum_robot/gateway.proto",
+      "expected_git_blob_sha": "fe42e3087118aeaacfef59e750541ef0c4c474f0",
+      "actual_git_blob_sha": "fe42e3087118aeaacfef59e750541ef0c4c474f0",
+      "match": true
+    },
+    {
+      "path": "xr-cerebellum/cerebellum/robot/src/cerebellum_robot/gateway_pb2.py",
+      "expected_git_blob_sha": "fae6cb2b21e185a3e44261fa1737039a8c3822c2",
+      "actual_git_blob_sha": "fae6cb2b21e185a3e44261fa1737039a8c3822c2",
+      "match": true
+    },
+    {
+      "path": "xr-cerebellum/cerebellum/robot/src/cerebellum_robot/gateway_pb2_grpc.py",
+      "expected_git_blob_sha": "38da09016428cc0bb7069ee783db35591133a012",
+      "actual_git_blob_sha": "38da09016428cc0bb7069ee783db35591133a012",
+      "match": true
+    },
+    {
+      "path": "xr-cerebellum/cerebellum/robot/src/cerebellum_robot/rap_bindings.py",
+      "expected_git_blob_sha": "b78804efbead8c17aa5a7aa0951b5fa4141afcf8",
+      "actual_git_blob_sha": "b78804efbead8c17aa5a7aa0951b5fa4141afcf8",
+      "match": true
+    },
+    {
+      "path": "xr-cerebellum/cerebellum/robot/src/cerebellum_robot/rap_connection.py",
+      "expected_git_blob_sha": "259f72dfadc0e2b54396311f08ebff028916fe62",
+      "actual_git_blob_sha": "259f72dfadc0e2b54396311f08ebff028916fe62",
+      "match": true
+    },
+    {
+      "path": "xr-cerebellum/cerebellum/robot/src/cerebellum_robot/rap_v3_protocol/rap.proto",
+      "expected_git_blob_sha": "f6970d35e320179aec7ec119d068677caf58018a",
+      "actual_git_blob_sha": "f6970d35e320179aec7ec119d068677caf58018a",
+      "match": true
+    },
+    {
+      "path": "xr-cerebellum/cerebellum/robot/src/cerebellum_robot/rap_v3_protocol/rap_pb2.py",
+      "expected_git_blob_sha": "3424456ebdf3a068f1de8f02d76e69a90903b88a",
+      "actual_git_blob_sha": "3424456ebdf3a068f1de8f02d76e69a90903b88a",
+      "match": true
+    },
+    {
+      "path": "xr-cerebellum/cerebellum/robot/src/cerebellum_robot/rap_v3_protocol/rap_pb2_grpc.py",
+      "expected_git_blob_sha": "5d774f206ae18db6784e9e787211be51b8653b09",
+      "actual_git_blob_sha": "5d774f206ae18db6784e9e787211be51b8653b09",
+      "match": true
+    }
+  ],
+  "checked": 18,
+  "matched": 18,
+  "ordered_manifest_format": "UTF-8, listed order, one line per file, '<actual_git_blob_sha>  <path>' with LF terminator on each line.",
+  "ordered_manifest_sha256": "d69804c8da2e0c953ae4dfaa0ad95ad7449d4436fcba419808fc14afe7bd1d19"
+}

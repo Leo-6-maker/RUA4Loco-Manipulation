@@ -1,0 +1,14 @@
+{
+  "stage": "B3",
+  "version": "B3.1",
+  "plan_sha": "b3763674f077208a6e34db5df762e8b18a51eb81",
+  "b13": "e1aaff4fc8bcf55d8fc74968e1f4d0f0225ea898",
+  "shared_sha": "77c858882ae4365ac9b96edc653d2de1676a2785",
+  "execution_sha": "4ef62d7796009e6baebe7f2bdf54695caa9e4792",
+  "config_sha256": "47e2677a7d433090ad1512a714cc485af421cc08279157137ca6b00d8f4a8478",
+  "matrix_sha256": "6298150d621d7a8c056650776797d96ab00d07fca5075e2a74a6a494a72c88fb",
+  "cells": 24,
+  "pairs": 12,
+  "reruns": 0,
+  "launch_allowed": false
+}

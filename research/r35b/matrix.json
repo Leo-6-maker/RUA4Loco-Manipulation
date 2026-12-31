@@ -1,0 +1,122 @@
+[
+  {
+    "run_id": "sync_F1_reference",
+    "family": "F1",
+    "transport": "reference",
+    "async_rt": false,
+    "delay_ms": 0,
+    "revoke": false
+  },
+  {
+    "run_id": "sync_F1_direct",
+    "family": "F1",
+    "transport": "direct",
+    "async_rt": false,
+    "delay_ms": 0,
+    "revoke": false
+  },
+  {
+    "run_id": "sync_F1_xr",
+    "family": "F1",
+    "transport": "xr",
+    "async_rt": false,
+    "delay_ms": 0,
+    "revoke": false
+  },
+  {
+    "run_id": "sync_F2_reference",
+    "family": "F2",
+    "transport": "reference",
+    "async_rt": false,
+    "delay_ms": 0,
+    "revoke": false
+  },
+  {
+    "run_id": "sync_F2_direct",
+    "family": "F2",
+    "transport": "direct",
+    "async_rt": false,
+    "delay_ms": 0,
+    "revoke": false
+  },
+  {
+    "run_id": "sync_F2_xr",
+    "family": "F2",
+    "transport": "xr",
+    "async_rt": false,
+    "delay_ms": 0,
+    "revoke": false
+  },
+  {
+    "run_id": "sync_F8_reference",
+    "family": "F8",
+    "transport": "reference",
+    "async_rt": false,
+    "delay_ms": 0,
+    "revoke": false
+  },
+  {
+    "run_id": "sync_F8_direct",
+    "family": "F8",
+    "transport": "direct",
+    "async_rt": false,
+    "delay_ms": 0,
+    "revoke": false
+  },
+  {
+    "run_id": "sync_F8_xr",
+    "family": "F8",
+    "transport": "xr",
+    "async_rt": false,
+    "delay_ms": 0,
+    "revoke": false
+  },
+  {
+    "run_id": "async_F1_direct_0",
+    "family": "F1",
+    "transport": "direct",
+    "async_rt": true,
+    "delay_ms": 0,
+    "revoke": false
+  },
+  {
+    "run_id": "async_F1_xr_0",
+    "family": "F1",
+    "transport": "xr",
+    "async_rt": true,
+    "delay_ms": 0,
+    "revoke": false
+  },
+  {
+    "run_id": "async_F1_direct_40",
+    "family": "F1",
+    "transport": "direct",
+    "async_rt": true,
+    "delay_ms": 40,
+    "revoke": false
+  },
+  {
+    "run_id": "async_F1_xr_40",
+    "family": "F1",
+    "transport": "xr",
+    "async_rt": true,
+    "delay_ms": 40,
+    "revoke": false
+  },
+  {
+    "run_id": "revoke_F1_sync",
+    "family": "F1",
+    "transport": "xr",
+    "async_rt": false,
+    "delay_ms": 0,
+    "revoke": true
+  },
+  {
+    "run_id": "revoke_F1_async",
+    "family": "F1",
+    "transport": "xr",
+    "async_rt": true,
+    "delay_ms": 0,
+    "revoke": true
+  }
+]

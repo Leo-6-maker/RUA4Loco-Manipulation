@@ -1,0 +1,178 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" width="1216" height="646" viewBox="0 0 1216 646" aria-labelledby="title desc">
+<title id="title">两次提前拒绝都发生在临界观测上</title>
+<desc id="desc">F4 换目标后，横轴为核验前最后 20 个不同图像源。蓝点是当时可见的物体位置误差，绿线为相应物理真值。</desc>
+<style>text{font-family:"Microsoft YaHei","Noto Sans CJK SC","PingFang SC",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect x="0" y="0" width="1216" height="646" rx="0" fill="#ffffff"/>
+<rect x="0" y="0" width="1216" height="6" rx="0" fill="#046853"/>
+<text x="40" y="38" fill="#046853" font-size="16" font-weight="700" text-anchor="start">RUA   /   R37     ·     终态核验   /   事后对照    ·    D08 与 V03</text>
+<text x="1176" y="38" fill="#476478" font-size="15" font-weight="500" text-anchor="end">Go2-X5     /     MuJoCo    ·    500 Hz</text>
+<text x="40" y="84" fill="#152e42" font-size="30" font-weight="700" text-anchor="start">两次提前拒绝都发生在临界观测上</text>
+<text x="40" y="118" fill="#476478" font-size="17" font-weight="400" text-anchor="start">F4 换目标后，横轴为核验前最后 20 个不同图像源。蓝点是当时可见的物体位置误差，绿线为相应物理真值。</text>
+<path d="M40,139L1176,139" stroke="#cddce4" stroke-width="1" fill="none"/>
+<text x="50" y="181" fill="#152e42" font-size="20" font-weight="700" text-anchor="start">D   #32    ·    C1</text>
+<text x="563" y="181" fill="#476478" font-size="15" font-weight="500" text-anchor="end">第 3493 拍   /   图像延迟 40 ms</text>
+<text x="75" y="415" fill="#476478" font-size="13" font-weight="500" text-anchor="end">0</text>
+<path d="M85,411L563,411" stroke="#dce9f1" stroke-width="1" fill="none"/>
+<text x="75" y="365" fill="#476478" font-size="13" font-weight="500" text-anchor="end">5</text>
+<path d="M85,361L563,361" stroke="#dce9f1" stroke-width="1" fill="none"/>
+<text x="75" y="315" fill="#476478" font-size="13" font-weight="500" text-anchor="end">10</text>
+<path d="M85,311L563,311" stroke="#dce9f1" stroke-width="1" fill="none"/>
+<text x="75" y="265" fill="#476478" font-size="13" font-weight="500" text-anchor="end">15</text>
+<path d="M85,261L563,261" stroke="#a53b20" stroke-width="1.5" fill="none"/>
+<text x="75" y="215" fill="#476478" font-size="13" font-weight="500" text-anchor="end">20</text>
+<path d="M85,211L563,211" stroke="#dce9f1" stroke-width="1" fill="none"/>
+<path d="M85,314.6261495411219L563,314.6261495411219" stroke="#046853" stroke-width="2" fill="none"/>
+<g><title>源拍 3470 · 4.595 mm</title>
+<circle cx="85.00" cy="365.05" r="4" fill="#355caa" />
+</g>
+<text x="85" y="438" fill="#476478" font-size="13" font-weight="500" text-anchor="middle">3470</text>
+<g><title>源拍 3471 · 8.260 mm</title>
+<circle cx="110.00" cy="328.40" r="4" fill="#355caa" />
+</g>
+<g><title>源拍 3472 · 11.091 mm</title>
+<circle cx="135.00" cy="300.09" r="4" fill="#355caa" />
+</g>
+<g><title>源拍 3473 · 10.854 mm</title>
+<circle cx="160.00" cy="302.46" r="4" fill="#355caa" />
+</g>
+<g><title>源拍 3474 · 13.820 mm</title>
+<circle cx="185.00" cy="272.80" r="4" fill="#355caa" />
+</g>
+<g><title>源拍 3475 · 9.253 mm</title>
+<circle cx="210.00" cy="318.47" r="4" fill="#355caa" />
+</g>
+<text x="210" y="438" fill="#476478" font-size="13" font-weight="500" text-anchor="middle">3475</text>
+<g><title>源拍 3476 · 11.723 mm</title>
+<circle cx="235.00" cy="293.77" r="4" fill="#355caa" />
+</g>
+<g><title>源拍 3477 · 15.200 mm</title>
+<circle cx="260.00" cy="259.00" r="4" fill="#a53b20" />
+</g>
+<g><title>源拍 3478 · 10.854 mm</title>
+<circle cx="285.00" cy="302.46" r="4" fill="#355caa" />
+</g>
+<g><title>源拍 3479 · 7.107 mm</title>
+<circle cx="310.00" cy="339.93" r="4" fill="#355caa" />
+</g>
+<g><title>源拍 3480 · 10.685 mm</title>
+<circle cx="335.00" cy="304.15" r="4" fill="#355caa" />
+</g>
+<text x="335" y="438" fill="#476478" font-size="13" font-weight="500" text-anchor="middle">3480</text>
+<g><title>源拍 3481 · 9.612 mm</title>
+<circle cx="360.00" cy="314.88" r="4" fill="#355caa" />
+</g>
+<g><title>源拍 3482 · 10.733 mm</title>
+<circle cx="385.00" cy="303.67" r="4" fill="#355caa" />
+</g>
+<g><title>源拍 3483 · 10.821 mm</title>
+<circle cx="410.00" cy="302.79" r="4" fill="#355caa" />
+</g>
+<g><title>源拍 3484 · 9.405 mm</title>
+<circle cx="435.00" cy="316.95" r="4" fill="#355caa" />
+</g>
+<g><title>源拍 3485 · 13.388 mm</title>
+<circle cx="460.00" cy="277.12" r="4" fill="#355caa" />
+</g>
+<text x="460" y="438" fill="#476478" font-size="13" font-weight="500" text-anchor="middle">3485</text>
+<g><title>源拍 3486 · 6.019 mm</title>
+<circle cx="485.00" cy="350.81" r="4" fill="#355caa" />
+</g>
+<g><title>源拍 3487 · 6.451 mm</title>
+<circle cx="510.00" cy="346.49" r="4" fill="#355caa" />
+</g>
+<g><title>源拍 3488 · 5.603 mm</title>
+<circle cx="535.00" cy="354.97" r="4" fill="#355caa" />
+</g>
+<g><title>源拍 3489 · 16.608 mm</title>
+<circle cx="560.00" cy="244.92" r="5" fill="#a53b20" />
+</g>
+<text x="560" y="438" fill="#476478" font-size="13" font-weight="500" text-anchor="middle">3489</text>
+<text x="70" y="469" fill="#046853" font-size="15" font-weight="600" text-anchor="start">实测 9.64 mm</text>
+<text x="226" y="469" fill="#a53b20" font-size="15" font-weight="600" text-anchor="start">当拍读数 16.61 mm</text>
+<text x="567" y="469" fill="#152e42" font-size="15" font-weight="600" text-anchor="end">最近五图 6.32 mm</text>
+<text x="627" y="181" fill="#152e42" font-size="20" font-weight="700" text-anchor="start">V   #10    ·    C2</text>
+<text x="1140" y="181" fill="#476478" font-size="15" font-weight="500" text-anchor="end">第 3238 拍   /   图像延迟 30 ms</text>
+<text x="652" y="415" fill="#476478" font-size="13" font-weight="500" text-anchor="end">0</text>
+<path d="M662,411L1140,411" stroke="#dce9f1" stroke-width="1" fill="none"/>
+<text x="652" y="365" fill="#476478" font-size="13" font-weight="500" text-anchor="end">5</text>
+<path d="M662,361L1140,361" stroke="#dce9f1" stroke-width="1" fill="none"/>
+<text x="652" y="315" fill="#476478" font-size="13" font-weight="500" text-anchor="end">10</text>
+<path d="M662,311L1140,311" stroke="#dce9f1" stroke-width="1" fill="none"/>
+<text x="652" y="265" fill="#476478" font-size="13" font-weight="500" text-anchor="end">15</text>
+<path d="M662,261L1140,261" stroke="#a53b20" stroke-width="1.5" fill="none"/>
+<text x="652" y="215" fill="#476478" font-size="13" font-weight="500" text-anchor="end">20</text>
+<path d="M662,211L1140,211" stroke="#dce9f1" stroke-width="1" fill="none"/>
+<path d="M662,326.79856679055746L1140,326.79856679055746" stroke="#046853" stroke-width="2" fill="none"/>
+<g><title>源拍 3216 · 7.162 mm</title>
+<circle cx="662.00" cy="339.38" r="4" fill="#355caa" />
+</g>
+<text x="662" y="438" fill="#476478" font-size="13" font-weight="500" text-anchor="middle">3216</text>
+<g><title>源拍 3217 · 4.582 mm</title>
+<circle cx="687.00" cy="365.18" r="4" fill="#355caa" />
+</g>
+<g><title>源拍 3218 · 7.709 mm</title>
+<circle cx="712.00" cy="333.91" r="4" fill="#355caa" />
+</g>
+<g><title>源拍 3219 · 7.880 mm</title>
+<circle cx="737.00" cy="332.20" r="4" fill="#355caa" />
+</g>
+<g><title>源拍 3220 · 8.898 mm</title>
+<circle cx="762.00" cy="322.02" r="4" fill="#355caa" />
+</g>
+<g><title>源拍 3221 · 5.554 mm</title>
+<circle cx="787.00" cy="355.46" r="4" fill="#355caa" />
+</g>
+<text x="787" y="438" fill="#476478" font-size="13" font-weight="500" text-anchor="middle">3221</text>
+<g><title>源拍 3222 · 12.452 mm</title>
+<circle cx="812.00" cy="286.48" r="4" fill="#355caa" />
+</g>
+<g><title>源拍 3223 · 10.591 mm</title>
+<circle cx="837.00" cy="305.09" r="4" fill="#355caa" />
+</g>
+<g><title>源拍 3224 · 8.625 mm</title>
+<circle cx="862.00" cy="324.75" r="4" fill="#355caa" />
+</g>
+<g><title>源拍 3225 · 13.495 mm</title>
+<circle cx="887.00" cy="276.05" r="4" fill="#355caa" />
+</g>
+<g><title>源拍 3226 · 12.263 mm</title>
+<circle cx="912.00" cy="288.37" r="4" fill="#355caa" />
+</g>
+<text x="912" y="438" fill="#476478" font-size="13" font-weight="500" text-anchor="middle">3226</text>
+<g><title>源拍 3227 · 8.929 mm</title>
+<circle cx="937.00" cy="321.71" r="4" fill="#355caa" />
+</g>
+<g><title>源拍 3228 · 15.263 mm</title>
+<circle cx="962.00" cy="258.37" r="4" fill="#a53b20" />
+</g>
+<g><title>源拍 3229 · 15.243 mm</title>
+<circle cx="987.00" cy="258.57" r="4" fill="#a53b20" />
+</g>
+<g><title>源拍 3230 · 9.310 mm</title>
+<circle cx="1012.00" cy="317.90" r="4" fill="#355caa" />
+</g>
+<g><title>源拍 3231 · 7.613 mm</title>
+<circle cx="1037.00" cy="334.87" r="4" fill="#355caa" />
+</g>
+<text x="1037" y="438" fill="#476478" font-size="13" font-weight="500" text-anchor="middle">3231</text>
+<g><title>源拍 3232 · 6.208 mm</title>
+<circle cx="1062.00" cy="348.92" r="4" fill="#355caa" />
+</g>
+<g><title>源拍 3233 · 9.707 mm</title>
+<circle cx="1087.00" cy="313.93" r="4" fill="#355caa" />
+</g>
+<g><title>源拍 3234 · 7.369 mm</title>
+<circle cx="1112.00" cy="337.31" r="4" fill="#355caa" />
+</g>
+<g><title>源拍 3235 · 15.779 mm</title>
+<circle cx="1137.00" cy="253.21" r="5" fill="#a53b20" />
+</g>
+<text x="1137" y="438" fill="#476478" font-size="13" font-weight="500" text-anchor="middle">3235</text>
+<text x="647" y="469" fill="#046853" font-size="15" font-weight="600" text-anchor="start">实测 8.42 mm</text>
+<text x="803" y="469" fill="#a53b20" font-size="15" font-weight="600" text-anchor="start">当拍读数 15.78 mm</text>
+<text x="1144" y="469" fill="#152e42" font-size="15" font-weight="600" text-anchor="end">最近五图 7.79 mm</text>
+<path d="M40,497L1176,497" stroke="#cddce4" stroke-width="1" fill="none"/>
+<text x="40" y="533" fill="#152e42" font-size="16" font-weight="600" text-anchor="start">纵轴为水平误差，单位 mm。红线为 15 mm，红点为超过这一门槛的单帧观测。</text>
+<text x="40" y="569" fill="#476478" font-size="15" font-weight="400" text-anchor="start">两次核验时物体都已连续 200 ms 达标。五图读数取最近五个不同图像源的坐标中位数，其他条件保持原值。</text>
+<text x="40" y="604" fill="#476478" font-size="15" font-weight="400" text-anchor="start">两次实际轨迹均在 42 秒前结束。图中没有替代分支的物理结果，不能将两次拒绝计作可救回的交付。</text>
+</svg>

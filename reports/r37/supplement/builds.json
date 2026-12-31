@@ -1,0 +1,210 @@
+{
+  "base": "61cbcd58611b7e6d06c4a7ce7261194429934752",
+  "branch": "research/r37-progress-codex",
+  "records": [
+    {
+      "build": {
+        "conclusion": "success",
+        "created_at": "2026-12-29T04:53:29Z",
+        "event": "push",
+        "head_branch": "research/r37-progress-codex",
+        "head_sha": "61cbcd58611b7e6d06c4a7ce7261194429934752",
+        "html_url": "https://github.com/Leo-6-maker/RUA4Loco-Manipulation/actions/runs/52452146409",
+        "id": 52452146409,
+        "path": ".github/workflows/ci.yml",
+        "status": "completed",
+        "updated_at": "2026-12-29T04:54:32Z"
+      },
+      "commit_utc": "2026-12-29T04:53:24+00:00",
+      "sha": "61cbcd58611b7e6d06c4a7ce7261194429934752"
+    },
+    {
+      "build": {
+        "conclusion": "success",
+        "created_at": "2026-12-29T06:23:21Z",
+        "event": "push",
+        "head_branch": "research/r37-progress-codex",
+        "head_sha": "693ab6eca3b6b740d414c17ae715b73399656916",
+        "html_url": "https://github.com/Leo-6-maker/RUA4Loco-Manipulation/actions/runs/52463925825",
+        "id": 52463925825,
+        "path": ".github/workflows/ci.yml",
+        "status": "completed",
+        "updated_at": "2026-12-29T06:24:13Z"
+      },
+      "commit_utc": "2026-12-29T06:23:16+00:00",
+      "sha": "693ab6eca3b6b740d414c17ae715b73399656916"
+    },
+    {
+      "build": {
+        "conclusion": "success",
+        "created_at": "2026-12-29T06:25:38Z",
+        "event": "push",
+        "head_branch": "research/r37-progress-codex",
+        "head_sha": "69de711aaedec0c7ff857a5a0c2ccdb6aa736a2f",
+        "html_url": "https://github.com/Leo-6-maker/RUA4Loco-Manipulation/actions/runs/52464243443",
+        "id": 52464243443,
+        "path": ".github/workflows/ci.yml",
+        "status": "completed",
+        "updated_at": "2026-12-29T06:26:39Z"
+      },
+      "commit_utc": "2026-12-29T06:25:33+00:00",
+      "sha": "69de711aaedec0c7ff857a5a0c2ccdb6aa736a2f"
+    },
+    {
+      "build": {
+        "conclusion": "success",
+        "created_at": "2026-12-29T06:32:26Z",
+        "event": "push",
+        "head_branch": "research/r37-progress-codex",
+        "head_sha": "10dddc97bd4b99ff4a51ea405eb45650c5391c70",
+        "html_url": "https://github.com/Leo-6-maker/RUA4Loco-Manipulation/actions/runs/52465174132",
+        "id": 52465174132,
+        "path": ".github/workflows/ci.yml",
+        "status": "completed",
+        "updated_at": "2026-12-29T06:33:15Z"
+      },
+      "commit_utc": "2026-12-29T06:32:18+00:00",
+      "sha": "10dddc97bd4b99ff4a51ea405eb45650c5391c70"
+    },
+    {
+      "build": null,
+      "commit_utc": "2026-12-29T06:39:04+00:00",
+      "sha": "4fbc80afce932588c5fc01bb7011635a2dfbb185"
+    },
+    {
+      "build": {
+        "conclusion": "success",
+        "created_at": "2026-12-29T06:47:00Z",
+        "event": "push",
+        "head_branch": "research/r37-progress-codex",
+        "head_sha": "6a831109c083a105f0ba8962e1c207058fc4dcbf",
+        "html_url": "https://github.com/Leo-6-maker/RUA4Loco-Manipulation/actions/runs/52467185892",
+        "id": 52467185892,
+        "path": ".github/workflows/ci.yml",
+        "status": "completed",
+        "updated_at": "2026-12-29T06:47:56Z"
+      },
+      "commit_utc": "2026-12-29T06:46:52+00:00",
+      "sha": "6a831109c083a105f0ba8962e1c207058fc4dcbf"
+    },
+    {
+      "build": {
+        "conclusion": "success",
+        "created_at": "2026-12-29T06:59:52Z",
+        "event": "push",
+        "head_branch": "research/r37-progress-codex",
+        "head_sha": "23f695579088109e7ff9226c5ae7341074333be2",
+        "html_url": "https://github.com/Leo-6-maker/RUA4Loco-Manipulation/actions/runs/52468933915",
+        "id": 52468933915,
+        "path": ".github/workflows/ci.yml",
+        "status": "completed",
+        "updated_at": "2026-12-29T07:00:53Z"
+      },
+      "commit_utc": "2026-12-29T06:59:44+00:00",
+      "sha": "23f695579088109e7ff9226c5ae7341074333be2"
+    },
+    {
+      "build": {
+        "conclusion": "success",
+        "created_at": "2026-12-29T07:14:18Z",
+        "event": "push",
+        "head_branch": "research/r37-progress-codex",
+        "head_sha": "3e1c8a6cef2cef59de00ce788d2016c5770012d7",
+        "html_url": "https://github.com/Leo-6-maker/RUA4Loco-Manipulation/actions/runs/52471015640",
+        "id": 52471015640,
+        "path": ".github/workflows/ci.yml",
+        "status": "completed",
+        "updated_at": "2026-12-29T07:15:09Z"
+      },
+      "commit_utc": "2026-12-29T07:14:12+00:00",
+      "sha": "3e1c8a6cef2cef59de00ce788d2016c5770012d7"
+    },
+    {
+      "build": null,
+      "commit_utc": "2026-12-29T07:15:37+00:00",
+      "sha": "d5971be3b5f6aeee70eb241d10813ff6300b1f55"
+    },
+    {
+      "build": {
+        "conclusion": "success",
+        "created_at": "2026-12-29T07:17:43Z",
+        "event": "push",
+        "head_branch": "research/r37-progress-codex",
+        "head_sha": "247cd05280b950127368ca9a0b8f34f69ccd838f",
+        "html_url": "https://github.com/Leo-6-maker/RUA4Loco-Manipulation/actions/runs/52471511486",
+        "id": 52471511486,
+        "path": ".github/workflows/ci.yml",
+        "status": "completed",
+        "updated_at": "2026-12-29T07:18:37Z"
+      },
+      "commit_utc": "2026-12-29T07:17:38+00:00",
+      "sha": "247cd05280b950127368ca9a0b8f34f69ccd838f"
+    },
+    {
+      "build": {
+        "conclusion": "success",
+        "created_at": "2026-12-29T07:28:51Z",
+        "event": "push",
+        "head_branch": "research/r37-progress-codex",
+        "head_sha": "929cef6907e1c4e89e6df7bfad59f7f3c965b11d",
+        "html_url": "https://github.com/Leo-6-maker/RUA4Loco-Manipulation/actions/runs/52473110561",
+        "id": 52473110561,
+        "path": ".github/workflows/ci.yml",
+        "status": "completed",
+        "updated_at": "2026-12-29T07:29:47Z"
+      },
+      "commit_utc": "2026-12-29T07:28:45+00:00",
+      "sha": "929cef6907e1c4e89e6df7bfad59f7f3c965b11d"
+    },
+    {
+      "build": {
+        "conclusion": "success",
+        "created_at": "2026-12-29T07:33:10Z",
+        "event": "push",
+        "head_branch": "research/r37-progress-codex",
+        "head_sha": "fc4d9978f952283ea818f9858c9fdf103c49c32c",
+        "html_url": "https://github.com/Leo-6-maker/RUA4Loco-Manipulation/actions/runs/52473732386",
+        "id": 52473732386,
+        "path": ".github/workflows/ci.yml",
+        "status": "completed",
+        "updated_at": "2026-12-29T07:34:07Z"
+      },
+      "commit_utc": "2026-12-29T07:33:04+00:00",
+      "sha": "fc4d9978f952283ea818f9858c9fdf103c49c32c"
+    },
+    {
+      "build": {
+        "conclusion": "success",
+        "created_at": "2026-12-29T07:38:57Z",
+        "event": "push",
+        "head_branch": "research/r37-progress-codex",
+        "head_sha": "0d3967e1af9824530aba834d010a97f16ee1f17c",
+        "html_url": "https://github.com/Leo-6-maker/RUA4Loco-Manipulation/actions/runs/52474555843",
+        "id": 52474555843,
+        "path": ".github/workflows/ci.yml",
+        "status": "completed",
+        "updated_at": "2026-12-29T07:40:01Z"
+      },
+      "commit_utc": "2026-12-29T07:38:52+00:00",
+      "sha": "0d3967e1af9824530aba834d010a97f16ee1f17c"
+    },
+    {
+      "build": {
+        "conclusion": "success",
+        "created_at": "2026-12-29T07:44:33Z",
+        "event": "push",
+        "head_branch": "research/r37-progress-codex",
+        "head_sha": "0a36613172f18113429e2ffd8fc2fdf1ea1844bd",
+        "html_url": "https://github.com/Leo-6-maker/RUA4Loco-Manipulation/actions/runs/52475341427",
+        "id": 52475341427,
+        "path": ".github/workflows/ci.yml",
+        "status": "completed",
+        "updated_at": "2026-12-29T07:45:35Z"
+      },
+      "commit_utc": "2026-12-29T07:44:27+00:00",
+      "sha": "0a36613172f18113429e2ffd8fc2fdf1ea1844bd"
+    }
+  ],
+  "repository": "Leo-6-maker/RUA4Loco-Manipulation",
+  "through": "0a36613172f18113429e2ffd8fc2fdf1ea1844bd"
+}

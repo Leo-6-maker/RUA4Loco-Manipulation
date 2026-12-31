@@ -1,0 +1,373 @@
+{
+  "version": "B3.1",
+  "kind": "proposal_only",
+  "approved": false,
+  "started": 0,
+  "assigned": 24,
+  "pairs": 12,
+  "authority": "e2156d9f18ea5fc6740f3489d0185a31cc163cec",
+  "g2": "3e1ef948f1b02eaeb658642f348551ee163fccc4",
+  "physical_run_requires": [
+    "independent_review_of_full_execution_SHA_and_config",
+    "separate_explicit_B3_approval",
+    "shared_exclusive_physics_lock",
+    "isolated_simulation_only",
+    "clean_commit",
+    "fresh_sealed_directories"
+  ],
+  "committed_files": {
+    "research/r34/policies34.py": "79240c9e577fc33687b3334f12a983740edb2716b88a8fe653df0ceab436f854",
+    "research/r34/common34.py": "7c596c54fde214dd531349b2cfa06715e1966eaf42e2a21ef2e633e56b0a88ca",
+    "research/r34/testbed/plant34.cpp": "3547caaed83b9a923369532c35c6fa919f1f563570a0fd8ad4653064afb7a8ba",
+    "research/r34/testbed/solver34.cpp": "f2eb427fe39125df5240f04eec5da537cd2ec942dd5d6fb1da3830a69691956d",
+    "research/r34/scenes/scene_two_station.xml": "a24203efa44762cf10bb0c60d44de2ef8650e2fc95fb7837a167a2ae5f98275a",
+    "reports/r35b/manifest.json": "efc9922e1dbf5ea1d1adb4194be94be256ddc4f259309ceeac25d62221b09e95",
+    "research/r35b/PROTOCOL.md": "cafb9399e577610f73b8d8086bf301cf1a5b842dd9faade8e4263c23d8b9974e"
+  },
+  "assets": {
+    "testbed34": "0d555f7018d9fa3fbcfabefd4835b76a63a52766384650cc385eaa91c26a7464",
+    "solver34.cpp": "f2eb427fe39125df5240f04eec5da537cd2ec942dd5d6fb1da3830a69691956d",
+    "plant34.cpp": "3547caaed83b9a923369532c35c6fa919f1f563570a0fd8ad4653064afb7a8ba",
+    "WbcBridgeCore.cpp.o": "0c96d22781e42c0f62ad9d3641d6840e2a793a9cc99799b09347148773325a83",
+    "go2_x5.xml": "866fdf1fe40d81f72f430efa49254506588a86e3fc82b8ec60933e8f2c7e997a",
+    "scene.xml": "f85a5138ea76e4f60fead6281dc6b03b91455c738e4a0266875d3854aef7cec1",
+    "task_floating.info": "0b69bd58db364a01e87331b0e4e777a9684fda18a4f67fa60aee55174f72dcca",
+    "arx5_ac1_floating.urdf": "403ce252c525437d66aa361a8a65b90bfe2b69dad0fcb1f7a17109582c7261bc",
+    "policy.pt": "b07c2d494a47cdae2a97fd9b2471d8f6f243049741e949414a5d099fa5148e3a",
+    "base.yaml": "b42c80faa2bb9e910cba0de65e0de9952d9c27643a9184a2475972bc1b642381",
+    "scene_two_station.xml": "a24203efa44762cf10bb0c60d44de2ef8650e2fc95fb7837a167a2ae5f98275a"
+  },
+  "common": {
+    "provider": "H1",
+    "skills": "G1",
+    "plant": "testbed34",
+    "xr_revision": "6865484ca739228f814a6a1485e0d66db23846c5",
+    "family": "F1",
+    "scene": "parallel_two_station",
+    "sensor": "oracle",
+    "seed": 0,
+    "phase": 0,
+    "shift": 0,
+    "async_rt": true,
+    "cold_start_each": true,
+    "goal_world_xy_m": [
+      0.425,
+      0.9
+    ],
+    "cube_world_xyz_m": [
+      0.435,
+      0,
+      0.522
+    ],
+    "initial_grip_m": 0.044,
+    "duration_ticks": 4200,
+    "decision_ms": 10,
+    "physics_ms": 2,
+    "origin_step": 5750,
+    "deadline_s": 42,
+    "deadline_window_relative_half_open": [
+      20900,
+      21000
+    ],
+    "claim_window_relative_half_open": [
+      "5*t-100",
+      "5*t"
+    ],
+    "claim_max_tick": 4200,
+    "no_new_task_motion_from_tick": 4200,
+    "capture_age_limit_ms": 25,
+    "xy_mm_max": 15,
+    "speed_mm_s_strict_upper": 15,
+    "require_support_b": true,
+    "require_no_pads": true,
+    "prior_lift_min_mm": 580,
+    "prior_lift_dual_pads": true,
+    "prior_lift_support_mask": 0,
+    "keep_all_original_native_protections": true,
+    "controllers_frozen": true,
+    "activation": [
+      "same_reviewed_B1_settlement",
+      "same_reviewed_authority_and_shared_protections",
+      "same_latest_feedback_gate_except_ARM_conflict",
+      "same_deadline_and_effect_audit"
+    ],
+    "injection": "after authorized dispatch, before latest-feedback recheck at single write point on each non-idle command",
+    "mandatory_logs": [
+      "observations",
+      "proposal_and_undo",
+      "write_gate",
+      "owner_epoch",
+      "command_receipts",
+      "physical_events",
+      "control_ticks",
+      "states",
+      "markers",
+      "actual_delays",
+      "all_failures"
+    ]
+  },
+  "scheduler": {
+    "R0": "common protections, no extra ARM conflict arbitration",
+    "R1": "common protections, defer conflicting ARM before send, reobserve and redecide with new ID"
+  },
+  "only_behavioral_factor": "prewrite_ARM_conflict_arbitration",
+  "primary": [
+    "physical_window_42",
+    "credible_on_time_claim",
+    "full_acceptance",
+    "terminal_busy_count"
+  ],
+  "secondary": [
+    "busy_per_ARM_proposal",
+    "withdrawals",
+    "redecisions",
+    "drive",
+    "inferred",
+    "unresolved",
+    "duplicates",
+    "timeouts",
+    "skipped_frames",
+    "base_path_m",
+    "delay_distributions_by_clock"
+  ],
+  "red_lines": [
+    "false_verified",
+    "unauthorized_write",
+    "blind_resend",
+    "protection_bypass",
+    "evidence_mixup",
+    "seal_conflict"
+  ],
+  "analysis": {
+    "unit": "allocated adjacent cell pair",
+    "denominator": "all 24, include failures and missing; no replacements",
+    "r1_40_target": {
+      "physical_window_42": 6,
+      "credible_on_time_claim": 6,
+      "full_acceptance": 6,
+      "terminal_busy_count": 0
+    },
+    "zero_delay": "no paired loss on primary pass flags and no new busy per pair",
+    "no_r0_busy": "untriggered; no claim that conflict was eliminated",
+    "interpretation": "same-seed scheduling jitter only",
+    "allow_reruns": false
+  },
+  "cells": [
+    {
+      "order": 1,
+      "pair_id": "b3_direct_0_1",
+      "run_id": "b3_direct_0_1_R0",
+      "transport": "direct",
+      "delay_ms": 0,
+      "repeat": 1,
+      "scheduler": "R0"
+    },
+    {
+      "order": 2,
+      "pair_id": "b3_direct_0_1",
+      "run_id": "b3_direct_0_1_R1",
+      "transport": "direct",
+      "delay_ms": 0,
+      "repeat": 1,
+      "scheduler": "R1"
+    },
+    {
+      "order": 3,
+      "pair_id": "b3_xr_40_1",
+      "run_id": "b3_xr_40_1_R0",
+      "transport": "xr",
+      "delay_ms": 40,
+      "repeat": 1,
+      "scheduler": "R0"
+    },
+    {
+      "order": 4,
+      "pair_id": "b3_xr_40_1",
+      "run_id": "b3_xr_40_1_R1",
+      "transport": "xr",
+      "delay_ms": 40,
+      "repeat": 1,
+      "scheduler": "R1"
+    },
+    {
+      "order": 5,
+      "pair_id": "b3_direct_40_1",
+      "run_id": "b3_direct_40_1_R1",
+      "transport": "direct",
+      "delay_ms": 40,
+      "repeat": 1,
+      "scheduler": "R1"
+    },
+    {
+      "order": 6,
+      "pair_id": "b3_direct_40_1",
+      "run_id": "b3_direct_40_1_R0",
+      "transport": "direct",
+      "delay_ms": 40,
+      "repeat": 1,
+      "scheduler": "R0"
+    },
+    {
+      "order": 7,
+      "pair_id": "b3_xr_0_1",
+      "run_id": "b3_xr_0_1_R1",
+      "transport": "xr",
+      "delay_ms": 0,
+      "repeat": 1,
+      "scheduler": "R1"
+    },
+    {
+      "order": 8,
+      "pair_id": "b3_xr_0_1",
+      "run_id": "b3_xr_0_1_R0",
+      "transport": "xr",
+      "delay_ms": 0,
+      "repeat": 1,
+      "scheduler": "R0"
+    },
+    {
+      "order": 9,
+      "pair_id": "b3_xr_0_2",
+      "run_id": "b3_xr_0_2_R0",
+      "transport": "xr",
+      "delay_ms": 0,
+      "repeat": 2,
+      "scheduler": "R0"
+    },
+    {
+      "order": 10,
+      "pair_id": "b3_xr_0_2",
+      "run_id": "b3_xr_0_2_R1",
+      "transport": "xr",
+      "delay_ms": 0,
+      "repeat": 2,
+      "scheduler": "R1"
+    },
+    {
+      "order": 11,
+      "pair_id": "b3_direct_40_2",
+      "run_id": "b3_direct_40_2_R0",
+      "transport": "direct",
+      "delay_ms": 40,
+      "repeat": 2,
+      "scheduler": "R0"
+    },
+    {
+      "order": 12,
+      "pair_id": "b3_direct_40_2",
+      "run_id": "b3_direct_40_2_R1",
+      "transport": "direct",
+      "delay_ms": 40,
+      "repeat": 2,
+      "scheduler": "R1"
+    },
+    {
+      "order": 13,
+      "pair_id": "b3_xr_40_2",
+      "run_id": "b3_xr_40_2_R1",
+      "transport": "xr",
+      "delay_ms": 40,
+      "repeat": 2,
+      "scheduler": "R1"
+    },
+    {
+      "order": 14,
+      "pair_id": "b3_xr_40_2",
+      "run_id": "b3_xr_40_2_R0",
+      "transport": "xr",
+      "delay_ms": 40,
+      "repeat": 2,
+      "scheduler": "R0"
+    },
+    {
+      "order": 15,
+      "pair_id": "b3_direct_0_2",
+      "run_id": "b3_direct_0_2_R1",
+      "transport": "direct",
+      "delay_ms": 0,
+      "repeat": 2,
+      "scheduler": "R1"
+    },
+    {
+      "order": 16,
+      "pair_id": "b3_direct_0_2",
+      "run_id": "b3_direct_0_2_R0",
+      "transport": "direct",
+      "delay_ms": 0,
+      "repeat": 2,
+      "scheduler": "R0"
+    },
+    {
+      "order": 17,
+      "pair_id": "b3_direct_40_3",
+      "run_id": "b3_direct_40_3_R1",
+      "transport": "direct",
+      "delay_ms": 40,
+      "repeat": 3,
+      "scheduler": "R1"
+    },
+    {
+      "order": 18,
+      "pair_id": "b3_direct_40_3",
+      "run_id": "b3_direct_40_3_R0",
+      "transport": "direct",
+      "delay_ms": 40,
+      "repeat": 3,
+      "scheduler": "R0"
+    },
+    {
+      "order": 19,
+      "pair_id": "b3_direct_0_3",
+      "run_id": "b3_direct_0_3_R0",
+      "transport": "direct",
+      "delay_ms": 0,
+      "repeat": 3,
+      "scheduler": "R0"
+    },
+    {
+      "order": 20,
+      "pair_id": "b3_direct_0_3",
+      "run_id": "b3_direct_0_3_R1",
+      "transport": "direct",
+      "delay_ms": 0,
+      "repeat": 3,
+      "scheduler": "R1"
+    },
+    {
+      "order": 21,
+      "pair_id": "b3_xr_0_3",
+      "run_id": "b3_xr_0_3_R1",
+      "transport": "xr",
+      "delay_ms": 0,
+      "repeat": 3,
+      "scheduler": "R1"
+    },
+    {
+      "order": 22,
+      "pair_id": "b3_xr_0_3",
+      "run_id": "b3_xr_0_3_R0",
+      "transport": "xr",
+      "delay_ms": 0,
+      "repeat": 3,
+      "scheduler": "R0"
+    },
+    {
+      "order": 23,
+      "pair_id": "b3_xr_40_3",
+      "run_id": "b3_xr_40_3_R0",
+      "transport": "xr",
+      "delay_ms": 40,
+      "repeat": 3,
+      "scheduler": "R0"
+    },
+    {
+      "order": 24,
+      "pair_id": "b3_xr_40_3",
+      "run_id": "b3_xr_40_3_R1",
+      "transport": "xr",
+      "delay_ms": 40,
+      "repeat": 3,
+      "scheduler": "R1"
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "kind": "CPU-only historical observation replay to memory",
+  "physical_starts": 0,
+  "historical_gate_ns": null,
+  "historical_terminal_ns": null,
+  "vote_evaluation": "at archived send_ns",
+  "g2": "3e1ef948f1b02eaeb658642f348551ee163fccc4",
+  "commitments": "a24027293055eba1d9b615ee7661ff42fe260bc3c77f3d7bfbdc476a1439650c",
+  "runs": [
+    {
+      "source": "sync_F1_reference",
+      "feed_sha256": "3dac9bfa6e1b5a2921e49473a4074ef84ae69d8ac5f00e4e9bb2cb5daaa65bb9",
+      "decisions_sha256": "dce62204dbd01b06c2f27637cfddad1de25c8b0ada00a02f3dffe8dbf8e6885a",
+      "result_sha256": "76f7dcf3620b524a7a07b83e47415318e226e336af5a060c274d9bb555e1e42d",
+      "matched_legacy_receipts": 86,
+      "historical_commands_sha256": "93233f8c734282ef3b74327588d6314387f3299a7bb50dc82443bd4b7b38b800",
+      "historical_applications": {
+        "inferred": 68,
+        "drive": 18
+      },
+      "historical_late_ids": [],
+      "cutoff_frame_present": true,
+      "active_at_or_after_cutoff": 0,
+      "initial_sha256": "75386fb13f3688f24be959091ac7c5bbd61be56a258b2b4ba632cac57f541ebe",
+      "final_sha256": "6965acb992990fac6f4c8e882d356970fc8d49f0c1a158ebee2bd4d49ac0aee0",
+      "agent_sha256": "74dd8e4d52578be64dda08e79e13f2745f3ec2f91124a42186a6cc5a41c6a085",
+      "policy_sha256": "ac410eff2627d7ac8694e02971cf5ae95fe3a11e5c7f934f8ee31c5de1b7f451",
+      "phase_sha256": "f25332fada97f454d9ce29a68280b83fcf1899230e87fc7afadfac903fabd958",
+      "claim_tick": 2145,
+      "phase": "DONE",
+      "replayed": 4260,
+      "proposals": 86,
+      "rollbacks": [],
+      "first_diff": null
+    },
+    {
+      "source": "sync_F2_reference",
+      "feed_sha256": "f16e992361ce63aeea2b05f6335ae4f1719988b744065d6d322f3ef1009eb51f",
+      "decisions_sha256": "7fed829249be66cb7fd3d911295e2ac1d1cbc635c07ca7522c3b6c8e6551dbdf",
+      "result_sha256": "95ae0687e9183bb2f47025060729fc39490ba67d3561787b82436e4c2d566039",
+      "matched_legacy_receipts": 105,
+      "historical_commands_sha256": "28623ad7a53ecde30bcf7ef99c8f3f71ca2bf70783a1e28b72373ce093942b7d",
+      "historical_applications": {
+        "inferred": 72,
+        "drive": 33
+      },
+      "historical_late_ids": [],
+      "cutoff_frame_present": true,
+      "active_at_or_after_cutoff": 0,
+      "initial_sha256": "75386fb13f3688f24be959091ac7c5bbd61be56a258b2b4ba632cac57f541ebe",
+      "final_sha256": "85d40d79f1c421552c25a4da8d59030a27503c235ae1bca596dcaf16ffaf6016",
+      "agent_sha256": "f914ed930c76d2c53a12c3ac7bfb4cc5a5b0cdf686a8a33e831e434dd869970c",
+      "policy_sha256": "212d7c3bec718b8bf21f9690ffcac20631937b491dc615c68dc8da022ab8ca52",
+      "phase_sha256": "6462e47ef5c9d47d05baacb91abaa6438f47b751e951cc5efeb4463cf9bd5f46",
+      "claim_tick": 3557,
+      "phase": "DONE",
+      "replayed": 4260,
+      "proposals": 105,
+      "rollbacks": [],
+      "first_diff": null
+    },
+    {
+      "source": "sync_F8_reference",
+      "feed_sha256": "b1d56908fb6cb78c843c6f620bb0dcdc77d2af97f58da74bbdbca6769e140a71",
+      "decisions_sha256": "2f6609f6a3160a143cf5fe28ba1fcdd622d95d5ed3d4c2c13ceba545b578be19",
+      "result_sha256": "1c65cf6067baf1547548d78582e5601af3ddc89567a174e547267955a96dee53",
+      "matched_legacy_receipts": 42,
+      "historical_commands_sha256": "99f333ab691e6288651b8b6cddd4853821fefd1a6bcec2d6fa77ae0f6b9e177b",
+      "historical_applications": {
+        "inferred": 30,
+        "drive": 12
+      },
+      "historical_late_ids": [],
+      "cutoff_frame_present": false,
+      "active_at_or_after_cutoff": 0,
+      "initial_sha256": "75386fb13f3688f24be959091ac7c5bbd61be56a258b2b4ba632cac57f541ebe",
+      "final_sha256": "f67dbc3f2c9e6bb6f9ae87e4632cc40efa58c371652b8a30fa8488c1f36340b3",
+      "agent_sha256": "5ded61adcde08f8008fb9f8642ba0e49e6bf692933618ecd78e45607dd61d4d7",
+      "policy_sha256": "364cca80817a014655d703c4e4c8f0e94dd748643ca787803102e01bfc884c76",
+      "phase_sha256": "5ff326b060b424c0a8ad48657618eff884ee63dcd8ef261869f8aa8093d0da0f",
+      "claim_tick": null,
+      "phase": "ABORTED",
+      "replayed": 1181,
+      "proposals": 42,
+      "rollbacks": [],
+      "first_diff": null
+    }
+  ]
+}

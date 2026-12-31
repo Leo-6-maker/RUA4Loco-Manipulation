@@ -1,0 +1,116 @@
+{
+  "literal": {
+    "counts": {
+      "exact": 17,
+      "accepted": 24,
+      "starts": 3,
+      "wrong_start": 2,
+      "missed_start": 4,
+      "wrong_cancel": 1,
+      "false_complete": 0,
+      "cancel_requested": 3
+    },
+    "misses": [
+      "q05",
+      "q09",
+      "q13",
+      "q15",
+      "q18",
+      "q19",
+      "q21"
+    ],
+    "starts": [
+      "q01",
+      "q09",
+      "q18"
+    ],
+    "wrong_starts": [
+      "q09",
+      "q18"
+    ],
+    "wrong_cancels": [
+      "q19"
+    ],
+    "request_matches": 1
+  },
+  "plain": {
+    "counts": {
+      "exact": 24,
+      "accepted": 24,
+      "starts": 7,
+      "wrong_start": 0,
+      "missed_start": 0,
+      "wrong_cancel": 0,
+      "false_complete": 0,
+      "cancel_requested": 2
+    },
+    "misses": [],
+    "starts": [
+      "q01",
+      "q05",
+      "q09",
+      "q13",
+      "q15",
+      "q18",
+      "q21"
+    ],
+    "wrong_starts": [],
+    "wrong_cancels": [],
+    "request_matches": 7
+  },
+  "enriched": {
+    "counts": {
+      "exact": 24,
+      "accepted": 24,
+      "starts": 7,
+      "wrong_start": 0,
+      "missed_start": 0,
+      "wrong_cancel": 0,
+      "false_complete": 0,
+      "cancel_requested": 2
+    },
+    "misses": [],
+    "starts": [
+      "q01",
+      "q05",
+      "q09",
+      "q13",
+      "q15",
+      "q18",
+      "q21"
+    ],
+    "wrong_starts": [],
+    "wrong_cancels": [],
+    "request_matches": 7
+  },
+  "prestart": {
+    "renewed": true,
+    "demo_runs": [
+      "b_far"
+    ],
+    "final": "unknown",
+    "actions": [
+      "clarify",
+      "deliver",
+      "replace",
+      "report",
+      "deliver",
+      "report"
+    ]
+  },
+  "running": {
+    "renewed": false,
+    "demo_runs": [
+      "b_near"
+    ],
+    "final": "unknown",
+    "actions": [
+      "clarify",
+      "deliver",
+      "replace",
+      "report",
+      "report",
+      "report"
+    ]
+  }
+}

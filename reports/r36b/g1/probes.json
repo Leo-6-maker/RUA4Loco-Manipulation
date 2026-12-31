@@ -1,0 +1,825 @@
+{
+  "busy": {
+    "busy_ticks": 45,
+    "descent": {
+      "accepted": null,
+      "active_tick": 2629,
+      "cid": 1005,
+      "complete": null,
+      "epoch": 1,
+      "first_drive_step": null,
+      "ref_delta_m": [
+        0.01400000000000001,
+        -0.002650000000000002,
+        -0.02145999999999989
+      ],
+      "start_xyz_m": [
+        0.425,
+        0.9,
+        0.5448
+      ],
+      "tick": 2628,
+      "version": 1
+    },
+    "next_z": 0.544350000000002,
+    "streak": 56,
+    "withdrawn": 1006
+  },
+  "fixed_geometries": {
+    "FX01": {
+      "B1": [
+        {
+          "after": {
+            "attempts": 0,
+            "cid": 1005,
+            "goal": [
+              0.425,
+              0.9
+            ],
+            "last_cmd": 2628,
+            "phase": "DESCEND_PLACE",
+            "phase_enter": 2336,
+            "sent": false,
+            "sub_iters": 5,
+            "walk": 0
+          },
+          "before": {
+            "attempts": 0,
+            "cid": 1004,
+            "goal": [
+              0.425,
+              0.9
+            ],
+            "last_cmd": 2583,
+            "phase": "DESCEND_PLACE",
+            "phase_enter": 2336,
+            "sent": false,
+            "sub_iters": 4,
+            "walk": 0
+          },
+          "epoch": 1,
+          "packet": [
+            1.0,
+            1005.0,
+            1.0,
+            0.01400000000000001,
+            -0.002650000000000002,
+            -0.02145999999999989,
+            0.45,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "target": 1,
+          "tick": 2628
+        }
+      ],
+      "H1": [
+        {
+          "after": {
+            "attempts": 0,
+            "cid": 1005,
+            "goal": [
+              0.425,
+              0.9
+            ],
+            "last_cmd": 2628,
+            "phase": "DESCEND_PLACE",
+            "phase_enter": 2336,
+            "sent": false,
+            "sub_iters": 5,
+            "walk": 0
+          },
+          "before": {
+            "attempts": 0,
+            "cid": 1004,
+            "goal": [
+              0.425,
+              0.9
+            ],
+            "last_cmd": 2583,
+            "phase": "DESCEND_PLACE",
+            "phase_enter": 2336,
+            "sent": false,
+            "sub_iters": 4,
+            "walk": 0
+          },
+          "epoch": 1,
+          "packet": [
+            1.0,
+            1005.0,
+            1.0,
+            0.01400000000000001,
+            -0.002650000000000002,
+            -0.02145999999999989,
+            0.45,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "target": 1,
+          "tick": 2628
+        }
+      ],
+      "H2_inherit_equal": true
+    },
+    "FX02": {
+      "B1": [
+        {
+          "after": {
+            "attempts": 0,
+            "cid": 1003,
+            "goal": [
+              0.425,
+              0.9
+            ],
+            "last_cmd": 2049,
+            "phase": "DESCEND_PLACE",
+            "phase_enter": 1893,
+            "sent": false,
+            "sub_iters": 3,
+            "walk": 0
+          },
+          "before": {
+            "attempts": 0,
+            "cid": 1002,
+            "goal": [
+              0.425,
+              0.9
+            ],
+            "last_cmd": 2004,
+            "phase": "DESCEND_PLACE",
+            "phase_enter": 1893,
+            "sent": false,
+            "sub_iters": 2,
+            "walk": 0
+          },
+          "epoch": 1,
+          "packet": [
+            1.0,
+            1003.0,
+            1.0,
+            0.01400000000000001,
+            0.010600000000000009,
+            -0.008844999999999992,
+            0.45,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "target": 1,
+          "tick": 2049
+        }
+      ],
+      "H1": [
+        {
+          "after": {
+            "attempts": 0,
+            "cid": 1002,
+            "goal": [
+              0.425,
+              0.9
+            ],
+            "last_cmd": 2004,
+            "phase": "RELEASE",
+            "phase_enter": 2049,
+            "sent": false,
+            "sub_iters": 0,
+            "walk": 0
+          },
+          "before": {
+            "attempts": 0,
+            "cid": 1002,
+            "goal": [
+              0.425,
+              0.9
+            ],
+            "last_cmd": 2004,
+            "phase": "DESCEND_PLACE",
+            "phase_enter": 1893,
+            "sent": false,
+            "sub_iters": 2,
+            "walk": 0
+          },
+          "epoch": 1,
+          "packet": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "target": 1,
+          "tick": 2049
+        },
+        {
+          "after": {
+            "attempts": 0,
+            "cid": 1003,
+            "goal": [
+              0.425,
+              0.9
+            ],
+            "last_cmd": 2004,
+            "phase": "RELEASE",
+            "phase_enter": 2049,
+            "sent": true,
+            "sub_iters": 0,
+            "walk": 0
+          },
+          "before": {
+            "attempts": 0,
+            "cid": 1002,
+            "goal": [
+              0.425,
+              0.9
+            ],
+            "last_cmd": 2004,
+            "phase": "RELEASE",
+            "phase_enter": 2049,
+            "sent": false,
+            "sub_iters": 0,
+            "walk": 0
+          },
+          "epoch": 1,
+          "packet": [
+            3.0,
+            1003.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.044,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "target": 1,
+          "tick": 2050
+        }
+      ],
+      "H2_inherit_equal": true
+    },
+    "FX03": {
+      "B1": [
+        {
+          "after": {
+            "attempts": 0,
+            "cid": 1003,
+            "goal": [
+              0.425,
+              0.9
+            ],
+            "last_cmd": 2250,
+            "phase": "RELEASE",
+            "phase_enter": 2300,
+            "sent": false,
+            "sub_iters": 0,
+            "walk": 0
+          },
+          "before": {
+            "attempts": 0,
+            "cid": 1003,
+            "goal": [
+              0.425,
+              0.9
+            ],
+            "last_cmd": 2250,
+            "phase": "DESCEND_PLACE",
+            "phase_enter": 2100,
+            "sent": false,
+            "sub_iters": 3,
+            "walk": 0
+          },
+          "epoch": 1,
+          "packet": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "target": 1,
+          "tick": 2300
+        },
+        {
+          "after": {
+            "attempts": 0,
+            "cid": 1004,
+            "goal": [
+              0.425,
+              0.9
+            ],
+            "last_cmd": 2250,
+            "phase": "RELEASE",
+            "phase_enter": 2300,
+            "sent": true,
+            "sub_iters": 0,
+            "walk": 0
+          },
+          "before": {
+            "attempts": 0,
+            "cid": 1003,
+            "goal": [
+              0.425,
+              0.9
+            ],
+            "last_cmd": 2250,
+            "phase": "RELEASE",
+            "phase_enter": 2300,
+            "sent": false,
+            "sub_iters": 0,
+            "walk": 0
+          },
+          "epoch": 1,
+          "packet": [
+            3.0,
+            1004.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.044,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "target": 1,
+          "tick": 2301
+        }
+      ],
+      "H1": [
+        {
+          "after": {
+            "attempts": 0,
+            "cid": 1003,
+            "goal": [
+              0.425,
+              0.9
+            ],
+            "last_cmd": 2250,
+            "phase": "RELEASE",
+            "phase_enter": 2300,
+            "sent": false,
+            "sub_iters": 0,
+            "walk": 0
+          },
+          "before": {
+            "attempts": 0,
+            "cid": 1003,
+            "goal": [
+              0.425,
+              0.9
+            ],
+            "last_cmd": 2250,
+            "phase": "DESCEND_PLACE",
+            "phase_enter": 2100,
+            "sent": false,
+            "sub_iters": 3,
+            "walk": 0
+          },
+          "epoch": 1,
+          "packet": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "target": 1,
+          "tick": 2300
+        },
+        {
+          "after": {
+            "attempts": 0,
+            "cid": 1004,
+            "goal": [
+              0.425,
+              0.9
+            ],
+            "last_cmd": 2250,
+            "phase": "RELEASE",
+            "phase_enter": 2300,
+            "sent": true,
+            "sub_iters": 0,
+            "walk": 0
+          },
+          "before": {
+            "attempts": 0,
+            "cid": 1003,
+            "goal": [
+              0.425,
+              0.9
+            ],
+            "last_cmd": 2250,
+            "phase": "RELEASE",
+            "phase_enter": 2300,
+            "sent": false,
+            "sub_iters": 0,
+            "walk": 0
+          },
+          "epoch": 1,
+          "packet": [
+            3.0,
+            1004.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.044,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "target": 1,
+          "tick": 2301
+        }
+      ],
+      "H2_inherit_equal": true
+    },
+    "FX04": {
+      "B1": [
+        {
+          "after": {
+            "attempts": 1,
+            "cid": 1010,
+            "goal": [
+              0.425,
+              0.9
+            ],
+            "last_cmd": 2690,
+            "phase": "WALK_EXEC",
+            "phase_enter": 2740,
+            "sent": false,
+            "sub_iters": 0,
+            "walk": 0
+          },
+          "before": {
+            "attempts": 0,
+            "cid": 1010,
+            "goal": [
+              0.425,
+              0.9
+            ],
+            "last_cmd": 2690,
+            "phase": "VERIFY_TERMINAL",
+            "phase_enter": 2700,
+            "sent": false,
+            "sub_iters": 0,
+            "walk": 0
+          },
+          "epoch": 1,
+          "packet": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "target": 1,
+          "tick": 2740
+        },
+        {
+          "after": {
+            "attempts": 1,
+            "cid": 1011,
+            "goal": [
+              0.425,
+              0.9
+            ],
+            "last_cmd": 2741,
+            "phase": "WALK_EXEC",
+            "phase_enter": 2740,
+            "sent": false,
+            "sub_iters": 0,
+            "walk": 0
+          },
+          "before": {
+            "attempts": 1,
+            "cid": 1010,
+            "goal": [
+              0.425,
+              0.9
+            ],
+            "last_cmd": 2690,
+            "phase": "WALK_EXEC",
+            "phase_enter": 2740,
+            "sent": false,
+            "sub_iters": 0,
+            "walk": 0
+          },
+          "epoch": 1,
+          "packet": [
+            5.0,
+            1011.0,
+            1.0,
+            -0.145,
+            0.0,
+            0.0,
+            0.28,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "target": 1,
+          "tick": 2741
+        }
+      ],
+      "H1": [
+        {
+          "after": {
+            "attempts": 1,
+            "cid": 1010,
+            "goal": [
+              0.425,
+              0.9
+            ],
+            "last_cmd": 2690,
+            "phase": "REGRASP_B_OPEN",
+            "phase_enter": 2740,
+            "sent": false,
+            "sub_iters": 0,
+            "walk": 0
+          },
+          "before": {
+            "attempts": 0,
+            "cid": 1010,
+            "goal": [
+              0.425,
+              0.9
+            ],
+            "last_cmd": 2690,
+            "phase": "VERIFY_TERMINAL",
+            "phase_enter": 2700,
+            "sent": false,
+            "sub_iters": 0,
+            "walk": 0
+          },
+          "epoch": 1,
+          "packet": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "target": 1,
+          "tick": 2740
+        },
+        {
+          "after": {
+            "attempts": 1,
+            "cid": 1011,
+            "goal": [
+              0.425,
+              0.9
+            ],
+            "last_cmd": 2690,
+            "phase": "REGRASP_B_OPEN",
+            "phase_enter": 2740,
+            "sent": true,
+            "sub_iters": 0,
+            "walk": 0
+          },
+          "before": {
+            "attempts": 1,
+            "cid": 1010,
+            "goal": [
+              0.425,
+              0.9
+            ],
+            "last_cmd": 2690,
+            "phase": "REGRASP_B_OPEN",
+            "phase_enter": 2740,
+            "sent": false,
+            "sub_iters": 0,
+            "walk": 0
+          },
+          "epoch": 1,
+          "packet": [
+            3.0,
+            1011.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.044,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "target": 1,
+          "tick": 2741
+        }
+      ],
+      "H2_inherit_equal": true
+    },
+    "FX05": {
+      "B1": [
+        {
+          "after": {
+            "attempts": 1,
+            "cid": 1012,
+            "goal": [
+              0.425,
+              0.9
+            ],
+            "last_cmd": 2950,
+            "phase": "WALK_EXEC",
+            "phase_enter": 3000,
+            "sent": false,
+            "sub_iters": 0,
+            "walk": 0
+          },
+          "before": {
+            "attempts": 0,
+            "cid": 1012,
+            "goal": [
+              0.425,
+              0.9
+            ],
+            "last_cmd": 2950,
+            "phase": "VERIFY_TERMINAL",
+            "phase_enter": 2960,
+            "sent": false,
+            "sub_iters": 0,
+            "walk": 0
+          },
+          "epoch": 1,
+          "packet": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "target": 1,
+          "tick": 3000
+        },
+        {
+          "after": {
+            "attempts": 1,
+            "cid": 1013,
+            "goal": [
+              0.425,
+              0.9
+            ],
+            "last_cmd": 3001,
+            "phase": "WALK_EXEC",
+            "phase_enter": 3000,
+            "sent": false,
+            "sub_iters": 0,
+            "walk": 0
+          },
+          "before": {
+            "attempts": 1,
+            "cid": 1012,
+            "goal": [
+              0.425,
+              0.9
+            ],
+            "last_cmd": 2950,
+            "phase": "WALK_EXEC",
+            "phase_enter": 3000,
+            "sent": false,
+            "sub_iters": 0,
+            "walk": 0
+          },
+          "epoch": 1,
+          "packet": [
+            5.0,
+            1013.0,
+            1.0,
+            -0.145,
+            0.0,
+            0.0,
+            0.28,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "target": 1,
+          "tick": 3001
+        }
+      ],
+      "H1": [
+        {
+          "after": {
+            "attempts": 0,
+            "cid": 1013,
+            "goal": [
+              0.425,
+              0.9
+            ],
+            "last_cmd": 2950,
+            "phase": "ABORTED",
+            "phase_enter": 3000,
+            "sent": false,
+            "sub_iters": 0,
+            "walk": 0
+          },
+          "before": {
+            "attempts": 0,
+            "cid": 1012,
+            "goal": [
+              0.425,
+              0.9
+            ],
+            "last_cmd": 2950,
+            "phase": "VERIFY_TERMINAL",
+            "phase_enter": 2960,
+            "sent": false,
+            "sub_iters": 0,
+            "walk": 0
+          },
+          "epoch": 1,
+          "packet": [
+            4.0,
+            1013.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "target": 1,
+          "tick": 3000
+        }
+      ],
+      "H2_inherit_equal": true
+    }
+  },
+  "physical_starts": 0,
+  "real_H2": false,
+  "synthetic": true,
+  "v1": {
+    "op": 6,
+    "phase": 9,
+    "wrong_cid": 13
+  }
+}

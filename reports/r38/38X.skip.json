@@ -1,0 +1,7 @@
+{
+  "stage": "38X",
+  "reason": "NA04 alone showed a sustained skip of a downward command under induced camera staleness. No A2 fork on any of the four native streams. Both thresholds for X failed. NX01–04 and all 16 slots lapse.",
+  "evidence": {"38A1": "af14d7e22dc36a3f4feaf018a1e5d4ebecbc6639abcbe7aac2650d199d609619", "38A2": "dd294427f4a8fb56b43e7b494013c4d1831ebeb1feacd357a3dab35231e80a2d"},
+  "pressure_motion": ["NA04"],
+  "natural_motion": []
+}

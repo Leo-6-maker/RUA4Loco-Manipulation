@@ -1,0 +1,4131 @@
+{
+  "a_commit": "a614740bacc8ec641f329bbf538db3e7d5f4ccd5",
+  "cases": [
+    {
+      "differences": {
+        "B1": [],
+        "H1": [],
+        "H2_full": []
+      },
+      "fixture_id": "FX01",
+      "h2_changes_packet_or_tick": true,
+      "traces": {
+        "B1": [
+          {
+            "after": {
+              "attempts": 0,
+              "cid": 1005,
+              "goal": [
+                0.425,
+                0.9
+              ],
+              "last_cmd": 2628,
+              "phase": "DESCEND_PLACE",
+              "phase_enter": 2336,
+              "sent": false,
+              "sub_iters": 5,
+              "walk": 0
+            },
+            "before": {
+              "attempts": 0,
+              "cid": 1004,
+              "goal": [
+                0.425,
+                0.9
+              ],
+              "last_cmd": 2583,
+              "phase": "DESCEND_PLACE",
+              "phase_enter": 2336,
+              "sent": false,
+              "sub_iters": 4,
+              "walk": 0
+            },
+            "clocks": {
+              "held_age": 0,
+              "origin_step": 5750,
+              "publication": 2628,
+              "shift": 0,
+              "sim_time_s": 37.78,
+              "source": 2625,
+              "source_age": 3,
+              "stable_count": 7,
+              "step": 18890
+            },
+            "controller_sha256": "213cfdcdddeddec57e56350a0b4387ec094c925d0b67126d01132f033636d616",
+            "frozen_equal": true,
+            "goal_version": 1,
+            "goal_xy": [
+              0.425,
+              0.9
+            ],
+            "raw_packet": [
+              1.0,
+              1005.0,
+              1.0,
+              0.01400000000000001,
+              -0.002650000000000002,
+              -0.02145999999999989,
+              0.45,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selection": null,
+            "step": {
+              "cid": 1005,
+              "epoch": 1,
+              "packet_12d": [
+                1.0,
+                1005.0,
+                1.0,
+                0.014,
+                -0.00265,
+                -0.02146,
+                0.45,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "params": {
+                "dur_s": 0.45,
+                "ref_xyz": [
+                  0.014,
+                  -0.00265,
+                  -0.02146
+                ]
+              },
+              "phase_after": "DESCEND_PLACE",
+              "phase_before": "DESCEND_PLACE",
+              "primitive": "MOVE_ARM",
+              "release_class": "none",
+              "selector_action": "H1",
+              "selector_reason": "frozen_baseline",
+              "tick": 2628
+            }
+          }
+        ],
+        "H1": [
+          {
+            "after": {
+              "attempts": 0,
+              "cid": 1005,
+              "goal": [
+                0.425,
+                0.9
+              ],
+              "last_cmd": 2628,
+              "phase": "DESCEND_PLACE",
+              "phase_enter": 2336,
+              "sent": false,
+              "sub_iters": 5,
+              "walk": 0
+            },
+            "before": {
+              "attempts": 0,
+              "cid": 1004,
+              "goal": [
+                0.425,
+                0.9
+              ],
+              "last_cmd": 2583,
+              "phase": "DESCEND_PLACE",
+              "phase_enter": 2336,
+              "sent": false,
+              "sub_iters": 4,
+              "walk": 0
+            },
+            "clocks": {
+              "held_age": 0,
+              "origin_step": 5750,
+              "publication": 2628,
+              "shift": 0,
+              "sim_time_s": 37.78,
+              "source": 2625,
+              "source_age": 3,
+              "stable_count": 7,
+              "step": 18890
+            },
+            "controller_sha256": "89d524792c5f4656bd97d5539e7203433a90b39a52aedafa8e66876e26e0deee",
+            "frozen_equal": true,
+            "goal_version": 1,
+            "goal_xy": [
+              0.425,
+              0.9
+            ],
+            "raw_packet": [
+              1.0,
+              1005.0,
+              1.0,
+              0.01400000000000001,
+              -0.002650000000000002,
+              -0.02145999999999989,
+              0.45,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selection": null,
+            "step": {
+              "cid": 1005,
+              "epoch": 1,
+              "packet_12d": [
+                1.0,
+                1005.0,
+                1.0,
+                0.014,
+                -0.00265,
+                -0.02146,
+                0.45,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "params": {
+                "dur_s": 0.45,
+                "ref_xyz": [
+                  0.014,
+                  -0.00265,
+                  -0.02146
+                ]
+              },
+              "phase_after": "DESCEND_PLACE",
+              "phase_before": "DESCEND_PLACE",
+              "primitive": "MOVE_ARM",
+              "release_class": "none",
+              "selector_action": "H1",
+              "selector_reason": "frozen_baseline",
+              "tick": 2628
+            }
+          }
+        ],
+        "H2_full": [
+          {
+            "after": {
+              "attempts": 0,
+              "cid": 1004,
+              "goal": [
+                0.425,
+                0.9
+              ],
+              "last_cmd": 2583,
+              "phase": "RELEASE",
+              "phase_enter": 2628,
+              "sent": false,
+              "sub_iters": 0,
+              "walk": 0
+            },
+            "before": {
+              "attempts": 0,
+              "cid": 1004,
+              "goal": [
+                0.425,
+                0.9
+              ],
+              "last_cmd": 2583,
+              "phase": "DESCEND_PLACE",
+              "phase_enter": 2336,
+              "sent": false,
+              "sub_iters": 4,
+              "walk": 0
+            },
+            "clocks": {
+              "held_age": 0,
+              "origin_step": 5750,
+              "publication": 2628,
+              "shift": 0,
+              "sim_time_s": 37.78,
+              "source": 2625,
+              "source_age": 3,
+              "stable_count": 7,
+              "step": 18890
+            },
+            "controller_sha256": "8f8e6fb81591c4168b937f29290445ef86b69f8e43ad94df5b93f8a98c4530be",
+            "frozen_equal": null,
+            "goal_version": 1,
+            "goal_xy": [
+              0.425,
+              0.9
+            ],
+            "raw_packet": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selection": {
+              "accepted_basis": "unique_active_id_after_send",
+              "action": "RELEASE",
+              "applied_assumption_action": "RELEASE",
+              "first_drive_step": null,
+              "options": [
+                "H1",
+                "WAIT",
+                "RELEASE",
+                "POLISH"
+              ],
+              "prior": {
+                "ack_tick": null,
+                "cmd_id": 1004,
+                "epoch": 1,
+                "goal_version": 1,
+                "sent_tick": 2583,
+                "start_ee_z_m": 0.5451,
+                "status": "accepted",
+                "target_ref_dz_m": -0.0219
+              },
+              "reason": "d2_early_release_vertical_stall_dz_0.30mm_st6_7",
+              "release_class": "h2_early_stall_release",
+              "stale_wait_count": 0,
+              "wait_count": 0,
+              "wait_elapsed_ticks": 0
+            },
+            "step": {
+              "cid": null,
+              "epoch": 1,
+              "packet_12d": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "params": {},
+              "phase_after": "RELEASE",
+              "phase_before": "DESCEND_PLACE",
+              "primitive": "NOOP",
+              "release_class": "h2_early_stall_release",
+              "selector_action": "RELEASE",
+              "selector_reason": "d2_early_release_vertical_stall_dz_0.30mm_st6_7",
+              "tick": 2628
+            }
+          },
+          {
+            "after": {
+              "attempts": 0,
+              "cid": 1005,
+              "goal": [
+                0.425,
+                0.9
+              ],
+              "last_cmd": 2583,
+              "phase": "RELEASE",
+              "phase_enter": 2628,
+              "sent": true,
+              "sub_iters": 0,
+              "walk": 0
+            },
+            "before": {
+              "attempts": 0,
+              "cid": 1004,
+              "goal": [
+                0.425,
+                0.9
+              ],
+              "last_cmd": 2583,
+              "phase": "RELEASE",
+              "phase_enter": 2628,
+              "sent": false,
+              "sub_iters": 0,
+              "walk": 0
+            },
+            "clocks": {
+              "held_age": 0,
+              "origin_step": 5750,
+              "publication": 2629,
+              "shift": 0,
+              "sim_time_s": 37.79,
+              "source": 2626,
+              "source_age": 3,
+              "stable_count": 8,
+              "step": 18895
+            },
+            "controller_sha256": "ad2ae6e82cbf63cc304f4d042255a564038aa9ab92abf38a0ec81cb028e5fc87",
+            "frozen_equal": null,
+            "goal_version": 1,
+            "goal_xy": [
+              0.425,
+              0.9
+            ],
+            "raw_packet": [
+              3.0,
+              1005.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.044,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selection": null,
+            "step": {
+              "cid": 1005,
+              "epoch": 1,
+              "packet_12d": [
+                3.0,
+                1005.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.044,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "params": {
+                "grip_m": 0.044
+              },
+              "phase_after": "RELEASE",
+              "phase_before": "RELEASE",
+              "primitive": "GRIP",
+              "release_class": "none",
+              "selector_action": "H1",
+              "selector_reason": "frozen_baseline",
+              "tick": 2629
+            }
+          }
+        ]
+      },
+      "without_active_id": [
+        {
+          "after": {
+            "attempts": 0,
+            "cid": 1005,
+            "goal": [
+              0.425,
+              0.9
+            ],
+            "last_cmd": 2628,
+            "phase": "DESCEND_PLACE",
+            "phase_enter": 2336,
+            "sent": false,
+            "sub_iters": 5,
+            "walk": 0
+          },
+          "before": {
+            "attempts": 0,
+            "cid": 1004,
+            "goal": [
+              0.425,
+              0.9
+            ],
+            "last_cmd": 2583,
+            "phase": "DESCEND_PLACE",
+            "phase_enter": 2336,
+            "sent": false,
+            "sub_iters": 4,
+            "walk": 0
+          },
+          "clocks": {
+            "held_age": 0,
+            "origin_step": 5750,
+            "publication": 2628,
+            "shift": 0,
+            "sim_time_s": 37.78,
+            "source": 2625,
+            "source_age": 3,
+            "stable_count": 7,
+            "step": 18890
+          },
+          "controller_sha256": "89d524792c5f4656bd97d5539e7203433a90b39a52aedafa8e66876e26e0deee",
+          "frozen_equal": null,
+          "goal_version": 1,
+          "goal_xy": [
+            0.425,
+            0.9
+          ],
+          "raw_packet": [
+            1.0,
+            1005.0,
+            1.0,
+            0.01400000000000001,
+            -0.002650000000000002,
+            -0.02145999999999989,
+            0.45,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "selection": {
+            "action": "H1",
+            "options": [
+              "H1"
+            ]
+          },
+          "step": {
+            "cid": 1005,
+            "epoch": 1,
+            "packet_12d": [
+              1.0,
+              1005.0,
+              1.0,
+              0.014,
+              -0.00265,
+              -0.02146,
+              0.45,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "params": {
+              "dur_s": 0.45,
+              "ref_xyz": [
+                0.014,
+                -0.00265,
+                -0.02146
+              ]
+            },
+            "phase_after": "DESCEND_PLACE",
+            "phase_before": "DESCEND_PLACE",
+            "primitive": "MOVE_ARM",
+            "release_class": null,
+            "selector_action": "H1",
+            "selector_reason": null,
+            "tick": 2628
+          }
+        }
+      ]
+    },
+    {
+      "differences": {
+        "B1": [],
+        "H1": [],
+        "H2_full": []
+      },
+      "fixture_id": "FX02",
+      "h2_changes_packet_or_tick": true,
+      "traces": {
+        "B1": [
+          {
+            "after": {
+              "attempts": 0,
+              "cid": 1003,
+              "goal": [
+                0.425,
+                0.9
+              ],
+              "last_cmd": 2049,
+              "phase": "DESCEND_PLACE",
+              "phase_enter": 1893,
+              "sent": false,
+              "sub_iters": 3,
+              "walk": 0
+            },
+            "before": {
+              "attempts": 0,
+              "cid": 1002,
+              "goal": [
+                0.425,
+                0.9
+              ],
+              "last_cmd": 2004,
+              "phase": "DESCEND_PLACE",
+              "phase_enter": 1893,
+              "sent": false,
+              "sub_iters": 2,
+              "walk": 0
+            },
+            "clocks": {
+              "held_age": 0,
+              "origin_step": 5750,
+              "publication": 2049,
+              "shift": 0,
+              "sim_time_s": 31.99,
+              "source": 2046,
+              "source_age": 3,
+              "stable_count": 1,
+              "step": 15995
+            },
+            "controller_sha256": "97e6d7925dad15a033ae48cb8c60bc2bb3e55b4f05b02b5cee7ec2b774650ba9",
+            "frozen_equal": true,
+            "goal_version": 1,
+            "goal_xy": [
+              0.425,
+              0.9
+            ],
+            "raw_packet": [
+              1.0,
+              1003.0,
+              1.0,
+              0.01400000000000001,
+              0.010600000000000009,
+              -0.008844999999999992,
+              0.45,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selection": null,
+            "step": {
+              "cid": 1003,
+              "epoch": 1,
+              "packet_12d": [
+                1.0,
+                1003.0,
+                1.0,
+                0.014,
+                0.0106,
+                -0.008845,
+                0.45,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "params": {
+                "dur_s": 0.45,
+                "ref_xyz": [
+                  0.014,
+                  0.0106,
+                  -0.008845
+                ]
+              },
+              "phase_after": "DESCEND_PLACE",
+              "phase_before": "DESCEND_PLACE",
+              "primitive": "MOVE_ARM",
+              "release_class": "none",
+              "selector_action": "H1",
+              "selector_reason": "frozen_baseline",
+              "tick": 2049
+            }
+          }
+        ],
+        "H1": [
+          {
+            "after": {
+              "attempts": 0,
+              "cid": 1002,
+              "goal": [
+                0.425,
+                0.9
+              ],
+              "last_cmd": 2004,
+              "phase": "RELEASE",
+              "phase_enter": 2049,
+              "sent": false,
+              "sub_iters": 0,
+              "walk": 0
+            },
+            "before": {
+              "attempts": 0,
+              "cid": 1002,
+              "goal": [
+                0.425,
+                0.9
+              ],
+              "last_cmd": 2004,
+              "phase": "DESCEND_PLACE",
+              "phase_enter": 1893,
+              "sent": false,
+              "sub_iters": 2,
+              "walk": 0
+            },
+            "clocks": {
+              "held_age": 0,
+              "origin_step": 5750,
+              "publication": 2049,
+              "shift": 0,
+              "sim_time_s": 31.99,
+              "source": 2046,
+              "source_age": 3,
+              "stable_count": 1,
+              "step": 15995
+            },
+            "controller_sha256": "fb97d40cc7b2bc3b70855a5b93d57bc71e89a8e96cfbf909ad7d30aa6373c54b",
+            "frozen_equal": true,
+            "goal_version": 1,
+            "goal_xy": [
+              0.425,
+              0.9
+            ],
+            "raw_packet": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selection": null,
+            "step": {
+              "cid": null,
+              "epoch": 1,
+              "packet_12d": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "params": {},
+              "phase_after": "RELEASE",
+              "phase_before": "DESCEND_PLACE",
+              "primitive": "NOOP",
+              "release_class": "inherited_h1_release",
+              "selector_action": "H1",
+              "selector_reason": "frozen_baseline",
+              "tick": 2049
+            }
+          },
+          {
+            "after": {
+              "attempts": 0,
+              "cid": 1003,
+              "goal": [
+                0.425,
+                0.9
+              ],
+              "last_cmd": 2004,
+              "phase": "RELEASE",
+              "phase_enter": 2049,
+              "sent": true,
+              "sub_iters": 0,
+              "walk": 0
+            },
+            "before": {
+              "attempts": 0,
+              "cid": 1002,
+              "goal": [
+                0.425,
+                0.9
+              ],
+              "last_cmd": 2004,
+              "phase": "RELEASE",
+              "phase_enter": 2049,
+              "sent": false,
+              "sub_iters": 0,
+              "walk": 0
+            },
+            "clocks": {
+              "held_age": 0,
+              "origin_step": 5750,
+              "publication": 2050,
+              "shift": 0,
+              "sim_time_s": 32.0,
+              "source": 2047,
+              "source_age": 3,
+              "stable_count": 2,
+              "step": 16000
+            },
+            "controller_sha256": "78473a6f31d22459fef277e589cc9afd387fc9eb3012119a5e97e614397e4f10",
+            "frozen_equal": true,
+            "goal_version": 1,
+            "goal_xy": [
+              0.425,
+              0.9
+            ],
+            "raw_packet": [
+              3.0,
+              1003.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.044,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selection": null,
+            "step": {
+              "cid": 1003,
+              "epoch": 1,
+              "packet_12d": [
+                3.0,
+                1003.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.044,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "params": {
+                "grip_m": 0.044
+              },
+              "phase_after": "RELEASE",
+              "phase_before": "RELEASE",
+              "primitive": "GRIP",
+              "release_class": "none",
+              "selector_action": "H1",
+              "selector_reason": "frozen_baseline",
+              "tick": 2050
+            }
+          }
+        ],
+        "H2_full": [
+          {
+            "after": {
+              "attempts": 0,
+              "cid": 1002,
+              "goal": [
+                0.425,
+                0.9
+              ],
+              "last_cmd": 2004,
+              "phase": "DESCEND_PLACE",
+              "phase_enter": 1893,
+              "sent": false,
+              "sub_iters": 2,
+              "walk": 0
+            },
+            "before": {
+              "attempts": 0,
+              "cid": 1002,
+              "goal": [
+                0.425,
+                0.9
+              ],
+              "last_cmd": 2004,
+              "phase": "DESCEND_PLACE",
+              "phase_enter": 1893,
+              "sent": false,
+              "sub_iters": 2,
+              "walk": 0
+            },
+            "clocks": {
+              "held_age": 0,
+              "origin_step": 5750,
+              "publication": 2049,
+              "shift": 0,
+              "sim_time_s": 31.99,
+              "source": 2046,
+              "source_age": 3,
+              "stable_count": 1,
+              "step": 15995
+            },
+            "controller_sha256": "756793fb0bc3296c17c84312e302591a13fcaa0f4cd06a97fef15e32a7ef764e",
+            "frozen_equal": null,
+            "goal_version": 1,
+            "goal_xy": [
+              0.425,
+              0.9
+            ],
+            "raw_packet": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selection": {
+              "accepted_basis": "unique_active_id_after_send",
+              "action": "WAIT",
+              "applied_assumption_action": "WAIT",
+              "first_drive_step": null,
+              "options": [
+                "H1",
+                "WAIT",
+                "POLISH"
+              ],
+              "prior": {
+                "ack_tick": null,
+                "cmd_id": 1002,
+                "epoch": 1,
+                "goal_version": 1,
+                "sent_tick": 2004,
+                "start_ee_z_m": 0.5472,
+                "status": "accepted",
+                "target_ref_dz_m": -0.025
+              },
+              "reason": "d2_wait_contact_settle_st6_1_of_6",
+              "release_class": "none",
+              "stale_wait_count": 0,
+              "wait_count": 0,
+              "wait_elapsed_ticks": 0
+            },
+            "step": {
+              "cid": null,
+              "epoch": 1,
+              "packet_12d": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "params": {},
+              "phase_after": "DESCEND_PLACE",
+              "phase_before": "DESCEND_PLACE",
+              "primitive": "NOOP",
+              "release_class": "none",
+              "selector_action": "WAIT",
+              "selector_reason": "d2_wait_contact_settle_st6_1_of_6",
+              "tick": 2049
+            }
+          },
+          {
+            "after": {
+              "attempts": 0,
+              "cid": 1002,
+              "goal": [
+                0.425,
+                0.9
+              ],
+              "last_cmd": 2004,
+              "phase": "DESCEND_PLACE",
+              "phase_enter": 1893,
+              "sent": false,
+              "sub_iters": 2,
+              "walk": 0
+            },
+            "before": {
+              "attempts": 0,
+              "cid": 1002,
+              "goal": [
+                0.425,
+                0.9
+              ],
+              "last_cmd": 2004,
+              "phase": "DESCEND_PLACE",
+              "phase_enter": 1893,
+              "sent": false,
+              "sub_iters": 2,
+              "walk": 0
+            },
+            "clocks": {
+              "held_age": 0,
+              "origin_step": 5750,
+              "publication": 2050,
+              "shift": 0,
+              "sim_time_s": 32.0,
+              "source": 2047,
+              "source_age": 3,
+              "stable_count": 2,
+              "step": 16000
+            },
+            "controller_sha256": "894ab4dabe913e764d8a03d42c01ed525228b472564adb53804b81e96aa3fedc",
+            "frozen_equal": null,
+            "goal_version": 1,
+            "goal_xy": [
+              0.425,
+              0.9
+            ],
+            "raw_packet": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selection": {
+              "accepted_basis": "unique_active_id_after_send",
+              "action": "WAIT",
+              "applied_assumption_action": "WAIT",
+              "first_drive_step": null,
+              "options": [
+                "H1",
+                "WAIT",
+                "POLISH"
+              ],
+              "prior": {
+                "ack_tick": null,
+                "cmd_id": 1002,
+                "epoch": 1,
+                "goal_version": 1,
+                "sent_tick": 2004,
+                "start_ee_z_m": 0.5472,
+                "status": "accepted",
+                "target_ref_dz_m": -0.025
+              },
+              "reason": "d2_wait_contact_settle_st6_2_of_6",
+              "release_class": "none",
+              "stale_wait_count": 0,
+              "wait_count": 1,
+              "wait_elapsed_ticks": 1
+            },
+            "step": {
+              "cid": null,
+              "epoch": 1,
+              "packet_12d": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "params": {},
+              "phase_after": "DESCEND_PLACE",
+              "phase_before": "DESCEND_PLACE",
+              "primitive": "NOOP",
+              "release_class": "none",
+              "selector_action": "WAIT",
+              "selector_reason": "d2_wait_contact_settle_st6_2_of_6",
+              "tick": 2050
+            }
+          },
+          {
+            "after": {
+              "attempts": 0,
+              "cid": 1002,
+              "goal": [
+                0.425,
+                0.9
+              ],
+              "last_cmd": 2004,
+              "phase": "DESCEND_PLACE",
+              "phase_enter": 1893,
+              "sent": false,
+              "sub_iters": 2,
+              "walk": 0
+            },
+            "before": {
+              "attempts": 0,
+              "cid": 1002,
+              "goal": [
+                0.425,
+                0.9
+              ],
+              "last_cmd": 2004,
+              "phase": "DESCEND_PLACE",
+              "phase_enter": 1893,
+              "sent": false,
+              "sub_iters": 2,
+              "walk": 0
+            },
+            "clocks": {
+              "held_age": 0,
+              "origin_step": 5750,
+              "publication": 2051,
+              "shift": 0,
+              "sim_time_s": 32.01,
+              "source": 2048,
+              "source_age": 3,
+              "stable_count": 3,
+              "step": 16005
+            },
+            "controller_sha256": "14f3037a6b58ae7eb8f969be9dad8ca641e1f664eee6970cd2dfade6ae89db86",
+            "frozen_equal": null,
+            "goal_version": 1,
+            "goal_xy": [
+              0.425,
+              0.9
+            ],
+            "raw_packet": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selection": {
+              "accepted_basis": "unique_active_id_after_send",
+              "action": "WAIT",
+              "applied_assumption_action": "WAIT",
+              "first_drive_step": null,
+              "options": [
+                "H1",
+                "WAIT",
+                "POLISH"
+              ],
+              "prior": {
+                "ack_tick": null,
+                "cmd_id": 1002,
+                "epoch": 1,
+                "goal_version": 1,
+                "sent_tick": 2004,
+                "start_ee_z_m": 0.5472,
+                "status": "accepted",
+                "target_ref_dz_m": -0.025
+              },
+              "reason": "d2_wait_contact_settle_st6_3_of_6",
+              "release_class": "none",
+              "stale_wait_count": 0,
+              "wait_count": 2,
+              "wait_elapsed_ticks": 2
+            },
+            "step": {
+              "cid": null,
+              "epoch": 1,
+              "packet_12d": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "params": {},
+              "phase_after": "DESCEND_PLACE",
+              "phase_before": "DESCEND_PLACE",
+              "primitive": "NOOP",
+              "release_class": "none",
+              "selector_action": "WAIT",
+              "selector_reason": "d2_wait_contact_settle_st6_3_of_6",
+              "tick": 2051
+            }
+          },
+          {
+            "after": {
+              "attempts": 0,
+              "cid": 1002,
+              "goal": [
+                0.425,
+                0.9
+              ],
+              "last_cmd": 2004,
+              "phase": "DESCEND_PLACE",
+              "phase_enter": 1893,
+              "sent": false,
+              "sub_iters": 2,
+              "walk": 0
+            },
+            "before": {
+              "attempts": 0,
+              "cid": 1002,
+              "goal": [
+                0.425,
+                0.9
+              ],
+              "last_cmd": 2004,
+              "phase": "DESCEND_PLACE",
+              "phase_enter": 1893,
+              "sent": false,
+              "sub_iters": 2,
+              "walk": 0
+            },
+            "clocks": {
+              "held_age": 0,
+              "origin_step": 5750,
+              "publication": 2052,
+              "shift": 0,
+              "sim_time_s": 32.02,
+              "source": 2049,
+              "source_age": 3,
+              "stable_count": 4,
+              "step": 16010
+            },
+            "controller_sha256": "d2ab2932af0d7c70b5e3eb3322ed80c32540920eef1c93d11853a1cacab4560e",
+            "frozen_equal": null,
+            "goal_version": 1,
+            "goal_xy": [
+              0.425,
+              0.9
+            ],
+            "raw_packet": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selection": {
+              "accepted_basis": "unique_active_id_after_send",
+              "action": "WAIT",
+              "applied_assumption_action": "WAIT",
+              "first_drive_step": null,
+              "options": [
+                "H1",
+                "WAIT",
+                "POLISH"
+              ],
+              "prior": {
+                "ack_tick": null,
+                "cmd_id": 1002,
+                "epoch": 1,
+                "goal_version": 1,
+                "sent_tick": 2004,
+                "start_ee_z_m": 0.5472,
+                "status": "accepted",
+                "target_ref_dz_m": -0.025
+              },
+              "reason": "d2_wait_contact_settle_st6_4_of_6",
+              "release_class": "none",
+              "stale_wait_count": 0,
+              "wait_count": 3,
+              "wait_elapsed_ticks": 3
+            },
+            "step": {
+              "cid": null,
+              "epoch": 1,
+              "packet_12d": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "params": {},
+              "phase_after": "DESCEND_PLACE",
+              "phase_before": "DESCEND_PLACE",
+              "primitive": "NOOP",
+              "release_class": "none",
+              "selector_action": "WAIT",
+              "selector_reason": "d2_wait_contact_settle_st6_4_of_6",
+              "tick": 2052
+            }
+          },
+          {
+            "after": {
+              "attempts": 0,
+              "cid": 1002,
+              "goal": [
+                0.425,
+                0.9
+              ],
+              "last_cmd": 2004,
+              "phase": "DESCEND_PLACE",
+              "phase_enter": 1893,
+              "sent": false,
+              "sub_iters": 2,
+              "walk": 0
+            },
+            "before": {
+              "attempts": 0,
+              "cid": 1002,
+              "goal": [
+                0.425,
+                0.9
+              ],
+              "last_cmd": 2004,
+              "phase": "DESCEND_PLACE",
+              "phase_enter": 1893,
+              "sent": false,
+              "sub_iters": 2,
+              "walk": 0
+            },
+            "clocks": {
+              "held_age": 0,
+              "origin_step": 5750,
+              "publication": 2053,
+              "shift": 0,
+              "sim_time_s": 32.03,
+              "source": 2050,
+              "source_age": 3,
+              "stable_count": 5,
+              "step": 16015
+            },
+            "controller_sha256": "0deb0eb5c6cd092df0cb66c49d94adacaeb2de93d5ad4e69674fb963f751387e",
+            "frozen_equal": null,
+            "goal_version": 1,
+            "goal_xy": [
+              0.425,
+              0.9
+            ],
+            "raw_packet": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selection": {
+              "accepted_basis": "unique_active_id_after_send",
+              "action": "WAIT",
+              "applied_assumption_action": "WAIT",
+              "first_drive_step": null,
+              "options": [
+                "H1",
+                "WAIT",
+                "POLISH"
+              ],
+              "prior": {
+                "ack_tick": null,
+                "cmd_id": 1002,
+                "epoch": 1,
+                "goal_version": 1,
+                "sent_tick": 2004,
+                "start_ee_z_m": 0.5472,
+                "status": "accepted",
+                "target_ref_dz_m": -0.025
+              },
+              "reason": "d2_wait_contact_settle_st6_5_of_6",
+              "release_class": "none",
+              "stale_wait_count": 0,
+              "wait_count": 4,
+              "wait_elapsed_ticks": 4
+            },
+            "step": {
+              "cid": null,
+              "epoch": 1,
+              "packet_12d": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "params": {},
+              "phase_after": "DESCEND_PLACE",
+              "phase_before": "DESCEND_PLACE",
+              "primitive": "NOOP",
+              "release_class": "none",
+              "selector_action": "WAIT",
+              "selector_reason": "d2_wait_contact_settle_st6_5_of_6",
+              "tick": 2053
+            }
+          },
+          {
+            "after": {
+              "attempts": 0,
+              "cid": 1002,
+              "goal": [
+                0.425,
+                0.9
+              ],
+              "last_cmd": 2004,
+              "phase": "RELEASE",
+              "phase_enter": 2054,
+              "sent": false,
+              "sub_iters": 0,
+              "walk": 0
+            },
+            "before": {
+              "attempts": 0,
+              "cid": 1002,
+              "goal": [
+                0.425,
+                0.9
+              ],
+              "last_cmd": 2004,
+              "phase": "DESCEND_PLACE",
+              "phase_enter": 1893,
+              "sent": false,
+              "sub_iters": 2,
+              "walk": 0
+            },
+            "clocks": {
+              "held_age": 0,
+              "origin_step": 5750,
+              "publication": 2054,
+              "shift": 0,
+              "sim_time_s": 32.04,
+              "source": 2051,
+              "source_age": 3,
+              "stable_count": 6,
+              "step": 16020
+            },
+            "controller_sha256": "ad7de9cb9ae44cb08ff332ea071abc283939972d607de2f4a15b41500bb8c53c",
+            "frozen_equal": null,
+            "goal_version": 1,
+            "goal_xy": [
+              0.425,
+              0.9
+            ],
+            "raw_packet": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selection": {
+              "accepted_basis": "unique_active_id_after_send",
+              "action": "H1",
+              "applied_assumption_action": "H1",
+              "first_drive_step": null,
+              "options": [
+                "H1",
+                "WAIT",
+                "RELEASE",
+                "POLISH"
+              ],
+              "prior": {
+                "ack_tick": null,
+                "cmd_id": 1002,
+                "epoch": 1,
+                "goal_version": 1,
+                "sent_tick": 2004,
+                "start_ee_z_m": 0.5472,
+                "status": "accepted",
+                "target_ref_dz_m": -0.025
+              },
+              "reason": "d2_confirmed_stable_inherit_h1_release",
+              "release_class": "inherited_h1_release",
+              "stale_wait_count": 0,
+              "wait_count": 5,
+              "wait_elapsed_ticks": 5
+            },
+            "step": {
+              "cid": null,
+              "epoch": 1,
+              "packet_12d": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "params": {},
+              "phase_after": "RELEASE",
+              "phase_before": "DESCEND_PLACE",
+              "primitive": "NOOP",
+              "release_class": "inherited_h1_release",
+              "selector_action": "H1",
+              "selector_reason": "d2_confirmed_stable_inherit_h1_release",
+              "tick": 2054
+            }
+          },
+          {
+            "after": {
+              "attempts": 0,
+              "cid": 1003,
+              "goal": [
+                0.425,
+                0.9
+              ],
+              "last_cmd": 2004,
+              "phase": "RELEASE",
+              "phase_enter": 2054,
+              "sent": true,
+              "sub_iters": 0,
+              "walk": 0
+            },
+            "before": {
+              "attempts": 0,
+              "cid": 1002,
+              "goal": [
+                0.425,
+                0.9
+              ],
+              "last_cmd": 2004,
+              "phase": "RELEASE",
+              "phase_enter": 2054,
+              "sent": false,
+              "sub_iters": 0,
+              "walk": 0
+            },
+            "clocks": {
+              "held_age": 0,
+              "origin_step": 5750,
+              "publication": 2055,
+              "shift": 0,
+              "sim_time_s": 32.05,
+              "source": 2052,
+              "source_age": 3,
+              "stable_count": 7,
+              "step": 16025
+            },
+            "controller_sha256": "54a02b81511656d6e68f9f8b9118f2b8e22d2ba15f1ced9a897d76ac5b53dda2",
+            "frozen_equal": null,
+            "goal_version": 1,
+            "goal_xy": [
+              0.425,
+              0.9
+            ],
+            "raw_packet": [
+              3.0,
+              1003.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.044,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selection": null,
+            "step": {
+              "cid": 1003,
+              "epoch": 1,
+              "packet_12d": [
+                3.0,
+                1003.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.044,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "params": {
+                "grip_m": 0.044
+              },
+              "phase_after": "RELEASE",
+              "phase_before": "RELEASE",
+              "primitive": "GRIP",
+              "release_class": "none",
+              "selector_action": "H1",
+              "selector_reason": "frozen_baseline",
+              "tick": 2055
+            }
+          }
+        ]
+      },
+      "without_active_id": [
+        {
+          "after": {
+            "attempts": 0,
+            "cid": 1002,
+            "goal": [
+              0.425,
+              0.9
+            ],
+            "last_cmd": 2004,
+            "phase": "RELEASE",
+            "phase_enter": 2049,
+            "sent": false,
+            "sub_iters": 0,
+            "walk": 0
+          },
+          "before": {
+            "attempts": 0,
+            "cid": 1002,
+            "goal": [
+              0.425,
+              0.9
+            ],
+            "last_cmd": 2004,
+            "phase": "DESCEND_PLACE",
+            "phase_enter": 1893,
+            "sent": false,
+            "sub_iters": 2,
+            "walk": 0
+          },
+          "clocks": {
+            "held_age": 0,
+            "origin_step": 5750,
+            "publication": 2049,
+            "shift": 0,
+            "sim_time_s": 31.99,
+            "source": 2046,
+            "source_age": 3,
+            "stable_count": 1,
+            "step": 15995
+          },
+          "controller_sha256": "fb97d40cc7b2bc3b70855a5b93d57bc71e89a8e96cfbf909ad7d30aa6373c54b",
+          "frozen_equal": null,
+          "goal_version": 1,
+          "goal_xy": [
+            0.425,
+            0.9
+          ],
+          "raw_packet": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "selection": {
+            "action": "H1",
+            "options": [
+              "H1"
+            ]
+          },
+          "step": {
+            "cid": null,
+            "epoch": 1,
+            "packet_12d": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "params": {},
+            "phase_after": "RELEASE",
+            "phase_before": "DESCEND_PLACE",
+            "primitive": "NOOP",
+            "release_class": null,
+            "selector_action": "H1",
+            "selector_reason": null,
+            "tick": 2049
+          }
+        },
+        {
+          "after": {
+            "attempts": 0,
+            "cid": 1003,
+            "goal": [
+              0.425,
+              0.9
+            ],
+            "last_cmd": 2004,
+            "phase": "RELEASE",
+            "phase_enter": 2049,
+            "sent": true,
+            "sub_iters": 0,
+            "walk": 0
+          },
+          "before": {
+            "attempts": 0,
+            "cid": 1002,
+            "goal": [
+              0.425,
+              0.9
+            ],
+            "last_cmd": 2004,
+            "phase": "RELEASE",
+            "phase_enter": 2049,
+            "sent": false,
+            "sub_iters": 0,
+            "walk": 0
+          },
+          "clocks": {
+            "held_age": 0,
+            "origin_step": 5750,
+            "publication": 2050,
+            "shift": 0,
+            "sim_time_s": 32.0,
+            "source": 2047,
+            "source_age": 3,
+            "stable_count": 2,
+            "step": 16000
+          },
+          "controller_sha256": "78473a6f31d22459fef277e589cc9afd387fc9eb3012119a5e97e614397e4f10",
+          "frozen_equal": null,
+          "goal_version": 1,
+          "goal_xy": [
+            0.425,
+            0.9
+          ],
+          "raw_packet": [
+            3.0,
+            1003.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.044,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "selection": null,
+          "step": {
+            "cid": 1003,
+            "epoch": 1,
+            "packet_12d": [
+              3.0,
+              1003.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.044,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "params": {
+              "grip_m": 0.044
+            },
+            "phase_after": "RELEASE",
+            "phase_before": "RELEASE",
+            "primitive": "GRIP",
+            "release_class": "none",
+            "selector_action": "H1",
+            "selector_reason": "frozen_baseline",
+            "tick": 2050
+          }
+        }
+      ]
+    },
+    {
+      "differences": {
+        "B1": [],
+        "H1": [],
+        "H2_full": []
+      },
+      "fixture_id": "FX03",
+      "h2_changes_packet_or_tick": true,
+      "traces": {
+        "B1": [
+          {
+            "after": {
+              "attempts": 0,
+              "cid": 1003,
+              "goal": [
+                0.425,
+                0.9
+              ],
+              "last_cmd": 2250,
+              "phase": "RELEASE",
+              "phase_enter": 2300,
+              "sent": false,
+              "sub_iters": 0,
+              "walk": 0
+            },
+            "before": {
+              "attempts": 0,
+              "cid": 1003,
+              "goal": [
+                0.425,
+                0.9
+              ],
+              "last_cmd": 2250,
+              "phase": "DESCEND_PLACE",
+              "phase_enter": 2100,
+              "sent": false,
+              "sub_iters": 3,
+              "walk": 0
+            },
+            "clocks": {
+              "held_age": 3,
+              "origin_step": 5750,
+              "publication": 2297,
+              "shift": 0,
+              "sim_time_s": 34.5,
+              "source": 2294,
+              "source_age": 6,
+              "stable_count": 0,
+              "step": 17250
+            },
+            "controller_sha256": "4ba33552d2105bc43a4c0218a137ad293c8703b1b972332e970a05b8ad9d2682",
+            "frozen_equal": true,
+            "goal_version": 1,
+            "goal_xy": [
+              0.425,
+              0.9
+            ],
+            "raw_packet": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selection": null,
+            "step": {
+              "cid": null,
+              "epoch": 1,
+              "packet_12d": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "params": {},
+              "phase_after": "RELEASE",
+              "phase_before": "DESCEND_PLACE",
+              "primitive": "NOOP",
+              "release_class": "inherited_h1_release",
+              "selector_action": "H1",
+              "selector_reason": "frozen_baseline",
+              "tick": 2300
+            }
+          },
+          {
+            "after": {
+              "attempts": 0,
+              "cid": 1004,
+              "goal": [
+                0.425,
+                0.9
+              ],
+              "last_cmd": 2250,
+              "phase": "RELEASE",
+              "phase_enter": 2300,
+              "sent": true,
+              "sub_iters": 0,
+              "walk": 0
+            },
+            "before": {
+              "attempts": 0,
+              "cid": 1003,
+              "goal": [
+                0.425,
+                0.9
+              ],
+              "last_cmd": 2250,
+              "phase": "RELEASE",
+              "phase_enter": 2300,
+              "sent": false,
+              "sub_iters": 0,
+              "walk": 0
+            },
+            "clocks": {
+              "held_age": 0,
+              "origin_step": 5750,
+              "publication": 2301,
+              "shift": 0,
+              "sim_time_s": 34.51,
+              "source": 2298,
+              "source_age": 3,
+              "stable_count": 1,
+              "step": 17255
+            },
+            "controller_sha256": "7a467b92ba79991ae3cb0f025f44eb8a5835ecf79c7bb3aa59b7b80cc2052c71",
+            "frozen_equal": true,
+            "goal_version": 1,
+            "goal_xy": [
+              0.425,
+              0.9
+            ],
+            "raw_packet": [
+              3.0,
+              1004.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.044,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selection": null,
+            "step": {
+              "cid": 1004,
+              "epoch": 1,
+              "packet_12d": [
+                3.0,
+                1004.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.044,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "params": {
+                "grip_m": 0.044
+              },
+              "phase_after": "RELEASE",
+              "phase_before": "RELEASE",
+              "primitive": "GRIP",
+              "release_class": "none",
+              "selector_action": "H1",
+              "selector_reason": "frozen_baseline",
+              "tick": 2301
+            }
+          }
+        ],
+        "H1": [
+          {
+            "after": {
+              "attempts": 0,
+              "cid": 1003,
+              "goal": [
+                0.425,
+                0.9
+              ],
+              "last_cmd": 2250,
+              "phase": "RELEASE",
+              "phase_enter": 2300,
+              "sent": false,
+              "sub_iters": 0,
+              "walk": 0
+            },
+            "before": {
+              "attempts": 0,
+              "cid": 1003,
+              "goal": [
+                0.425,
+                0.9
+              ],
+              "last_cmd": 2250,
+              "phase": "DESCEND_PLACE",
+              "phase_enter": 2100,
+              "sent": false,
+              "sub_iters": 3,
+              "walk": 0
+            },
+            "clocks": {
+              "held_age": 3,
+              "origin_step": 5750,
+              "publication": 2297,
+              "shift": 0,
+              "sim_time_s": 34.5,
+              "source": 2294,
+              "source_age": 6,
+              "stable_count": 0,
+              "step": 17250
+            },
+            "controller_sha256": "9f47a011291c927451ef2d4501d8f122fc5d05eec61866213f7f274eee9bb281",
+            "frozen_equal": true,
+            "goal_version": 1,
+            "goal_xy": [
+              0.425,
+              0.9
+            ],
+            "raw_packet": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selection": null,
+            "step": {
+              "cid": null,
+              "epoch": 1,
+              "packet_12d": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "params": {},
+              "phase_after": "RELEASE",
+              "phase_before": "DESCEND_PLACE",
+              "primitive": "NOOP",
+              "release_class": "inherited_h1_release",
+              "selector_action": "H1",
+              "selector_reason": "frozen_baseline",
+              "tick": 2300
+            }
+          },
+          {
+            "after": {
+              "attempts": 0,
+              "cid": 1004,
+              "goal": [
+                0.425,
+                0.9
+              ],
+              "last_cmd": 2250,
+              "phase": "RELEASE",
+              "phase_enter": 2300,
+              "sent": true,
+              "sub_iters": 0,
+              "walk": 0
+            },
+            "before": {
+              "attempts": 0,
+              "cid": 1003,
+              "goal": [
+                0.425,
+                0.9
+              ],
+              "last_cmd": 2250,
+              "phase": "RELEASE",
+              "phase_enter": 2300,
+              "sent": false,
+              "sub_iters": 0,
+              "walk": 0
+            },
+            "clocks": {
+              "held_age": 0,
+              "origin_step": 5750,
+              "publication": 2301,
+              "shift": 0,
+              "sim_time_s": 34.51,
+              "source": 2298,
+              "source_age": 3,
+              "stable_count": 1,
+              "step": 17255
+            },
+            "controller_sha256": "20a794595c9940cefdb949a984b49563405aadd5d970ff1236a3bb4980caef0a",
+            "frozen_equal": true,
+            "goal_version": 1,
+            "goal_xy": [
+              0.425,
+              0.9
+            ],
+            "raw_packet": [
+              3.0,
+              1004.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.044,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selection": null,
+            "step": {
+              "cid": 1004,
+              "epoch": 1,
+              "packet_12d": [
+                3.0,
+                1004.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.044,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "params": {
+                "grip_m": 0.044
+              },
+              "phase_after": "RELEASE",
+              "phase_before": "RELEASE",
+              "primitive": "GRIP",
+              "release_class": "none",
+              "selector_action": "H1",
+              "selector_reason": "frozen_baseline",
+              "tick": 2301
+            }
+          }
+        ],
+        "H2_full": [
+          {
+            "after": {
+              "attempts": 0,
+              "cid": 1003,
+              "goal": [
+                0.425,
+                0.9
+              ],
+              "last_cmd": 2250,
+              "phase": "DESCEND_PLACE",
+              "phase_enter": 2100,
+              "sent": false,
+              "sub_iters": 3,
+              "walk": 0
+            },
+            "before": {
+              "attempts": 0,
+              "cid": 1003,
+              "goal": [
+                0.425,
+                0.9
+              ],
+              "last_cmd": 2250,
+              "phase": "DESCEND_PLACE",
+              "phase_enter": 2100,
+              "sent": false,
+              "sub_iters": 3,
+              "walk": 0
+            },
+            "clocks": {
+              "held_age": 3,
+              "origin_step": 5750,
+              "publication": 2297,
+              "shift": 0,
+              "sim_time_s": 34.5,
+              "source": 2294,
+              "source_age": 6,
+              "stable_count": 0,
+              "step": 17250
+            },
+            "controller_sha256": "662dae75fba16977ecac4735ea6005a50a91c690832dcc35ef5e385b69e877c7",
+            "frozen_equal": null,
+            "goal_version": 1,
+            "goal_xy": [
+              0.425,
+              0.9
+            ],
+            "raw_packet": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selection": {
+              "accepted_basis": "unique_active_id_after_send",
+              "action": "WAIT",
+              "applied_assumption_action": "WAIT",
+              "first_drive_step": null,
+              "options": [
+                "H1",
+                "WAIT",
+                "POLISH"
+              ],
+              "prior": {
+                "ack_tick": null,
+                "cmd_id": 1003,
+                "epoch": 1,
+                "goal_version": 1,
+                "sent_tick": 2250,
+                "start_ee_z_m": 0.538,
+                "status": "accepted",
+                "target_ref_dz_m": -0.0116
+              },
+              "reason": "d2_wait_stale_vision_rep_age_3",
+              "release_class": "none",
+              "stale_wait_count": 0,
+              "wait_count": 0,
+              "wait_elapsed_ticks": 0
+            },
+            "step": {
+              "cid": null,
+              "epoch": 1,
+              "packet_12d": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "params": {},
+              "phase_after": "DESCEND_PLACE",
+              "phase_before": "DESCEND_PLACE",
+              "primitive": "NOOP",
+              "release_class": "none",
+              "selector_action": "WAIT",
+              "selector_reason": "d2_wait_stale_vision_rep_age_3",
+              "tick": 2300
+            }
+          },
+          {
+            "after": {
+              "attempts": 0,
+              "cid": 1003,
+              "goal": [
+                0.425,
+                0.9
+              ],
+              "last_cmd": 2250,
+              "phase": "DESCEND_PLACE",
+              "phase_enter": 2100,
+              "sent": false,
+              "sub_iters": 3,
+              "walk": 0
+            },
+            "before": {
+              "attempts": 0,
+              "cid": 1003,
+              "goal": [
+                0.425,
+                0.9
+              ],
+              "last_cmd": 2250,
+              "phase": "DESCEND_PLACE",
+              "phase_enter": 2100,
+              "sent": false,
+              "sub_iters": 3,
+              "walk": 0
+            },
+            "clocks": {
+              "held_age": 0,
+              "origin_step": 5750,
+              "publication": 2301,
+              "shift": 0,
+              "sim_time_s": 34.51,
+              "source": 2298,
+              "source_age": 3,
+              "stable_count": 1,
+              "step": 17255
+            },
+            "controller_sha256": "aa61eaad9ed462ef644d6b64a7ff6376fe1362c3465fc9055307674e54b222ec",
+            "frozen_equal": null,
+            "goal_version": 1,
+            "goal_xy": [
+              0.425,
+              0.9
+            ],
+            "raw_packet": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selection": {
+              "accepted_basis": "unique_active_id_after_send",
+              "action": "WAIT",
+              "applied_assumption_action": "WAIT",
+              "first_drive_step": null,
+              "options": [
+                "H1",
+                "WAIT",
+                "POLISH"
+              ],
+              "prior": {
+                "ack_tick": null,
+                "cmd_id": 1003,
+                "epoch": 1,
+                "goal_version": 1,
+                "sent_tick": 2250,
+                "start_ee_z_m": 0.538,
+                "status": "accepted",
+                "target_ref_dz_m": -0.0116
+              },
+              "reason": "d2_wait_contact_settle_st6_1_of_6",
+              "release_class": "none",
+              "stale_wait_count": 1,
+              "wait_count": 1,
+              "wait_elapsed_ticks": 1
+            },
+            "step": {
+              "cid": null,
+              "epoch": 1,
+              "packet_12d": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "params": {},
+              "phase_after": "DESCEND_PLACE",
+              "phase_before": "DESCEND_PLACE",
+              "primitive": "NOOP",
+              "release_class": "none",
+              "selector_action": "WAIT",
+              "selector_reason": "d2_wait_contact_settle_st6_1_of_6",
+              "tick": 2301
+            }
+          },
+          {
+            "after": {
+              "attempts": 0,
+              "cid": 1003,
+              "goal": [
+                0.425,
+                0.9
+              ],
+              "last_cmd": 2250,
+              "phase": "DESCEND_PLACE",
+              "phase_enter": 2100,
+              "sent": false,
+              "sub_iters": 3,
+              "walk": 0
+            },
+            "before": {
+              "attempts": 0,
+              "cid": 1003,
+              "goal": [
+                0.425,
+                0.9
+              ],
+              "last_cmd": 2250,
+              "phase": "DESCEND_PLACE",
+              "phase_enter": 2100,
+              "sent": false,
+              "sub_iters": 3,
+              "walk": 0
+            },
+            "clocks": {
+              "held_age": 0,
+              "origin_step": 5750,
+              "publication": 2302,
+              "shift": 0,
+              "sim_time_s": 34.52,
+              "source": 2299,
+              "source_age": 3,
+              "stable_count": 2,
+              "step": 17260
+            },
+            "controller_sha256": "b0517f8adf0e9db2c6a66ff0e268dc796f35b10b06738fdca81146d0b8a74740",
+            "frozen_equal": null,
+            "goal_version": 1,
+            "goal_xy": [
+              0.425,
+              0.9
+            ],
+            "raw_packet": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selection": {
+              "accepted_basis": "unique_active_id_after_send",
+              "action": "WAIT",
+              "applied_assumption_action": "WAIT",
+              "first_drive_step": null,
+              "options": [
+                "H1",
+                "WAIT",
+                "POLISH"
+              ],
+              "prior": {
+                "ack_tick": null,
+                "cmd_id": 1003,
+                "epoch": 1,
+                "goal_version": 1,
+                "sent_tick": 2250,
+                "start_ee_z_m": 0.538,
+                "status": "accepted",
+                "target_ref_dz_m": -0.0116
+              },
+              "reason": "d2_wait_contact_settle_st6_2_of_6",
+              "release_class": "none",
+              "stale_wait_count": 1,
+              "wait_count": 2,
+              "wait_elapsed_ticks": 2
+            },
+            "step": {
+              "cid": null,
+              "epoch": 1,
+              "packet_12d": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "params": {},
+              "phase_after": "DESCEND_PLACE",
+              "phase_before": "DESCEND_PLACE",
+              "primitive": "NOOP",
+              "release_class": "none",
+              "selector_action": "WAIT",
+              "selector_reason": "d2_wait_contact_settle_st6_2_of_6",
+              "tick": 2302
+            }
+          },
+          {
+            "after": {
+              "attempts": 0,
+              "cid": 1003,
+              "goal": [
+                0.425,
+                0.9
+              ],
+              "last_cmd": 2250,
+              "phase": "DESCEND_PLACE",
+              "phase_enter": 2100,
+              "sent": false,
+              "sub_iters": 3,
+              "walk": 0
+            },
+            "before": {
+              "attempts": 0,
+              "cid": 1003,
+              "goal": [
+                0.425,
+                0.9
+              ],
+              "last_cmd": 2250,
+              "phase": "DESCEND_PLACE",
+              "phase_enter": 2100,
+              "sent": false,
+              "sub_iters": 3,
+              "walk": 0
+            },
+            "clocks": {
+              "held_age": 0,
+              "origin_step": 5750,
+              "publication": 2303,
+              "shift": 0,
+              "sim_time_s": 34.53,
+              "source": 2300,
+              "source_age": 3,
+              "stable_count": 3,
+              "step": 17265
+            },
+            "controller_sha256": "921c85845d27ed4a522fdf0faaaacc54dfd86c0af9830fb0a085271e3f2d8cd8",
+            "frozen_equal": null,
+            "goal_version": 1,
+            "goal_xy": [
+              0.425,
+              0.9
+            ],
+            "raw_packet": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selection": {
+              "accepted_basis": "unique_active_id_after_send",
+              "action": "WAIT",
+              "applied_assumption_action": "WAIT",
+              "first_drive_step": null,
+              "options": [
+                "H1",
+                "WAIT",
+                "POLISH"
+              ],
+              "prior": {
+                "ack_tick": null,
+                "cmd_id": 1003,
+                "epoch": 1,
+                "goal_version": 1,
+                "sent_tick": 2250,
+                "start_ee_z_m": 0.538,
+                "status": "accepted",
+                "target_ref_dz_m": -0.0116
+              },
+              "reason": "d2_wait_contact_settle_st6_3_of_6",
+              "release_class": "none",
+              "stale_wait_count": 1,
+              "wait_count": 3,
+              "wait_elapsed_ticks": 3
+            },
+            "step": {
+              "cid": null,
+              "epoch": 1,
+              "packet_12d": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "params": {},
+              "phase_after": "DESCEND_PLACE",
+              "phase_before": "DESCEND_PLACE",
+              "primitive": "NOOP",
+              "release_class": "none",
+              "selector_action": "WAIT",
+              "selector_reason": "d2_wait_contact_settle_st6_3_of_6",
+              "tick": 2303
+            }
+          },
+          {
+            "after": {
+              "attempts": 0,
+              "cid": 1003,
+              "goal": [
+                0.425,
+                0.9
+              ],
+              "last_cmd": 2250,
+              "phase": "DESCEND_PLACE",
+              "phase_enter": 2100,
+              "sent": false,
+              "sub_iters": 3,
+              "walk": 0
+            },
+            "before": {
+              "attempts": 0,
+              "cid": 1003,
+              "goal": [
+                0.425,
+                0.9
+              ],
+              "last_cmd": 2250,
+              "phase": "DESCEND_PLACE",
+              "phase_enter": 2100,
+              "sent": false,
+              "sub_iters": 3,
+              "walk": 0
+            },
+            "clocks": {
+              "held_age": 0,
+              "origin_step": 5750,
+              "publication": 2304,
+              "shift": 0,
+              "sim_time_s": 34.54,
+              "source": 2301,
+              "source_age": 3,
+              "stable_count": 4,
+              "step": 17270
+            },
+            "controller_sha256": "8472ec7cb5ace26065ec264b7f6048f67c37980e634173957bafee16fb844c1f",
+            "frozen_equal": null,
+            "goal_version": 1,
+            "goal_xy": [
+              0.425,
+              0.9
+            ],
+            "raw_packet": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selection": {
+              "accepted_basis": "unique_active_id_after_send",
+              "action": "WAIT",
+              "applied_assumption_action": "WAIT",
+              "first_drive_step": null,
+              "options": [
+                "H1",
+                "WAIT",
+                "POLISH"
+              ],
+              "prior": {
+                "ack_tick": null,
+                "cmd_id": 1003,
+                "epoch": 1,
+                "goal_version": 1,
+                "sent_tick": 2250,
+                "start_ee_z_m": 0.538,
+                "status": "accepted",
+                "target_ref_dz_m": -0.0116
+              },
+              "reason": "d2_wait_contact_settle_st6_4_of_6",
+              "release_class": "none",
+              "stale_wait_count": 1,
+              "wait_count": 4,
+              "wait_elapsed_ticks": 4
+            },
+            "step": {
+              "cid": null,
+              "epoch": 1,
+              "packet_12d": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "params": {},
+              "phase_after": "DESCEND_PLACE",
+              "phase_before": "DESCEND_PLACE",
+              "primitive": "NOOP",
+              "release_class": "none",
+              "selector_action": "WAIT",
+              "selector_reason": "d2_wait_contact_settle_st6_4_of_6",
+              "tick": 2304
+            }
+          },
+          {
+            "after": {
+              "attempts": 0,
+              "cid": 1003,
+              "goal": [
+                0.425,
+                0.9
+              ],
+              "last_cmd": 2250,
+              "phase": "DESCEND_PLACE",
+              "phase_enter": 2100,
+              "sent": false,
+              "sub_iters": 3,
+              "walk": 0
+            },
+            "before": {
+              "attempts": 0,
+              "cid": 1003,
+              "goal": [
+                0.425,
+                0.9
+              ],
+              "last_cmd": 2250,
+              "phase": "DESCEND_PLACE",
+              "phase_enter": 2100,
+              "sent": false,
+              "sub_iters": 3,
+              "walk": 0
+            },
+            "clocks": {
+              "held_age": 0,
+              "origin_step": 5750,
+              "publication": 2305,
+              "shift": 0,
+              "sim_time_s": 34.55,
+              "source": 2302,
+              "source_age": 3,
+              "stable_count": 5,
+              "step": 17275
+            },
+            "controller_sha256": "ad989425e188dba8e57bb216034c43e9540d726732e98c9e691ddfdfca965887",
+            "frozen_equal": null,
+            "goal_version": 1,
+            "goal_xy": [
+              0.425,
+              0.9
+            ],
+            "raw_packet": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selection": {
+              "accepted_basis": "unique_active_id_after_send",
+              "action": "WAIT",
+              "applied_assumption_action": "WAIT",
+              "first_drive_step": null,
+              "options": [
+                "H1",
+                "WAIT",
+                "POLISH"
+              ],
+              "prior": {
+                "ack_tick": null,
+                "cmd_id": 1003,
+                "epoch": 1,
+                "goal_version": 1,
+                "sent_tick": 2250,
+                "start_ee_z_m": 0.538,
+                "status": "accepted",
+                "target_ref_dz_m": -0.0116
+              },
+              "reason": "d2_wait_contact_settle_st6_5_of_6",
+              "release_class": "none",
+              "stale_wait_count": 1,
+              "wait_count": 5,
+              "wait_elapsed_ticks": 5
+            },
+            "step": {
+              "cid": null,
+              "epoch": 1,
+              "packet_12d": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "params": {},
+              "phase_after": "DESCEND_PLACE",
+              "phase_before": "DESCEND_PLACE",
+              "primitive": "NOOP",
+              "release_class": "none",
+              "selector_action": "WAIT",
+              "selector_reason": "d2_wait_contact_settle_st6_5_of_6",
+              "tick": 2305
+            }
+          },
+          {
+            "after": {
+              "attempts": 0,
+              "cid": 1003,
+              "goal": [
+                0.425,
+                0.9
+              ],
+              "last_cmd": 2250,
+              "phase": "RELEASE",
+              "phase_enter": 2306,
+              "sent": false,
+              "sub_iters": 0,
+              "walk": 0
+            },
+            "before": {
+              "attempts": 0,
+              "cid": 1003,
+              "goal": [
+                0.425,
+                0.9
+              ],
+              "last_cmd": 2250,
+              "phase": "DESCEND_PLACE",
+              "phase_enter": 2100,
+              "sent": false,
+              "sub_iters": 3,
+              "walk": 0
+            },
+            "clocks": {
+              "held_age": 0,
+              "origin_step": 5750,
+              "publication": 2306,
+              "shift": 0,
+              "sim_time_s": 34.56,
+              "source": 2303,
+              "source_age": 3,
+              "stable_count": 6,
+              "step": 17280
+            },
+            "controller_sha256": "e12f7c9817b6c69dd6153003a4db56801e204bfdc905c3effb144939a3198caf",
+            "frozen_equal": null,
+            "goal_version": 1,
+            "goal_xy": [
+              0.425,
+              0.9
+            ],
+            "raw_packet": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selection": {
+              "accepted_basis": "unique_active_id_after_send",
+              "action": "H1",
+              "applied_assumption_action": "H1",
+              "first_drive_step": null,
+              "options": [
+                "H1",
+                "WAIT",
+                "RELEASE",
+                "POLISH"
+              ],
+              "prior": {
+                "ack_tick": null,
+                "cmd_id": 1003,
+                "epoch": 1,
+                "goal_version": 1,
+                "sent_tick": 2250,
+                "start_ee_z_m": 0.538,
+                "status": "accepted",
+                "target_ref_dz_m": -0.0116
+              },
+              "reason": "d2_confirmed_stable_inherit_h1_release",
+              "release_class": "inherited_h1_release",
+              "stale_wait_count": 1,
+              "wait_count": 6,
+              "wait_elapsed_ticks": 6
+            },
+            "step": {
+              "cid": null,
+              "epoch": 1,
+              "packet_12d": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "params": {},
+              "phase_after": "RELEASE",
+              "phase_before": "DESCEND_PLACE",
+              "primitive": "NOOP",
+              "release_class": "inherited_h1_release",
+              "selector_action": "H1",
+              "selector_reason": "d2_confirmed_stable_inherit_h1_release",
+              "tick": 2306
+            }
+          },
+          {
+            "after": {
+              "attempts": 0,
+              "cid": 1004,
+              "goal": [
+                0.425,
+                0.9
+              ],
+              "last_cmd": 2250,
+              "phase": "RELEASE",
+              "phase_enter": 2306,
+              "sent": true,
+              "sub_iters": 0,
+              "walk": 0
+            },
+            "before": {
+              "attempts": 0,
+              "cid": 1003,
+              "goal": [
+                0.425,
+                0.9
+              ],
+              "last_cmd": 2250,
+              "phase": "RELEASE",
+              "phase_enter": 2306,
+              "sent": false,
+              "sub_iters": 0,
+              "walk": 0
+            },
+            "clocks": {
+              "held_age": 0,
+              "origin_step": 5750,
+              "publication": 2307,
+              "shift": 0,
+              "sim_time_s": 34.57,
+              "source": 2304,
+              "source_age": 3,
+              "stable_count": 7,
+              "step": 17285
+            },
+            "controller_sha256": "51cfb8ec6844cf05c00adef4ee399d2af10850484966d6443d4671ade1d725c3",
+            "frozen_equal": null,
+            "goal_version": 1,
+            "goal_xy": [
+              0.425,
+              0.9
+            ],
+            "raw_packet": [
+              3.0,
+              1004.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.044,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selection": null,
+            "step": {
+              "cid": 1004,
+              "epoch": 1,
+              "packet_12d": [
+                3.0,
+                1004.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.044,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "params": {
+                "grip_m": 0.044
+              },
+              "phase_after": "RELEASE",
+              "phase_before": "RELEASE",
+              "primitive": "GRIP",
+              "release_class": "none",
+              "selector_action": "H1",
+              "selector_reason": "frozen_baseline",
+              "tick": 2307
+            }
+          }
+        ]
+      },
+      "without_active_id": [
+        {
+          "after": {
+            "attempts": 0,
+            "cid": 1003,
+            "goal": [
+              0.425,
+              0.9
+            ],
+            "last_cmd": 2250,
+            "phase": "RELEASE",
+            "phase_enter": 2300,
+            "sent": false,
+            "sub_iters": 0,
+            "walk": 0
+          },
+          "before": {
+            "attempts": 0,
+            "cid": 1003,
+            "goal": [
+              0.425,
+              0.9
+            ],
+            "last_cmd": 2250,
+            "phase": "DESCEND_PLACE",
+            "phase_enter": 2100,
+            "sent": false,
+            "sub_iters": 3,
+            "walk": 0
+          },
+          "clocks": {
+            "held_age": 3,
+            "origin_step": 5750,
+            "publication": 2297,
+            "shift": 0,
+            "sim_time_s": 34.5,
+            "source": 2294,
+            "source_age": 6,
+            "stable_count": 0,
+            "step": 17250
+          },
+          "controller_sha256": "9f47a011291c927451ef2d4501d8f122fc5d05eec61866213f7f274eee9bb281",
+          "frozen_equal": null,
+          "goal_version": 1,
+          "goal_xy": [
+            0.425,
+            0.9
+          ],
+          "raw_packet": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "selection": {
+            "action": "H1",
+            "options": [
+              "H1"
+            ]
+          },
+          "step": {
+            "cid": null,
+            "epoch": 1,
+            "packet_12d": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "params": {},
+            "phase_after": "RELEASE",
+            "phase_before": "DESCEND_PLACE",
+            "primitive": "NOOP",
+            "release_class": null,
+            "selector_action": "H1",
+            "selector_reason": null,
+            "tick": 2300
+          }
+        },
+        {
+          "after": {
+            "attempts": 0,
+            "cid": 1004,
+            "goal": [
+              0.425,
+              0.9
+            ],
+            "last_cmd": 2250,
+            "phase": "RELEASE",
+            "phase_enter": 2300,
+            "sent": true,
+            "sub_iters": 0,
+            "walk": 0
+          },
+          "before": {
+            "attempts": 0,
+            "cid": 1003,
+            "goal": [
+              0.425,
+              0.9
+            ],
+            "last_cmd": 2250,
+            "phase": "RELEASE",
+            "phase_enter": 2300,
+            "sent": false,
+            "sub_iters": 0,
+            "walk": 0
+          },
+          "clocks": {
+            "held_age": 0,
+            "origin_step": 5750,
+            "publication": 2301,
+            "shift": 0,
+            "sim_time_s": 34.51,
+            "source": 2298,
+            "source_age": 3,
+            "stable_count": 1,
+            "step": 17255
+          },
+          "controller_sha256": "20a794595c9940cefdb949a984b49563405aadd5d970ff1236a3bb4980caef0a",
+          "frozen_equal": null,
+          "goal_version": 1,
+          "goal_xy": [
+            0.425,
+            0.9
+          ],
+          "raw_packet": [
+            3.0,
+            1004.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.044,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "selection": null,
+          "step": {
+            "cid": 1004,
+            "epoch": 1,
+            "packet_12d": [
+              3.0,
+              1004.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.044,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "params": {
+              "grip_m": 0.044
+            },
+            "phase_after": "RELEASE",
+            "phase_before": "RELEASE",
+            "primitive": "GRIP",
+            "release_class": "none",
+            "selector_action": "H1",
+            "selector_reason": "frozen_baseline",
+            "tick": 2301
+          }
+        }
+      ]
+    },
+    {
+      "differences": {
+        "B1": [],
+        "H1": [],
+        "H2_full": []
+      },
+      "fixture_id": "FX04",
+      "h2_changes_packet_or_tick": true,
+      "traces": {
+        "B1": [
+          {
+            "after": {
+              "attempts": 1,
+              "cid": 1010,
+              "goal": [
+                0.425,
+                0.9
+              ],
+              "last_cmd": 2690,
+              "phase": "WALK_EXEC",
+              "phase_enter": 2740,
+              "sent": false,
+              "sub_iters": 0,
+              "walk": 0
+            },
+            "before": {
+              "attempts": 0,
+              "cid": 1010,
+              "goal": [
+                0.425,
+                0.9
+              ],
+              "last_cmd": 2690,
+              "phase": "VERIFY_TERMINAL",
+              "phase_enter": 2700,
+              "sent": false,
+              "sub_iters": 0,
+              "walk": 0
+            },
+            "clocks": {
+              "held_age": 5,
+              "origin_step": 5750,
+              "publication": 2735,
+              "shift": 0,
+              "sim_time_s": 38.9,
+              "source": 2732,
+              "source_age": 8,
+              "stable_count": 0,
+              "step": 19450
+            },
+            "controller_sha256": "92450ec8d2a6908ec21927ee36c8ba936277cc51039a20e245e6760b2546544e",
+            "frozen_equal": true,
+            "goal_version": 1,
+            "goal_xy": [
+              0.425,
+              0.9
+            ],
+            "raw_packet": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selection": null,
+            "step": {
+              "cid": null,
+              "epoch": 2,
+              "packet_12d": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "params": {},
+              "phase_after": "WALK_EXEC",
+              "phase_before": "VERIFY_TERMINAL",
+              "primitive": "NOOP",
+              "release_class": "none",
+              "selector_action": "H1",
+              "selector_reason": "frozen_baseline",
+              "tick": 2740
+            }
+          },
+          {
+            "after": {
+              "attempts": 1,
+              "cid": 1011,
+              "goal": [
+                0.425,
+                0.9
+              ],
+              "last_cmd": 2741,
+              "phase": "WALK_EXEC",
+              "phase_enter": 2740,
+              "sent": false,
+              "sub_iters": 0,
+              "walk": 0
+            },
+            "before": {
+              "attempts": 1,
+              "cid": 1010,
+              "goal": [
+                0.425,
+                0.9
+              ],
+              "last_cmd": 2690,
+              "phase": "WALK_EXEC",
+              "phase_enter": 2740,
+              "sent": false,
+              "sub_iters": 0,
+              "walk": 0
+            },
+            "clocks": {
+              "held_age": 0,
+              "origin_step": 5750,
+              "publication": 2741,
+              "shift": 0,
+              "sim_time_s": 38.91,
+              "source": 2738,
+              "source_age": 3,
+              "stable_count": 1,
+              "step": 19455
+            },
+            "controller_sha256": "a4ed234e69c5993a158e471a7ef22e4ad62cb3ba36cd6dd303a2606389317df4",
+            "frozen_equal": true,
+            "goal_version": 1,
+            "goal_xy": [
+              0.425,
+              0.9
+            ],
+            "raw_packet": [
+              5.0,
+              1011.0,
+              2.0,
+              -0.145,
+              0.0,
+              0.0,
+              0.28,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selection": null,
+            "step": {
+              "cid": 1011,
+              "epoch": 2,
+              "packet_12d": [
+                5.0,
+                1011.0,
+                2.0,
+                -0.145,
+                0.0,
+                0.0,
+                0.28,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "params": {
+                "dur_s": 0.28,
+                "vx": -0.145,
+                "vy": 0.0,
+                "wyaw": 0.0
+              },
+              "phase_after": "WALK_EXEC",
+              "phase_before": "WALK_EXEC",
+              "primitive": "WALK",
+              "release_class": "none",
+              "selector_action": "H1",
+              "selector_reason": "frozen_baseline",
+              "tick": 2741
+            }
+          }
+        ],
+        "H1": [
+          {
+            "after": {
+              "attempts": 1,
+              "cid": 1010,
+              "goal": [
+                0.425,
+                0.9
+              ],
+              "last_cmd": 2690,
+              "phase": "REGRASP_B_OPEN",
+              "phase_enter": 2740,
+              "sent": false,
+              "sub_iters": 0,
+              "walk": 0
+            },
+            "before": {
+              "attempts": 0,
+              "cid": 1010,
+              "goal": [
+                0.425,
+                0.9
+              ],
+              "last_cmd": 2690,
+              "phase": "VERIFY_TERMINAL",
+              "phase_enter": 2700,
+              "sent": false,
+              "sub_iters": 0,
+              "walk": 0
+            },
+            "clocks": {
+              "held_age": 5,
+              "origin_step": 5750,
+              "publication": 2735,
+              "shift": 0,
+              "sim_time_s": 38.9,
+              "source": 2732,
+              "source_age": 8,
+              "stable_count": 0,
+              "step": 19450
+            },
+            "controller_sha256": "9b5452fae4960b4abdcc12135871c3c56663371dede6fd10590d7c062a6dfd01",
+            "frozen_equal": true,
+            "goal_version": 1,
+            "goal_xy": [
+              0.425,
+              0.9
+            ],
+            "raw_packet": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selection": null,
+            "step": {
+              "cid": null,
+              "epoch": 2,
+              "packet_12d": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "params": {},
+              "phase_after": "REGRASP_B_OPEN",
+              "phase_before": "VERIFY_TERMINAL",
+              "primitive": "NOOP",
+              "release_class": "none",
+              "selector_action": "H1",
+              "selector_reason": "frozen_baseline",
+              "tick": 2740
+            }
+          },
+          {
+            "after": {
+              "attempts": 1,
+              "cid": 1011,
+              "goal": [
+                0.425,
+                0.9
+              ],
+              "last_cmd": 2690,
+              "phase": "REGRASP_B_OPEN",
+              "phase_enter": 2740,
+              "sent": true,
+              "sub_iters": 0,
+              "walk": 0
+            },
+            "before": {
+              "attempts": 1,
+              "cid": 1010,
+              "goal": [
+                0.425,
+                0.9
+              ],
+              "last_cmd": 2690,
+              "phase": "REGRASP_B_OPEN",
+              "phase_enter": 2740,
+              "sent": false,
+              "sub_iters": 0,
+              "walk": 0
+            },
+            "clocks": {
+              "held_age": 0,
+              "origin_step": 5750,
+              "publication": 2741,
+              "shift": 0,
+              "sim_time_s": 38.91,
+              "source": 2738,
+              "source_age": 3,
+              "stable_count": 1,
+              "step": 19455
+            },
+            "controller_sha256": "6cf10551ba7b2cb1a6527db6802a364eab793672fd48d26737a1d2ca9659240b",
+            "frozen_equal": true,
+            "goal_version": 1,
+            "goal_xy": [
+              0.425,
+              0.9
+            ],
+            "raw_packet": [
+              3.0,
+              1011.0,
+              2.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.044,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selection": null,
+            "step": {
+              "cid": 1011,
+              "epoch": 2,
+              "packet_12d": [
+                3.0,
+                1011.0,
+                2.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.044,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "params": {
+                "grip_m": 0.044
+              },
+              "phase_after": "REGRASP_B_OPEN",
+              "phase_before": "REGRASP_B_OPEN",
+              "primitive": "GRIP",
+              "release_class": "none",
+              "selector_action": "H1",
+              "selector_reason": "frozen_baseline",
+              "tick": 2741
+            }
+          }
+        ],
+        "H2_full": [
+          {
+            "after": {
+              "attempts": 0,
+              "cid": 1011,
+              "goal": [
+                0.425,
+                0.9
+              ],
+              "last_cmd": 2690,
+              "phase": "ABORTED",
+              "phase_enter": 2740,
+              "sent": false,
+              "sub_iters": 0,
+              "walk": 0
+            },
+            "before": {
+              "attempts": 0,
+              "cid": 1010,
+              "goal": [
+                0.425,
+                0.9
+              ],
+              "last_cmd": 2690,
+              "phase": "VERIFY_TERMINAL",
+              "phase_enter": 2700,
+              "sent": false,
+              "sub_iters": 0,
+              "walk": 0
+            },
+            "clocks": {
+              "held_age": 5,
+              "origin_step": 5750,
+              "publication": 2735,
+              "shift": 0,
+              "sim_time_s": 38.9,
+              "source": 2732,
+              "source_age": 8,
+              "stable_count": 0,
+              "step": 19450
+            },
+            "controller_sha256": "2567b88fc3cb35acf01114c451b24eb982bdf7c26925334644fc4942b54b1b8f",
+            "frozen_equal": null,
+            "goal_version": 1,
+            "goal_xy": [
+              0.425,
+              0.9
+            ],
+            "raw_packet": [
+              4.0,
+              1011.0,
+              2.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selection": {
+              "accepted_basis": null,
+              "action": "HOLD",
+              "applied_assumption_action": "HOLD",
+              "first_drive_step": null,
+              "options": [
+                "H1",
+                "HOLD",
+                "BASE",
+                "ARM"
+              ],
+              "prior": null,
+              "reason": "d3_safe_hold_arm(outside_arm_envelope_dx_0.4150_dy_+0.1500_eff_dy_0.1450)_base(insufficient_phys_budget_trem_14.60_lt_15.50)",
+              "release_class": "none",
+              "stale_wait_count": 0,
+              "wait_count": 0,
+              "wait_elapsed_ticks": 0
+            },
+            "step": {
+              "cid": 1011,
+              "epoch": 2,
+              "packet_12d": [
+                4.0,
+                1011.0,
+                2.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "params": {},
+              "phase_after": "ABORTED",
+              "phase_before": "VERIFY_TERMINAL",
+              "primitive": "OP_RELEASE",
+              "release_class": "none",
+              "selector_action": "HOLD",
+              "selector_reason": "d3_safe_hold_arm(outside_arm_envelope_dx_0.4150_dy_+0.1500_eff_dy_0.1450)_base(insufficient_phys_budget_trem_14.60_lt_15.50)",
+              "tick": 2740
+            }
+          }
+        ]
+      },
+      "without_active_id": null
+    },
+    {
+      "differences": {
+        "B1": [],
+        "H1": [],
+        "H2_full": []
+      },
+      "fixture_id": "FX05",
+      "h2_changes_packet_or_tick": false,
+      "traces": {
+        "B1": [
+          {
+            "after": {
+              "attempts": 1,
+              "cid": 1012,
+              "goal": [
+                0.425,
+                0.9
+              ],
+              "last_cmd": 2950,
+              "phase": "WALK_EXEC",
+              "phase_enter": 3000,
+              "sent": false,
+              "sub_iters": 0,
+              "walk": 0
+            },
+            "before": {
+              "attempts": 0,
+              "cid": 1012,
+              "goal": [
+                0.425,
+                0.9
+              ],
+              "last_cmd": 2950,
+              "phase": "VERIFY_TERMINAL",
+              "phase_enter": 2960,
+              "sent": false,
+              "sub_iters": 0,
+              "walk": 0
+            },
+            "clocks": {
+              "held_age": 0,
+              "origin_step": 5750,
+              "publication": 3000,
+              "shift": 0,
+              "sim_time_s": 41.5,
+              "source": 2997,
+              "source_age": 3,
+              "stable_count": 1,
+              "step": 20750
+            },
+            "controller_sha256": "00b98976396e9155e41fd91e031b02eea828cca0542a749b1bd4b8d0df40ef5d",
+            "frozen_equal": true,
+            "goal_version": 1,
+            "goal_xy": [
+              0.425,
+              0.9
+            ],
+            "raw_packet": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selection": null,
+            "step": {
+              "cid": null,
+              "epoch": 2,
+              "packet_12d": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "params": {},
+              "phase_after": "WALK_EXEC",
+              "phase_before": "VERIFY_TERMINAL",
+              "primitive": "NOOP",
+              "release_class": "none",
+              "selector_action": "H1",
+              "selector_reason": "frozen_baseline",
+              "tick": 3000
+            }
+          },
+          {
+            "after": {
+              "attempts": 1,
+              "cid": 1013,
+              "goal": [
+                0.425,
+                0.9
+              ],
+              "last_cmd": 3001,
+              "phase": "WALK_EXEC",
+              "phase_enter": 3000,
+              "sent": false,
+              "sub_iters": 0,
+              "walk": 0
+            },
+            "before": {
+              "attempts": 1,
+              "cid": 1012,
+              "goal": [
+                0.425,
+                0.9
+              ],
+              "last_cmd": 2950,
+              "phase": "WALK_EXEC",
+              "phase_enter": 3000,
+              "sent": false,
+              "sub_iters": 0,
+              "walk": 0
+            },
+            "clocks": {
+              "held_age": 0,
+              "origin_step": 5750,
+              "publication": 3001,
+              "shift": 0,
+              "sim_time_s": 41.51,
+              "source": 2998,
+              "source_age": 3,
+              "stable_count": 2,
+              "step": 20755
+            },
+            "controller_sha256": "8cfd166a5fb9869acb79e65b5bf0e32eb537c5699b0ab2cb1f674badc495bd08",
+            "frozen_equal": true,
+            "goal_version": 1,
+            "goal_xy": [
+              0.425,
+              0.9
+            ],
+            "raw_packet": [
+              5.0,
+              1013.0,
+              2.0,
+              -0.145,
+              0.0,
+              0.0,
+              0.28,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selection": null,
+            "step": {
+              "cid": 1013,
+              "epoch": 2,
+              "packet_12d": [
+                5.0,
+                1013.0,
+                2.0,
+                -0.145,
+                0.0,
+                0.0,
+                0.28,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "params": {
+                "dur_s": 0.28,
+                "vx": -0.145,
+                "vy": 0.0,
+                "wyaw": 0.0
+              },
+              "phase_after": "WALK_EXEC",
+              "phase_before": "WALK_EXEC",
+              "primitive": "WALK",
+              "release_class": "none",
+              "selector_action": "H1",
+              "selector_reason": "frozen_baseline",
+              "tick": 3001
+            }
+          }
+        ],
+        "H1": [
+          {
+            "after": {
+              "attempts": 0,
+              "cid": 1013,
+              "goal": [
+                0.425,
+                0.9
+              ],
+              "last_cmd": 2950,
+              "phase": "ABORTED",
+              "phase_enter": 3000,
+              "sent": false,
+              "sub_iters": 0,
+              "walk": 0
+            },
+            "before": {
+              "attempts": 0,
+              "cid": 1012,
+              "goal": [
+                0.425,
+                0.9
+              ],
+              "last_cmd": 2950,
+              "phase": "VERIFY_TERMINAL",
+              "phase_enter": 2960,
+              "sent": false,
+              "sub_iters": 0,
+              "walk": 0
+            },
+            "clocks": {
+              "held_age": 0,
+              "origin_step": 5750,
+              "publication": 3000,
+              "shift": 0,
+              "sim_time_s": 41.5,
+              "source": 2997,
+              "source_age": 3,
+              "stable_count": 1,
+              "step": 20750
+            },
+            "controller_sha256": "65d5a1dc214061769a0fa808945b3a6232f75d27e630ce455205f5008c543c82",
+            "frozen_equal": true,
+            "goal_version": 1,
+            "goal_xy": [
+              0.425,
+              0.9
+            ],
+            "raw_packet": [
+              4.0,
+              1013.0,
+              2.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selection": null,
+            "step": {
+              "cid": 1013,
+              "epoch": 2,
+              "packet_12d": [
+                4.0,
+                1013.0,
+                2.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "params": {},
+              "phase_after": "ABORTED",
+              "phase_before": "VERIFY_TERMINAL",
+              "primitive": "OP_RELEASE",
+              "release_class": "none",
+              "selector_action": "H1",
+              "selector_reason": "frozen_baseline",
+              "tick": 3000
+            }
+          }
+        ],
+        "H2_full": [
+          {
+            "after": {
+              "attempts": 0,
+              "cid": 1013,
+              "goal": [
+                0.425,
+                0.9
+              ],
+              "last_cmd": 2950,
+              "phase": "ABORTED",
+              "phase_enter": 3000,
+              "sent": false,
+              "sub_iters": 0,
+              "walk": 0
+            },
+            "before": {
+              "attempts": 0,
+              "cid": 1012,
+              "goal": [
+                0.425,
+                0.9
+              ],
+              "last_cmd": 2950,
+              "phase": "VERIFY_TERMINAL",
+              "phase_enter": 2960,
+              "sent": false,
+              "sub_iters": 0,
+              "walk": 0
+            },
+            "clocks": {
+              "held_age": 0,
+              "origin_step": 5750,
+              "publication": 3000,
+              "shift": 0,
+              "sim_time_s": 41.5,
+              "source": 2997,
+              "source_age": 3,
+              "stable_count": 1,
+              "step": 20750
+            },
+            "controller_sha256": "4d2cc0088b1c3503eb12b7903096a4e069777ef3ce871d8070917b8bb5352fb6",
+            "frozen_equal": null,
+            "goal_version": 1,
+            "goal_xy": [
+              0.425,
+              0.9
+            ],
+            "raw_packet": [
+              4.0,
+              1013.0,
+              2.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selection": {
+              "accepted_basis": null,
+              "action": "HOLD",
+              "applied_assumption_action": "HOLD",
+              "first_drive_step": null,
+              "options": [
+                "H1",
+                "HOLD",
+                "BASE",
+                "ARM"
+              ],
+              "prior": null,
+              "reason": "d3_safe_hold_arm(outside_arm_envelope_dx_0.4150_dy_+0.2200_eff_dy_0.1650)_base(insufficient_phys_budget_trem_12.00_lt_17.50)",
+              "release_class": "none",
+              "stale_wait_count": 0,
+              "wait_count": 0,
+              "wait_elapsed_ticks": 0
+            },
+            "step": {
+              "cid": 1013,
+              "epoch": 2,
+              "packet_12d": [
+                4.0,
+                1013.0,
+                2.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "params": {},
+              "phase_after": "ABORTED",
+              "phase_before": "VERIFY_TERMINAL",
+              "primitive": "OP_RELEASE",
+              "release_class": "none",
+              "selector_action": "HOLD",
+              "selector_reason": "d3_safe_hold_arm(outside_arm_envelope_dx_0.4150_dy_+0.2200_eff_dy_0.1650)_base(insufficient_phys_budget_trem_12.00_lt_17.50)",
+              "tick": 3000
+            }
+          }
+        ]
+      },
+      "without_active_id": null
+    }
+  ],
+  "clock_basis": "Origin and shift inferred from each first frame. The pilot cell binds code only.",
+  "dispatches": 0,
+  "expected_sha256": "09d74c635f2456c86415b62f48bd5a320fbbb3dae9169117aa58f7f1ffa3abf4",
+  "history_basis": "A supplies prior Z only. Missing XY remain null. Synthetic applied is checked separately.",
+  "inputs_sha256": "933f2041b64e1be08a934550410d8c6ffa7b70d4cc00b79195a318dc7a7f3571",
+  "matches": {
+    "B1": 5,
+    "H1": 5,
+    "H2_full": 5
+  },
+  "physical_starts": 0,
+  "plugin_cell": "dcc5d520e18616f99569e797",
+  "precision": "A exports 12 decimal places. Frozen B1/H1 byte comparisons are unrounded.",
+  "scope": "Synthetic prefixes only. Visible active ID is an acceptance proxy. No measured ACK or drive.",
+  "selector_sha256": "2e58491096795ead520936aed01c62a668ed46299c874067f41d98b194bd85bd"
+}

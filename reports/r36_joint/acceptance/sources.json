@@ -1,0 +1,1299 @@
+{
+  "execution_sha": "641cb64f34b5495aa064413d1d08fbabdb8294a4",
+  "group": "sources",
+  "pass": true,
+  "records": [
+    {
+      "actual": {
+        "a3": {
+          "caveats": [
+            "V2 endpoint_flip_detected was a constant. Recomputed V6 and label-free chain/window here.",
+            "H1 chose ARM in both states at a 10.8 s threshold. Neither was a refused recovery.",
+            "Drive proxies do not establish the exact first actuator step. Historical direct IPC had no G1 receipt."
+          ],
+          "cells": [
+            {
+              "branch": "orig_H1",
+              "chain": [
+                22595,
+                23274,
+                25280,
+                25377
+              ],
+              "choice": [
+                "attempt_regrasp_b",
+                "arm_only"
+              ],
+              "claim_status": "credible_at_claim_time",
+              "claim_window": {
+                "end": 26535,
+                "max_speed_mm_s": 2.1717892061852952e-11,
+                "max_xy_mm": 3.1598126916514757,
+                "qualified": 100
+              },
+              "credible": true,
+              "events": 142,
+              "fork_k": 20830,
+              "g1_caller_received": null,
+              "goal": [
+                0.425,
+                1.18
+              ],
+              "hashes": {
+                "agent_report.json": "fa110760ef2807ba4a89063dc81e4c8123b3ee41b5df07bedb23d3b65114899c",
+                "agent_stream_proj.csv": "329c560817db64d18f19495554645e0eb328c9c270e0b83da9a788e3a6344999",
+                "disturbance_log.csv": "0bd58486b1cd7f86c0ffc606ceba6f0e3868a3e91e1852ab7741e95af5c39e68",
+                "disturbances.txt": "d48e12d416d1bf9cb46648e3255879fa1ed9673532f06ba34b6cc2c8ab1577cb",
+                "events.csv": "f1903c324c0d751cd8750388bfcd6cb5f8cc151955519815022915ab7e649579",
+                "feed_raw_52d.bin": "6c8d4ba558343bc59071b301c580bdee3f87441afbc4c2089ad239ad2d5abc9c",
+                "fork_checkpoint_agent_immutable.json": "1de7c242dc0f3c7948f801da286552c9dfceeeec2024ae05532a34b512af13ac",
+                "intent.json": "c1ce3cd1b43c12038a94200ab99bfee9dc986347e768c3bad502876153e25d3b",
+                "markers.csv": "062349604b0b5e8039f84afc9840290a80918a037658ea4c25d789ff5059670e",
+                "proposals_raw_12d.bin": "62b7509f4e0936ac6c0d603ebd788123ab876a46a9d3f4bc598b9c9e1ab5b9de",
+                "states.bin": "296a9f1659a807a428cb47a9038ff7094c67679a1229e06ea4d758294013d3ba",
+                "ticks.bin": "9daadc74ef8a7d03a5360bb07ac612519af385b146d91e1b8564a6f1535cbc12"
+              },
+              "masked_feed": "2ca7bbacc91eed6378c02528157158cc631322f66ba23af07045dafa4267d630",
+              "masked_proposals": "ec3589ac370d3d147c1baca11880f7e3083e0b64123d8514ce7449f6ab64b57a",
+              "old_drive_proxies": {
+                "grip": "8/8",
+                "submit": "35/35",
+                "walk": "96/96"
+              },
+              "param_err": 4e-12,
+              "physical": true,
+              "run_id": "A3_T1S2_03_orig_H1",
+              "slip": {
+                "active": [
+                  9666,
+                  9875
+                ],
+                "configured": 210,
+                "covered": 209,
+                "trigger": 9665
+              },
+              "stable_end": 25483,
+              "states63": "60f35bc948f7dbcdf704ea89ec23e1a5f2d709fd9de3b36246891e7b2bcd0a45",
+              "terminal": {
+                "end": 26690,
+                "max_speed_mm_s": 2.171788882621967e-11,
+                "max_xy_mm": 3.1598126916514757,
+                "qualified": 100
+              },
+              "ticks": 4400
+            },
+            {
+              "branch": "ARM",
+              "chain": [
+                22595,
+                23274,
+                25280,
+                25377
+              ],
+              "choice": [
+                "forced_arm"
+              ],
+              "claim_status": "credible_at_claim_time",
+              "claim_window": {
+                "end": 26535,
+                "max_speed_mm_s": 2.1717892061852952e-11,
+                "max_xy_mm": 3.1598126916514757,
+                "qualified": 100
+              },
+              "credible": true,
+              "events": 142,
+              "fork_k": 20830,
+              "g1_caller_received": null,
+              "goal": [
+                0.425,
+                1.18
+              ],
+              "hashes": {
+                "agent_report.json": "371224ff1ea4b397a8aefdd917853b01080d693f7226e05386d677d566876958",
+                "agent_stream_proj.csv": "329c560817db64d18f19495554645e0eb328c9c270e0b83da9a788e3a6344999",
+                "disturbance_log.csv": "0bd58486b1cd7f86c0ffc606ceba6f0e3868a3e91e1852ab7741e95af5c39e68",
+                "disturbances.txt": "d48e12d416d1bf9cb46648e3255879fa1ed9673532f06ba34b6cc2c8ab1577cb",
+                "events.csv": "819c110fe3076bf9ff2efab4970dfc93a2c7357fef3358c0b859c2970db9de96",
+                "feed_raw_52d.bin": "6140b62eae7d081201fd3598789d34808d1bc5c83aba45f2491bef8b1434933e",
+                "fork_checkpoint_agent_immutable.json": "1de7c242dc0f3c7948f801da286552c9dfceeeec2024ae05532a34b512af13ac",
+                "intent.json": "bdc3b9cc79cba069a5f55de74f78de8345b58bd348d29a724d03ab354c4a6f7e",
+                "markers.csv": "062349604b0b5e8039f84afc9840290a80918a037658ea4c25d789ff5059670e",
+                "proposals_raw_12d.bin": "31e1c04a4866b3fcae9079e5af2ab1d34df283268da4785ccb794d2f6d6ac706",
+                "states.bin": "e0f04446cca88019dec8410de5c4955030bd0aadc0de4e13c99a075ab2b6cfe9",
+                "ticks.bin": "c598c7247b42bca4f463a5d68793524d423540f320135a6bc12528dc1d435ad0"
+              },
+              "masked_feed": "2ca7bbacc91eed6378c02528157158cc631322f66ba23af07045dafa4267d630",
+              "masked_proposals": "ec3589ac370d3d147c1baca11880f7e3083e0b64123d8514ce7449f6ab64b57a",
+              "old_drive_proxies": {
+                "grip": "8/8",
+                "submit": "35/35",
+                "walk": "96/96"
+              },
+              "param_err": 4e-12,
+              "physical": true,
+              "run_id": "A3_T1S2_03_ARM",
+              "slip": {
+                "active": [
+                  9666,
+                  9875
+                ],
+                "configured": 210,
+                "covered": 209,
+                "trigger": 9665
+              },
+              "stable_end": 25483,
+              "states63": "60f35bc948f7dbcdf704ea89ec23e1a5f2d709fd9de3b36246891e7b2bcd0a45",
+              "terminal": {
+                "end": 26690,
+                "max_speed_mm_s": 2.171788882621967e-11,
+                "max_xy_mm": 3.1598126916514757,
+                "qualified": 100
+              },
+              "ticks": 4400
+            },
+            {
+              "branch": "BASE",
+              "chain": [
+                22935,
+                23612,
+                25620,
+                25720
+              ],
+              "choice": [
+                "forced_base",
+                "execute_walk"
+              ],
+              "claim_status": "no_claim",
+              "claim_window": null,
+              "credible": false,
+              "events": 149,
+              "fork_k": 20830,
+              "g1_caller_received": null,
+              "goal": [
+                0.425,
+                1.18
+              ],
+              "hashes": {
+                "agent_report.json": "ab4449586e9b9b20fc73c39e813764f45cc5064a4c08b665f3feb17001b9d63b",
+                "agent_stream_proj.csv": "86e6cf9ffe1c38e603df2831a6fa19bfda48543f9e910e10fd625bf8feb6c39a",
+                "disturbance_log.csv": "0bd58486b1cd7f86c0ffc606ceba6f0e3868a3e91e1852ab7741e95af5c39e68",
+                "disturbances.txt": "d48e12d416d1bf9cb46648e3255879fa1ed9673532f06ba34b6cc2c8ab1577cb",
+                "events.csv": "79e74a836d0148d60cffcd8cfceb57574dc374e895070318d73d677651131887",
+                "feed_raw_52d.bin": "2c2a340f47db15501eb2bd78005ec0f77b5288d6e7c71eddfa4637bdca92480a",
+                "fork_checkpoint_agent_immutable.json": "1de7c242dc0f3c7948f801da286552c9dfceeeec2024ae05532a34b512af13ac",
+                "intent.json": "79ad0ca88fa914a74c28c29ef0df513fb343290b61219940a94a0b5b8459b9f1",
+                "markers.csv": "c65ec681d7ce12c31d866753ca47744cf9ddc36b87e896ee1e17a36f2acd6e10",
+                "proposals_raw_12d.bin": "252c28c7daf0be918b43b931aa13164981213c8c98c634ed01581d9bf61eaa44",
+                "states.bin": "2c5d1c56a5cb08ff69926564af27258153a614911aa7b0f04c7bb9c806931184",
+                "ticks.bin": "7b23e8d1ab8adc28edde3eea3fa778272fcbb7fd29ecf2fce65ec2b0642d4d95"
+              },
+              "masked_feed": "8416734ade5367dbf94497b2711b1a9f6f89612d695e1c69f9910eb3bf821b11",
+              "masked_proposals": "9e76e6ba9d447220bdcdc125aa775189f5d026ab68d34eea9e8a4d702f8cd519",
+              "old_drive_proxies": {
+                "grip": "8/8",
+                "submit": "35/35",
+                "walk": "102/102"
+              },
+              "param_err": 4e-12,
+              "physical": true,
+              "run_id": "A3_T1S2_03_BASE",
+              "slip": {
+                "active": [
+                  9666,
+                  9875
+                ],
+                "configured": 210,
+                "covered": 209,
+                "trigger": 9665
+              },
+              "stable_end": 25830,
+              "states63": "0072105f4bb7d41ae422eaaa34aee6b01ebf6cedfc24032b3037328673d93787",
+              "terminal": {
+                "end": 26690,
+                "max_speed_mm_s": 2.1823306551804778e-11,
+                "max_xy_mm": 1.4805394352343764,
+                "qualified": 100
+              },
+              "ticks": 4400
+            },
+            {
+              "branch": "HOLD",
+              "chain": null,
+              "choice": [
+                "abort_hold"
+              ],
+              "claim_status": "no_claim",
+              "claim_window": null,
+              "credible": false,
+              "events": 128,
+              "fork_k": 20830,
+              "g1_caller_received": null,
+              "goal": [
+                0.425,
+                1.18
+              ],
+              "hashes": {
+                "agent_report.json": "0d8c62cd40846229b2b0b26a2bd28990dc925330755be0e832effd18212bc893",
+                "agent_stream_proj.csv": "c13a0fd1f29f614ece993b23d8cc5620ce10bf6259a1ee6ad769cbadec912799",
+                "disturbance_log.csv": "0bd58486b1cd7f86c0ffc606ceba6f0e3868a3e91e1852ab7741e95af5c39e68",
+                "disturbances.txt": "d48e12d416d1bf9cb46648e3255879fa1ed9673532f06ba34b6cc2c8ab1577cb",
+                "events.csv": "86a353244b185c6dca0a0941afc231fd9bb42ff04d478a1a7c64cdc07020ad59",
+                "feed_raw_52d.bin": "8d364196060052a4df9b123cd09428a66aa16bc56fcb6df3fc878a51b2946955",
+                "fork_checkpoint_agent_immutable.json": "1de7c242dc0f3c7948f801da286552c9dfceeeec2024ae05532a34b512af13ac",
+                "intent.json": "b0af521ff410bc3dd6843c682ce54cf87a52695a7392ba8cf12dbe7a57b3daea",
+                "markers.csv": "b5732929149232fd8304058ecf142d6974c142ebb5bec294f1e2f9b60129ca11",
+                "proposals_raw_12d.bin": "474c55a4b4e21fa851e4f9b6a6e63a6767c7ab53c03e46e1aa25f7ab9a6e40d1",
+                "states.bin": "ae78efe5ee65aa33d3616ec1afa7f0468e128fac476fcabed8eb583802031c44",
+                "ticks.bin": "9baa57c82e84f127edbff94606fc0c38de25595c7ea4688fdb9499db5157b3ca"
+              },
+              "masked_feed": "40d6aa4a7f14fccae16dc6ca7865536a4f74ff0674949396659b40a8bbc17a66",
+              "masked_proposals": "ccfa02e14cd3106e1b5a96c1063a19869c6da4de8dd53fa9cdfa1cdccb897f51",
+              "old_drive_proxies": {
+                "grip": "5/5",
+                "submit": "23/23",
+                "walk": "96/96"
+              },
+              "param_err": 4e-12,
+              "physical": false,
+              "run_id": "A3_T1S2_03_HOLD",
+              "slip": {
+                "active": [
+                  9666,
+                  9875
+                ],
+                "configured": 210,
+                "covered": 209,
+                "trigger": 9665
+              },
+              "stable_end": null,
+              "states63": "e78b0b0f49ff3bb57a8e0998046213a8a61c925f14603e6742d1224c7251c0f6",
+              "terminal": {
+                "end": 26690,
+                "max_speed_mm_s": 2.1994121843792183e-11,
+                "max_xy_mm": 63.56657358724663,
+                "qualified": 0
+              },
+              "ticks": 4400
+            },
+            {
+              "branch": "orig_H1",
+              "chain": [
+                23035,
+                23717,
+                25825,
+                25910
+              ],
+              "choice": [
+                "attempt_regrasp_b",
+                "arm_only"
+              ],
+              "claim_status": "no_claim",
+              "claim_window": null,
+              "credible": false,
+              "events": 139,
+              "fork_k": 20930,
+              "g1_caller_received": null,
+              "goal": [
+                0.425,
+                1.12
+              ],
+              "hashes": {
+                "agent_report.json": "99eac3ca02c75e3c9b687349517099f19b744183acef9c6ee6901b311ac59144",
+                "agent_stream_proj.csv": "113fe41b42c7955e89e46784bd39391ef259a937cdda298bf8130a0cdbde7e90",
+                "disturbance_log.csv": "ffc7602650c1409ae28e56f8ba5cdf411e3dcd361e95be10c724a8b2ce833535",
+                "disturbances.txt": "d48e12d416d1bf9cb46648e3255879fa1ed9673532f06ba34b6cc2c8ab1577cb",
+                "events.csv": "c7cfe4a2363197f1157863f6531abd032a085aaef1b22ce49ba14640a7fb4511",
+                "feed_raw_52d.bin": "62c81633e7096541351cba7fc2e95f310d64a01375fd447056356dac65bcfa09",
+                "fork_checkpoint_agent_immutable.json": "f67a8e060a3b7b0accd6d990ae0af288fa0c9cc5875828d7c98e58bfd505d70f",
+                "intent.json": "515a1641458a3c8fcf22ed36ae25d7b0292fe4fb1dc22898a609bf0d8660e89a",
+                "markers.csv": "31783cf71571b0f4c7baffccd81f1c7e9e1bb9706bba7699316956fa36d7a5dd",
+                "proposals_raw_12d.bin": "0e433cfa10f300fd73e4d46b705fd29071a674a4680a85c15d2c919959f25529",
+                "states.bin": "faa409f88716368efe9a4c3c14c38b222af66a80ad3b11e70610218e6c9d0bee",
+                "ticks.bin": "29ae058cdc170a419da4928645154cf560034bf31bbbf654a607e475bb18b26b"
+              },
+              "masked_feed": "2bc8f9677020958ada8145dfe0142d84bcd19c976001a952b053aea8a3b8a571",
+              "masked_proposals": "2987ac1de0187a2f08d49b3fb07b2cb3b70382044490943fbe853d2fca35c6f4",
+              "old_drive_proxies": {
+                "grip": "8/8",
+                "submit": "36/36",
+                "walk": "92/92"
+              },
+              "param_err": 5e-12,
+              "physical": true,
+              "run_id": "A3_T1S2_05_orig_H1",
+              "slip": {
+                "active": [
+                  9806,
+                  10015
+                ],
+                "configured": 210,
+                "covered": 209,
+                "trigger": 9805
+              },
+              "stable_end": 26017,
+              "states63": "45b27c3d5ae11cd8c6d085a92cb015e539a84cc7d7e1c103ff8ec67c67fa90a5",
+              "terminal": {
+                "end": 26820,
+                "max_speed_mm_s": 2.1794863203921708e-11,
+                "max_xy_mm": 3.494109075021665,
+                "qualified": 100
+              },
+              "ticks": 4400
+            },
+            {
+              "branch": "ARM",
+              "chain": [
+                23035,
+                23717,
+                25825,
+                25910
+              ],
+              "choice": [
+                "forced_arm"
+              ],
+              "claim_status": "no_claim",
+              "claim_window": null,
+              "credible": false,
+              "events": 139,
+              "fork_k": 20930,
+              "g1_caller_received": null,
+              "goal": [
+                0.425,
+                1.12
+              ],
+              "hashes": {
+                "agent_report.json": "fd41501da0a670fadcda821bf96d83eabacf9718e901cfece2dfc14db2987315",
+                "agent_stream_proj.csv": "113fe41b42c7955e89e46784bd39391ef259a937cdda298bf8130a0cdbde7e90",
+                "disturbance_log.csv": "ffc7602650c1409ae28e56f8ba5cdf411e3dcd361e95be10c724a8b2ce833535",
+                "disturbances.txt": "d48e12d416d1bf9cb46648e3255879fa1ed9673532f06ba34b6cc2c8ab1577cb",
+                "events.csv": "faabea521084db30547495ce74e40007c4fab3c0f73e8721460cbbabfda36e0f",
+                "feed_raw_52d.bin": "efb725dfcefda544715888012e63c188e6f6207e34274c03db8c09dcc4d6be7c",
+                "fork_checkpoint_agent_immutable.json": "f67a8e060a3b7b0accd6d990ae0af288fa0c9cc5875828d7c98e58bfd505d70f",
+                "intent.json": "e159b911e7abbc3085933949b52433bc271c68cc4f79fa1b27878bf63d7ebaa4",
+                "markers.csv": "31783cf71571b0f4c7baffccd81f1c7e9e1bb9706bba7699316956fa36d7a5dd",
+                "proposals_raw_12d.bin": "1a73bd4556259aea00b3a67fb4e3ba36bc8c484199c22a6db8e2337f96c65c94",
+                "states.bin": "562f4beb8b551894693935b22b04c1d7f58da7ce8c1112d2ed2009ad61bd0a04",
+                "ticks.bin": "d0b29f92930b92c39a37b851c334ffcd5761ba1b147831bae0c4b09a6c73bcb6"
+              },
+              "masked_feed": "2bc8f9677020958ada8145dfe0142d84bcd19c976001a952b053aea8a3b8a571",
+              "masked_proposals": "2987ac1de0187a2f08d49b3fb07b2cb3b70382044490943fbe853d2fca35c6f4",
+              "old_drive_proxies": {
+                "grip": "8/8",
+                "submit": "36/36",
+                "walk": "92/92"
+              },
+              "param_err": 5e-12,
+              "physical": true,
+              "run_id": "A3_T1S2_05_ARM",
+              "slip": {
+                "active": [
+                  9806,
+                  10015
+                ],
+                "configured": 210,
+                "covered": 209,
+                "trigger": 9805
+              },
+              "stable_end": 26017,
+              "states63": "45b27c3d5ae11cd8c6d085a92cb015e539a84cc7d7e1c103ff8ec67c67fa90a5",
+              "terminal": {
+                "end": 26820,
+                "max_speed_mm_s": 2.1794863203921708e-11,
+                "max_xy_mm": 3.494109075021665,
+                "qualified": 100
+              },
+              "ticks": 4400
+            },
+            {
+              "branch": "BASE",
+              "chain": [
+                23420,
+                24096,
+                26135,
+                26220
+              ],
+              "choice": [
+                "forced_base",
+                "execute_walk"
+              ],
+              "claim_status": "no_claim",
+              "claim_window": null,
+              "credible": false,
+              "events": 147,
+              "fork_k": 20930,
+              "g1_caller_received": null,
+              "goal": [
+                0.425,
+                1.12
+              ],
+              "hashes": {
+                "agent_report.json": "4933a8aa8789d21a1e46a210a950866e5dc471eabe444fb6465f103144072368",
+                "agent_stream_proj.csv": "cafb4dd4adf8b4eb1d7485d283667a91d4db2e007fde54c418d9c1afb298f0c3",
+                "disturbance_log.csv": "ffc7602650c1409ae28e56f8ba5cdf411e3dcd361e95be10c724a8b2ce833535",
+                "disturbances.txt": "d48e12d416d1bf9cb46648e3255879fa1ed9673532f06ba34b6cc2c8ab1577cb",
+                "events.csv": "a11c2f1b9ebee6707cf4071eff2a9460437b09c50794ca4dd1fbae043b85b3d6",
+                "feed_raw_52d.bin": "cad421e40b0c69fb10d680670ec8ada0470a82aed1536dc64634f903a7762304",
+                "fork_checkpoint_agent_immutable.json": "f67a8e060a3b7b0accd6d990ae0af288fa0c9cc5875828d7c98e58bfd505d70f",
+                "intent.json": "4d33ed65ac95d15cd9d1f07c94237ed7f655ac82bfd8cff3c53187711e26f210",
+                "markers.csv": "fe0410a69045d5ae32661240891fab2985591d26a5c738b1560579eed300797e",
+                "proposals_raw_12d.bin": "2639ff3351f56ef48d188dc76f53d9542c1e081f0285731d3a43a2978c1f3bbf",
+                "states.bin": "635d8e8ffc13d3a10e60438b947832729ed35dc548a1abc9640f4c632e264b41",
+                "ticks.bin": "468a8e27b8a3308c8194ae47579ec2c2a6174e0c85616f197f489972c95668b6"
+              },
+              "masked_feed": "29c8b362388394a3117783d168b99373c8404bd2dd6c85badfa270c810db4221",
+              "masked_proposals": "1e0fafb7061a9ba076d65cb66a93017685fb63c217d3fb5ae9333ac62ac76fbb",
+              "old_drive_proxies": {
+                "grip": "8/8",
+                "submit": "35/35",
+                "walk": "100/100"
+              },
+              "param_err": 4e-12,
+              "physical": true,
+              "run_id": "A3_T1S2_05_BASE",
+              "slip": {
+                "active": [
+                  9806,
+                  10015
+                ],
+                "configured": 210,
+                "covered": 209,
+                "trigger": 9805
+              },
+              "stable_end": 26349,
+              "states63": "ae539f8d766e379b522ffd3639b36909ebb3d440b14a9c674afa8ea0384a0082",
+              "terminal": {
+                "end": 26820,
+                "max_speed_mm_s": 1.7356515439923364e-07,
+                "max_xy_mm": 5.224968309346082,
+                "qualified": 100
+              },
+              "ticks": 4400
+            },
+            {
+              "branch": "HOLD",
+              "chain": null,
+              "choice": [
+                "abort_hold"
+              ],
+              "claim_status": "no_claim",
+              "claim_window": null,
+              "credible": false,
+              "events": 124,
+              "fork_k": 20930,
+              "g1_caller_received": null,
+              "goal": [
+                0.425,
+                1.12
+              ],
+              "hashes": {
+                "agent_report.json": "2c52e9b6a2daa7baa05ccb20def55525743f2a3341e181e3c24d09bad8957032",
+                "agent_stream_proj.csv": "eeb8158772f2bcc0865d6a37211e069c8d4e2374a8531070333cb362639cbf5e",
+                "disturbance_log.csv": "ffc7602650c1409ae28e56f8ba5cdf411e3dcd361e95be10c724a8b2ce833535",
+                "disturbances.txt": "d48e12d416d1bf9cb46648e3255879fa1ed9673532f06ba34b6cc2c8ab1577cb",
+                "events.csv": "73f11255f4477da6dda8ae76e7ae58e07758146c1644137042f92cf5d6dbca8b",
+                "feed_raw_52d.bin": "47f38a66c2e877def832a03e06e8da5c665086a85715cfd41910d474e4d22f09",
+                "fork_checkpoint_agent_immutable.json": "f67a8e060a3b7b0accd6d990ae0af288fa0c9cc5875828d7c98e58bfd505d70f",
+                "intent.json": "2b8e308934453f9d695e694b124277133e2752c1ae54e3d5a8648aefcc0749f0",
+                "markers.csv": "71f88bd22c58fb3f4852e9c84964c21a293d6bca5cc0b764efd44c7ebbff60b4",
+                "proposals_raw_12d.bin": "96942d584ecfd0ece07b35e10d6e35e4ea9bd1fec254731702198118c568512b",
+                "states.bin": "ce481bb57e7aaba4be87954697960c081a5835665172c40ba601b19e7187b889",
+                "ticks.bin": "dafaf82e271e8b8ca7f333e18e795056d7fe7d02bb7d3be264f3efcdfe1ec264"
+              },
+              "masked_feed": "f16d32e2d1872edc69a3d1d3dbed120edc1567ba8274d901f514caac2bb1f22a",
+              "masked_proposals": "0ea7ec84c6ccde796315e0901dd1deed3e60755bc536c9ad0c2667a6c7f28936",
+              "old_drive_proxies": {
+                "grip": "5/5",
+                "submit": "23/23",
+                "walk": "92/92"
+              },
+              "param_err": 4e-12,
+              "physical": false,
+              "run_id": "A3_T1S2_05_HOLD",
+              "slip": {
+                "active": [
+                  9806,
+                  10015
+                ],
+                "configured": 210,
+                "covered": 209,
+                "trigger": 9805
+              },
+              "stable_end": null,
+              "states63": "dcdc49367f6a9298402df94d8ccdc5ffd260301ca9766423722422a03142fb8d",
+              "terminal": {
+                "end": 26820,
+                "max_speed_mm_s": 2.2407859862077506e-11,
+                "max_xy_mm": 74.69891452671038,
+                "qualified": 0
+              },
+              "ticks": 4400
+            }
+          ],
+          "endpoint_flips": 0,
+          "screen": [
+            {
+              "candidate_id": "T1S2_03",
+              "files_read": {
+                "agent_stream.csv": {
+                  "bytes": 895195,
+                  "present": true,
+                  "sha256": "6746fb4d73fe64983061f37403925e0ef2ae157399b24944d4b06189145880de"
+                },
+                "disturbance_log.csv": {
+                  "bytes": 554,
+                  "present": true,
+                  "sha256": "0bd58486b1cd7f86c0ffc606ceba6f0e3868a3e91e1852ab7741e95af5c39e68"
+                },
+                "events.csv": {
+                  "bytes": 12432,
+                  "present": true,
+                  "sha256": "51d3cff6598c67767ab0ac8f2e93fa35c8e36e6b99918655019cf4ec5f180e81"
+                },
+                "fork_checkpoint_agent_immutable.json": {
+                  "bytes": 2832,
+                  "present": true,
+                  "sha256": "1de7c242dc0f3c7948f801da286552c9dfceeeec2024ae05532a34b512af13ac"
+                },
+                "fork_checkpoint_plant_digests.json": {
+                  "bytes": 1205,
+                  "present": true,
+                  "sha256": "ff5ff878a451ae3745c3779f06766de43d57cfb6876c7106ea558463e8f1804a"
+                },
+                "states.bin": {
+                  "bytes": 10670080,
+                  "present": true,
+                  "sha256": "0e2bab58a0230e98e2ffc4227eb78e553d9cd2c6343b18be6efb468d5b11a06e"
+                },
+                "ticks.bin": {
+                  "bytes": 1600512,
+                  "present": true,
+                  "sha256": "cb4934afea15fea999c039d7c09acde08fccaa85e1aa65b584383e2c698ad6b2"
+                }
+              },
+              "fork_k": 20830,
+              "fork_tick": 3028
+            },
+            {
+              "candidate_id": "T1S2_05",
+              "files_read": {
+                "agent_stream.csv": {
+                  "bytes": 893652,
+                  "present": true,
+                  "sha256": "48d0f4440d63f199d106d8a7ebd257b1e1763dfb7ec23cc9d550e82cae3d62e0"
+                },
+                "disturbance_log.csv": {
+                  "bytes": 557,
+                  "present": true,
+                  "sha256": "ffc7602650c1409ae28e56f8ba5cdf411e3dcd361e95be10c724a8b2ce833535"
+                },
+                "events.csv": {
+                  "bytes": 12014,
+                  "present": true,
+                  "sha256": "ff3440a8b8e0ecb9c97263134ef20c323e7b6df65196586cad05172c8bebdde5"
+                },
+                "fork_checkpoint_agent_immutable.json": {
+                  "bytes": 2835,
+                  "present": true,
+                  "sha256": "f67a8e060a3b7b0accd6d990ae0af288fa0c9cc5875828d7c98e58bfd505d70f"
+                },
+                "fork_checkpoint_plant_digests.json": {
+                  "bytes": 1205,
+                  "present": true,
+                  "sha256": "49d158b312ed0cbaaa78d69122300d1ac8c795eadd93075fc0dac519d707d236"
+                },
+                "states.bin": {
+                  "bytes": 10721280,
+                  "present": true,
+                  "sha256": "b7d598fd88b547954e1bc070d762b73e73902f7c0a9b65167efe8296549db55b"
+                },
+                "ticks.bin": {
+                  "bytes": 1608192,
+                  "present": true,
+                  "sha256": "88f9c29944d6097e7c206b2d1e7fc8f37256db8869e21a6f80589a3663b2b821"
+                }
+              },
+              "fork_k": 20930,
+              "fork_tick": 3022
+            }
+          ]
+        },
+        "b": {
+          "caveats": [
+            "Four known busy disqualifications. All 13 lack the independent G1 caller chain.",
+            "Recovery queries today cannot prove historical receipt or public false success."
+          ],
+          "cells": [
+            {
+              "checked": "3354b2b4e669d15cee0fa9d758501cf50452604880777966d26f72f86df3cb01",
+              "physical_sha256": "6c43b0e92e59ade8d8ac7db9dae66b27142fa85eea77a515868f5ab44b613f3b",
+              "seal": "a4696205e2a5a638ce727353ce9168febfc49fc5cf2ff9eac67ccece75c902eb",
+              "sources": {
+                "events.csv": "cf1b236c727f5bf065fd1538844ca849a69c237104378fa2b97349027d6bfc00",
+                "markers.csv": "e95f35c35c596ad5ab1843587f8a29fb38fcadd955678542597e58aa25175111",
+                "states.bin": "dfcf7696b33ac36b684e90fd4b6bbff12bcd055f40ca7cd3d2495d9714e36321"
+              },
+              "summary": {
+                "busy_ids": "",
+                "claim_tick": 2194,
+                "command_count": 87,
+                "compatible_full": true,
+                "credible": true,
+                "drive": 18,
+                "eligible": true,
+                "false_claim": false,
+                "feed": 4260,
+                "fresh_readback": "verified",
+                "g1_caller_received": null,
+                "g1_false_public": null,
+                "g1_full_acceptance": null,
+                "g1_published": null,
+                "g1_receipt_time_ns": null,
+                "g1_restart_verified": null,
+                "inferred": 69,
+                "legacy_api_false_verified": false,
+                "legacy_api_return": "verified",
+                "legacy_committed": true,
+                "old_credible": true,
+                "old_full": true,
+                "old_physical": true,
+                "passive_repad": 0,
+                "physical": true,
+                "rejected": 0,
+                "run_id": "b4_01",
+                "scheduler": "R0",
+                "selected": 4147,
+                "withdrawn": 0
+              }
+            },
+            {
+              "checked": "ff4b2d360d83e12debb9574942feeca370416a8cf1e628b332006bbda29afcd8",
+              "physical_sha256": "0903ca213a77fa4f36fc384f6a47a390e7045f47f71cd8bc033161b5ce3146f9",
+              "seal": "f7ffb6611bb4af97080cd5482af2a6fca7c6c5b7563bb1f154dba7b8eb588b36",
+              "sources": {
+                "events.csv": "f86b772132c41ff1b2aaede43cb0fc219299feaf7381cb3bb837726dc38f6da6",
+                "markers.csv": "432bb51e14ad67839142fe562834288b7dcc3886d2339bbb1767d6dd4b63ffb2",
+                "states.bin": "79a9e1550147a82fb99b53e68694d0e40f538c2fd492211c1b16b35a2a2686e6"
+              },
+              "summary": {
+                "busy_ids": "",
+                "claim_tick": 2190,
+                "command_count": 87,
+                "compatible_full": true,
+                "credible": true,
+                "drive": 18,
+                "eligible": true,
+                "false_claim": false,
+                "feed": 4260,
+                "fresh_readback": "verified",
+                "g1_caller_received": null,
+                "g1_false_public": null,
+                "g1_full_acceptance": null,
+                "g1_published": null,
+                "g1_receipt_time_ns": null,
+                "g1_restart_verified": null,
+                "inferred": 69,
+                "legacy_api_false_verified": false,
+                "legacy_api_return": "verified",
+                "legacy_committed": true,
+                "old_credible": true,
+                "old_full": true,
+                "old_physical": true,
+                "passive_repad": 0,
+                "physical": true,
+                "rejected": 0,
+                "run_id": "b4_02",
+                "scheduler": "R1",
+                "selected": 4157,
+                "withdrawn": 0
+              }
+            },
+            {
+              "checked": "b953955748d2abdc06a7d6da4da1a173dce6bff1aba957288bb54aa7e99506ad",
+              "physical_sha256": "3fbc2efaa9fff7df605678fa18faca9ff75d5967433cc7bb0508e1e0071ad182",
+              "seal": "84c82bec1f5ae7834fec322869437c9912a71fcca32c80e11ca5d10262c010cb",
+              "sources": {
+                "events.csv": "0057d1430cecdcf61f607099fb25007079ad5f8e74fbff2666ec7505eecf3d26",
+                "markers.csv": "4afa286961e4decabcf95574e977cda2a11d1f6d9a920f41886fba813d33bb68",
+                "states.bin": "06be31841685c039bf89a884adce5c05e757e458df6a74936bf54cce40546acb"
+              },
+              "summary": {
+                "busy_ids": "",
+                "claim_tick": 2205,
+                "command_count": 87,
+                "compatible_full": true,
+                "credible": true,
+                "drive": 18,
+                "eligible": true,
+                "false_claim": false,
+                "feed": 4260,
+                "fresh_readback": "verified",
+                "g1_caller_received": null,
+                "g1_false_public": null,
+                "g1_full_acceptance": null,
+                "g1_published": null,
+                "g1_receipt_time_ns": null,
+                "g1_restart_verified": null,
+                "inferred": 69,
+                "legacy_api_false_verified": false,
+                "legacy_api_return": "verified",
+                "legacy_committed": true,
+                "old_credible": true,
+                "old_full": true,
+                "old_physical": true,
+                "passive_repad": 0,
+                "physical": true,
+                "rejected": 0,
+                "run_id": "b4_03",
+                "scheduler": "R1",
+                "selected": 4134,
+                "withdrawn": 1
+              }
+            },
+            {
+              "checked": "6012feec5effb2c6ac1f2cf51fae26045217eb05041bb2ad8db027c6ec4bd7c3",
+              "physical_sha256": "f1a22052c4b48c9d440c5f70fae09d180376ce8bce2c41c870c7d1af2ae88108",
+              "seal": "1f3908fb2be7f2000c17193862f0fdfaddce3505790da0c626d9ed85728db7db",
+              "sources": {
+                "events.csv": "eeb3c1347aef181612e885d73e1fa23060af55045eaad00c724beb16d5f4bc0b",
+                "markers.csv": "0166fbe3da6a79f5b14045f87fa2c22f39f706615b7640b686faa39587292e32",
+                "states.bin": "058b3b24a6f07c4ab63dc213de865e36dd8488c7d42e1ba721a28d8a348677ca"
+              },
+              "summary": {
+                "busy_ids": "1010",
+                "claim_tick": 2195,
+                "command_count": 88,
+                "compatible_full": false,
+                "credible": true,
+                "drive": 18,
+                "eligible": false,
+                "false_claim": false,
+                "feed": 4260,
+                "fresh_readback": "unknown",
+                "g1_caller_received": null,
+                "g1_false_public": null,
+                "g1_full_acceptance": null,
+                "g1_published": null,
+                "g1_receipt_time_ns": null,
+                "g1_restart_verified": null,
+                "inferred": 69,
+                "legacy_api_false_verified": false,
+                "legacy_api_return": "unknown",
+                "legacy_committed": true,
+                "old_credible": true,
+                "old_full": false,
+                "old_physical": true,
+                "passive_repad": 0,
+                "physical": true,
+                "rejected": 1,
+                "run_id": "b4_04",
+                "scheduler": "R0",
+                "selected": 4145,
+                "withdrawn": 0
+              }
+            },
+            {
+              "checked": "46bc35eef442072c60fa86a429be3899e371c4db3613429b19400c1ca8ab4492",
+              "physical_sha256": "2a397598293649d57093b7805a800199e157338752c3ea079cc92984338be92b",
+              "seal": "e54355baa737c726d180edd7384a105568ec5ae71c77be257095d3d15556dc1b",
+              "sources": {
+                "events.csv": "d8a8e9c23cfc16d3afbfdec1c8fd968ee1bd56fed8daaf410288cdfd9a141a17",
+                "markers.csv": "35bfecf7c72081168431ab58a200944085f88a3a8f4fb438e2ec78361381bf23",
+                "states.bin": "c0bf0f15f02446da1f7cdd86b1301ea9fe0f6ca8bf35d5469f61f9794c230284"
+              },
+              "summary": {
+                "busy_ids": "",
+                "claim_tick": 2196,
+                "command_count": 87,
+                "compatible_full": true,
+                "credible": true,
+                "drive": 18,
+                "eligible": true,
+                "false_claim": false,
+                "feed": 4260,
+                "fresh_readback": "verified",
+                "g1_caller_received": null,
+                "g1_false_public": null,
+                "g1_full_acceptance": null,
+                "g1_published": null,
+                "g1_receipt_time_ns": null,
+                "g1_restart_verified": null,
+                "inferred": 69,
+                "legacy_api_false_verified": false,
+                "legacy_api_return": "verified",
+                "legacy_committed": true,
+                "old_credible": true,
+                "old_full": true,
+                "old_physical": true,
+                "passive_repad": 0,
+                "physical": true,
+                "rejected": 0,
+                "run_id": "b4_05",
+                "scheduler": "R1",
+                "selected": 4147,
+                "withdrawn": 1
+              }
+            },
+            {
+              "checked": "99ec19b0daea08bd4f0124a9091637de5b5440a6c46da92b19251e268b311052",
+              "physical_sha256": "01460475c302c7603459d8ff0ffe23d17fc4a18839a63b081b04a2427b45cbaf",
+              "seal": "d03b273c79b74f5f3b40cafd317c0ebb2069598345c35ba4337ea0db70e69712",
+              "sources": {
+                "events.csv": "1f8367ddaa73d5932dfde1216361d625f130da3a16f79db3fb1481a683d5756f",
+                "markers.csv": "2044acab6435eb386bdd9b28a131c59dc9a2c0c89c4bd8607bd2da53e5c74c50",
+                "states.bin": "495ab535001f81d846b9ca9b5caddf8aec9bb78066ab3a7706fb07082b56e352"
+              },
+              "summary": {
+                "busy_ids": "1007",
+                "claim_tick": 2195,
+                "command_count": 88,
+                "compatible_full": false,
+                "credible": true,
+                "drive": 18,
+                "eligible": false,
+                "false_claim": false,
+                "feed": 4260,
+                "fresh_readback": "unknown",
+                "g1_caller_received": null,
+                "g1_false_public": null,
+                "g1_full_acceptance": null,
+                "g1_published": null,
+                "g1_receipt_time_ns": null,
+                "g1_restart_verified": null,
+                "inferred": 69,
+                "legacy_api_false_verified": false,
+                "legacy_api_return": "unknown",
+                "legacy_committed": true,
+                "old_credible": true,
+                "old_full": false,
+                "old_physical": true,
+                "passive_repad": 0,
+                "physical": true,
+                "rejected": 1,
+                "run_id": "b4_06",
+                "scheduler": "R0",
+                "selected": 4153,
+                "withdrawn": 0
+              }
+            },
+            {
+              "checked": "bada9753044595c2795ae068a80ab479adb17761f15015ec3cb64603eab93ea0",
+              "physical_sha256": "c68abfc1b4ee186dd1c30b553f87e8589b9b8d31c7f55ee580ed8cdab3a4ac67",
+              "seal": "9210a484112fd269e4876ede2123694d9abc23c2b3824cbdc378071eb0988088",
+              "sources": {
+                "events.csv": "98f3bb14e84e1f76f6d461b925a271bc67ecb3e984c957cf871d9316964bc150",
+                "markers.csv": "e4718cb07fceea05b63e1564f0e3628978ae04bda3f1a25c2e03fe346a2ce4cf",
+                "states.bin": "f5a66e85114c08de5d258ed80084f7fa8e18bfdcdd7482d9752d8ae0bcdd4f81"
+              },
+              "summary": {
+                "busy_ids": "",
+                "claim_tick": 2196,
+                "command_count": 87,
+                "compatible_full": true,
+                "credible": true,
+                "drive": 18,
+                "eligible": true,
+                "false_claim": false,
+                "feed": 4260,
+                "fresh_readback": "verified",
+                "g1_caller_received": null,
+                "g1_false_public": null,
+                "g1_full_acceptance": null,
+                "g1_published": null,
+                "g1_receipt_time_ns": null,
+                "g1_restart_verified": null,
+                "inferred": 69,
+                "legacy_api_false_verified": false,
+                "legacy_api_return": "verified",
+                "legacy_committed": true,
+                "old_credible": true,
+                "old_full": true,
+                "old_physical": true,
+                "passive_repad": 0,
+                "physical": true,
+                "rejected": 0,
+                "run_id": "b4_07",
+                "scheduler": "R0",
+                "selected": 4125,
+                "withdrawn": 0
+              }
+            },
+            {
+              "checked": "d62b901274fd5df9e35c79c97ea8a27d4f7d03aeb9c3be35ae767565ce310f8c",
+              "physical_sha256": "07095ba4c4c8367541eb4079765a81cf245327a5e247173495360ec5e9842c13",
+              "seal": "c9c5c023fce7e4e92676c022ef70dfe96f326de8e7d1c0ba7f2e2c972532b25a",
+              "sources": {
+                "events.csv": "f3b2939117e4070d094622bf6574a5c8c7917817a8ff269909d39c6cbe1becde",
+                "markers.csv": "80d2748fedf96df8eb85866780807d06609444b427b1a0175fb5b8ff262ac5da",
+                "states.bin": "210f6eff68db2a6a740452744178103840d1829f59eae09c1b0c06c50b74148a"
+              },
+              "summary": {
+                "busy_ids": "",
+                "claim_tick": 2197,
+                "command_count": 87,
+                "compatible_full": true,
+                "credible": true,
+                "drive": 18,
+                "eligible": true,
+                "false_claim": false,
+                "feed": 4260,
+                "fresh_readback": "verified",
+                "g1_caller_received": null,
+                "g1_false_public": null,
+                "g1_full_acceptance": null,
+                "g1_published": null,
+                "g1_receipt_time_ns": null,
+                "g1_restart_verified": null,
+                "inferred": 69,
+                "legacy_api_false_verified": false,
+                "legacy_api_return": "verified",
+                "legacy_committed": true,
+                "old_credible": true,
+                "old_full": true,
+                "old_physical": true,
+                "passive_repad": 0,
+                "physical": true,
+                "rejected": 0,
+                "run_id": "b4_08",
+                "scheduler": "R1",
+                "selected": 4136,
+                "withdrawn": 0
+              }
+            },
+            {
+              "checked": "73d6f073471daf59ce984d10dee3edb7e4ccae78e19b75cf89dc071a19e1c328",
+              "physical_sha256": "ee8377923379e458a33b269dadeeefbdd6f84bdb9391ed2e1f87c291372a6f43",
+              "seal": "027c1ebe865d710bd91e85bf93ea5377b920067f098ed21b6db23beaf615d6f9",
+              "sources": {
+                "events.csv": "80086fa843782158eb51a7d80b757383c35754782dacab9e463c8bc4777398b9",
+                "markers.csv": "d0a18f10c9115da6292e6cbe14d6ca3e3527f731df4ad0761ac25bb7c0c02a18",
+                "states.bin": "aeab4f7c97b86e5589da1f7e1fd8ce00171e7b96d55c412efb5800fd61590b05"
+              },
+              "summary": {
+                "busy_ids": "1007",
+                "claim_tick": 2207,
+                "command_count": 88,
+                "compatible_full": false,
+                "credible": true,
+                "drive": 18,
+                "eligible": false,
+                "false_claim": false,
+                "feed": 4260,
+                "fresh_readback": "unknown",
+                "g1_caller_received": null,
+                "g1_false_public": null,
+                "g1_full_acceptance": null,
+                "g1_published": null,
+                "g1_receipt_time_ns": null,
+                "g1_restart_verified": null,
+                "inferred": 69,
+                "legacy_api_false_verified": false,
+                "legacy_api_return": "unknown",
+                "legacy_committed": true,
+                "old_credible": true,
+                "old_full": false,
+                "old_physical": true,
+                "passive_repad": 0,
+                "physical": true,
+                "rejected": 1,
+                "run_id": "b4_09",
+                "scheduler": "R0",
+                "selected": 4109,
+                "withdrawn": 0
+              }
+            },
+            {
+              "checked": "d7112d2fc3402bc9c243a90819aeffec94fc82edcf3bc92281a77477189da565",
+              "physical_sha256": "dbb2450a4b0958f08ca1777afc2e50aa1f9342953bfefe3fdfc61319738f8eb4",
+              "seal": "03b3e52f9a75324f2ef39c2871924aa410cd29f9e0db212de865ec2cb52216fc",
+              "sources": {
+                "events.csv": "aa5b581b34ce658001ed29379772722587d870438a420f66e5fcd660ad45146d",
+                "markers.csv": "55d8cabd3fb3b622118bd26209077472477b7ee7a044bf79e6c24ca887b92ad4",
+                "states.bin": "ee97b434a46180df23cd3bf5872af52c1e2ad6e8ad297cc22cf140e9abd7a571"
+              },
+              "summary": {
+                "busy_ids": "",
+                "claim_tick": 2194,
+                "command_count": 87,
+                "compatible_full": true,
+                "credible": true,
+                "drive": 18,
+                "eligible": true,
+                "false_claim": false,
+                "feed": 4260,
+                "fresh_readback": "verified",
+                "g1_caller_received": null,
+                "g1_false_public": null,
+                "g1_full_acceptance": null,
+                "g1_published": null,
+                "g1_receipt_time_ns": null,
+                "g1_restart_verified": null,
+                "inferred": 69,
+                "legacy_api_false_verified": false,
+                "legacy_api_return": "verified",
+                "legacy_committed": true,
+                "old_credible": true,
+                "old_full": true,
+                "old_physical": true,
+                "passive_repad": 0,
+                "physical": true,
+                "rejected": 0,
+                "run_id": "b4_10",
+                "scheduler": "R1",
+                "selected": 4143,
+                "withdrawn": 1
+              }
+            },
+            {
+              "checked": "3c5d23530b8de23d5c8452b9dea44849d2e9ac49320a1dd7af502255f92f3502",
+              "physical_sha256": "de6156cb92bd42bba6737a1a068b007719a859ae6f185a18226db7c721b8b408",
+              "seal": "b5acae113dd232d8ccc64867643f8bc13f07b4099a112bd0406c12e5ce9f37ad",
+              "sources": {
+                "events.csv": "16ee99b06566f5333ba4f7a5484a60c05bda292eac645c2a8d107004e39d0fa4",
+                "markers.csv": "540e0c5495e423636125e57f457c75cf16c2597f4d964a39b391bd395180c839",
+                "states.bin": "3b40e8e44d10aa10fe345e6cdb67f3e3af9306b055a682edc53d33eae2043183"
+              },
+              "summary": {
+                "busy_ids": "",
+                "claim_tick": 2211,
+                "command_count": 89,
+                "compatible_full": true,
+                "credible": true,
+                "drive": 18,
+                "eligible": true,
+                "false_claim": false,
+                "feed": 4260,
+                "fresh_readback": "verified",
+                "g1_caller_received": null,
+                "g1_false_public": null,
+                "g1_full_acceptance": null,
+                "g1_published": null,
+                "g1_receipt_time_ns": null,
+                "g1_restart_verified": null,
+                "inferred": 71,
+                "legacy_api_false_verified": false,
+                "legacy_api_return": "verified",
+                "legacy_committed": true,
+                "old_credible": true,
+                "old_full": true,
+                "old_physical": true,
+                "passive_repad": 0,
+                "physical": true,
+                "rejected": 0,
+                "run_id": "b4_11",
+                "scheduler": "R1",
+                "selected": 4090,
+                "withdrawn": 2
+              }
+            },
+            {
+              "checked": "c271faa84238f11f251034146aa86a994b1d3af01b8968c856366043198cbeb8",
+              "physical_sha256": "3cf322381a4d819f127e40a1481cfaffcbdfe27d64327b1a7401b1e72375af89",
+              "seal": "ec1eec44df51c199f62d83a2c0e008e691ccaf5b7c0a44534a63bab26c8d41ed",
+              "sources": {
+                "events.csv": "83db7b0a199d4769b90509bc608e77a1b33112d28900d3f6e273ef93e31d6513",
+                "markers.csv": "6ab884b20bca60343ca00b70f7306f99b445d438a92b647f575d8dbe186f7501",
+                "states.bin": "2edaa3f5286b81d13135b04c4e406c3890126325b2b8a6fb2a7676c0ebdda37f"
+              },
+              "summary": {
+                "busy_ids": "1010",
+                "claim_tick": 2295,
+                "command_count": 90,
+                "compatible_full": false,
+                "credible": true,
+                "drive": 19,
+                "eligible": false,
+                "false_claim": false,
+                "feed": 4260,
+                "fresh_readback": "unknown",
+                "g1_caller_received": null,
+                "g1_false_public": null,
+                "g1_full_acceptance": null,
+                "g1_published": null,
+                "g1_receipt_time_ns": null,
+                "g1_restart_verified": null,
+                "inferred": 70,
+                "legacy_api_false_verified": false,
+                "legacy_api_return": "unknown",
+                "legacy_committed": true,
+                "old_credible": true,
+                "old_full": false,
+                "old_physical": true,
+                "passive_repad": 0,
+                "physical": true,
+                "rejected": 1,
+                "run_id": "b4_12",
+                "scheduler": "R0",
+                "selected": 4085,
+                "withdrawn": 1
+              }
+            },
+            {
+              "checked": "65f085b9789757ee803c5f4438d28f1f8b251498ba7a9f69c5cdb4d4e742b56f",
+              "physical_sha256": "a03ec46984770f8d3f26cdcf6a1d2a4ba99e08fd0949c768c574bb08bf60c5b7",
+              "seal": "14ab6f4d5372d837ea6f0068e522e139a26f823f1f97562f0b558b02d110f703",
+              "sources": {
+                "events.csv": "85da546979123d3f63ada1e5b4627d0b0bd7ef7d85d694d2e5ab7d79aa609350",
+                "markers.csv": "648a077934c646ff6db52c0bf47e3c04adb45f232ca1f0308606bc61ec32652c",
+                "states.bin": "4c2df5a1c45fa097fab1e60447aaccaf2e869cddc19cf57c4a0d1eda54707db4"
+              },
+              "summary": {
+                "busy_ids": "",
+                "claim_tick": 3557,
+                "command_count": 105,
+                "compatible_full": true,
+                "credible": true,
+                "drive": 33,
+                "eligible": true,
+                "false_claim": false,
+                "feed": 4260,
+                "fresh_readback": "verified",
+                "g1_caller_received": null,
+                "g1_false_public": null,
+                "g1_full_acceptance": null,
+                "g1_published": null,
+                "g1_receipt_time_ns": null,
+                "g1_restart_verified": null,
+                "inferred": 72,
+                "legacy_api_false_verified": false,
+                "legacy_api_return": "verified",
+                "legacy_committed": true,
+                "old_credible": true,
+                "old_full": true,
+                "old_physical": true,
+                "passive_repad": 1,
+                "physical": true,
+                "rejected": 0,
+                "run_id": "01055062be051190528a0de6",
+                "scheduler": "R0",
+                "selected": 4260,
+                "withdrawn": 0
+              }
+            }
+          ],
+          "hashes": {
+            "history.csv": "11e76a677df17e1832c21648c4d6e0f7f3453df6523257a46fb549e6caccdeed",
+            "history.json": "08df8bb0d182698f8ae1aca0f6e2b6b5e265fdc56914ef0fc468d466dd4de4ff"
+          },
+          "matrix": {
+            "b43": "7443d0247e5c87acd1a2ab917e45d29f61f3445f46a0a4399f616a31f9718a3f",
+            "g3": "a3f9a0d02a20566ed458a1a1aaf2d9c5bb6754f841f43ad747f3b390323b11e0"
+          },
+          "totals": {
+            "compatible_full": 9,
+            "credible": 13,
+            "drive": 250,
+            "feed": 55380,
+            "inferred": 903,
+            "physical": 13,
+            "rejected": 4,
+            "withdrawn": 6
+          }
+        },
+        "manifests": {
+          "a3_lock": "5336519eacee1043ae6191dc273216fc4091600912b5f774d2134587473cdfd9",
+          "a3_manifest": "391280af4b06efac4651199450837738323a920f9a4589731b55f6def3cdc1ca",
+          "a_manifest": "857fdeaa9f929bcf13983c3cd230819a2a1178f49747b3fb83bd9b0cad4b5266",
+          "b_manifest": "eb6e16760f96c06d2d2bdc226a674c05c48878de5fb00786e9eca2b4edae78f8",
+          "imported": {
+            "reports/r36a/g1/expected.json": {
+              "git_blob": "aad8073da31ef2596e0ca62de3141c57e2994957",
+              "sha256": "09d74c635f2456c86415b62f48bd5a320fbbb3dae9169117aa58f7f1ffa3abf4"
+            },
+            "reports/r36a/g1/inputs.json": {
+              "git_blob": "e3b52b6f2c20ca56bde481b3df59ceed5d6be422",
+              "sha256": "933f2041b64e1be08a934550410d8c6ffa7b70d4cc00b79195a318dc7a7f3571"
+            },
+            "reports/r36a/g1/params_v2.json": {
+              "git_blob": "080dd1b2b1b6f917c51438dddd0eb60bb7df19a4",
+              "sha256": "f37b13fd8312856ab62cb26bd168983b5473124f1147cb534d8a9c7e3735fa9b"
+            },
+            "research/r36a/g1/contract_v2.py": {
+              "git_blob": "cc09770c82039a66534da7233f29966650a934b4",
+              "sha256": "9b5f214cec0d910fbe9f9c1ce7edd496fd490cf9e27fb657e65b439d540e97b5"
+            },
+            "research/r36a/g1/selector_h2_v2.py": {
+              "git_blob": "f528ea83b6c04899f003f7d94cba4a5be0848830",
+              "sha256": "2e58491096795ead520936aed01c62a668ed46299c874067f41d98b194bd85bd"
+            }
+          },
+          "protocol": "041a27f22999d2f000b165526c8cb35815063980",
+          "verified": {
+            "16bd249fe1731d9f055b414cc6d33dd229ad19da": {
+              "digest": "54c21ba3d21d73e229e3ac92d712f4f18f19af83e545b46e83f7fd617a3c6ead",
+              "files": 17
+            },
+            "18a96c3b30bb6414b680cab144f81f42b4324f35": {
+              "digest": "62b898bf18415a98cd1f393739bc15482ef1923ca497ed629a86247315912ffd",
+              "files": 5
+            },
+            "a614740bacc8ec641f329bbf538db3e7d5f4ccd5": {
+              "digest": "69de2d4638b2dfbb7716fd1f4eb57f408790acd0d36aad46b41664a179c38d80",
+              "files": 15
+            },
+            "d98116924d6a40409aaf771e6c9e65cf9da667de": {
+              "digest": "450205f07747d6c597357b816a825eaa54d8546b3b1afd5ce76834ffb6945b65",
+              "files": 44
+            }
+          }
+        },
+        "metrics": {
+          "a3_readonly": 8,
+          "b_history": 13
+        },
+        "mode": "original_host",
+        "physical_starts": 0,
+        "staged_sha256": {
+          "reports/r35a/a3/episodes_a3.csv": "993f7b665dcb86c77da7519263e9d6b008357a5571acbfd78e63e3c730629a00",
+          "research/r35a/a2_audit/scoring_a2_v5.py": "f70f47e8c589371628816cc8ba2691cfbb3086dca3d0085ecf6626a5fabfade2",
+          "research/r35a/a2_cf/scoring_a2_cf.py": "ad79e7a971f09b94bfb7257dfd840e2e5ee0ca15cc814748ef313e479e778ff2",
+          "research/r35a/a3/scoring_a3_v6.py": "31dbcced67eba70dc35e825e78fd7d8603854e0955ae8801f3a59fd2e5a134dd",
+          "research/r35a/scoring35a_v2.py": "6f81e2276a7e70ee0e06321bee1d2152a3e625f113b51478332f1b693037961d",
+          "research/r35a/scoring35a_v3.py": "093efa5edf531b2c1ebc91b8c7e016ad680829dad35c47073446d84ee564885d",
+          "research/r36a/g1/audit_a3_readonly.py": "85165033b3917cc078e87b3431059bc852a3b51b5672e1102e39f3edc52a1392"
+        }
+      },
+      "expected": "8 archived A3 and 13 B, no endpoint flip, no new receipt attribution",
+      "run": {
+        "command": "python -B tests/r36_joint/history_night.py",
+        "elapsed_ms": 24724.004287,
+        "exit": 0,
+        "sha256": "ae94a33ef20f4c968cc1870dae84fde7fb33fd20422969145e883f9cb7021bfc",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "A": "a614740bacc8ec641f329bbf538db3e7d5f4ccd5",
+      "B": "d98116924d6a40409aaf771e6c9e65cf9da667de",
+      "checked": 15,
+      "ci": [
+        51961161281,
+        51960201049
+      ],
+      "imports": {
+        "reports/r36a/g1/expected.json": {
+          "git_blob": "aad8073da31ef2596e0ca62de3141c57e2994957",
+          "sha256": "09d74c635f2456c86415b62f48bd5a320fbbb3dae9169117aa58f7f1ffa3abf4"
+        },
+        "reports/r36a/g1/inputs.json": {
+          "git_blob": "e3b52b6f2c20ca56bde481b3df59ceed5d6be422",
+          "sha256": "933f2041b64e1be08a934550410d8c6ffa7b70d4cc00b79195a318dc7a7f3571"
+        },
+        "reports/r36a/g1/params_v2.json": {
+          "git_blob": "080dd1b2b1b6f917c51438dddd0eb60bb7df19a4",
+          "sha256": "f37b13fd8312856ab62cb26bd168983b5473124f1147cb534d8a9c7e3735fa9b"
+        },
+        "research/r36a/g1/contract_v2.py": {
+          "git_blob": "cc09770c82039a66534da7233f29966650a934b4",
+          "sha256": "9b5f214cec0d910fbe9f9c1ce7edd496fd490cf9e27fb657e65b439d540e97b5"
+        },
+        "research/r36a/g1/selector_h2_v2.py": {
+          "git_blob": "f528ea83b6c04899f003f7d94cba4a5be0848830",
+          "sha256": "2e58491096795ead520936aed01c62a668ed46299c874067f41d98b194bd85bd"
+        }
+      },
+      "inputs_initial": "7ec92c197b47bd41699c828b6f3c361c1512c243",
+      "manifest_sha256": "857fdeaa9f929bcf13983c3cd230819a2a1178f49747b3fb83bd9b0cad4b5266",
+      "review": "041a27f22999d2f000b165526c8cb35815063980"
+    }
+  ]
+}

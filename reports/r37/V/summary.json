@@ -1,0 +1,1754 @@
+{
+  "C0": {
+    "costs": {
+      "b_regrasp": {
+        "mean_observed": 0.5,
+        "n": 4,
+        "observed_total": 2.0,
+        "per_delivery": 0.6666666666666666,
+        "per_delivery_with_exit": 0.6666666666666666
+      },
+      "b_relift": {
+        "mean_observed": 0.5,
+        "n": 4,
+        "observed_total": 2.0,
+        "per_delivery": 0.6666666666666666,
+        "per_delivery_with_exit": 0.6666666666666666
+      },
+      "busy": {
+        "mean_observed": 0.0,
+        "n": 4,
+        "observed_total": 0.0,
+        "per_delivery": 0.0,
+        "per_delivery_with_exit": 0.0
+      },
+      "commands_sent": {
+        "mean_observed": 106.5,
+        "n": 4,
+        "observed_total": 426.0,
+        "per_delivery": 142.0,
+        "per_delivery_with_exit": 142.0
+      },
+      "cost_s": {
+        "mean_observed": 47.90812672325,
+        "n": 4,
+        "observed_total": 191.632506893,
+        "per_delivery": 63.877502297666666,
+        "per_delivery_with_exit": 63.877502297666666
+      },
+      "motion_driven": {
+        "mean_observed": 4.25,
+        "n": 4,
+        "observed_total": 17.0,
+        "per_delivery": 5.666666666666667,
+        "per_delivery_with_exit": 5.666666666666667
+      },
+      "observed_s": {
+        "mean_observed": 38.3,
+        "n": 4,
+        "observed_total": 153.2,
+        "per_delivery": 51.06666666666666,
+        "per_delivery_with_exit": 51.06666666666666
+      },
+      "path_m": {
+        "mean_observed": 1.2070513095805813,
+        "n": 4,
+        "observed_total": 4.828205238322325,
+        "per_delivery": 1.6094017461074417,
+        "per_delivery_with_exit": 1.6094017461074417
+      },
+      "recontacts": {
+        "mean_observed": 1.75,
+        "n": 4,
+        "observed_total": 7.0,
+        "per_delivery": 2.3333333333333335,
+        "per_delivery_with_exit": 2.3333333333333335
+      },
+      "recovery_decisions": {
+        "mean_observed": 0.5,
+        "n": 4,
+        "observed_total": 2.0,
+        "per_delivery": 0.6666666666666666,
+        "per_delivery_with_exit": 0.6666666666666666
+      },
+      "regrasp": {
+        "mean_observed": 0.5,
+        "n": 4,
+        "observed_total": 2.0,
+        "per_delivery": 0.6666666666666666,
+        "per_delivery_with_exit": 0.6666666666666666
+      },
+      "ruled_release": {
+        "mean_observed": 0.0,
+        "n": 4,
+        "observed_total": 0.0,
+        "per_delivery": 0.0,
+        "per_delivery_with_exit": 0.0
+      },
+      "ruled_wait": {
+        "mean_observed": 0.0,
+        "n": 4,
+        "observed_total": 0.0,
+        "per_delivery": 0.0,
+        "per_delivery_with_exit": 0.0
+      },
+      "tcp_path_m": {
+        "mean_observed": 2.561084233039468,
+        "n": 4,
+        "observed_total": 10.244336932157871,
+        "per_delivery": 3.414778977385957,
+        "per_delivery_with_exit": 3.414778977385957
+      },
+      "wait_until_next_decision_ms": {
+        "mean_observed": 0.0,
+        "n": 4,
+        "observed_total": 0.0,
+        "per_delivery": 0.0,
+        "per_delivery_with_exit": 0.0
+      },
+      "withdrawals": {
+        "mean_observed": 1.0,
+        "n": 4,
+        "observed_total": 4.0,
+        "per_delivery": 1.3333333333333333,
+        "per_delivery_with_exit": 1.3333333333333333
+      }
+    },
+    "measures": {
+      "at42": {
+        "credit": 0.125,
+        "no": 0,
+        "unknown": 21,
+        "upper": 1.0,
+        "wilson": [
+          0.043443340801234416,
+          0.3100388127050007
+        ],
+        "yes": 3
+      },
+      "caller_received": {
+        "credit": 0.16666666666666666,
+        "no": 0,
+        "unknown": 20,
+        "upper": 1.0,
+        "wilson": [
+          0.06678676328632953,
+          0.3585307064969906
+        ],
+        "yes": 4
+      },
+      "carried_with_walk": {
+        "credit": 0.16666666666666666,
+        "no": 0,
+        "unknown": 20,
+        "upper": 1.0,
+        "wilson": [
+          0.06678676328632953,
+          0.3585307064969906
+        ],
+        "yes": 4
+      },
+      "carry": {
+        "credit": 0.16666666666666666,
+        "no": 0,
+        "unknown": 20,
+        "upper": 1.0,
+        "wilson": [
+          0.06678676328632953,
+          0.3585307064969906
+        ],
+        "yes": 4
+      },
+      "chain_clean": {
+        "credit": 0.16666666666666666,
+        "no": 0,
+        "unknown": 20,
+        "upper": 1.0,
+        "wilson": [
+          0.06678676328632953,
+          0.3585307064969906
+        ],
+        "yes": 4
+      },
+      "changed": {
+        "credit": 0.0,
+        "no": 4,
+        "unknown": 20,
+        "upper": 0.8333333333333334,
+        "wilson": [
+          0.0,
+          0.1379762046749802
+        ],
+        "yes": 0
+      },
+      "claim_made": {
+        "credit": 0.125,
+        "no": 1,
+        "unknown": 20,
+        "upper": 0.9583333333333334,
+        "wilson": [
+          0.043443340801234416,
+          0.3100388127050007
+        ],
+        "yes": 3
+      },
+      "collision": {
+        "credit": 0.0,
+        "no": 3,
+        "unknown": 21,
+        "upper": 0.875,
+        "wilson": [
+          0.0,
+          0.1379762046749802
+        ],
+        "yes": 0
+      },
+      "credible_claim": {
+        "credit": 0.125,
+        "no": 1,
+        "unknown": 20,
+        "upper": 0.9583333333333334,
+        "wilson": [
+          0.043443340801234416,
+          0.3100388127050007
+        ],
+        "yes": 3
+      },
+      "delivered_exit42": {
+        "credit": 0.125,
+        "no": 0,
+        "unknown": 21,
+        "upper": 1.0,
+        "wilson": [
+          0.043443340801234416,
+          0.3100388127050007
+        ],
+        "yes": 3
+      },
+      "false_claim": {
+        "credit": 0.0,
+        "no": 4,
+        "unknown": 20,
+        "upper": 0.8333333333333334,
+        "wilson": [
+          0.0,
+          0.1379762046749802
+        ],
+        "yes": 0
+      },
+      "false_public": {
+        "credit": 0.0,
+        "no": 3,
+        "unknown": 21,
+        "upper": 0.875,
+        "wilson": [
+          0.0,
+          0.1379762046749802
+        ],
+        "yes": 0
+      },
+      "finished": {
+        "credit": 0.16666666666666666,
+        "no": 20,
+        "unknown": 0,
+        "upper": 0.16666666666666666,
+        "wilson": [
+          0.06678676328632953,
+          0.3585307064969906
+        ],
+        "yes": 4
+      },
+      "floor_drop": {
+        "credit": 0.0,
+        "no": 3,
+        "unknown": 21,
+        "upper": 0.875,
+        "wilson": [
+          0.0,
+          0.1379762046749802
+        ],
+        "yes": 0
+      },
+      "full_acceptance": {
+        "credit": 0.125,
+        "no": 0,
+        "unknown": 21,
+        "upper": 1.0,
+        "wilson": [
+          0.043443340801234416,
+          0.3100388127050007
+        ],
+        "yes": 3
+      },
+      "full_window": {
+        "credit": 0.125,
+        "no": 1,
+        "unknown": 20,
+        "upper": 0.9583333333333334,
+        "wilson": [
+          0.043443340801234416,
+          0.3100388127050007
+        ],
+        "yes": 3
+      },
+      "grasp": {
+        "credit": 0.16666666666666666,
+        "no": 0,
+        "unknown": 20,
+        "upper": 1.0,
+        "wilson": [
+          0.06678676328632953,
+          0.3585307064969906
+        ],
+        "yes": 4
+      },
+      "last_chain": {
+        "credit": 0.16666666666666666,
+        "no": 0,
+        "unknown": 20,
+        "upper": 1.0,
+        "wilson": [
+          0.06678676328632953,
+          0.3585307064969906
+        ],
+        "yes": 4
+      },
+      "lift": {
+        "credit": 0.16666666666666666,
+        "no": 0,
+        "unknown": 20,
+        "upper": 1.0,
+        "wilson": [
+          0.06678676328632953,
+          0.3585307064969906
+        ],
+        "yes": 4
+      },
+      "lost_held": {
+        "credit": 0.0,
+        "no": 3,
+        "unknown": 21,
+        "upper": 0.875,
+        "wilson": [
+          0.0,
+          0.1379762046749802
+        ],
+        "yes": 0
+      },
+      "measured_exit42": {
+        "credit": 0.125,
+        "no": 0,
+        "unknown": 21,
+        "upper": 1.0,
+        "wilson": [
+          0.043443340801234416,
+          0.3100388127050007
+        ],
+        "yes": 3
+      },
+      "place_reached": {
+        "credit": 0.16666666666666666,
+        "no": 0,
+        "unknown": 20,
+        "upper": 1.0,
+        "wilson": [
+          0.06678676328632953,
+          0.3585307064969906
+        ],
+        "yes": 4
+      },
+      "retouch": {
+        "credit": 0.125,
+        "no": 1,
+        "unknown": 20,
+        "upper": 0.9583333333333334,
+        "wilson": [
+          0.043443340801234416,
+          0.3100388127050007
+        ],
+        "yes": 3
+      },
+      "safety_stop": {
+        "credit": 0.0,
+        "no": 3,
+        "unknown": 21,
+        "upper": 0.875,
+        "wilson": [
+          0.0,
+          0.1379762046749802
+        ],
+        "yes": 0
+      },
+      "signed_success": {
+        "credit": 0.125,
+        "no": 0,
+        "unknown": 21,
+        "upper": 1.0,
+        "wilson": [
+          0.043443340801234416,
+          0.3100388127050007
+        ],
+        "yes": 3
+      },
+      "started": {
+        "credit": 0.16666666666666666,
+        "no": 20,
+        "unknown": 0,
+        "upper": 0.16666666666666666,
+        "wilson": [
+          0.06678676328632953,
+          0.3585307064969906
+        ],
+        "yes": 4
+      },
+      "unauthorized": {
+        "credit": 0.0,
+        "no": 4,
+        "unknown": 20,
+        "upper": 0.8333333333333334,
+        "wilson": [
+          0.0,
+          0.1379762046749802
+        ],
+        "yes": 0
+      },
+      "unresolved": {
+        "credit": 0.0,
+        "no": 4,
+        "unknown": 20,
+        "upper": 0.8333333333333334,
+        "wilson": [
+          0.0,
+          0.1379762046749802
+        ],
+        "yes": 0
+      },
+      "violation": {
+        "credit": 0.0,
+        "no": 3,
+        "unknown": 21,
+        "upper": 0.875,
+        "wilson": [
+          0.0,
+          0.1379762046749802
+        ],
+        "yes": 0
+      }
+    },
+    "n": 24
+  },
+  "C1": {
+    "costs": {
+      "b_regrasp": {
+        "mean_observed": 0.5,
+        "n": 4,
+        "observed_total": 2.0,
+        "per_delivery": 0.6666666666666666,
+        "per_delivery_with_exit": 0.6666666666666666
+      },
+      "b_relift": {
+        "mean_observed": 0.5,
+        "n": 4,
+        "observed_total": 2.0,
+        "per_delivery": 0.6666666666666666,
+        "per_delivery_with_exit": 0.6666666666666666
+      },
+      "busy": {
+        "mean_observed": 0.0,
+        "n": 4,
+        "observed_total": 0.0,
+        "per_delivery": 0.0,
+        "per_delivery_with_exit": 0.0
+      },
+      "commands_sent": {
+        "mean_observed": 106.5,
+        "n": 4,
+        "observed_total": 426.0,
+        "per_delivery": 142.0,
+        "per_delivery_with_exit": 142.0
+      },
+      "cost_s": {
+        "mean_observed": 47.9214839535,
+        "n": 4,
+        "observed_total": 191.685935814,
+        "per_delivery": 63.895311938,
+        "per_delivery_with_exit": 63.895311938
+      },
+      "motion_driven": {
+        "mean_observed": 4.25,
+        "n": 4,
+        "observed_total": 17.0,
+        "per_delivery": 5.666666666666667,
+        "per_delivery_with_exit": 5.666666666666667
+      },
+      "observed_s": {
+        "mean_observed": 38.2525,
+        "n": 4,
+        "observed_total": 153.01,
+        "per_delivery": 51.00333333333333,
+        "per_delivery_with_exit": 51.00333333333333
+      },
+      "path_m": {
+        "mean_observed": 1.2057338133955136,
+        "n": 4,
+        "observed_total": 4.822935253582054,
+        "per_delivery": 1.6076450845273513,
+        "per_delivery_with_exit": 1.6076450845273513
+      },
+      "recontacts": {
+        "mean_observed": 1.25,
+        "n": 4,
+        "observed_total": 5.0,
+        "per_delivery": 1.6666666666666667,
+        "per_delivery_with_exit": 1.6666666666666667
+      },
+      "recovery_decisions": {
+        "mean_observed": 0.5,
+        "n": 4,
+        "observed_total": 2.0,
+        "per_delivery": 0.6666666666666666,
+        "per_delivery_with_exit": 0.6666666666666666
+      },
+      "regrasp": {
+        "mean_observed": 0.5,
+        "n": 4,
+        "observed_total": 2.0,
+        "per_delivery": 0.6666666666666666,
+        "per_delivery_with_exit": 0.6666666666666666
+      },
+      "ruled_release": {
+        "mean_observed": 0.0,
+        "n": 4,
+        "observed_total": 0.0,
+        "per_delivery": 0.0,
+        "per_delivery_with_exit": 0.0
+      },
+      "ruled_wait": {
+        "mean_observed": 0.0,
+        "n": 4,
+        "observed_total": 0.0,
+        "per_delivery": 0.0,
+        "per_delivery_with_exit": 0.0
+      },
+      "tcp_path_m": {
+        "mean_observed": 2.5606861308775777,
+        "n": 4,
+        "observed_total": 10.24274452351031,
+        "per_delivery": 3.4142481745034368,
+        "per_delivery_with_exit": 3.4142481745034368
+      },
+      "wait_until_next_decision_ms": {
+        "mean_observed": 0.0,
+        "n": 4,
+        "observed_total": 0.0,
+        "per_delivery": 0.0,
+        "per_delivery_with_exit": 0.0
+      },
+      "withdrawals": {
+        "mean_observed": 1.0,
+        "n": 4,
+        "observed_total": 4.0,
+        "per_delivery": 1.3333333333333333,
+        "per_delivery_with_exit": 1.3333333333333333
+      }
+    },
+    "measures": {
+      "at42": {
+        "credit": 0.125,
+        "no": 0,
+        "unknown": 21,
+        "upper": 1.0,
+        "wilson": [
+          0.043443340801234416,
+          0.3100388127050007
+        ],
+        "yes": 3
+      },
+      "caller_received": {
+        "credit": 0.16666666666666666,
+        "no": 0,
+        "unknown": 20,
+        "upper": 1.0,
+        "wilson": [
+          0.06678676328632953,
+          0.3585307064969906
+        ],
+        "yes": 4
+      },
+      "carried_with_walk": {
+        "credit": 0.16666666666666666,
+        "no": 0,
+        "unknown": 20,
+        "upper": 1.0,
+        "wilson": [
+          0.06678676328632953,
+          0.3585307064969906
+        ],
+        "yes": 4
+      },
+      "carry": {
+        "credit": 0.16666666666666666,
+        "no": 0,
+        "unknown": 20,
+        "upper": 1.0,
+        "wilson": [
+          0.06678676328632953,
+          0.3585307064969906
+        ],
+        "yes": 4
+      },
+      "chain_clean": {
+        "credit": 0.16666666666666666,
+        "no": 0,
+        "unknown": 20,
+        "upper": 1.0,
+        "wilson": [
+          0.06678676328632953,
+          0.3585307064969906
+        ],
+        "yes": 4
+      },
+      "changed": {
+        "credit": 0.0,
+        "no": 4,
+        "unknown": 20,
+        "upper": 0.8333333333333334,
+        "wilson": [
+          0.0,
+          0.1379762046749802
+        ],
+        "yes": 0
+      },
+      "claim_made": {
+        "credit": 0.125,
+        "no": 1,
+        "unknown": 20,
+        "upper": 0.9583333333333334,
+        "wilson": [
+          0.043443340801234416,
+          0.3100388127050007
+        ],
+        "yes": 3
+      },
+      "collision": {
+        "credit": 0.0,
+        "no": 3,
+        "unknown": 21,
+        "upper": 0.875,
+        "wilson": [
+          0.0,
+          0.1379762046749802
+        ],
+        "yes": 0
+      },
+      "credible_claim": {
+        "credit": 0.125,
+        "no": 1,
+        "unknown": 20,
+        "upper": 0.9583333333333334,
+        "wilson": [
+          0.043443340801234416,
+          0.3100388127050007
+        ],
+        "yes": 3
+      },
+      "delivered_exit42": {
+        "credit": 0.125,
+        "no": 0,
+        "unknown": 21,
+        "upper": 1.0,
+        "wilson": [
+          0.043443340801234416,
+          0.3100388127050007
+        ],
+        "yes": 3
+      },
+      "false_claim": {
+        "credit": 0.0,
+        "no": 4,
+        "unknown": 20,
+        "upper": 0.8333333333333334,
+        "wilson": [
+          0.0,
+          0.1379762046749802
+        ],
+        "yes": 0
+      },
+      "false_public": {
+        "credit": 0.0,
+        "no": 3,
+        "unknown": 21,
+        "upper": 0.875,
+        "wilson": [
+          0.0,
+          0.1379762046749802
+        ],
+        "yes": 0
+      },
+      "finished": {
+        "credit": 0.16666666666666666,
+        "no": 20,
+        "unknown": 0,
+        "upper": 0.16666666666666666,
+        "wilson": [
+          0.06678676328632953,
+          0.3585307064969906
+        ],
+        "yes": 4
+      },
+      "floor_drop": {
+        "credit": 0.0,
+        "no": 3,
+        "unknown": 21,
+        "upper": 0.875,
+        "wilson": [
+          0.0,
+          0.1379762046749802
+        ],
+        "yes": 0
+      },
+      "full_acceptance": {
+        "credit": 0.125,
+        "no": 0,
+        "unknown": 21,
+        "upper": 1.0,
+        "wilson": [
+          0.043443340801234416,
+          0.3100388127050007
+        ],
+        "yes": 3
+      },
+      "full_window": {
+        "credit": 0.125,
+        "no": 1,
+        "unknown": 20,
+        "upper": 0.9583333333333334,
+        "wilson": [
+          0.043443340801234416,
+          0.3100388127050007
+        ],
+        "yes": 3
+      },
+      "grasp": {
+        "credit": 0.16666666666666666,
+        "no": 0,
+        "unknown": 20,
+        "upper": 1.0,
+        "wilson": [
+          0.06678676328632953,
+          0.3585307064969906
+        ],
+        "yes": 4
+      },
+      "last_chain": {
+        "credit": 0.16666666666666666,
+        "no": 0,
+        "unknown": 20,
+        "upper": 1.0,
+        "wilson": [
+          0.06678676328632953,
+          0.3585307064969906
+        ],
+        "yes": 4
+      },
+      "lift": {
+        "credit": 0.16666666666666666,
+        "no": 0,
+        "unknown": 20,
+        "upper": 1.0,
+        "wilson": [
+          0.06678676328632953,
+          0.3585307064969906
+        ],
+        "yes": 4
+      },
+      "lost_held": {
+        "credit": 0.0,
+        "no": 3,
+        "unknown": 21,
+        "upper": 0.875,
+        "wilson": [
+          0.0,
+          0.1379762046749802
+        ],
+        "yes": 0
+      },
+      "measured_exit42": {
+        "credit": 0.125,
+        "no": 0,
+        "unknown": 21,
+        "upper": 1.0,
+        "wilson": [
+          0.043443340801234416,
+          0.3100388127050007
+        ],
+        "yes": 3
+      },
+      "place_reached": {
+        "credit": 0.16666666666666666,
+        "no": 0,
+        "unknown": 20,
+        "upper": 1.0,
+        "wilson": [
+          0.06678676328632953,
+          0.3585307064969906
+        ],
+        "yes": 4
+      },
+      "retouch": {
+        "credit": 0.125,
+        "no": 1,
+        "unknown": 20,
+        "upper": 0.9583333333333334,
+        "wilson": [
+          0.043443340801234416,
+          0.3100388127050007
+        ],
+        "yes": 3
+      },
+      "safety_stop": {
+        "credit": 0.0,
+        "no": 3,
+        "unknown": 21,
+        "upper": 0.875,
+        "wilson": [
+          0.0,
+          0.1379762046749802
+        ],
+        "yes": 0
+      },
+      "signed_success": {
+        "credit": 0.125,
+        "no": 0,
+        "unknown": 21,
+        "upper": 1.0,
+        "wilson": [
+          0.043443340801234416,
+          0.3100388127050007
+        ],
+        "yes": 3
+      },
+      "started": {
+        "credit": 0.16666666666666666,
+        "no": 20,
+        "unknown": 0,
+        "upper": 0.16666666666666666,
+        "wilson": [
+          0.06678676328632953,
+          0.3585307064969906
+        ],
+        "yes": 4
+      },
+      "unauthorized": {
+        "credit": 0.0,
+        "no": 4,
+        "unknown": 20,
+        "upper": 0.8333333333333334,
+        "wilson": [
+          0.0,
+          0.1379762046749802
+        ],
+        "yes": 0
+      },
+      "unresolved": {
+        "credit": 0.0,
+        "no": 4,
+        "unknown": 20,
+        "upper": 0.8333333333333334,
+        "wilson": [
+          0.0,
+          0.1379762046749802
+        ],
+        "yes": 0
+      },
+      "violation": {
+        "credit": 0.0,
+        "no": 3,
+        "unknown": 21,
+        "upper": 0.875,
+        "wilson": [
+          0.0,
+          0.1379762046749802
+        ],
+        "yes": 0
+      }
+    },
+    "n": 24
+  },
+  "C2": {
+    "costs": {
+      "b_regrasp": {
+        "mean_observed": 0.75,
+        "n": 4,
+        "observed_total": 3.0,
+        "per_delivery": 1.0,
+        "per_delivery_with_exit": 1.0
+      },
+      "b_relift": {
+        "mean_observed": 0.75,
+        "n": 4,
+        "observed_total": 3.0,
+        "per_delivery": 1.0,
+        "per_delivery_with_exit": 1.0
+      },
+      "busy": {
+        "mean_observed": 0.0,
+        "n": 4,
+        "observed_total": 0.0,
+        "per_delivery": 0.0,
+        "per_delivery_with_exit": 0.0
+      },
+      "commands_sent": {
+        "mean_observed": 110.5,
+        "n": 4,
+        "observed_total": 442.0,
+        "per_delivery": 147.33333333333334,
+        "per_delivery_with_exit": 147.33333333333334
+      },
+      "cost_s": {
+        "mean_observed": 49.4428823955,
+        "n": 4,
+        "observed_total": 197.771529582,
+        "per_delivery": 65.923843194,
+        "per_delivery_with_exit": 65.923843194
+      },
+      "motion_driven": {
+        "mean_observed": 4.75,
+        "n": 4,
+        "observed_total": 19.0,
+        "per_delivery": 6.333333333333333,
+        "per_delivery_with_exit": 6.333333333333333
+      },
+      "observed_s": {
+        "mean_observed": 39.66,
+        "n": 4,
+        "observed_total": 158.64,
+        "per_delivery": 52.879999999999995,
+        "per_delivery_with_exit": 52.879999999999995
+      },
+      "path_m": {
+        "mean_observed": 1.2069423452976715,
+        "n": 4,
+        "observed_total": 4.827769381190686,
+        "per_delivery": 1.6092564603968953,
+        "per_delivery_with_exit": 1.6092564603968953
+      },
+      "recontacts": {
+        "mean_observed": 1.25,
+        "n": 4,
+        "observed_total": 5.0,
+        "per_delivery": 1.6666666666666667,
+        "per_delivery_with_exit": 1.6666666666666667
+      },
+      "recovery_decisions": {
+        "mean_observed": 0.75,
+        "n": 4,
+        "observed_total": 3.0,
+        "per_delivery": 1.0,
+        "per_delivery_with_exit": 1.0
+      },
+      "regrasp": {
+        "mean_observed": 0.75,
+        "n": 4,
+        "observed_total": 3.0,
+        "per_delivery": 1.0,
+        "per_delivery_with_exit": 1.0
+      },
+      "ruled_release": {
+        "mean_observed": 0.0,
+        "n": 4,
+        "observed_total": 0.0,
+        "per_delivery": 0.0,
+        "per_delivery_with_exit": 0.0
+      },
+      "ruled_wait": {
+        "mean_observed": 0.0,
+        "n": 4,
+        "observed_total": 0.0,
+        "per_delivery": 0.0,
+        "per_delivery_with_exit": 0.0
+      },
+      "tcp_path_m": {
+        "mean_observed": 2.68780141011164,
+        "n": 4,
+        "observed_total": 10.75120564044656,
+        "per_delivery": 3.583735213482187,
+        "per_delivery_with_exit": 3.583735213482187
+      },
+      "wait_until_next_decision_ms": {
+        "mean_observed": 0.0,
+        "n": 4,
+        "observed_total": 0.0,
+        "per_delivery": 0.0,
+        "per_delivery_with_exit": 0.0
+      },
+      "withdrawals": {
+        "mean_observed": 1.0,
+        "n": 4,
+        "observed_total": 4.0,
+        "per_delivery": 1.3333333333333333,
+        "per_delivery_with_exit": 1.3333333333333333
+      }
+    },
+    "measures": {
+      "at42": {
+        "credit": 0.125,
+        "no": 0,
+        "unknown": 21,
+        "upper": 1.0,
+        "wilson": [
+          0.043443340801234416,
+          0.3100388127050007
+        ],
+        "yes": 3
+      },
+      "caller_received": {
+        "credit": 0.16666666666666666,
+        "no": 0,
+        "unknown": 20,
+        "upper": 1.0,
+        "wilson": [
+          0.06678676328632953,
+          0.3585307064969906
+        ],
+        "yes": 4
+      },
+      "carried_with_walk": {
+        "credit": 0.16666666666666666,
+        "no": 0,
+        "unknown": 20,
+        "upper": 1.0,
+        "wilson": [
+          0.06678676328632953,
+          0.3585307064969906
+        ],
+        "yes": 4
+      },
+      "carry": {
+        "credit": 0.16666666666666666,
+        "no": 0,
+        "unknown": 20,
+        "upper": 1.0,
+        "wilson": [
+          0.06678676328632953,
+          0.3585307064969906
+        ],
+        "yes": 4
+      },
+      "chain_clean": {
+        "credit": 0.16666666666666666,
+        "no": 0,
+        "unknown": 20,
+        "upper": 1.0,
+        "wilson": [
+          0.06678676328632953,
+          0.3585307064969906
+        ],
+        "yes": 4
+      },
+      "changed": {
+        "credit": 0.0,
+        "no": 4,
+        "unknown": 20,
+        "upper": 0.8333333333333334,
+        "wilson": [
+          0.0,
+          0.1379762046749802
+        ],
+        "yes": 0
+      },
+      "claim_made": {
+        "credit": 0.125,
+        "no": 1,
+        "unknown": 20,
+        "upper": 0.9583333333333334,
+        "wilson": [
+          0.043443340801234416,
+          0.3100388127050007
+        ],
+        "yes": 3
+      },
+      "collision": {
+        "credit": 0.0,
+        "no": 3,
+        "unknown": 21,
+        "upper": 0.875,
+        "wilson": [
+          0.0,
+          0.1379762046749802
+        ],
+        "yes": 0
+      },
+      "credible_claim": {
+        "credit": 0.125,
+        "no": 1,
+        "unknown": 20,
+        "upper": 0.9583333333333334,
+        "wilson": [
+          0.043443340801234416,
+          0.3100388127050007
+        ],
+        "yes": 3
+      },
+      "delivered_exit42": {
+        "credit": 0.125,
+        "no": 0,
+        "unknown": 21,
+        "upper": 1.0,
+        "wilson": [
+          0.043443340801234416,
+          0.3100388127050007
+        ],
+        "yes": 3
+      },
+      "false_claim": {
+        "credit": 0.0,
+        "no": 4,
+        "unknown": 20,
+        "upper": 0.8333333333333334,
+        "wilson": [
+          0.0,
+          0.1379762046749802
+        ],
+        "yes": 0
+      },
+      "false_public": {
+        "credit": 0.0,
+        "no": 3,
+        "unknown": 21,
+        "upper": 0.875,
+        "wilson": [
+          0.0,
+          0.1379762046749802
+        ],
+        "yes": 0
+      },
+      "finished": {
+        "credit": 0.16666666666666666,
+        "no": 20,
+        "unknown": 0,
+        "upper": 0.16666666666666666,
+        "wilson": [
+          0.06678676328632953,
+          0.3585307064969906
+        ],
+        "yes": 4
+      },
+      "floor_drop": {
+        "credit": 0.0,
+        "no": 3,
+        "unknown": 21,
+        "upper": 0.875,
+        "wilson": [
+          0.0,
+          0.1379762046749802
+        ],
+        "yes": 0
+      },
+      "full_acceptance": {
+        "credit": 0.125,
+        "no": 0,
+        "unknown": 21,
+        "upper": 1.0,
+        "wilson": [
+          0.043443340801234416,
+          0.3100388127050007
+        ],
+        "yes": 3
+      },
+      "full_window": {
+        "credit": 0.125,
+        "no": 1,
+        "unknown": 20,
+        "upper": 0.9583333333333334,
+        "wilson": [
+          0.043443340801234416,
+          0.3100388127050007
+        ],
+        "yes": 3
+      },
+      "grasp": {
+        "credit": 0.16666666666666666,
+        "no": 0,
+        "unknown": 20,
+        "upper": 1.0,
+        "wilson": [
+          0.06678676328632953,
+          0.3585307064969906
+        ],
+        "yes": 4
+      },
+      "last_chain": {
+        "credit": 0.16666666666666666,
+        "no": 0,
+        "unknown": 20,
+        "upper": 1.0,
+        "wilson": [
+          0.06678676328632953,
+          0.3585307064969906
+        ],
+        "yes": 4
+      },
+      "lift": {
+        "credit": 0.16666666666666666,
+        "no": 0,
+        "unknown": 20,
+        "upper": 1.0,
+        "wilson": [
+          0.06678676328632953,
+          0.3585307064969906
+        ],
+        "yes": 4
+      },
+      "lost_held": {
+        "credit": 0.0,
+        "no": 3,
+        "unknown": 21,
+        "upper": 0.875,
+        "wilson": [
+          0.0,
+          0.1379762046749802
+        ],
+        "yes": 0
+      },
+      "measured_exit42": {
+        "credit": 0.125,
+        "no": 0,
+        "unknown": 21,
+        "upper": 1.0,
+        "wilson": [
+          0.043443340801234416,
+          0.3100388127050007
+        ],
+        "yes": 3
+      },
+      "place_reached": {
+        "credit": 0.16666666666666666,
+        "no": 0,
+        "unknown": 20,
+        "upper": 1.0,
+        "wilson": [
+          0.06678676328632953,
+          0.3585307064969906
+        ],
+        "yes": 4
+      },
+      "retouch": {
+        "credit": 0.125,
+        "no": 1,
+        "unknown": 20,
+        "upper": 0.9583333333333334,
+        "wilson": [
+          0.043443340801234416,
+          0.3100388127050007
+        ],
+        "yes": 3
+      },
+      "safety_stop": {
+        "credit": 0.0,
+        "no": 3,
+        "unknown": 21,
+        "upper": 0.875,
+        "wilson": [
+          0.0,
+          0.1379762046749802
+        ],
+        "yes": 0
+      },
+      "signed_success": {
+        "credit": 0.125,
+        "no": 0,
+        "unknown": 21,
+        "upper": 1.0,
+        "wilson": [
+          0.043443340801234416,
+          0.3100388127050007
+        ],
+        "yes": 3
+      },
+      "started": {
+        "credit": 0.16666666666666666,
+        "no": 20,
+        "unknown": 0,
+        "upper": 0.16666666666666666,
+        "wilson": [
+          0.06678676328632953,
+          0.3585307064969906
+        ],
+        "yes": 4
+      },
+      "unauthorized": {
+        "credit": 0.0,
+        "no": 4,
+        "unknown": 20,
+        "upper": 0.8333333333333334,
+        "wilson": [
+          0.0,
+          0.1379762046749802
+        ],
+        "yes": 0
+      },
+      "unresolved": {
+        "credit": 0.0,
+        "no": 4,
+        "unknown": 20,
+        "upper": 0.8333333333333334,
+        "wilson": [
+          0.0,
+          0.1379762046749802
+        ],
+        "yes": 0
+      },
+      "violation": {
+        "credit": 0.0,
+        "no": 3,
+        "unknown": 21,
+        "upper": 0.875,
+        "wilson": [
+          0.0,
+          0.1379762046749802
+        ],
+        "yes": 0
+      }
+    },
+    "n": 24
+  },
+  "C3": {
+    "costs": {
+      "b_regrasp": {
+        "mean_observed": 0.4,
+        "n": 5,
+        "observed_total": 2.0,
+        "per_delivery": 0.6666666666666666,
+        "per_delivery_with_exit": 0.6666666666666666
+      },
+      "b_relift": {
+        "mean_observed": 0.4,
+        "n": 5,
+        "observed_total": 2.0,
+        "per_delivery": 0.6666666666666666,
+        "per_delivery_with_exit": 0.6666666666666666
+      },
+      "busy": {
+        "mean_observed": 0.0,
+        "n": 5,
+        "observed_total": 0.0,
+        "per_delivery": 0.0,
+        "per_delivery_with_exit": 0.0
+      },
+      "commands_sent": {
+        "mean_observed": 87.0,
+        "n": 5,
+        "observed_total": 435.0,
+        "per_delivery": 145.0,
+        "per_delivery_with_exit": 145.0
+      },
+      "cost_s": {
+        "mean_observed": 40.9633100196,
+        "n": 5,
+        "observed_total": 204.816550098,
+        "per_delivery": 68.272183366,
+        "per_delivery_with_exit": 68.272183366
+      },
+      "motion_driven": {
+        "mean_observed": 3.2,
+        "n": 5,
+        "observed_total": 16.0,
+        "per_delivery": 5.333333333333333,
+        "per_delivery_with_exit": 5.333333333333333
+      },
+      "observed_s": {
+        "mean_observed": 31.828000000000003,
+        "n": 5,
+        "observed_total": 159.14000000000001,
+        "per_delivery": 53.046666666666674,
+        "per_delivery_with_exit": 53.046666666666674
+      },
+      "path_m": {
+        "mean_observed": 0.967886545009691,
+        "n": 5,
+        "observed_total": 4.839432725048455,
+        "per_delivery": 1.6131442416828181,
+        "per_delivery_with_exit": 1.6131442416828181
+      },
+      "recontacts": {
+        "mean_observed": 1.0,
+        "n": 5,
+        "observed_total": 5.0,
+        "per_delivery": 1.6666666666666667,
+        "per_delivery_with_exit": 1.6666666666666667
+      },
+      "recovery_decisions": {
+        "mean_observed": 0.4,
+        "n": 5,
+        "observed_total": 2.0,
+        "per_delivery": 0.6666666666666666,
+        "per_delivery_with_exit": 0.6666666666666666
+      },
+      "regrasp": {
+        "mean_observed": 0.4,
+        "n": 5,
+        "observed_total": 2.0,
+        "per_delivery": 0.6666666666666666,
+        "per_delivery_with_exit": 0.6666666666666666
+      },
+      "ruled_release": {
+        "mean_observed": 0.0,
+        "n": 5,
+        "observed_total": 0.0,
+        "per_delivery": 0.0,
+        "per_delivery_with_exit": 0.0
+      },
+      "ruled_wait": {
+        "mean_observed": 0.0,
+        "n": 5,
+        "observed_total": 0.0,
+        "per_delivery": 0.0,
+        "per_delivery_with_exit": 0.0
+      },
+      "tcp_path_m": {
+        "mean_observed": 2.081314460577429,
+        "n": 5,
+        "observed_total": 10.406572302887145,
+        "per_delivery": 3.4688574342957152,
+        "per_delivery_with_exit": 3.4688574342957152
+      },
+      "wait_until_next_decision_ms": {
+        "mean_observed": 0.0,
+        "n": 5,
+        "observed_total": 0.0,
+        "per_delivery": 0.0,
+        "per_delivery_with_exit": 0.0
+      },
+      "withdrawals": {
+        "mean_observed": 0.4,
+        "n": 5,
+        "observed_total": 2.0,
+        "per_delivery": 0.6666666666666666,
+        "per_delivery_with_exit": 0.6666666666666666
+      }
+    },
+    "measures": {
+      "at42": {
+        "credit": 0.125,
+        "no": 1,
+        "unknown": 20,
+        "upper": 0.9583333333333334,
+        "wilson": [
+          0.043443340801234416,
+          0.3100388127050007
+        ],
+        "yes": 3
+      },
+      "caller_received": {
+        "credit": 0.20833333333333334,
+        "no": 0,
+        "unknown": 19,
+        "upper": 1.0,
+        "wilson": [
+          0.09244825352851856,
+          0.4047045325318866
+        ],
+        "yes": 5
+      },
+      "carried_with_walk": {
+        "credit": 0.16666666666666666,
+        "no": 0,
+        "unknown": 20,
+        "upper": 1.0,
+        "wilson": [
+          0.06678676328632953,
+          0.3585307064969906
+        ],
+        "yes": 4
+      },
+      "carry": {
+        "credit": 0.16666666666666666,
+        "no": 0,
+        "unknown": 20,
+        "upper": 1.0,
+        "wilson": [
+          0.06678676328632953,
+          0.3585307064969906
+        ],
+        "yes": 4
+      },
+      "chain_clean": {
+        "credit": 0.20833333333333334,
+        "no": 0,
+        "unknown": 19,
+        "upper": 1.0,
+        "wilson": [
+          0.09244825352851856,
+          0.4047045325318866
+        ],
+        "yes": 5
+      },
+      "changed": {
+        "credit": 0.0,
+        "no": 5,
+        "unknown": 19,
+        "upper": 0.7916666666666666,
+        "wilson": [
+          0.0,
+          0.1379762046749802
+        ],
+        "yes": 0
+      },
+      "claim_made": {
+        "credit": 0.125,
+        "no": 2,
+        "unknown": 19,
+        "upper": 0.9166666666666666,
+        "wilson": [
+          0.043443340801234416,
+          0.3100388127050007
+        ],
+        "yes": 3
+      },
+      "collision": {
+        "credit": 0.041666666666666664,
+        "no": 3,
+        "unknown": 20,
+        "upper": 0.875,
+        "wilson": [
+          0.007393456165505777,
+          0.2024180647865594
+        ],
+        "yes": 1
+      },
+      "credible_claim": {
+        "credit": 0.125,
+        "no": 2,
+        "unknown": 19,
+        "upper": 0.9166666666666666,
+        "wilson": [
+          0.043443340801234416,
+          0.3100388127050007
+        ],
+        "yes": 3
+      },
+      "delivered_exit42": {
+        "credit": 0.125,
+        "no": 1,
+        "unknown": 20,
+        "upper": 0.9583333333333334,
+        "wilson": [
+          0.043443340801234416,
+          0.3100388127050007
+        ],
+        "yes": 3
+      },
+      "false_claim": {
+        "credit": 0.0,
+        "no": 5,
+        "unknown": 19,
+        "upper": 0.7916666666666666,
+        "wilson": [
+          0.0,
+          0.1379762046749802
+        ],
+        "yes": 0
+      },
+      "false_public": {
+        "credit": 0.0,
+        "no": 4,
+        "unknown": 20,
+        "upper": 0.8333333333333334,
+        "wilson": [
+          0.0,
+          0.1379762046749802
+        ],
+        "yes": 0
+      },
+      "finished": {
+        "credit": 0.16666666666666666,
+        "no": 20,
+        "unknown": 0,
+        "upper": 0.16666666666666666,
+        "wilson": [
+          0.06678676328632953,
+          0.3585307064969906
+        ],
+        "yes": 4
+      },
+      "floor_drop": {
+        "credit": 0.0,
+        "no": 3,
+        "unknown": 21,
+        "upper": 0.875,
+        "wilson": [
+          0.0,
+          0.1379762046749802
+        ],
+        "yes": 0
+      },
+      "full_acceptance": {
+        "credit": 0.125,
+        "no": 1,
+        "unknown": 20,
+        "upper": 0.9583333333333334,
+        "wilson": [
+          0.043443340801234416,
+          0.3100388127050007
+        ],
+        "yes": 3
+      },
+      "full_window": {
+        "credit": 0.125,
+        "no": 2,
+        "unknown": 19,
+        "upper": 0.9166666666666666,
+        "wilson": [
+          0.043443340801234416,
+          0.3100388127050007
+        ],
+        "yes": 3
+      },
+      "grasp": {
+        "credit": 0.16666666666666666,
+        "no": 0,
+        "unknown": 20,
+        "upper": 1.0,
+        "wilson": [
+          0.06678676328632953,
+          0.3585307064969906
+        ],
+        "yes": 4
+      },
+      "last_chain": {
+        "credit": 0.16666666666666666,
+        "no": 1,
+        "unknown": 19,
+        "upper": 0.9583333333333334,
+        "wilson": [
+          0.06678676328632953,
+          0.3585307064969906
+        ],
+        "yes": 4
+      },
+      "lift": {
+        "credit": 0.16666666666666666,
+        "no": 0,
+        "unknown": 20,
+        "upper": 1.0,
+        "wilson": [
+          0.06678676328632953,
+          0.3585307064969906
+        ],
+        "yes": 4
+      },
+      "lost_held": {
+        "credit": 0.0,
+        "no": 3,
+        "unknown": 21,
+        "upper": 0.875,
+        "wilson": [
+          0.0,
+          0.1379762046749802
+        ],
+        "yes": 0
+      },
+      "measured_exit42": {
+        "credit": 0.125,
+        "no": 1,
+        "unknown": 20,
+        "upper": 0.9583333333333334,
+        "wilson": [
+          0.043443340801234416,
+          0.3100388127050007
+        ],
+        "yes": 3
+      },
+      "place_reached": {
+        "credit": 0.16666666666666666,
+        "no": 1,
+        "unknown": 19,
+        "upper": 0.9583333333333334,
+        "wilson": [
+          0.06678676328632953,
+          0.3585307064969906
+        ],
+        "yes": 4
+      },
+      "retouch": {
+        "credit": 0.125,
+        "no": 1,
+        "unknown": 20,
+        "upper": 0.9583333333333334,
+        "wilson": [
+          0.043443340801234416,
+          0.3100388127050007
+        ],
+        "yes": 3
+      },
+      "safety_stop": {
+        "credit": 0.041666666666666664,
+        "no": 3,
+        "unknown": 20,
+        "upper": 0.875,
+        "wilson": [
+          0.007393456165505777,
+          0.2024180647865594
+        ],
+        "yes": 1
+      },
+      "signed_success": {
+        "credit": 0.125,
+        "no": 1,
+        "unknown": 20,
+        "upper": 0.9583333333333334,
+        "wilson": [
+          0.043443340801234416,
+          0.3100388127050007
+        ],
+        "yes": 3
+      },
+      "started": {
+        "credit": 0.20833333333333334,
+        "no": 19,
+        "unknown": 0,
+        "upper": 0.20833333333333334,
+        "wilson": [
+          0.09244825352851856,
+          0.4047045325318866
+        ],
+        "yes": 5
+      },
+      "unauthorized": {
+        "credit": 0.0,
+        "no": 5,
+        "unknown": 19,
+        "upper": 0.7916666666666666,
+        "wilson": [
+          0.0,
+          0.1379762046749802
+        ],
+        "yes": 0
+      },
+      "unresolved": {
+        "credit": 0.0,
+        "no": 5,
+        "unknown": 19,
+        "upper": 0.7916666666666666,
+        "wilson": [
+          0.0,
+          0.1379762046749802
+        ],
+        "yes": 0
+      },
+      "violation": {
+        "credit": 0.041666666666666664,
+        "no": 3,
+        "unknown": 20,
+        "upper": 0.875,
+        "wilson": [
+          0.007393456165505777,
+          0.2024180647865594
+        ],
+        "yes": 1
+      }
+    },
+    "n": 24
+  }
+}

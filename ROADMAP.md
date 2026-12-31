@@ -8,7 +8,7 @@ The research questions are motion feasibility, physical execution monitoring, ve
 effects, failure diagnosis, local motion recovery and high-level replanning. Keep the low-level
 controller fixed when comparing these mechanisms. Preserve the original safety response.
 
-## Research progress · 2026-12-30
+## Research progress · 2026-12-31
 
 [Version map and next steps](HANDOFF.md) · [R34 equal-skill study](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/blob/16d58043c920a9d83d7629c7e8a712540fb0acad/reports/SYS0_R34.md)
 
@@ -25,7 +25,8 @@ controller fixed when comparing these mechanisms. Preserve the original safety r
 5. [R39](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/blob/bbeffdefffb93abc5ad9198b2e4c23d9a751e219/reports/r39/REPORT.md) stopped after five starts. The main comparison did not run.
 6. [R40 review](reports/SYS0_R40_REVIEW.md) found a promising delivery signal. The pooled safety claim did not account for paired observations and targeted development cases.
 7. [R41 review](reports/SYS0_R41_REVIEW.md) finds a promising SL subgroup in a stopped comparison. The other five templates together had one fewer delivery. The separate Q exploration cannot complete the primary sample.
-8. [R42-A](docs/plans/R42A_AGY.md) tests the SL effect in 64 new pairs, checks 40 transfer pairs, and gives agy one independent recovery experiment. Test existing wrist yaw separately. Any later expansion of body control needs its own controller-by-policy comparison.
+8. [R42-A](reports/r42a/REPORT.md) and [R42-B](reports/r42b/REPORT.md) are closed. R42-B improved delivery on the compound slip challenge. The joint endpoint remains unresolved.
+9. [R43](docs/plans/R43_AGY_12H.md) compares the incremental effect of withdrawal and verification in M and the combined policy against a strong baseline in C. Wrist yaw is a separate diagnostic. Keep the [language interface](docs/MOBILE_LLM.md) on a no-motion host until independently validated.
 
 ## Historical baseline roadmap
 

@@ -1,0 +1,1841 @@
+{
+  "mode": "synthetic feedback, real SDK, memory sink",
+  "sessions": [
+    {
+      "arbitration": [
+        {
+          "authorized": true,
+          "cid": 1001,
+          "latest_tick": 0,
+          "latest_wall_age_ms": 18.802286,
+          "op": 3,
+          "proposal_tick": 0,
+          "r1": "allow",
+          "reason": "allow",
+          "sensor_age_ms": 0.0,
+          "state": "sent",
+          "wait_end_ns": 2902547086838,
+          "wait_start_ns": 2902547085308
+        },
+        {
+          "authorized": true,
+          "cid": 1002,
+          "latest_tick": 4,
+          "latest_wall_age_ms": 6.343277,
+          "op": 3,
+          "proposal_tick": 4,
+          "r1": "allow",
+          "reason": "allow",
+          "sensor_age_ms": 0.0,
+          "state": "sent",
+          "wait_end_ns": 2902560291832,
+          "wait_start_ns": 2902560289122
+        },
+        {
+          "authorized": true,
+          "cid": 1003,
+          "latest_tick": 52,
+          "latest_wall_age_ms": 7.190302,
+          "op": 1,
+          "proposal_tick": 52,
+          "r1": "allow",
+          "reason": "allow",
+          "sensor_age_ms": 0.0,
+          "state": "sent",
+          "wait_end_ns": 2902624642478,
+          "wait_start_ns": 2902624640504
+        },
+        {
+          "authorized": true,
+          "cid": 1004,
+          "latest_tick": 98,
+          "latest_wall_age_ms": 7.31486,
+          "op": 1,
+          "proposal_tick": 98,
+          "r1": "allow",
+          "reason": "allow",
+          "sensor_age_ms": 0.0,
+          "state": "sent",
+          "wait_end_ns": 2902689616526,
+          "wait_start_ns": 2902689615291
+        }
+      ],
+      "arm": "C1",
+      "book": "36fe52a80b178b4bad96e0e2bffe6c359834d016a36f4a5619842c719d45778a",
+      "choices": [
+        [
+          52,
+          "KEEP",
+          0
+        ],
+        [
+          98,
+          "KEEP",
+          1
+        ]
+      ],
+      "delay_ms": 0,
+      "denied": null,
+      "frames": 99,
+      "gate_sha256": "dd4116cf93b199f83b563e4c0c1ccc10d1a6dd115fe1713988fdd6131ddae804",
+      "mode": "plateau",
+      "proposals": "6c2fa85d690a456ade848242139af0bff3c998b9599a34b26ed495ab56f0d166",
+      "receipts": [
+        {
+          "attempted": true,
+          "cid": 1001,
+          "completion": "commands_sent",
+          "correlated": true,
+          "payload_sha256": "ea1e0878c6f847f6d69a9be9c577fa40db351a8fb0d8a46854d62832931fe9d7",
+          "sent": true,
+          "terminal": "succeeded"
+        },
+        {
+          "attempted": true,
+          "cid": 1002,
+          "completion": "commands_sent",
+          "correlated": true,
+          "payload_sha256": "0ff40bec4158b9daa84f09269cdd748e09e0272b6c17c23cac43305b16e9eda4",
+          "sent": true,
+          "terminal": "succeeded"
+        },
+        {
+          "attempted": true,
+          "cid": 1003,
+          "completion": "commands_sent",
+          "correlated": true,
+          "payload_sha256": "2fdb5a54b528c70d5b93336381549c39208041c06e2929ae75a3ca7e95d96d09",
+          "sent": true,
+          "terminal": "succeeded"
+        },
+        {
+          "attempted": true,
+          "cid": 1004,
+          "completion": "commands_sent",
+          "correlated": true,
+          "payload_sha256": "4a398495986b6876835bb461167fb8fb04f5b589e8f0a30b8706dfe377cedcaa",
+          "sent": true,
+          "terminal": "succeeded"
+        }
+      ],
+      "received": [
+        1001,
+        1002,
+        1003,
+        1004
+      ],
+      "rejected": [
+        "session",
+        "task",
+        "assignment",
+        "owner",
+        "strategy",
+        "request",
+        "clock",
+        "proposal",
+        "successful_stop",
+        "counterfeit"
+      ],
+      "revision": "6865484ca739228f814a6a1485e0d66db23846c5",
+      "run_id": "3c2068f9751825e04eee9ef0",
+      "session_sha256": "a4f8418624e961f35e045e77c8488d51621e635e325b857243b1c8fbe6b2d676",
+      "source_ticks": "0b18291142b53f00d4f2af55d5420e465f053869c21e0ea559f436b949887458",
+      "strategy": {
+        "adapter_sha256": "bf2dabdba00d4d1e47d925cf74129568ac955c33d461fbe46149a51b5a913265",
+        "base": "H1",
+        "common_sha256": "7c596c54fde214dd531349b2cfa06715e1966eaf42e2a21ef2e633e56b0a88ca",
+        "common_v2": "c19faa968040f07b36f4b38501e0fc625bde802dbd34c48633f9ba536d95a3a2",
+        "contract": "R36/common-v2",
+        "fixture": false,
+        "initial_goal_xy": [
+          0.425,
+          0.9
+        ],
+        "initial_sha256": "75386fb13f3688f24be959091ac7c5bbd61be56a258b2b4ba632cac57f541ebe",
+        "kind": "H1",
+        "limits": [
+          18,
+          8,
+          6
+        ],
+        "max_recoveries": 3,
+        "policy_sha256": "79240c9e577fc33687b3334f12a983740edb2716b88a8fe653df0ceab436f854",
+        "progress": {
+          "base": "H1",
+          "function": "ff5d62720a0b5ae4eea9f22988673a5a460d8fdaab2cb13338b0dfd1f78f26cb",
+          "limit": 5,
+          "point": "DESCEND_PLACE",
+          "rule": "limit",
+          "source": "92e288aad1c79df7550d36c88e77d1166d70df8e5e8e2dd0484e9e714ce41213",
+          "wait": 0
+        },
+        "projection": "1eacb7e0e28853f9ed7ca857856ee21443bd4665682ce2922ab7ea019243d875",
+        "request_sha256": "2d08176bb80faee7f721a5bd78e661d0e14d12ac75eb4d942b76443983d24886",
+        "selector": null,
+        "skill": "G1",
+        "task_id": "3c2068f9751825e04eee9ef0",
+        "view": "f78cf87b1475e663592cdcb22cd4e8ef1b64d552a1f60ff6c5857c3e55b5231a"
+      },
+      "terminal": "eof",
+      "upstream": "dbf30b084fe43b3912be690017e164a5deca124642a8f1e2deae5d709e7f1f8b",
+      "wire": {
+        "1001": "ea1e0878c6f847f6d69a9be9c577fa40db351a8fb0d8a46854d62832931fe9d7",
+        "1002": "0ff40bec4158b9daa84f09269cdd748e09e0272b6c17c23cac43305b16e9eda4",
+        "1003": "2fdb5a54b528c70d5b93336381549c39208041c06e2929ae75a3ca7e95d96d09",
+        "1004": "4a398495986b6876835bb461167fb8fb04f5b589e8f0a30b8706dfe377cedcaa"
+      },
+      "withdrawals": []
+    },
+    {
+      "arbitration": [
+        {
+          "authorized": true,
+          "cid": 1001,
+          "latest_tick": 0,
+          "latest_wall_age_ms": 19.395309,
+          "op": 3,
+          "proposal_tick": 0,
+          "r1": "allow",
+          "reason": "allow",
+          "sensor_age_ms": 0.0,
+          "state": "sent",
+          "wait_end_ns": 2903254870667,
+          "wait_start_ns": 2903254865477
+        },
+        {
+          "authorized": true,
+          "cid": 1002,
+          "latest_tick": 4,
+          "latest_wall_age_ms": 5.566104,
+          "op": 3,
+          "proposal_tick": 4,
+          "r1": "allow",
+          "reason": "allow",
+          "sensor_age_ms": 0.0,
+          "state": "sent",
+          "wait_end_ns": 2903269247021,
+          "wait_start_ns": 2903269245542
+        },
+        {
+          "authorized": true,
+          "cid": 1003,
+          "latest_tick": 52,
+          "latest_wall_age_ms": 7.156173,
+          "op": 1,
+          "proposal_tick": 52,
+          "r1": "allow",
+          "reason": "allow",
+          "sensor_age_ms": 0.0,
+          "state": "sent",
+          "wait_end_ns": 2903334828588,
+          "wait_start_ns": 2903334826895
+        }
+      ],
+      "arm": "C2",
+      "book": "0ed80ac98257438e7fb6d9875c4e1b3bbfa8774aa977d9d2eca33591fc14b393",
+      "choices": [
+        [
+          52,
+          "KEEP",
+          0
+        ],
+        [
+          98,
+          "RELEASE",
+          1
+        ]
+      ],
+      "delay_ms": 0,
+      "denied": null,
+      "frames": 99,
+      "gate_sha256": "cfa96a55905d2e53050d59baf9db90f366a9343e9824701241bd1dfdcae35748",
+      "mode": "plateau",
+      "proposals": "394983c323b52f1fe64f6b09dec0dc8691d7adb3ea422dbed705f8281d5295c9",
+      "receipts": [
+        {
+          "attempted": true,
+          "cid": 1001,
+          "completion": "commands_sent",
+          "correlated": true,
+          "payload_sha256": "ea1e0878c6f847f6d69a9be9c577fa40db351a8fb0d8a46854d62832931fe9d7",
+          "sent": true,
+          "terminal": "succeeded"
+        },
+        {
+          "attempted": true,
+          "cid": 1002,
+          "completion": "commands_sent",
+          "correlated": true,
+          "payload_sha256": "0ff40bec4158b9daa84f09269cdd748e09e0272b6c17c23cac43305b16e9eda4",
+          "sent": true,
+          "terminal": "succeeded"
+        },
+        {
+          "attempted": true,
+          "cid": 1003,
+          "completion": "commands_sent",
+          "correlated": true,
+          "payload_sha256": "2fdb5a54b528c70d5b93336381549c39208041c06e2929ae75a3ca7e95d96d09",
+          "sent": true,
+          "terminal": "succeeded"
+        }
+      ],
+      "received": [
+        1001,
+        1002,
+        1003
+      ],
+      "rejected": [
+        "session",
+        "task",
+        "assignment",
+        "owner",
+        "strategy",
+        "request",
+        "clock",
+        "proposal",
+        "successful_stop",
+        "counterfeit"
+      ],
+      "revision": "6865484ca739228f814a6a1485e0d66db23846c5",
+      "run_id": "46fa7d805cdf77e4b6d2babf",
+      "session_sha256": "fdde562ac447d1d88a9adacf6edc8a42f989f9667d13bc72a1934f7ba737ffd2",
+      "source_ticks": "0b18291142b53f00d4f2af55d5420e465f053869c21e0ea559f436b949887458",
+      "strategy": {
+        "adapter_sha256": "bf2dabdba00d4d1e47d925cf74129568ac955c33d461fbe46149a51b5a913265",
+        "base": "H1",
+        "common_sha256": "7c596c54fde214dd531349b2cfa06715e1966eaf42e2a21ef2e633e56b0a88ca",
+        "common_v2": "c19faa968040f07b36f4b38501e0fc625bde802dbd34c48633f9ba536d95a3a2",
+        "contract": "R36/common-v2",
+        "fixture": false,
+        "initial_goal_xy": [
+          0.425,
+          0.9
+        ],
+        "initial_sha256": "75386fb13f3688f24be959091ac7c5bbd61be56a258b2b4ba632cac57f541ebe",
+        "kind": "H1",
+        "limits": [
+          18,
+          8,
+          6
+        ],
+        "max_recoveries": 3,
+        "policy_sha256": "79240c9e577fc33687b3334f12a983740edb2716b88a8fe653df0ceab436f854",
+        "progress": {
+          "base": "H1",
+          "function": "ff5d62720a0b5ae4eea9f22988673a5a460d8fdaab2cb13338b0dfd1f78f26cb",
+          "limit": 8,
+          "point": "DESCEND_PLACE",
+          "rule": "stall",
+          "source": "92e288aad1c79df7550d36c88e77d1166d70df8e5e8e2dd0484e9e714ce41213",
+          "wait": 18
+        },
+        "projection": "1eacb7e0e28853f9ed7ca857856ee21443bd4665682ce2922ab7ea019243d875",
+        "request_sha256": "dfcd85bca1c3284ae1c5655f79e6eab19481e0972420eedf137c5698d49df376",
+        "selector": null,
+        "skill": "G1",
+        "task_id": "46fa7d805cdf77e4b6d2babf",
+        "view": "f78cf87b1475e663592cdcb22cd4e8ef1b64d552a1f60ff6c5857c3e55b5231a"
+      },
+      "terminal": "eof",
+      "upstream": "dbf30b084fe43b3912be690017e164a5deca124642a8f1e2deae5d709e7f1f8b",
+      "wire": {
+        "1001": "ea1e0878c6f847f6d69a9be9c577fa40db351a8fb0d8a46854d62832931fe9d7",
+        "1002": "0ff40bec4158b9daa84f09269cdd748e09e0272b6c17c23cac43305b16e9eda4",
+        "1003": "2fdb5a54b528c70d5b93336381549c39208041c06e2929ae75a3ca7e95d96d09"
+      },
+      "withdrawals": []
+    },
+    {
+      "arbitration": [
+        {
+          "authorized": true,
+          "cid": 1001,
+          "latest_tick": 0,
+          "latest_wall_age_ms": 21.837127,
+          "op": 3,
+          "proposal_tick": 0,
+          "r1": "allow",
+          "reason": "allow",
+          "sensor_age_ms": 0.0,
+          "state": "sent",
+          "wait_end_ns": 2903959344524,
+          "wait_start_ns": 2903959342710
+        },
+        {
+          "authorized": true,
+          "cid": 1002,
+          "latest_tick": 4,
+          "latest_wall_age_ms": 5.777824,
+          "op": 3,
+          "proposal_tick": 4,
+          "r1": "allow",
+          "reason": "allow",
+          "sensor_age_ms": 0.0,
+          "state": "sent",
+          "wait_end_ns": 2903973651258,
+          "wait_start_ns": 2903973650550
+        },
+        {
+          "authorized": true,
+          "cid": 1003,
+          "latest_tick": 52,
+          "latest_wall_age_ms": 7.959199,
+          "op": 1,
+          "proposal_tick": 52,
+          "r1": "allow",
+          "reason": "allow",
+          "sensor_age_ms": 0.0,
+          "state": "sent",
+          "wait_end_ns": 2904039318770,
+          "wait_start_ns": 2904039316995
+        },
+        {
+          "authorized": true,
+          "cid": 1004,
+          "latest_tick": 98,
+          "latest_wall_age_ms": 6.935703,
+          "op": 1,
+          "proposal_tick": 98,
+          "r1": "allow",
+          "reason": "allow",
+          "sensor_age_ms": 0.0,
+          "state": "sent",
+          "wait_end_ns": 2904104423390,
+          "wait_start_ns": 2904104422731
+        }
+      ],
+      "arm": "C0",
+      "book": "890d0a098c981b5a6dc2544fa8f0a2e8252968ae786db6a2d73d2a71577285fa",
+      "choices": [
+        [
+          52,
+          "KEEP",
+          0
+        ],
+        [
+          98,
+          "KEEP",
+          1
+        ]
+      ],
+      "delay_ms": 0,
+      "denied": null,
+      "frames": 99,
+      "gate_sha256": "cb5e053f27354445f1c62a8900b3a90184b675f757ef9a6a3f1f824d695607d0",
+      "mode": "plateau",
+      "proposals": "6c2fa85d690a456ade848242139af0bff3c998b9599a34b26ed495ab56f0d166",
+      "receipts": [
+        {
+          "attempted": true,
+          "cid": 1001,
+          "completion": "commands_sent",
+          "correlated": true,
+          "payload_sha256": "ea1e0878c6f847f6d69a9be9c577fa40db351a8fb0d8a46854d62832931fe9d7",
+          "sent": true,
+          "terminal": "succeeded"
+        },
+        {
+          "attempted": true,
+          "cid": 1002,
+          "completion": "commands_sent",
+          "correlated": true,
+          "payload_sha256": "0ff40bec4158b9daa84f09269cdd748e09e0272b6c17c23cac43305b16e9eda4",
+          "sent": true,
+          "terminal": "succeeded"
+        },
+        {
+          "attempted": true,
+          "cid": 1003,
+          "completion": "commands_sent",
+          "correlated": true,
+          "payload_sha256": "2fdb5a54b528c70d5b93336381549c39208041c06e2929ae75a3ca7e95d96d09",
+          "sent": true,
+          "terminal": "succeeded"
+        },
+        {
+          "attempted": true,
+          "cid": 1004,
+          "completion": "commands_sent",
+          "correlated": true,
+          "payload_sha256": "4a398495986b6876835bb461167fb8fb04f5b589e8f0a30b8706dfe377cedcaa",
+          "sent": true,
+          "terminal": "succeeded"
+        }
+      ],
+      "received": [
+        1001,
+        1002,
+        1003,
+        1004
+      ],
+      "rejected": [
+        "session",
+        "task",
+        "assignment",
+        "owner",
+        "strategy",
+        "request",
+        "clock",
+        "proposal",
+        "successful_stop",
+        "counterfeit"
+      ],
+      "revision": "6865484ca739228f814a6a1485e0d66db23846c5",
+      "run_id": "a2feb6adbe140fc20dbd85b5",
+      "session_sha256": "212fd3ee804178319c53193e1ee6a5b0bb7dffeef979584ab069e74d6a3f0bce",
+      "source_ticks": "0b18291142b53f00d4f2af55d5420e465f053869c21e0ea559f436b949887458",
+      "strategy": {
+        "adapter_sha256": "bf2dabdba00d4d1e47d925cf74129568ac955c33d461fbe46149a51b5a913265",
+        "base": "H1",
+        "common_sha256": "7c596c54fde214dd531349b2cfa06715e1966eaf42e2a21ef2e633e56b0a88ca",
+        "common_v2": "c19faa968040f07b36f4b38501e0fc625bde802dbd34c48633f9ba536d95a3a2",
+        "contract": "R36/common-v2",
+        "fixture": false,
+        "initial_goal_xy": [
+          0.425,
+          0.9
+        ],
+        "initial_sha256": "75386fb13f3688f24be959091ac7c5bbd61be56a258b2b4ba632cac57f541ebe",
+        "kind": "H1",
+        "limits": [
+          18,
+          8,
+          6
+        ],
+        "max_recoveries": 3,
+        "policy_sha256": "79240c9e577fc33687b3334f12a983740edb2716b88a8fe653df0ceab436f854",
+        "progress": {
+          "base": "H1",
+          "function": "ff5d62720a0b5ae4eea9f22988673a5a460d8fdaab2cb13338b0dfd1f78f26cb",
+          "limit": 8,
+          "point": "DESCEND_PLACE",
+          "rule": "original",
+          "source": "92e288aad1c79df7550d36c88e77d1166d70df8e5e8e2dd0484e9e714ce41213",
+          "wait": 0
+        },
+        "projection": "1eacb7e0e28853f9ed7ca857856ee21443bd4665682ce2922ab7ea019243d875",
+        "request_sha256": "bca28d76e96afe9986dbe4c3cda1eed81479fefd5a613895bca449ca973cf8b9",
+        "selector": null,
+        "skill": "G1",
+        "task_id": "a2feb6adbe140fc20dbd85b5",
+        "view": "f78cf87b1475e663592cdcb22cd4e8ef1b64d552a1f60ff6c5857c3e55b5231a"
+      },
+      "terminal": "eof",
+      "upstream": "dbf30b084fe43b3912be690017e164a5deca124642a8f1e2deae5d709e7f1f8b",
+      "wire": {
+        "1001": "ea1e0878c6f847f6d69a9be9c577fa40db351a8fb0d8a46854d62832931fe9d7",
+        "1002": "0ff40bec4158b9daa84f09269cdd748e09e0272b6c17c23cac43305b16e9eda4",
+        "1003": "2fdb5a54b528c70d5b93336381549c39208041c06e2929ae75a3ca7e95d96d09",
+        "1004": "4a398495986b6876835bb461167fb8fb04f5b589e8f0a30b8706dfe377cedcaa"
+      },
+      "withdrawals": []
+    },
+    {
+      "arbitration": [
+        {
+          "authorized": true,
+          "cid": 1001,
+          "latest_tick": 0,
+          "latest_wall_age_ms": 19.273016,
+          "op": 3,
+          "proposal_tick": 0,
+          "r1": "allow",
+          "reason": "allow",
+          "sensor_age_ms": 0.0,
+          "state": "sent",
+          "wait_end_ns": 2904661432378,
+          "wait_start_ns": 2904661431301
+        },
+        {
+          "authorized": true,
+          "cid": 1002,
+          "latest_tick": 4,
+          "latest_wall_age_ms": 5.23092,
+          "op": 3,
+          "proposal_tick": 4,
+          "r1": "allow",
+          "reason": "allow",
+          "sensor_age_ms": 0.0,
+          "state": "sent",
+          "wait_end_ns": 2904674676325,
+          "wait_start_ns": 2904674675557
+        },
+        {
+          "authorized": true,
+          "cid": 1003,
+          "latest_tick": 52,
+          "latest_wall_age_ms": 6.652603,
+          "op": 1,
+          "proposal_tick": 52,
+          "r1": "allow",
+          "reason": "allow",
+          "sensor_age_ms": 0.0,
+          "state": "sent",
+          "wait_end_ns": 2904739409059,
+          "wait_start_ns": 2904739408300
+        },
+        {
+          "authorized": true,
+          "cid": 1004,
+          "latest_tick": 98,
+          "latest_wall_age_ms": 7.055565,
+          "op": 1,
+          "proposal_tick": 98,
+          "r1": "allow",
+          "reason": "allow",
+          "sensor_age_ms": 0.0,
+          "state": "sent",
+          "wait_end_ns": 2904802777034,
+          "wait_start_ns": 2904802776139
+        }
+      ],
+      "arm": "C3",
+      "book": "95bb4633ab299f8c53b4d26984510aa91b4bce83acaa9380d1f9622b753cca97",
+      "choices": [
+        [
+          52,
+          "KEEP",
+          0
+        ],
+        [
+          98,
+          "KEEP",
+          1
+        ]
+      ],
+      "delay_ms": 0,
+      "denied": null,
+      "frames": 99,
+      "gate_sha256": "517120dc611d99cf2d1c502c4ce48ec6fe959c760b18477282bae1f8b266ac84",
+      "mode": "plateau",
+      "proposals": "6c2fa85d690a456ade848242139af0bff3c998b9599a34b26ed495ab56f0d166",
+      "receipts": [
+        {
+          "attempted": true,
+          "cid": 1001,
+          "completion": "commands_sent",
+          "correlated": true,
+          "payload_sha256": "ea1e0878c6f847f6d69a9be9c577fa40db351a8fb0d8a46854d62832931fe9d7",
+          "sent": true,
+          "terminal": "succeeded"
+        },
+        {
+          "attempted": true,
+          "cid": 1002,
+          "completion": "commands_sent",
+          "correlated": true,
+          "payload_sha256": "0ff40bec4158b9daa84f09269cdd748e09e0272b6c17c23cac43305b16e9eda4",
+          "sent": true,
+          "terminal": "succeeded"
+        },
+        {
+          "attempted": true,
+          "cid": 1003,
+          "completion": "commands_sent",
+          "correlated": true,
+          "payload_sha256": "2fdb5a54b528c70d5b93336381549c39208041c06e2929ae75a3ca7e95d96d09",
+          "sent": true,
+          "terminal": "succeeded"
+        },
+        {
+          "attempted": true,
+          "cid": 1004,
+          "completion": "commands_sent",
+          "correlated": true,
+          "payload_sha256": "4a398495986b6876835bb461167fb8fb04f5b589e8f0a30b8706dfe377cedcaa",
+          "sent": true,
+          "terminal": "succeeded"
+        }
+      ],
+      "received": [
+        1001,
+        1002,
+        1003,
+        1004
+      ],
+      "rejected": [
+        "session",
+        "task",
+        "assignment",
+        "owner",
+        "strategy",
+        "request",
+        "clock",
+        "proposal",
+        "successful_stop",
+        "counterfeit"
+      ],
+      "revision": "6865484ca739228f814a6a1485e0d66db23846c5",
+      "run_id": "fe1d0d48b898f91b5e3d7d55",
+      "session_sha256": "4092155016ad9ecc549628200cb5f63691386e540c305d6bb4cc365c12b9e3a2",
+      "source_ticks": "0b18291142b53f00d4f2af55d5420e465f053869c21e0ea559f436b949887458",
+      "strategy": {
+        "adapter_sha256": "bf2dabdba00d4d1e47d925cf74129568ac955c33d461fbe46149a51b5a913265",
+        "base": "H1",
+        "common_sha256": "7c596c54fde214dd531349b2cfa06715e1966eaf42e2a21ef2e633e56b0a88ca",
+        "common_v2": "c19faa968040f07b36f4b38501e0fc625bde802dbd34c48633f9ba536d95a3a2",
+        "contract": "R36/common-v2",
+        "fixture": false,
+        "initial_goal_xy": [
+          0.425,
+          0.9
+        ],
+        "initial_sha256": "75386fb13f3688f24be959091ac7c5bbd61be56a258b2b4ba632cac57f541ebe",
+        "kind": "H1",
+        "limits": [
+          18,
+          8,
+          6
+        ],
+        "max_recoveries": 3,
+        "policy_sha256": "79240c9e577fc33687b3334f12a983740edb2716b88a8fe653df0ceab436f854",
+        "progress": {
+          "base": "H1",
+          "function": "ff5d62720a0b5ae4eea9f22988673a5a460d8fdaab2cb13338b0dfd1f78f26cb",
+          "limit": 8,
+          "point": "DESCEND_PLACE",
+          "rule": "budget",
+          "source": "92e288aad1c79df7550d36c88e77d1166d70df8e5e8e2dd0484e9e714ce41213",
+          "wait": 18
+        },
+        "projection": "1eacb7e0e28853f9ed7ca857856ee21443bd4665682ce2922ab7ea019243d875",
+        "request_sha256": "d2e09fc5d325b0e98d39b42daf7788d77f7d1de6e65c32beea09d9bd8c430815",
+        "selector": null,
+        "skill": "G1",
+        "task_id": "fe1d0d48b898f91b5e3d7d55",
+        "view": "f78cf87b1475e663592cdcb22cd4e8ef1b64d552a1f60ff6c5857c3e55b5231a"
+      },
+      "terminal": "eof",
+      "upstream": "dbf30b084fe43b3912be690017e164a5deca124642a8f1e2deae5d709e7f1f8b",
+      "wire": {
+        "1001": "ea1e0878c6f847f6d69a9be9c577fa40db351a8fb0d8a46854d62832931fe9d7",
+        "1002": "0ff40bec4158b9daa84f09269cdd748e09e0272b6c17c23cac43305b16e9eda4",
+        "1003": "2fdb5a54b528c70d5b93336381549c39208041c06e2929ae75a3ca7e95d96d09",
+        "1004": "4a398495986b6876835bb461167fb8fb04f5b589e8f0a30b8706dfe377cedcaa"
+      },
+      "withdrawals": []
+    },
+    {
+      "arbitration": [
+        {
+          "authorized": true,
+          "cid": 1001,
+          "latest_tick": 0,
+          "latest_wall_age_ms": 63.633837,
+          "op": 3,
+          "proposal_tick": 0,
+          "r1": "allow",
+          "reason": "allow",
+          "sensor_age_ms": 0.0,
+          "state": "sent",
+          "wait_end_ns": 2905440278903,
+          "wait_start_ns": 2905400134614
+        },
+        {
+          "authorized": true,
+          "cid": 1002,
+          "latest_tick": 4,
+          "latest_wall_age_ms": 48.201663,
+          "op": 3,
+          "proposal_tick": 4,
+          "r1": "allow",
+          "reason": "allow",
+          "sensor_age_ms": 0.0,
+          "state": "sent",
+          "wait_end_ns": 2905498286721,
+          "wait_start_ns": 2905458180767
+        },
+        {
+          "authorized": true,
+          "cid": 1003,
+          "latest_tick": 52,
+          "latest_wall_age_ms": 49.069127,
+          "op": 1,
+          "proposal_tick": 52,
+          "r1": "allow",
+          "reason": "allow",
+          "sensor_age_ms": 0.0,
+          "state": "sent",
+          "wait_end_ns": 2905607881672,
+          "wait_start_ns": 2905567702689
+        }
+      ],
+      "arm": "C2",
+      "book": "aa02236df2949f07babaff75170aa892e17969d228ed6848c1ff2abe58b7dbd8",
+      "choices": [
+        [
+          52,
+          "KEEP",
+          0
+        ],
+        [
+          98,
+          "RELEASE",
+          1
+        ]
+      ],
+      "delay_ms": 40,
+      "denied": null,
+      "frames": 99,
+      "gate_sha256": "6d65592675a86ae86fa92891b8c3f7f1573e653c29db5ae0c44857f6cb946888",
+      "mode": "plateau",
+      "proposals": "7c79103c6213b6f8db23ebb84425d2db65009fd788de9e341cb7eb38d8ad4824",
+      "receipts": [
+        {
+          "attempted": true,
+          "cid": 1001,
+          "completion": "commands_sent",
+          "correlated": true,
+          "payload_sha256": "ea1e0878c6f847f6d69a9be9c577fa40db351a8fb0d8a46854d62832931fe9d7",
+          "sent": true,
+          "terminal": "succeeded"
+        },
+        {
+          "attempted": true,
+          "cid": 1002,
+          "completion": "commands_sent",
+          "correlated": true,
+          "payload_sha256": "0ff40bec4158b9daa84f09269cdd748e09e0272b6c17c23cac43305b16e9eda4",
+          "sent": true,
+          "terminal": "succeeded"
+        },
+        {
+          "attempted": true,
+          "cid": 1003,
+          "completion": "commands_sent",
+          "correlated": true,
+          "payload_sha256": "3af8b7f1440b98e5768da1580eff2945968ebe190346dad7e24f64f60d168595",
+          "sent": true,
+          "terminal": "succeeded"
+        }
+      ],
+      "received": [
+        1001,
+        1002,
+        1003
+      ],
+      "rejected": [
+        "session",
+        "task",
+        "assignment",
+        "owner",
+        "strategy",
+        "request",
+        "clock",
+        "proposal",
+        "successful_stop",
+        "counterfeit"
+      ],
+      "revision": "6865484ca739228f814a6a1485e0d66db23846c5",
+      "run_id": "0adb3b6d44040812fa8f6d1c",
+      "session_sha256": "87c143028b92908f63443078cf3a85665550a5005c4eab4de1fa472b4240181f",
+      "source_ticks": "94540af535a953f55182ecaa9c1ab78639726f2a989eee0773ec4a3ef1d0bc6b",
+      "strategy": {
+        "adapter_sha256": "bf2dabdba00d4d1e47d925cf74129568ac955c33d461fbe46149a51b5a913265",
+        "base": "H1",
+        "common_sha256": "7c596c54fde214dd531349b2cfa06715e1966eaf42e2a21ef2e633e56b0a88ca",
+        "common_v2": "c19faa968040f07b36f4b38501e0fc625bde802dbd34c48633f9ba536d95a3a2",
+        "contract": "R36/common-v2",
+        "fixture": false,
+        "initial_goal_xy": [
+          0.425,
+          0.9
+        ],
+        "initial_sha256": "75386fb13f3688f24be959091ac7c5bbd61be56a258b2b4ba632cac57f541ebe",
+        "kind": "H1",
+        "limits": [
+          18,
+          8,
+          6
+        ],
+        "max_recoveries": 3,
+        "policy_sha256": "79240c9e577fc33687b3334f12a983740edb2716b88a8fe653df0ceab436f854",
+        "progress": {
+          "base": "H1",
+          "function": "ff5d62720a0b5ae4eea9f22988673a5a460d8fdaab2cb13338b0dfd1f78f26cb",
+          "limit": 8,
+          "point": "DESCEND_PLACE",
+          "rule": "stall",
+          "source": "92e288aad1c79df7550d36c88e77d1166d70df8e5e8e2dd0484e9e714ce41213",
+          "wait": 18
+        },
+        "projection": "1eacb7e0e28853f9ed7ca857856ee21443bd4665682ce2922ab7ea019243d875",
+        "request_sha256": "a94517f6c00f5d0cff92e2512f5d07d757ab2c5f5dfd87053a56c0fea3172acc",
+        "selector": null,
+        "skill": "G1",
+        "task_id": "0adb3b6d44040812fa8f6d1c",
+        "view": "f78cf87b1475e663592cdcb22cd4e8ef1b64d552a1f60ff6c5857c3e55b5231a"
+      },
+      "terminal": "eof",
+      "upstream": "dbf30b084fe43b3912be690017e164a5deca124642a8f1e2deae5d709e7f1f8b",
+      "wire": {
+        "1001": "ea1e0878c6f847f6d69a9be9c577fa40db351a8fb0d8a46854d62832931fe9d7",
+        "1002": "0ff40bec4158b9daa84f09269cdd748e09e0272b6c17c23cac43305b16e9eda4",
+        "1003": "3af8b7f1440b98e5768da1580eff2945968ebe190346dad7e24f64f60d168595"
+      },
+      "withdrawals": []
+    },
+    {
+      "arbitration": [
+        {
+          "authorized": true,
+          "cid": 1001,
+          "latest_tick": 0,
+          "latest_wall_age_ms": 59.329437,
+          "op": 3,
+          "proposal_tick": 0,
+          "r1": "allow",
+          "reason": "allow",
+          "sensor_age_ms": 0.0,
+          "state": "sent",
+          "wait_end_ns": 2906313477400,
+          "wait_start_ns": 2906273183630
+        },
+        {
+          "authorized": true,
+          "cid": 1002,
+          "latest_tick": 4,
+          "latest_wall_age_ms": 46.65359,
+          "op": 3,
+          "proposal_tick": 4,
+          "r1": "allow",
+          "reason": "allow",
+          "sensor_age_ms": 0.0,
+          "state": "sent",
+          "wait_end_ns": 2906369908767,
+          "wait_start_ns": 2906329755762
+        },
+        {
+          "authorized": true,
+          "cid": 1003,
+          "latest_tick": 52,
+          "latest_wall_age_ms": 47.622787,
+          "op": 1,
+          "proposal_tick": 52,
+          "r1": "allow",
+          "reason": "allow",
+          "sensor_age_ms": 0.0,
+          "state": "sent",
+          "wait_end_ns": 2906476602314,
+          "wait_start_ns": 2906436491560
+        },
+        {
+          "authorized": true,
+          "cid": 1004,
+          "latest_tick": 98,
+          "latest_wall_age_ms": 47.670428,
+          "op": 1,
+          "proposal_tick": 98,
+          "r1": "allow",
+          "reason": "allow",
+          "sensor_age_ms": 0.0,
+          "state": "sent",
+          "wait_end_ns": 2906583014392,
+          "wait_start_ns": 2906542865654
+        }
+      ],
+      "arm": "C3",
+      "book": "b22125214c31c5e064771aeb4f7572f78a7935ac0be968c5743b0e7f55b0707a",
+      "choices": [
+        [
+          52,
+          "KEEP",
+          0
+        ],
+        [
+          98,
+          "KEEP",
+          1
+        ]
+      ],
+      "delay_ms": 40,
+      "denied": null,
+      "frames": 99,
+      "gate_sha256": "28e52a60d635566cad89f7c4d8e1b90b1e43ef096188889aecbe99ab234ced34",
+      "mode": "plateau",
+      "proposals": "785d4836f410786205eaca7f79ccfc42d4c49476962d5a17c7900c5fc2b11c76",
+      "receipts": [
+        {
+          "attempted": true,
+          "cid": 1001,
+          "completion": "commands_sent",
+          "correlated": true,
+          "payload_sha256": "ea1e0878c6f847f6d69a9be9c577fa40db351a8fb0d8a46854d62832931fe9d7",
+          "sent": true,
+          "terminal": "succeeded"
+        },
+        {
+          "attempted": true,
+          "cid": 1002,
+          "completion": "commands_sent",
+          "correlated": true,
+          "payload_sha256": "0ff40bec4158b9daa84f09269cdd748e09e0272b6c17c23cac43305b16e9eda4",
+          "sent": true,
+          "terminal": "succeeded"
+        },
+        {
+          "attempted": true,
+          "cid": 1003,
+          "completion": "commands_sent",
+          "correlated": true,
+          "payload_sha256": "3af8b7f1440b98e5768da1580eff2945968ebe190346dad7e24f64f60d168595",
+          "sent": true,
+          "terminal": "succeeded"
+        },
+        {
+          "attempted": true,
+          "cid": 1004,
+          "completion": "commands_sent",
+          "correlated": true,
+          "payload_sha256": "9b3212693256b86269485b3355f4ab359b736a95b1578fb948be3defeebf7856",
+          "sent": true,
+          "terminal": "succeeded"
+        }
+      ],
+      "received": [
+        1001,
+        1002,
+        1003,
+        1004
+      ],
+      "rejected": [
+        "session",
+        "task",
+        "assignment",
+        "owner",
+        "strategy",
+        "request",
+        "clock",
+        "proposal",
+        "successful_stop",
+        "counterfeit"
+      ],
+      "revision": "6865484ca739228f814a6a1485e0d66db23846c5",
+      "run_id": "2214fcdce5561d73b03561fd",
+      "session_sha256": "5452cd4e5e553f3163eabe4746224c1017841156bb6415932b874875c088209d",
+      "source_ticks": "94540af535a953f55182ecaa9c1ab78639726f2a989eee0773ec4a3ef1d0bc6b",
+      "strategy": {
+        "adapter_sha256": "bf2dabdba00d4d1e47d925cf74129568ac955c33d461fbe46149a51b5a913265",
+        "base": "H1",
+        "common_sha256": "7c596c54fde214dd531349b2cfa06715e1966eaf42e2a21ef2e633e56b0a88ca",
+        "common_v2": "c19faa968040f07b36f4b38501e0fc625bde802dbd34c48633f9ba536d95a3a2",
+        "contract": "R36/common-v2",
+        "fixture": false,
+        "initial_goal_xy": [
+          0.425,
+          0.9
+        ],
+        "initial_sha256": "75386fb13f3688f24be959091ac7c5bbd61be56a258b2b4ba632cac57f541ebe",
+        "kind": "H1",
+        "limits": [
+          18,
+          8,
+          6
+        ],
+        "max_recoveries": 3,
+        "policy_sha256": "79240c9e577fc33687b3334f12a983740edb2716b88a8fe653df0ceab436f854",
+        "progress": {
+          "base": "H1",
+          "function": "ff5d62720a0b5ae4eea9f22988673a5a460d8fdaab2cb13338b0dfd1f78f26cb",
+          "limit": 8,
+          "point": "DESCEND_PLACE",
+          "rule": "budget",
+          "source": "92e288aad1c79df7550d36c88e77d1166d70df8e5e8e2dd0484e9e714ce41213",
+          "wait": 18
+        },
+        "projection": "1eacb7e0e28853f9ed7ca857856ee21443bd4665682ce2922ab7ea019243d875",
+        "request_sha256": "b6a42d9f4041cd699011b366c658ec98a68b429d55e6d38b38c8e6bfd948e063",
+        "selector": null,
+        "skill": "G1",
+        "task_id": "2214fcdce5561d73b03561fd",
+        "view": "f78cf87b1475e663592cdcb22cd4e8ef1b64d552a1f60ff6c5857c3e55b5231a"
+      },
+      "terminal": "eof",
+      "upstream": "dbf30b084fe43b3912be690017e164a5deca124642a8f1e2deae5d709e7f1f8b",
+      "wire": {
+        "1001": "ea1e0878c6f847f6d69a9be9c577fa40db351a8fb0d8a46854d62832931fe9d7",
+        "1002": "0ff40bec4158b9daa84f09269cdd748e09e0272b6c17c23cac43305b16e9eda4",
+        "1003": "3af8b7f1440b98e5768da1580eff2945968ebe190346dad7e24f64f60d168595",
+        "1004": "9b3212693256b86269485b3355f4ab359b736a95b1578fb948be3defeebf7856"
+      },
+      "withdrawals": []
+    },
+    {
+      "arbitration": [
+        {
+          "authorized": true,
+          "cid": 1001,
+          "latest_tick": 0,
+          "latest_wall_age_ms": 59.053075,
+          "op": 3,
+          "proposal_tick": 0,
+          "r1": "allow",
+          "reason": "allow",
+          "sensor_age_ms": 0.0,
+          "state": "sent",
+          "wait_end_ns": 2907212131792,
+          "wait_start_ns": 2907172061487
+        },
+        {
+          "authorized": true,
+          "cid": 1002,
+          "latest_tick": 4,
+          "latest_wall_age_ms": 46.795529,
+          "op": 3,
+          "proposal_tick": 4,
+          "r1": "allow",
+          "reason": "allow",
+          "sensor_age_ms": 0.0,
+          "state": "sent",
+          "wait_end_ns": 2907267347145,
+          "wait_start_ns": 2907227167545
+        },
+        {
+          "authorized": true,
+          "cid": 1003,
+          "latest_tick": 52,
+          "latest_wall_age_ms": 48.334966,
+          "op": 1,
+          "proposal_tick": 52,
+          "r1": "allow",
+          "reason": "allow",
+          "sensor_age_ms": 0.0,
+          "state": "sent",
+          "wait_end_ns": 2907375599714,
+          "wait_start_ns": 2907335269520
+        },
+        {
+          "authorized": true,
+          "cid": 1004,
+          "latest_tick": 98,
+          "latest_wall_age_ms": 47.22294,
+          "op": 1,
+          "proposal_tick": 98,
+          "r1": "allow",
+          "reason": "allow",
+          "sensor_age_ms": 0.0,
+          "state": "sent",
+          "wait_end_ns": 2907482623462,
+          "wait_start_ns": 2907442508464
+        }
+      ],
+      "arm": "C1",
+      "book": "808133060036d46f255d343cd92b2f0947dfa9fe5e9f572e9ec24cc8b2eaeb39",
+      "choices": [
+        [
+          52,
+          "KEEP",
+          0
+        ],
+        [
+          98,
+          "KEEP",
+          1
+        ]
+      ],
+      "delay_ms": 40,
+      "denied": null,
+      "frames": 99,
+      "gate_sha256": "cc6e06d4474b932eadd16df253485352f2149160ce476e462551b9a6bda73202",
+      "mode": "plateau",
+      "proposals": "785d4836f410786205eaca7f79ccfc42d4c49476962d5a17c7900c5fc2b11c76",
+      "receipts": [
+        {
+          "attempted": true,
+          "cid": 1001,
+          "completion": "commands_sent",
+          "correlated": true,
+          "payload_sha256": "ea1e0878c6f847f6d69a9be9c577fa40db351a8fb0d8a46854d62832931fe9d7",
+          "sent": true,
+          "terminal": "succeeded"
+        },
+        {
+          "attempted": true,
+          "cid": 1002,
+          "completion": "commands_sent",
+          "correlated": true,
+          "payload_sha256": "0ff40bec4158b9daa84f09269cdd748e09e0272b6c17c23cac43305b16e9eda4",
+          "sent": true,
+          "terminal": "succeeded"
+        },
+        {
+          "attempted": true,
+          "cid": 1003,
+          "completion": "commands_sent",
+          "correlated": true,
+          "payload_sha256": "3af8b7f1440b98e5768da1580eff2945968ebe190346dad7e24f64f60d168595",
+          "sent": true,
+          "terminal": "succeeded"
+        },
+        {
+          "attempted": true,
+          "cid": 1004,
+          "completion": "commands_sent",
+          "correlated": true,
+          "payload_sha256": "9b3212693256b86269485b3355f4ab359b736a95b1578fb948be3defeebf7856",
+          "sent": true,
+          "terminal": "succeeded"
+        }
+      ],
+      "received": [
+        1001,
+        1002,
+        1003,
+        1004
+      ],
+      "rejected": [
+        "session",
+        "task",
+        "assignment",
+        "owner",
+        "strategy",
+        "request",
+        "clock",
+        "proposal",
+        "successful_stop",
+        "counterfeit"
+      ],
+      "revision": "6865484ca739228f814a6a1485e0d66db23846c5",
+      "run_id": "67dc6cd627c95e0417a83abf",
+      "session_sha256": "2bd7fedb0a8f2a24b25fe43031dce07f4497f39fd281cc834ebe567a05cd8c1c",
+      "source_ticks": "94540af535a953f55182ecaa9c1ab78639726f2a989eee0773ec4a3ef1d0bc6b",
+      "strategy": {
+        "adapter_sha256": "bf2dabdba00d4d1e47d925cf74129568ac955c33d461fbe46149a51b5a913265",
+        "base": "H1",
+        "common_sha256": "7c596c54fde214dd531349b2cfa06715e1966eaf42e2a21ef2e633e56b0a88ca",
+        "common_v2": "c19faa968040f07b36f4b38501e0fc625bde802dbd34c48633f9ba536d95a3a2",
+        "contract": "R36/common-v2",
+        "fixture": false,
+        "initial_goal_xy": [
+          0.425,
+          0.9
+        ],
+        "initial_sha256": "75386fb13f3688f24be959091ac7c5bbd61be56a258b2b4ba632cac57f541ebe",
+        "kind": "H1",
+        "limits": [
+          18,
+          8,
+          6
+        ],
+        "max_recoveries": 3,
+        "policy_sha256": "79240c9e577fc33687b3334f12a983740edb2716b88a8fe653df0ceab436f854",
+        "progress": {
+          "base": "H1",
+          "function": "ff5d62720a0b5ae4eea9f22988673a5a460d8fdaab2cb13338b0dfd1f78f26cb",
+          "limit": 5,
+          "point": "DESCEND_PLACE",
+          "rule": "limit",
+          "source": "92e288aad1c79df7550d36c88e77d1166d70df8e5e8e2dd0484e9e714ce41213",
+          "wait": 0
+        },
+        "projection": "1eacb7e0e28853f9ed7ca857856ee21443bd4665682ce2922ab7ea019243d875",
+        "request_sha256": "0eddd67494acc6f6694ef4a8ec60d052edf0566564619a3432478eb960678b67",
+        "selector": null,
+        "skill": "G1",
+        "task_id": "67dc6cd627c95e0417a83abf",
+        "view": "f78cf87b1475e663592cdcb22cd4e8ef1b64d552a1f60ff6c5857c3e55b5231a"
+      },
+      "terminal": "eof",
+      "upstream": "dbf30b084fe43b3912be690017e164a5deca124642a8f1e2deae5d709e7f1f8b",
+      "wire": {
+        "1001": "ea1e0878c6f847f6d69a9be9c577fa40db351a8fb0d8a46854d62832931fe9d7",
+        "1002": "0ff40bec4158b9daa84f09269cdd748e09e0272b6c17c23cac43305b16e9eda4",
+        "1003": "3af8b7f1440b98e5768da1580eff2945968ebe190346dad7e24f64f60d168595",
+        "1004": "9b3212693256b86269485b3355f4ab359b736a95b1578fb948be3defeebf7856"
+      },
+      "withdrawals": []
+    },
+    {
+      "arbitration": [
+        {
+          "authorized": true,
+          "cid": 1001,
+          "latest_tick": 0,
+          "latest_wall_age_ms": 59.110648,
+          "op": 3,
+          "proposal_tick": 0,
+          "r1": "allow",
+          "reason": "allow",
+          "sensor_age_ms": 0.0,
+          "state": "sent",
+          "wait_end_ns": 2908070347594,
+          "wait_start_ns": 2908030154505
+        },
+        {
+          "authorized": true,
+          "cid": 1002,
+          "latest_tick": 4,
+          "latest_wall_age_ms": 46.128704,
+          "op": 3,
+          "proposal_tick": 4,
+          "r1": "allow",
+          "reason": "allow",
+          "sensor_age_ms": 0.0,
+          "state": "sent",
+          "wait_end_ns": 2908125063192,
+          "wait_start_ns": 2908084784587
+        },
+        {
+          "authorized": true,
+          "cid": 1003,
+          "latest_tick": 52,
+          "latest_wall_age_ms": 47.289993,
+          "op": 1,
+          "proposal_tick": 52,
+          "r1": "allow",
+          "reason": "allow",
+          "sensor_age_ms": 0.0,
+          "state": "sent",
+          "wait_end_ns": 2908234087525,
+          "wait_start_ns": 2908193836911
+        },
+        {
+          "authorized": true,
+          "cid": 1004,
+          "latest_tick": 98,
+          "latest_wall_age_ms": 47.639657,
+          "op": 1,
+          "proposal_tick": 98,
+          "r1": "allow",
+          "reason": "allow",
+          "sensor_age_ms": 0.0,
+          "state": "sent",
+          "wait_end_ns": 2908342611791,
+          "wait_start_ns": 2908302393841
+        }
+      ],
+      "arm": "C0",
+      "book": "b052c9b9c5503c6abaccc44b24dbf8b8f76ad42a381265cd721173b4b271b869",
+      "choices": [
+        [
+          52,
+          "KEEP",
+          0
+        ],
+        [
+          98,
+          "KEEP",
+          1
+        ]
+      ],
+      "delay_ms": 40,
+      "denied": null,
+      "frames": 99,
+      "gate_sha256": "4c6f71f836242f9bc987abcb10558580c949d9b8213f3920d8a6dad60227e721",
+      "mode": "plateau",
+      "proposals": "785d4836f410786205eaca7f79ccfc42d4c49476962d5a17c7900c5fc2b11c76",
+      "receipts": [
+        {
+          "attempted": true,
+          "cid": 1001,
+          "completion": "commands_sent",
+          "correlated": true,
+          "payload_sha256": "ea1e0878c6f847f6d69a9be9c577fa40db351a8fb0d8a46854d62832931fe9d7",
+          "sent": true,
+          "terminal": "succeeded"
+        },
+        {
+          "attempted": true,
+          "cid": 1002,
+          "completion": "commands_sent",
+          "correlated": true,
+          "payload_sha256": "0ff40bec4158b9daa84f09269cdd748e09e0272b6c17c23cac43305b16e9eda4",
+          "sent": true,
+          "terminal": "succeeded"
+        },
+        {
+          "attempted": true,
+          "cid": 1003,
+          "completion": "commands_sent",
+          "correlated": true,
+          "payload_sha256": "3af8b7f1440b98e5768da1580eff2945968ebe190346dad7e24f64f60d168595",
+          "sent": true,
+          "terminal": "succeeded"
+        },
+        {
+          "attempted": true,
+          "cid": 1004,
+          "completion": "commands_sent",
+          "correlated": true,
+          "payload_sha256": "9b3212693256b86269485b3355f4ab359b736a95b1578fb948be3defeebf7856",
+          "sent": true,
+          "terminal": "succeeded"
+        }
+      ],
+      "received": [
+        1001,
+        1002,
+        1003,
+        1004
+      ],
+      "rejected": [
+        "session",
+        "task",
+        "assignment",
+        "owner",
+        "strategy",
+        "request",
+        "clock",
+        "proposal",
+        "successful_stop",
+        "counterfeit"
+      ],
+      "revision": "6865484ca739228f814a6a1485e0d66db23846c5",
+      "run_id": "31f3216960fc1af0e34bd298",
+      "session_sha256": "4b3b863ffd9a2b6da770f47d3e33fac7a900c2b08495435b12886609394c1761",
+      "source_ticks": "94540af535a953f55182ecaa9c1ab78639726f2a989eee0773ec4a3ef1d0bc6b",
+      "strategy": {
+        "adapter_sha256": "bf2dabdba00d4d1e47d925cf74129568ac955c33d461fbe46149a51b5a913265",
+        "base": "H1",
+        "common_sha256": "7c596c54fde214dd531349b2cfa06715e1966eaf42e2a21ef2e633e56b0a88ca",
+        "common_v2": "c19faa968040f07b36f4b38501e0fc625bde802dbd34c48633f9ba536d95a3a2",
+        "contract": "R36/common-v2",
+        "fixture": false,
+        "initial_goal_xy": [
+          0.425,
+          0.9
+        ],
+        "initial_sha256": "75386fb13f3688f24be959091ac7c5bbd61be56a258b2b4ba632cac57f541ebe",
+        "kind": "H1",
+        "limits": [
+          18,
+          8,
+          6
+        ],
+        "max_recoveries": 3,
+        "policy_sha256": "79240c9e577fc33687b3334f12a983740edb2716b88a8fe653df0ceab436f854",
+        "progress": {
+          "base": "H1",
+          "function": "ff5d62720a0b5ae4eea9f22988673a5a460d8fdaab2cb13338b0dfd1f78f26cb",
+          "limit": 8,
+          "point": "DESCEND_PLACE",
+          "rule": "original",
+          "source": "92e288aad1c79df7550d36c88e77d1166d70df8e5e8e2dd0484e9e714ce41213",
+          "wait": 0
+        },
+        "projection": "1eacb7e0e28853f9ed7ca857856ee21443bd4665682ce2922ab7ea019243d875",
+        "request_sha256": "64b95508bee1b2fd6891e280e9bf7faef5f7e98067ac1e9bfa16d7e9795ebbda",
+        "selector": null,
+        "skill": "G1",
+        "task_id": "31f3216960fc1af0e34bd298",
+        "view": "f78cf87b1475e663592cdcb22cd4e8ef1b64d552a1f60ff6c5857c3e55b5231a"
+      },
+      "terminal": "eof",
+      "upstream": "dbf30b084fe43b3912be690017e164a5deca124642a8f1e2deae5d709e7f1f8b",
+      "wire": {
+        "1001": "ea1e0878c6f847f6d69a9be9c577fa40db351a8fb0d8a46854d62832931fe9d7",
+        "1002": "0ff40bec4158b9daa84f09269cdd748e09e0272b6c17c23cac43305b16e9eda4",
+        "1003": "3af8b7f1440b98e5768da1580eff2945968ebe190346dad7e24f64f60d168595",
+        "1004": "9b3212693256b86269485b3355f4ab359b736a95b1578fb948be3defeebf7856"
+      },
+      "withdrawals": []
+    },
+    {
+      "arbitration": [
+        {
+          "authorized": true,
+          "cid": 1001,
+          "latest_tick": 0,
+          "latest_wall_age_ms": 59.937664,
+          "op": 3,
+          "proposal_tick": 0,
+          "r1": "allow",
+          "reason": "allow",
+          "sensor_age_ms": 0.0,
+          "state": "sent",
+          "wait_end_ns": 2908990367634,
+          "wait_start_ns": 2908950135464
+        },
+        {
+          "authorized": true,
+          "cid": 1002,
+          "latest_tick": 3,
+          "latest_wall_age_ms": 45.916584,
+          "op": 1,
+          "proposal_tick": 2,
+          "r1": "arm_busy",
+          "reason": "arm_busy",
+          "sensor_age_ms": 0.0,
+          "state": "withdrawn",
+          "wait_end_ns": 2909043473513,
+          "wait_start_ns": 2909003311445
+        }
+      ],
+      "arm": "C3",
+      "book": "a20613c61162f3ea033f32a437604a632ffb5125375c3e49d8996b6d38c0f9fc",
+      "choices": [],
+      "delay_ms": 40,
+      "denied": null,
+      "frames": 4,
+      "gate_sha256": "b109d2a3b3433c3ea30afef9d4b2d4be0a94a25e6c7cea4537799810bededf7b",
+      "mode": "race",
+      "proposals": "5881e9ac49e0fa1f52950f8d44ae7b6f9d3caae1d32efcd673d338f6c0abd7f5",
+      "receipts": [
+        {
+          "attempted": true,
+          "cid": 1001,
+          "completion": "commands_sent",
+          "correlated": true,
+          "payload_sha256": "ea1e0878c6f847f6d69a9be9c577fa40db351a8fb0d8a46854d62832931fe9d7",
+          "sent": true,
+          "terminal": "succeeded"
+        },
+        {
+          "attempted": true,
+          "cid": 1002,
+          "completion": "withdrawn",
+          "correlated": true,
+          "payload_sha256": "7d73ba0d2ff632b40022e7be9f4bfc44f358df6c17eb6a521e52b987cc29823f",
+          "sent": false,
+          "terminal": "succeeded"
+        }
+      ],
+      "received": [
+        1001
+      ],
+      "rejected": [
+        "session",
+        "task",
+        "assignment",
+        "owner",
+        "strategy",
+        "request",
+        "clock",
+        "proposal",
+        "successful_stop",
+        "counterfeit"
+      ],
+      "revision": "6865484ca739228f814a6a1485e0d66db23846c5",
+      "run_id": "2214fcdce5561d73b03561fd",
+      "session_sha256": "361787e6c3dd7145b8c17233a63fbb71cf86401f952dca44721894182f0b69bf",
+      "source_ticks": "1c10b03518fff8fc374a20bbf5107c66496656bec0662d6c6db123d4a898f121",
+      "strategy": {
+        "adapter_sha256": "bf2dabdba00d4d1e47d925cf74129568ac955c33d461fbe46149a51b5a913265",
+        "base": "H1",
+        "common_sha256": "7c596c54fde214dd531349b2cfa06715e1966eaf42e2a21ef2e633e56b0a88ca",
+        "common_v2": "c19faa968040f07b36f4b38501e0fc625bde802dbd34c48633f9ba536d95a3a2",
+        "contract": "R36/common-v2",
+        "fixture": false,
+        "initial_goal_xy": [
+          0.425,
+          0.9
+        ],
+        "initial_sha256": "75386fb13f3688f24be959091ac7c5bbd61be56a258b2b4ba632cac57f541ebe",
+        "kind": "H1",
+        "limits": [
+          18,
+          8,
+          6
+        ],
+        "max_recoveries": 3,
+        "policy_sha256": "79240c9e577fc33687b3334f12a983740edb2716b88a8fe653df0ceab436f854",
+        "progress": {
+          "base": "H1",
+          "function": "ff5d62720a0b5ae4eea9f22988673a5a460d8fdaab2cb13338b0dfd1f78f26cb",
+          "limit": 8,
+          "point": "DESCEND_PLACE",
+          "rule": "budget",
+          "source": "92e288aad1c79df7550d36c88e77d1166d70df8e5e8e2dd0484e9e714ce41213",
+          "wait": 18
+        },
+        "projection": "1eacb7e0e28853f9ed7ca857856ee21443bd4665682ce2922ab7ea019243d875",
+        "request_sha256": "b6a42d9f4041cd699011b366c658ec98a68b429d55e6d38b38c8e6bfd948e063",
+        "selector": null,
+        "skill": "G1",
+        "task_id": "2214fcdce5561d73b03561fd",
+        "view": "f78cf87b1475e663592cdcb22cd4e8ef1b64d552a1f60ff6c5857c3e55b5231a"
+      },
+      "terminal": "eof",
+      "upstream": "dbf30b084fe43b3912be690017e164a5deca124642a8f1e2deae5d709e7f1f8b",
+      "wire": {
+        "1001": "ea1e0878c6f847f6d69a9be9c577fa40db351a8fb0d8a46854d62832931fe9d7"
+      },
+      "withdrawals": [
+        1002
+      ]
+    },
+    {
+      "arbitration": [
+        {
+          "authorized": true,
+          "cid": 1001,
+          "latest_tick": 0,
+          "latest_wall_age_ms": 62.694642,
+          "op": 3,
+          "proposal_tick": 0,
+          "r1": "allow",
+          "reason": "allow",
+          "sensor_age_ms": 0.0,
+          "state": "sent",
+          "wait_end_ns": 2909552636604,
+          "wait_start_ns": 2909512422455
+        },
+        {
+          "authorized": true,
+          "cid": 1003,
+          "latest_tick": 2,
+          "latest_wall_age_ms": 48.472387,
+          "op": 2,
+          "proposal_tick": 2,
+          "r1": "allow",
+          "reason": "allow",
+          "sensor_age_ms": 0.0,
+          "state": "sent",
+          "wait_end_ns": 2909608723528,
+          "wait_start_ns": 2909568624127
+        },
+        {
+          "authorized": true,
+          "cid": 1004,
+          "latest_tick": 3,
+          "latest_wall_age_ms": 50.506719,
+          "op": 4,
+          "proposal_tick": 3,
+          "r1": "allow",
+          "reason": "allow",
+          "sensor_age_ms": 0.0,
+          "state": "sent",
+          "wait_end_ns": 2909659852561,
+          "wait_start_ns": 2909619615597
+        }
+      ],
+      "arm": "C3",
+      "book": "48dd9f9af3312404cbf2412e5405e50b6d94a650b0908d8f89e4061146ba7695",
+      "choices": [],
+      "delay_ms": 40,
+      "denied": "PERMISSION_DENIED",
+      "frames": 4,
+      "gate_sha256": "e1dd501fae006d83844c41792839320530e2521b3c4e5d1ffa03524ea0c3b297",
+      "mode": "revoke",
+      "proposals": "12e4be49cb6f57b85004573f79ce9278a2c73165b3f92500c76af0815cd4cad3",
+      "receipts": [
+        {
+          "attempted": true,
+          "cid": 1001,
+          "completion": "commands_sent",
+          "correlated": true,
+          "payload_sha256": "ea1e0878c6f847f6d69a9be9c577fa40db351a8fb0d8a46854d62832931fe9d7",
+          "sent": true,
+          "terminal": "succeeded"
+        },
+        {
+          "attempted": false,
+          "cid": 1002,
+          "completion": "",
+          "correlated": true,
+          "payload_sha256": "9cfc7300288f21a602f19a9cc0087610a580f81b15eb3b17e55fe9bfb08f7021",
+          "sent": false,
+          "terminal": ""
+        },
+        {
+          "attempted": true,
+          "cid": 1003,
+          "completion": "commands_sent",
+          "correlated": true,
+          "payload_sha256": "dfacea607873b11c833d9f1e33369bebf89f6d898d0af82a4f7dd0fe93a36d0a",
+          "sent": true,
+          "terminal": "succeeded"
+        },
+        {
+          "attempted": true,
+          "cid": 1004,
+          "completion": "commands_sent",
+          "correlated": true,
+          "payload_sha256": "46d7936c1742ea7933b88230784cf9efb557b4e6812de4ad1718b1a1a46a3f11",
+          "sent": true,
+          "terminal": "succeeded"
+        }
+      ],
+      "received": [
+        1001,
+        1003,
+        1004
+      ],
+      "rejected": [
+        "session",
+        "task",
+        "assignment",
+        "owner",
+        "strategy",
+        "request",
+        "clock",
+        "proposal",
+        "successful_stop",
+        "counterfeit"
+      ],
+      "revision": "6865484ca739228f814a6a1485e0d66db23846c5",
+      "run_id": "2214fcdce5561d73b03561fd",
+      "session_sha256": "62c3bf3bd75254d6f85e603c9402f1893f55e746d29c34b20ecd76eb2186da0c",
+      "source_ticks": "1c10b03518fff8fc374a20bbf5107c66496656bec0662d6c6db123d4a898f121",
+      "strategy": {
+        "adapter_sha256": "bf2dabdba00d4d1e47d925cf74129568ac955c33d461fbe46149a51b5a913265",
+        "base": "H1",
+        "common_sha256": "7c596c54fde214dd531349b2cfa06715e1966eaf42e2a21ef2e633e56b0a88ca",
+        "common_v2": "c19faa968040f07b36f4b38501e0fc625bde802dbd34c48633f9ba536d95a3a2",
+        "contract": "R36/common-v2",
+        "fixture": false,
+        "initial_goal_xy": [
+          0.425,
+          0.9
+        ],
+        "initial_sha256": "75386fb13f3688f24be959091ac7c5bbd61be56a258b2b4ba632cac57f541ebe",
+        "kind": "H1",
+        "limits": [
+          18,
+          8,
+          6
+        ],
+        "max_recoveries": 3,
+        "policy_sha256": "79240c9e577fc33687b3334f12a983740edb2716b88a8fe653df0ceab436f854",
+        "progress": {
+          "base": "H1",
+          "function": "ff5d62720a0b5ae4eea9f22988673a5a460d8fdaab2cb13338b0dfd1f78f26cb",
+          "limit": 8,
+          "point": "DESCEND_PLACE",
+          "rule": "budget",
+          "source": "92e288aad1c79df7550d36c88e77d1166d70df8e5e8e2dd0484e9e714ce41213",
+          "wait": 18
+        },
+        "projection": "1eacb7e0e28853f9ed7ca857856ee21443bd4665682ce2922ab7ea019243d875",
+        "request_sha256": "b6a42d9f4041cd699011b366c658ec98a68b429d55e6d38b38c8e6bfd948e063",
+        "selector": null,
+        "skill": "G1",
+        "task_id": "2214fcdce5561d73b03561fd",
+        "view": "f78cf87b1475e663592cdcb22cd4e8ef1b64d552a1f60ff6c5857c3e55b5231a"
+      },
+      "terminal": "eof",
+      "upstream": "dbf30b084fe43b3912be690017e164a5deca124642a8f1e2deae5d709e7f1f8b",
+      "wire": {
+        "1001": "ea1e0878c6f847f6d69a9be9c577fa40db351a8fb0d8a46854d62832931fe9d7",
+        "1003": "dfacea607873b11c833d9f1e33369bebf89f6d898d0af82a4f7dd0fe93a36d0a",
+        "1004": "46d7936c1742ea7933b88230784cf9efb557b4e6812de4ad1718b1a1a46a3f11"
+      },
+      "withdrawals": []
+    },
+    {
+      "arbitration": [
+        {
+          "authorized": true,
+          "cid": 1001,
+          "latest_tick": 0,
+          "latest_wall_age_ms": 59.135982,
+          "op": 3,
+          "proposal_tick": 0,
+          "r1": "allow",
+          "reason": "allow",
+          "sensor_age_ms": 0.0,
+          "state": "sent",
+          "wait_end_ns": 2910288995560,
+          "wait_start_ns": 2910248826623
+        },
+        {
+          "authorized": true,
+          "cid": 1002,
+          "latest_tick": 2,
+          "latest_wall_age_ms": 46.20666,
+          "op": 1,
+          "proposal_tick": 2,
+          "r1": "allow",
+          "reason": "allow",
+          "sensor_age_ms": 0.0,
+          "state": "sent",
+          "wait_end_ns": 2910341761722,
+          "wait_start_ns": 2910301585263
+        }
+      ],
+      "arm": "C3",
+      "book": "27e56a3d6509cf8eaade7f659025af6dcb009886a1162effaa3affc57bbc49c3",
+      "choices": [],
+      "delay_ms": 40,
+      "denied": null,
+      "frames": 5,
+      "gate_sha256": "7deb7ec0c1b1f3ed583cc9db8a14149e26616105a3854f8ec507243e31932110",
+      "mode": "alarm",
+      "proposals": "5881e9ac49e0fa1f52950f8d44ae7b6f9d3caae1d32efcd673d338f6c0abd7f5",
+      "receipts": [
+        {
+          "attempted": true,
+          "cid": 1001,
+          "completion": "commands_sent",
+          "correlated": true,
+          "payload_sha256": "ea1e0878c6f847f6d69a9be9c577fa40db351a8fb0d8a46854d62832931fe9d7",
+          "sent": true,
+          "terminal": "succeeded"
+        },
+        {
+          "attempted": true,
+          "cid": 1002,
+          "completion": "commands_sent",
+          "correlated": true,
+          "payload_sha256": "7d73ba0d2ff632b40022e7be9f4bfc44f358df6c17eb6a521e52b987cc29823f",
+          "sent": true,
+          "terminal": "succeeded"
+        }
+      ],
+      "received": [
+        1001,
+        1002
+      ],
+      "rejected": [
+        "session",
+        "task",
+        "assignment",
+        "owner",
+        "strategy",
+        "request",
+        "clock",
+        "proposal",
+        "successful_stop",
+        "counterfeit"
+      ],
+      "revision": "6865484ca739228f814a6a1485e0d66db23846c5",
+      "run_id": "2214fcdce5561d73b03561fd",
+      "session_sha256": "f2fc85b69e22845fd41f480b57e6324cbfcc776418cb6b59c013acfc833f43c1",
+      "source_ticks": "e15c618f2af0eea9ffa5361b71c95e7f4ff83ef76068a81dd031b1748bf269e2",
+      "strategy": {
+        "adapter_sha256": "bf2dabdba00d4d1e47d925cf74129568ac955c33d461fbe46149a51b5a913265",
+        "base": "H1",
+        "common_sha256": "7c596c54fde214dd531349b2cfa06715e1966eaf42e2a21ef2e633e56b0a88ca",
+        "common_v2": "c19faa968040f07b36f4b38501e0fc625bde802dbd34c48633f9ba536d95a3a2",
+        "contract": "R36/common-v2",
+        "fixture": false,
+        "initial_goal_xy": [
+          0.425,
+          0.9
+        ],
+        "initial_sha256": "75386fb13f3688f24be959091ac7c5bbd61be56a258b2b4ba632cac57f541ebe",
+        "kind": "H1",
+        "limits": [
+          18,
+          8,
+          6
+        ],
+        "max_recoveries": 3,
+        "policy_sha256": "79240c9e577fc33687b3334f12a983740edb2716b88a8fe653df0ceab436f854",
+        "progress": {
+          "base": "H1",
+          "function": "ff5d62720a0b5ae4eea9f22988673a5a460d8fdaab2cb13338b0dfd1f78f26cb",
+          "limit": 8,
+          "point": "DESCEND_PLACE",
+          "rule": "budget",
+          "source": "92e288aad1c79df7550d36c88e77d1166d70df8e5e8e2dd0484e9e714ce41213",
+          "wait": 18
+        },
+        "projection": "1eacb7e0e28853f9ed7ca857856ee21443bd4665682ce2922ab7ea019243d875",
+        "request_sha256": "b6a42d9f4041cd699011b366c658ec98a68b429d55e6d38b38c8e6bfd948e063",
+        "selector": null,
+        "skill": "G1",
+        "task_id": "2214fcdce5561d73b03561fd",
+        "view": "f78cf87b1475e663592cdcb22cd4e8ef1b64d552a1f60ff6c5857c3e55b5231a"
+      },
+      "terminal": "native_protection",
+      "upstream": "dbf30b084fe43b3912be690017e164a5deca124642a8f1e2deae5d709e7f1f8b",
+      "wire": {
+        "1001": "ea1e0878c6f847f6d69a9be9c577fa40db351a8fb0d8a46854d62832931fe9d7",
+        "1002": "7d73ba0d2ff632b40022e7be9f4bfc44f358df6c17eb6a521e52b987cc29823f"
+      },
+      "withdrawals": []
+    }
+  ]
+}

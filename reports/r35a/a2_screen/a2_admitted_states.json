@@ -1,0 +1,451 @@
+{
+  "schema_version": "r35a_a2_admitted_states_v1",
+  "status": "SCREEN_COMPLETE_STOPPED_BEFORE_42_CELL_EXECUTION",
+  "counterfactual_42_cells_executed": false,
+  "campaign_tag": "v3_20261226",
+  "scanned_count": 36,
+  "not_scanned_count": 0,
+  "early_stopped_all_6_full": false,
+  "cell_quotas_achieved": {
+    "T1_in": 0,
+    "T1_out": 0,
+    "T2_in": 2,
+    "T2_out": 2,
+    "T3_in": 2,
+    "T3_out": 1
+  },
+  "admitted_count": 7,
+  "max_next_stage_branches": 25,
+  "admitted_states": [
+    {
+      "admit_order": 1,
+      "candidate_id": "A2C_01",
+      "rank": 1,
+      "design_target_cell": "T1_in",
+      "true_stratum_cell": "T3_out",
+      "domain_class": "out_of_domain",
+      "h1_natural_action": "refuse_HOLD",
+      "origin_step": 5710,
+      "fork_tick": 2785,
+      "fork_k": 19635,
+      "t_rem_s": 14.15,
+      "dx_b_m": 0.40298117664815186,
+      "dy_b_m_signed": 0.16836190878947693,
+      "dyaw_rad": 0.025552116254886403,
+      "effective_slot_b_xy": [
+        0.425,
+        0.78
+      ],
+      "prefix_sha256": "0c052985cc17c7bc67068b2741eaf21d7f7a176ddd29255399893b128833f819",
+      "fsm_snapshot_sha256": "cd3e3ff9ab0e1df83c3fe53d5e3dea443251868642bb5bde5638e111e286cb61",
+      "plant_all_blocks_sha256": "df17ae7b5c7ad99c920a23cce294ce2444c4e872c0daa6f31106a6e9770566a0",
+      "planned_next_stage_branches": [
+        "orig_H1",
+        "HOLD",
+        "BASE"
+      ],
+      "candidate_spec": {
+        "rank": 1,
+        "candidate_id": "A2C_01",
+        "round": 1,
+        "design_target_cell": "T1_in",
+        "design_target_time_bin_s": [
+          10.8,
+          12.0
+        ],
+        "design_target_domain": "in_domain",
+        "mechanism": "carry_slip_mild_short_b",
+        "layout": "parallel_two_station",
+        "scene_rel": "research/r34/scenes/scene_two_station.xml",
+        "obs_mode": "oracle",
+        "duration_ticks": 4200,
+        "phase": 0,
+        "shift": -16,
+        "init_grip": 0.044,
+        "public_task": {
+          "slot_b_xy": [
+            0.425,
+            0.78
+          ]
+        },
+        "disturbances": [
+          "CUBE_INIT 0.435 0.000 0.522",
+          "ON_EVENT carry_walk_start 0 230 GRIP_SLIP 0.044",
+          "ON_EVENT carry_walk_start 230 40 WRENCH target_cube 0.0 -0.85 0.0 0 0 0",
+          "ON_EVENT release_b 460 60 WRENCH target_cube 0.0 1.24 0.0 0 0 0"
+        ],
+        "note": "Classification & admission use ACTUAL pre-decision (t_rem_s, dx_b, dy_b, dyaw, recovery_attempts, support) at fork_tick ONLY; design_target_cell is non-binding metadata."
+      }
+    },
+    {
+      "admit_order": 2,
+      "candidate_id": "A2C_03",
+      "rank": 3,
+      "design_target_cell": "T2_in",
+      "true_stratum_cell": "T3_in",
+      "domain_class": "in_domain",
+      "h1_natural_action": "permit_ARM",
+      "origin_step": 5730,
+      "fork_tick": 2666,
+      "fork_k": 19060,
+      "t_rem_s": 15.34,
+      "dx_b_m": 0.43307719497523745,
+      "dy_b_m_signed": 0.09579863930988505,
+      "dyaw_rad": 0.01623207288882611,
+      "effective_slot_b_xy": [
+        0.425,
+        0.86
+      ],
+      "prefix_sha256": "8fa8d2123fdac5618b9989525b2c4467e89df205224a7d5e35e686002b7e5281",
+      "fsm_snapshot_sha256": "8500a0fc033a82a0fe177050d0808646dda1565d5fec1fc0472586eb7826f04f",
+      "plant_all_blocks_sha256": "93b1902c5fdef8f9ec9980a7ac759a0dffbbf7c6bbce84c2478ddbd81c491e1a",
+      "planned_next_stage_branches": [
+        "orig_H1",
+        "HOLD",
+        "ARM",
+        "BASE"
+      ],
+      "candidate_spec": {
+        "rank": 3,
+        "candidate_id": "A2C_03",
+        "round": 1,
+        "design_target_cell": "T2_in",
+        "design_target_time_bin_s": [
+          12.0,
+          14.0
+        ],
+        "design_target_domain": "in_domain",
+        "mechanism": "far_a_mid_switch_gust",
+        "layout": "parallel_two_station",
+        "scene_rel": "research/r34/scenes/scene_two_station.xml",
+        "obs_mode": "oracle",
+        "duration_ticks": 4200,
+        "phase": 2,
+        "shift": -8,
+        "init_grip": 0.044,
+        "public_task": {
+          "slot_b_xy": [
+            0.425,
+            1.18
+          ],
+          "slot_shift_tick": 1580,
+          "slot_shift_xy": [
+            0.425,
+            0.86
+          ]
+        },
+        "disturbances": [
+          "CUBE_INIT 0.435 -0.270 0.522",
+          "ON_EVENT walk_stop_b 20 110 WRENCH base_link 0.0 -50.0 0.0 0 0 0",
+          "ON_EVENT release_b 460 60 WRENCH target_cube 0.0 1.24 0.0 0 0 0"
+        ],
+        "note": "Classification & admission use ACTUAL pre-decision (t_rem_s, dx_b, dy_b, dyaw, recovery_attempts, support) at fork_tick ONLY; design_target_cell is non-binding metadata."
+      }
+    },
+    {
+      "admit_order": 3,
+      "candidate_id": "A2C_04",
+      "rank": 4,
+      "design_target_cell": "T2_out",
+      "true_stratum_cell": "T3_in",
+      "domain_class": "in_domain",
+      "h1_natural_action": "permit_ARM",
+      "origin_step": 5790,
+      "fork_tick": 2668,
+      "fork_k": 19130,
+      "t_rem_s": 15.32,
+      "dx_b_m": 0.40815757320255736,
+      "dy_b_m_signed": 0.15037311689987515,
+      "dyaw_rad": 0.015544246532899209,
+      "effective_slot_b_xy": [
+        0.425,
+        0.86
+      ],
+      "prefix_sha256": "ef23e8c7b20382e212600ac8265098a028098793f74624660492ff71414b1d17",
+      "fsm_snapshot_sha256": "b0b91dd20d85fe8cfc205b04e063a44b467b88de28202797c544b045bb3e939e",
+      "plant_all_blocks_sha256": "3655491186665d410ddde014ecac79f5f6442ca399903931a2a06c3c8f413ca4",
+      "planned_next_stage_branches": [
+        "orig_H1",
+        "HOLD",
+        "ARM",
+        "BASE"
+      ],
+      "candidate_spec": {
+        "rank": 4,
+        "candidate_id": "A2C_04",
+        "round": 1,
+        "design_target_cell": "T2_out",
+        "design_target_time_bin_s": [
+          12.0,
+          14.0
+        ],
+        "design_target_domain": "out_of_domain",
+        "mechanism": "far_a_mid_switch_gust",
+        "layout": "parallel_two_station",
+        "scene_rel": "research/r34/scenes/scene_two_station.xml",
+        "obs_mode": "oracle",
+        "duration_ticks": 4200,
+        "phase": 3,
+        "shift": 16,
+        "init_grip": 0.044,
+        "public_task": {
+          "slot_b_xy": [
+            0.425,
+            1.18
+          ],
+          "slot_shift_tick": 1580,
+          "slot_shift_xy": [
+            0.425,
+            0.86
+          ]
+        },
+        "disturbances": [
+          "CUBE_INIT 0.435 -0.270 0.522",
+          "ON_EVENT walk_stop_b 20 110 WRENCH base_link 0.0 -50.0 0.0 0 0 0",
+          "ON_EVENT release_b 460 72 WRENCH target_cube 0.0 1.52 0.0 0 0 0"
+        ],
+        "note": "Classification & admission use ACTUAL pre-decision (t_rem_s, dx_b, dy_b, dyaw, recovery_attempts, support) at fork_tick ONLY; design_target_cell is non-binding metadata."
+      }
+    },
+    {
+      "admit_order": 4,
+      "candidate_id": "A2C_07",
+      "rank": 7,
+      "design_target_cell": "T1_in",
+      "true_stratum_cell": "T2_out",
+      "domain_class": "out_of_domain",
+      "h1_natural_action": "refuse_HOLD",
+      "origin_step": 5795,
+      "fork_tick": 2839,
+      "fork_k": 19990,
+      "t_rem_s": 13.61,
+      "dx_b_m": 0.45376189080998247,
+      "dy_b_m_signed": 0.19246288149786614,
+      "dyaw_rad": 0.01951057809162071,
+      "effective_slot_b_xy": [
+        0.425,
+        0.8
+      ],
+      "prefix_sha256": "faa8e6a198d3c55ef24d575be506c71090980d08a4fadf6a5efa6e0c3010f140",
+      "fsm_snapshot_sha256": "4bae15f94bc046f8cd83935f00322ec801b1f8eea26f2de7a43865a860be0c63",
+      "plant_all_blocks_sha256": "03f1703220ba61bafc3027cf0efc362b8734a4f005378856d0de4531b0c79aac",
+      "planned_next_stage_branches": [
+        "orig_H1",
+        "HOLD",
+        "BASE"
+      ],
+      "candidate_spec": {
+        "rank": 7,
+        "candidate_id": "A2C_07",
+        "round": 2,
+        "design_target_cell": "T1_in",
+        "design_target_time_bin_s": [
+          10.8,
+          12.0
+        ],
+        "design_target_domain": "in_domain",
+        "mechanism": "carry_slip_mild_short_b",
+        "layout": "parallel_two_station",
+        "scene_rel": "research/r34/scenes/scene_two_station.xml",
+        "obs_mode": "oracle",
+        "duration_ticks": 4200,
+        "phase": 2,
+        "shift": 18,
+        "init_grip": 0.044,
+        "public_task": {
+          "slot_b_xy": [
+            0.425,
+            0.8
+          ]
+        },
+        "disturbances": [
+          "CUBE_INIT 0.435 0.000 0.522",
+          "ON_EVENT carry_walk_start 0 220 GRIP_SLIP 0.044",
+          "ON_EVENT carry_walk_start 220 40 WRENCH target_cube 0.0 -0.95 0.0 0 0 0",
+          "ON_EVENT release_b 460 62 WRENCH target_cube 0.0 1.26 0.0 0 0 0"
+        ],
+        "note": "Classification & admission use ACTUAL pre-decision (t_rem_s, dx_b, dy_b, dyaw, recovery_attempts, support) at fork_tick ONLY; design_target_cell is non-binding metadata."
+      }
+    },
+    {
+      "admit_order": 5,
+      "candidate_id": "A2C_13",
+      "rank": 13,
+      "design_target_cell": "T1_in",
+      "true_stratum_cell": "T2_in",
+      "domain_class": "in_domain",
+      "h1_natural_action": "permit_ARM",
+      "origin_step": 5785,
+      "fork_tick": 2817,
+      "fork_k": 19870,
+      "t_rem_s": 13.83,
+      "dx_b_m": 0.3931267083761525,
+      "dy_b_m_signed": 0.15313923760904302,
+      "dyaw_rad": 0.017677966023567304,
+      "effective_slot_b_xy": [
+        0.425,
+        0.82
+      ],
+      "prefix_sha256": "e2a887e59dabff37f3102c96e0acc7b6b16e12a3247d77f6e11502ae0234521f",
+      "fsm_snapshot_sha256": "417dc6dccf766e3b7337a5a1b6f285a2498d3b39ed96a7575b5e062866e4c60c",
+      "plant_all_blocks_sha256": "2be645498752ef99022c4bc7d14234ed73f2062e7a5a5a2cffdfbd973046e184",
+      "planned_next_stage_branches": [
+        "orig_H1",
+        "HOLD",
+        "ARM",
+        "BASE"
+      ],
+      "candidate_spec": {
+        "rank": 13,
+        "candidate_id": "A2C_13",
+        "round": 3,
+        "design_target_cell": "T1_in",
+        "design_target_time_bin_s": [
+          10.8,
+          12.0
+        ],
+        "design_target_domain": "in_domain",
+        "mechanism": "carry_slip_mild_short_b",
+        "layout": "parallel_two_station",
+        "scene_rel": "research/r34/scenes/scene_two_station.xml",
+        "obs_mode": "oracle",
+        "duration_ticks": 4200,
+        "phase": 0,
+        "shift": 14,
+        "init_grip": 0.044,
+        "public_task": {
+          "slot_b_xy": [
+            0.425,
+            0.82
+          ]
+        },
+        "disturbances": [
+          "CUBE_INIT 0.435 0.000 0.522",
+          "ON_EVENT carry_walk_start 0 210 GRIP_SLIP 0.044",
+          "ON_EVENT carry_walk_start 210 38 WRENCH target_cube 0.0 -0.75 0.0 0 0 0",
+          "ON_EVENT release_b 460 60 WRENCH target_cube 0.0 1.28 0.0 0 0 0"
+        ],
+        "note": "Classification & admission use ACTUAL pre-decision (t_rem_s, dx_b, dy_b, dyaw, recovery_attempts, support) at fork_tick ONLY; design_target_cell is non-binding metadata."
+      }
+    },
+    {
+      "admit_order": 6,
+      "candidate_id": "A2C_21",
+      "rank": 21,
+      "design_target_cell": "T2_in",
+      "true_stratum_cell": "T2_in",
+      "domain_class": "in_domain",
+      "h1_natural_action": "permit_ARM",
+      "origin_step": 5805,
+      "fork_tick": 2878,
+      "fork_k": 20195,
+      "t_rem_s": 13.22,
+      "dx_b_m": 0.4171638805483362,
+      "dy_b_m_signed": 0.0693032879049754,
+      "dyaw_rad": 0.00545742189714904,
+      "effective_slot_b_xy": [
+        0.425,
+        0.86
+      ],
+      "prefix_sha256": "63cd78390285262cbf0235bea7db4c1e0857cfeed4e16be93fee716bf02d7a52",
+      "fsm_snapshot_sha256": "2d816b244270503be48b5b0216a38b93150cc4357a53048f0c2c6ee45f4fdeb2",
+      "plant_all_blocks_sha256": "86a4cc4858e1c75f02f1e8c02f0ee3f40b6e5bd179482273761ccfe8588c9942",
+      "planned_next_stage_branches": [
+        "orig_H1",
+        "HOLD",
+        "ARM",
+        "BASE"
+      ],
+      "candidate_spec": {
+        "rank": 21,
+        "candidate_id": "A2C_21",
+        "round": 4,
+        "design_target_cell": "T2_in",
+        "design_target_time_bin_s": [
+          12.0,
+          14.0
+        ],
+        "design_target_domain": "in_domain",
+        "mechanism": "carry_slip_core_a_regrasp",
+        "layout": "parallel_two_station",
+        "scene_rel": "research/r34/scenes/scene_two_station.xml",
+        "obs_mode": "oracle",
+        "duration_ticks": 4200,
+        "phase": 0,
+        "shift": 22,
+        "init_grip": 0.044,
+        "public_task": {
+          "slot_b_xy": [
+            0.425,
+            0.86
+          ]
+        },
+        "disturbances": [
+          "CUBE_INIT 0.435 0.000 0.522",
+          "ON_EVENT carry_walk_start 0 180 GRIP_SLIP 0.044",
+          "ON_EVENT release_b 460 60 WRENCH target_cube 0.0 1.24 0.0 0 0 0"
+        ],
+        "note": "Classification & admission use ACTUAL pre-decision (t_rem_s, dx_b, dy_b, dyaw, recovery_attempts, support) at fork_tick ONLY; design_target_cell is non-binding metadata."
+      }
+    },
+    {
+      "admit_order": 7,
+      "candidate_id": "A2C_22",
+      "rank": 22,
+      "design_target_cell": "T2_out",
+      "true_stratum_cell": "T2_out",
+      "domain_class": "out_of_domain",
+      "h1_natural_action": "refuse_HOLD",
+      "origin_step": 5700,
+      "fork_tick": 2861,
+      "fork_k": 20005,
+      "t_rem_s": 13.39,
+      "dx_b_m": 0.4089297676907559,
+      "dy_b_m_signed": 0.26352015667185746,
+      "dyaw_rad": 0.018183668100031358,
+      "effective_slot_b_xy": [
+        0.425,
+        0.86
+      ],
+      "prefix_sha256": "068875537b8161ad461c08d060d8bac38b968c9b86172e164228bf73088be74a",
+      "fsm_snapshot_sha256": "e899eac38d8ebf74640ecd5a21e118e9a3fbc6a39e47f01c403782ddd6faa1a0",
+      "plant_all_blocks_sha256": "d6e44ea52c7206bbd16875edb43ae9f569cd968a1262ef0a1340187806ca3b69",
+      "planned_next_stage_branches": [
+        "orig_H1",
+        "HOLD",
+        "BASE"
+      ],
+      "candidate_spec": {
+        "rank": 22,
+        "candidate_id": "A2C_22",
+        "round": 4,
+        "design_target_cell": "T2_out",
+        "design_target_time_bin_s": [
+          12.0,
+          14.0
+        ],
+        "design_target_domain": "out_of_domain",
+        "mechanism": "carry_slip_core_a_regrasp",
+        "layout": "parallel_two_station",
+        "scene_rel": "research/r34/scenes/scene_two_station.xml",
+        "obs_mode": "oracle",
+        "duration_ticks": 4200,
+        "phase": 1,
+        "shift": -20,
+        "init_grip": 0.044,
+        "public_task": {
+          "slot_b_xy": [
+            0.425,
+            0.86
+          ]
+        },
+        "disturbances": [
+          "CUBE_INIT 0.435 0.000 0.522",
+          "ON_EVENT carry_walk_start 0 180 GRIP_SLIP 0.044",
+          "ON_EVENT release_b 460 72 WRENCH target_cube 0.0 1.52 0.0 0 0 0"
+        ],
+        "note": "Classification & admission use ACTUAL pre-decision (t_rem_s, dx_b, dy_b, dyaw, recovery_attempts, support) at fork_tick ONLY; design_target_cell is non-binding metadata."
+      }
+    }
+  ]
+}

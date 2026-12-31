@@ -1,0 +1,202 @@
+{
+  "crosscheck": "df6b3a99c682dc5afbb9bd42d82fdbec0e78f357867dd8712d2da1cb021dc8f5",
+  "independent_tests": {
+    "historical": {
+      "rejections": {
+        "alarm_observed_after_export": "event after export",
+        "backfill_legacy_termination": "expected historical unbound termination",
+        "changed_pose_reaches_camera": "camera 13",
+        "claim_at_alarm": "safety clock or claim",
+        "cross_session": "legacy binding",
+        "duplicate_stop": "missing or duplicate alarm",
+        "foreign_active_id": "alarm and final state",
+        "late_send": "safety clock or claim",
+        "wrong_epoch": "alarm and final state"
+      },
+      "unchanged_when_replacing_both_raw_contact_fields": 3777
+    },
+    "screen": {
+      "advance_public_effect": "active ID clocks",
+      "attach_original_suffix": "zip() argument 2 is longer than argument 1",
+      "extend_stable_streak": "categorical witness",
+      "include_departing_packet": "common prefix matched",
+      "invented_alternate_success": "invalid departure or outcome",
+      "unchanged_op_at_departure": "invalid departure or outcome"
+    }
+  },
+  "methods": "aaedeb3fff4e484ce67aa1a1d77ef880b38937bce8f08017b6011d7b1e839da4",
+  "regression": {
+    "E001": 90,
+    "detail": [
+      "SKIPPED [1] tests/integration/test_e003.py:126: External native MJCF opt-in",
+      "SKIPPED [1] tests/unit/test_harness_v2.py:260: got empty parameter set for (row)",
+      "SKIPPED [1] tests/unit/test_r10_expert.py:37: requires local pinned R10 numerical source and planner",
+      "SKIPPED [1] tests/unit/test_r10_expert.py:61: requires local pinned R10 numerical source and planner",
+      "SKIPPED [1] tests/unit/test_r10_expert.py:81: requires local pinned R10 numerical source and planner",
+      "SKIPPED [1] tests/unit/test_r11_handoff.py:23: requires pinned local inputs",
+      "SKIPPED [1] tests/unit/test_r11_life.py:53: local trace"
+    ],
+    "headless": "{\"backend\": \"mujoco-box-drop\", \"contacts\": 4, \"dt\": 0.002, \"early_z_m\": 0.4999690000000001, \"final_speed_norm\": 1.3363773380373805e-15, \"initial_z_m\": 0.55, \"machine\": \"x86_64\", \"os\": \"Linux\", \"python\": \"3.11.18\", \"rest_z_m\": 0.0498922445797838, \"simulation_s\": 40.00000000000292, \"steps\": 20000, \"steps_per_second\": 352403.44612640317, \"version\": \"3.2.7\", \"wall_s\": 0.056753133999791316}",
+    "passed": 1655,
+    "r34": 404,
+    "receipts": {
+      "abort": {
+        "command": "uv run --locked python scripts/run_demo.py --backend mock --task mobile_pick --fault safety_stop --seed 42",
+        "exit_code": 0,
+        "finished": "2026-12-29T02:30:39.114856+00:00",
+        "started": "2026-12-29T02:30:38.798993+00:00",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout": "3576d037e3dc397164e5dbf4ebe48d498385ca1bfab25ff31ae2f0851834386e"
+      },
+      "auditor": {
+        "command": ".venv/bin/python -I -B research/r37/review/prefix_audit.py --compare",
+        "exit_code": 0,
+        "finished": "2026-12-29T02:30:40.938758+00:00",
+        "started": "2026-12-29T02:30:39.120036+00:00",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout": "5d7b55383ddc38591f87d812e2dd1cab161eee4b26680de160e97e5bc459765d"
+      },
+      "baseline": {
+        "command": ".venv/bin/python -B -m research.r37.baseline original.json",
+        "exit_code": 0,
+        "finished": "2026-12-29T02:31:27.801490+00:00",
+        "started": "2026-12-29T02:30:43.118569+00:00",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout": "27eea53bdc90da53668569a4847becc077e22cca2e5f47b8012ca6d9b716930f"
+      },
+      "blind": {
+        "command": ".venv/bin/python -B -m research.r37.history historical.json",
+        "exit_code": 0,
+        "finished": "2026-12-29T02:32:07.647364+00:00",
+        "started": "2026-12-29T02:31:58.356385+00:00",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "challenges": {
+        "command": ".venv/bin/python -I -B research/r37/review/prefix_challenges.py",
+        "exit_code": 0,
+        "finished": "2026-12-29T02:30:43.115022+00:00",
+        "started": "2026-12-29T02:30:40.942916+00:00",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout": "f1919768de1651fe8da3262598b30e11e26dd01f6b97fea3e302adf92c6b8532"
+      },
+      "e001": {
+        "command": "uv run --locked python scripts/run_eval.py --config configs/experiments/E001.yaml",
+        "exit_code": 0,
+        "finished": "2026-12-29T02:30:38.474664+00:00",
+        "started": "2026-12-29T02:30:37.607456+00:00",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout": "c93b68a84087c2bc263bf9b7ddeea566200904d624252a0aef04cdfd758b0c2f"
+      },
+      "format": {
+        "command": "uv run --locked ruff format --check .",
+        "exit_code": 0,
+        "finished": "2026-12-29T02:29:14.085880+00:00",
+        "started": "2026-12-29T02:29:13.969610+00:00",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout": "d22d93c995feb09605a77a4a848894fca7dae81290ab41e90a7e8361d52c5fdb"
+      },
+      "generic": {
+        "command": "uv run --locked python scripts/check_mujoco.py",
+        "exit_code": 0,
+        "finished": "2026-12-29T02:30:37.601755+00:00",
+        "started": "2026-12-29T02:30:37.085796+00:00",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout": "d821bc3eff26b45b041e8f3492129d1eb57392cc08797207f9010d777f6025d6"
+      },
+      "host": {
+        "command": ".venv/bin/python -B -m research.r37.host_test D host.json --locked",
+        "exit_code": 0,
+        "finished": "2026-12-29T02:32:20.185722+00:00",
+        "started": "2026-12-29T02:32:17.011718+00:00",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout": "01daa729fc31c8395786a832b13d5ccc6fcc6143c14de2e0884d158754eeb40c"
+      },
+      "lint": {
+        "command": "uv run --locked ruff check .",
+        "exit_code": 0,
+        "finished": "2026-12-29T02:29:13.966419+00:00",
+        "started": "2026-12-29T02:29:13.851083+00:00",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+      },
+      "oldscore": {
+        "command": "python3 -S -B -m research.r36_j1_results.recount",
+        "exit_code": 0,
+        "finished": "2026-12-29T02:29:14.457594+00:00",
+        "started": "2026-12-29T02:29:14.192261+00:00",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout": "b769225b9a98932305963a5ae4cf74c2002f8872de1ab679887a600aae931ae0"
+      },
+      "plan": {
+        "command": "python3 -I -B scripts/check_r37_plan.py",
+        "exit_code": 0,
+        "finished": "2026-12-29T02:29:14.189407+00:00",
+        "started": "2026-12-29T02:29:14.156744+00:00",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout": "2d837b1def9b0939b92156256967d92863bfb706aea36dce8d6cb8f8c3bfc94e"
+      },
+      "prefix": {
+        "command": ".venv/bin/python -B -m research.r37.prefix visible --only 1 10 13 19 22 --rules original limit stall budget",
+        "exit_code": 0,
+        "finished": "2026-12-29T02:31:58.352907+00:00",
+        "started": "2026-12-29T02:31:27.804784+00:00",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout": "f6086ec78586476e78f208ac8850fd9f551991b53b30cfcca465771c2fe8c214"
+      },
+      "r34": {
+        "command": "uv run --locked python -I -B scripts/check_r34_ledgers.py",
+        "exit_code": 0,
+        "finished": "2026-12-29T02:29:14.153611+00:00",
+        "started": "2026-12-29T02:29:14.088837+00:00",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout": "2f9b6e7838ce6587e26da1cadc4692fcab9f45746730aa7018134da9dceae9b0"
+      },
+      "recovery": {
+        "command": "uv run --locked python scripts/run_demo.py --backend mock --task mobile_pick --fault first_grasp_failure --seed 42",
+        "exit_code": 0,
+        "finished": "2026-12-29T02:30:38.795673+00:00",
+        "started": "2026-12-29T02:30:38.480232+00:00",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout": "8f1dbe9f93affd07abf77dbfc414efca7739d4a9dac46a706917542b620cc32a"
+      },
+      "sdk": {
+        "command": ".venv/bin/python -B research/r37/sdk.py",
+        "exit_code": 0,
+        "finished": "2026-12-29T02:32:17.008734+00:00",
+        "started": "2026-12-29T02:32:07.651345+00:00",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout": "5f5945889e66c1eb196d35cb0053a148444c8d65f58c11bf383adc3dc294eeeb"
+      },
+      "sync": {
+        "command": "uv sync --locked",
+        "exit_code": 0,
+        "finished": "2026-12-29T02:29:13.847961+00:00",
+        "started": "2026-12-29T02:29:13.782464+00:00",
+        "stderr": "65e1cb88c146f47bd3880903a09b24beb2ac4d98e639bd3b06158b6b8c051ee5",
+        "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "tests": {
+        "command": "uv run --locked pytest -q -rs",
+        "exit_code": 0,
+        "finished": "2026-12-29T02:30:37.081052+00:00",
+        "started": "2026-12-29T02:29:14.462825+00:00",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout": "b8463357b5a80802479fbd6794a003629c225c9deea2b778caad87c3f376ce56"
+      }
+    },
+    "skipped": 7
+  },
+  "totals": {
+    "camera_drops": 1106,
+    "candidate_moves": 35,
+    "h1": 19446,
+    "original_move_drives": 33,
+    "placements": 9,
+    "protected_extra": 1,
+    "public_frames": 20817,
+    "selected": 19686,
+    "sent": 554,
+    "withdrawn": 6
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "A2_CF_geometry_digest": "c3e40dea8b574d69a9e0ff42bd48c1d470f431c258668935f4124ba73e8d1843",
+  "H1_fail_possible": {
+    "RELEASE": 4
+  },
+  "H1_win_exposed": {
+    "RELEASE": 7,
+    "WAIT": 11
+  },
+  "age_sha256": "2917c8220a97912e13938390ad67979ef900dd30ea4f28ff4b6f873ed44cd06c",
+  "categories": {
+    "H1_fail_action_changed_before_failure": 4,
+    "H1_fail_no_diff": 6,
+    "H1_win_action_changed_risk": 18,
+    "H1_win_no_diff": 7,
+    "not_reconstructible_pre_origin": 1
+  },
+  "changed_by_policy": {
+    "H2_D2_only": 22,
+    "H2_full": 22
+  },
+  "csv_sha256": "77d6d0b7c27eab9344c26f7e3ee89802fcc3dcd64e6db0e532532e8931954d39",
+  "match_rows": 28,
+  "scope": "Recount of the A export only. No new replay, outcomes or pilot labels.",
+  "source": "a614740bacc8ec641f329bbf538db3e7d5f4ccd5"
+}

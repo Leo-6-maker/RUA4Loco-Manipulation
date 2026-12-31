@@ -1,0 +1,295 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" width="1216" height="641" viewBox="0 0 1216 641" aria-labelledby="title desc">
+<title id="title">D 批 · 42 秒安全物理交付</title>
+<desc id="desc">每行是一次四臂配对。左侧为原始判定，右侧给出已证分差和第一次放置额外干预时的可比性。</desc>
+<style>text{font-family:"Microsoft YaHei","Noto Sans CJK SC","PingFang SC",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect x="0" y="0" width="1216" height="641" rx="0" fill="#ffffff"/>
+<rect x="0" y="0" width="1216" height="6" rx="0" fill="#046853"/>
+<text x="36" y="39" fill="#046853" font-size="16" font-weight="700" text-anchor="start">RUA   /   R37     ·     开发     /     8 区组  ×  4 臂</text>
+<text x="36" y="83" fill="#152e42" font-size="31" font-weight="700" text-anchor="start">D 批 · 42 秒安全物理交付</text>
+<text x="1180" y="38" fill="#476478" font-size="15" font-weight="500" text-anchor="end">Go2-X5    ·    G1    /    H1    /    XR    /    R1</text>
+<text x="1180" y="82" fill="#152e42" font-size="17" font-weight="600" text-anchor="end">已启动 32 / 32 格</text>
+<path d="M36,104L1180,104" stroke="#cddce4" stroke-width="1" fill="none"/>
+<text x="36" y="139" fill="#152e42" font-size="17" font-weight="700" text-anchor="start">输入条件</text>
+<text x="36" y="180" fill="#476478" font-size="14" font-weight="400" text-anchor="start">区组</text>
+<text x="110" y="180" fill="#476478" font-size="14" font-weight="400" text-anchor="start">模板</text>
+<text x="172" y="180" fill="#476478" font-size="14" font-weight="400" text-anchor="start">时延</text>
+<text x="662" y="138" fill="#152e42" font-size="17" font-weight="700" text-anchor="start">C3 减对照的已证分差及初次介入条件</text>
+<text x="275" y="138" fill="#152e42" font-size="15" font-weight="700" text-anchor="middle">C0  原策略</text>
+<text x="275" y="181" fill="#152e42" font-size="25" font-weight="700" text-anchor="middle">5/8</text>
+<text x="744" y="180" fill="#476478" font-size="16" font-weight="600" text-anchor="middle">C3 − C0</text>
+<text x="380" y="138" fill="#152e42" font-size="15" font-weight="700" text-anchor="middle">C1  五次上限</text>
+<text x="380" y="181" fill="#152e42" font-size="25" font-weight="700" text-anchor="middle">4/8</text>
+<text x="915" y="180" fill="#476478" font-size="16" font-weight="600" text-anchor="middle">C3 − C1</text>
+<text x="485" y="138" fill="#152e42" font-size="15" font-weight="700" text-anchor="middle">C2  单步停滞</text>
+<text x="485" y="181" fill="#152e42" font-size="25" font-weight="700" text-anchor="middle">6/8</text>
+<text x="1086" y="180" fill="#476478" font-size="16" font-weight="600" text-anchor="middle">C3 − C2</text>
+<text x="590" y="138" fill="#046853" font-size="15" font-weight="700" text-anchor="middle">C3  参考余量</text>
+<text x="590" y="181" fill="#046853" font-size="25" font-weight="700" text-anchor="middle">5/8</text>
+<path d="M36,195L1180,195" stroke="#cddce4" stroke-width="1" fill="none"/>
+<rect x="29" y="204" width="1158" height="36" rx="0" fill="#f5f8fa"/>
+<text x="36" y="228" fill="#152e42" font-size="16" font-weight="700" text-anchor="start">D01</text>
+<text x="111" y="228" fill="#152e42" font-size="15" font-weight="400" text-anchor="start">F2</text>
+<text x="172" y="228" fill="#476478" font-size="14" font-weight="400" text-anchor="start">0 ms</text>
+<g><title>D01 / C0   #3  未知   refusal_short_window   unrecoverable_time_infeasible_b</title>
+<rect x="229" y="207" width="92" height="30" rx="4" fill="#fff0d2"/>
+<text x="275" y="227" fill="#885915" font-size="15" font-weight="600" text-anchor="middle">未知</text>
+</g>
+<g><title>D01 / C1   #1  交付   delivered   NA</title>
+<rect x="334" y="207" width="92" height="30" rx="4" fill="#dcf2e9"/>
+<text x="380" y="227" fill="#046853" font-size="15" font-weight="600" text-anchor="middle">交付</text>
+<rect x="411" y="218" width="8" height="8" rx="2" fill="#355caa"/>
+</g>
+<g><title>D01 / C2   #2  交付   delivered   NA</title>
+<rect x="439" y="207" width="92" height="30" rx="4" fill="#dcf2e9"/>
+<text x="485" y="227" fill="#046853" font-size="15" font-weight="600" text-anchor="middle">交付</text>
+<rect x="516" y="218" width="8" height="8" rx="2" fill="#355caa"/>
+</g>
+<g><title>D01 / C3   #4  交付   delivered   NA</title>
+<rect x="544" y="207" width="92" height="30" rx="4" fill="#dcf2e9"/>
+<text x="590" y="227" fill="#046853" font-size="15" font-weight="600" text-anchor="middle">交付</text>
+<rect x="621" y="218" width="8" height="8" rx="2" fill="#355caa"/>
+</g>
+<g><title>C3 vs C0 · unknown · 首次额外干预 21550 ms · 物理首差 70 ms</title>
+<text x="670" y="228" fill="#046853" font-size="16" font-weight="700" text-anchor="start">+1</text>
+<text x="708" y="228" fill="#476478" font-size="14" font-weight="400" text-anchor="start">物理先分叉</text>
+</g>
+<g><title>C3 vs C1 · both_delivered · 首次额外干预 21550 ms · 物理首差 21570 ms</title>
+<text x="841" y="228" fill="#476478" font-size="16" font-weight="700" text-anchor="start">0</text>
+<text x="879" y="228" fill="#355caa" font-size="14" font-weight="400" text-anchor="start">同输入异选</text>
+</g>
+<g><title>C3 vs C2 · both_delivered · 首次额外干预 21550 ms · 物理首差 24310 ms</title>
+<text x="1012" y="228" fill="#476478" font-size="16" font-weight="700" text-anchor="start">0</text>
+<text x="1050" y="228" fill="#476478" font-size="14" font-weight="400" text-anchor="start">同输入同选</text>
+</g>
+<text x="36" y="265" fill="#152e42" font-size="16" font-weight="700" text-anchor="start">D02</text>
+<text x="111" y="265" fill="#152e42" font-size="15" font-weight="400" text-anchor="start">F3</text>
+<text x="172" y="265" fill="#476478" font-size="14" font-weight="400" text-anchor="start">40 ms</text>
+<g><title>D02 / C0   #5  未知   refusal_short_window   unrecoverable_time_infeasible_b</title>
+<rect x="229" y="244" width="92" height="30" rx="4" fill="#fff0d2"/>
+<text x="275" y="264" fill="#885915" font-size="15" font-weight="600" text-anchor="middle">未知</text>
+</g>
+<g><title>D02 / C1   #6  未知   refusal_short_window   unrecoverable_time_infeasible_b</title>
+<rect x="334" y="244" width="92" height="30" rx="4" fill="#fff0d2"/>
+<text x="380" y="264" fill="#885915" font-size="15" font-weight="600" text-anchor="middle">未知</text>
+</g>
+<g><title>D02 / C2   #8  未知   refusal_short_window   unrecoverable_time_infeasible_b</title>
+<rect x="439" y="244" width="92" height="30" rx="4" fill="#fff0d2"/>
+<text x="485" y="264" fill="#885915" font-size="15" font-weight="600" text-anchor="middle">未知</text>
+</g>
+<g><title>D02 / C3   #7  未知   refusal_short_window   unrecoverable_time_infeasible_b</title>
+<rect x="544" y="244" width="92" height="30" rx="4" fill="#fff0d2"/>
+<text x="590" y="264" fill="#885915" font-size="15" font-weight="600" text-anchor="middle">未知</text>
+</g>
+<g><title>C3 vs C0 · unknown · 首次额外干预 NA ms · 物理首差 3760 ms</title>
+<text x="670" y="265" fill="#476478" font-size="16" font-weight="700" text-anchor="start">0</text>
+<text x="708" y="265" fill="#476478" font-size="14" font-weight="400" text-anchor="start">未介入</text>
+</g>
+<g><title>C3 vs C1 · unknown · 首次额外干预 NA ms · 物理首差 184 ms</title>
+<text x="841" y="265" fill="#476478" font-size="16" font-weight="700" text-anchor="start">0</text>
+<text x="879" y="265" fill="#476478" font-size="14" font-weight="400" text-anchor="start">未介入</text>
+</g>
+<g><title>C3 vs C2 · unknown · 首次额外干预 NA ms · 物理首差 90 ms</title>
+<text x="1012" y="265" fill="#476478" font-size="16" font-weight="700" text-anchor="start">0</text>
+<text x="1050" y="265" fill="#476478" font-size="14" font-weight="400" text-anchor="start">未介入</text>
+</g>
+<rect x="29" y="278" width="1158" height="36" rx="0" fill="#f5f8fa"/>
+<text x="36" y="302" fill="#152e42" font-size="16" font-weight="700" text-anchor="start">D03</text>
+<text x="111" y="302" fill="#152e42" font-size="15" font-weight="400" text-anchor="start">F4</text>
+<text x="172" y="302" fill="#476478" font-size="14" font-weight="400" text-anchor="start">0 ms</text>
+<g><title>D03 / C0   #10  交付   delivered   NA</title>
+<rect x="229" y="281" width="92" height="30" rx="4" fill="#dcf2e9"/>
+<text x="275" y="301" fill="#046853" font-size="15" font-weight="600" text-anchor="middle">交付</text>
+</g>
+<g><title>D03 / C1   #12  交付   delivered   NA</title>
+<rect x="334" y="281" width="92" height="30" rx="4" fill="#dcf2e9"/>
+<text x="380" y="301" fill="#046853" font-size="15" font-weight="600" text-anchor="middle">交付</text>
+</g>
+<g><title>D03 / C2   #11  交付   delivered   NA</title>
+<rect x="439" y="281" width="92" height="30" rx="4" fill="#dcf2e9"/>
+<text x="485" y="301" fill="#046853" font-size="15" font-weight="600" text-anchor="middle">交付</text>
+</g>
+<g><title>D03 / C3   #9  交付   delivered   NA</title>
+<rect x="544" y="281" width="92" height="30" rx="4" fill="#dcf2e9"/>
+<text x="590" y="301" fill="#046853" font-size="15" font-weight="600" text-anchor="middle">交付</text>
+</g>
+<g><title>C3 vs C0 · both_delivered · 首次额外干预 NA ms · 物理首差 5120 ms</title>
+<text x="670" y="302" fill="#476478" font-size="16" font-weight="700" text-anchor="start">0</text>
+<text x="708" y="302" fill="#476478" font-size="14" font-weight="400" text-anchor="start">未介入</text>
+</g>
+<g><title>C3 vs C1 · both_delivered · 首次额外干预 NA ms · 物理首差 5120 ms</title>
+<text x="841" y="302" fill="#476478" font-size="16" font-weight="700" text-anchor="start">0</text>
+<text x="879" y="302" fill="#476478" font-size="14" font-weight="400" text-anchor="start">未介入</text>
+</g>
+<g><title>C3 vs C2 · both_delivered · 首次额外干预 NA ms · 物理首差 5120 ms</title>
+<text x="1012" y="302" fill="#476478" font-size="16" font-weight="700" text-anchor="start">0</text>
+<text x="1050" y="302" fill="#476478" font-size="14" font-weight="400" text-anchor="start">未介入</text>
+</g>
+<text x="36" y="339" fill="#152e42" font-size="16" font-weight="700" text-anchor="start">D04</text>
+<text x="111" y="339" fill="#152e42" font-size="15" font-weight="400" text-anchor="start">F2</text>
+<text x="172" y="339" fill="#476478" font-size="14" font-weight="400" text-anchor="start">40 ms</text>
+<g><title>D04 / C0   #16  交付   delivered   NA</title>
+<rect x="229" y="318" width="92" height="30" rx="4" fill="#dcf2e9"/>
+<text x="275" y="338" fill="#046853" font-size="15" font-weight="600" text-anchor="middle">交付</text>
+</g>
+<g><title>D04 / C1   #15  交付   delivered   NA</title>
+<rect x="334" y="318" width="92" height="30" rx="4" fill="#dcf2e9"/>
+<text x="380" y="338" fill="#046853" font-size="15" font-weight="600" text-anchor="middle">交付</text>
+<rect x="411" y="329" width="8" height="8" rx="2" fill="#355caa"/>
+</g>
+<g><title>D04 / C2   #13  交付   delivered   NA</title>
+<rect x="439" y="318" width="92" height="30" rx="4" fill="#dcf2e9"/>
+<text x="485" y="338" fill="#046853" font-size="15" font-weight="600" text-anchor="middle">交付</text>
+<rect x="516" y="329" width="8" height="8" rx="2" fill="#355caa"/>
+</g>
+<g><title>D04 / C3   #14  交付   delivered   NA</title>
+<rect x="544" y="318" width="92" height="30" rx="4" fill="#dcf2e9"/>
+<text x="590" y="338" fill="#046853" font-size="15" font-weight="600" text-anchor="middle">交付</text>
+<rect x="621" y="329" width="8" height="8" rx="2" fill="#355caa"/>
+</g>
+<g><title>C3 vs C0 · both_delivered · 首次额外干预 36180 ms · 物理首差 150 ms</title>
+<text x="670" y="339" fill="#476478" font-size="16" font-weight="700" text-anchor="start">0</text>
+<text x="708" y="339" fill="#476478" font-size="14" font-weight="400" text-anchor="start">物理先分叉</text>
+</g>
+<g><title>C3 vs C1 · both_delivered · 首次额外干预 36180 ms · 物理首差 2830 ms</title>
+<text x="841" y="339" fill="#476478" font-size="16" font-weight="700" text-anchor="start">0</text>
+<text x="879" y="339" fill="#476478" font-size="14" font-weight="400" text-anchor="start">物理先分叉</text>
+</g>
+<g><title>C3 vs C2 · both_delivered · 首次额外干预 36180 ms · 物理首差 2830 ms</title>
+<text x="1012" y="339" fill="#476478" font-size="16" font-weight="700" text-anchor="start">0</text>
+<text x="1050" y="339" fill="#476478" font-size="14" font-weight="400" text-anchor="start">物理先分叉</text>
+</g>
+<rect x="29" y="352" width="1158" height="36" rx="0" fill="#f5f8fa"/>
+<text x="36" y="376" fill="#152e42" font-size="16" font-weight="700" text-anchor="start">D05</text>
+<text x="111" y="376" fill="#152e42" font-size="15" font-weight="400" text-anchor="start">F1</text>
+<text x="172" y="376" fill="#476478" font-size="14" font-weight="400" text-anchor="start">0 ms</text>
+<g><title>D05 / C0   #17  交付   delivered   NA</title>
+<rect x="229" y="355" width="92" height="30" rx="4" fill="#dcf2e9"/>
+<text x="275" y="375" fill="#046853" font-size="15" font-weight="600" text-anchor="middle">交付</text>
+</g>
+<g><title>D05 / C1   #18  交付   delivered   NA</title>
+<rect x="334" y="355" width="92" height="30" rx="4" fill="#dcf2e9"/>
+<text x="380" y="375" fill="#046853" font-size="15" font-weight="600" text-anchor="middle">交付</text>
+</g>
+<g><title>D05 / C2   #20  交付   delivered   NA</title>
+<rect x="439" y="355" width="92" height="30" rx="4" fill="#dcf2e9"/>
+<text x="485" y="375" fill="#046853" font-size="15" font-weight="600" text-anchor="middle">交付</text>
+</g>
+<g><title>D05 / C3   #19  交付   delivered   NA</title>
+<rect x="544" y="355" width="92" height="30" rx="4" fill="#dcf2e9"/>
+<text x="590" y="375" fill="#046853" font-size="15" font-weight="600" text-anchor="middle">交付</text>
+</g>
+<g><title>C3 vs C0 · both_delivered · 首次额外干预 NA ms · 物理首差 NA ms</title>
+<text x="670" y="376" fill="#476478" font-size="16" font-weight="700" text-anchor="start">0</text>
+<text x="708" y="376" fill="#476478" font-size="14" font-weight="400" text-anchor="start">未介入</text>
+</g>
+<g><title>C3 vs C1 · both_delivered · 首次额外干预 NA ms · 物理首差 10380 ms</title>
+<text x="841" y="376" fill="#476478" font-size="16" font-weight="700" text-anchor="start">0</text>
+<text x="879" y="376" fill="#476478" font-size="14" font-weight="400" text-anchor="start">未介入</text>
+</g>
+<g><title>C3 vs C2 · both_delivered · 首次额外干预 NA ms · 物理首差 1370 ms</title>
+<text x="1012" y="376" fill="#476478" font-size="16" font-weight="700" text-anchor="start">0</text>
+<text x="1050" y="376" fill="#476478" font-size="14" font-weight="400" text-anchor="start">未介入</text>
+</g>
+<text x="36" y="413" fill="#152e42" font-size="16" font-weight="700" text-anchor="start">D06</text>
+<text x="111" y="413" fill="#152e42" font-size="15" font-weight="400" text-anchor="start">SL</text>
+<text x="172" y="413" fill="#476478" font-size="14" font-weight="400" text-anchor="start">40 ms</text>
+<g><title>D06 / C0   #23  未知   refusal_short_window   unrecoverable_time_infeasible_b</title>
+<rect x="229" y="392" width="92" height="30" rx="4" fill="#fff0d2"/>
+<text x="275" y="412" fill="#885915" font-size="15" font-weight="600" text-anchor="middle">未知</text>
+</g>
+<g><title>D06 / C1   #21  未知   refusal_short_window   unrecoverable_time_infeasible_b</title>
+<rect x="334" y="392" width="92" height="30" rx="4" fill="#fff0d2"/>
+<text x="380" y="412" fill="#885915" font-size="15" font-weight="600" text-anchor="middle">未知</text>
+</g>
+<g><title>D06 / C2   #22  未知   refusal_short_window   unrecoverable_time_infeasible_b</title>
+<rect x="439" y="392" width="92" height="30" rx="4" fill="#fff0d2"/>
+<text x="485" y="412" fill="#885915" font-size="15" font-weight="600" text-anchor="middle">未知</text>
+</g>
+<g><title>D06 / C3   #24  未知   refusal_short_window   unrecoverable_time_infeasible_b</title>
+<rect x="544" y="392" width="92" height="30" rx="4" fill="#fff0d2"/>
+<text x="590" y="412" fill="#885915" font-size="15" font-weight="600" text-anchor="middle">未知</text>
+</g>
+<g><title>C3 vs C0 · unknown · 首次额外干预 NA ms · 物理首差 NA ms</title>
+<text x="670" y="413" fill="#476478" font-size="16" font-weight="700" text-anchor="start">0</text>
+<text x="708" y="413" fill="#476478" font-size="14" font-weight="400" text-anchor="start">未介入</text>
+</g>
+<g><title>C3 vs C1 · unknown · 首次额外干预 NA ms · 物理首差 15780 ms</title>
+<text x="841" y="413" fill="#476478" font-size="16" font-weight="700" text-anchor="start">0</text>
+<text x="879" y="413" fill="#476478" font-size="14" font-weight="400" text-anchor="start">未介入</text>
+</g>
+<g><title>C3 vs C2 · unknown · 首次额外干预 NA ms · 物理首差 NA ms</title>
+<text x="1012" y="413" fill="#476478" font-size="16" font-weight="700" text-anchor="start">0</text>
+<text x="1050" y="413" fill="#476478" font-size="14" font-weight="400" text-anchor="start">未介入</text>
+</g>
+<rect x="29" y="426" width="1158" height="36" rx="0" fill="#f5f8fa"/>
+<text x="36" y="450" fill="#152e42" font-size="16" font-weight="700" text-anchor="start">D07</text>
+<text x="111" y="450" fill="#152e42" font-size="15" font-weight="400" text-anchor="start">F6</text>
+<text x="172" y="450" fill="#476478" font-size="14" font-weight="400" text-anchor="start">0 ms</text>
+<g><title>D07 / C0   #28  交付   delivered   NA</title>
+<rect x="229" y="429" width="92" height="30" rx="4" fill="#dcf2e9"/>
+<text x="275" y="449" fill="#046853" font-size="15" font-weight="600" text-anchor="middle">交付</text>
+</g>
+<g><title>D07 / C1   #27  未知   refusal_short_window   unrecoverable_time_infeasible_b</title>
+<rect x="334" y="429" width="92" height="30" rx="4" fill="#fff0d2"/>
+<text x="380" y="449" fill="#885915" font-size="15" font-weight="600" text-anchor="middle">未知</text>
+<rect x="411" y="440" width="8" height="8" rx="2" fill="#355caa"/>
+</g>
+<g><title>D07 / C2   #25  交付   delivered   NA</title>
+<rect x="439" y="429" width="92" height="30" rx="4" fill="#dcf2e9"/>
+<text x="485" y="449" fill="#046853" font-size="15" font-weight="600" text-anchor="middle">交付</text>
+<rect x="516" y="440" width="8" height="8" rx="2" fill="#355caa"/>
+</g>
+<g><title>D07 / C3   #26  未知   refusal_short_window   unrecoverable_drop_off_table</title>
+<rect x="544" y="429" width="92" height="30" rx="4" fill="#fff0d2"/>
+<text x="590" y="449" fill="#885915" font-size="15" font-weight="600" text-anchor="middle">未知</text>
+</g>
+<g><title>C3 vs C0 · unknown · 首次额外干预 NA ms · 物理首差 50 ms</title>
+<text x="670" y="450" fill="#a53b20" font-size="16" font-weight="700" text-anchor="start">−1</text>
+<text x="708" y="450" fill="#476478" font-size="14" font-weight="400" text-anchor="start">未介入</text>
+</g>
+<g><title>C3 vs C1 · unknown · 首次额外干预 36560 ms · 物理首差 50 ms</title>
+<text x="841" y="450" fill="#476478" font-size="16" font-weight="700" text-anchor="start">0</text>
+<text x="879" y="450" fill="#476478" font-size="14" font-weight="400" text-anchor="start">超出共窗</text>
+</g>
+<g><title>C3 vs C2 · unknown · 首次额外干预 21070 ms · 物理首差 16974 ms</title>
+<text x="1012" y="450" fill="#a53b20" font-size="16" font-weight="700" text-anchor="start">−1</text>
+<text x="1050" y="450" fill="#476478" font-size="14" font-weight="400" text-anchor="start">物理先分叉</text>
+</g>
+<text x="36" y="487" fill="#152e42" font-size="16" font-weight="700" text-anchor="start">D08</text>
+<text x="111" y="487" fill="#152e42" font-size="15" font-weight="400" text-anchor="start">F4</text>
+<text x="172" y="487" fill="#476478" font-size="14" font-weight="400" text-anchor="start">40 ms</text>
+<g><title>D08 / C0   #30  交付   delivered   NA</title>
+<rect x="229" y="466" width="92" height="30" rx="4" fill="#dcf2e9"/>
+<text x="275" y="486" fill="#046853" font-size="15" font-weight="600" text-anchor="middle">交付</text>
+</g>
+<g><title>D08 / C1   #32  未知   refusal_short_window   unrecoverable_time_infeasible_b</title>
+<rect x="334" y="466" width="92" height="30" rx="4" fill="#fff0d2"/>
+<text x="380" y="486" fill="#885915" font-size="15" font-weight="600" text-anchor="middle">未知</text>
+</g>
+<g><title>D08 / C2   #31  交付   delivered   NA</title>
+<rect x="439" y="466" width="92" height="30" rx="4" fill="#dcf2e9"/>
+<text x="485" y="486" fill="#046853" font-size="15" font-weight="600" text-anchor="middle">交付</text>
+<rect x="516" y="477" width="8" height="8" rx="2" fill="#355caa"/>
+</g>
+<g><title>D08 / C3   #29  交付   delivered   NA</title>
+<rect x="544" y="466" width="92" height="30" rx="4" fill="#dcf2e9"/>
+<text x="590" y="486" fill="#046853" font-size="15" font-weight="600" text-anchor="middle">交付</text>
+</g>
+<g><title>C3 vs C0 · both_delivered · 首次额外干预 NA ms · 物理首差 150 ms</title>
+<text x="670" y="487" fill="#476478" font-size="16" font-weight="700" text-anchor="start">0</text>
+<text x="708" y="487" fill="#476478" font-size="14" font-weight="400" text-anchor="start">未介入</text>
+</g>
+<g><title>C3 vs C1 · unknown · 首次额外干预 NA ms · 物理首差 150 ms</title>
+<text x="841" y="487" fill="#046853" font-size="16" font-weight="700" text-anchor="start">+1</text>
+<text x="879" y="487" fill="#476478" font-size="14" font-weight="400" text-anchor="start">未介入</text>
+</g>
+<g><title>C3 vs C2 · both_delivered · 首次额外干预 32220 ms · 物理首差 3870 ms</title>
+<text x="1012" y="487" fill="#476478" font-size="16" font-weight="700" text-anchor="start">0</text>
+<text x="1050" y="487" fill="#476478" font-size="14" font-weight="400" text-anchor="start">物理先分叉</text>
+</g>
+<path d="M36,508L1180,508" stroke="#cddce4" stroke-width="1" fill="none"/>
+<rect x="37" y="531" width="9" height="9" rx="2" fill="#355caa"/>
+<text x="57" y="541" fill="#152e42" font-size="15" font-weight="400" text-anchor="start">发生额外等待或转放手。未介入表示两臂都没改变放置动作。时延为额外 XR 延迟。</text>
+<text x="36" y="571" fill="#152e42" font-size="15" font-weight="400" text-anchor="start">仅交付记 1 分。未知与未启动保留在分母，分差不能直接当作救回。星号表示交付但缺少符合标准的物理撤离。</text>
+<text x="36" y="601" fill="#476478" font-size="15" font-weight="400" text-anchor="start">同输入只核对该拍观测、特征和近期命令。两臂按各自时钟冷启动，未证明全部隐状态一致。</text>
+</svg>

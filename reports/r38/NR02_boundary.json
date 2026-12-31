@@ -1,0 +1,409 @@
+[
+  {
+    "actual_decision": 3220,
+    "actual_verification_phase": 3185,
+    "arm": "REC",
+    "at42": 0,
+    "busy_spans_cid_start_end_exclusive": [
+      [
+        1126,
+        3061,
+        3132
+      ],
+      [
+        1127,
+        3139,
+        3185
+      ]
+    ],
+    "checks": [
+      {
+        "active": 1126,
+        "busy": 1,
+        "measured_b": true,
+        "measured_pad": 0,
+        "source": 3058,
+        "tcp_height_mm": 559.6023563918149,
+        "tick": 3061,
+        "true_xy_mm": 5.118513455294384,
+        "visible_speed_mm_s": 6.659994962975419,
+        "visible_xy_mm": 6.882887109225229
+      },
+      {
+        "active": 1126,
+        "busy": 1,
+        "measured_b": true,
+        "measured_pad": 2,
+        "source": 3066,
+        "tcp_height_mm": 566.624385597504,
+        "tick": 3069,
+        "true_xy_mm": 43.31357043717602,
+        "visible_speed_mm_s": 685.2194487124034,
+        "visible_xy_mm": 18.425791077545917
+      },
+      {
+        "active": 1126,
+        "busy": 1,
+        "measured_b": true,
+        "measured_pad": 0,
+        "source": 3117,
+        "tcp_height_mm": 599.040898514946,
+        "tick": 3120,
+        "true_xy_mm": 67.46434050204951,
+        "visible_speed_mm_s": 7.566046251017133,
+        "visible_xy_mm": 69.83797133102517
+      },
+      {
+        "active": 1126,
+        "busy": 0,
+        "measured_b": true,
+        "measured_pad": 0,
+        "source": 3128,
+        "tcp_height_mm": 600.5425987869075,
+        "tick": 3132,
+        "true_xy_mm": 67.46172019307326,
+        "visible_speed_mm_s": 4.8747462681673355,
+        "visible_xy_mm": 66.47160044025459
+      },
+      {
+        "active": 1127,
+        "busy": 0,
+        "measured_b": true,
+        "measured_pad": 0,
+        "source": 3182,
+        "tcp_height_mm": 622.2815339821901,
+        "tick": 3185,
+        "true_xy_mm": 67.46143194765595,
+        "visible_speed_mm_s": 9.587189576983357,
+        "visible_xy_mm": 66.01820064677041
+      },
+      {
+        "active": 1127,
+        "busy": 0,
+        "measured_b": true,
+        "measured_pad": 0,
+        "source": 3217,
+        "tcp_height_mm": 624.4239007715317,
+        "tick": 3220,
+        "true_xy_mm": 67.46143193704461,
+        "visible_speed_mm_s": 7.444385809940936,
+        "visible_xy_mm": 63.24666326969676
+      }
+    ],
+    "dual_full_drain": true,
+    "final_observations": [
+      {
+        "active": 1139,
+        "busy": 0,
+        "measured_b": false,
+        "measured_pad": 3,
+        "source": 4151,
+        "tcp_height_mm": 544.0339368272013,
+        "tick": 4154,
+        "true_xy_mm": 10.644891066713638,
+        "visible_speed_mm_s": 14.587689890651273,
+        "visible_xy_mm": 9.709703882142808
+      },
+      {
+        "active": 1139,
+        "busy": 0,
+        "measured_b": false,
+        "measured_pad": 3,
+        "source": 4157,
+        "tcp_height_mm": 543.7143164253956,
+        "tick": 4160,
+        "true_xy_mm": 10.707280229937679,
+        "visible_speed_mm_s": 14.172102351066815,
+        "visible_xy_mm": 4.843530964106829
+      },
+      {
+        "active": 1140,
+        "busy": 1,
+        "measured_b": false,
+        "measured_pad": 3,
+        "source": 4158,
+        "tcp_height_mm": 543.6931205593298,
+        "tick": 4161,
+        "true_xy_mm": 10.575602166069153,
+        "visible_speed_mm_s": 9.10236612055001,
+        "visible_xy_mm": 12.63342854766485
+      },
+      {
+        "active": 1140,
+        "busy": 1,
+        "measured_b": false,
+        "measured_pad": 3,
+        "source": 4177,
+        "tcp_height_mm": 540.942112215038,
+        "tick": 4180,
+        "true_xy_mm": 6.109253139269523,
+        "visible_speed_mm_s": 34.05753469990676,
+        "visible_xy_mm": 4.370385247627211
+      },
+      {
+        "active": 1140,
+        "busy": 1,
+        "measured_b": false,
+        "measured_pad": 3,
+        "source": 4196,
+        "tcp_height_mm": 536.4314705784343,
+        "tick": 4199,
+        "true_xy_mm": 1.725144459864582,
+        "visible_speed_mm_s": 34.793766177685434,
+        "visible_xy_mm": 4.528820238629271
+      },
+      {
+        "active": 1140,
+        "busy": 1,
+        "measured_b": false,
+        "measured_pad": 3,
+        "source": 4197,
+        "tcp_height_mm": 536.2856765043539,
+        "tick": 4200,
+        "true_xy_mm": 1.5380710919847103,
+        "visible_speed_mm_s": 29.02512960946591,
+        "visible_xy_mm": 2.038533139812876
+      },
+      {
+        "active": 1140,
+        "busy": 0,
+        "measured_b": false,
+        "measured_pad": 3,
+        "source": 4202,
+        "tcp_height_mm": 535.7040109615733,
+        "tick": 4205,
+        "true_xy_mm": 0.6830787292714677,
+        "visible_speed_mm_s": 26.783962122117714,
+        "visible_xy_mm": 6.289093410300246
+      }
+    ],
+    "first_b_in_drain_ms": 42240,
+    "first_free_tick_in_drain": 4205,
+    "first_idle_after_onset": 3132,
+    "first_visible_excursion": 3069,
+    "first_wrench_tick": 3061,
+    "last_200ms": {
+      "dual_no_support": 100,
+      "frames": 100,
+      "speed_peak_mm_s": 38.79068253733314,
+      "xy_end_mm": 1.5736306585980437,
+      "xy_le_15": 100,
+      "xy_peak_mm": 6.109253139269523
+    },
+    "last_drive_ms": 41600,
+    "last_proposal": {
+      "action": "KEEP",
+      "activity": [
+        {
+          "active": 4046,
+          "cid": 1139,
+          "sent": 4044
+        }
+      ],
+      "candidate": [
+        1.0,
+        1140.0,
+        4.0,
+        0.026988090008791852,
+        -0.0031215206188721354,
+        -0.02034920839944177,
+        0.45,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "confirmed": 1,
+      "default": "DESCEND_PLACE",
+      "epoch": 4,
+      "estimate": {
+        "accumulated": 117.93542001344727,
+        "accumulated_loss": 50.63458441758141,
+        "bottom": 11.269724765179776,
+        "lower": 26.41699878353502,
+        "old_increment": 117.93542001344727,
+        "projected": 46.41699878353502,
+        "retreat": 117.4007916005582,
+        "upper": 51.41699878353502,
+        "wrist": 39.907356552873864
+      },
+      "goal": 1,
+      "iters": 1,
+      "method_action": "KEEP",
+      "now": {
+        "consecutive": 10,
+        "dual_proxy": true,
+        "progress": 67.30083559586586,
+        "support_proxy": true,
+        "usable": true,
+        "wait_age": 0,
+        "xy": 9.709703882142808,
+        "z": 14.03393682720122
+      },
+      "placement": 2,
+      "ready": true,
+      "sent": 1,
+      "source": 4151,
+      "step_hash": "c4b5d28faa2823ab603dbf40c40d70931c58ead302cb814d9aaf524452e4345b",
+      "tick": 4154,
+      "wait_count": 0,
+      "wait_start": null
+    },
+    "last_rx_tick": 4160,
+    "last_sent_tick": 4159,
+    "last_tick_with_nominal_budget": 3120,
+    "recovery_spans_cid_start_end_exclusive": [
+      [
+        1129,
+        3235,
+        3362
+      ],
+      [
+        1130,
+        3369,
+        3449
+      ],
+      [
+        1131,
+        3458,
+        3565
+      ],
+      [
+        1133,
+        3572,
+        3616
+      ],
+      [
+        1135,
+        3666,
+        3786
+      ],
+      [
+        1136,
+        3793,
+        3837
+      ],
+      [
+        1137,
+        3845,
+        3972
+      ],
+      [
+        1138,
+        3979,
+        4038
+      ],
+      [
+        1139,
+        4046,
+        4154
+      ],
+      [
+        1140,
+        4161,
+        4205
+      ]
+    ],
+    "relift_ms": 37566,
+    "run_id": "a804c268c47cce9be8514140"
+  },
+  {
+    "actual_decision": 3220,
+    "actual_verification_phase": 3185,
+    "arm": "C2",
+    "at42": 0,
+    "busy_spans_cid_start_end_exclusive": [
+      [
+        1126,
+        3061,
+        3132
+      ],
+      [
+        1127,
+        3139,
+        3185
+      ]
+    ],
+    "checks": [
+      {
+        "active": 1126,
+        "busy": 1,
+        "measured_b": true,
+        "measured_pad": 0,
+        "source": 3058,
+        "tcp_height_mm": 559.6724757796022,
+        "tick": 3061,
+        "true_xy_mm": 5.161387739929347,
+        "visible_speed_mm_s": 6.659995165453307,
+        "visible_xy_mm": 6.923856544412746
+      },
+      {
+        "active": 1126,
+        "busy": 1,
+        "measured_b": true,
+        "measured_pad": 2,
+        "source": 3066,
+        "tcp_height_mm": 566.6408566812983,
+        "tick": 3069,
+        "true_xy_mm": 43.32687588676898,
+        "visible_speed_mm_s": 685.2268775910941,
+        "visible_xy_mm": 18.43908833377975
+      },
+      {
+        "active": 1126,
+        "busy": 1,
+        "measured_b": true,
+        "measured_pad": 0,
+        "source": 3117,
+        "tcp_height_mm": 599.1364490422632,
+        "tick": 3120,
+        "true_xy_mm": 67.50004204057265,
+        "visible_speed_mm_s": 7.584057845347934,
+        "visible_xy_mm": 69.87315506996782
+      },
+      {
+        "active": 1126,
+        "busy": 0,
+        "measured_b": true,
+        "measured_pad": 0,
+        "source": 3128,
+        "tcp_height_mm": 600.5851950217071,
+        "tick": 3132,
+        "true_xy_mm": 67.49812587248863,
+        "visible_speed_mm_s": 4.876723721129147,
+        "visible_xy_mm": 66.50771440325502
+      },
+      {
+        "active": 1127,
+        "busy": 0,
+        "measured_b": true,
+        "measured_pad": 0,
+        "source": 3182,
+        "tcp_height_mm": 622.25873537977,
+        "tick": 3185,
+        "true_xy_mm": 67.49791507198626,
+        "visible_speed_mm_s": 9.587189519302719,
+        "visible_xy_mm": 66.05517702377277
+      },
+      {
+        "active": 1127,
+        "busy": 0,
+        "measured_b": true,
+        "measured_pad": 0,
+        "source": 3217,
+        "tcp_height_mm": 624.4843040431857,
+        "tick": 3220,
+        "true_xy_mm": 67.49791506422511,
+        "visible_speed_mm_s": 7.4443858100157705,
+        "visible_xy_mm": 63.28218053327891
+      }
+    ],
+    "first_idle_after_onset": 3132,
+    "first_visible_excursion": 3069,
+    "first_wrench_tick": 3061,
+    "handback_tick": 3226,
+    "last_tick_with_nominal_budget": 3120,
+    "run_id": "50a0d1a9533e8cf40e00ed15"
+  }
+]

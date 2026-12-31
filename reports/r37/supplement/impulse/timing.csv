@@ -1,0 +1,3 @@
+contact_row_offset,steps,free_flags,abs_y_residual_over_1e_10,abs_z_error_over_1e_10,max_abs_y_rest_Ns,max_abs_z_error_m_s,max_abs_y_translation_error_mm
+0,6936,1541,310,310,0.017966073453768907,0.30126221110575496,2.2332136140335024e-13
+1,6936,1552,0,0,6.938893903907228e-18,3.122502256758253e-17,2.2332136140335024e-13

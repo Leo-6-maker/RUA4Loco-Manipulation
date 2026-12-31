@@ -1,0 +1,267 @@
+{
+  "purpose": "CPU-only SDK, in-memory sink, no plant",
+  "first_attempt_sha256": "b0a1ab6b31f0f9fcef09ff20d03ecdf8534d80b8c0c83bfe151c45539674872a",
+  "attempts": [
+    {
+      "kind": "isolated_sdk_memory_only",
+      "plant_starts": 0,
+      "physical_writes": 0,
+      "probe_sha256": "80d3c4523ff1be168d60994d404f115bc0c00d95b0b6cc018d59761b23ca6c00",
+      "adapter_sha256": "faba8af706f1bc63222fc3cfcfc96096be9f94f3d1f4e9893fb34dc61d25b75e",
+      "callbacks": [
+        1
+      ],
+      "memory_dispatches": [],
+      "xr": {
+        "session": "965d379bc281464fa1f0f723dffb20cd",
+        "owners": [
+          "9593b98ddf0d4d7ba6a759be7d9fa409"
+        ],
+        "requests": [
+          {
+            "cid": 1,
+            "epoch": 1,
+            "tool": "move",
+            "payload_sha256": "fd91e24e4e1cc03cc808a4ec6d0a72f0e0a9d7ef9e53af9e9dc924d926254ea4",
+            "request_id": "r35b-965d379bc281464fa1f0f723dffb20cd-1",
+            "owner": "9593b98ddf0d4d7ba6a759be7d9fa409",
+            "attempted": true,
+            "sent": false,
+            "err_code": "",
+            "states": [
+              "running",
+              "failed"
+            ],
+            "terminal": "failed",
+            "completion": "",
+            "correlated": false,
+            "start_ns": 1192229002378,
+            "dispatch_ns": 1192252310242,
+            "local_veto": "arm_busy",
+            "send_end_ns": 1192252328694,
+            "latency_ms": 28.425426,
+            "end_ns": 1192257895088
+          },
+          {
+            "cid": 2,
+            "epoch": 1,
+            "tool": "move",
+            "payload_sha256": "9b29cfd7715a7e7604ab9cc6444714f954e89a34b33d8d66f639a7222c38bd52",
+            "request_id": "r35b-965d379bc281464fa1f0f723dffb20cd-2",
+            "owner": "9593b98ddf0d4d7ba6a759be7d9fa409",
+            "attempted": false,
+            "sent": false,
+            "err_code": "",
+            "states": [
+              "running",
+              "failed"
+            ],
+            "terminal": "failed",
+            "completion": "",
+            "correlated": false,
+            "start_ns": 1192257962572,
+            "latency_ms": 10.122901,
+            "end_ns": 1192268463260
+          }
+        ],
+        "transitions": [],
+        "upstream": {
+          "revision_claim": "6865484ca739228f814a6a1485e0d66db23846c5",
+          "sparse_sha256": "0caf81ea6931dc8dbb6611bca34296f0698f37a0d687cf17985a4e354c884a68",
+          "files": 1123,
+          "revision_proof": "R18/R32 fingerprints and sparse archive; Git history not attested",
+          "modules": {
+            "execution.gateway": "672d6df58370c7dce12c2bee9a3354856f5b5b99b1752a7b0ecf5815fe5fb520",
+            "execution.ipc": "6a087827faeb659dc1daae6c5cdea8048876c7e7b27577e39e7cdbd647024e59",
+            "rap.runtime": "7250f19c7ca3fd35658ec46b77e89ad4e07721e8453d5f0e99d76ac9ed389032",
+            "rap.adapters.mock": "5410cb9c9cc80af1369f447f1ab683ede60a1f34b02374b46a1c66980f8dba85",
+            "cerebellum_robot.gateway_pb2": "4d5ec7abd1a1b98193f902efbec5d7075982e7556c23d05acb0819c339d97103",
+            "rap.model": "7dfe3b018320570c4950fe6b236d140210e3a67b032a271257fd1cb89d0a7018",
+            "rap.server": "ccdc19864c7efbc36fe1cfe0d2cd1dd4d6aa33dafc002808929324ca48336a78",
+            "rap.client": "9bad052e7513bf2197c4b17d96288e57457040ff4efa0cdb8c5923b01c7902cb",
+            "rap.protocol.rap_pb2": "4ccf6f084504535437c306be4be3c62dd9a6eb9e7000f28597df2338ca26193b",
+            "cerebellum_robot.gateway_pb2_grpc": "3bcada7c01588c4c708f532abd421c1fc576c5c1afb66dbbbb862b7f2f1298da",
+            "cerebellum_robot.rap_bindings": "8ebc0df2074a517e6385ce4f58e182566ff17626ef30244433f33f47137fa7a6"
+          },
+          "descriptors": [
+            "459b88260a0773f09fcd1b628616c93664d79f397fa97a2ae11739cf0d9aa434",
+            "cc394844a090d06d172555e6ca2ea1aefd0426224435f1e9b2165e48b096603b"
+          ],
+          "python": "3.12.3",
+          "versions": {
+            "grpcio": "1.86.1",
+            "protobuf": "6.33.6",
+            "numpy": "2.5.5"
+          }
+        },
+        "child_rc": 0
+      },
+      "passed": false,
+      "local_veto": "arm_busy",
+      "error_type": "XRFailure"
+    },
+    {
+      "kind": "isolated_sdk_memory_only",
+      "plant_starts": 0,
+      "physical_writes": 0,
+      "probe_sha256": "2a5d688883624a6d97377afe337baccfae767790809cd86f12ada77558561fa9",
+      "adapter_sha256": "d915a2fcec41ae78a0f9686c2c1888f78c3e790a1a52edb1c0b12329045c194f",
+      "callbacks": [
+        1,
+        2,
+        4
+      ],
+      "memory_dispatches": [
+        2,
+        4
+      ],
+      "xr": {
+        "session": "827daefaefd245c7b947dcb8d2626d6f",
+        "owners": [
+          "5f61754c3ced4278aed8bb160311ce8e",
+          "d19a3e89dfe14273a2cf6979aa88f609"
+        ],
+        "requests": [
+          {
+            "cid": 1,
+            "epoch": 1,
+            "tool": "move",
+            "payload_sha256": "fd91e24e4e1cc03cc808a4ec6d0a72f0e0a9d7ef9e53af9e9dc924d926254ea4",
+            "request_id": "r35b-827daefaefd245c7b947dcb8d2626d6f-1",
+            "owner": "5f61754c3ced4278aed8bb160311ce8e",
+            "attempted": true,
+            "sent": false,
+            "err_code": "",
+            "states": [
+              "running",
+              "running",
+              "succeeded"
+            ],
+            "terminal": "succeeded",
+            "completion": "withdrawn",
+            "correlated": true,
+            "start_ns": 1321815368089,
+            "dispatch_ns": 1321838018817,
+            "local_veto": "arm_busy",
+            "send_end_ns": 1321838031743,
+            "latency_ms": 26.439648,
+            "end_ns": 1321842097481
+          },
+          {
+            "cid": 2,
+            "epoch": 1,
+            "tool": "move",
+            "payload_sha256": "9b29cfd7715a7e7604ab9cc6444714f954e89a34b33d8d66f639a7222c38bd52",
+            "request_id": "r35b-827daefaefd245c7b947dcb8d2626d6f-2",
+            "owner": "5f61754c3ced4278aed8bb160311ce8e",
+            "attempted": true,
+            "sent": true,
+            "err_code": "",
+            "states": [
+              "running",
+              "running",
+              "succeeded"
+            ],
+            "terminal": "succeeded",
+            "completion": "commands_sent",
+            "correlated": true,
+            "start_ns": 1321842151479,
+            "dispatch_ns": 1321846247451,
+            "send_end_ns": 1321846254200,
+            "latency_ms": 9.295009,
+            "end_ns": 1321851715403
+          },
+          {
+            "cid": 3,
+            "epoch": 1,
+            "tool": "move",
+            "payload_sha256": "34ce96d041e6ec5540b24414dfa06c59764eb636f113f283c0b619b2094938e0",
+            "request_id": "r35b-827daefaefd245c7b947dcb8d2626d6f-3",
+            "owner": "5f61754c3ced4278aed8bb160311ce8e",
+            "attempted": false,
+            "sent": false,
+            "err_code": "PERMISSION_DENIED",
+            "states": [],
+            "terminal": "",
+            "completion": "",
+            "correlated": true,
+            "start_ns": 1321852102783,
+            "latency_ms": 1.748162,
+            "end_ns": 1321854207633
+          },
+          {
+            "cid": 4,
+            "epoch": 1,
+            "tool": "move",
+            "payload_sha256": "195c79c420b1432d9019ee1a3ba3d901cb73635054bad38401fde0cb2570bf7d",
+            "request_id": "r35b-827daefaefd245c7b947dcb8d2626d6f-4",
+            "owner": "d19a3e89dfe14273a2cf6979aa88f609",
+            "attempted": true,
+            "sent": true,
+            "err_code": "",
+            "states": [
+              "running",
+              "running",
+              "succeeded"
+            ],
+            "terminal": "succeeded",
+            "completion": "commands_sent",
+            "correlated": true,
+            "start_ns": 1321854524592,
+            "dispatch_ns": 1321860269847,
+            "send_end_ns": 1321860276653,
+            "latency_ms": 10.324036,
+            "end_ns": 1321865100341
+          }
+        ],
+        "transitions": [
+          {
+            "kind": "revoke",
+            "owner": "5f61754c3ced4278aed8bb160311ce8e",
+            "ok": true
+          },
+          {
+            "kind": "reauthorize",
+            "owner": "d19a3e89dfe14273a2cf6979aa88f609",
+            "ok": true
+          }
+        ],
+        "upstream": {
+          "revision_claim": "6865484ca739228f814a6a1485e0d66db23846c5",
+          "sparse_sha256": "0caf81ea6931dc8dbb6611bca34296f0698f37a0d687cf17985a4e354c884a68",
+          "files": 1123,
+          "revision_proof": "R18/R32 fingerprints and sparse archive; Git history not attested",
+          "modules": {
+            "execution.gateway": "672d6df58370c7dce12c2bee9a3354856f5b5b99b1752a7b0ecf5815fe5fb520",
+            "execution.ipc": "6a087827faeb659dc1daae6c5cdea8048876c7e7b27577e39e7cdbd647024e59",
+            "rap.runtime": "7250f19c7ca3fd35658ec46b77e89ad4e07721e8453d5f0e99d76ac9ed389032",
+            "rap.adapters.mock": "5410cb9c9cc80af1369f447f1ab683ede60a1f34b02374b46a1c66980f8dba85",
+            "cerebellum_robot.gateway_pb2": "4d5ec7abd1a1b98193f902efbec5d7075982e7556c23d05acb0819c339d97103",
+            "rap.model": "7dfe3b018320570c4950fe6b236d140210e3a67b032a271257fd1cb89d0a7018",
+            "rap.server": "ccdc19864c7efbc36fe1cfe0d2cd1dd4d6aa33dafc002808929324ca48336a78",
+            "rap.client": "9bad052e7513bf2197c4b17d96288e57457040ff4efa0cdb8c5923b01c7902cb",
+            "rap.protocol.rap_pb2": "4ccf6f084504535437c306be4be3c62dd9a6eb9e7000f28597df2338ca26193b",
+            "cerebellum_robot.gateway_pb2_grpc": "3bcada7c01588c4c708f532abd421c1fc576c5c1afb66dbbbb862b7f2f1298da",
+            "cerebellum_robot.rap_bindings": "8ebc0df2074a517e6385ce4f58e182566ff17626ef30244433f33f47137fa7a6"
+          },
+          "descriptors": [
+            "459b88260a0773f09fcd1b628616c93664d79f397fa97a2ae11739cf0d9aa434",
+            "cc394844a090d06d172555e6ca2ea1aefd0426224435f1e9b2165e48b096603b"
+          ],
+          "python": "3.12.3",
+          "versions": {
+            "grpcio": "1.86.1",
+            "protobuf": "6.33.6",
+            "numpy": "2.5.5"
+          }
+        },
+        "child_rc": 0
+      },
+      "passed": true,
+      "local_veto": "arm_busy",
+      "fresh_id_same_owner": true,
+      "denied_after_revoke": true,
+      "new_owner_accepted": true
+    }
+  ]
+}

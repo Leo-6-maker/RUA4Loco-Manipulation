@@ -1,0 +1,9 @@
+natural H H1
+same policy_digest after B? True
+terminal 4199 TaskResult(task_id='fixture', status='unknown', reason='eof_pending_evidence', claim_tick=4199, effect_verified=None)
+terminal 4200 TaskResult(task_id='fixture', status='unknown', reason='eof_pending_evidence', claim_tick=None, effect_verified=None)
+terminal 4201 TaskResult(task_id='fixture', status='unknown', reason='eof_pending_evidence', claim_tick=None, effect_verified=None)
+disk failed plant_exit returned unknown OSError
+fixture verified s
+foreign verified s
+fixture unknown bad settlement

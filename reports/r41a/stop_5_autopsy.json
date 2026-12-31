@@ -1,0 +1,593 @@
+{
+  "stop_record": {
+    "arm": "V_A",
+    "block_id": "R41A_A03",
+    "campaign": "r41a-agy-v1",
+    "errors": "",
+    "integrity_fault": 0,
+    "order": 5,
+    "reason": "native_safety_protection",
+    "run_id": "112d889fb1a17d6543f9f312",
+    "safety_stop": 1,
+    "stage": "A",
+    "started_in_stage": 5,
+    "unstarted_in_stage": 3,
+    "utc": "2026-12-30T04:47:53.696867+00:00"
+  },
+  "rel_dir": "r41a-agy-v1-A/112d889fb1a17d6543f9f312",
+  "origin_step": 5710,
+  "release_event": {
+    "tick": 549,
+    "step": 8455,
+    "rel_s": 5.49,
+    "sim_time": 16.91,
+    "cid": 1008,
+    "epoch": 2
+  },
+  "alarm_event": {
+    "tick": 582,
+    "step": 8624,
+    "rel_s": 5.828,
+    "sim_time": 17.248,
+    "dt_after_release_ms": 338,
+    "reason": "safety_stop:table_collision",
+    "illegal_table_a_contacts": [
+      {
+        "step": 8624,
+        "geom1": 68,
+        "geom2": 73,
+        "name1": "x5_link6",
+        "name2": "table_a_top",
+        "kind1": 3,
+        "kind2": 4,
+        "distance_mm": -0.2575
+      },
+      {
+        "step": 8624,
+        "geom1": 72,
+        "geom2": 73,
+        "name1": "right_surface",
+        "name2": "table_a_top",
+        "kind1": 2,
+        "kind2": 4,
+        "distance_mm": -0.2481
+      },
+      {
+        "step": 8624,
+        "geom1": 72,
+        "geom2": 73,
+        "name1": "right_surface",
+        "name2": "table_a_top",
+        "kind1": 2,
+        "kind2": 4,
+        "distance_mm": -0.1716
+      }
+    ]
+  },
+  "wg_trigger_at_tick_543": {
+    "kind": "windup",
+    "tick": 543,
+    "source": 540,
+    "phase": "DESCEND_GRASP",
+    "cid_before": 1007,
+    "metrics": {
+      "n_confirmed_down": 3,
+      "cum_down_mm": 159.64832389496578,
+      "tcp_drop_mm": 68.14481458890431,
+      "windup_debt_mm": 91.50350930606147,
+      "projected_debt_mm": 108.97147560359215,
+      "last_progress_mm": -0.1191061646151903,
+      "wrist_clear_mm": 21.655809100493116,
+      "xy_err_mm": 5.151866517634157,
+      "z_above_target_mm": 12.046873308641848,
+      "proposed_dz_mm": -17.46796629753068
+    },
+    "decision": "SAFE_ABORT"
+  },
+  "wg_graspable_z_threshold_mm": 12.0,
+  "z_excess_over_graspable_mm": 0.0469,
+  "min_wrist_a_before_release_mm": 22.948,
+  "wrist_a_at_release_mm": 22.987,
+  "regular_states_min_wrist_a_mm": 0.144,
+  "tcp_z_at_release_mm": 541.923,
+  "tcp_z_before_alarm_mm": 514.547,
+  "tcp_z_drop_after_release_mm": 27.376,
+  "ocs2_grav_comp_offset_pre_release_deg": [
+    0.614,
+    -1.578,
+    -0.115,
+    0.039,
+    -0.102,
+    0.074
+  ],
+  "joint_sag_after_release_deg": [
+    -0.137,
+    0.8,
+    -1.821,
+    -1.713,
+    0.018,
+    -0.018
+  ],
+  "pre_release_snapshot": {
+    "step": 8454,
+    "last_drive_step": 8452,
+    "mode": 2,
+    "base_z_mm": 313.146,
+    "tcp_z_mm": 541.925,
+    "arm_q_rad": [
+      -0.1437,
+      1.3941,
+      0.3611,
+      0.8095,
+      -0.0887,
+      -0.0108
+    ],
+    "arm_q_des_rad": [
+      -0.133,
+      1.3667,
+      0.3591,
+      0.8103,
+      -0.0905,
+      -0.0095
+    ],
+    "arm_tau_nm": [
+      0.202,
+      -0.531,
+      2.454,
+      -0.105,
+      -0.002,
+      0.017
+    ]
+  },
+  "post_release_trajectory": [
+    {
+      "step": 8455,
+      "dt_after_release_ms": 0,
+      "mode": 3,
+      "base_z_mm": 313.146,
+      "tilt_deg": 1.401,
+      "tcp_z_mm": 541.923,
+      "wrist_a_clear_mm": 22.987,
+      "pad_contacts": 0,
+      "pad_force_n": 0.0,
+      "obj_xyz_mm": [
+        436.87,
+        -0.07,
+        522.14
+      ],
+      "tcp_xyz_mm": [
+        443.62,
+        -0.91,
+        541.92
+      ],
+      "arm_q_rad": [
+        -0.1437,
+        1.3942,
+        0.3611,
+        0.8097,
+        -0.0887,
+        -0.0108
+      ],
+      "arm_tau_nm": [
+        0.012,
+        -0.861,
+        -0.076,
+        -0.117,
+        -0.002,
+        -0.009
+      ]
+    },
+    {
+      "step": 8465,
+      "dt_after_release_ms": 20,
+      "mode": 3,
+      "base_z_mm": 313.155,
+      "tilt_deg": 1.399,
+      "tcp_z_mm": 541.553,
+      "wrist_a_clear_mm": 22.606,
+      "pad_contacts": 0,
+      "pad_force_n": 0.0,
+      "obj_xyz_mm": [
+        436.58,
+        -0.08,
+        521.92
+      ],
+      "tcp_xyz_mm": [
+        443.08,
+        -0.93,
+        541.55
+      ],
+      "arm_q_rad": [
+        -0.144,
+        1.3942,
+        0.3585,
+        0.8124,
+        -0.0889,
+        -0.0109
+      ],
+      "arm_tau_nm": [
+        0.09,
+        -0.082,
+        2.387,
+        -0.312,
+        0.049,
+        0.02
+      ]
+    },
+    {
+      "step": 8480,
+      "dt_after_release_ms": 50,
+      "mode": 3,
+      "base_z_mm": 313.17,
+      "tilt_deg": 1.395,
+      "tcp_z_mm": 540.618,
+      "wrist_a_clear_mm": 21.735,
+      "pad_contacts": 0,
+      "pad_force_n": 0.0,
+      "obj_xyz_mm": [
+        436.03,
+        -0.12,
+        521.45
+      ],
+      "tcp_xyz_mm": [
+        442.05,
+        -1.01,
+        540.62
+      ],
+      "arm_q_rad": [
+        -0.1448,
+        1.3942,
+        0.3544,
+        0.8149,
+        -0.0894,
+        -0.0111
+      ],
+      "arm_tau_nm": [
+        0.113,
+        0.056,
+        2.452,
+        -0.271,
+        0.049,
+        0.018
+      ]
+    },
+    {
+      "step": 8505,
+      "dt_after_release_ms": 100,
+      "mode": 3,
+      "base_z_mm": 313.182,
+      "tilt_deg": 1.39,
+      "tcp_z_mm": 539.882,
+      "wrist_a_clear_mm": 21.006,
+      "pad_contacts": 0,
+      "pad_force_n": 0.0,
+      "obj_xyz_mm": [
+        435.47,
+        -0.12,
+        521.18
+      ],
+      "tcp_xyz_mm": [
+        440.74,
+        -1.01,
+        539.88
+      ],
+      "arm_q_rad": [
+        -0.1454,
+        1.3941,
+        0.3496,
+        0.819,
+        -0.0898,
+        -0.0113
+      ],
+      "arm_tau_nm": [
+        0.093,
+        0.036,
+        1.869,
+        -0.392,
+        0.03,
+        0.018
+      ]
+    },
+    {
+      "step": 8530,
+      "dt_after_release_ms": 150,
+      "mode": 3,
+      "base_z_mm": 313.174,
+      "tilt_deg": 1.383,
+      "tcp_z_mm": 539.517,
+      "wrist_a_clear_mm": 20.626,
+      "pad_contacts": 0,
+      "pad_force_n": 0.0,
+      "obj_xyz_mm": [
+        435.24,
+        -0.12,
+        521.11
+      ],
+      "tcp_xyz_mm": [
+        440.09,
+        -1.01,
+        539.52
+      ],
+      "arm_q_rad": [
+        -0.1457,
+        1.394,
+        0.3467,
+        0.8222,
+        -0.0898,
+        -0.0114
+      ],
+      "arm_tau_nm": [
+        0.09,
+        0.012,
+        1.76,
+        -0.408,
+        0.029,
+        0.018
+      ]
+    },
+    {
+      "step": 8555,
+      "dt_after_release_ms": 200,
+      "mode": 3,
+      "base_z_mm": 313.157,
+      "tilt_deg": 1.375,
+      "tcp_z_mm": 538.638,
+      "wrist_a_clear_mm": 19.853,
+      "pad_contacts": 0,
+      "pad_force_n": 0.0,
+      "obj_xyz_mm": [
+        435.22,
+        -0.11,
+        521.11
+      ],
+      "tcp_xyz_mm": [
+        439.53,
+        -0.98,
+        538.64
+      ],
+      "arm_q_rad": [
+        -0.1458,
+        1.3943,
+        0.3443,
+        0.8231,
+        -0.0898,
+        -0.0114
+      ],
+      "arm_tau_nm": [
+        0.091,
+        -0.145,
+        1.914,
+        -0.306,
+        0.026,
+        0.017
+      ]
+    },
+    {
+      "step": 8575,
+      "dt_after_release_ms": 240,
+      "mode": 3,
+      "base_z_mm": 313.134,
+      "tilt_deg": 1.369,
+      "tcp_z_mm": 537.157,
+      "wrist_a_clear_mm": 18.615,
+      "pad_contacts": 0,
+      "pad_force_n": 0.0,
+      "obj_xyz_mm": [
+        435.26,
+        -0.1,
+        521.14
+      ],
+      "tcp_xyz_mm": [
+        438.94,
+        -0.93,
+        537.16
+      ],
+      "arm_q_rad": [
+        -0.1459,
+        1.3949,
+        0.3422,
+        0.8215,
+        -0.0898,
+        -0.0114
+      ],
+      "arm_tau_nm": [
+        0.094,
+        -0.337,
+        2.176,
+        -0.172,
+        0.024,
+        0.016
+      ]
+    },
+    {
+      "step": 8585,
+      "dt_after_release_ms": 260,
+      "mode": 3,
+      "base_z_mm": 313.11,
+      "tilt_deg": 1.365,
+      "tcp_z_mm": 534.596,
+      "wrist_a_clear_mm": 16.545,
+      "pad_contacts": 0,
+      "pad_force_n": 0.0,
+      "obj_xyz_mm": [
+        435.24,
+        -0.08,
+        521.32
+      ],
+      "tcp_xyz_mm": [
+        438.38,
+        -0.89,
+        534.6
+      ],
+      "arm_q_rad": [
+        -0.1459,
+        1.3964,
+        0.341,
+        0.8152,
+        -0.0895,
+        -0.0113
+      ],
+      "arm_tau_nm": [
+        0.09,
+        -1.924,
+        2.991,
+        0.825,
+        -0.028,
+        0.003
+      ]
+    },
+    {
+      "step": 8595,
+      "dt_after_release_ms": 280,
+      "mode": 3,
+      "base_z_mm": 313.008,
+      "tilt_deg": 1.353,
+      "tcp_z_mm": 529.64,
+      "wrist_a_clear_mm": 12.512,
+      "pad_contacts": 0,
+      "pad_force_n": 0.0,
+      "obj_xyz_mm": [
+        435.2,
+        -0.06,
+        521.51
+      ],
+      "tcp_xyz_mm": [
+        437.31,
+        -0.77,
+        529.64
+      ],
+      "arm_q_rad": [
+        -0.146,
+        1.3992,
+        0.3381,
+        0.8047,
+        -0.0891,
+        -0.0112
+      ],
+      "arm_tau_nm": [
+        0.105,
+        -2.61,
+        3.945,
+        1.217,
+        -0.023,
+        0.004
+      ]
+    },
+    {
+      "step": 8605,
+      "dt_after_release_ms": 300,
+      "mode": 3,
+      "base_z_mm": 312.789,
+      "tilt_deg": 1.334,
+      "tcp_z_mm": 524.096,
+      "wrist_a_clear_mm": 7.977,
+      "pad_contacts": 0,
+      "pad_force_n": 0.0,
+      "obj_xyz_mm": [
+        435.18,
+        -0.04,
+        521.65
+      ],
+      "tcp_xyz_mm": [
+        436.25,
+        -0.6,
+        524.1
+      ],
+      "arm_q_rad": [
+        -0.1461,
+        1.4024,
+        0.3349,
+        0.7944,
+        -0.0888,
+        -0.0112
+      ],
+      "arm_tau_nm": [
+        0.107,
+        -2.967,
+        4.274,
+        1.349,
+        -0.026,
+        0.004
+      ]
+    },
+    {
+      "step": 8615,
+      "dt_after_release_ms": 320,
+      "mode": 3,
+      "base_z_mm": 312.477,
+      "tilt_deg": 1.318,
+      "tcp_z_mm": 518.646,
+      "wrist_a_clear_mm": 3.505,
+      "pad_contacts": 0,
+      "pad_force_n": 0.0,
+      "obj_xyz_mm": [
+        435.16,
+        -0.03,
+        521.73
+      ],
+      "tcp_xyz_mm": [
+        435.32,
+        -0.4,
+        518.65
+      ],
+      "arm_q_rad": [
+        -0.1461,
+        1.4056,
+        0.3317,
+        0.7856,
+        -0.0885,
+        -0.0111
+      ],
+      "arm_tau_nm": [
+        0.098,
+        -3.206,
+        4.384,
+        1.406,
+        -0.026,
+        0.004
+      ]
+    },
+    {
+      "step": 8623,
+      "dt_after_release_ms": 336,
+      "mode": 3,
+      "base_z_mm": 312.19,
+      "tilt_deg": 1.312,
+      "tcp_z_mm": 514.547,
+      "wrist_a_clear_mm": 0.144,
+      "pad_contacts": 0,
+      "pad_force_n": 0.0,
+      "obj_xyz_mm": [
+        435.15,
+        -0.02,
+        521.78
+      ],
+      "tcp_xyz_mm": [
+        434.68,
+        -0.22,
+        514.55
+      ],
+      "arm_q_rad": [
+        -0.1461,
+        1.4082,
+        0.3293,
+        0.7798,
+        -0.0884,
+        -0.0111
+      ],
+      "arm_tau_nm": [
+        0.087,
+        -3.366,
+        4.405,
+        1.424,
+        -0.026,
+        0.004
+      ]
+    }
+  ],
+  "post_stop_event_writes": 0,
+  "post_stop_nonzero_proposals": 0,
+  "unauthorized": false,
+  "causal_controls_status": "protected_prefix",
+  "mechanism_conclusion": "At tick 543 (wrist_clear=21.66 mm), WG detected windup_debt=91.50 mm and projected_debt=108.97 mm, but z_above_target_mm=12.047 mm exceeded the 12.0 mm CLOSE_GRIP threshold by 0.047 mm (47 um), routing to SAFE_ABORT (OP_RELEASE). Frozen plant34.cpp handles OP_RELEASE (mode=3 HOLD) by latching actual arm joints q_latch with ZERO gravity-compensation offset (hold_u[6:32]=0). Under pure PD hold at q_latch, the X5 arm sagged downward >21.5 mm over 338 ms (steps 8455->8624) and collided with Table A (geom 68 x5_link6 -0.258 mm & geom 72 right_surface -0.248 mm)."
+}

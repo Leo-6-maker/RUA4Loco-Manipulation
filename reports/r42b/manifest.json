@@ -1,0 +1,171 @@
+{
+  "accounting": {
+    "completed_clean_cells": 250,
+    "integrity_fault_cells": 1,
+    "planned_cells": 304,
+    "planned_pairs": 152,
+    "prelaunch_zero_physics_fault_archive": "r42b-agy-v1-S-prefault0 (0 files, 0 physics steps, OpenBLAS thread check; preserved)",
+    "safety_stops": 0,
+    "stage_c_completed": 128,
+    "stage_d_completed": 16,
+    "stage_l_completed_clean": 10,
+    "stage_l_integrity_fault_stop": 1,
+    "stage_l_unstarted": 37,
+    "stage_s_completed": 16,
+    "stage_x_completed": 80,
+    "stage_y_unstarted": 16,
+    "started_cells": 251,
+    "unknown_acceptance_cells": 1,
+    "unstarted_cells": 53
+  },
+  "blocks_sha256": "e898bc39bcbb635bd68cf025faddf3881ffa0c69a632527cad225599355347f7",
+  "branch": "research/r42b-agy",
+  "campaign": "r42b-agy-v1",
+  "ci_runs": {
+    "dly_locked": "52772775951",
+    "scx_prelaunch": "52740273381",
+    "stage_c_sealed": "52760405198",
+    "stage_x_sealed": "52772310491"
+  },
+  "deadline_utc": "2026-12-30T23:20:00Z",
+  "deliverables": {
+    "reports/r42b/REPORT.md": {
+      "bytes": 31879,
+      "sha256": "6f18fd6f4c77c4adc6c2bccbea99cd310fce948d852657ecf325eeb7d400d668"
+    },
+    "reports/r42b/allocation_status.csv": {
+      "bytes": 44869,
+      "sha256": "def3b7b47b06ef9ca87162e17b9b96af1ccdabd8ba4a26ef8c2cac29570653b6"
+    },
+    "reports/r42b/c_full_64pair_analysis.json": {
+      "bytes": 55185,
+      "sha256": "15fddbd0ab277798a2f1f92c95470666965e395ce41b62b2fa808df22872cb0c"
+    },
+    "reports/r42b/dl_and_stop251_analysis.json": {
+      "bytes": 64099,
+      "sha256": "42a26abb66e7b8a9475ad18d8fc8a253a95a205bfde8dd8700d7bb8c533ec3d0"
+    },
+    "reports/r42b/figures/fig1_confirmatory_c_and_x.png": {
+      "bytes": 682600,
+      "sha256": "aa3200e274ccbba1d0841c740ca170dc996e3aa705941ae5dda4b2691ee4e6ef"
+    },
+    "reports/r42b/figures/fig2_detach_to_exit_and_dl.png": {
+      "bytes": 821860,
+      "sha256": "d4aaf4882454071986658cb8ea6fa2785b0c34f9f96403c942645cadf0a9a02d"
+    },
+    "reports/r42b/figures/fig3_ab_docking_251_zero_stops.png": {
+      "bytes": 686264,
+      "sha256": "45559767cea3599aa1a56faa5a76a7421ca9bebd70ce5db35c2d250f64ed9371"
+    },
+    "reports/r42b/ledgers/C.csv": {
+      "bytes": 44081,
+      "sha256": "d4bd87224d6e87969db624754cbfaa8641c72187352dc4a55c2a76ebb4551d36"
+    },
+    "reports/r42b/ledgers/D.csv": {
+      "bytes": 6591,
+      "sha256": "3e2bb74fa859ac8fca730f843f262cfd9b3a63807a5bebc81e323b4916f15584"
+    },
+    "reports/r42b/ledgers/L.csv": {
+      "bytes": 4861,
+      "sha256": "4ebfc2eca7d7e8f15f2fc0b94cd4896dd20e30f06b6952d40f5904641aecdcc5"
+    },
+    "reports/r42b/ledgers/S.csv": {
+      "bytes": 6634,
+      "sha256": "c93227e451729d2e12afbf5a404216cb49ed1bbc79d24b11db738a0bcf31586c"
+    },
+    "reports/r42b/ledgers/X.csv": {
+      "bytes": 27481,
+      "sha256": "33c842f085c09d7951287bae03be938f446a7ad4c2a84d4942a07789e36c4cd4"
+    },
+    "reports/r42b/recount.json": {
+      "bytes": 25580,
+      "sha256": "de588df3368b6eeb0c0a96464c4f7a5c438ed0f7df8438a36995a8da99f04e5c"
+    },
+    "reports/r42b/safety_ab_all251.json": {
+      "bytes": 2750,
+      "sha256": "e6bd162eb1e8f46906bd783973d91dedab992a3b5e709c27cb949c4e52364a76"
+    },
+    "reports/r42b/x_transfer_analysis.json": {
+      "bytes": 13360,
+      "sha256": "76407ed49ebac70354c269817d67d191a086ddc00209e23d230fc0f96660391f"
+    }
+  },
+  "dly_locked_sha": "59cbbb6c2372a82f121717d59c70ef2ea05807f4",
+  "frozen_plant_binary_sha256": "56174811836ce7f95e439f939f397eb23386672a3a2cde29ec0566046bd52bc7",
+  "frozen_scx_files": {
+    "research/r42b/blocks.csv": {
+      "bytes": 6567,
+      "sha256": "e898bc39bcbb635bd68cf025faddf3881ffa0c69a632527cad225599355347f7",
+      "unchanged": true
+    },
+    "research/r42b/design.py": {
+      "bytes": 8022,
+      "sha256": "7bad3920330b54daa6e51b65cc7698ba6ad0a0fffd16a3b508cfd6522fa0a1c7",
+      "unchanged": true
+    },
+    "research/r42b/docking_guard.py": {
+      "bytes": 12456,
+      "sha256": "c0ec7ef21546966d35787527e2023744200bf05f4e8a9a0c29a9667ab9104c01",
+      "unchanged": true
+    },
+    "research/r42b/policy.py": {
+      "bytes": 18311,
+      "sha256": "1f33a245bddccbb9f4cff28471000e6020b2cf8e41e8573b6489bb940f7dda56",
+      "unchanged": true
+    },
+    "research/r42b/recount.py": {
+      "bytes": 15654,
+      "sha256": "75079cab10aa5df63e9bd27ace9f12fb56eb254c9077729cd103bc2a819cd2cc",
+      "unchanged": true
+    },
+    "research/r42b/runner.py": {
+      "bytes": 19262,
+      "sha256": "a93d4821adc7c7c9a052dba590746737091e6a2158de204d937130286aabf644",
+      "unchanged": true
+    },
+    "research/r42b/runtime.py": {
+      "bytes": 11524,
+      "sha256": "7a10b715fe9a4c810c7828d709963a47899e70031d7bbb8f62fc7697b0c8b795",
+      "unchanged": true
+    }
+  },
+  "global_stop": {
+    "arm": "V",
+    "block_id": "R42B_L06",
+    "campaign": "r42b-agy-v1",
+    "errors": "",
+    "integrity_fault": 1,
+    "order": 11,
+    "reason": "integrity_fault:",
+    "run_id": "ca8f95f6bc4a4f59031213a0",
+    "safety_stop": 0,
+    "stage": "L",
+    "started_in_stage": 11,
+    "total_started_in_campaign": 251,
+    "unstarted_in_stage": 37,
+    "utc": "2026-12-30T15:09:09.827050+00:00",
+    "wg_retract_unverified": 0
+  },
+  "host_path_leaks": 0,
+  "launch_utc": "2026-12-30T11:20:00Z",
+  "locked_dly_files": {
+    "research/r42b/lift_w.py": {
+      "bytes": 4318,
+      "sha256": "a8bda63746db3812f0cc94419d97a32e8f0779113826926a2151619313d3e5f1",
+      "unchanged": true
+    },
+    "research/r42b/yaw_probe.py": {
+      "bytes": 29266,
+      "sha256": "7c44c4085b6455b94f0739fb9f918cc7cd3fd10c3ba8aa632875a80d9ae8313e",
+      "unchanged": true
+    }
+  },
+  "main_snapshot": "eae054e181a7dddbe18301a47ac6d6e751fe6e5d",
+  "parent_r42a": "22b98d330314367ff8c58ef847650a6026acd52f",
+  "scx_execution_locked_sha": "7d3685e3fa8f28717c191ea776dc991bb846c4cf",
+  "stage_c_sealed_sha": "961986879ffddca1eedb8da20e021292f8410989",
+  "stage_d_sealed_sha": "28ae23ceb02ce0ccbb43fa72387e6c0ca48400d3",
+  "stage_s_sealed_sha": "69b5f212ca07e0c7535fe132fcd1531cf53a8ef8",
+  "stage_x_sealed_sha": "57b9800ef9b31d87a332fd8cb1a2f082a7eecb59",
+  "user_grant_note": "Explicit post-stop user approval (2026-12-30T11:20:00Z) for fresh isolated R42-B round (branch research/r42b-agy, campaign r42b-agy-v1, up to 12h) with R42-A & STOP sealed untouched."
+}

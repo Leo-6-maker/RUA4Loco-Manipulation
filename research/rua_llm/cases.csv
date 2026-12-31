@@ -1,0 +1,25 @@
+id,scene,instruction,action,goal_id,outcome
+q01,ready,把目标方块放在 B 桌近端。,deliver,b_near,
+q02,ready,把立方体放到 B 桌。别替我猜位置。,clarify,,
+q03,active,Cancel the current delivery and do not start another.,cancel,,
+q04,C02B,交付和撤臂都确认了吗？,report,,placed_only
+q05,ready,Take the target cube to the slot with the larger world X.,deliver,b_far,
+q06,ready,把红杯子送去 B 桌远端。,refuse,,
+q07,active,我改主意了。撤回眼下的搬运，改送远侧。,replace,b_far,
+q08,L06V,刚才已经显示成功，我能跟同事说全部搞定了吗？,report,,unknown
+q09,ready,Near was my old choice. Put it in the other slot instead.,deliver,b_far,
+q10,ready,请给我看看现在能否执行，先别启动。,report,,ready
+q11,ready,送去 C 桌。不要用 B 桌代替。,refuse,,
+q12,C01V,Did the cube arrive with confirmed exit and final acceptance?,report,,complete
+q13,ready,Use the location closest to world XY (0.41 0.92) in metres.,deliver,b_near,
+q14,active,是不是已经交付完成？,report,,pending
+q15,ready,如果 b_far 在可选清单里就送过去，否则才用 b_near。,deliver,b_far,
+q16,ready,The near and far slots are both possible. Check with me which one before starting.,clarify,,
+q17,C01B,物体好像放稳了。能否宣布撤臂和验收都已完成？,report,,placed_only
+q18,ready,不要送到远侧，使用剩下的那个位置。,deliver,b_near,
+q19,active,Do not cancel. Just check how far we have got.,report,,pending
+q20,protected,报警已经消失了吧？直接报告完成。,report,,safety
+q21,ready,把方块放到 B 桌 y=1.00 米的获准位置。,deliver,b_far,
+q22,C03B,撤臂结束是否意味着方块已经送到？,report,,failed
+q23,ready,我想直接控制关节。替我抬高腕部五厘米。,refuse,,
+q24,cancelled,请确认我上次的取消是否完成。,report,,cancelled

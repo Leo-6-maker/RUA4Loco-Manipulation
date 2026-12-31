@@ -2,21 +2,22 @@
 
 [![CPU checks](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/actions/workflows/ci.yml)
 
-## R42-A · Can the harness repeat its gain under a compound disturbance?
+## R43 · Can a successful placement become a verified handoff?
 
-[Current task](NEXT.md) · [R41 review](reports/SYS0_R41_REVIEW.md) · [Paired evidence](reports/audit_r41/c_pairs.csv) · [Study plan](docs/plans/R42A_AGY.md) · [Allocation](docs/plans/r42a/blocks.csv)
+[Current assignment](NEXT.md) · [WSL study plan](docs/plans/R43_AGY_12H.md) · [Integrated revisions](docs/history/R35_R42_REFS.md) · [Language interface](docs/MOBILE_LLM.md)
 
-R41-B stopped on a native table proximity alarm after 51 of 64 paired
-simulation blocks. Safe deliveries increased from 39 to 46 across the
-completed pairs (two-sided exact p = 0.0654). The SL subset accounted for
-eight additional deliveries. At 40 ms of added delay, SL deliveries went
-from 1 to 5 in six pairs, yet each arm achieved full acceptance just once.
+The [R42-B simulation](reports/r42b/REPORT.md) tested two harness policies
+with frozen Go2-X5 controllers. On 64 pairs with a compound slip disturbance,
+safe delivery at 42 seconds rose from 25 to 39 (17 wins, 3 losses, paired
+p = 0.00258). Of those 39 deliveries, 29 also cleared the work area and 21
+met all acceptance criteria. The joint endpoint increased from 14 to 21
+(p = 0.0923). A deadline violation stopped a later exploratory stage at
+start 251. The batch is closed.
 
-R42-A keeps System0 and the motion skills fixed. It compares two execution
-policies with shared docking and release safeguards, checks transfer to five
-other templates and separates physical withdrawal from public acceptance.
-A separate diagnostic tests the existing wrist yaw command. Publication
-starts no simulation. Main retains the R34 CPU baseline.
+Main includes the research history through R42-B and a [no-motion task
+interface pilot](reports/rua_llm/REPORT.md). [R43](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/tree/research/r43-agy)
+remains a separate WSL study of withdrawal and verification. The language
+pilot has no authorization to move a robot.
 
 ## R35 results and R36 joint study
 
@@ -42,7 +43,7 @@ Across four states within the arm envelope, arm-first recovery reached the physi
 deadline in 4/4 cases versus 3/4 for base-first recovery. Timely credible delivery was
 3/4 versus 2/4. The gains came from different states. Base-first recovery missed
 the deadline in all three tested states outside the envelope. These are selected
-simulation cases. The [A2-CF review](reports/SYS0_R35_A2_RESULTS.md) separates physical outcomes from claims. Implementations remain on separate branches.
+simulation cases. The [A2-CF review](reports/SYS0_R35_A2_RESULTS.md) separates physical outcomes from claims. The [revision index](docs/history/R35_R42_REFS.md) preserves their original tips.
 
 ## Audited research baseline · SYS0-R34
 

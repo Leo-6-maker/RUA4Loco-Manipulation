@@ -1,0 +1,541 @@
+{
+  "H1": [
+    {
+      "arm": "01",
+      "identity": "060efdeaff70771522c0061c434a943c6086ad9cb71be92513bbc8761062849c",
+      "inputs": "9c3e4e3a0f58733899e3c3bc6937d0f51b1a4c3d10d4996bb397b91a02ec90a6",
+      "live_frames": 4260,
+      "order": 1,
+      "policy": "H1",
+      "proposals": 4142,
+      "protected": 0,
+      "receiver": "7d6ddec274c5f451f3f911519912c8b7cef870a351cd5d258f6359ac5ef42f0d",
+      "record": "7cb356f1d1d6141fd337005d49071790ed445b540d1362f8f7cff32d67bac898",
+      "registered": "f9722bc722ef5cd912bf3b3587477a01cdfed2208c3d18d3a16e5d875977bd21",
+      "replay": "17b46da6ba18e5674336273894dcd1a6705ae6332ae1d86c0f78d9de5596158b",
+      "schedule": "R1",
+      "sent": 95,
+      "summary": "08a33c99114567c600b64f6b73bcf3c3b2572a1f60bfd1aa4db55b35dd304abe",
+      "terminal_record": "EOFError",
+      "through": 4259,
+      "trace": "a64bf80a4aa129431fd3d7b48bb6323d321f328c42af5881185afbbe388d3211",
+      "withdrawn": 0
+    },
+    {
+      "arm": "01",
+      "identity": "ba4a8881585eb1fe4798e20a9212e0645717545a3ec63347e15c0677d9453f1e",
+      "inputs": "f8568b633db889c019565713c3cdf0d7b726ad32b71dcbd0f1717c6a46c99cc4",
+      "live_frames": 4260,
+      "order": 10,
+      "policy": "H1",
+      "proposals": 3746,
+      "protected": 0,
+      "receiver": "9a5d129108228d619eba52ee741f5fa260caa850ee2cb08c452974b3baa8b2c4",
+      "record": "026efdd10adb59aa5c94ef8d5880b587b23cfcdd2a97f0985e699c9d2b0a2356",
+      "registered": "c8deb8eb628f1943f4cae2f15e99b9d7055dd262cceca6c225b53e6d0dceb67c",
+      "replay": "0034da2a65c776c8b1ccfef332a01a93b374e1e742fd6c7cb504ac339a90a316",
+      "schedule": "R1",
+      "sent": 90,
+      "summary": "6a4017c90a8a1167f4eea6bfbac63349b23c82bcedf5b4dee1100155722dd904",
+      "terminal_record": "EOFError",
+      "through": 4259,
+      "trace": "fce22956e03130126f64271c07a2148f5242788072a372b8d5a92d50f25324c1",
+      "withdrawn": 6
+    },
+    {
+      "arm": "01",
+      "identity": "a91eadbb23b6c3937bc0e2697b0d461af8f94588861da4d120a07d853a0f4c6d",
+      "inputs": "74053938912ceedcd82fc3afff269e59e19f48033dc3468b927f227daad610b2",
+      "live_frames": 4260,
+      "order": 13,
+      "policy": "H1",
+      "proposals": 4080,
+      "protected": 0,
+      "receiver": "f7205436b3896b86997899d9fcc2d51afdbac8b90c2f8077424aac843f23cc2f",
+      "record": "cdd30191b623e8221dde98a45557eeb84e7780bd532de36e83ac93a1741cdc53",
+      "registered": "b172edf3955a0b5fb49fcf6d0d686ac2dd35843754e427b03d13f7403feb67a9",
+      "replay": "118ab2939a8720a5ce3ae86448a1f0a07bae27fa0f1d287c43a1b511c69820e8",
+      "schedule": "R1",
+      "sent": 151,
+      "summary": "9c81360c5e122f91681dc0c0489540a898e57139599e0ce0ac676919f75fd47d",
+      "terminal_record": "EOFError",
+      "through": 4259,
+      "trace": "3dfbca895c9834750874ae328b659169c73d7d1c3bb8705ff888bd08011a24a1",
+      "withdrawn": 0
+    },
+    {
+      "arm": "01",
+      "identity": "672c3af5b16fb3c1103dd3b05e732758853c1130ef1535106cb173a3666dd48b",
+      "inputs": "70105c2c68b26d776f887156968e5bcdc792ebfb77f7e518f0d32cea6c3b42db",
+      "live_frames": 4260,
+      "order": 19,
+      "policy": "H1",
+      "proposals": 4110,
+      "protected": 0,
+      "receiver": "b3e75956ebcb431c99490a7235b0ddb03aee5b483a3500ae97599c464e637640",
+      "record": "3d0a40be6d37799a65678cc00f00a4ea84d51db2ca19149d2008f045fe6c4ce8",
+      "registered": "2f288e784bc9ad830152d5ff30072745993b9c420afaebe0312836030a4a6ef0",
+      "replay": "372b5d6a96cac8121eab03cc340a1971f41c853b8e60986b6147d6f8841acf11",
+      "schedule": "R1",
+      "sent": 108,
+      "summary": "2b5e3c1b5e0dd94fe8242418e4a91545da16b8b8910b196d4f5a5bf189ba5b7c",
+      "terminal_record": "EOFError",
+      "through": 4259,
+      "trace": "b4d6f3806e358777e434cc06baf0976266ab157fc35f02e4e935d2ca53d83aeb",
+      "withdrawn": 0
+    },
+    {
+      "arm": "01",
+      "identity": "ecffc3ef1b5fc2c7ce3bc68a2689e736723673dfb76710a742937a676bd2a072",
+      "inputs": "10f74a0b94f2811e6ee3704906250f6b82b459ffc809ed6a42e0e767320cf4a4",
+      "live_frames": 3777,
+      "order": 22,
+      "policy": "H1",
+      "proposals": 3608,
+      "protected": 1,
+      "receiver": "04a3a4112d77c1c43cdd4b3207356959026b60c39bfadfb3ee2a9a12ebe913f3",
+      "record": "b2c1161a14888ccf639d10eeb500c420fcc24289e5333b1eae26fe45fe73d08d",
+      "registered": "a4273875ba6714be28289462ee9c74d12ccb46460e84ff555c59a966a2415825",
+      "replay": "68008751cc9b2bc5a989d4ec2a0668f87bd1b01732a8593a072d6feae4dca046",
+      "schedule": "R1",
+      "sent": 110,
+      "summary": "1df0feefb93ba6d21b2b2c6084937c0a93282d4b61fd6017315742ed8dba5ece",
+      "terminal_record": null,
+      "through": 3776,
+      "trace": "ec9b7c83763ee11a6280ae307f4a42ed64f23b7c2c58d7d504420bbc0a983c51",
+      "withdrawn": 0
+    }
+  ],
+  "deployed": {
+    "0899444ce4da97c1c2602ece": "eb114605933ecd69129be0640f4c8a8ce54c8204f6ed71248a7e3df4abf86f16",
+    "0adb3b6d44040812fa8f6d1c": "3e5e34a2dc0548636f3f9a3a4cd78f2530c36cacaae0b2274e7a25b0e0143836",
+    "14de52c15ffdc3d428ad86c2": "adf470dbb63faa1d7d31731bcc2d6943f74bf6fc3e642844375c3ef429fe06a7",
+    "1bb2e8dce61f8f6b078e3443": "548d004afecaf7ea85a2b6a3dfe2636929c47e5f4d5a386ec790d62805f58441",
+    "2167c4ac5232f726707e4673": "d85553b0e335ebebc063b58b646fb705e7cec01b8dc9042eedd02710e32766f1",
+    "2214fcdce5561d73b03561fd": "e0f924776be2299a3cfcc9e99ed6a59bd5b0f8f7efa462f7b4dbd1aa34bd0402",
+    "31f3216960fc1af0e34bd298": "388c601eb249b6be6f19ba3ab60ab308d7ab80e73ccc79ed359a0a9a9ee75e46",
+    "3c2068f9751825e04eee9ef0": "ac93f8b9de14d00bccdd63253270a280ec6fa275e9cd8f0272e5217f59c842b6",
+    "3d34fa49e9db2d8741bd6955": "c5c664cf6982ab560335a26e42825c968d1d6a5978627862b8895221462d9907",
+    "409289c1354739b027586057": "94e5f12a407b171c2ac3c0127d8c445fd99ecdc18380d1fb4613715b39f68e13",
+    "46fa7d805cdf77e4b6d2babf": "51f0fed0c7d103eea7fe90966b9a8802fef4aa105c51419eff586ef37176065d",
+    "5035fe72fe0efb0f8a3039ae": "608a9682f4d9780afd23715fdda085bad274b11bdec084fe7e016d9a0828bd59",
+    "5b92e48f852df57d76b12276": "f74795556b45bbc0e42bba91543795c538cbe7c532597f5c651b0f73ffced5f2",
+    "61ae683644fed63ffd1c4d01": "232d3e119df38ba6f05994bc39a63455e8f54a373092c9afcddd6fc0f8498bd4",
+    "67dc6cd627c95e0417a83abf": "22ff412102616fa1f2933894d7b6993d0db45d2587c3a78623af425c9fbcd5ae",
+    "7afae760973b1a4f6718bfc9": "a15424dd3c7721c064116648bbab848f4b9b87e711a51d0c6ea3fe607166c136",
+    "83ea4c2d0e0625ed695351bc": "0abdf29f088f2c8ecd4c1af29bcbfe1559a1bb5b7471108a819878b129eaa97a",
+    "86f103d219ff74ed6139e3dc": "3c4e691c32694544d0c393855d50eb747c087ad3df91677f21cc487156e71a41",
+    "8919e623db9b3bcb86bcc6d2": "c62811c7428f3b0c023aef8ad61d60be5c1cdcdfb643813794df566a0ebda2c7",
+    "8d18bcdeb0002728198a5fc0": "5d0f7f63d5b7f8b41bab7c66bac1312be866b9cecadbf7d6c0a2a56a6eb1fe48",
+    "a04c44ab3a879099372cf726": "2ba7c807cc954d836a43a6f4b49b1864cefbb5b6e10a81cf7341cc804bf3b365",
+    "a2feb6adbe140fc20dbd85b5": "6455a89b71abd3fe04ef3691bd4ad15e6cbd1bcfed0b8f26ea2f56ff5f9475e9",
+    "a58ca2b993a09b0be23b8b2f": "00d6cf7fe05852602b1b07d0e871b19234be432cad68140b3ad15ea19a410c1b",
+    "a8f12d08f984a886166f50ae": "fae3408482b43ae465912e60a17293a552ad8ea83a71b22881fe39ba37deffff",
+    "ad6024df3bde29227860f5a1": "472b06d4a94e04e33e03777b94a98e77b6fc8a535bc2026ef7396af20afa5ccf",
+    "b48ae545f9eadbf23fd97050": "f902b58cf3e0920371e14a65a3ec1ab510a18eaab058c692b7e57ff0f0e2792e",
+    "b6d4be3647c5d3bcdc2b5c78": "43e7a86f5e160743e3ddd200e92e9b8d5df86d631fb152aa3584efe67880c952",
+    "c96d34f85b9f42d03c7fc3d1": "dab2a15944a71abb16e2c9ab9666c9e1e1505934f22f5b8ff96df31a9e9e84ed",
+    "cd42a289a0a2599f1bab14c6": "ee1ef80d642b666455481520076e005fb2e2ad747aaa22a2a34053167564b1b5",
+    "ea183081baac99860a1d6480": "efddff091d09cd55387a6c4febbd7e82d1dbf7876b95121ce07d65ce06634ec1",
+    "fe1d0d48b898f91b5e3d7d55": "5d3094cfb0db8e5394c35a031ecf0a0d472496cad513a2ad90aa5bd02f890fd5",
+    "ffd43364f1c63664654a9029": "a84c78534dbb5020e71ed6584bd211a18c0825d7e2436ca7edb5b75f3236d2ba"
+  },
+  "frozen": "418d1ad62ed0c530d304863272474e6c8ffed55c1dae14177c02365bb8957b27",
+  "tests": {
+    "gate": {
+      "in_flight": {
+        "7": "sent_unreceived",
+        "8": "received_unapplied"
+      },
+      "votes": {
+        "4199": "allowed",
+        "4200": "deadline",
+        "4201": "deadline",
+        "busy": "arm_busy",
+        "old": "invalid_epoch",
+        "partial": "rejected",
+        "silence": "feedback_stalled",
+        "stale": "stale_capture",
+        "stance": "stance"
+      }
+    },
+    "plateaus": {
+      "budget": [
+        {
+          "accepted_by_sink": [
+            [
+              100,
+              1001,
+              -0.02145999999999989
+            ],
+            [
+              107,
+              1002,
+              -0.02145999999999989
+            ],
+            [
+              114,
+              1003,
+              -0.02145999999999989
+            ],
+            [
+              121,
+              1004,
+              -0.02145999999999989
+            ]
+          ],
+          "actions_digest": "2e61506a6a5e8619f051ccdae458e20f96ff7e6160816c15b7679a115173c9dd",
+          "busy": 0,
+          "first_confirmed_tick": 101,
+          "open": 129,
+          "transition": 128
+        },
+        {
+          "accepted_by_sink": [
+            [
+              100,
+              1001,
+              -0.02145999999999989
+            ],
+            [
+              146,
+              1002,
+              -0.02145999999999989
+            ],
+            [
+              153,
+              1003,
+              -0.02145999999999989
+            ],
+            [
+              160,
+              1004,
+              -0.02145999999999989
+            ]
+          ],
+          "actions_digest": "81d982ee54745ea4f669df42e0689556794af8053119b8e2b299420801becddf",
+          "busy": 45,
+          "first_confirmed_tick": 101,
+          "open": 168,
+          "transition": 167
+        }
+      ],
+      "limit": [
+        {
+          "accepted_by_sink": [
+            [
+              100,
+              1001,
+              -0.02145999999999989
+            ],
+            [
+              107,
+              1002,
+              -0.02145999999999989
+            ],
+            [
+              114,
+              1003,
+              -0.02145999999999989
+            ],
+            [
+              121,
+              1004,
+              -0.02145999999999989
+            ],
+            [
+              128,
+              1005,
+              -0.02145999999999989
+            ]
+          ],
+          "actions_digest": "50b58889159e9fe2d9a8534ff825c13523cf0dc9383a49c552b7cf482a357464",
+          "busy": 0,
+          "first_confirmed_tick": 101,
+          "open": 136,
+          "transition": 135
+        },
+        {
+          "accepted_by_sink": [
+            [
+              100,
+              1001,
+              -0.02145999999999989
+            ],
+            [
+              146,
+              1002,
+              -0.02145999999999989
+            ],
+            [
+              153,
+              1003,
+              -0.02145999999999989
+            ],
+            [
+              160,
+              1004,
+              -0.02145999999999989
+            ],
+            [
+              167,
+              1005,
+              -0.02145999999999989
+            ]
+          ],
+          "actions_digest": "e7dbcdc85a4433ab274bd8f1c568134d3c3898fad52949756e97f57cd3a12ae3",
+          "busy": 45,
+          "first_confirmed_tick": 101,
+          "open": 175,
+          "transition": 174
+        }
+      ],
+      "original": [
+        {
+          "accepted_by_sink": [
+            [
+              100,
+              1001,
+              -0.02145999999999989
+            ],
+            [
+              107,
+              1002,
+              -0.02145999999999989
+            ],
+            [
+              114,
+              1003,
+              -0.02145999999999989
+            ],
+            [
+              121,
+              1004,
+              -0.02145999999999989
+            ],
+            [
+              128,
+              1005,
+              -0.02145999999999989
+            ],
+            [
+              135,
+              1006,
+              -0.02145999999999989
+            ],
+            [
+              142,
+              1007,
+              -0.02145999999999989
+            ],
+            [
+              149,
+              1008,
+              -0.02145999999999989
+            ]
+          ],
+          "actions_digest": "6c6108a385983bd84c120a80507f712a1e6cf788dcfe6244ce3948e483d72409",
+          "busy": 0,
+          "first_confirmed_tick": 101,
+          "open": 157,
+          "transition": 156
+        },
+        {
+          "accepted_by_sink": [
+            [
+              100,
+              1001,
+              -0.02145999999999989
+            ],
+            [
+              146,
+              1002,
+              -0.02145999999999989
+            ],
+            [
+              153,
+              1003,
+              -0.02145999999999989
+            ],
+            [
+              160,
+              1004,
+              -0.02145999999999989
+            ],
+            [
+              167,
+              1005,
+              -0.02145999999999989
+            ],
+            [
+              174,
+              1006,
+              -0.02145999999999989
+            ],
+            [
+              181,
+              1007,
+              -0.02145999999999989
+            ],
+            [
+              188,
+              1008,
+              -0.02145999999999989
+            ]
+          ],
+          "actions_digest": "1fe9fb5c754f3575994818aef45b138a70ec03c75f777bcff274d6515267168d",
+          "busy": 45,
+          "first_confirmed_tick": 101,
+          "open": 196,
+          "transition": 195
+        }
+      ],
+      "stall": [
+        {
+          "accepted_by_sink": [
+            [
+              100,
+              1001,
+              -0.02145999999999989
+            ]
+          ],
+          "actions_digest": "5af8473c9f08b6508aedd098497bd95d444637e67bf1c4af0102098476d825de",
+          "busy": 0,
+          "first_confirmed_tick": 101,
+          "open": 108,
+          "transition": 107
+        },
+        {
+          "accepted_by_sink": [
+            [
+              100,
+              1001,
+              -0.02145999999999989
+            ]
+          ],
+          "actions_digest": "ae25df149387dd989d36a2c74695ebf440bc6195dcc3a53058e864402b766140",
+          "busy": 45,
+          "first_confirmed_tick": 101,
+          "open": 147,
+          "transition": 146
+        }
+      ]
+    },
+    "receipts": {
+      "calls": [
+        "sent",
+        "duplicate"
+      ],
+      "physical_starts": 0,
+      "unresolved_fence": [
+        1.0,
+        2.0
+      ],
+      "wire": [
+        1,
+        2
+      ]
+    },
+    "slot": [
+      [
+        1059,
+        1,
+        [
+          0.425,
+          1.18
+        ],
+        "1a9ef6cf6ea755caf44de8c5080cb69f647d9604a41a9a11bdcc20df268c00d5"
+      ],
+      [
+        1060,
+        2,
+        [
+          0.425,
+          0.74
+        ],
+        "d9446ea51485e3d4855abb93cbf182db7ff973306e7e0b000d26ebc26a187fda"
+      ],
+      [
+        1061,
+        2,
+        [
+          0.425,
+          0.74
+        ],
+        "dcc5f5282f9cde11ac65c9697504e3066f9e502616b8cee8960d4dd23c30138a"
+      ]
+    ],
+    "wait": {
+      "budget": {
+        "epoch_change": 134,
+        "goal_change": 140,
+        "retained_start": 128,
+        "wait_ticks": [
+          128,
+          129,
+          130,
+          131,
+          132,
+          133,
+          134,
+          135,
+          136,
+          137,
+          138,
+          139,
+          140,
+          141,
+          142,
+          143,
+          144,
+          145
+        ]
+      },
+      "stall": {
+        "epoch_change": 113,
+        "goal_change": 119,
+        "retained_start": 107,
+        "wait_ticks": [
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121,
+          122,
+          123,
+          124
+        ]
+      }
+    },
+    "withdraw": {
+      "blocked": "Unresolved",
+      "next": 1002,
+      "snapshot": {
+        "attempts": 0,
+        "cid": 1001,
+        "goal": [
+          0.425,
+          0.9
+        ],
+        "last_cmd": -100,
+        "phase": "DESCEND_PLACE",
+        "phase_enter": 100,
+        "sent": false,
+        "sub_iters": 0,
+        "walk": 0
+      },
+      "unresolved": 1003,
+      "veto": 1001
+    }
+  }
+}

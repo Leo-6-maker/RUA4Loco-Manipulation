@@ -1,0 +1,10 @@
+stage,candidate,population,n,known,win,both_yes,both_no,loss,unknown,not_started,win_with_exit,verified_from_unknown,candidate_confirmed,reference_confirmed,candidate_na,reference_na,confirmed_pp,minimum_pp,maximum_pp,known_mcnemar
+38A1,A2,assigned,4,4,0,4,0,0,0,0,0,0,4,4,0,0,0.0,0.0,0.0,NA
+38A1,A2,started,4,4,0,4,0,0,0,0,0,0,4,4,0,0,0.0,0.0,0.0,NA
+38A1,A2,both_known,4,4,0,4,0,0,0,0,0,0,4,4,0,0,0.0,0.0,0.0,NA
+38A2,A2,assigned,4,4,0,4,0,0,0,0,0,0,4,4,0,0,0.0,0.0,0.0,NA
+38A2,A2,started,4,4,0,4,0,0,0,0,0,0,4,4,0,0,0.0,0.0,0.0,NA
+38A2,A2,both_known,4,4,0,4,0,0,0,0,0,0,4,4,0,0,0.0,0.0,0.0,NA
+38R1,REC,assigned,4,2,0,1,1,0,1,1,0,0,1,2,2,1,-25.0,-50.0,25.0,NA
+38R1,REC,started,3,2,0,1,1,0,1,0,0,0,1,2,1,0,-33.33333,-33.33333,0.0,NA
+38R1,REC,both_known,2,2,0,1,1,0,0,0,0,0,1,1,0,0,0.0,0.0,0.0,NA
