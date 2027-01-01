@@ -100,6 +100,23 @@ class TestClock(unittest.TestCase):
                 fixture(Path(tmp), **{key: True})
                 onset.inspect_run(Path(tmp), 0, 0)
 
+    def test_override_before_inference(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            fixture(folder)
+            with (folder / "events.csv").open("a", encoding="utf-8") as f:
+                f.write("1,5755,cancel,43,0,0\n")
+            result = onset.inspect_run(folder, 0, 0)
+            self.assertEqual(result["status"], "ambiguous_or_zero_walk")
+            self.assertNotIn("eligible_delay_ms", result)
+
+    def test_no_carry_walk(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            fixture(folder)
+            (folder / "events.csv").write_text("event\ngrip\n", encoding="utf-8")
+            self.assertEqual(onset.inspect_run(folder, 0, 0)["status"], "no_qualifying_walk")
+
 
 class TestShadow(unittest.TestCase):
     def setUp(self):
