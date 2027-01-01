@@ -2,9 +2,9 @@
 
 [![CPU checks](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/actions/workflows/ci.yml)
 
-## R44 · Can faster withdrawal improve verified delivery?
+## R45 · Can measured descent progress improve regrasp timing?
 
-[Current assignment](NEXT.md) · [WSL study plan](docs/plans/R44_AGY_OVERNIGHT.md) · [Integrated revisions](docs/history/R35_R42_REFS.md) · [Language interface](docs/MOBILE_LLM.md)
+[Current assignment](NEXT.md) · [WSL study plan](docs/plans/R45_AGY_OVERNIGHT.md) · [Integrated revisions](docs/history/R35_R42_REFS.md) · [Language interface](docs/MOBILE_LLM.md)
 
 The [R42-B simulation](reports/r42b/REPORT.md) tested two harness policies
 with frozen Go2-X5 controllers. On 64 pairs with a compound slip disturbance,
@@ -18,7 +18,9 @@ Main includes the research history through R42-B and a [no-motion task
 interface pilot](reports/rua_llm/REPORT.md). [R43](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/blob/dc184f9e665f170ebd9ce7e88ca8c3d7888c79c0/reports/r43/REPORT.md)
 is closed. Its revised slip study found 36/64 safe deliveries for R2 versus
 21/64 for B. In the separate comparison with V, R2 delivered 17/32 versus 18/32.
-The [R44 study](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/tree/f08390606af528a6230f57567ba7496b863df7da/research/r44) compares B, V and R2 on the same new blocks.
+The [closed R44 study](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/blob/3dfd2ff71423ec03203de43df089755569ca2c13/reports/r44/REPORT.md) reported 88/144 safe deliveries for V and 51/144 for B on fresh slip challenges. R2 and V both delivered 87/143 on known pairs. V remains the reference.
+
+The [R45 prelock](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/blob/2cad49d41b984db2bc455fec6043d7d556a48c17/reports/r45/PRELOCK_AUDIT.md) compares V, a two-command cap and progress-aware early closure during regrasp. The overnight authorization requires a corrected, independently checked runner and a single execution receipt before any simulated trial.
 The language pilot has no authorization to move a robot.
 
 ## R35 results and R36 joint study

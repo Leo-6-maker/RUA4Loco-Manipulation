@@ -1,17 +1,18 @@
-# R44 ｜ agy 夜间自主研究
+# R45 ｜ agy 夜间自主研究
 
-[详细任务书与一次性有条件授权](docs/plans/R44_AGY_OVERNIGHT.md) · [机器可读参数](docs/plans/R44_AGY_OVERNIGHT.json) · [R44 预锁](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/tree/f08390606af528a6230f57567ba7496b863df7da/research/r44) · [R43 勘误](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/blob/dc184f9e665f170ebd9ce7e88ca8c3d7888c79c0/reports/r43/REPORT.md) · [当前状态](docs/CURRENT_STATUS.md)
+[一次性有条件授权与完整任务书](docs/plans/R45_AGY_OVERNIGHT.md) · [机器可读参数](docs/plans/R45_AGY_OVERNIGHT.json) · [P 预锁分析](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/blob/2cad49d41b984db2bc455fec6043d7d556a48c17/reports/r45/PRELOCK_AUDIT.md) · [R44 结果](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/blob/3dfd2ff71423ec03203de43df089755569ca2c13/reports/r44/REPORT.md) · [当前状态](docs/CURRENT_STATUS.md)
 
-**2027 年 1 月 1 日日本时间 09:00（北京时间 08:00、UTC 00:00）结束。** 日本时间 08:15 起只结算、封存和交接。此许可只覆盖 agy 原机 WSL 独立分支 `research/r44-agy`，不因重启或晚接手延后。
+**2027 年 1 月 1 日 21:00 至 1 月 2 日 09:00 日本时间**（北京时间 20:00 至次日 08:00）。发布后可先离线准备。次日 08:15 JST 停开，09:00 前封存交接，迟接手不延时。仅 agy 原机 WSL 隔离 MuJoCo。R44 的 STOP 永久保留。
 
-先解决异步回放与计数问题。按任务书绑定唯一执行提交和回执，在条件满足后自主推进 G2 三臂真异步主比较、G1 同状态机制诊断、G3 迁移，总上限 556 次启动。按证据自由探索一个可验证的 R45 假设。原生保护和全局 STOP 维持。R43 及此前批次均关闭。
+研究 B 桌重抓下降时，按实际进展提前闭爪能否提高 42 秒安全交付。预锁 P 为 `2cad49d41b984db2bc455fec6043d7d556a48c17`，存在运行接口和签收错误，不能直接启动。主审委托 agy 自主修复、零物理验证并绑定一个已推送、CI 通过的执行 SHA 与回执。通过任务书门槛后按 M 主比较 288 格 → T 迁移 60 格 → D 合格时同步诊断 64 格执行，合计最多 412 次。无额外试跑。禁止直接翻开关。
 
 ## 给 agy 的启动词
 
-> 在原机 WSL 接手 R44，先 git fetch origin，读取 origin/main:NEXT.md 与 origin/main:docs/plans/R44_AGY_OVERNIGHT.md 和同名 JSON。执行任务书的单次条件授权，自己修复、离线验证、锁定 E 与回执后直接跑，优先 G2。自主选择机制探索，不换臂、不补跑。日本时间 08:15 停开，09:00 前封存推送及提 PR。硬停后转离线，无需逐关等我回复。
+> 在原机 WSL 的 research/r45-agy 接手 R45。先 git fetch origin，用 git show 读取 origin/main:NEXT.md、origin/main:docs/plans/R45_AGY_OVERNIGHT.md 和同名 JSON。按 A0–A4 复用 R44 已跑通的执行结算链，修好预锁 P 后离线贯通，自主锁定 E 和仅回执提交 L。时间与授权条件满足后直接运行 M → T → D，D0 不通过就关闭 D，硬停转离线。无需等我逐关回复，1 月 2 日日本时间 08:15 停开、09:00 前提交结果和 PR。
 
 ## 历史记录
 
+- [R44 已关闭的任务书](docs/plans/R44_AGY_OVERNIGHT.md) · [R44 PR #4](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/pull/4)
 - [R43 原任务书](docs/plans/R43_AGY_12H.md) · [R43 初始分配审计](scripts/audit_r43_pairs.py) · [PR #3](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/pull/3) · [R35–R42 版本索引](docs/history/R35_R42_REFS.md)
 - [R42-A](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/blob/eae054e181a7dddbe18301a47ac6d6e751fe6e5d/NEXT.md) · [R42-A 原始报告](reports/r42a/REPORT.md) · [R42-B 原始报告](reports/r42b/REPORT.md) · [语言任务试点](reports/rua_llm/REPORT.md)
 - [R41 复核](reports/SYS0_R41_REVIEW.md) · [R40 复核](reports/SYS0_R40_REVIEW.md) · [R39 报告](reports/r39/REPORT.md) · [R38 复核](reports/SYS0_R38_REVIEW.md)

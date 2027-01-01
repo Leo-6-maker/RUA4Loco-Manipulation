@@ -8,7 +8,7 @@ The research questions are motion feasibility, physical execution monitoring, ve
 effects, failure diagnosis, local motion recovery and high-level replanning. Keep the low-level
 controller fixed when comparing these mechanisms. Preserve the original safety response.
 
-## Research progress · 2026-12-31
+## Research progress · 2027-01-01
 
 [Version map and next steps](HANDOFF.md) · [R34 equal-skill study](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/blob/16d58043c920a9d83d7629c7e8a712540fb0acad/reports/SYS0_R34.md)
 
@@ -27,7 +27,8 @@ controller fixed when comparing these mechanisms. Preserve the original safety r
 7. [R41 review](reports/SYS0_R41_REVIEW.md) finds a promising SL subgroup in a stopped comparison. The other five templates together had one fewer delivery. The separate Q exploration cannot complete the primary sample.
 8. [R42-A](reports/r42a/REPORT.md) and [R42-B](reports/r42b/REPORT.md) are closed. R42-B improved delivery on the compound slip challenge. The joint endpoint remains unresolved.
 9. [R43](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/blob/dc184f9e665f170ebd9ce7e88ca8c3d7888c79c0/reports/r43/REPORT.md) is closed. Its revised comparison supports the combined policy against B on the slip task. The incremental effect over V remains open.
-10. [R44](docs/plans/R44_AGY_OVERNIGHT.md) tests B, V and R2 on matched asynchronous tasks. Separate mechanism diagnostics from transfer screening. Keep the [language interface](docs/MOBILE_LLM.md) on a no-motion host.
+10. [R44](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/blob/3dfd2ff71423ec03203de43df089755569ca2c13/reports/r44/REPORT.md) is closed. V improved physical delivery over B on slip challenges. R2 improved joint acceptance over V on known pairs and missed the physical noninferiority gate.
+11. [R45](docs/plans/R45_AGY_OVERNIGHT.md) tests measured regrasp progress against V and a simple cap. Analyze transfer and same-prefix diagnostics separately. Keep the [language interface](docs/MOBILE_LLM.md) on a no-motion host.
 
 ## Historical baseline roadmap
 

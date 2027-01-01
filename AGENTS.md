@@ -5,13 +5,14 @@ Check newer research refs and local worktrees before starting another run. Updat
 with reviewed evidence and pinned revisions when publishing a new research milestone.
 
 Read [NEXT.md](NEXT.md) from the current origin/main before writing.
-R35 through R43 are closed. Never resume a batch or reuse old permissions.
-For [R44](docs/plans/R44_AGY_OVERNIGHT.md), agy alone owns the original WSL simulation
-and research/r44-agy. Read the plan and [parameters](docs/plans/R44_AGY_OVERNIGHT.json)
-from current origin/main via git show. Leave frozen worktrees intact. Follow the
-one-time execution SHA binding, original clock, shared lock, global STOP and fixed matrix.
-No new starts from 2026-12-31 23:15 UTC. All work ends by 2027-01-01 00:00 UTC.
-Other agents have no physical allocation. The reviewer owns main and merges.
+R35 through R44 are closed. Preserve every prior STOP and every historical allocation.
+For [R45](docs/plans/R45_AGY_OVERNIGHT.md), agy alone owns the isolated WSL simulation
+on research/r45-agy. Read the charter and [parameters](docs/plans/R45_AGY_OVERNIGHT.json)
+from current origin/main via git show. Respect the fixed prelock policy and matrices.
+The prelock runner cannot launch. Apply A0–A4 and bind one CI-verified execution commit
+and one receipt before any start. M then T then D if D0 passes. At most 412 starts.
+The simulation window opens at 2027-01-01 12:00 UTC. No new starts from 23:15 UTC
+that day. Close by 2027-01-02 00:00 UTC. Other agents have no physical allocation. The reviewer owns main and merges.
 
 Read [current status](docs/CURRENT_STATUS.md), [start here](docs/START_HERE.md),
 [the roadmap](ROADMAP.md) and the relevant experiment protocol before changing code.

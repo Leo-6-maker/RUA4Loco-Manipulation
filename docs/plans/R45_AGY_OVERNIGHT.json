@@ -1,0 +1,167 @@
+{
+  "schema": "rua.r45.overnight.v1",
+  "status": "conditional_single_campaign",
+  "campaign": "r45-agy-v1",
+  "executor": "agy",
+  "repository": "Leo-6-maker/RUA4Loco-Manipulation",
+  "branch": "research/r45-agy",
+  "scope": "original_wsl_isolated_mujoco_only",
+  "charter_path": "docs/plans/R45_AGY_OVERNIGHT.md",
+  "source_main_sha": "a7dce962b1294631d78018c90e0f031fa6c47c99",
+  "closed_r44_sha": "3dfd2ff71423ec03203de43df089755569ca2c13",
+  "prelock_sha": "2cad49d41b984db2bc455fec6043d7d556a48c17",
+  "protocol_sha256": "87f0be1fe94fded7bbea6e80045dbc17344a42600ddff3f544648e7a65ef0d2b",
+  "policy_sha256": "e6fffa874dcc75730806712edc831f592f791770ae074a8e58c8b501bba322e1",
+  "plant_sha256": "56174811836ce7f95e439f939f397eb23386672a3a2cde29ec0566046bd52bc7",
+  "timezone": "Asia/Tokyo",
+  "offline_preparation": "allowed_from_publication_until_deadline",
+  "not_before_utc": "2027-01-01T12:00:00Z",
+  "effective_from": "later_of_not_before_and_publication_on_main_subject_to_all_gates",
+  "no_new_start_utc": "2027-01-01T23:15:00Z",
+  "deadline_utc": "2027-01-02T00:00:00Z",
+  "reserve_seconds": 2700,
+  "whole_block_min_seconds_per_cell": 60,
+  "whole_block_extra_seconds": 30,
+  "recent_window_cells": 24,
+  "recent_p90_padding_seconds": 5,
+  "max_starts_including_aborts": 412,
+  "parallel_plants": 1,
+  "root": "$HOME/rua-experiments",
+  "lock": "$HOME/.cache/rua/r35-physics.lock",
+  "stop": "$HOME/rua-experiments/r45-agy-v1-STOP.json",
+  "preserve_old_stop": "$HOME/rua-experiments/r44-agy-v1-STOP.json",
+  "stage_order": [
+    "M",
+    "T",
+    "D"
+  ],
+  "stages": {
+    "M": {
+      "matrix": "research/r45/blocks_m.csv",
+      "sha256": "fedce9d85ccd0db14d4382232b003e2ad5e3815bc9c49e95d1c068a9ba18943f",
+      "mode": "async_xr_primary",
+      "blocks": 96,
+      "arms": [
+        "V",
+        "V_Cap2",
+        "V_DS"
+      ],
+      "arms_per_block": 3,
+      "max_starts": 288
+    },
+    "T": {
+      "matrix": "research/r45/blocks_t.csv",
+      "sha256": "a4c49996b2e33c60415296c6deeb29202034db451c235494a1000fd42aab7077",
+      "mode": "async_xr_transfer",
+      "blocks": 20,
+      "arms": [
+        "V",
+        "V_Cap2",
+        "V_DS"
+      ],
+      "arms_per_block": 3,
+      "max_starts": 60
+    },
+    "D": {
+      "matrix": "research/r45/states_d.csv",
+      "sha256": "ead005a5b9c1c86cb2e13dccb709033b2490e81e1533c13eb42aa63dba68f5c0",
+      "mode": "sync_diagnostic_if_qualified",
+      "blocks": 16,
+      "arms": [
+        "V",
+        "V_Cap2",
+        "V_DS",
+        "V_DS_Ratio"
+      ],
+      "arms_per_block": 4,
+      "max_starts": 64
+    }
+  },
+  "binding": {
+    "mode": "delegate_first_qualifying_pushed_execution_sha_to_agy_before_any_start",
+    "prelock_runnable": false,
+    "execution_sha_must_descend_from_prelock": true,
+    "require_execution_ci_success": true,
+    "require_offline_runner_and_settlement_test": true,
+    "require_d_offline_reconstruction_if_enabled": true,
+    "only_allowed_changes": [
+      "research/r45/",
+      "tests/r45/",
+      "reports/r45/"
+    ],
+    "frozen_files": [
+      "research/r45/PROTOCOL.md",
+      "research/r45/policy.py",
+      "research/r45/blocks_m.csv",
+      "research/r45/blocks_t.csv",
+      "research/r45/states_d.csv"
+    ],
+    "receipt_schema": "rua.r45.launch_receipt.v1",
+    "receipt_path": "reports/r45/LAUNCH_RECEIPT.json",
+    "receipt_only_commit_after_execution": true,
+    "one_execution_sha_for_all_physics": true,
+    "allow_reruns": false,
+    "allow_seed_or_arm_substitution": false,
+    "allow_budget_transfer": false,
+    "allow_resume_after_stop": false,
+    "unsettled_ticket_is_stop": true
+  },
+  "required_gates": [
+    "A0_scope_and_freeze",
+    "A1_runner_and_settlement",
+    "A2_offline_full_path",
+    "A3_execution_ci_and_receipt",
+    "A4_lock_clock_and_tickets"
+  ],
+  "d_gate": "D0_or_skip_entire_D",
+  "primary": {
+    "stage": "M",
+    "candidate": "V_DS",
+    "reference": "V",
+    "endpoint": "at42",
+    "required_complete_pairs": 96,
+    "test": "exact_two_sided_mcnemar",
+    "alpha_exclusive": 0.05,
+    "delta_pp_min_exclusive": 0,
+    "bootstrap_iterations": 20000,
+    "bootstrap_seed": 450045,
+    "bootstrap_strata": [
+      "xr_added_ms",
+      "relative_rl_phase"
+    ],
+    "confidence_level": 0.95,
+    "key_secondary_reference": "V_Cap2",
+    "joint": "at42 AND measured_exit42 AND full_acceptance",
+    "automatic_promotion": false
+  },
+  "d_fork_max_abs_diff": 1e-7,
+  "stop_all_stages_on": [
+    "native_safety_stop",
+    "collision",
+    "unsafe_or_unverifiable_terminal",
+    "wg_retract_unverified",
+    "false_public_success",
+    "unauthorized_or_post_revoke_write",
+    "duplicate_pending_command",
+    "deadline_guard_violation",
+    "active_accept_at_or_after_4200",
+    "integrity_fault",
+    "truth_leakage",
+    "asset_or_assignment_drift",
+    "unsettled_ticket",
+    "isolated_worker_or_technical_failure",
+    "revocation"
+  ],
+  "forbid": [
+    "hardware",
+    "installed_ros_whole_robot",
+    "controller_or_guard_changes",
+    "external_model_calls",
+    "training",
+    "cluster",
+    "additional_physics",
+    "old_campaign_restart",
+    "self_merge",
+    "force_push"
+  ]
+}

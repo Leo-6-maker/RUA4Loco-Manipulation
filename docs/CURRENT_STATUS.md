@@ -1,4 +1,4 @@
-# 当前状态 · 2026-12-31
+# 当前状态 · 2027-01-01
 
 [研究交接](../HANDOFF.md) · [C01 独立审计](../reports/SYS0_R34_AUDIT.md) · [历史记录](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/blob/48f2bcd61ce0501f36fcba111f06e30bff68a679/docs/CURRENT_STATUS.md)
 
@@ -20,11 +20,13 @@ main 已整合 R35–R42-B 研究树和无动作语言接口，保留 R34 CPU �
 
 [R42-A](../reports/r42a/REPORT.md) 和 [R42-B](../reports/r42b/REPORT.md) 均已停批。B 的 C 组 64 对 SL 安全交付 25→39，实退并交付 17→29，联合验收 14→21。物理交付配对 p=0.00258，联合终点 p=0.0923。第 251 格发生截止竞态，后续未运行。
 
-## R43 关闭，R44 夜间接手
+## R43、R44 已关闭，R45 夜间接手
 
 [R43 勘误](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/blob/dc184f9e665f170ebd9ce7e88ca8c3d7888c79c0/reports/r43/REPORT.md)记录 240 格正式实验和 1 次启动中断。修订后 C 的 SL 交付为 B 21/64、R2 36/64。另一个 M 组的 V 与 R2 交付为 18/32、17/32，联合验收为 12/32、16/32。原 X 未开。R2 仍为候选，禁止续跑。
 
-[R44 任务书](plans/R44_AGY_OVERNIGHT.md)由 agy 在原机 WSL 独立执行。优先新样本三臂比较。预锁与启动分开，须有最终执行 SHA 和一次性回执。到北京时间 2027-01-01 08:00 全部结束。[语言决策试点](../reports/rua_llm/REPORT.md)尚未接入整机物理闭环。
+[R44 结果](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/blob/3dfd2ff71423ec03203de43df089755569ca2c13/reports/r44/REPORT.md)报告高难 SL 新样本中，V 相对 B 的 42 秒安全交付从 51/144 提升至 88/144。R2 与 V 的 143 个已知对各交付 87 次，联合验收从 51 增至 75。未达到预设物理非劣门槛，V 仍为正式基线。R44 在同步诊断首格技术中断后停批，原件和 STOP 保留。
+
+[R45 预锁](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/blob/2cad49d41b984db2bc455fec6043d7d556a48c17/reports/r45/PRELOCK_AUDIT.md)已提交，P 不得直接执行。[夜间任务书](plans/R45_AGY_OVERNIGHT.md)授权 agy 修复运行器、离线验收、锁定执行 SHA 及回执后，在原机隔离仿真中对照 V、两次封顶和进展感知早闭。M 288 格、T 60 格、D 诊断至多 64 格，均为上限。2027 年 1 月 2 日 09:00 JST 结束。[语言决策试点](../reports/rua_llm/REPORT.md)仍限离线。
 
 ## R35 结项与 R36 G1
 
