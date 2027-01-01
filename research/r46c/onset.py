@@ -50,6 +50,7 @@ def inspect_run(folder, phase, shift):
             k = int(event["step"])
             row = read_at(states, STATE, k)
             if row[59] == 3 and row[51] > 0.54:
+                following = events[i + 1 :]
                 break
         else:
             return {"status": "no_qualifying_walk"}
@@ -60,9 +61,10 @@ def inspect_run(folder, phase, shift):
         first = next_inference(phase, rx)
         other = any(
             e["event"] in {"cancel", "release", "walk"} and int(e["step"]) <= step(first)
-            for e in events[i + 1 :]
+            for e in following
         )
-        if other or not math.hypot(float(event["dx"]), float(event["dy"])) > 0:
+        speed = math.hypot(float(event["dx"]), float(event["dy"]))
+        if other or not math.isfinite(speed) or speed == 0:
             return {"status": "ambiguous_or_zero_walk", "rx_step": k}
         window = [read_at(states, STATE, k + j) for j in range(246)]
     with (folder / "ticks.bin").open("rb") as ticks:
