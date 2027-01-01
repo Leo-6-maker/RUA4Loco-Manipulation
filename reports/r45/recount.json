@@ -1,0 +1,727 @@
+{
+  "campaign": "r45-agy-v1",
+  "matrix_shas": {
+    "M": "fedce9d85ccd0db14d4382232b003e2ad5e3815bc9c49e95d1c068a9ba18943f",
+    "T": "a4c49996b2e33c60415296c6deeb29202034db451c235494a1000fd42aab7077",
+    "D": "ead005a5b9c1c86cb2e13dccb709033b2490e81e1533c13eb42aa63dba68f5c0"
+  },
+  "stages": {
+    "M": {
+      "status": "present",
+      "n_rows": 288,
+      "planned_blocks": 96,
+      "counters": {
+        "started_cells": 288,
+        "planned_cells": 288,
+        "unstarted_cells": 0,
+        "started_undecided_at42": 0,
+        "decided_fail_at42": 105,
+        "unattributable": 0,
+        "safety_stops": 0,
+        "collisions": 0,
+        "integrity_faults": 0,
+        "false_publics": 0,
+        "internal_false_done": 0,
+        "active_accept_at_or_after_4200": 0,
+        "late_cmd_after_4191": 0,
+        "wg_retract_unverified": 0,
+        "unknown_j": 0
+      },
+      "contrasts": {
+        "V_DS_vs_V_at42": {
+          "arm_a": "V",
+          "arm_b": "V_DS",
+          "metric": "at42",
+          "planned_blocks": 96,
+          "n_pairs": 96,
+          "missing_or_undecided_pairs": 0,
+          "a_count": 63,
+          "b_count": 60,
+          "a_rate_pct": 65.62,
+          "b_rate_pct": 62.5,
+          "delta_pp": -3.12,
+          "delta_pp_exact": -3.125,
+          "delta_pp_best_case_planned": -3.12,
+          "delta_pp_worst_case_planned": -3.12,
+          "wins": 15,
+          "losses": 18,
+          "mcnemar_p": 0.7283324808813632,
+          "bootstrap": {
+            "ci95_two_sided": [
+              -14.583,
+              8.333
+            ],
+            "lower95_one_sided": -12.5,
+            "lower95_one_sided_exact": -12.5
+          }
+        },
+        "V_DS_vs_V_delivered_exit42": {
+          "arm_a": "V",
+          "arm_b": "V_DS",
+          "metric": "delivered_exit42",
+          "planned_blocks": 96,
+          "n_pairs": 96,
+          "missing_or_undecided_pairs": 0,
+          "a_count": 50,
+          "b_count": 47,
+          "a_rate_pct": 52.08,
+          "b_rate_pct": 48.96,
+          "delta_pp": -3.12,
+          "delta_pp_exact": -3.125,
+          "delta_pp_best_case_planned": -3.12,
+          "delta_pp_worst_case_planned": -3.12,
+          "wins": 14,
+          "losses": 17,
+          "mcnemar_p": 0.720100131817162,
+          "bootstrap": {
+            "ci95_two_sided": [
+              -13.542,
+              8.333
+            ],
+            "lower95_one_sided": -12.5,
+            "lower95_one_sided_exact": -12.5
+          }
+        },
+        "V_DS_vs_V_J": {
+          "arm_a": "V",
+          "arm_b": "V_DS",
+          "metric": "J",
+          "planned_blocks": 96,
+          "n_pairs": 96,
+          "missing_or_undecided_pairs": 0,
+          "a_count": 41,
+          "b_count": 39,
+          "a_rate_pct": 42.71,
+          "b_rate_pct": 40.62,
+          "delta_pp": -2.08,
+          "delta_pp_exact": -2.083333333333333,
+          "delta_pp_best_case_planned": -2.08,
+          "delta_pp_worst_case_planned": -2.08,
+          "wins": 15,
+          "losses": 17,
+          "mcnemar_p": 0.860050065908581,
+          "bootstrap": {
+            "ci95_two_sided": [
+              -13.542,
+              9.375
+            ],
+            "lower95_one_sided": -11.458,
+            "lower95_one_sided_exact": -11.458333333333332
+          }
+        },
+        "V_DS_vs_V_b_relift": {
+          "arm_a": "V",
+          "arm_b": "V_DS",
+          "metric": "b_relift",
+          "planned_blocks": 96,
+          "n_pairs": 96,
+          "missing_or_undecided_pairs": 0,
+          "a_count": 74,
+          "b_count": 73,
+          "a_rate_pct": 77.08,
+          "b_rate_pct": 76.04,
+          "delta_pp": -1.04,
+          "delta_pp_exact": -1.0416666666666665,
+          "delta_pp_best_case_planned": -1.04,
+          "delta_pp_worst_case_planned": -1.04,
+          "wins": 11,
+          "losses": 12,
+          "mcnemar_p": 1.0,
+          "bootstrap": {
+            "ci95_two_sided": [
+              -10.417,
+              8.333
+            ],
+            "lower95_one_sided": -9.375,
+            "lower95_one_sided_exact": -9.375
+          }
+        },
+        "V_DS_vs_V_Cap2_at42": {
+          "arm_a": "V_Cap2",
+          "arm_b": "V_DS",
+          "metric": "at42",
+          "planned_blocks": 96,
+          "n_pairs": 96,
+          "missing_or_undecided_pairs": 0,
+          "a_count": 60,
+          "b_count": 60,
+          "a_rate_pct": 62.5,
+          "b_rate_pct": 62.5,
+          "delta_pp": 0.0,
+          "delta_pp_exact": 0.0,
+          "delta_pp_best_case_planned": 0.0,
+          "delta_pp_worst_case_planned": 0.0,
+          "wins": 14,
+          "losses": 14,
+          "mcnemar_p": 1.0,
+          "bootstrap": {
+            "ci95_two_sided": [
+              -10.417,
+              10.417
+            ],
+            "lower95_one_sided": -8.333,
+            "lower95_one_sided_exact": -8.333333333333332
+          }
+        },
+        "V_DS_vs_V_Cap2_delivered_exit42": {
+          "arm_a": "V_Cap2",
+          "arm_b": "V_DS",
+          "metric": "delivered_exit42",
+          "planned_blocks": 96,
+          "n_pairs": 96,
+          "missing_or_undecided_pairs": 0,
+          "a_count": 46,
+          "b_count": 47,
+          "a_rate_pct": 47.92,
+          "b_rate_pct": 48.96,
+          "delta_pp": 1.04,
+          "delta_pp_exact": 1.0416666666666665,
+          "delta_pp_best_case_planned": 1.04,
+          "delta_pp_worst_case_planned": 1.04,
+          "wins": 14,
+          "losses": 13,
+          "mcnemar_p": 1.0,
+          "bootstrap": {
+            "ci95_two_sided": [
+              -9.375,
+              11.458
+            ],
+            "lower95_one_sided": -7.292,
+            "lower95_one_sided_exact": -7.291666666666667
+          }
+        },
+        "V_DS_vs_V_Cap2_J": {
+          "arm_a": "V_Cap2",
+          "arm_b": "V_DS",
+          "metric": "J",
+          "planned_blocks": 96,
+          "n_pairs": 96,
+          "missing_or_undecided_pairs": 0,
+          "a_count": 36,
+          "b_count": 39,
+          "a_rate_pct": 37.5,
+          "b_rate_pct": 40.62,
+          "delta_pp": 3.12,
+          "delta_pp_exact": 3.125,
+          "delta_pp_best_case_planned": 3.12,
+          "delta_pp_worst_case_planned": 3.12,
+          "wins": 14,
+          "losses": 11,
+          "mcnemar_p": 0.6900379657745361,
+          "bootstrap": {
+            "ci95_two_sided": [
+              -6.25,
+              12.5
+            ],
+            "lower95_one_sided": -5.208,
+            "lower95_one_sided_exact": -5.208333333333334
+          }
+        },
+        "V_DS_vs_V_Cap2_b_relift": {
+          "arm_a": "V_Cap2",
+          "arm_b": "V_DS",
+          "metric": "b_relift",
+          "planned_blocks": 96,
+          "n_pairs": 96,
+          "missing_or_undecided_pairs": 0,
+          "a_count": 71,
+          "b_count": 73,
+          "a_rate_pct": 73.96,
+          "b_rate_pct": 76.04,
+          "delta_pp": 2.08,
+          "delta_pp_exact": 2.083333333333333,
+          "delta_pp_best_case_planned": 2.08,
+          "delta_pp_worst_case_planned": 2.08,
+          "wins": 10,
+          "losses": 8,
+          "mcnemar_p": 0.8145294189453125,
+          "bootstrap": {
+            "ci95_two_sided": [
+              -6.25,
+              10.417
+            ],
+            "lower95_one_sided": -5.208,
+            "lower95_one_sided_exact": -5.208333333333334
+          }
+        },
+        "V_Cap2_vs_V_at42": {
+          "arm_a": "V",
+          "arm_b": "V_Cap2",
+          "metric": "at42",
+          "planned_blocks": 96,
+          "n_pairs": 96,
+          "missing_or_undecided_pairs": 0,
+          "a_count": 63,
+          "b_count": 60,
+          "a_rate_pct": 65.62,
+          "b_rate_pct": 62.5,
+          "delta_pp": -3.12,
+          "delta_pp_exact": -3.125,
+          "delta_pp_best_case_planned": -3.12,
+          "delta_pp_worst_case_planned": -3.12,
+          "wins": 15,
+          "losses": 18,
+          "mcnemar_p": 0.7283324808813632,
+          "bootstrap": {
+            "ci95_two_sided": [
+              -14.583,
+              7.292
+            ],
+            "lower95_one_sided": -12.5,
+            "lower95_one_sided_exact": -12.5
+          }
+        },
+        "V_Cap2_vs_V_delivered_exit42": {
+          "arm_a": "V",
+          "arm_b": "V_Cap2",
+          "metric": "delivered_exit42",
+          "planned_blocks": 96,
+          "n_pairs": 96,
+          "missing_or_undecided_pairs": 0,
+          "a_count": 50,
+          "b_count": 46,
+          "a_rate_pct": 52.08,
+          "b_rate_pct": 47.92,
+          "delta_pp": -4.17,
+          "delta_pp_exact": -4.166666666666666,
+          "delta_pp_best_case_planned": -4.17,
+          "delta_pp_worst_case_planned": -4.17,
+          "wins": 14,
+          "losses": 18,
+          "mcnemar_p": 0.5966148958541453,
+          "bootstrap": {
+            "ci95_two_sided": [
+              -14.583,
+              6.25
+            ],
+            "lower95_one_sided": -12.5,
+            "lower95_one_sided_exact": -12.5
+          }
+        },
+        "V_Cap2_vs_V_J": {
+          "arm_a": "V",
+          "arm_b": "V_Cap2",
+          "metric": "J",
+          "planned_blocks": 96,
+          "n_pairs": 96,
+          "missing_or_undecided_pairs": 0,
+          "a_count": 41,
+          "b_count": 36,
+          "a_rate_pct": 42.71,
+          "b_rate_pct": 37.5,
+          "delta_pp": -5.21,
+          "delta_pp_exact": -5.208333333333334,
+          "delta_pp_best_case_planned": -5.21,
+          "delta_pp_worst_case_planned": -5.21,
+          "wins": 18,
+          "losses": 23,
+          "mcnemar_p": 0.5327092552361137,
+          "bootstrap": {
+            "ci95_two_sided": [
+              -17.708,
+              7.292
+            ],
+            "lower95_one_sided": -15.625,
+            "lower95_one_sided_exact": -15.625
+          }
+        },
+        "V_Cap2_vs_V_b_relift": {
+          "arm_a": "V",
+          "arm_b": "V_Cap2",
+          "metric": "b_relift",
+          "planned_blocks": 96,
+          "n_pairs": 96,
+          "missing_or_undecided_pairs": 0,
+          "a_count": 74,
+          "b_count": 71,
+          "a_rate_pct": 77.08,
+          "b_rate_pct": 73.96,
+          "delta_pp": -3.12,
+          "delta_pp_exact": -3.125,
+          "delta_pp_best_case_planned": -3.12,
+          "delta_pp_worst_case_planned": -3.12,
+          "wins": 11,
+          "losses": 14,
+          "mcnemar_p": 0.6900379657745361,
+          "bootstrap": {
+            "ci95_two_sided": [
+              -13.542,
+              6.25
+            ],
+            "lower95_one_sided": -11.458,
+            "lower95_one_sided_exact": -11.458333333333332
+          }
+        }
+      }
+    },
+    "T": {
+      "status": "present",
+      "n_rows": 60,
+      "planned_blocks": 20,
+      "counters": {
+        "started_cells": 60,
+        "planned_cells": 60,
+        "unstarted_cells": 0,
+        "started_undecided_at42": 0,
+        "decided_fail_at42": 3,
+        "unattributable": 0,
+        "safety_stops": 0,
+        "collisions": 0,
+        "integrity_faults": 0,
+        "false_publics": 0,
+        "internal_false_done": 0,
+        "active_accept_at_or_after_4200": 0,
+        "late_cmd_after_4191": 0,
+        "wg_retract_unverified": 0,
+        "unknown_j": 0
+      },
+      "contrasts": {
+        "V_DS_vs_V_at42": {
+          "arm_a": "V",
+          "arm_b": "V_DS",
+          "metric": "at42",
+          "planned_blocks": 20,
+          "n_pairs": 20,
+          "missing_or_undecided_pairs": 0,
+          "a_count": 20,
+          "b_count": 19,
+          "a_rate_pct": 100.0,
+          "b_rate_pct": 95.0,
+          "delta_pp": -5.0,
+          "delta_pp_exact": -5.0,
+          "delta_pp_best_case_planned": -5.0,
+          "delta_pp_worst_case_planned": -5.0,
+          "wins": 0,
+          "losses": 1,
+          "mcnemar_p": 1.0,
+          "bootstrap": {
+            "ci95_two_sided": [
+              -10.0,
+              0.0
+            ],
+            "lower95_one_sided": -10.0,
+            "lower95_one_sided_exact": -10.0
+          }
+        },
+        "V_DS_vs_V_J": {
+          "arm_a": "V",
+          "arm_b": "V_DS",
+          "metric": "J",
+          "planned_blocks": 20,
+          "n_pairs": 20,
+          "missing_or_undecided_pairs": 0,
+          "a_count": 19,
+          "b_count": 19,
+          "a_rate_pct": 95.0,
+          "b_rate_pct": 95.0,
+          "delta_pp": 0.0,
+          "delta_pp_exact": 0.0,
+          "delta_pp_best_case_planned": 0.0,
+          "delta_pp_worst_case_planned": 0.0,
+          "wins": 1,
+          "losses": 1,
+          "mcnemar_p": 1.0,
+          "bootstrap": {
+            "ci95_two_sided": [
+              -10.0,
+              10.0
+            ],
+            "lower95_one_sided": -10.0,
+            "lower95_one_sided_exact": -10.0
+          }
+        },
+        "V_Cap2_vs_V_at42": {
+          "arm_a": "V",
+          "arm_b": "V_Cap2",
+          "metric": "at42",
+          "planned_blocks": 20,
+          "n_pairs": 20,
+          "missing_or_undecided_pairs": 0,
+          "a_count": 20,
+          "b_count": 18,
+          "a_rate_pct": 100.0,
+          "b_rate_pct": 90.0,
+          "delta_pp": -10.0,
+          "delta_pp_exact": -10.0,
+          "delta_pp_best_case_planned": -10.0,
+          "delta_pp_worst_case_planned": -10.0,
+          "wins": 0,
+          "losses": 2,
+          "mcnemar_p": 0.5,
+          "bootstrap": {
+            "ci95_two_sided": [
+              -20.0,
+              0.0
+            ],
+            "lower95_one_sided": -20.0,
+            "lower95_one_sided_exact": -20.0
+          }
+        },
+        "V_Cap2_vs_V_J": {
+          "arm_a": "V",
+          "arm_b": "V_Cap2",
+          "metric": "J",
+          "planned_blocks": 20,
+          "n_pairs": 20,
+          "missing_or_undecided_pairs": 0,
+          "a_count": 19,
+          "b_count": 18,
+          "a_rate_pct": 95.0,
+          "b_rate_pct": 90.0,
+          "delta_pp": -5.0,
+          "delta_pp_exact": -5.0,
+          "delta_pp_best_case_planned": -5.0,
+          "delta_pp_worst_case_planned": -5.0,
+          "wins": 1,
+          "losses": 2,
+          "mcnemar_p": 1.0,
+          "bootstrap": {
+            "ci95_two_sided": [
+              -15.0,
+              5.0
+            ],
+            "lower95_one_sided": -15.0,
+            "lower95_one_sided_exact": -15.0
+          }
+        }
+      }
+    },
+    "D": {
+      "status": "present",
+      "n_rows": 64,
+      "planned_blocks": 16,
+      "counters": {
+        "started_cells": 64,
+        "planned_cells": 64,
+        "unstarted_cells": 0,
+        "started_undecided_at42": 0,
+        "decided_fail_at42": 15,
+        "unattributable": 0,
+        "safety_stops": 0,
+        "collisions": 0,
+        "integrity_faults": 0,
+        "false_publics": 0,
+        "internal_false_done": 0,
+        "active_accept_at_or_after_4200": 0,
+        "late_cmd_after_4191": 0,
+        "wg_retract_unverified": 0,
+        "unknown_j": 0
+      },
+      "contrasts": {
+        "V_Cap2_vs_V_at42": {
+          "arm_a": "V",
+          "arm_b": "V_Cap2",
+          "metric": "at42",
+          "planned_blocks": 16,
+          "n_pairs": 16,
+          "missing_or_undecided_pairs": 0,
+          "a_count": 10,
+          "b_count": 13,
+          "a_rate_pct": 62.5,
+          "b_rate_pct": 81.25,
+          "delta_pp": 18.75,
+          "delta_pp_exact": 18.75,
+          "delta_pp_best_case_planned": 18.75,
+          "delta_pp_worst_case_planned": 18.75,
+          "wins": 4,
+          "losses": 1,
+          "mcnemar_p": 0.375,
+          "bootstrap": {
+            "ci95_two_sided": [
+              0.0,
+              37.5
+            ],
+            "lower95_one_sided": 6.25,
+            "lower95_one_sided_exact": 6.25
+          }
+        },
+        "V_Cap2_vs_V_delivered_exit42": {
+          "arm_a": "V",
+          "arm_b": "V_Cap2",
+          "metric": "delivered_exit42",
+          "planned_blocks": 16,
+          "n_pairs": 0,
+          "missing_or_undecided_pairs": 16,
+          "a_count": 0,
+          "b_count": 0,
+          "a_rate_pct": "NA",
+          "b_rate_pct": "NA",
+          "delta_pp": "NA",
+          "delta_pp_best_case_planned": "NA",
+          "delta_pp_worst_case_planned": "NA",
+          "wins": 0,
+          "losses": 0,
+          "mcnemar_p": "NA",
+          "bootstrap": {
+            "ci95_two_sided": "NA",
+            "lower95_one_sided": "NA"
+          }
+        },
+        "V_Cap2_vs_V_b_relift": {
+          "arm_a": "V",
+          "arm_b": "V_Cap2",
+          "metric": "b_relift",
+          "planned_blocks": 16,
+          "n_pairs": 0,
+          "missing_or_undecided_pairs": 16,
+          "a_count": 0,
+          "b_count": 0,
+          "a_rate_pct": "NA",
+          "b_rate_pct": "NA",
+          "delta_pp": "NA",
+          "delta_pp_best_case_planned": "NA",
+          "delta_pp_worst_case_planned": "NA",
+          "wins": 0,
+          "losses": 0,
+          "mcnemar_p": "NA",
+          "bootstrap": {
+            "ci95_two_sided": "NA",
+            "lower95_one_sided": "NA"
+          }
+        },
+        "V_DS_vs_V_at42": {
+          "arm_a": "V",
+          "arm_b": "V_DS",
+          "metric": "at42",
+          "planned_blocks": 16,
+          "n_pairs": 16,
+          "missing_or_undecided_pairs": 0,
+          "a_count": 10,
+          "b_count": 13,
+          "a_rate_pct": 62.5,
+          "b_rate_pct": 81.25,
+          "delta_pp": 18.75,
+          "delta_pp_exact": 18.75,
+          "delta_pp_best_case_planned": 18.75,
+          "delta_pp_worst_case_planned": 18.75,
+          "wins": 3,
+          "losses": 0,
+          "mcnemar_p": 0.25,
+          "bootstrap": {
+            "ci95_two_sided": [
+              6.25,
+              31.25
+            ],
+            "lower95_one_sided": 6.25,
+            "lower95_one_sided_exact": 6.25
+          }
+        },
+        "V_DS_vs_V_delivered_exit42": {
+          "arm_a": "V",
+          "arm_b": "V_DS",
+          "metric": "delivered_exit42",
+          "planned_blocks": 16,
+          "n_pairs": 0,
+          "missing_or_undecided_pairs": 16,
+          "a_count": 0,
+          "b_count": 0,
+          "a_rate_pct": "NA",
+          "b_rate_pct": "NA",
+          "delta_pp": "NA",
+          "delta_pp_best_case_planned": "NA",
+          "delta_pp_worst_case_planned": "NA",
+          "wins": 0,
+          "losses": 0,
+          "mcnemar_p": "NA",
+          "bootstrap": {
+            "ci95_two_sided": "NA",
+            "lower95_one_sided": "NA"
+          }
+        },
+        "V_DS_vs_V_b_relift": {
+          "arm_a": "V",
+          "arm_b": "V_DS",
+          "metric": "b_relift",
+          "planned_blocks": 16,
+          "n_pairs": 0,
+          "missing_or_undecided_pairs": 16,
+          "a_count": 0,
+          "b_count": 0,
+          "a_rate_pct": "NA",
+          "b_rate_pct": "NA",
+          "delta_pp": "NA",
+          "delta_pp_best_case_planned": "NA",
+          "delta_pp_worst_case_planned": "NA",
+          "wins": 0,
+          "losses": 0,
+          "mcnemar_p": "NA",
+          "bootstrap": {
+            "ci95_two_sided": "NA",
+            "lower95_one_sided": "NA"
+          }
+        },
+        "V_DS_Ratio_vs_V_at42": {
+          "arm_a": "V",
+          "arm_b": "V_DS_Ratio",
+          "metric": "at42",
+          "planned_blocks": 16,
+          "n_pairs": 16,
+          "missing_or_undecided_pairs": 0,
+          "a_count": 10,
+          "b_count": 13,
+          "a_rate_pct": 62.5,
+          "b_rate_pct": 81.25,
+          "delta_pp": 18.75,
+          "delta_pp_exact": 18.75,
+          "delta_pp_best_case_planned": 18.75,
+          "delta_pp_worst_case_planned": 18.75,
+          "wins": 3,
+          "losses": 0,
+          "mcnemar_p": 0.25,
+          "bootstrap": {
+            "ci95_two_sided": [
+              6.25,
+              31.25
+            ],
+            "lower95_one_sided": 6.25,
+            "lower95_one_sided_exact": 6.25
+          }
+        },
+        "V_DS_Ratio_vs_V_delivered_exit42": {
+          "arm_a": "V",
+          "arm_b": "V_DS_Ratio",
+          "metric": "delivered_exit42",
+          "planned_blocks": 16,
+          "n_pairs": 0,
+          "missing_or_undecided_pairs": 16,
+          "a_count": 0,
+          "b_count": 0,
+          "a_rate_pct": "NA",
+          "b_rate_pct": "NA",
+          "delta_pp": "NA",
+          "delta_pp_best_case_planned": "NA",
+          "delta_pp_worst_case_planned": "NA",
+          "wins": 0,
+          "losses": 0,
+          "mcnemar_p": "NA",
+          "bootstrap": {
+            "ci95_two_sided": "NA",
+            "lower95_one_sided": "NA"
+          }
+        },
+        "V_DS_Ratio_vs_V_b_relift": {
+          "arm_a": "V",
+          "arm_b": "V_DS_Ratio",
+          "metric": "b_relift",
+          "planned_blocks": 16,
+          "n_pairs": 0,
+          "missing_or_undecided_pairs": 16,
+          "a_count": 0,
+          "b_count": 0,
+          "a_rate_pct": "NA",
+          "b_rate_pct": "NA",
+          "delta_pp": "NA",
+          "delta_pp_best_case_planned": "NA",
+          "delta_pp_worst_case_planned": "NA",
+          "wins": 0,
+          "losses": 0,
+          "mcnemar_p": "NA",
+          "bootstrap": {
+            "ci95_two_sided": "NA",
+            "lower95_one_sided": "NA"
+          }
+        }
+      }
+    }
+  }
+}

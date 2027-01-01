@@ -218,7 +218,7 @@ def test_policy_isolation_moving_partial_stall_and_guards():
     assert not any(e.get("kind") == "r45_regrasp_early_close" for e in pol.shadow)
 
 
-def test_r44_errata_fixes_token_idx8_and_recount_false_done():
+def test_r44_errata_fixes_token_idx8_and_recount_false_done(tmp_path):
     # Erratum #3: CmdPacket.token is index 8 (NOT 11!)
     pkt = (1.0, 7.0, 1.0, 0.0, 0.0, -0.02, 0.5, 0.044, 999.0, 0.1, 0.2, 0.3)
     patched = d_replay.patch_packet_token(pkt, 777777)
@@ -290,9 +290,11 @@ def test_r44_errata_fixes_token_idx8_and_recount_false_done():
     with pytest.raises(ValueError, match="NA"):
         recount.validate_stage_rows("D", d_blocks, bad_d)
 
-    # Pure-stdlib recount runs cleanly before launch
+    # Pure-stdlib recount handles both empty pre-launch dirs and sealed ledgers cleanly
+    empty_out = recount.recount_all(tmp_path)
+    assert empty_out["stages"]["M"]["status"] == "not_started"
     out = recount.recount_all()
-    assert out["stages"]["M"]["status"] == "not_started"
+    assert out["stages"]["M"]["status"] in ("not_started", "present")
     assert out["stages"]["D"]["planned_blocks"] == 16
 
 
