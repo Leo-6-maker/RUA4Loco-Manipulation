@@ -87,7 +87,7 @@
 | **R45 候选策略** | `research/r45/policy.py` | 4 臂隔离（`V`, `V_Cap2`, `V_DS`, `V_DS_Ratio`），仅 `REGRASP_B_DESCEND`、`WG v2` 优先 | `e6fffa874dcc75730806712edc831f592f791770ae074a8e58c8b501bba322e1` |
 | **主实验矩阵 `M`** | `research/r45/blocks_m.csv` | `96 × 3 = 288` 格（`2 delays × 4 rel_rl × 6 perms × 2 reps`, `SL`, 0 种子冲突） | `fedce9d85ccd0db14d4382232b003e2ad5e3815bc9c49e95d1c068a9ba18943f` |
 | **常规迁移矩阵 `T`** | `research/r45/blocks_t.csv` | `20 × 3 = 60` 格（`F1/F2/F3/F4/F6 × 2 delays × 2 reps`, 0 种子冲突） | `a4c49996b2e33c60415296c6deeb29202034db451c235494a1000fd42aab7077` |
-| **同状态诊断矩阵 `D`** | `research/r45/blocks_d.csv` | `16 × 4 = 64` 格（16 条净前缀 R44 G2 `V` 状态，0/40 ms 各 8，含反例 `041/109`） | `ead005a5b9c1c86cb2e13dccb709033b2490e81e1533c13eb42aa63dba68f5c0` |
+| **同状态诊断矩阵 `D`** | `research/r45/states_d.csv` | `16 × 4 = 64` 格（16 条净前缀 R44 G2 `V` 状态，0/40 ms 各 8，含反例 `041/109`） | `ead005a5b9c1c86cb2e13dccb709033b2490e81e1533c13eb42aa63dba68f5c0` |
 
 - **离线验证结果**：`ruff check` 0 告警 · `ruff format --check` 通过 · `pytest -v tests/r45` **`5/5` 通过**（含本机全部 **`16/16`** Stage `D` 历史前缀预检）· `python3 -S -B -m research.r45.recount` 零依赖复算通过 · `LAUNCH_AUTHORIZED = False` 硬门禁生效。
 - **下一步**：等待正式 R45 物理实验授权后，锁定执行提交并按 `M (288) -> D (64) -> T (60)` 顺序在独占物理锁下推进（总上限 `412` 格）。

@@ -5,7 +5,7 @@ Zero seed collisions with all prior R41/R42/R43/R44 experiments. Writes LF CSVs:
     2 delays x 4 relative_rl_phases x 6 arm permutations x 2 replicates)
   - research/r45/blocks_t.csv (20 fresh nominal blocks x 3 arms [V, V_Cap2, V_DS] = 60 cells:
     5 templates [F1, F2, F3, F4, F6] x 2 delays x 2 replicates)
-  - research/r45/blocks_d.csv (16 historical R44 G2 V states x 4 arms [V, V_Cap2, V_DS, V_DS_Ratio]
+  - research/r45/states_d.csv (16 historical R44 G2 V states x 4 arms [V, V_Cap2, V_DS, V_DS_Ratio]
     = 64 cells; 8 at 0 ms + 8 at 40 ms across stalled_at42_0, stalled_at42_1, moving_n3, normal_n2)
 """
 
@@ -207,7 +207,7 @@ def build_d() -> str:
                 arm_4="V_DS_Ratio",
             )
         )
-    return _write_csv(OUT_DIR / "blocks_d.csv", rows)
+    return _write_csv(OUT_DIR / "states_d.csv", rows)
 
 
 def main() -> None:

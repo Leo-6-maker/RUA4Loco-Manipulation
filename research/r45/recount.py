@@ -20,6 +20,8 @@ LEDGERS = ROOT / "reports/r45/ledgers"
 BOOTSTRAP_SEED = 450045
 BOOTSTRAP_N = 20000
 
+STAGE_FILES = {"M": "blocks_m.csv", "T": "blocks_t.csv", "D": "states_d.csv"}
+
 BLOCKS_SHA256 = {
     "M": "fedce9d85ccd0db14d4382232b003e2ad5e3815bc9c49e95d1c068a9ba18943f",
     "T": "a4c49996b2e33c60415296c6deeb29202034db451c235494a1000fd42aab7077",
@@ -258,7 +260,7 @@ def paired_contrast(
 def verify_matrix_shas() -> dict[str, str]:
     out = {}
     for st, exp in BLOCKS_SHA256.items():
-        p = PKG / f"blocks_{st.lower()}.csv"
+        p = PKG / STAGE_FILES[st]
         actual = hashlib.sha256(p.read_bytes()).hexdigest()
         if actual != exp:
             raise ValueError(f"R45 {st} matrix SHA mismatch: {actual} != {exp}")
@@ -274,7 +276,7 @@ def recount_all(ledgers_dir: Path = LEDGERS) -> dict[str, object]:
         stages={},
     )
     for st in ("M", "T", "D"):
-        blocks = _load_csv(PKG / f"blocks_{st.lower()}.csv")
+        blocks = _load_csv(PKG / STAGE_FILES[st])
         lpath = ledgers_dir / f"{st}.csv"
         if not lpath.is_file():
             summary["stages"][st] = dict(status="not_started", n_rows=0, planned_blocks=len(blocks))

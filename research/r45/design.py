@@ -5,7 +5,7 @@ IMPORTANT GOVERNANCE LOCK:
   R45 physical authorization is explicitly granted and bound.
 - R44 remains permanently stopped (`r44-agy-v1-STOP.json` preserved untouched).
 - Frozen `tail.PLANT` (`PLANT_SHA256`), `research/r45/policy.py` (`POLICY_SHA256`), and all three
-  pre-registered matrices (`blocks_m.csv`, `blocks_t.csv`, `blocks_d.csv`) are SHA-256 locked.
+  pre-registered matrices (`blocks_m.csv`, `blocks_t.csv`, `states_d.csv`) are SHA-256 locked.
 """
 
 from __future__ import annotations
@@ -52,7 +52,7 @@ DEFAULT_LOCK_PATH = Path.home() / ".cache/rua/r35-physics.lock"
 BLOCKS_FILES = {
     "M": PKG / "blocks_m.csv",
     "T": PKG / "blocks_t.csv",
-    "D": PKG / "blocks_d.csv",
+    "D": PKG / "states_d.csv",
 }
 BLOCKS_SHA256 = {
     "M": "fedce9d85ccd0db14d4382232b003e2ad5e3815bc9c49e95d1c068a9ba18943f",
