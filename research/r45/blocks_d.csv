@@ -1,0 +1,17 @@
+block_id,stage,selected_from_r44_history,source_stage,source_block_id,source_arm,source_run_id,stratum,role_note,source_regrasp_cmds,source_at42,source_J,fork_tick,template,xr_added_ms,phase,shift,relative_rl_phase,vision_seed,origin_step,n_arms,arm_1,arm_2,arm_3,arm_4
+R45_D_01,D,1,G2,R44_G2_018,V,164be43176e7137f043bcf84,stalled_at42_0,k3_cliff_rescue,5,0,0,3234,SL,0,1,-4,1,604828685,5740,4,V,V_Cap2,V_DS,V_DS_Ratio
+R45_D_02,D,1,G2,R44_G2_036,V,56ba9ebbc03f4e2a5987c3aa,stalled_at42_0,k2_partial_stiction_ratio_diverge,6,0,0,3345,SL,0,1,-2,3,319061822,5745,4,V,V_Cap2,V_DS,V_DS_Ratio
+R45_D_03,D,1,G2,R44_G2_057,V,444344a7ce0d553e2097ef3b,stalled_at42_0,k2_early_stall,6,0,0,3292,SL,0,2,-6,0,421444218,5735,4,V,V_Cap2,V_DS,V_DS_Ratio
+R45_D_04,D,1,G2,R44_G2_041,V,a584373f0bcbf7cadc79bf7f,stalled_at42_1,bounce_back_counterexample,5,1,0,3403,SL,0,1,-2,3,249365467,5745,4,V,V_Cap2,V_DS,V_DS_Ratio
+R45_D_05,D,1,G2,R44_G2_109,V,d9db05d7f9c14b12d123875c,stalled_at42_1,bounce_back_j1_guard,4,1,1,2978,SL,0,2,-6,0,559426600,5735,4,V,V_Cap2,V_DS,V_DS_Ratio
+R45_D_06,D,1,G2,R44_G2_019,V,e0094fcf035daf63fbcbf9fd,moving_n3,moving_n3_cap2_vs_ds,3,1,1,2931,SL,0,1,-4,1,827942373,5740,4,V,V_Cap2,V_DS,V_DS_Ratio
+R45_D_07,D,1,G2,R44_G2_091,V,1650dbd0ab2c8853e0385a10,moving_n3,moving_n3_cap2_vs_ds,3,1,1,3051,SL,0,2,-8,2,860302752,5730,4,V,V_Cap2,V_DS,V_DS_Ratio
+R45_D_08,D,1,G2,R44_G2_005,V,4cfa452bcee77b2a6d1cf4a2,normal_n2,null_control_n2,2,1,1,3053,SL,0,0,-2,2,500523132,5745,4,V,V_Cap2,V_DS,V_DS_Ratio
+R45_D_09,D,1,G2,R44_G2_030,V,10c18eb0f93b21720a51d9cc,stalled_at42_0,k3_cliff_rescue,6,0,0,3348,SL,40,3,-6,1,283279328,5735,4,V,V_Cap2,V_DS,V_DS_Ratio
+R45_D_10,D,1,G2,R44_G2_062,V,61a68f5bfecb372004406f7d,stalled_at42_0,k3_borderline_gain_025,6,0,0,3363,SL,40,2,-6,0,745135817,5735,4,V,V_Cap2,V_DS,V_DS_Ratio
+R45_D_11,D,1,G2,R44_G2_110,V,252fdb2096564ab6a4a592f3,stalled_at42_0,k2_early_stall,5,0,0,3515,SL,40,1,-2,3,695402452,5745,4,V,V_Cap2,V_DS,V_DS_Ratio
+R45_D_12,D,1,G2,R44_G2_001,V,1d0d19f17c0ec754be6e9527,stalled_at42_1,stalled_at42_1_j0_uplift,6,1,0,3179,SL,40,0,-8,0,456577719,5730,4,V,V_Cap2,V_DS,V_DS_Ratio
+R45_D_13,D,1,G2,R44_G2_013,V,a8478323c591be903f192650,stalled_at42_1,k2_partial_stiction_ratio_only,4,1,0,3215,SL,40,0,-4,0,687186857,5740,4,V,V_Cap2,V_DS,V_DS_Ratio
+R45_D_14,D,1,G2,R44_G2_094,V,6a2273dd2c5c63d9779b6d93,stalled_at42_1,stalled_j1_guard,5,1,1,3010,SL,40,0,-2,2,578858475,5745,4,V,V_Cap2,V_DS,V_DS_Ratio
+R45_D_15,D,1,G2,R44_G2_047,V,bcc415701aec96dfa95e5dd0,moving_n3,moving_n3_cap2_vs_ds,3,1,1,2934,SL,40,0,-4,0,573612982,5740,4,V,V_Cap2,V_DS,V_DS_Ratio
+R45_D_16,D,1,G2,R44_G2_002,V,5ac4c0f33e39c3bb6246887d,normal_n2,null_control_n2,2,1,0,3329,SL,40,0,-4,0,124475786,5740,4,V,V_Cap2,V_DS,V_DS_Ratio
