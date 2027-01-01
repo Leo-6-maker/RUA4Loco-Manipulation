@@ -279,6 +279,46 @@ def _patch_dummy_env(
         ),
     )
 
+    # On original WSL host, run 100% REAL XRHost. On clean CI runners without ~/.cache/rua-r18-v2,
+    # substitute an in-process loopback XRHost so full M/T runner + settlement tests still execute.
+    if not (Path.home() / ".cache/rua-r18-v2/xrenv/bin/python").is_file():
+        import uuid
+
+        from research.r35b import xr
+
+        class _LoopbackXRHost:
+            def __init__(self, dispatch_callback):
+                self._cb = dispatch_callback
+                self.owner = "ci-owner-1"
+                self.denied = False
+                sdk = load(design.ROOT / "reports/r36b/g1/environment.json")["sdk"]
+                self.evidence = {
+                    "session": uuid.uuid4().hex,
+                    "owners": [self.owner],
+                    "requests": [],
+                    "transitions": [],
+                    "upstream": {
+                        **sdk["archive"],
+                        "modules": sdk["modules"],
+                        "descriptors": sdk["expected_descriptors"],
+                        "versions": sdk["packages"],
+                    },
+                }
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *_a):
+                return False
+
+            def close(self):
+                pass
+
+            def submit(self, packet: bytes) -> bool:
+                return bool(self._cb(packet))
+
+        monkeypatch.setattr(xr, "XRHost", _LoopbackXRHost)
+
 
 # ---------------------------------------------------------------------------
 # A2.1: Full-path M & T first-block runner + REAL settlement + recount (0 physics!)
