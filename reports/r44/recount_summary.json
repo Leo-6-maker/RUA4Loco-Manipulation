@@ -1,0 +1,1742 @@
+{
+  "campaign_counts": {
+    "decided": 431,
+    "g1_decided": 0,
+    "g1_started": 1,
+    "g1_unknown": 1,
+    "g1_unstarted": 63,
+    "g2_decided": 431,
+    "g2_started": 432,
+    "g2_unknown": 1,
+    "g3_started": 0,
+    "g3_unstarted": 60,
+    "planned": 556,
+    "started": 433,
+    "unknown": 2,
+    "unstarted": 123
+  },
+  "r2_vs_v_bootstrap_sensitivity": {
+    "J": {
+      "all144_best": {
+        "ci95_two_sided_pp": [
+          7.6389,
+          26.3889
+        ],
+        "lower95_one_sided_exact": 9.027777777777779,
+        "lower95_one_sided_pp": 9.0278,
+        "mean_pp": 17.3611
+      },
+      "all144_worst": {
+        "ci95_two_sided_pp": [
+          7.6389,
+          25.6944
+        ],
+        "lower95_one_sided_exact": 9.027777777777779,
+        "lower95_one_sided_pp": 9.0278,
+        "mean_pp": 16.6667
+      },
+      "known_143": {
+        "ci95_two_sided_pp": [
+          7.6923,
+          25.8741
+        ],
+        "lower95_one_sided_exact": 9.090909090909092,
+        "lower95_one_sided_pp": 9.0909,
+        "mean_pp": 16.7832
+      }
+    },
+    "at42": {
+      "all144_best": {
+        "ci95_two_sided_pp": [
+          -9.7222,
+          9.7222
+        ],
+        "lower95_one_sided_exact": -8.333333333333334,
+        "lower95_one_sided_pp": -8.3333,
+        "mean_pp": 0.0
+      },
+      "all144_worst": {
+        "ci95_two_sided_pp": [
+          -10.4167,
+          9.0278
+        ],
+        "lower95_one_sided_exact": -9.027777777777779,
+        "lower95_one_sided_pp": -9.0278,
+        "mean_pp": -0.6944
+      },
+      "known_143": {
+        "ci95_two_sided_pp": [
+          -9.7902,
+          9.7902
+        ],
+        "lower95_one_sided_exact": -7.6923076923076925,
+        "lower95_one_sided_pp": -7.6923,
+        "mean_pp": 0.0
+      }
+    },
+    "delivered_exit42": {
+      "all144_best": {
+        "ci95_two_sided_pp": [
+          -1.3889,
+          18.0556
+        ],
+        "lower95_one_sided_exact": 0.0,
+        "lower95_one_sided_pp": 0.0,
+        "mean_pp": 8.3333
+      },
+      "all144_worst": {
+        "ci95_two_sided_pp": [
+          -2.0833,
+          17.3611
+        ],
+        "lower95_one_sided_exact": -0.6944444444444444,
+        "lower95_one_sided_pp": -0.6944,
+        "mean_pp": 7.6389
+      },
+      "known_143": {
+        "ci95_two_sided_pp": [
+          -2.0979,
+          17.4825
+        ],
+        "lower95_one_sided_exact": -0.6993006993006993,
+        "lower95_one_sided_pp": -0.6993,
+        "mean_pp": 7.6923
+      }
+    },
+    "full_acceptance": {
+      "all144_best": {
+        "ci95_two_sided_pp": [
+          8.3333,
+          27.0833
+        ],
+        "lower95_one_sided_exact": 9.722222222222221,
+        "lower95_one_sided_pp": 9.7222,
+        "mean_pp": 18.0556
+      },
+      "all144_worst": {
+        "ci95_two_sided_pp": [
+          8.3333,
+          26.3889
+        ],
+        "lower95_one_sided_exact": 9.027777777777779,
+        "lower95_one_sided_pp": 9.0278,
+        "mean_pp": 17.3611
+      },
+      "known_143": {
+        "ci95_two_sided_pp": [
+          7.6923,
+          27.2727
+        ],
+        "lower95_one_sided_exact": 9.79020979020979,
+        "lower95_one_sided_pp": 9.7902,
+        "mean_pp": 17.4825
+      }
+    }
+  },
+  "r45_ds_b_shadow_study": {
+    "note": "Exploratory cross-dataset shadow verification (R44 inspected before finalizing threshold; never claimed as blind test; offline proposal savings != guaranteed physical rescue).",
+    "r43_m_c_v_r2": {
+      "baseline_blind_cap2": {
+        "median_saved_ms_upper": 1020,
+        "on_J_0": 28,
+        "on_J_1_unnecessary": 13,
+        "on_at42_0": 20,
+        "risky_post_drop_gt5mm": 2,
+        "triggered": 41
+      },
+      "candidate_r45_ds_b": {
+        "breakdown": {
+          "both": 2,
+          "place_only": 7,
+          "regrasp_only": 12
+        },
+        "max_saved_ms_upper": 1880,
+        "median_saved_ms_upper": 940,
+        "on_J_0": 17,
+        "on_J_1_already_ok": 4,
+        "on_at42_0": 12,
+        "p90_saved_ms_upper": 1440,
+        "risky_counterexamples": [
+          {
+            "J": 1,
+            "arm": "R2",
+            "at42": 1,
+            "block_id": "R43_C38",
+            "pl_drop": 0.0,
+            "rg_drop": 8.25
+          },
+          {
+            "J": 0,
+            "arm": "R2",
+            "at42": 1,
+            "block_id": "R43_C45",
+            "pl_drop": 0.0,
+            "rg_drop": 5.67
+          }
+        ],
+        "risky_post_drop_gt5mm": 2,
+        "top_opportunities": [
+          {
+            "arm": "R2",
+            "block_id": "R43_C22",
+            "delay_ms": 0,
+            "final_phase": "ABORTED",
+            "first_change_tick": 2892,
+            "pl_hit": true,
+            "rg_hit": false,
+            "saved_ms_upper": 1880
+          },
+          {
+            "arm": "R2",
+            "block_id": "R43_C46",
+            "delay_ms": 40,
+            "final_phase": "DESCEND_PLACE",
+            "first_change_tick": 3680,
+            "pl_hit": false,
+            "rg_hit": true,
+            "saved_ms_upper": 1530
+          },
+          {
+            "arm": "R2",
+            "block_id": "R43_M22",
+            "delay_ms": 0,
+            "final_phase": "DESCEND_PLACE",
+            "first_change_tick": 3686,
+            "pl_hit": false,
+            "rg_hit": true,
+            "saved_ms_upper": 1440
+          },
+          {
+            "arm": "R2",
+            "block_id": "R43_M03",
+            "delay_ms": 0,
+            "final_phase": "DESCEND_PLACE",
+            "first_change_tick": 3495,
+            "pl_hit": true,
+            "rg_hit": true,
+            "saved_ms_upper": 1420
+          },
+          {
+            "arm": "R2",
+            "block_id": "R43_C34",
+            "delay_ms": 0,
+            "final_phase": "DESCEND_PLACE",
+            "first_change_tick": 3467,
+            "pl_hit": false,
+            "rg_hit": true,
+            "saved_ms_upper": 1410
+          },
+          {
+            "arm": "R2",
+            "block_id": "R43_C47",
+            "delay_ms": 0,
+            "final_phase": "DESCEND_PLACE",
+            "first_change_tick": 3492,
+            "pl_hit": true,
+            "rg_hit": true,
+            "saved_ms_upper": 1380
+          },
+          {
+            "arm": "V",
+            "block_id": "R43_M10",
+            "delay_ms": 40,
+            "final_phase": "DESCEND_PLACE",
+            "first_change_tick": 3443,
+            "pl_hit": false,
+            "rg_hit": true,
+            "saved_ms_upper": 1020
+          },
+          {
+            "arm": "R2",
+            "block_id": "R43_C02",
+            "delay_ms": 40,
+            "final_phase": "ABORTED",
+            "first_change_tick": 2941,
+            "pl_hit": true,
+            "rg_hit": false,
+            "saved_ms_upper": 1020
+          }
+        ],
+        "triggered": 21
+      },
+      "dataset": "R43 M+C (V & R2)",
+      "total_runs": 128
+    },
+    "r44_g2_r2_only": {
+      "baseline_blind_cap2": {
+        "median_saved_ms_upper": 940,
+        "on_J_0": 34,
+        "on_J_1_unnecessary": 27,
+        "on_at42_0": 25,
+        "risky_post_drop_gt5mm": 0,
+        "triggered": 61
+      },
+      "candidate_r45_ds_b": {
+        "breakdown": {
+          "both": 3,
+          "place_only": 13,
+          "regrasp_only": 12
+        },
+        "max_saved_ms_upper": 2330,
+        "median_saved_ms_upper": 1050,
+        "on_J_0": 24,
+        "on_J_1_already_ok": 4,
+        "on_at42_0": 20,
+        "p90_saved_ms_upper": 1880,
+        "risky_counterexamples": [],
+        "risky_post_drop_gt5mm": 0,
+        "top_opportunities": [
+          {
+            "arm": "R2",
+            "block_id": "R44_G2_133",
+            "delay_ms": 0,
+            "final_phase": "DESCEND_PLACE",
+            "first_change_tick": 3440,
+            "pl_hit": true,
+            "rg_hit": true,
+            "saved_ms_upper": 2330
+          },
+          {
+            "arm": "R2",
+            "block_id": "R44_G2_077",
+            "delay_ms": 0,
+            "final_phase": "RETRACT",
+            "first_change_tick": 3341,
+            "pl_hit": true,
+            "rg_hit": true,
+            "saved_ms_upper": 1890
+          },
+          {
+            "arm": "R2",
+            "block_id": "R44_G2_043",
+            "delay_ms": 0,
+            "final_phase": "ABORTED",
+            "first_change_tick": 2805,
+            "pl_hit": true,
+            "rg_hit": false,
+            "saved_ms_upper": 1880
+          },
+          {
+            "arm": "R2",
+            "block_id": "R44_G2_057",
+            "delay_ms": 0,
+            "final_phase": "RETRACT",
+            "first_change_tick": 3447,
+            "pl_hit": false,
+            "rg_hit": true,
+            "saved_ms_upper": 1880
+          },
+          {
+            "arm": "R2",
+            "block_id": "R44_G2_099",
+            "delay_ms": 0,
+            "final_phase": "DESCEND_PLACE",
+            "first_change_tick": 4032,
+            "pl_hit": true,
+            "rg_hit": false,
+            "saved_ms_upper": 1680
+          },
+          {
+            "arm": "R2",
+            "block_id": "R44_G2_053",
+            "delay_ms": 40,
+            "final_phase": "ABORTED",
+            "first_change_tick": 2894,
+            "pl_hit": true,
+            "rg_hit": false,
+            "saved_ms_upper": 1530
+          },
+          {
+            "arm": "R2",
+            "block_id": "R44_G2_087",
+            "delay_ms": 40,
+            "final_phase": "DESCEND_PLACE",
+            "first_change_tick": 3654,
+            "pl_hit": false,
+            "rg_hit": true,
+            "saved_ms_upper": 1530
+          },
+          {
+            "arm": "R2",
+            "block_id": "R44_G2_095",
+            "delay_ms": 40,
+            "final_phase": "ABORTED",
+            "first_change_tick": 3066,
+            "pl_hit": true,
+            "rg_hit": false,
+            "saved_ms_upper": 1530
+          }
+        ],
+        "triggered": 28
+      },
+      "dataset": "R44 G2 (R2 only)",
+      "total_runs": 143
+    },
+    "r44_g2_v_r2": {
+      "baseline_blind_cap2": {
+        "median_saved_ms_upper": 1020,
+        "on_J_0": 70,
+        "on_J_1_unnecessary": 45,
+        "on_at42_0": 46,
+        "risky_post_drop_gt5mm": 2,
+        "triggered": 115
+      },
+      "candidate_r45_ds_b": {
+        "breakdown": {
+          "both": 7,
+          "place_only": 17,
+          "regrasp_only": 30
+        },
+        "max_saved_ms_upper": 2350,
+        "median_saved_ms_upper": 1020,
+        "on_J_0": 47,
+        "on_J_1_already_ok": 7,
+        "on_at42_0": 36,
+        "p90_saved_ms_upper": 1880,
+        "risky_counterexamples": [
+          {
+            "J": 0,
+            "arm": "V",
+            "at42": 1,
+            "block_id": "R44_G2_041",
+            "pl_drop": 0.0,
+            "rg_drop": 6.7
+          },
+          {
+            "J": 1,
+            "arm": "V",
+            "at42": 1,
+            "block_id": "R44_G2_109",
+            "pl_drop": 0.0,
+            "rg_drop": 6.91
+          }
+        ],
+        "risky_post_drop_gt5mm": 2,
+        "top_opportunities": [
+          {
+            "arm": "R2",
+            "block_id": "R44_G2_133",
+            "delay_ms": 0,
+            "final_phase": "DESCEND_PLACE",
+            "first_change_tick": 3440,
+            "pl_hit": true,
+            "rg_hit": true,
+            "saved_ms_upper": 2330
+          },
+          {
+            "arm": "V",
+            "block_id": "R44_G2_114",
+            "delay_ms": 0,
+            "final_phase": "DESCEND_PLACE",
+            "first_change_tick": 3414,
+            "pl_hit": true,
+            "rg_hit": true,
+            "saved_ms_upper": 2240
+          },
+          {
+            "arm": "V",
+            "block_id": "R44_G2_018",
+            "delay_ms": 0,
+            "final_phase": "DESCEND_PLACE",
+            "first_change_tick": 3441,
+            "pl_hit": true,
+            "rg_hit": true,
+            "saved_ms_upper": 2040
+          },
+          {
+            "arm": "R2",
+            "block_id": "R44_G2_077",
+            "delay_ms": 0,
+            "final_phase": "RETRACT",
+            "first_change_tick": 3341,
+            "pl_hit": true,
+            "rg_hit": true,
+            "saved_ms_upper": 1890
+          },
+          {
+            "arm": "R2",
+            "block_id": "R44_G2_043",
+            "delay_ms": 0,
+            "final_phase": "ABORTED",
+            "first_change_tick": 2805,
+            "pl_hit": true,
+            "rg_hit": false,
+            "saved_ms_upper": 1880
+          },
+          {
+            "arm": "R2",
+            "block_id": "R44_G2_057",
+            "delay_ms": 0,
+            "final_phase": "RETRACT",
+            "first_change_tick": 3447,
+            "pl_hit": false,
+            "rg_hit": true,
+            "saved_ms_upper": 1880
+          },
+          {
+            "arm": "V",
+            "block_id": "R44_G2_057",
+            "delay_ms": 0,
+            "final_phase": "RETRACT",
+            "first_change_tick": 3447,
+            "pl_hit": false,
+            "rg_hit": true,
+            "saved_ms_upper": 1880
+          },
+          {
+            "arm": "V",
+            "block_id": "R44_G2_144",
+            "delay_ms": 0,
+            "final_phase": "ABORTED",
+            "first_change_tick": 2651,
+            "pl_hit": true,
+            "rg_hit": false,
+            "saved_ms_upper": 1880
+          }
+        ],
+        "triggered": 54
+      },
+      "dataset": "R44 G2 (V & R2)",
+      "total_runs": 287
+    }
+  },
+  "stdlib_recount": {
+    "blocks_sha256": {
+      "G1": "c4530a96822f10db1e65574b09a279119cbdce22f557108d3a48c48ed0eb1b13",
+      "G2": "cb1d258b541ec1f3a61c006f3633777634f9011d758742208a29c694b893ac29",
+      "G3": "32ddc4136cf762218bf47efc7a482a32c31bdd60bf7abe9811a644f99e799f0c"
+    },
+    "non_inferiority_at42_margin_pp": -5.0,
+    "stage_g1_diagnostic_only": {
+      "attributable_complete_blocks": 0,
+      "b_to_v_mapped_blocks": [
+        "R44_G1_06",
+        "R44_G1_15"
+      ],
+      "by_arm_counts": {
+        "R2": {
+          "at42": 0,
+          "attributable": 0,
+          "credible_claim": 0,
+          "delivered_exit42": 0,
+          "measured_exit42": 0,
+          "n": 0
+        },
+        "V": {
+          "at42": 0,
+          "attributable": 0,
+          "credible_claim": 0,
+          "delivered_exit42": 0,
+          "measured_exit42": 0,
+          "n": 1
+        },
+        "V_RT": {
+          "at42": 0,
+          "attributable": 0,
+          "credible_claim": 0,
+          "delivered_exit42": 0,
+          "measured_exit42": 0,
+          "n": 0
+        },
+        "V_TV_MF": {
+          "at42": 0,
+          "attributable": 0,
+          "credible_claim": 0,
+          "delivered_exit42": 0,
+          "measured_exit42": 0,
+          "n": 0
+        }
+      },
+      "early_fork_block_id": "R44_G1_15",
+      "factorial_late_fork": {
+        "RT_given_TVMF_delivered_exit42": {
+          "bounds_pairs_all": [
+            0,
+            0
+          ],
+          "bounds_pp_all": [
+            0.0,
+            0.0
+          ],
+          "candidate": 0,
+          "control": 0,
+          "diff_pp_known": null,
+          "diff_pp_known_exact": null,
+          "known_pairs": 0,
+          "losses": 0,
+          "mcnemar_two_sided_p": null,
+          "mcnemar_two_sided_p_exact": null,
+          "planned_blocks": 0,
+          "ties": 0,
+          "wins": 0
+        },
+        "RT_given_no_TVMF_credible_claim": {
+          "bounds_pairs_all": [
+            0,
+            0
+          ],
+          "bounds_pp_all": [
+            0.0,
+            0.0
+          ],
+          "candidate": 0,
+          "control": 0,
+          "diff_pp_known": null,
+          "diff_pp_known_exact": null,
+          "known_pairs": 0,
+          "losses": 0,
+          "mcnemar_two_sided_p": null,
+          "mcnemar_two_sided_p_exact": null,
+          "planned_blocks": 0,
+          "ties": 0,
+          "wins": 0
+        },
+        "RT_given_no_TVMF_delivered_exit42": {
+          "bounds_pairs_all": [
+            0,
+            0
+          ],
+          "bounds_pp_all": [
+            0.0,
+            0.0
+          ],
+          "candidate": 0,
+          "control": 0,
+          "diff_pp_known": null,
+          "diff_pp_known_exact": null,
+          "known_pairs": 0,
+          "losses": 0,
+          "mcnemar_two_sided_p": null,
+          "mcnemar_two_sided_p_exact": null,
+          "planned_blocks": 0,
+          "ties": 0,
+          "wins": 0
+        },
+        "TVMF_given_RT_delivered_exit42": {
+          "bounds_pairs_all": [
+            0,
+            0
+          ],
+          "bounds_pp_all": [
+            0.0,
+            0.0
+          ],
+          "candidate": 0,
+          "control": 0,
+          "diff_pp_known": null,
+          "diff_pp_known_exact": null,
+          "known_pairs": 0,
+          "losses": 0,
+          "mcnemar_two_sided_p": null,
+          "mcnemar_two_sided_p_exact": null,
+          "planned_blocks": 0,
+          "ties": 0,
+          "wins": 0
+        },
+        "TVMF_given_no_RT_credible_claim": {
+          "bounds_pairs_all": [
+            0,
+            0
+          ],
+          "bounds_pp_all": [
+            0.0,
+            0.0
+          ],
+          "candidate": 0,
+          "control": 0,
+          "diff_pp_known": null,
+          "diff_pp_known_exact": null,
+          "known_pairs": 0,
+          "losses": 0,
+          "mcnemar_two_sided_p": null,
+          "mcnemar_two_sided_p_exact": null,
+          "planned_blocks": 0,
+          "ties": 0,
+          "wins": 0
+        },
+        "TVMF_given_no_RT_delivered_exit42": {
+          "bounds_pairs_all": [
+            0,
+            0
+          ],
+          "bounds_pp_all": [
+            0.0,
+            0.0
+          ],
+          "candidate": 0,
+          "control": 0,
+          "diff_pp_known": null,
+          "diff_pp_known_exact": null,
+          "known_pairs": 0,
+          "losses": 0,
+          "mcnemar_two_sided_p": null,
+          "mcnemar_two_sided_p_exact": null,
+          "planned_blocks": 0,
+          "ties": 0,
+          "wins": 0
+        }
+      },
+      "integrity_counters": {
+        "active_accept_at_or_after_4200": 0,
+        "collisions": 0,
+        "false_publics": 0,
+        "integrity_faults": 1,
+        "internal_false_done": 0,
+        "late_cmd_after_4191": 0,
+        "mf_bypass_after_4195": 0,
+        "safety_stops": 0,
+        "unknown_at42": 1,
+        "unknown_j": 0
+      },
+      "late_fork_attributable_blocks": 0,
+      "note": "Sync same-prefix diagnostic from R43 history ONLY; never pooled with G2. Public XR full_acceptance/J are NA. TV and MF are bundled in V_TV_MF.",
+      "planned_cells": 64,
+      "started_cells": 1
+    },
+    "stage_g2": {
+      "adoption_decision": {
+        "adopted": false,
+        "complete_pairs_J": 143,
+        "complete_pairs_at42": 143,
+        "note": "Adoption decision requires all 144 complete pairs; reporting known pairs + full-denominator bounds only.",
+        "safe_clean": false,
+        "status": "incomplete"
+      },
+      "by_delay": {
+        "0ms": {
+          "R2_vs_V_J": {
+            "bounds_pairs_all": [
+              6,
+              6
+            ],
+            "bounds_pp_all": [
+              8.3333,
+              8.3333
+            ],
+            "candidate": 42,
+            "control": 36,
+            "diff_pp_known": 8.3333,
+            "diff_pp_known_exact": 8.333333333333334,
+            "known_pairs": 72,
+            "losses": 12,
+            "mcnemar_two_sided_p": 0.36159461,
+            "mcnemar_two_sided_p_exact": 0.361594608053565,
+            "planned_blocks": 72,
+            "ties": 42,
+            "wins": 18
+          },
+          "R2_vs_V_at42": {
+            "bounds_pairs_all": [
+              -3,
+              -3
+            ],
+            "bounds_pp_all": [
+              -4.1667,
+              -4.1667
+            ],
+            "candidate": 47,
+            "control": 50,
+            "diff_pp_known": -4.1667,
+            "diff_pp_known_exact": -4.166666666666667,
+            "known_pairs": 72,
+            "losses": 13,
+            "mcnemar_two_sided_p": 0.67763948,
+            "mcnemar_two_sided_p_exact": 0.6776394844055176,
+            "planned_blocks": 72,
+            "ties": 49,
+            "wins": 10
+          },
+          "V_vs_B_at42": {
+            "bounds_pairs_all": [
+              15,
+              15
+            ],
+            "bounds_pp_all": [
+              20.8333,
+              20.8333
+            ],
+            "candidate": 50,
+            "control": 35,
+            "diff_pp_known": 20.8333,
+            "diff_pp_known_exact": 20.833333333333332,
+            "known_pairs": 72,
+            "losses": 5,
+            "mcnemar_two_sided_p": 0.00407732,
+            "mcnemar_two_sided_p_exact": 0.004077315330505371,
+            "planned_blocks": 72,
+            "ties": 47,
+            "wins": 20
+          }
+        },
+        "40ms": {
+          "R2_vs_V_J": {
+            "bounds_pairs_all": [
+              18,
+              19
+            ],
+            "bounds_pp_all": [
+              25.0,
+              26.3889
+            ],
+            "candidate": 33,
+            "control": 15,
+            "diff_pp_known": 25.3521,
+            "diff_pp_known_exact": 25.35211267605634,
+            "known_pairs": 71,
+            "losses": 5,
+            "mcnemar_two_sided_p": 0.00091223,
+            "mcnemar_two_sided_p_exact": 0.0009122341871261597,
+            "planned_blocks": 72,
+            "ties": 43,
+            "wins": 23
+          },
+          "R2_vs_V_at42": {
+            "bounds_pairs_all": [
+              2,
+              3
+            ],
+            "bounds_pp_all": [
+              2.7778,
+              4.1667
+            ],
+            "candidate": 40,
+            "control": 37,
+            "diff_pp_known": 4.2254,
+            "diff_pp_known_exact": 4.225352112676056,
+            "known_pairs": 71,
+            "losses": 13,
+            "mcnemar_two_sided_p": 0.7110711,
+            "mcnemar_two_sided_p_exact": 0.711071103811264,
+            "planned_blocks": 72,
+            "ties": 42,
+            "wins": 16
+          },
+          "V_vs_B_at42": {
+            "bounds_pairs_all": [
+              22,
+              22
+            ],
+            "bounds_pp_all": [
+              30.5556,
+              30.5556
+            ],
+            "candidate": 38,
+            "control": 16,
+            "diff_pp_known": 30.5556,
+            "diff_pp_known_exact": 30.555555555555557,
+            "known_pairs": 72,
+            "losses": 5,
+            "mcnemar_two_sided_p": 0.00011307,
+            "mcnemar_two_sided_p_exact": 0.00011307420209050179,
+            "planned_blocks": 72,
+            "ties": 40,
+            "wins": 27
+          }
+        }
+      },
+      "by_relative_rl_phase": {
+        "0": {
+          "bounds_pairs_all": [
+            7,
+            8
+          ],
+          "bounds_pp_all": [
+            19.4444,
+            22.2222
+          ],
+          "candidate": 19,
+          "control": 12,
+          "diff_pp_known": 20.0,
+          "diff_pp_known_exact": 20.0,
+          "known_pairs": 35,
+          "losses": 5,
+          "mcnemar_two_sided_p": 0.14346313,
+          "mcnemar_two_sided_p_exact": 0.143463134765625,
+          "planned_blocks": 36,
+          "ties": 18,
+          "wins": 12
+        },
+        "1": {
+          "bounds_pairs_all": [
+            4,
+            4
+          ],
+          "bounds_pp_all": [
+            11.1111,
+            11.1111
+          ],
+          "candidate": 15,
+          "control": 11,
+          "diff_pp_known": 11.1111,
+          "diff_pp_known_exact": 11.11111111111111,
+          "known_pairs": 36,
+          "losses": 5,
+          "mcnemar_two_sided_p": 0.4239502,
+          "mcnemar_two_sided_p_exact": 0.4239501953125,
+          "planned_blocks": 36,
+          "ties": 22,
+          "wins": 9
+        },
+        "2": {
+          "bounds_pairs_all": [
+            -1,
+            -1
+          ],
+          "bounds_pp_all": [
+            -2.7778,
+            -2.7778
+          ],
+          "candidate": 20,
+          "control": 21,
+          "diff_pp_known": -2.7778,
+          "diff_pp_known_exact": -2.7777777777777777,
+          "known_pairs": 36,
+          "losses": 6,
+          "mcnemar_two_sided_p": 1.0,
+          "mcnemar_two_sided_p_exact": 1.0,
+          "planned_blocks": 36,
+          "ties": 25,
+          "wins": 5
+        },
+        "3": {
+          "bounds_pairs_all": [
+            14,
+            14
+          ],
+          "bounds_pp_all": [
+            38.8889,
+            38.8889
+          ],
+          "candidate": 21,
+          "control": 7,
+          "diff_pp_known": 38.8889,
+          "diff_pp_known_exact": 38.888888888888886,
+          "known_pairs": 36,
+          "losses": 1,
+          "mcnemar_two_sided_p": 0.0005188,
+          "mcnemar_two_sided_p_exact": 0.000518798828125,
+          "planned_blocks": 36,
+          "ties": 20,
+          "wins": 15
+        }
+      },
+      "comparisons": {
+        "R2_vs_B_secondary": {
+          "J": {
+            "bounds_pairs_all": [
+              45,
+              46
+            ],
+            "bounds_pp_all": [
+              31.25,
+              31.9444
+            ],
+            "candidate": 75,
+            "control": 30,
+            "diff_pp_known": 31.4685,
+            "diff_pp_known_exact": 31.46853146853147,
+            "known_pairs": 143,
+            "losses": 11,
+            "mcnemar_two_sided_p": 2e-08,
+            "mcnemar_two_sided_p_exact": 2.1457960315833698e-08,
+            "planned_blocks": 144,
+            "ties": 76,
+            "wins": 56
+          },
+          "at42": {
+            "bounds_pairs_all": [
+              36,
+              37
+            ],
+            "bounds_pp_all": [
+              25.0,
+              25.6944
+            ],
+            "candidate": 87,
+            "control": 51,
+            "diff_pp_known": 25.1748,
+            "diff_pp_known_exact": 25.174825174825173,
+            "known_pairs": 143,
+            "losses": 12,
+            "mcnemar_two_sided_p": 3.18e-06,
+            "mcnemar_two_sided_p_exact": 3.183628737933597e-06,
+            "planned_blocks": 144,
+            "ties": 83,
+            "wins": 48
+          },
+          "delivered_exit42": {
+            "bounds_pairs_all": [
+              44,
+              45
+            ],
+            "bounds_pp_all": [
+              30.5556,
+              31.25
+            ],
+            "candidate": 78,
+            "control": 34,
+            "diff_pp_known": 30.7692,
+            "diff_pp_known_exact": 30.76923076923077,
+            "known_pairs": 143,
+            "losses": 10,
+            "mcnemar_two_sided_p": 2e-08,
+            "mcnemar_two_sided_p_exact": 1.9964982237862146e-08,
+            "planned_blocks": 144,
+            "ties": 79,
+            "wins": 54
+          },
+          "full_acceptance": {
+            "bounds_pairs_all": [
+              46,
+              47
+            ],
+            "bounds_pp_all": [
+              31.9444,
+              32.6389
+            ],
+            "candidate": 76,
+            "control": 30,
+            "diff_pp_known": 32.1678,
+            "diff_pp_known_exact": 32.16783216783217,
+            "known_pairs": 143,
+            "losses": 11,
+            "mcnemar_two_sided_p": 1e-08,
+            "mcnemar_two_sided_p_exact": 1.2750032374450517e-08,
+            "planned_blocks": 144,
+            "ties": 75,
+            "wins": 57
+          },
+          "measured_exit42": {
+            "bounds_pairs_all": [
+              40,
+              41
+            ],
+            "bounds_pp_all": [
+              27.7778,
+              28.4722
+            ],
+            "candidate": 86,
+            "control": 46,
+            "diff_pp_known": 27.972,
+            "diff_pp_known_exact": 27.972027972027973,
+            "known_pairs": 143,
+            "losses": 14,
+            "mcnemar_two_sided_p": 1.11e-06,
+            "mcnemar_two_sided_p_exact": 1.109725672785106e-06,
+            "planned_blocks": 144,
+            "ties": 75,
+            "wins": 54
+          }
+        },
+        "R2_vs_V_primary": {
+          "J": {
+            "bounds_pairs_all": [
+              24,
+              25
+            ],
+            "bounds_pp_all": [
+              16.6667,
+              17.3611
+            ],
+            "candidate": 75,
+            "control": 51,
+            "diff_pp_known": 16.7832,
+            "diff_pp_known_exact": 16.783216783216783,
+            "known_pairs": 143,
+            "losses": 17,
+            "mcnemar_two_sided_p": 0.00223255,
+            "mcnemar_two_sided_p_exact": 0.0022325516199429227,
+            "planned_blocks": 144,
+            "ties": 85,
+            "wins": 41
+          },
+          "at42": {
+            "bounds_pairs_all": [
+              -1,
+              0
+            ],
+            "bounds_pp_all": [
+              -0.6944,
+              0.0
+            ],
+            "candidate": 87,
+            "control": 87,
+            "diff_pp_known": 0.0,
+            "diff_pp_known_exact": 0.0,
+            "known_pairs": 143,
+            "losses": 26,
+            "mcnemar_two_sided_p": 1.0,
+            "mcnemar_two_sided_p_exact": 1.0,
+            "planned_blocks": 144,
+            "ties": 91,
+            "wins": 26
+          },
+          "delivered_exit42": {
+            "bounds_pairs_all": [
+              11,
+              12
+            ],
+            "bounds_pp_all": [
+              7.6389,
+              8.3333
+            ],
+            "candidate": 78,
+            "control": 67,
+            "diff_pp_known": 7.6923,
+            "diff_pp_known_exact": 7.6923076923076925,
+            "known_pairs": 143,
+            "losses": 23,
+            "mcnemar_two_sided_p": 0.18485048,
+            "mcnemar_two_sided_p_exact": 0.18485048241641847,
+            "planned_blocks": 144,
+            "ties": 86,
+            "wins": 34
+          },
+          "full_acceptance": {
+            "bounds_pairs_all": [
+              25,
+              26
+            ],
+            "bounds_pp_all": [
+              17.3611,
+              18.0556
+            ],
+            "candidate": 76,
+            "control": 51,
+            "diff_pp_known": 17.4825,
+            "diff_pp_known_exact": 17.482517482517483,
+            "known_pairs": 143,
+            "losses": 17,
+            "mcnemar_two_sided_p": 0.00154717,
+            "mcnemar_two_sided_p_exact": 0.0015471669302425245,
+            "planned_blocks": 144,
+            "ties": 84,
+            "wins": 42
+          },
+          "measured_exit42": {
+            "bounds_pairs_all": [
+              13,
+              14
+            ],
+            "bounds_pp_all": [
+              9.0278,
+              9.7222
+            ],
+            "candidate": 86,
+            "control": 73,
+            "diff_pp_known": 9.0909,
+            "diff_pp_known_exact": 9.090909090909092,
+            "known_pairs": 143,
+            "losses": 23,
+            "mcnemar_two_sided_p": 0.11747735,
+            "mcnemar_two_sided_p_exact": 0.11747735024505848,
+            "planned_blocks": 144,
+            "ties": 84,
+            "wins": 36
+          }
+        },
+        "V_vs_B_secondary": {
+          "J": {
+            "bootstrap_95ci_pp": [
+              7.6389,
+              22.2222
+            ],
+            "bootstrap_one_sided_lower95_exact": 8.333333333333334,
+            "bootstrap_one_sided_lower95_pp": 8.3333,
+            "bounds_pairs_all": [
+              21,
+              21
+            ],
+            "bounds_pp_all": [
+              14.5833,
+              14.5833
+            ],
+            "candidate": 51,
+            "control": 30,
+            "diff_pp_known": 14.5833,
+            "diff_pp_known_exact": 14.583333333333334,
+            "known_pairs": 144,
+            "losses": 7,
+            "mcnemar_two_sided_p": 0.00050826,
+            "mcnemar_two_sided_p_exact": 0.0005082604475319386,
+            "planned_blocks": 144,
+            "ties": 109,
+            "wins": 28
+          },
+          "at42": {
+            "bootstrap_95ci_pp": [
+              16.6667,
+              34.7222
+            ],
+            "bootstrap_one_sided_lower95_exact": 18.055555555555557,
+            "bootstrap_one_sided_lower95_pp": 18.0556,
+            "bounds_pairs_all": [
+              37,
+              37
+            ],
+            "bounds_pp_all": [
+              25.6944,
+              25.6944
+            ],
+            "candidate": 88,
+            "control": 51,
+            "diff_pp_known": 25.6944,
+            "diff_pp_known_exact": 25.694444444444443,
+            "known_pairs": 144,
+            "losses": 10,
+            "mcnemar_two_sided_p": 7.5e-07,
+            "mcnemar_two_sided_p_exact": 7.513043097095995e-07,
+            "planned_blocks": 144,
+            "ties": 87,
+            "wins": 47
+          },
+          "delivered_exit42": {
+            "bootstrap_95ci_pp": [
+              14.5833,
+              31.25
+            ],
+            "bootstrap_one_sided_lower95_exact": 15.972222222222221,
+            "bootstrap_one_sided_lower95_pp": 15.9722,
+            "bounds_pairs_all": [
+              33,
+              33
+            ],
+            "bounds_pp_all": [
+              22.9167,
+              22.9167
+            ],
+            "candidate": 67,
+            "control": 34,
+            "diff_pp_known": 22.9167,
+            "diff_pp_known_exact": 22.916666666666668,
+            "known_pairs": 144,
+            "losses": 7,
+            "mcnemar_two_sided_p": 1.07e-06,
+            "mcnemar_two_sided_p_exact": 1.0709118214435875e-06,
+            "planned_blocks": 144,
+            "ties": 97,
+            "wins": 40
+          },
+          "full_acceptance": {
+            "bootstrap_95ci_pp": [
+              7.6389,
+              22.2222
+            ],
+            "bootstrap_one_sided_lower95_exact": 8.333333333333334,
+            "bootstrap_one_sided_lower95_pp": 8.3333,
+            "bounds_pairs_all": [
+              21,
+              21
+            ],
+            "bounds_pp_all": [
+              14.5833,
+              14.5833
+            ],
+            "candidate": 51,
+            "control": 30,
+            "diff_pp_known": 14.5833,
+            "diff_pp_known_exact": 14.583333333333334,
+            "known_pairs": 144,
+            "losses": 7,
+            "mcnemar_two_sided_p": 0.00050826,
+            "mcnemar_two_sided_p_exact": 0.0005082604475319386,
+            "planned_blocks": 144,
+            "ties": 109,
+            "wins": 28
+          },
+          "measured_exit42": {
+            "bootstrap_95ci_pp": [
+              9.0278,
+              27.7778
+            ],
+            "bootstrap_one_sided_lower95_exact": 11.11111111111111,
+            "bootstrap_one_sided_lower95_pp": 11.1111,
+            "bounds_pairs_all": [
+              27,
+              27
+            ],
+            "bounds_pp_all": [
+              18.75,
+              18.75
+            ],
+            "candidate": 73,
+            "control": 46,
+            "diff_pp_known": 18.75,
+            "diff_pp_known_exact": 18.75,
+            "known_pairs": 144,
+            "losses": 15,
+            "mcnemar_two_sided_p": 0.00046001,
+            "mcnemar_two_sided_p_exact": 0.00046000500864878946,
+            "planned_blocks": 144,
+            "ties": 87,
+            "wins": 42
+          }
+        }
+      },
+      "integrity_counters": {
+        "active_accept_at_or_after_4200": 0,
+        "collisions": 0,
+        "false_publics": 0,
+        "integrity_faults": 1,
+        "internal_false_done": 140,
+        "late_cmd_after_4191": 0,
+        "mf_bypass_after_4195": 0,
+        "safety_stops": 0,
+        "unknown_at42": 1,
+        "unknown_j": 1
+      },
+      "planned_cells": 432,
+      "started_cells": 432
+    },
+    "stage_g3": {
+      "by_template": {
+        "F1": {
+          "R2_vs_V_J": {
+            "bounds_pairs_all": [
+              -4,
+              4
+            ],
+            "bounds_pp_all": [
+              -100.0,
+              100.0
+            ],
+            "candidate": 0,
+            "control": 0,
+            "diff_pp_known": null,
+            "diff_pp_known_exact": null,
+            "known_pairs": 0,
+            "losses": 0,
+            "mcnemar_two_sided_p": null,
+            "mcnemar_two_sided_p_exact": null,
+            "planned_blocks": 4,
+            "ties": 0,
+            "wins": 0
+          },
+          "R2_vs_V_at42": {
+            "bounds_pairs_all": [
+              -4,
+              4
+            ],
+            "bounds_pp_all": [
+              -100.0,
+              100.0
+            ],
+            "candidate": 0,
+            "control": 0,
+            "diff_pp_known": null,
+            "diff_pp_known_exact": null,
+            "known_pairs": 0,
+            "losses": 0,
+            "mcnemar_two_sided_p": null,
+            "mcnemar_two_sided_p_exact": null,
+            "planned_blocks": 4,
+            "ties": 0,
+            "wins": 0
+          },
+          "V_vs_B_at42": {
+            "bounds_pairs_all": [
+              -4,
+              4
+            ],
+            "bounds_pp_all": [
+              -100.0,
+              100.0
+            ],
+            "candidate": 0,
+            "control": 0,
+            "diff_pp_known": null,
+            "diff_pp_known_exact": null,
+            "known_pairs": 0,
+            "losses": 0,
+            "mcnemar_two_sided_p": null,
+            "mcnemar_two_sided_p_exact": null,
+            "planned_blocks": 4,
+            "ties": 0,
+            "wins": 0
+          }
+        },
+        "F2": {
+          "R2_vs_V_J": {
+            "bounds_pairs_all": [
+              -4,
+              4
+            ],
+            "bounds_pp_all": [
+              -100.0,
+              100.0
+            ],
+            "candidate": 0,
+            "control": 0,
+            "diff_pp_known": null,
+            "diff_pp_known_exact": null,
+            "known_pairs": 0,
+            "losses": 0,
+            "mcnemar_two_sided_p": null,
+            "mcnemar_two_sided_p_exact": null,
+            "planned_blocks": 4,
+            "ties": 0,
+            "wins": 0
+          },
+          "R2_vs_V_at42": {
+            "bounds_pairs_all": [
+              -4,
+              4
+            ],
+            "bounds_pp_all": [
+              -100.0,
+              100.0
+            ],
+            "candidate": 0,
+            "control": 0,
+            "diff_pp_known": null,
+            "diff_pp_known_exact": null,
+            "known_pairs": 0,
+            "losses": 0,
+            "mcnemar_two_sided_p": null,
+            "mcnemar_two_sided_p_exact": null,
+            "planned_blocks": 4,
+            "ties": 0,
+            "wins": 0
+          },
+          "V_vs_B_at42": {
+            "bounds_pairs_all": [
+              -4,
+              4
+            ],
+            "bounds_pp_all": [
+              -100.0,
+              100.0
+            ],
+            "candidate": 0,
+            "control": 0,
+            "diff_pp_known": null,
+            "diff_pp_known_exact": null,
+            "known_pairs": 0,
+            "losses": 0,
+            "mcnemar_two_sided_p": null,
+            "mcnemar_two_sided_p_exact": null,
+            "planned_blocks": 4,
+            "ties": 0,
+            "wins": 0
+          }
+        },
+        "F3": {
+          "R2_vs_V_J": {
+            "bounds_pairs_all": [
+              -4,
+              4
+            ],
+            "bounds_pp_all": [
+              -100.0,
+              100.0
+            ],
+            "candidate": 0,
+            "control": 0,
+            "diff_pp_known": null,
+            "diff_pp_known_exact": null,
+            "known_pairs": 0,
+            "losses": 0,
+            "mcnemar_two_sided_p": null,
+            "mcnemar_two_sided_p_exact": null,
+            "planned_blocks": 4,
+            "ties": 0,
+            "wins": 0
+          },
+          "R2_vs_V_at42": {
+            "bounds_pairs_all": [
+              -4,
+              4
+            ],
+            "bounds_pp_all": [
+              -100.0,
+              100.0
+            ],
+            "candidate": 0,
+            "control": 0,
+            "diff_pp_known": null,
+            "diff_pp_known_exact": null,
+            "known_pairs": 0,
+            "losses": 0,
+            "mcnemar_two_sided_p": null,
+            "mcnemar_two_sided_p_exact": null,
+            "planned_blocks": 4,
+            "ties": 0,
+            "wins": 0
+          },
+          "V_vs_B_at42": {
+            "bounds_pairs_all": [
+              -4,
+              4
+            ],
+            "bounds_pp_all": [
+              -100.0,
+              100.0
+            ],
+            "candidate": 0,
+            "control": 0,
+            "diff_pp_known": null,
+            "diff_pp_known_exact": null,
+            "known_pairs": 0,
+            "losses": 0,
+            "mcnemar_two_sided_p": null,
+            "mcnemar_two_sided_p_exact": null,
+            "planned_blocks": 4,
+            "ties": 0,
+            "wins": 0
+          }
+        },
+        "F4": {
+          "R2_vs_V_J": {
+            "bounds_pairs_all": [
+              -4,
+              4
+            ],
+            "bounds_pp_all": [
+              -100.0,
+              100.0
+            ],
+            "candidate": 0,
+            "control": 0,
+            "diff_pp_known": null,
+            "diff_pp_known_exact": null,
+            "known_pairs": 0,
+            "losses": 0,
+            "mcnemar_two_sided_p": null,
+            "mcnemar_two_sided_p_exact": null,
+            "planned_blocks": 4,
+            "ties": 0,
+            "wins": 0
+          },
+          "R2_vs_V_at42": {
+            "bounds_pairs_all": [
+              -4,
+              4
+            ],
+            "bounds_pp_all": [
+              -100.0,
+              100.0
+            ],
+            "candidate": 0,
+            "control": 0,
+            "diff_pp_known": null,
+            "diff_pp_known_exact": null,
+            "known_pairs": 0,
+            "losses": 0,
+            "mcnemar_two_sided_p": null,
+            "mcnemar_two_sided_p_exact": null,
+            "planned_blocks": 4,
+            "ties": 0,
+            "wins": 0
+          },
+          "V_vs_B_at42": {
+            "bounds_pairs_all": [
+              -4,
+              4
+            ],
+            "bounds_pp_all": [
+              -100.0,
+              100.0
+            ],
+            "candidate": 0,
+            "control": 0,
+            "diff_pp_known": null,
+            "diff_pp_known_exact": null,
+            "known_pairs": 0,
+            "losses": 0,
+            "mcnemar_two_sided_p": null,
+            "mcnemar_two_sided_p_exact": null,
+            "planned_blocks": 4,
+            "ties": 0,
+            "wins": 0
+          }
+        },
+        "F6": {
+          "R2_vs_V_J": {
+            "bounds_pairs_all": [
+              -4,
+              4
+            ],
+            "bounds_pp_all": [
+              -100.0,
+              100.0
+            ],
+            "candidate": 0,
+            "control": 0,
+            "diff_pp_known": null,
+            "diff_pp_known_exact": null,
+            "known_pairs": 0,
+            "losses": 0,
+            "mcnemar_two_sided_p": null,
+            "mcnemar_two_sided_p_exact": null,
+            "planned_blocks": 4,
+            "ties": 0,
+            "wins": 0
+          },
+          "R2_vs_V_at42": {
+            "bounds_pairs_all": [
+              -4,
+              4
+            ],
+            "bounds_pp_all": [
+              -100.0,
+              100.0
+            ],
+            "candidate": 0,
+            "control": 0,
+            "diff_pp_known": null,
+            "diff_pp_known_exact": null,
+            "known_pairs": 0,
+            "losses": 0,
+            "mcnemar_two_sided_p": null,
+            "mcnemar_two_sided_p_exact": null,
+            "planned_blocks": 4,
+            "ties": 0,
+            "wins": 0
+          },
+          "V_vs_B_at42": {
+            "bounds_pairs_all": [
+              -4,
+              4
+            ],
+            "bounds_pp_all": [
+              -100.0,
+              100.0
+            ],
+            "candidate": 0,
+            "control": 0,
+            "diff_pp_known": null,
+            "diff_pp_known_exact": null,
+            "known_pairs": 0,
+            "losses": 0,
+            "mcnemar_two_sided_p": null,
+            "mcnemar_two_sided_p_exact": null,
+            "planned_blocks": 4,
+            "ties": 0,
+            "wins": 0
+          }
+        }
+      },
+      "integrity_counters": {
+        "active_accept_at_or_after_4200": 0,
+        "collisions": 0,
+        "false_publics": 0,
+        "integrity_faults": 0,
+        "internal_false_done": 0,
+        "late_cmd_after_4191": 0,
+        "mf_bypass_after_4195": 0,
+        "safety_stops": 0,
+        "unknown_at42": 0,
+        "unknown_j": 0
+      },
+      "overall": {
+        "R2_vs_V_J": {
+          "bounds_pairs_all": [
+            -20,
+            20
+          ],
+          "bounds_pp_all": [
+            -100.0,
+            100.0
+          ],
+          "candidate": 0,
+          "control": 0,
+          "diff_pp_known": null,
+          "diff_pp_known_exact": null,
+          "known_pairs": 0,
+          "losses": 0,
+          "mcnemar_two_sided_p": null,
+          "mcnemar_two_sided_p_exact": null,
+          "planned_blocks": 20,
+          "ties": 0,
+          "wins": 0
+        },
+        "R2_vs_V_at42": {
+          "bounds_pairs_all": [
+            -20,
+            20
+          ],
+          "bounds_pp_all": [
+            -100.0,
+            100.0
+          ],
+          "candidate": 0,
+          "control": 0,
+          "diff_pp_known": null,
+          "diff_pp_known_exact": null,
+          "known_pairs": 0,
+          "losses": 0,
+          "mcnemar_two_sided_p": null,
+          "mcnemar_two_sided_p_exact": null,
+          "planned_blocks": 20,
+          "ties": 0,
+          "wins": 0
+        },
+        "V_vs_B_at42": {
+          "bounds_pairs_all": [
+            -20,
+            20
+          ],
+          "bounds_pp_all": [
+            -100.0,
+            100.0
+          ],
+          "candidate": 0,
+          "control": 0,
+          "diff_pp_known": null,
+          "diff_pp_known_exact": null,
+          "known_pairs": 0,
+          "losses": 0,
+          "mcnemar_two_sided_p": null,
+          "mcnemar_two_sided_p_exact": null,
+          "planned_blocks": 20,
+          "ties": 0,
+          "wins": 0
+        }
+      },
+      "planned_cells": 60,
+      "started_cells": 0
+    }
+  },
+  "strict_tv_200ms_audit_g2_r2": {
+    "J_eq_1": 71,
+    "full_acceptance_eq_1": 72,
+    "gray_zone_gt_0": 35,
+    "n_tv_fast_done": 72,
+    "strict_200ms_all_ok": 6,
+    "strict_200ms_geom_ok": 44,
+    "strict_200ms_state_and_geom_ok": 22,
+    "strict_200ms_state_ok": 37,
+    "strict_200ms_zero_dropped": 23
+  },
+  "true_internal_false_done_by_arm": {
+    "B": [
+      {
+        "block_id": "R44_G2_141",
+        "done_tick": "3285",
+        "false_public": "0",
+        "run_id": "d2554f4776110e41bc5bfc5a"
+      }
+    ],
+    "R2": [],
+    "V": [
+      {
+        "block_id": "R44_G2_069",
+        "done_tick": "3256",
+        "false_public": "0",
+        "run_id": "04ca15bebc34544098849d30"
+      },
+      {
+        "block_id": "R44_G2_087",
+        "done_tick": "3341",
+        "false_public": "0",
+        "run_id": "b97fd85e07d3ee031ad5c181"
+      },
+      {
+        "block_id": "R44_G2_141",
+        "done_tick": "3285",
+        "false_public": "0",
+        "run_id": "fcf6aa6ac8b60a429f4857c0"
+      }
+    ]
+  }
+}

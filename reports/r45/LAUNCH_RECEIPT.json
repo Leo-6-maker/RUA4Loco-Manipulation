@@ -1,0 +1,62 @@
+{
+  "schema": "rua.r45.launch_receipt.v1",
+  "campaign": "r45-agy-v1",
+  "branch": "research/r45-agy",
+  "executor": "agy",
+  "scope": "original_wsl_isolated_mujoco_only",
+  "charter_main_sha": "1cf4e8577f15adf132212be45ece0cf4a323d055",
+  "charter_md_sha256": "eb35cf3d54d3a6486e6c6d26ec62b176a17dec9b819bd28e2e18f0036c6e44d3",
+  "charter_json_sha256": "8e36db549753b9ab415ccc83b812d11a8b4da05b2722bc4bb045ddfadc8c6f1d",
+  "source_main_sha": "a7dce962b1294631d78018c90e0f031fa6c47c99",
+  "closed_r44_sha": "3dfd2ff71423ec03203de43df089755569ca2c13",
+  "prelock_sha": "2cad49d41b984db2bc455fec6043d7d556a48c17",
+  "execution_sha": "f6f6ecc4a8fa40174f49c11bacca62a47280e490",
+  "protocol_sha256": "87f0be1fe94fded7bbea6e80045dbc17344a42600ddff3f544648e7a65ef0d2b",
+  "policy_sha256": "e6fffa874dcc75730806712edc831f592f791770ae074a8e58c8b501bba322e1",
+  "plant_sha256": "56174811836ce7f95e439f939f397eb23386672a3a2cde29ec0566046bd52bc7",
+  "blocks_sha256": {
+    "M": "fedce9d85ccd0db14d4382232b003e2ad5e3815bc9c49e95d1c068a9ba18943f",
+    "T": "a4c49996b2e33c60415296c6deeb29202034db451c235494a1000fd42aab7077",
+    "D": "ead005a5b9c1c86cb2e13dccb709033b2490e81e1533c13eb42aa63dba68f5c0"
+  },
+  "stage_order": [
+    "M",
+    "T",
+    "D"
+  ],
+  "enabled_stages": {
+    "M": true,
+    "T": true,
+    "D": true
+  },
+  "stage_caps": {
+    "M": 288,
+    "T": 60,
+    "D": 64
+  },
+  "max_starts_including_aborts": 412,
+  "not_before_utc": "2027-01-01T12:00:00Z",
+  "charter_published_utc": "2027-01-01T08:21:16Z",
+  "receipt_utc": "2027-01-01T11:28:00Z",
+  "no_new_start_utc": "2027-01-01T23:15:00Z",
+  "deadline_utc": "2027-01-02T00:00:00Z",
+  "ci_status": "success",
+  "ci_head_sha": "f6f6ecc4a8fa40174f49c11bacca62a47280e490",
+  "ci_url": "https://github.com/Leo-6-maker/RUA4Loco-Manipulation/actions/runs/53131745872",
+  "offline_evidence": {
+    "a2_host_full_path_mt_settlement": "PASS (real XRHost + _exchange + _freeze + evidence.archive + _finish + _settle + reconcile + caller.json + grade.json + recount on M & T block 1; success J=1 & fail J=0)",
+    "a2_host_r44_v_parity": "PASS (R45 V matches frozen R44 V identically on 0ms & 40ms sealed trajectories)",
+    "a2_governance_negative_suite": "PASS (default-deny, P!=E, charter/CI/SHA/stage checks, clock boundaries, duplicate/unsettled tickets, STOP isolation)",
+    "d0_host_16x4_reconstruction": "PASS (all 16 states x 4 arms replayed independently 0..fork_tick with token==0, exact prefix parity, valid first post-fork non-empty action & wire token[8])",
+    "d0_portable_sync_wire_and_mismatch": "PASS (clean prefix wire timing, safe prefix mismatch ends D cleanly without fake STOP, bad_token triggers global STOP)",
+    "ci_full_repo_pytest": "PASS (Run #53131745872, head_sha=f6f6ecc4a8fa40174f49c11bacca62a47280e490)"
+  },
+  "host_checks": {
+    "shared_lock_free": true,
+    "active_plant_processes": 0,
+    "r44_stop_preserved": true,
+    "r45_stop_absent": true,
+    "burned_r45_tickets": 0,
+    "free_disk_gb": 846
+  }
+}

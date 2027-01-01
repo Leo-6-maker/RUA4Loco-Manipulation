@@ -1,0 +1,67 @@
+{
+  "blocks_sha256": {
+    "G1": "c4530a96822f10db1e65574b09a279119cbdce22f557108d3a48c48ed0eb1b13",
+    "G2": "cb1d258b541ec1f3a61c006f3633777634f9011d758742208a29c694b893ac29",
+    "G3": "32ddc4136cf762218bf47efc7a482a32c31bdd60bf7abe9811a644f99e799f0c"
+  },
+  "branch": "research/r44-agy",
+  "campaign": "r44-agy-v1",
+  "charter_main_sha": "a7dce962b1294631d78018c90e0f031fa6c47c99",
+  "charter_published_utc": "2026-12-31T13:11:55Z",
+  "ci_head_sha": "25aef5e5dfbc401dc034d10dbc76c8820961bb97",
+  "ci_run_id": 52978924291,
+  "ci_status": "success",
+  "ci_url": "https://github.com/Leo-6-maker/RUA4Loco-Manipulation/actions/runs/52978924291",
+  "controller_assets_sha256": {
+    "WbcBridgeCore.cpp.o": "0c96d22781e42c0f62ad9d3641d6840e2a793a9cc99799b09347148773325a83",
+    "arx5_ac1_floating.urdf": "403ce252c525437d66aa361a8a65b90bfe2b69dad0fcb1f7a17109582c7261bc",
+    "base.yaml": "b42c80faa2bb9e910cba0de65e0de9952d9c27643a9184a2475972bc1b642381",
+    "go2_x5.xml": "866fdf1fe40d81f72f430efa49254506588a86e3fc82b8ec60933e8f2c7e997a",
+    "plant34.cpp": "3547caaed83b9a923369532c35c6fa919f1f563570a0fd8ad4653064afb7a8ba",
+    "policy.pt": "b07c2d494a47cdae2a97fd9b2471d8f6f243049741e949414a5d099fa5148e3a",
+    "scene.xml": "f85a5138ea76e4f60fead6281dc6b03b91455c738e4a0266875d3854aef7cec1",
+    "scene_two_station.xml": "a24203efa44762cf10bb0c60d44de2ef8650e2fc95fb7837a167a2ae5f98275a",
+    "solver34.cpp": "f2eb427fe39125df5240f04eec5da537cd2ec942dd5d6fb1da3830a69691956d",
+    "task_floating.info": "0b69bd58db364a01e87331b0e4e777a9684fda18a4f67fa60aee55174f72dcca",
+    "testbed34": "0d555f7018d9fa3fbcfabefd4835b76a63a52766384650cc385eaa91c26a7464"
+  },
+  "deadline_utc": "2027-01-01T00:00:00Z",
+  "enabled_stages": {
+    "G1": true,
+    "G2": true,
+    "G3": true
+  },
+  "execution_sha": "25aef5e5dfbc401dc034d10dbc76c8820961bb97",
+  "lock": "$HOME/.cache/rua/r35-physics.lock",
+  "max_starts_including_aborts": 556,
+  "no_new_start_utc": "2026-12-31T23:15:00Z",
+  "not_before_utc": "2026-12-31T13:10:00Z",
+  "offline_verification": {
+    "physics_starts_before_receipt": 0,
+    "pytest_r44": "14 passed in 31.58s (synthetic 0/40ms skip+withdrawal+fence+release, 3 real R43 recordings, 4-layer ticket/quota negatives, stdlib recount boundary negatives, 16/16 G1 historical prefixes)",
+    "ruff": "ruff check . & ruff format --check . clean",
+    "stdlib_recount": "python -S -B -m research.r44.recount passed"
+  },
+  "parallel_plants": 1,
+  "plant_sha256": "56174811836ce7f95e439f939f397eb23386672a3a2cde29ec0566046bd52bc7",
+  "policy_sha256": "bb3850de7b82a35e611753c80181846a5d0638dbf755848c0a21fbd8f6a2ced6",
+  "prelock_sha": "f08390606af528a6230f57567ba7496b863df7da",
+  "r43_errata_sha": "dc184f9e665f170ebd9ce7e88ca8c3d7888c79c0",
+  "receipt_utc": "2026-12-31T14:10:42Z",
+  "root": "$HOME/rua-experiments",
+  "schema": "rua.r44.launch_receipt.v1",
+  "scope": "original_wsl_isolated_mujoco_only",
+  "source_main_sha": "c7c431bb9d079955a9359122d8ea334ea92f6b14",
+  "stage_cell_caps": {
+    "G1": 64,
+    "G2": 432,
+    "G3": 60
+  },
+  "stage_order": [
+    "G2",
+    "G1",
+    "G3"
+  ],
+  "stop": "$HOME/rua-experiments/r44-agy-v1-STOP.json",
+  "timezone": "Asia/Tokyo"
+}
