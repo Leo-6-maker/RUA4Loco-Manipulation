@@ -1,0 +1,330 @@
+{
+  "schema": "rua.r46a.host_audit.v1",
+  "r45_campaign": "r45-agy-v1",
+  "r45_not_before_utc": "2027-01-01T12:00:00+00:00",
+  "r44_stop_check": {
+    "file_exists": true,
+    "raw_bytes": 225,
+    "actual_sha256": "4c56109d8cd0122bf7075b918a6d46794f358a13d17e2bdb73966cceb5e7239e",
+    "matches_archive_index": true,
+    "report_typo_prefix": "b5db3d74",
+    "r45_stop_exists": false
+  },
+  "global_clock_summary": {
+    "total_cells": 412,
+    "boot_cycles": 1,
+    "missing_utc": 0,
+    "missing_ns": 0,
+    "n_overlaps": 0,
+    "n_utc_mono_jumps": 304,
+    "last_utc_mono_jump": {
+      "stage": "T",
+      "order": 18,
+      "run_id": "6b969684b7aaa2e2db1e4203",
+      "dt_utc_s": 50.045,
+      "dt_mono_s": 51.446,
+      "drift_s": -1.401
+    },
+    "total_sum_cost_s": 19362.473,
+    "window_not_before_to_d_summary_s": 18865.707,
+    "total_cost_minus_window_s": 496.766,
+    "span_utc_m_first_to_d_summary_s": 18812.754,
+    "est_mono_m_first_to_d_end_s": 19623.563,
+    "total_utc_minus_mono_drift_s": -810.809
+  },
+  "stages": {
+    "M": {
+      "n_rows": 288,
+      "first_ticket_utc": "2027-01-01T12:00:52.953146+00:00",
+      "last_ticket_utc": "2027-01-01T15:53:22.448949+00:00",
+      "summary_utc": "2027-01-01T15:54:10.428004+00:00",
+      "first_start_ns": 18182577847,
+      "last_start_ns": 14729288895976,
+      "first_after_not_before_s": 52.953,
+      "span_utc_first_to_summary_s": 13997.475,
+      "span_utc_first_to_last_ticket_s": 13949.496,
+      "span_mono_first_to_last_ticket_s": 14711.106,
+      "est_mono_total_incl_last_cost_s": 14761.939,
+      "sum_cost_s": 14638.895,
+      "mono_overhead_s": 123.044,
+      "utc_minus_mono_ticket_drift_s": -761.611,
+      "window_from_not_before_to_summary_s": 14050.428,
+      "sum_cost_minus_window_from_not_before_s": 588.467,
+      "boot_cycles": 1,
+      "n_overlaps": 0,
+      "n_utc_mono_jumps": 286,
+      "missing_tickets": 0,
+      "missing_dispatch": 0
+    },
+    "T": {
+      "n_rows": 60,
+      "first_ticket_utc": "2027-01-01T15:55:02.433342+00:00",
+      "last_ticket_utc": "2027-01-01T16:44:47.681533+00:00",
+      "summary_utc": "2027-01-01T16:45:38.929523+00:00",
+      "first_start_ns": 14834308698653,
+      "last_start_ns": 17863903881877,
+      "first_after_not_before_s": 14102.433,
+      "span_utc_first_to_summary_s": 3036.496,
+      "span_utc_first_to_last_ticket_s": 2985.248,
+      "span_mono_first_to_last_ticket_s": 3029.595,
+      "est_mono_total_incl_last_cost_s": 3080.393,
+      "sum_cost_s": 3052.278,
+      "mono_overhead_s": 28.115,
+      "utc_minus_mono_ticket_drift_s": -44.347,
+      "window_from_not_before_to_summary_s": 17138.93,
+      "sum_cost_minus_window_from_not_before_s": -14086.652,
+      "boot_cycles": 1,
+      "n_overlaps": 0,
+      "n_utc_mono_jumps": 17,
+      "missing_tickets": 0,
+      "missing_dispatch": 0
+    },
+    "D": {
+      "n_rows": 64,
+      "first_ticket_utc": "2027-01-01T16:46:00.957273+00:00",
+      "last_ticket_utc": "2027-01-01T17:13:59.723447+00:00",
+      "summary_utc": "2027-01-01T17:14:25.707244+00:00",
+      "first_start_ns": 17937162813956,
+      "last_start_ns": 19615945562552,
+      "first_after_not_before_s": 17160.957,
+      "span_utc_first_to_summary_s": 1704.75,
+      "span_utc_first_to_last_ticket_s": 1678.766,
+      "span_mono_first_to_last_ticket_s": 1678.783,
+      "est_mono_total_incl_last_cost_s": 1704.583,
+      "sum_cost_s": 1671.3,
+      "mono_overhead_s": 33.283,
+      "utc_minus_mono_ticket_drift_s": -0.017,
+      "window_from_not_before_to_summary_s": 18865.707,
+      "sum_cost_minus_window_from_not_before_s": -17194.407,
+      "boot_cycles": 1,
+      "n_overlaps": 0,
+      "n_utc_mono_jumps": 0,
+      "missing_tickets": 0,
+      "missing_dispatch": 0
+    }
+  },
+  "wg_audit": {
+    "total_runs_checked": 412,
+    "shadow_present_runs": 412,
+    "shadow_missing_unknown_runs": 0,
+    "unverified_halt_runs": 0,
+    "runs_with_wg_retract": 6,
+    "records": [
+      {
+        "stage": "M",
+        "block_id": "R45_M_042",
+        "arm": "V_DS",
+        "run_id": "ce200d8d2232dc528cbffc82",
+        "final_phase": "ABORTED",
+        "abort_reason": "r42a_windup_safe_retract_abort",
+        "shadow_present": true,
+        "unverified_status": "clean",
+        "unverified_episodes": 0,
+        "retract_episodes": 1,
+        "lift_steps": 2,
+        "verified_releases": 1,
+        "unverified_shadow_hits": 0,
+        "unverified_proposal_hits": 0,
+        "abort_is_wg": true,
+        "details": [
+          {
+            "start_tick": 518,
+            "end_tick": 678,
+            "n_events": 3,
+            "terminal_kind": "wg_safe_retract",
+            "terminal_action": "release",
+            "terminal_reason": null,
+            "final_wrist_clear_mm": 89.23,
+            "cids": [
+              1008,
+              1009,
+              1009
+            ]
+          }
+        ]
+      },
+      {
+        "stage": "M",
+        "block_id": "R45_M_042",
+        "arm": "V",
+        "run_id": "cf5628c8929d803666e7832f",
+        "final_phase": "ABORTED",
+        "abort_reason": "r42a_windup_safe_retract_abort",
+        "shadow_present": true,
+        "unverified_status": "clean",
+        "unverified_episodes": 0,
+        "retract_episodes": 1,
+        "lift_steps": 2,
+        "verified_releases": 1,
+        "unverified_shadow_hits": 0,
+        "unverified_proposal_hits": 0,
+        "abort_is_wg": true,
+        "details": [
+          {
+            "start_tick": 517,
+            "end_tick": 677,
+            "n_events": 3,
+            "terminal_kind": "wg_safe_retract",
+            "terminal_action": "release",
+            "terminal_reason": null,
+            "final_wrist_clear_mm": 89.27,
+            "cids": [
+              1008,
+              1009,
+              1009
+            ]
+          }
+        ]
+      },
+      {
+        "stage": "M",
+        "block_id": "R45_M_042",
+        "arm": "V_Cap2",
+        "run_id": "0951ecccd6e3a67de5060c4a",
+        "final_phase": "ABORTED",
+        "abort_reason": "r42a_windup_safe_retract_abort",
+        "shadow_present": true,
+        "unverified_status": "clean",
+        "unverified_episodes": 0,
+        "retract_episodes": 1,
+        "lift_steps": 2,
+        "verified_releases": 1,
+        "unverified_shadow_hits": 0,
+        "unverified_proposal_hits": 0,
+        "abort_is_wg": true,
+        "details": [
+          {
+            "start_tick": 517,
+            "end_tick": 677,
+            "n_events": 3,
+            "terminal_kind": "wg_safe_retract",
+            "terminal_action": "release",
+            "terminal_reason": null,
+            "final_wrist_clear_mm": 89.27,
+            "cids": [
+              1008,
+              1009,
+              1009
+            ]
+          }
+        ]
+      },
+      {
+        "stage": "M",
+        "block_id": "R45_M_054",
+        "arm": "V",
+        "run_id": "50d8613337a36cf21124371b",
+        "final_phase": "ABORTED",
+        "abort_reason": "r42a_windup_safe_retract_abort",
+        "shadow_present": true,
+        "unverified_status": "clean",
+        "unverified_episodes": 0,
+        "retract_episodes": 1,
+        "lift_steps": 2,
+        "verified_releases": 1,
+        "unverified_shadow_hits": 0,
+        "unverified_proposal_hits": 0,
+        "abort_is_wg": true,
+        "details": [
+          {
+            "start_tick": 580,
+            "end_tick": 740,
+            "n_events": 3,
+            "terminal_kind": "wg_safe_retract",
+            "terminal_action": "release",
+            "terminal_reason": null,
+            "final_wrist_clear_mm": 95.72,
+            "cids": [
+              1014,
+              1015,
+              1015
+            ]
+          }
+        ]
+      },
+      {
+        "stage": "M",
+        "block_id": "R45_M_054",
+        "arm": "V_Cap2",
+        "run_id": "5b651e46fc9b8156abf538de",
+        "final_phase": "ABORTED",
+        "abort_reason": "r42a_windup_safe_retract_abort",
+        "shadow_present": true,
+        "unverified_status": "clean",
+        "unverified_episodes": 0,
+        "retract_episodes": 1,
+        "lift_steps": 2,
+        "verified_releases": 1,
+        "unverified_shadow_hits": 0,
+        "unverified_proposal_hits": 0,
+        "abort_is_wg": true,
+        "details": [
+          {
+            "start_tick": 581,
+            "end_tick": 741,
+            "n_events": 3,
+            "terminal_kind": "wg_safe_retract",
+            "terminal_action": "release",
+            "terminal_reason": null,
+            "final_wrist_clear_mm": 95.76,
+            "cids": [
+              1014,
+              1015,
+              1015
+            ]
+          }
+        ]
+      },
+      {
+        "stage": "M",
+        "block_id": "R45_M_054",
+        "arm": "V_DS",
+        "run_id": "0fe4576ff94821897586aa4b",
+        "final_phase": "ABORTED",
+        "abort_reason": "r42a_windup_safe_retract_abort",
+        "shadow_present": true,
+        "unverified_status": "clean",
+        "unverified_episodes": 0,
+        "retract_episodes": 1,
+        "lift_steps": 2,
+        "verified_releases": 1,
+        "unverified_shadow_hits": 0,
+        "unverified_proposal_hits": 0,
+        "abort_is_wg": true,
+        "details": [
+          {
+            "start_tick": 581,
+            "end_tick": 741,
+            "n_events": 3,
+            "terminal_kind": "wg_safe_retract",
+            "terminal_action": "release",
+            "terminal_reason": null,
+            "final_wrist_clear_mm": 95.76,
+            "cids": [
+              1014,
+              1015,
+              1015
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "sync_d_audit": {
+    "total_runs": 64,
+    "verdicts": {
+      "clean_attributable": 64
+    },
+    "total_wire_sends": 811,
+    "total_post_events": 811,
+    "total_withdrawals": 0,
+    "multi_pkt_same_wire_tick_runs": 0,
+    "dup_cid_runs": 0,
+    "unaccepted_wire_cid_runs": 0,
+    "unexpected_event_cid_runs": 0,
+    "wire_mono_ok_runs": 64,
+    "wire_seq_ok_runs": 64,
+    "wire_tick_ge_propose_runs": 64,
+    "exit_code_0_runs": 64
+  }
+}

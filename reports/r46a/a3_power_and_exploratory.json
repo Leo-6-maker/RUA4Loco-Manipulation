@@ -1,0 +1,259 @@
+{
+  "power_table": {
+    "128": {
+      "1.04pp": 0.0395,
+      "2.50pp": 0.0576,
+      "3.47pp": 0.0787,
+      "4.62pp": 0.1142,
+      "6.00pp": 0.173,
+      "8.00pp": 0.2899
+    },
+    "256": {
+      "1.04pp": 0.0465,
+      "2.50pp": 0.0857,
+      "3.47pp": 0.1321,
+      "4.62pp": 0.2101,
+      "6.00pp": 0.3344,
+      "8.00pp": 0.5504
+    },
+    "512": {
+      "1.04pp": 0.0586,
+      "2.50pp": 0.1435,
+      "3.47pp": 0.2437,
+      "4.62pp": 0.4015,
+      "6.00pp": 0.6134,
+      "8.00pp": 0.8588
+    },
+    "800": {
+      "1.04pp": 0.0704,
+      "2.50pp": 0.2087,
+      "3.47pp": 0.3655,
+      "4.62pp": 0.5847,
+      "6.00pp": 0.8124,
+      "8.00pp": 0.9694
+    },
+    "1600": {
+      "1.04pp": 0.1014,
+      "2.50pp": 0.3838,
+      "3.47pp": 0.6436,
+      "4.62pp": 0.8765,
+      "6.00pp": 0.9826,
+      "8.00pp": 0.9998
+    }
+  },
+  "exploratory_retract_dip": {
+    "r45_m_all": {
+      "n_last_b_rel": 246,
+      "has_dip_gt_2mm": 41,
+      "has_dip_gt_4mm": 27,
+      "nonpad_spike_gt_20mm_s": 55,
+      "dip_gt_4mm_and_spike": 13,
+      "dip_le_2mm_and_spike": 39,
+      "late_up_gt_41300_and_spike": 6,
+      "late_up_gt_41300_and_spike_fail": 5,
+      "early_up_le_41300_and_spike": 49,
+      "early_up_le_41300_and_spike_fail": 8
+    },
+    "r44_g2_v": {
+      "n_last_b_rel": 122,
+      "has_dip_gt_2mm": 25,
+      "has_dip_gt_4mm": 21,
+      "nonpad_spike_gt_20mm_s": 30,
+      "dip_gt_4mm_and_spike": 9,
+      "dip_le_2mm_and_spike": 19,
+      "late_up_gt_41300_and_spike": 4,
+      "late_up_gt_41300_and_spike_fail": 2,
+      "early_up_le_41300_and_spike": 26,
+      "early_up_le_41300_and_spike_fail": 8
+    }
+  },
+  "exploratory_retract_dip_binned": {
+    "r45_m_all": {
+      "total_with_up": 235,
+      "bins": {
+        "<=1mm": {
+          "n": 105,
+          "spike": 11,
+          "fail": 6
+        },
+        "1-3mm": {
+          "n": 101,
+          "spike": 30,
+          "fail": 3
+        },
+        "3-6mm": {
+          "n": 14,
+          "spike": 6,
+          "fail": 0
+        },
+        ">6mm": {
+          "n": 15,
+          "spike": 11,
+          "fail": 4
+        }
+      },
+      "timing": {
+        "late_gt41300_spike": {
+          "n": 6,
+          "fail": 5
+        },
+        "early_le41300_spike": {
+          "n": 52,
+          "fail": 8
+        }
+      },
+      "focus_cases": [
+        {
+          "block_id": "R45_M_011",
+          "arm": "V_DS",
+          "run_id": "b91c5fc490a2e70458d53fdf",
+          "det_ms": 41420,
+          "up_ms": 41600,
+          "ee_z0_mm": 536.74,
+          "ee_z_min_mm": 530.25,
+          "dip_mm": 6.49,
+          "dip_delay_ms": 282,
+          "max_spd_mm_s": 136.05,
+          "max_spd_ms": 41802,
+          "pad_steps": 0,
+          "has_wrench": false,
+          "at42": 0
+        },
+        {
+          "block_id": "R45_M_014",
+          "arm": "V_DS",
+          "run_id": "786f6b66ebad687a3c343362",
+          "det_ms": 41240,
+          "up_ms": 41390,
+          "ee_z0_mm": 550.85,
+          "ee_z_min_mm": 550.85,
+          "dip_mm": 0.0,
+          "dip_delay_ms": 0,
+          "max_spd_mm_s": 54.71,
+          "max_spd_ms": 41444,
+          "pad_steps": 0,
+          "has_wrench": false,
+          "at42": 0
+        },
+        {
+          "block_id": "R45_M_026",
+          "arm": "V_DS",
+          "run_id": "635938f33c29b0a042dac938",
+          "det_ms": 41580,
+          "up_ms": 41730,
+          "ee_z0_mm": 533.63,
+          "ee_z_min_mm": 532.47,
+          "dip_mm": 1.16,
+          "dip_delay_ms": 266,
+          "max_spd_mm_s": 156.93,
+          "max_spd_ms": 41976,
+          "pad_steps": 0,
+          "has_wrench": false,
+          "at42": 0
+        },
+        {
+          "block_id": "R45_M_029",
+          "arm": "V_DS",
+          "run_id": "c9b98716e704e0eb8e8ba4de",
+          "det_ms": 41566,
+          "up_ms": 41760,
+          "ee_z0_mm": 537.22,
+          "ee_z_min_mm": 535.62,
+          "dip_mm": 1.6,
+          "dip_delay_ms": 204,
+          "max_spd_mm_s": 59.33,
+          "max_spd_ms": 41992,
+          "pad_steps": 0,
+          "has_wrench": false,
+          "at42": 0
+        },
+        {
+          "block_id": "R45_M_086",
+          "arm": "V_Cap2",
+          "run_id": "d75e846548543e83035439ab",
+          "det_ms": 41648,
+          "up_ms": 41790,
+          "ee_z0_mm": 535.87,
+          "ee_z_min_mm": 534.59,
+          "dip_mm": 1.29,
+          "dip_delay_ms": 210,
+          "max_spd_mm_s": 40.35,
+          "max_spd_ms": 42000,
+          "pad_steps": 0,
+          "has_wrench": false,
+          "at42": 0
+        }
+      ]
+    },
+    "r44_g2_v": {
+      "total_with_up": 119,
+      "bins": {
+        "<=1mm": {
+          "n": 48,
+          "spike": 6,
+          "fail": 2
+        },
+        "1-3mm": {
+          "n": 52,
+          "spike": 16,
+          "fail": 1
+        },
+        "3-6mm": {
+          "n": 8,
+          "spike": 3,
+          "fail": 2
+        },
+        ">6mm": {
+          "n": 11,
+          "spike": 4,
+          "fail": 3
+        }
+      },
+      "timing": {
+        "late_gt41300_spike": {
+          "n": 4,
+          "fail": 2
+        },
+        "early_le41300_spike": {
+          "n": 25,
+          "fail": 6
+        }
+      },
+      "focus_cases": []
+    },
+    "d15_compare": [
+      {
+        "block_id": "R45_D_15",
+        "arm": "V",
+        "run_id": "7ed11aa71cb5b86be2bd7de7",
+        "at42": 1,
+        "det_ms": 40126,
+        "up_ms": 40260,
+        "ee_z0_mm": 536.67,
+        "ee_z_min_mm": 531.87,
+        "dip_mm": 4.8,
+        "dip_delay_ms": 500,
+        "max_spd_mm_s": 107.37,
+        "max_spd_ms": 40750,
+        "pad_steps": 0,
+        "has_wrench": false
+      },
+      {
+        "block_id": "R45_D_15",
+        "arm": "V_Cap2",
+        "run_id": "ba30e34b67591eba5cd04e53",
+        "at42": 0,
+        "det_ms": 39608,
+        "up_ms": 39740,
+        "ee_z0_mm": 536.52,
+        "ee_z_min_mm": 528.81,
+        "dip_mm": 7.71,
+        "dip_delay_ms": 500,
+        "max_spd_mm_s": 100.46,
+        "max_spd_ms": 40190,
+        "pad_steps": 0,
+        "has_wrench": false
+      }
+    ]
+  }
+}
