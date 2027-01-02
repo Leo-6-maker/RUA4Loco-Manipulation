@@ -1,3 +1,5 @@
+> **R47 分支交接 · 2027-01-02**　请从 [共同任务书](docs/plans/r47/README.md) 和 [分工与启动词](docs/plans/r47/START.md) 开始。[R46 联合审计](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/blob/72af1b1998f362dbd5773bbc3473e468e387e318/reports/audit_r46/README.md) 与 [A6 复审](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/blob/f0c2ddf27b752aabd6c7c8c47ae0c367264d40d8/reports/audit_r46a7/README.md) 用于研究追溯。下文旧任务和时窗已关闭。
+
 # RUA 跨账号接手指南
 
 更新于 2026-12-31 · [R34 研究终版](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/blob/16d58043c920a9d83d7629c7e8a712540fb0acad/reports/SYS0_R34.md) · [交接快照](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/tree/48f2bcd61ce0501f36fcba111f06e30bff68a679) · [独立审计](reports/SYS0_R34_AUDIT.md) · [当前分工](NEXT.md) · [全部分支](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/branches)

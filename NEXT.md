@@ -1,3 +1,11 @@
+# R47 ｜ 两条路线，一次完整移动操作
+
+本分支入口为 [R47 联合任务书](docs/plans/r47/README.md)。[启动与交接](docs/plans/r47/START.md) · [agy](docs/plans/r47/AGY.md) · [Codex](docs/plans/r47/CODEX.md) · [实验设计](docs/plans/r47/STUDY.md)
+
+当前进行无动作开发、历史回放和联合集成。新增物理和真机许可为零。以下为历史基线原文，旧批次全部关闭。
+
+---
+
 # R43 ｜ agy 接手原机 WSL
 
 [12 小时任务书](docs/plans/R43_AGY_12H.md) · [运行分支](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/tree/research/r43-agy) · [分配表](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/blob/4b1a85425ef1fc86b98ba9f50a8c0c1043707cb9/research/r43/blocks.csv) · [独立复算](scripts/audit_r43_pairs.py) · [版本索引](docs/history/R35_R42_REFS.md)
