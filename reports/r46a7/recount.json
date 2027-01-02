@@ -1,0 +1,42 @@
+{
+  "schema": "rua.r46a7.recount.v1",
+  "new_physics_launches": 0,
+  "default_launchable": false,
+  "frozen_artifacts_sha256": {
+    "policy_a62_py": "5c050963bb7a7af7eecde6c4d8d49c27370f11bdd72ad3d1d644b2f1f3786909",
+    "sync_draft_24cells_csv": "d15de9b90623b2316028994dda46cd0d569db84dec559b541039a0e05de9a2fb",
+    "sync_draft_candidates_csv": "09a41422bdb9fe94220c44c39839fd0e182aa75080ef1ad0eb6b4ac3ea7a063d",
+    "scene_two_station_xml": "a24203efa44762cf10bb0c60d44de2ef8650e2fc95fb7837a167a2ae5f98275a"
+  },
+  "a7_artifacts_sha256": {
+    "config_py": "31bf8d2315e59545b51dff6594641836615a2b844c8f1ac5384cac648b54701a",
+    "verify_sources_py": "187e63cc2467be6336a2ff77f25eae334af2797fba977639ae6519a42c6b9071",
+    "executor_py": "2ec065fcbfe19bece4cde628728366b954e8b37e2f50ce3d9a17ffec75a5ad01",
+    "scorer_py": "bc4c5275b62769222a1a0361ccf45e52bb747f69afd521a1f5f6bc908f169b38",
+    "source_check_csv": "b201ccaad83f5e7705bb602c89cc5e545ef804e2d3cbc4ce64d2cc1c5cc06071"
+  },
+  "crlf_counts": {
+    "policy_a62_py": 0,
+    "sync_draft_24cells_csv": 0,
+    "sync_draft_candidates_csv": 0,
+    "scene_two_station_xml": 0,
+    "config_py": 0,
+    "verify_sources_py": 0,
+    "executor_py": 0,
+    "scorer_py": 0,
+    "source_check_csv": 0
+  },
+  "source_check": {
+    "rows": 12,
+    "columns": 52,
+    "all_12_sources_closed": true,
+    "triggered_10_ok": true,
+    "neg_ctrl_2_three_way_ok": true,
+    "eof_classes": {
+      "normal_end": 12
+    },
+    "total_pre_fork_records": 38609,
+    "first_diffs": [],
+    "summary_json_matches": true
+  }
+}

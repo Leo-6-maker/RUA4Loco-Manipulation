@@ -1,0 +1,21 @@
+{
+  "schema": "rua.r46a7.source_check.v1",
+  "new_physics_launches": 0,
+  "frozen_digests": {
+    "policy_a62_py": "5c050963bb7a7af7eecde6c4d8d49c27370f11bdd72ad3d1d644b2f1f3786909",
+    "sync_draft_24cells_csv": "d15de9b90623b2316028994dda46cd0d569db84dec559b541039a0e05de9a2fb",
+    "sync_draft_candidates_csv": "09a41422bdb9fe94220c44c39839fd0e182aa75080ef1ad0eb6b4ac3ea7a063d",
+    "scene_two_station_xml": "a24203efa44762cf10bb0c60d44de2ef8650e2fc95fb7837a167a2ae5f98275a",
+    "plant_binary_expected": "56174811836ce7f95e439f939f397eb23386672a3a2cde29ec0566046bd52bc7"
+  },
+  "evidence_level": "host_sealed_archive_plus_plant_receipts_no_independent_wire_pcap",
+  "n_sources": 12,
+  "all_12_sources_closed": true,
+  "triggered_10_ok": true,
+  "neg_ctrl_2_three_way_ok": true,
+  "eof_classes": {
+    "normal_end": 12
+  },
+  "first_diffs": [],
+  "source_check_csv_sha256": "b201ccaad83f5e7705bb602c89cc5e545ef804e2d3cbc4ce64d2cc1c5cc06071"
+}
