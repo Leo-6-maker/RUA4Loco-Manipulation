@@ -4,14 +4,14 @@
 
 **当前范围**　从接手 T0 起建议用不超过 12 小时自主完成 A0–A3，允许提前封存。原机 CPU 离线开发、历史只读复算、合成测试与纸面预登记可以并行。**新增仿真及实机启动额度均为 0。** A4、A5 仅为下次独立评审的候选实验。旧时窗、许可、票据、STOP 一律保留。无需等待逐关回复，遇到原件不可读就继续独立部分并标 NA。
 
-[主审复核](../../reports/audit_r45/README.md) · [重算结果](../../reports/audit_r45/summary.json) · [R45 原报告](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/blob/cf4ca675ecf7035bc3299b9c124c92d208061a54/reports/r45/REPORT.md) · [Codex 并行线](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/blob/400746d9da23cb8595ea4b536b8e09c6668cf045/docs/plans/R46_CODEX_CARRY.md)
+[主审复核](../../reports/audit_r45/README.md) · [重算结果](../../reports/audit_r45/summary.json) · [R45 原报告](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/blob/cf4ca675ecf7035bc3299b9c124c92d208061a54/reports/r45/REPORT.md) · [Codex 并行线](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/blob/6d3bd9671f570f926723a2f0fc974ebeea503156/docs/plans/R46_CODEX_CARRY.md)
 
 ## 1　接手与边界
 
 - 先 fetch，读 origin/main 的 AGENTS.md、NEXT.md 和本任务书。核对主审分支 review/r45-r46a-agy 与 [R45 结果提交](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/commit/cf4ca675ecf7035bc3299b9c124c92d208061a54)，记录实际 SHA。若有更新先列差异。R45 所有 412 格已用完，旧 NEXT.md 不能用于新启动。
 - 以 R45 结果 SHA 为只读父版本。新建独立工作树和 research/r46a-agy-place 分支，若已有工作先检查并续做。仅写 research/r46a/、tests/r46a/、reports/r46a/。R45 勘误另存，不改 R45 文件、原始封存、锁、票据、历史 STOP 或共享根文件。不要合并 main 或拉入 Codex 未审代码。
 - 不加载或启动 plant、仿真器、ROS、控制器、XR Worker，不借其他批次试跑，不占物理锁。保持 RL、MPC/OCS2、MRT、WBC、PD、G1、WG v2、站姿与停靠保护、视觉噪声与延迟、R1、预算、撤权、终点不变。去掉任何新早闭、RT/TV/MF、携物变速、相位调整和姿态拓展。LLM 不读评判真值，不入实时环。
-- Codex 研究首次携物平移。agy 不改 A 桌和重抓。只交换 (source_sha, stage, run_id, block_id, arm, attempt_index) 与盲评时间线，先各自锁定规则。共同分母包含未到达 B 桌者，保留过缝失持。
+- Codex 研究首次携物平移。agy 不改 A 桌和重抓。只交换 (source_sha, stage, run_id, block_id, arm, attempt_index) 与盲评时间线，先各自锁定规则。共同分母包含未到达 B 桌者，历史 midgap 仅作标签。参照 [C2 原机分析](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/blob/6d3bd9671f570f926723a2f0fc974ebeea503156/reports/r46c/C2.md) 分开记录失去指垫、回触 A 桌、再抬和第一次触地位置。
 
 ## 2　进度与验收
 
@@ -36,6 +36,7 @@
 - 导出 `sources.csv`、`place_events.csv`、`opportunities.csv`。时间统一用任务原点相对毫秒，同时保留 tick、物理步、观察源时间、接收时间。每次放置单列进入、提议、真实受理、实降起止、首次降速、V 的下一动作、开爪受理、双垫脱离、B 桌接触、首次连续 200 ms 合格、最后一次脱垫后合格、再接触、重滑、撤臂开始与实退、声明、签收及 42 s 结局。绝对原点和物理帧终点须遵循原评分器。
 - 对每个已完成下降测请求量、实降、横移、累计参考误差、反馈年龄及延迟。分别统计下行命令、纯 XY 修正和迭代次数。真值接触、倾角、速度、支撑、净空只进评分文件。对可疑低进展段在公共可见帧比较，再用真值分成无支撑、瞬时接触、持续接触、已脱垫稳定。单帧有接触不代表桌面承重。
 - 核对原报告的 83 与 81、12 次与 12 个回合、8 次失败、10 次首放、4 次时间拒绝及 T_08。用同一批 V 的 run_id 重算重抓停滞、放置停滞、交集、并集和覆盖的失败数。给出独立源数、尝试次数、可行动次数三个分母。对 18 个近目标失败按主审四类重计，解释已放稳又失败的 4 个具体回合。
+- 附加一项只读定位。对 M 的 V 中 10 个 midgap 标签核实真实落点，按 A 近边、两桌间、其他、未知拆开。用 A 桌边缘与世界系 xy 报告首次触地，分列首次行走与打滑锚相差的步数。复用 Codex 定义，交回小表，不开发减速候选。
 - 分开分析首次放置与重放。首放会影响后续 release_b 扰动时点。单列扰动相对开爪、脱垫和撤臂的时间，记录有无回触。D_01/09/11 在 4200 拍被截断，保留右删失；中止或保护为竞争结局。可比较分叉后 200/500 ms 固定窗内实降与动作变化，但窗口不足须记 NA。D_03 作已观察到放手阶段的对照。禁止从未完成阶段倒算“额外耗时”。
 - **决定是否值得继续的上界**。在 V 路径上逐一确定最早可干预点。假设干预前相同、无干预即无变化，则每一候选可直接救回的上限为“有首个可执行分歧且 V 失败的源数 / 所有源数”。分列未知最坏与最好界、V 成功却暴露于干预的数及 J 的对应上界。明确这只是历史机会，不能把上限当收益。
 

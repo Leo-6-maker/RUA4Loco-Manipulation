@@ -134,6 +134,19 @@
       "reported_prior": 28
     }
   },
+  "R44_V_onset_projection": {
+    "A_side": 17,
+    "different_anchor": [
+      "R44_G2_015"
+    ],
+    "gap": [
+      "R44_G2_015"
+    ],
+    "no_pad_before_A": 140,
+    "relift_A": 122,
+    "side_max_y_mm": 61.0392,
+    "starts": 140
+  },
   "V_by_relative_phase": {
     "M": {
       "even": {

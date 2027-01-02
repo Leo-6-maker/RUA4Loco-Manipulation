@@ -221,6 +221,31 @@ def power(n, delta, d=33 / 96):
     return round(total, 5)
 
 
+def onset_regions(root, history):
+    rows = table(
+        root / "reports/r46c/onsets.csv",
+        "b3e893d2f440721f0f57373e0f36d2d33c6b489486874b6e08734c84dbeb8cf6",
+    )
+    sources = {r["block_id"]: r for r in history if r["arm"] == "V"}
+    check(len(sources) == len(rows) == len({r["block"] for r in rows}), "onset coverage")
+    for r in rows:
+        src = sources[r["block"]]
+        check(src["order"] == r["order"] and r["arm"] == "V", r["block"])
+        midgap = src["abort_reason"] == "unrecoverable_midgap_floor_drop"
+        check(midgap == bool(r["edge_floor_region"]), r["block"])
+    starts = [r for r in rows if r["sl_delay_ms"]]
+    side = [r for r in rows if r["edge_floor_region"] == "A_side"]
+    return dict(
+        starts=len(starts),
+        no_pad_before_A=sum(int(r["sl_no_pad_ms"]) < int(r["sl_support_a_ms"]) for r in starts),
+        relift_A=sum(bool(r["a_relift_ms"]) for r in starts),
+        A_side=len(side),
+        side_max_y_mm=max(float(r["edge_max_y_until_floor"]) for r in side),
+        gap=[r["block"] for r in rows if r["edge_floor_region"] == "gap"],
+        different_anchor=[r["block"] for r in rows if r["status"] == "different_anchor"],
+    )
+
+
 def review(root):
     hist = {}
     for name, sha in HISTORY.items():
@@ -315,6 +340,7 @@ def review(root):
         clock=clock,
         arm_totals=by_arm,
         pairs=comparisons,
+        R44_V_onset_projection=onset_regions(root, hist["r44/G2"]),
         V_by_relative_phase={
             k: phase(rows) for k, rows in (("r44/G2", hist["r44/G2"]), ("M", data["M"]))
         },

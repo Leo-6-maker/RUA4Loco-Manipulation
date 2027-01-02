@@ -49,10 +49,12 @@
 
 ## 三、起步与放手为什么要分开
 
-| V 的相对 RL 相位 | 过缝失持标签 | 安全交付 | J |
+| V 的相对 RL 相位 | 历史 midgap 标签 | 安全交付 | J |
 |---|---:|---:|---:|
 | R44 偶 / 奇，各 72 | 18 / 0 | 43 / 45 | 33 / 18 |
 | R45 偶 / 奇，各 48 | 10 / 0 | 31 / 32 | 24 / 17 |
+
+**触地点勘误**　复核期间 Codex 新增 [C2 时序表](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/blob/6d3bd9671f570f926723a2f0fc974ebeea503156/reports/r46c/onsets.csv) 与[提取说明](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/blob/6d3bd9671f570f926723a2f0fc974ebeea503156/reports/r46c/C2.md)。我按 block 与 order 对齐 R44 G2 V 144 格。4 格没有进入起步，140 格均记录了先失去双垫接触、再触 A 桌。122 格在 A 桌重新抬升。历史 midgap 的 18 格中有 **17 格首次触地在 A 桌近侧**，到触地前 y 最大仅 61.04 mm。唯一标为桌间的是 015，首条 WALK 与打滑锚相隔 2 秒。R45 仍只有历史标签，需逐条定位。不要将失去指垫、重新落桌、落地和最终任务失败混作一个事件。Codex 的 [S1 运动学判断](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/blob/6d3bd9671f570f926723a2f0fc974ebeea503156/reports/r46c/S1_FREEZE.md) 属于事后冻结，尚无减速干预收益证据。
 
 取 abort_reason 精确为 unrecoverable_midgap_floor_drop。两轮各自观察到强相位关联。两组后续死亡原因和余时分布可能不同，不能由此指定奇数相位执行。R45 仅用偶数 shift，绝对与相对相位奇偶相同。−7、−5 代入现行 origin_step 得 5732、5737，均不满足五步对齐。新时钟实验单独立项。Codex 继续读首次携物平移，agy 研究放置。二者都要说明减少局部失败后，有多少任务能通过最终判据。
 
@@ -62,13 +64,14 @@
 - [上游 WG](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/blob/cf4ca675ecf7035bc3299b9c124c92d208061a54/research/r44/policy.py#L231-L303) 发出 wg_safe_retract_unverified_halt。[异步计数](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/blob/cf4ca675ecf7035bc3299b9c124c92d208061a54/research/r45/runner.py#L217-L219) 和 [同步结算](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/blob/cf4ca675ecf7035bc3299b9c124c92d208061a54/research/r45/d_replay.py#L614-L650) 查的是另一种字段组合。计数为零无法排除漏记，也没有直接证据表明本批确有漏停。同步异常路径还可能将缺证异常误分为纯前缀失配。已报 64 格均匹配，没有使用这项豁免。
 - 执行链为 P 2cad49d4 → E f6f6ecc4 → L 6efadb5d → R cf4ca675。[提交 CI](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/actions/runs/53174453027) 与 [PR CI](https://github.com/Leo-6-maker/RUA4Loco-Manipulation/actions/runs/53174940399) 通过。CI 无法替代上述主机证据。
 
-在本审查分支根目录用 Python 3.11+ 和已获取历史分支的 Git 运行。脚本只读公开文件，使用本分支既有 R36-B 模板读取器。两份导出分别取 R45 与 R43，避免假定历史工作树已合并。
+在本审查分支根目录用 Python 3.11+ 和已获取历史分支的 Git 运行。脚本只读公开文件，使用本分支既有 R36-B 模板读取器。三份导出分别取 R45、R43 与 R46-C，避免假定历史工作树已合并。
 
 ```bash
 set -eu
 src=$(mktemp -d)
 git archive cf4ca675ecf7035bc3299b9c124c92d208061a54 research/r45 reports/r45 reports/r44/ledgers/G2.csv reports/r42b/ledgers/C.csv | tar -x -C "$src"
 git archive dc184f9e665f170ebd9ce7e88ca8c3d7888c79c0 reports/r43/ledgers/C.csv reports/r43/ledgers/M.csv | tar -x -C "$src"
+git archive 6d3bd9671f570f926723a2f0fc974ebeea503156 reports/r46c/onsets.csv | tar -x -C "$src"
 python3 -I -B reports/audit_r45/review.py "$src" > "$src/review.json"
 diff -u reports/audit_r45/summary.json "$src/review.json"
 (cd "$src" && python3 -S -B -m research.r45.recount > reproduction.json)
