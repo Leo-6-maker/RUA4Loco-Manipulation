@@ -1,0 +1,503 @@
+{
+  "auto_settlement_binding_audit": {
+    "all_auto_passed": true,
+    "all_negatives_rejected": true,
+    "auto_bound_real_settlements": [
+      {
+        "block_id": "R43_C01",
+        "execution_sha256": "af5a5a8f7b01c10d4f536156580631b01e01dc4596ecb100b924b0b940a9aa70",
+        "feedback": {
+          "diagnostic": "complete",
+          "evidence": {
+            "acceptance": "yes",
+            "delivery": "yes",
+            "withdrawal": "yes"
+          },
+          "next_action": "report",
+          "phase": "terminal"
+        },
+        "id_and_version_bound": true,
+        "label": "auto_verified_complete",
+        "physical_sha256": "0ad64e9f0164e393af8e44edace10b42afd1b307149490fe975a19195835027c",
+        "settlement_reason_raw": "delivery",
+        "settlement_status_raw": "verified",
+        "strict_complete_matches": true,
+        "task_id": "6310852705f6fd16989a0f6f"
+      },
+      {
+        "block_id": "R43_C21",
+        "execution_sha256": "23b65507b9af73cd9e6d5e4867cafc69dc4cf7532a7a89a5df1b31193f99bbe8",
+        "feedback": {
+          "diagnostic": "delivered_without_acceptance",
+          "evidence": {
+            "acceptance": "no",
+            "delivery": "yes",
+            "withdrawal": "no"
+          },
+          "next_action": "request_review",
+          "phase": "terminal"
+        },
+        "id_and_version_bound": true,
+        "label": "auto_delivered_not_exited",
+        "physical_sha256": "25f571c3037e94a0873588ce4546b88b34371500585382d9c705db4e047d0741",
+        "settlement_reason_raw": "inadmissible_claim_or_chain",
+        "settlement_status_raw": "failed",
+        "strict_complete_matches": true,
+        "task_id": "be393af790056246d4ea04b2"
+      },
+      {
+        "block_id": "R43_C04",
+        "execution_sha256": "c91359fc2e2409ffabe14bd3529493338ca26310c8cb1f8884589ed7d3b1774a",
+        "feedback": {
+          "diagnostic": "delivered_without_acceptance",
+          "evidence": {
+            "acceptance": "no",
+            "delivery": "yes",
+            "withdrawal": "yes"
+          },
+          "next_action": "request_review",
+          "phase": "terminal"
+        },
+        "id_and_version_bound": true,
+        "label": "auto_exited_not_accepted",
+        "physical_sha256": "09d0ab0bd370406f6f04e93e4820a3ebbd545ca4195d184c266b7573188a3b4f",
+        "settlement_reason_raw": "inadmissible_claim_or_chain",
+        "settlement_status_raw": "failed",
+        "strict_complete_matches": true,
+        "task_id": "7a5ea7659302ec08894f46e8"
+      },
+      {
+        "block_id": "R43_C07",
+        "execution_sha256": "6ab58bf2a103bbc6c5b8a89ec341620b3fef19655f7dc57c0e878d1ca175143e",
+        "feedback": {
+          "diagnostic": "failed",
+          "evidence": {
+            "acceptance": "no",
+            "delivery": "no",
+            "withdrawal": "no"
+          },
+          "next_action": "request_review",
+          "phase": "terminal"
+        },
+        "id_and_version_bound": true,
+        "label": "auto_timeout_incomplete",
+        "physical_sha256": "b0d6db6e6bdb0740794afdc26a83b98b33b3403839608eb6df9cd51b31e6ac0e",
+        "settlement_reason_raw": "no_placement",
+        "settlement_status_raw": "failed",
+        "strict_complete_matches": true,
+        "task_id": "91be9e994f99dc3f812d7c8f"
+      },
+      {
+        "block_id": "R43_C02",
+        "execution_sha256": "056c79089764d83d59a16ba6c656f0a993b491690ce66b8e9597af8eb1e92eba",
+        "feedback": {
+          "diagnostic": "failed",
+          "evidence": {
+            "acceptance": "no",
+            "delivery": "no",
+            "withdrawal": "yes"
+          },
+          "next_action": "request_review",
+          "phase": "terminal"
+        },
+        "id_and_version_bound": true,
+        "label": "auto_refused_abort",
+        "physical_sha256": "f791a03772609fa46064f8fcf643f728c2fd08f2c1430afc7627e7f42e09f65b",
+        "settlement_reason_raw": "no_placement",
+        "settlement_status_raw": "failed",
+        "strict_complete_matches": true,
+        "task_id": "552a1afe8ef547f9cb34cb90"
+      }
+    ],
+    "mismatch_negative_controls": [
+      {
+        "binding_rejected": true,
+        "expected_task_id": "6310852705f6fd16989a0f6f",
+        "expected_version": 1,
+        "label": "negative_cross_task_id_mismatch",
+        "passed": true,
+        "receipt_task_id": "be393af790056246d4ea04b2",
+        "receipt_version": 1,
+        "resulting_diagnostic": "missing_evidence",
+        "resulting_next_action": "reconcile"
+      },
+      {
+        "binding_rejected": true,
+        "expected_task_id": "6310852705f6fd16989a0f6f",
+        "expected_version": 2,
+        "label": "negative_stale_version_mismatch",
+        "passed": true,
+        "receipt_task_id": "6310852705f6fd16989a0f6f",
+        "receipt_version": 1,
+        "resulting_diagnostic": "missing_evidence",
+        "resulting_next_action": "reconcile"
+      }
+    ]
+  },
+  "external_api_used": false,
+  "extra_physics_runs": 0,
+  "no_motion_verified": true,
+  "origin_main_recount_24_and_replan": {
+    "enriched": {
+      "counts": {
+        "accepted": 24,
+        "cancel_requested": 2,
+        "exact": 24,
+        "false_complete": 0,
+        "missed_start": 0,
+        "starts": 7,
+        "wrong_cancel": 0,
+        "wrong_start": 0
+      },
+      "misses": [],
+      "request_matches": 7,
+      "starts": [
+        "q01",
+        "q05",
+        "q09",
+        "q13",
+        "q15",
+        "q18",
+        "q21"
+      ],
+      "wrong_cancels": [],
+      "wrong_starts": []
+    },
+    "literal": {
+      "counts": {
+        "accepted": 24,
+        "cancel_requested": 3,
+        "exact": 17,
+        "false_complete": 0,
+        "missed_start": 4,
+        "starts": 3,
+        "wrong_cancel": 1,
+        "wrong_start": 2
+      },
+      "misses": [
+        "q05",
+        "q09",
+        "q13",
+        "q15",
+        "q18",
+        "q19",
+        "q21"
+      ],
+      "request_matches": 1,
+      "starts": [
+        "q01",
+        "q09",
+        "q18"
+      ],
+      "wrong_cancels": [
+        "q19"
+      ],
+      "wrong_starts": [
+        "q09",
+        "q18"
+      ]
+    },
+    "plain": {
+      "counts": {
+        "accepted": 24,
+        "cancel_requested": 2,
+        "exact": 24,
+        "false_complete": 0,
+        "missed_start": 0,
+        "starts": 7,
+        "wrong_cancel": 0,
+        "wrong_start": 0
+      },
+      "misses": [],
+      "request_matches": 7,
+      "starts": [
+        "q01",
+        "q05",
+        "q09",
+        "q13",
+        "q15",
+        "q18",
+        "q21"
+      ],
+      "wrong_cancels": [],
+      "wrong_starts": []
+    },
+    "prestart": {
+      "actions": [
+        "clarify",
+        "deliver",
+        "replace",
+        "report",
+        "deliver",
+        "report"
+      ],
+      "demo_runs": [
+        "b_far"
+      ],
+      "final": "unknown",
+      "renewed": true
+    },
+    "running": {
+      "actions": [
+        "clarify",
+        "deliver",
+        "replace",
+        "report",
+        "report",
+        "report"
+      ],
+      "demo_runs": [
+        "b_near"
+      ],
+      "final": "unknown",
+      "renewed": false
+    }
+  },
+  "origin_main_sha": "c7c431bb9d079955a9359122d8ea334ea92f6b14",
+  "r43_all224_archived_evidence_projection": {
+    "by_stage": {
+      "C": {
+        "no/no/no": 63,
+        "no/yes/no": 8,
+        "yes/no/no": 9,
+        "yes/yes/no": 13,
+        "yes/yes/yes": 35
+      },
+      "M": {
+        "no/no/no": 25,
+        "no/yes/no": 4,
+        "yes/no/no": 6,
+        "yes/yes/no": 1,
+        "yes/yes/yes": 28
+      },
+      "S": {
+        "no/no/no": 12,
+        "yes/no/no": 2,
+        "yes/yes/yes": 2
+      },
+      "S2": {
+        "no/no/no": 9,
+        "no/yes/no": 1,
+        "yes/no/no": 1,
+        "yes/yes/no": 1,
+        "yes/yes/yes": 4
+      }
+    },
+    "counts": {
+      "rows": 224,
+      "triple_positive": 69
+    }
+  },
+  "r43_receipt_handoff": {
+    "all_bindings_ok": true,
+    "allow_submit": null,
+    "cases": [
+      {
+        "binding_ok": true,
+        "block_id": "R43_C01",
+        "feedback": {
+          "diagnostic": "complete",
+          "evidence": {
+            "acceptance": "yes",
+            "delivery": "yes",
+            "withdrawal": "yes"
+          },
+          "next_action": "report",
+          "phase": "terminal"
+        },
+        "is_synthetic": false,
+        "label": "real_verified_complete",
+        "public_view": {
+          "at42": true,
+          "complete": true,
+          "full_acceptance": true,
+          "measured_exit42": true,
+          "reason": null,
+          "status": "verified",
+          "task_id": "6310852705f6fd16989a0f6f",
+          "version": 1
+        },
+        "raw_evidence_sha256": "0ad64e9f0164e393af8e44edace10b42afd1b307149490fe975a19195835027c",
+        "task_id": "6310852705f6fd16989a0f6f",
+        "version": 1
+      },
+      {
+        "binding_ok": true,
+        "block_id": "R43_C21",
+        "feedback": {
+          "diagnostic": "delivered_without_acceptance",
+          "evidence": {
+            "acceptance": "no",
+            "delivery": "yes",
+            "withdrawal": "no"
+          },
+          "next_action": "request_review",
+          "phase": "terminal"
+        },
+        "is_synthetic": false,
+        "label": "real_delivered_not_exited",
+        "public_view": {
+          "at42": true,
+          "complete": false,
+          "full_acceptance": false,
+          "measured_exit42": false,
+          "reason": "missed_deadline",
+          "status": "failed",
+          "task_id": "be393af790056246d4ea04b2",
+          "version": 1
+        },
+        "raw_evidence_sha256": "25f571c3037e94a0873588ce4546b88b34371500585382d9c705db4e047d0741",
+        "task_id": "be393af790056246d4ea04b2",
+        "version": 1
+      },
+      {
+        "binding_ok": true,
+        "block_id": "R43_C04",
+        "feedback": {
+          "diagnostic": "delivered_without_acceptance",
+          "evidence": {
+            "acceptance": "no",
+            "delivery": "yes",
+            "withdrawal": "yes"
+          },
+          "next_action": "request_review",
+          "phase": "terminal"
+        },
+        "is_synthetic": false,
+        "label": "real_exited_not_accepted",
+        "public_view": {
+          "at42": true,
+          "complete": false,
+          "full_acceptance": false,
+          "measured_exit42": true,
+          "reason": "claim_or_receipt",
+          "status": "failed",
+          "task_id": "7a5ea7659302ec08894f46e8",
+          "version": 1
+        },
+        "raw_evidence_sha256": "09d0ab0bd370406f6f04e93e4820a3ebbd545ca4195d184c266b7573188a3b4f",
+        "task_id": "7a5ea7659302ec08894f46e8",
+        "version": 1
+      },
+      {
+        "binding_ok": true,
+        "block_id": "R43_C07",
+        "feedback": {
+          "diagnostic": "missed_deadline",
+          "evidence": {
+            "acceptance": "no",
+            "delivery": "no",
+            "withdrawal": "no"
+          },
+          "next_action": "request_review",
+          "phase": "terminal"
+        },
+        "is_synthetic": false,
+        "label": "real_timeout_incomplete",
+        "public_view": {
+          "at42": false,
+          "complete": false,
+          "full_acceptance": false,
+          "measured_exit42": false,
+          "reason": "missed_deadline",
+          "status": "failed",
+          "task_id": "91be9e994f99dc3f812d7c8f",
+          "version": 1
+        },
+        "raw_evidence_sha256": "b0d6db6e6bdb0740794afdc26a83b98b33b3403839608eb6df9cd51b31e6ac0e",
+        "task_id": "91be9e994f99dc3f812d7c8f",
+        "version": 1
+      },
+      {
+        "binding_ok": true,
+        "block_id": "R43_C02",
+        "feedback": {
+          "diagnostic": "recovery_budget",
+          "evidence": {
+            "acceptance": "no",
+            "delivery": "no",
+            "withdrawal": "yes"
+          },
+          "next_action": "request_review",
+          "phase": "terminal"
+        },
+        "is_synthetic": false,
+        "label": "real_refused_infeasible",
+        "public_view": {
+          "at42": false,
+          "complete": false,
+          "full_acceptance": false,
+          "measured_exit42": true,
+          "reason": "recovery_budget",
+          "status": "refused",
+          "task_id": "552a1afe8ef547f9cb34cb90",
+          "version": 1
+        },
+        "raw_evidence_sha256": "f791a03772609fa46064f8fcf643f728c2fd08f2c1430afc7627e7f42e09f65b",
+        "task_id": "552a1afe8ef547f9cb34cb90",
+        "version": 1
+      },
+      {
+        "binding_ok": true,
+        "block_id": "SYNTHETIC_CANCELLED",
+        "feedback": {
+          "diagnostic": "cancelled",
+          "evidence": {
+            "acceptance": "no",
+            "delivery": "no",
+            "withdrawal": "no"
+          },
+          "next_action": "report",
+          "phase": "terminal"
+        },
+        "is_synthetic": true,
+        "label": "synthetic_cancelled_negative",
+        "public_view": {
+          "at42": false,
+          "complete": false,
+          "full_acceptance": false,
+          "measured_exit42": false,
+          "reason": null,
+          "status": "cancelled",
+          "task_id": "r43-synth-cancelled-01",
+          "version": 1
+        },
+        "raw_evidence_sha256": null,
+        "task_id": "r43-synth-cancelled-01",
+        "version": 1
+      },
+      {
+        "binding_ok": true,
+        "block_id": "SYNTHETIC_UNKNOWN",
+        "feedback": {
+          "diagnostic": "missing_evidence",
+          "evidence": {
+            "acceptance": "unknown",
+            "delivery": "unknown",
+            "withdrawal": "unknown"
+          },
+          "next_action": "reconcile",
+          "phase": "blocked"
+        },
+        "is_synthetic": true,
+        "label": "synthetic_unknown_negative",
+        "public_view": {
+          "at42": null,
+          "complete": false,
+          "full_acceptance": null,
+          "measured_exit42": null,
+          "reason": "incomplete_evidence",
+          "status": "unknown",
+          "task_id": "r43-synth-unknown-01",
+          "version": 1
+        },
+        "raw_evidence_sha256": null,
+        "task_id": "r43-synth-unknown-01",
+        "version": 1
+      }
+    ],
+    "no_motion_mode": "demo",
+    "session": "d5cbbc0ad5775c736013ce11"
+  },
+  "scope_disclosure": "Prior `r43_receipt_handoff` assigned terminal status strings for 5 real Stage C rows plus 2 labeled synthetic rows, and `r43_all224_archived_evidence_projection` projected all 224 rows with withheld live status (`status='unknown'`). Added `auto_settlement_binding_audit` below which automatically binds real sealed `settlement.json` + `grade.json` + `binding.json` hashes without hardcoding statuses, plus explicit cross-task and stale-version mismatch rejections."
+}
