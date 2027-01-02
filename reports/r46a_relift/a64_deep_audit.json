@@ -1,0 +1,285 @@
+{
+  "schema": "rua.r46a_relift.a64_deep_audit.v1",
+  "new_physics_launches": 0,
+  "float_vs_int_tick_50ms_sensitivity": {
+    "n_lift_handoff_cmd2_evals": 217,
+    "borderline_or_diff_count": 0,
+    "cases": []
+  },
+  "triggered_123_physical_margins": {
+    "all_123": {
+      "n": 123,
+      "table_b_obb_clear_handoff_mm": {
+        "min": 61.03,
+        "med": 68.64,
+        "max": 76.09
+      },
+      "pre_place_dz_handoff_mm": {
+        "min": 3.95,
+        "med": 6.38,
+        "max": 9.34,
+        "upward_count": 123
+      },
+      "pre_place_dz_orig_ca_mm": {
+        "min": -12.87,
+        "med": -11.43,
+        "max": -10.41,
+        "downward_count": 123
+      },
+      "cube_spd_handoff_mm_s": {
+        "med": 7.22,
+        "max": 11.76
+      },
+      "cube_spd_orig_ca_mm_s": {
+        "med": 15.66,
+        "max": 22.66
+      },
+      "tcp_to_cube_handoff_med_mm": 15.8,
+      "tcp_to_cube_orig_ca_med_mm": 15.79
+    },
+    "rescues_15": {
+      "n": 15,
+      "table_b_obb_clear_handoff_mm": {
+        "min": 63.79,
+        "med": 68.25,
+        "max": 71.52
+      },
+      "pre_place_dz_handoff_mm": {
+        "min": 4.38,
+        "med": 6.01,
+        "max": 7.99,
+        "upward_count": 15
+      },
+      "pre_place_dz_orig_ca_mm": {
+        "min": -12.62,
+        "med": -11.67,
+        "max": -11.05,
+        "downward_count": 15
+      },
+      "cube_spd_handoff_mm_s": {
+        "med": 8.07,
+        "max": 10.96
+      },
+      "cube_spd_orig_ca_mm_s": {
+        "med": 13.76,
+        "max": 19.42
+      },
+      "tcp_to_cube_handoff_med_mm": 15.14,
+      "tcp_to_cube_orig_ca_med_mm": 15.12
+    },
+    "exposed_108": {
+      "n": 108,
+      "table_b_obb_clear_handoff_mm": {
+        "min": 61.03,
+        "med": 68.64,
+        "max": 76.09
+      },
+      "pre_place_dz_handoff_mm": {
+        "min": 3.95,
+        "med": 6.44,
+        "max": 9.34,
+        "upward_count": 108
+      },
+      "pre_place_dz_orig_ca_mm": {
+        "min": -12.87,
+        "med": -11.34,
+        "max": -10.41,
+        "downward_count": 108
+      },
+      "cube_spd_handoff_mm_s": {
+        "med": 7.06,
+        "max": 11.76
+      },
+      "cube_spd_orig_ca_mm_s": {
+        "med": 15.86,
+        "max": 22.66
+      },
+      "tcp_to_cube_handoff_med_mm": 15.86,
+      "tcp_to_cube_orig_ca_med_mm": 15.84
+    }
+  },
+  "rescue_15_descriptive_margin_tiers": {
+    "already_reached_release_or_retract": [
+      "R44_G2_007",
+      "R45_M_014",
+      "R45_M_034"
+    ],
+    "reached_descend_place_rem_ge_3400ms": [
+      "R44_G2_039",
+      "R44_G2_050",
+      "R44_G2_085",
+      "R44_G2_095",
+      "R44_G2_111",
+      "R44_G2_116",
+      "R44_G2_142",
+      "R45_M_051"
+    ],
+    "still_in_pre_place_rem_le_3100ms_low_plausibility": [
+      "R44_G2_088",
+      "R44_G2_122",
+      "R45_M_055",
+      "R45_M_076"
+    ]
+  },
+  "uncovered_22_relifted_sl_fails": {
+    "total": 22,
+    "gt_not_lifted_at_cmd1_end": 19,
+    "gt_lifted_but_conservatively_held": 3,
+    "conservative_miss_blocks": [
+      {
+        "block_id": "R44_G2_024",
+        "delay_ms": 40,
+        "skip_reason": "vis_pad_ne_3:0",
+        "gt_obj_z_mm": 588.26,
+        "vis_obj_z_mm": "586.8426",
+        "vis_pad": "0"
+      },
+      {
+        "block_id": "R44_G2_051",
+        "delay_ms": 40,
+        "skip_reason": "vis_pad_ne_3:0",
+        "gt_obj_z_mm": 586.15,
+        "vis_obj_z_mm": "589.3772",
+        "vis_pad": "0"
+      },
+      {
+        "block_id": "R45_M_072",
+        "delay_ms": 0,
+        "skip_reason": "vis_obj_z_lt_580mm",
+        "gt_obj_z_mm": 580.69,
+        "vis_obj_z_mm": "578.2449",
+        "vis_pad": "3"
+      }
+    ],
+    "skip_reason_counts": {
+      "vis_obj_z_lt_580mm": 10,
+      "vis_pad_ne_3:0": 9,
+      "vis_sup_ne_0:4": 3
+    },
+    "recall_among_gt_lifted_after_cmd1_sl_fails": {
+      "covered": 15,
+      "denominator": 18,
+      "pct": 83.33
+    }
+  },
+  "a63_geometry_and_outlier_closure": {
+    "x5_link7_link8_non_pad_collision_geoms": 0,
+    "wrist_non_pad_collision_geom": "x5_link6 capsule only (fromto=[0,0,0]->[0.09,0,0], r=0.030 m)",
+    "positive_clearance_spike_outliers": [
+      {
+        "cohort": "r45_m_all",
+        "block_id": "R45_M_050",
+        "arm": "V_Cap2",
+        "open_ms": 30310,
+        "up_ms": 30660,
+        "min_l6_clear_lag1_mm": 23.578,
+        "dip_500_mm": 0.35,
+        "max_spd_500_mm_s": 310.57,
+        "max_spd_500_delay_ms": 0,
+        "mechanism": "pre_existing_t0_post_open_table_bounce_decaying_by_100ms",
+        "snapshots": [
+          {
+            "dt_ms": 0,
+            "cube_spd_mm_s": 310.57,
+            "sup": 4,
+            "pad": 0,
+            "ee_z_mm": 515.68
+          },
+          {
+            "dt_ms": 10,
+            "cube_spd_mm_s": 87.39,
+            "sup": 4,
+            "pad": 0,
+            "ee_z_mm": 515.73
+          },
+          {
+            "dt_ms": 50,
+            "cube_spd_mm_s": 79.58,
+            "sup": 4,
+            "pad": 0,
+            "ee_z_mm": 515.47
+          },
+          {
+            "dt_ms": 100,
+            "cube_spd_mm_s": 8.4,
+            "sup": 4,
+            "pad": 0,
+            "ee_z_mm": 515.34
+          },
+          {
+            "dt_ms": 200,
+            "cube_spd_mm_s": 1.2,
+            "sup": 4,
+            "pad": 0,
+            "ee_z_mm": 515.88
+          }
+        ]
+      },
+      {
+        "cohort": "r44_g2_v",
+        "block_id": "R44_G2_144",
+        "arm": "V",
+        "open_ms": 28420,
+        "up_ms": 28770,
+        "min_l6_clear_lag1_mm": 28.233,
+        "dip_500_mm": 0.08,
+        "max_spd_500_mm_s": 112.77,
+        "max_spd_500_delay_ms": 10,
+        "mechanism": "pre_existing_t0_post_open_table_bounce_decaying_by_100ms",
+        "snapshots": [
+          {
+            "dt_ms": 0,
+            "cube_spd_mm_s": 69.27,
+            "sup": 4,
+            "pad": 0,
+            "ee_z_mm": 516.25
+          },
+          {
+            "dt_ms": 10,
+            "cube_spd_mm_s": 112.77,
+            "sup": 4,
+            "pad": 0,
+            "ee_z_mm": 516.23
+          },
+          {
+            "dt_ms": 50,
+            "cube_spd_mm_s": 7.26,
+            "sup": 4,
+            "pad": 0,
+            "ee_z_mm": 516.2
+          },
+          {
+            "dt_ms": 100,
+            "cube_spd_mm_s": 2.77,
+            "sup": 4,
+            "pad": 0,
+            "ee_z_mm": 516.29
+          },
+          {
+            "dt_ms": 200,
+            "cube_spd_mm_s": 0.4,
+            "sup": 4,
+            "pad": 0,
+            "ee_z_mm": 516.53
+          }
+        ]
+      }
+    ]
+  },
+  "codex_c7_orthogonality": {
+    "codex_branch_available": true,
+    "codex_ref": "origin/research/r46c-codex-onset:reports/r46c_onset/C7_DRAFT.csv",
+    "codex_unique_blocks": 16,
+    "agy_unique_blocks": 12,
+    "block_overlap_count": 0,
+    "block_overlap": [],
+    "codex_historical_receipt_k_range": [
+      9455,
+      10955
+    ],
+    "agy_fork_ms_range": [
+      33360,
+      39130
+    ]
+  }
+}

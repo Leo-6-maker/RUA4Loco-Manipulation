@@ -526,11 +526,192 @@ def make_fig2() -> Path:
     return out
 
 
+def make_fig3() -> Path:
+    ls = _read_csv(REPORT_DIR / "lift_state_audit.csv")
+    uf = _read_csv(REPORT_DIR / "uncovered_relift_fails.csv")
+    deep = json.loads((REPORT_DIR / "a64_deep_audit.json").read_text(encoding="utf-8"))
+
+    fig, axes = plt.subplots(1, 2, figsize=(15.8, 5.5), dpi=220)
+    fig.subplots_adjust(left=0.065, right=0.985, top=0.84, bottom=0.14, wspace=0.27)
+    fig.suptitle(
+        "R46-A6 Deep Physical Closure (0 New Physics): LIFT_handoff 3D Margins & Full 37-Failure Anatomy",
+        fontsize=11.8,
+        fontweight="bold",
+        color=C_DARK,
+        y=0.955,
+    )
+
+    # --- Panel A: PRE_PLACE vertical delta inversion & cube speed (LIFT_handoff vs Orig V CA) ---
+    ax = axes[0]
+    dz_h = [float(r["pre_place_dz_handoff_mm"]) for r in ls]
+    spd_h = [float(r["cube_spd_handoff_mm_s"]) for r in ls]
+    dz_ca = [float(r["pre_place_dz_orig_ca_mm"]) for r in ls]
+    spd_ca = [float(r["cube_spd_orig_ca_mm_s"]) for r in ls]
+    is_r = [int(r["is_rescue_candidate"]) == 1 for r in ls]
+
+    ax.scatter(
+        [d for d, f in zip(dz_ca, is_r, strict=True) if not f],
+        [s for s, f in zip(spd_ca, is_r, strict=True) if not f],
+        s=28,
+        c="#B8C0CC",
+        alpha=0.75,
+        marker="o",
+        edgecolors=C_GRAY,
+        lw=0.5,
+        label="Orig V at CHECK_ALIGN_B (108 exposed)",
+        zorder=2,
+    )
+    ax.scatter(
+        [d for d, f in zip(dz_ca, is_r, strict=True) if f],
+        [s for s, f in zip(spd_ca, is_r, strict=True) if f],
+        s=48,
+        c=C_ORANGE,
+        alpha=0.9,
+        marker="D",
+        edgecolors=C_DARK,
+        lw=0.7,
+        label="Orig V at CHECK_ALIGN_B (15 rescues)",
+        zorder=3,
+    )
+    ax.scatter(
+        [d for d, f in zip(dz_h, is_r, strict=True) if not f],
+        [s for s, f in zip(spd_h, is_r, strict=True) if not f],
+        s=30,
+        c=C_SKY,
+        alpha=0.80,
+        marker="o",
+        edgecolors=C_BLUE,
+        lw=0.55,
+        label="LIFT_handoff entry (108 exposed)",
+        zorder=4,
+    )
+    ax.scatter(
+        [d for d, f in zip(dz_h, is_r, strict=True) if f],
+        [s for s, f in zip(spd_h, is_r, strict=True) if f],
+        s=56,
+        c=C_GREEN,
+        alpha=0.95,
+        marker="D",
+        edgecolors=C_DARK,
+        lw=0.8,
+        label="LIFT_handoff entry (15 rescues)",
+        zorder=5,
+    )
+
+    ax.axvline(0.0, color=C_VERM, linestyle="--", lw=1.1, zorder=1)
+    ax.text(
+        -0.5,
+        24.4,
+        "<- PRE_PLACE moves DOWN\n    (Orig V: 123/123)",
+        fontsize=8.0,
+        color=C_VERM,
+        ha="right",
+        va="top",
+    )
+    ax.text(
+        0.5,
+        24.4,
+        "PRE_PLACE moves UP ->\n(LIFT_handoff: 123/123)",
+        fontsize=8.0,
+        color="#006B4E",
+        ha="left",
+        va="top",
+    )
+
+    ax.text(
+        0.50,
+        0.74,
+        "All 123 triggered runs:\n"
+        "• Table-B 3D OBB clear: min 61.0 mm, med 68.6 mm\n"
+        "• Cube speed med: 7.2 mm/s (LIFT) vs 15.7 mm/s (V)\n"
+        "• TCP-to-cube grip lock: 15.80 vs 15.79 mm\n"
+        "• 50 ms float vs int-tick diffs: 0 / 217",
+        transform=ax.transAxes,
+        va="top",
+        ha="center",
+        fontsize=7.7,
+        bbox=dict(boxstyle="round,pad=0.32", fc="#F6F8FA", ec="#B8C0CC", lw=0.8),
+    )
+    ax.set_xlabel("PRE_PLACE vertical target delta: 610 mm - EE_z (mm)")
+    ax.set_ylabel("Cube 3D linear speed at phase entry (mm/s)")
+    ax.set_xlim(-14.5, 11.5)
+    ax.set_ylim(2.0, 25.5)
+    ax.set_title("A. PRE_PLACE Z-Inversion & Settling on 123 Triggered Runs")
+    ax.legend(loc="lower left", fontsize=7.5)
+
+    # --- Panel B: Complete anatomy of all 37 relifted SL failures ---
+    ax = axes[1]
+    tiers = deep["rescue_15_descriptive_margin_tiers"]
+    n_rel_ret = len(tiers["already_reached_release_or_retract"])
+    n_dp = len(tiers["reached_descend_place_rem_ge_3400ms"])
+    n_pp_late = len(tiers["still_in_pre_place_rem_le_3100ms_low_plausibility"])
+    n_gt_unlift = sum(1 for r in uf if int(r["gt_lifted_ok_at_eval"]) == 0)
+    n_cons_miss = sum(1 for r in uf if int(r["gt_lifted_ok_at_eval"]) == 1)
+
+    cats = [
+        "Covered: reached\nRELEASE/RETRACT\n(near 42s)",
+        "Covered: reached\nDESCEND_PLACE\n(rem >=3.4s)",
+        "Covered: late\nPRE_PLACE\n(rem <=3.1s)",
+        "Uncovered:\nGT NOT lifted\nafter Cmd #1",
+        "Uncovered:\nGT lifted, held\nby vision noise",
+    ]
+    vals = [n_rel_ret, n_dp, n_pp_late, n_gt_unlift, n_cons_miss]
+    cols = [C_GREEN, C_BLUE, C_ORANGE, "#8B949E", C_PURPLE]
+    y = np.arange(len(cats))
+    bars = ax.barh(y, vals, height=0.58, color=cols, edgecolor=C_DARK, lw=0.7)
+    ax.set_yticks(y)
+    ax.set_yticklabels(cats, fontsize=8.4)
+    ax.invert_yaxis()
+    ax.set_xlim(0, 26.5)
+    ax.set_xlabel("Count of relifted SL V failures (total n = 37: 25 G2 + 12 M)")
+    ax.set_title("B. Complete Physical Anatomy of All 37 Relifted SL Failures")
+
+    notes = [
+        "G2_007, M_014, M_034",
+        "7 G2 + M_051",
+        "G2_088/122, M_055/076 (low plaus.)",
+        "need Cmd #2 (correctly held)",
+        "G2_024/051 (vis_pad=0), M_072",
+    ]
+    for bar, v, note in zip(bars, vals, notes, strict=True):
+        ax.text(
+            v + 0.35,
+            bar.get_y() + bar.get_height() / 2,
+            f"{v} ({note})",
+            va="center",
+            ha="left",
+            fontsize=7.8,
+            color=C_DARK,
+        )
+
+    ax.text(
+        0.98,
+        0.96,
+        "LIFT_handoff selectivity (SL 240):\n"
+        "• Precision (GT lifted OK): 123/123 (100.0%)\n"
+        "• Recall among GT-lifted fails: 15/18 (83.3%)\n"
+        "• 12x2 prefix check: 38,609/38,609 pkts exact\n"
+        "• Codex C7 source overlap: 0 / 12",
+        transform=ax.transAxes,
+        va="top",
+        ha="right",
+        fontsize=7.6,
+        bbox=dict(boxstyle="round,pad=0.33", fc="#E8F7F1", ec=C_GREEN, lw=0.8),
+    )
+
+    out = FIG_DIR / "fig3_r46a6_lift_margins_and_uncovered_fails.png"
+    FIG_DIR.mkdir(parents=True, exist_ok=True)
+    fig.savefig(out, dpi=220)
+    plt.close(fig)
+    return out
+
+
 def main() -> None:
     _style()
     p1 = make_fig1()
     p2 = make_fig2()
-    print(f"Generated:\n  {p1}\n  {p2}")
+    p3 = make_fig3()
+    print(f"Generated:\n  {p1}\n  {p2}\n  {p3}")
 
 
 if __name__ == "__main__":

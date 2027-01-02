@@ -18,6 +18,11 @@ from research.r46a_relift.audit_a63_retract import (
     link6_capsule_to_cube_clearance_mm,
     segment_to_aabb_distance,
 )
+from research.r46a_relift.fork_audit import (
+    PacketRecord,
+    StreamExitStatus,
+    verify_ordered_packet_stream,
+)
 from research.r46a_relift.policy_a62 import (
     LiftStep,
     R46A6ReliftPolicy,
@@ -440,3 +445,42 @@ def test_3d_segment_to_aabb_and_link6_capsule_geometry() -> None:
     q_y90 = np.array([math.sqrt(0.5), 0.0, math.sqrt(0.5), 0.0], dtype=np.float64)
     clr_rot = link6_capsule_to_cube_clearance_mm(ee_pos, ee_rmat, cube_pos, q_y90)
     assert math.isclose(clr_rot, 4.0, abs_tol=1e-9)
+
+
+def test_ordered_packet_stream_verifier_real_eof_and_faults() -> None:
+    p1 = PacketRecord(
+        10, "REGRASP_B_LIFT", 1, 100, (1.0, 100.0, 1.0, 0.0, 0.0, 0.08, 0.6, 0.0), "sent"
+    )
+    p2 = PacketRecord(75, "REGRASP_B_LIFT", 0, None, tuple(IDLE), "idle")
+    ref = [p1, p2]
+
+    # 1. Exact ordered match with clean EOF & no exception
+    ok = verify_ordered_packet_stream(
+        ref, [p1, p2], StreamExitStatus(eof_seen=True, expected_min_packets=2)
+    )
+    assert ok.ok is True and ok.reason == "ok_exact_ordered_stream" and ok.first_diff_index is None
+
+    # 2. Real exception propagated (never ignored or masked by constant)
+    exc = verify_ordered_packet_stream(
+        ref, [p1, p2], StreamExitStatus(eof_seen=True, exc_type="RuntimeError", exc_message="boom")
+    )
+    assert exc.ok is False and exc.reason == "exception:RuntimeError"
+
+    # 3. Missing EOF (truncated stream) rejected
+    no_eof = verify_ordered_packet_stream(ref, [p1, p2], StreamExitStatus(eof_seen=False))
+    assert no_eof.ok is False and no_eof.reason == "truncated_no_eof"
+
+    # 4. Reordered packets rejected (even with identical CID set!)
+    reord = verify_ordered_packet_stream(ref, [p2, p1], StreamExitStatus(eof_seen=True))
+    assert reord.ok is False and reord.first_diff_index == 0
+
+    # 5. Single payload modification rejected (even with identical CID & op!)
+    p1_mod = PacketRecord(
+        10, "REGRASP_B_LIFT", 1, 100, (1.0, 100.0, 1.0, 0.0, 0.0, 0.079, 0.6, 0.0), "sent"
+    )
+    mod = verify_ordered_packet_stream(ref, [p1_mod, p2], StreamExitStatus(eof_seen=True))
+    assert mod.ok is False and mod.first_diff_index == 0
+
+    # 6. Extra trailing packet rejected
+    extra = verify_ordered_packet_stream(ref, [p1, p2, p2], StreamExitStatus(eof_seen=True))
+    assert extra.ok is False and extra.first_diff_index == 2

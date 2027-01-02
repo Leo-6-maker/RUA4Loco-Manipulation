@@ -1,5 +1,5 @@
 {
-  "schema": "rua.r46a_relift.recount.v1",
+  "schema": "rua.r46a_relift.recount.v2",
   "new_physics_launches": 0,
   "artifacts_sha256": {
     "policy_a62_py": "5c050963bb7a7af7eecde6c4d8d49c27370f11bdd72ad3d1d644b2f1f3786909",
@@ -8,7 +8,11 @@
     "visible_votes_csv": "31459b4f13e7917fb01a325697ddcb8a87f48fad03aeb397d869065fc1f68e63",
     "sync_draft_candidates_csv": "09a41422bdb9fe94220c44c39839fd0e182aa75080ef1ad0eb6b4ac3ea7a063d",
     "score_only_csv": "c773df8743dd4dcde3b4b09fe9f2abc9937abf47ceb328429e2ff9b96623c891",
-    "retract_events_csv": "978909e220da73950b82054a55fd8b84088bedf4881c71d3228d210a55282f45"
+    "retract_events_csv": "978909e220da73950b82054a55fd8b84088bedf4881c71d3228d210a55282f45",
+    "lift_state_audit_csv": "61dccb7d131bb5f05d661f0abf28f7dbd6ce86094626afc0690c943374872346",
+    "uncovered_relift_fails_csv": "155f0ef64aaaf7a8842584ae5f08e5b36963173644da86d0bce0cc75fb4bb289",
+    "prefix_check_csv": "a8bbf507775f427c39ae385c4ece15ebbb27314464b3806b64a4f944e41ae46e",
+    "sync_draft_24cells_csv": "d15de9b90623b2316028994dda46cd0d569db84dec559b541039a0e05de9a2fb"
   },
   "crlf_counts": {
     "policy_a62_py": 0,
@@ -17,7 +21,11 @@
     "visible_votes_csv": 0,
     "sync_draft_candidates_csv": 0,
     "score_only_csv": 0,
-    "retract_events_csv": 0
+    "retract_events_csv": 0,
+    "lift_state_audit_csv": 0,
+    "uncovered_relift_fails_csv": 0,
+    "prefix_check_csv": 0,
+    "sync_draft_24cells_csv": 0
   },
   "csv_row_counts": {
     "b_timeline_csv": 260,
@@ -25,7 +33,11 @@
     "visible_votes_csv": 882,
     "sync_draft_candidates_csv": 12,
     "score_only_csv": 260,
-    "retract_events_csv": 372
+    "retract_events_csv": 372,
+    "lift_state_audit_csv": 123,
+    "uncovered_relift_fails_csv": 22,
+    "prefix_check_csv": 12,
+    "sync_draft_24cells_csv": 24
   },
   "csv_column_counts": {
     "b_timeline_csv": 72,
@@ -33,11 +45,16 @@
     "visible_votes_csv": 35,
     "sync_draft_candidates_csv": 23,
     "score_only_csv": 42,
-    "retract_events_csv": 40
+    "retract_events_csv": 40,
+    "lift_state_audit_csv": 32,
+    "uncovered_relift_fails_csv": 18,
+    "prefix_check_csv": 33,
+    "sync_draft_24cells_csv": 19
   },
   "isolation_checks": {
     "forbidden_cols_in_visible_votes": [],
     "forbidden_cols_in_sync_draft": [],
+    "forbidden_cols_in_sync_draft_24cells": [],
     "sync_draft_exact_rederivation": true,
     "sync_draft_by_stratum": {
       "handoff_ge36p5s__d0": 3,
@@ -489,6 +506,51 @@
     }
   ],
   "a63_verdict": "UNCONFIRMED_HYPOTHESIS_NOT_RECOMMENDED_OVER_LIFT_HANDOFF",
+  "a64_deep_audit_recount": {
+    "n_triggered_audited": 123,
+    "table_b_obb_clear_handoff_mm": {
+      "min": 61.03,
+      "med": 68.64,
+      "max": 76.09
+    },
+    "pre_place_dz_inversion": {
+      "handoff_upward_count": 123,
+      "handoff_med_mm": 6.38,
+      "orig_ca_downward_count": 123,
+      "orig_ca_med_mm": -11.43
+    },
+    "cube_spd_mm_s": {
+      "handoff_med": 7.22,
+      "handoff_max": 11.76,
+      "orig_ca_med": 15.66,
+      "orig_ca_max": 22.66
+    },
+    "float_vs_int_50ms_borderline_on_217_evals": 0,
+    "uncovered_22_relifted_sl_fails": {
+      "total": 22,
+      "gt_not_lifted_at_cmd1_end": 19,
+      "gt_lifted_conservatively_held": 3,
+      "recall_among_gt_lifted_after_cmd1_pct": 83.33
+    },
+    "codex_c7_block_overlap_count": 0
+  },
+  "a64_fork_audit_recount": {
+    "n_candidates": 12,
+    "n_cells_24": 24,
+    "total_pre_fork_packets_verified": 38609,
+    "pre_fork_v_vs_sealed_all_ok": true,
+    "pre_fork_v_vs_lh_all_ok": true,
+    "triggered_10_distinct_zero_pollution_events_ok": true,
+    "neg_ctrl_2_full_episode_bit_exact": true,
+    "all_real_eof_no_exc": true,
+    "cells_24_all_not_run_zero_launches": true,
+    "cells_24_arm_position_balance": {
+      "LIFT_handoff_pos1": 6,
+      "LIFT_handoff_pos2": 6,
+      "V_pos1": 6,
+      "V_pos2": 6
+    }
+  },
   "summary_parity": {
     "a62_policy_sha_matches": true,
     "a62_visible_sha_matches": true,
@@ -496,6 +558,7 @@
     "a62_score_sha_matches": true,
     "a62_v_mismatches_empty": true,
     "a63_retract_m_up_matches": true,
-    "a63_retract_g2_up_matches": true
+    "a63_retract_g2_up_matches": true,
+    "a64_fork_summary_matches": true
   }
 }

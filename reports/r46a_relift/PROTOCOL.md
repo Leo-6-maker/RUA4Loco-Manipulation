@@ -20,6 +20,10 @@ Every physical substrate and safety contract remains 100% frozen: System0, RL ga
 | A6.2 Pre-Outcome 12x2 Sync Draft | `reports/r46a_relift/sync_draft_candidates.csv` | `09a41422bdb9fe94220c44c39839fd0e182aa75080ef1ad0eb6b4ac3ea7a063d` |
 | A6.2 Independent Outcome Score | `reports/r46a_relift/score_only.csv` | `c773df8743dd4dcde3b4b09fe9f2abc9937abf47ceb328429e2ff9b96623c891` |
 | A6.3 Retract-Dip Events (372 rows) | `reports/r46a_relift/retract_events.csv` | `978909e220da73950b82054a55fd8b84088bedf4881c71d3228d210a55282f45` |
+| A6.4 123-Run 3D Physical Margins | `reports/r46a_relift/lift_state_audit.csv` | `61dccb7d131bb5f05d661f0abf28f7dbd6ce86094626afc0690c943374872346` |
+| A6.4 22 Uncovered Relifted Fails | `reports/r46a_relift/uncovered_relift_fails.csv` | `155f0ef64aaaf7a8842584ae5f08e5b36963173644da86d0bce0cc75fb4bb289` |
+| A6.4 12-Source Packet-Exact Prefix Check | `reports/r46a_relift/prefix_check.csv` | `a8bbf507775f427c39ae385c4ece15ebbb27314464b3806b64a4f944e41ae46e` |
+| A6.4 24-Cell Counterbalanced Sync Draft | `reports/r46a_relift/sync_draft_24cells.csv` | `d15de9b90623b2316028994dda46cd0d569db84dec559b541039a0e05de9a2fb` |
 
 ---
 
@@ -39,7 +43,7 @@ Every physical substrate and safety contract remains 100% frozen: System0, RL ga
    - **Offline Verification (`260/260` bit-exact `V` parity, `0` withdrawn)**:
      - Combined SL (`240` V): `113` accepted cmds changed, `15/240 (+6.25 pp)` `at42` rescue ceiling (`10/144` G2, `5/96` M), `98` exposed `at42=1`, `56/240 (+23.33 pp)` `J` ceiling, `470–520 ms` (med `510 ms`) saved before `CHECK_ALIGN_B`.
      - Nominal `T` (`20` V): `10` accepted cmds changed, `0` fails (`10` exposed `at42=1`).
-     - Physical lift integrity: **`123/123 (100.0%)`** triggered runs ALREADY satisfy physical ground-truth lift (`gt_pad == 3`, `gt_sup == 0`, `gt_obj_z >= 580 mm`, `min gt_obj_z = 582.45 mm`, `212–352 ms` continuous true lift already banked on all 15 rescues).
+     - Physical lift & 3D margin integrity: **`123/123 (100.0%)`** triggered runs ALREADY satisfy physical ground-truth lift (`min gt_obj_z = 582.45 mm`, `212–352 ms` continuous true lift banked on all 15 rescues), maintain **`min = 61.03 mm` (med `68.64 mm`) 3D OBB lowest-vertex clearance above Table B**, invert `PRE_PLACE` vertical motion from downward (`-11.43 mm` med under `V`, `123/123`) to gently upward (`+6.38 mm` med under `LIFT_handoff`, `123/123`), exhibit **2× lower residual cube speed** (`7.22` vs `15.66 mm/s` med) with identical grip lock (`15.80` vs `15.79 mm`), and have **0/217** float-vs-int-tick 50 ms age boundary diffs. Among the 22 uncovered relifted SL failures, **`19/22 (86.4%)`** were genuinely unlifted (`gt_lifted_ok == 0`) at cmd #1 completion (`15/18 = 83.33%` recall among physically lifted-after-cmd#1 failures).
 2. **Falsified & Rejected — `W_entry`**: `CHECK_ALIGN_B -> PRE_PLACE` same-tick `W` handoff with unrelaxed `tcp_z >= 595 mm, xy_err <= 22 mm` only affects `10/240` SL runs (`3/240 = +1.25 pp` rescue ceiling: `G2_107`, `M_034`, `M_037`). Closed; thresholds NOT widened.
 3. **Archived — `H` / `P`**: Single-site early-release expansion remains closed.
 4. **Deferred / Unconfirmed — Retract-Dip**: Not recommended ahead of `LIFT_handoff`. If ever tested later under a separate single-factor authorization, the minimal clean control MUST compare the identical post-open state with ONLY `dx = 0, dy = 0` on the original first retract packet (preserving original `dz`, `dur`, acceptance tick, and closed loop — NOT `R44 RT`).
@@ -60,6 +64,12 @@ Every physical substrate and safety contract remains 100% frozen: System0, RL ga
 | `no_handoff_ctrl__d40` | 1 | Non-trigger negative control, `40 ms` | `R45_M_039` (`S_12`, `vis_obj_z=550.83 mm`) |
 
 *Note*: The `36.5 s` cut is solely a pre-divergence stratification boundary for the diagnostic matrix and is **NEVER** part of `LIFT_handoff` runtime logic.
+
+### 3.1 Packet-by-Packet Clipped-Prefix Verification & Counterbalanced 24-Cell Schedule
+
+- **Exact Pre-Fork Parity (`reports/r46a_relift/prefix_check.csv`)**: Replaying `V` and `LIFT_handoff` over clipped prefixes `[0 .. fork_tick]` verifies **`38,609` pre-fork packets** packet-by-packet across all 12 candidates (`12/12` byte-exact match across `V`, `LIFT_handoff`, and sealed archive; `12/12` real EOF clean with `real_exc_type = NONE`, zero hardcoded EOF constants).
+- **Fork & Negative-Control Invariants**: All `10/10` triggered candidates emit distinct payloads at `fork_tick` (`V` matches sealed `events.csv` `OP_MOVE_ARM` cmd #2 to `< 1e-6`, `LIFT_handoff` emits `IDLE` -> `CHECK_ALIGN_B` with zero CID/pending/writing/sub_iters pollution). Both negative controls (`S_11` `R45_M_045`, `S_12` `R45_M_039`) stay **100% bit-exact from tick `0` through episode end (`4,025` & `3,267` packets)**.
+- **Counterbalanced Schedule (`reports/r46a_relift/sync_draft_24cells.csv`)**: 24 cells alternating `(V, LIFT_handoff)` vs `(LIFT_handoff, V)` (`6/6` per arm × position), carrying `prefix_sha256`, `fork_payload_sha256`, `authorization = NONE`, `launches = 0`, `result = NOT_RUN`, and **ZERO outcome columns**. Source overlap with Codex `C7_DRAFT.csv` (`16` Table-A onset sources) is **`0 / 12`**.
 
 ---
 

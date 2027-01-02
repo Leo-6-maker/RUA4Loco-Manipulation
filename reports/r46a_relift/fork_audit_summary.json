@@ -1,0 +1,12 @@
+{
+  "schema": "rua.r46a_relift.fork_audit.v1",
+  "new_physics_launches": 0,
+  "n_candidates": 12,
+  "n_cells_preregistered": 24,
+  "pre_fork_v_vs_sealed_all_ok": true,
+  "pre_fork_v_vs_lh_all_ok": true,
+  "triggered_10_distinct_and_zero_pollution": true,
+  "neg_ctrl_2_full_episode_bit_exact": true,
+  "all_real_eof_no_exc": true,
+  "total_pre_fork_packets_verified": 38609
+}

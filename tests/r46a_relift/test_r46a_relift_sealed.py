@@ -36,8 +36,10 @@ def test_sealed_counts_isolation_and_verdicts() -> None:
     iso = rec["isolation_checks"]
     assert iso["forbidden_cols_in_visible_votes"] == []
     assert iso["forbidden_cols_in_sync_draft"] == []
+    assert iso["forbidden_cols_in_sync_draft_24cells"] == []
     assert iso["sync_draft_exact_rederivation"] is True
     assert rec["csv_row_counts"]["sync_draft_candidates_csv"] == 12
+    assert rec["csv_row_counts"]["sync_draft_24cells_csv"] == 24
     assert sum(iso["sync_draft_by_stratum"].values()) == 12
 
     # G2_032 tick 2917 critical age audit
@@ -88,6 +90,36 @@ def test_sealed_counts_isolation_and_verdicts() -> None:
         if x["block_id"] == "R45_D_15" and x["arm"] == "V"
     ]
     assert len(d15_v) == 1 and d15_v[0]["at42"] == 1 and d15_v[0]["dip_500_mm"] > 4.0
+
+    # Deep 123-run physical margin & 22-uncovered-failure audit
+    deep = rec["a64_deep_audit_recount"]
+    assert deep["n_triggered_audited"] == 123
+    assert deep["table_b_obb_clear_handoff_mm"]["min"] >= 60.0
+    assert deep["pre_place_dz_inversion"]["handoff_upward_count"] == 123
+    assert deep["pre_place_dz_inversion"]["orig_ca_downward_count"] == 123
+    assert deep["cube_spd_mm_s"]["handoff_med"] < deep["cube_spd_mm_s"]["orig_ca_med"]
+    assert deep["float_vs_int_50ms_borderline_on_217_evals"] == 0
+    assert deep["uncovered_22_relifted_sl_fails"]["total"] == 22
+    assert deep["uncovered_22_relifted_sl_fails"]["gt_not_lifted_at_cmd1_end"] == 19
+    assert deep["uncovered_22_relifted_sl_fails"]["gt_lifted_conservatively_held"] == 3
+    assert deep["codex_c7_block_overlap_count"] == 0
+
+    # Packet-by-packet clipped-prefix & 24-cell counterbalanced sync draft verification
+    fk = rec["a64_fork_audit_recount"]
+    assert fk["n_candidates"] == 12 and fk["n_cells_24"] == 24
+    assert fk["total_pre_fork_packets_verified"] == 38609
+    assert fk["pre_fork_v_vs_sealed_all_ok"] is True
+    assert fk["pre_fork_v_vs_lh_all_ok"] is True
+    assert fk["triggered_10_distinct_zero_pollution_events_ok"] is True
+    assert fk["neg_ctrl_2_full_episode_bit_exact"] is True
+    assert fk["all_real_eof_no_exc"] is True
+    assert fk["cells_24_all_not_run_zero_launches"] is True
+    assert fk["cells_24_arm_position_balance"] == {
+        "LIFT_handoff_pos1": 6,
+        "LIFT_handoff_pos2": 6,
+        "V_pos1": 6,
+        "V_pos2": 6,
+    }
 
 
 def test_pure_lf_and_no_private_host_paths() -> None:
