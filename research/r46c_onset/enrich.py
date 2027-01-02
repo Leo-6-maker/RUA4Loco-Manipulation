@@ -27,24 +27,75 @@ def prior_commands(d, r, tick):
             p = WIRE.unpack(q.read(WIRE.size))
             if p[0] == 1 and p[2] == r["epoch"] and r["first_cid"] <= p[1] <= r["last_cid"]:
                 moves.append((t, int(p[1]), p[3:6]))
-    # Receipt side limited to commands whose activation and completion have previously
-    # been witnessed by the decision clock. A veto consumes its ID but adds no delta.
-    with (d / "events.csv").open() as fp:
-        active = {}
-        for ev in csv.DictReader(fp):
-            if int(ev["tick"]) >= tick:
-                break
-            if ev["event"] == "submit" and int(ev["epoch"]) == r["epoch"]:
-                active[int(ev["id"])] = int(ev["tick"])
-    seq = [(t, c, p) for t, c, p in moves if c in active]
+    # Keep only moves acknowledged in the visible history. A withdrawn
+    # proposal has no active CID. No use of events.csv or future receipts.
+    with (d / "feed.bin").open("rb") as input_feed:
+        frames = list(FEED.iter_unpack(input_feed.read(FEED.size * (tick + 1))))
+
+    def confirmed(t, cid):
+        busy = None
+        for row in frames[t + 1 :]:
+            if row[5] != r["epoch"] or row[6] != cid or row[29]:
+                continue
+            if row[7]:
+                busy = row[0]
+            elif busy is not None and row[0] > busy:
+                return True
+        return False
+
+    seq = [item for item in moves if confirmed(*item[:2])]
     require(
-        [cid for _, cid, _ in seq] == list(active)
-        and len(seq) == r["arm_moves"]
-        and seq[0][1] == r["first_cid"]
-        and seq[-1][1] == r["last_cid"],
+        len(seq) == r["arm_moves"] and seq[0][1] == r["first_cid"] and seq[-1][1] == r["last_cid"],
         "confirmation",
     )
-    return seq, active[r["last_cid"]]
+    return seq
+
+
+def decompose(d, seq, tick, d0, at_rx, azimuth, goal, ticks):
+    """Decompose in the SAME carry frame. Not a time series of actual saturation."""
+    with (d / "events.csv").open() as f:
+        events = {
+            int(e["id"]): int(e["tick"])
+            for e in csv.DictReader(f)
+            if e["event"] == "submit" and int(e["tick"]) < tick
+        }
+    with (d / "decisions.csv").open() as f:
+        phases = {int(e["tick"]): e["phase"] for e in csv.DictReader(f) if int(e["tick"]) < tick}
+    prev = None
+    out = dict(
+        pre_count=0,
+        desc_count=0,
+        lift_count=0,
+        other_count=0,
+        pre_dx=0.0,
+        desc_dx=0.0,
+        lift_dx=0.0,
+        other_dx=0.0,
+        first_excess="none",
+    )
+    for t, cid, delta in seq:
+        name = {"PRE_GRASP": "pre", "DESCEND_GRASP": "desc", "LIFT": "lift"}.get(phases[t], "other")
+        d_rx = d0 + events[cid] * 2
+        before = read_at(ticks, TICK, d_rx - 1)
+        after = read_at(ticks, TICK, d_rx)
+        if prev is None:
+            out["predecessor"] = forward(at_rx, azimuth, before[9:11])
+        else:
+            require(prev[9:12] == before[9:12], "non-contiguous reference")
+        require(
+            after[6] == 51
+            and math.dist([before[9 + j] + delta[j] for j in range(3)], after[9:12]) < 1e-9,
+            "endpoint increment",
+        )
+        prev = after
+        x = forward(at_rx, azimuth, after[9:11])
+        out[name + "_dx"] += x - forward(at_rx, azimuth, before[9:11])
+        out[name + "_count"] += 1
+        out["after_" + name] = x
+        if out["first_excess"] == "none" and x > 560:
+            out["first_excess"] = name
+    require(prev[9:12] == goal[9:12], "last reference")
+    return events[seq[-1][1]], out
 
 
 def clip(mm):
@@ -57,7 +108,7 @@ def extra(d, r):
     k = r["walk_k"]
     j = (k - k0) // 5
     tick = j - r["rx_age_ms"] // 10
-    seq, arm_rx = prior_commands(d, r, tick)
+    seq = prior_commands(d, r, tick)
     with (d / "feed.bin").open("rb") as f:
 
         def frame(t):
@@ -78,8 +129,14 @@ def extra(d, r):
     with (d / "ticks.bin").open("rb") as f, (d / "states.bin").open("rb") as s:
         current, yaw = imu(read_at(s, STATE, k0 + 5 * tick - 1))
         at_rx, azimuth = imu(read_at(s, STATE, k - 1))
-        prev = read_at(f, TICK, d0 + 2 * arm_rx - 1)
         goal, rx, mid, bound = [read_at(f, TICK, d0 + 2 * j + x) for x in (-1, 0, 1, 2)]
+        arm_rx, parts = decompose(d, seq, tick, d0, at_rx, azimuth, goal, f)
+        prev = read_at(f, TICK, d0 + 2 * arm_rx - 1)
+        require(
+            math.dist(current, cached) < 1e-9
+            and abs(math.remainder(heading - yaw, math.tau)) < 1e-9,
+            "FK closure",
+        )
         require(
             goal[6:12] == rx[6:12] == mid[6:12]
             and goal[6] == 51
@@ -101,6 +158,7 @@ def extra(d, r):
     origin = forward(current, yaw, goal[9:11])
     return dict(
         **forecast,
+        **parts,
         block=r["block"],
         dock=int(bool(r["prior_walk"])),
         imu_error_nm=math.dist(current, cached) * 1e9,
