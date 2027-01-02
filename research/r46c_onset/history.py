@@ -239,9 +239,23 @@ def observation(k, raw, r):
     return {k: round(v, 8) if isinstance(v, float) else v for k, v in out.items()}
 
 
-def audit(root, path, mib_s=0):
+def audit(root, path, mib_s=0, prior=None):
+    # Offline archive reads only. A restart writes a new file. Each complete
+    # row in the saved prefix must rejoin its pinned identity and source seal.
+    data = [] if prior is None else [json.loads(x) for x in prior.read_text().splitlines()]
+    if data:
+        require(len(data) < 848 and len({r["run_id"] for r in data}) == len(data), "partial file")
     with path.open("x") as dst:
-        for k, d, r in selection(root):
+        for i, (k, d, r) in enumerate(selection(root)):
+            if i < len(data):
+                saved = data[i]
+                require(
+                    all(saved[name] == value for name, value in k.items())
+                    and (not k["seal"] or digest(d / "hashes.json") == k["seal"]),
+                    "archive prefix",
+                )
+                print(json.dumps(saved, sort_keys=True, allow_nan=False), file=dst, flush=True)
+                continue
             pause_if_busy()
             proof = (
                 dict(status="preplant_unknown")
@@ -257,5 +271,6 @@ if __name__ == "__main__":
     p.add_argument("root", type=Path)
     p.add_argument("derived", type=Path)
     p.add_argument("--mib-s", type=float, default=0)
+    p.add_argument("--prior", type=Path)
     a = p.parse_args()
-    audit(a.root, a.derived, a.mib_s)
+    audit(a.root, a.derived, a.mib_s, a.prior)

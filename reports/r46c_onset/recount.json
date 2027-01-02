@@ -1,0 +1,72 @@
+{
+  "anchor_by_cancel": {
+    "aligned_0": {
+      "early_floor": 0,
+      "n": 397
+    },
+    "aligned_1": {
+      "early_floor": 101,
+      "n": 410
+    },
+    "different_anchor_0": {
+      "early_floor": 2,
+      "n": 2
+    },
+    "different_anchor_1": {
+      "early_floor": 5,
+      "n": 6
+    }
+  },
+  "coverage": 848,
+  "entered": 815,
+  "events": 1649,
+  "first_excess": {
+    "pre": 234
+  },
+  "first_frame_exceptions": 0,
+  "guard_below": 423,
+  "late": [
+    "R44_G2_015.V",
+    "R42B_C26.V",
+    "R42B_C36.V",
+    "R42B_C36.B",
+    "R43_C23.R2",
+    "R43_C23.B",
+    "R44_G2_015.R2",
+    "R44_G2_015.B"
+  ],
+  "m": {
+    "J": 41,
+    "at42": 63,
+    "joint_exit": 50,
+    "n": 96
+  },
+  "mae": {
+    "carried": 0.7695719724384977,
+    "corrected": 1.0511194413181082,
+    "level_cal": 1.070162601082729,
+    "no_transport": 4.5979842032155265,
+    "reach_cal": 3.640477796528422,
+    "simple": 8.31452511942649
+  },
+  "nominal_mm": 3.625,
+  "panel": {
+    "J": 8,
+    "at42": 11,
+    "joint_exit": 8,
+    "n": 16
+  },
+  "parity_exceptions": 0,
+  "sealed": 847,
+  "soft": {
+    "J": 17,
+    "at42": 22,
+    "joint_exit": 21,
+    "n": 34
+  },
+  "soft_misses": [
+    "R45_M_005",
+    "R45_M_079"
+  ],
+  "withdrawals": 14
+}

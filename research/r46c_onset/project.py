@@ -77,7 +77,10 @@ def stats(archive):
                     prior_walk=sum(int(r["prior_walk"]) > 0 for r in a),
                     prior_cancel=sum(int(r["prior_cancel"]) > 0 for r in a),
                     epoch2=sum(int(r["epoch"]) == 2 for r in a),
-                    votes_soft=sum(r.get("s1") == "soft_start" for r in a),
+                    s1_eligible=sum(r.get("s1") in ("unchanged", "soft_start") for r in a),
+                    votes_soft=sum(r.get("s1") == "soft_start" for r in a)
+                    if any(r.get("s1") in ("unchanged", "soft_start") for r in a)
+                    else None,
                     aligned=len(paired),
                     early_floor=sum(bool(r["floor_2s_ms"]) for r in paired),
                     **measures,
