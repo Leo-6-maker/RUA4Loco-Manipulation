@@ -1,0 +1,121 @@
+{
+  "agy": "dc8078b351201d0b891900b5ccaceaff9cca4785",
+  "all_sources": 260,
+  "at_actual_V_pre_place_proposal_610_minus_tcp_mm": [
+    -13.02,
+    -11.59,
+    -10.55
+  ],
+  "c7_source_overlap": 0,
+  "codex": "fe3cfbf9bc7846760245ad632076b2dde5086416",
+  "eligible_age_disagreements": 0,
+  "height_qualified_misses": {
+    "R44_G2_024": 603.7928,
+    "R44_G2_051": 603.7198,
+    "R45_M_072": 595.3088
+  },
+  "historical_V_min_median_max": {
+    "cube_spd_handoff_mm_s": [
+      4.88,
+      7.22,
+      11.76
+    ],
+    "cube_spd_orig_ca_mm_s": [
+      9.48,
+      15.66,
+      22.66
+    ],
+    "pre_place_dz_handoff_mm": [
+      3.95,
+      6.38,
+      9.34
+    ],
+    "pre_place_dz_orig_ca_mm": [
+      -12.87,
+      -11.43,
+      -10.41
+    ],
+    "saved_to_ca_ms": [
+      470.0,
+      510.0,
+      520.0
+    ],
+    "table_b_obb_clear_handoff_mm": [
+      61.03,
+      68.64,
+      76.09
+    ]
+  },
+  "historical_triggered_at42_J": {
+    "00": 2,
+    "10": 6,
+    "11": 2
+  },
+  "integer_age_ms": {
+    "30": 208,
+    "40": 9
+  },
+  "matched_protocol_hashes": 11,
+  "original_verifier_false_acceptances": {
+    "different_doubles_pass": true,
+    "one_record_without_terminal_passes": true,
+    "partial_feed_tail_discarded": true
+  },
+  "reported_pre_fork_records": 38609,
+  "second_lift_request_dz_mm": [
+    27.481,
+    31.006,
+    35.298
+  ],
+  "selected_sources_in_order": [
+    "R44_G2_041",
+    "R44_G2_104",
+    "R44_G2_050",
+    "R44_G2_116",
+    "R44_G2_089",
+    "R44_G2_084",
+    "R45_M_091",
+    "R44_G2_052",
+    "R45_M_052",
+    "R44_G2_042",
+    "R45_M_045",
+    "R45_M_039"
+  ],
+  "sl": 240,
+  "sl_fail": 89,
+  "sl_relift_fail": 37,
+  "sl_trigger_history_delivered": 98,
+  "sl_trigger_history_delivered_but_J0": 41,
+  "sl_trigger_history_failed": 15,
+  "timing_sensitivity_not_a_physical_bound": {
+    "R44_G2_050": {
+      "delay_ms": 0,
+      "gap_to_peer_min_plus_200ms": 712,
+      "historical_ca_gap_ms": 470,
+      "if_fully_shifted_ms": 1240,
+      "peer_descent_entry_to_pad_loss_ms": [
+        1752,
+        1836.0,
+        2750
+      ],
+      "peer_n": 48,
+      "remaining_ms": 770
+    },
+    "R44_G2_116": {
+      "delay_ms": 40,
+      "gap_to_peer_min_plus_200ms": 290,
+      "historical_ca_gap_ms": 520,
+      "if_fully_shifted_ms": 1790,
+      "peer_descent_entry_to_pad_loss_ms": [
+        1880,
+        1962.0,
+        2936
+      ],
+      "peer_n": 50,
+      "remaining_ms": 1270
+    }
+  },
+  "trigger_count_including_transfer": 123,
+  "unique_sources_evaluated": 201,
+  "votes_with_completed_lift": 217
+}
