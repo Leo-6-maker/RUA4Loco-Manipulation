@@ -1,0 +1,34 @@
+{
+  "branch": "research/r44-agy",
+  "campaign": "r44-agy-v1",
+  "charter_main_sha": "a7dce962b1294631d78018c90e0f031fa6c47c99",
+  "deliverables": {
+    "reports/r44/LAUNCH_RECEIPT.json": "8a3f28d2a7ea1583188d44f48e343235d785c5d13703f5d01fb129f8ed72e816",
+    "reports/r44/R45_PROPOSAL.md": "30922d77b6b74d6f6b772ca77550c423d2f415ea3af9181947179451080932f7",
+    "reports/r44/REPORT.md": "1939367d1d4d3ed5317f344d6c193f5a3322de86f10cd8989a74d86882aca211",
+    "reports/r44/STATUS.md": "be295f51410bcc4a1390df32fb01aa6799294763c93cbdf0ff74a8eaf90e7bef",
+    "reports/r44/allocation_status.csv": "9d55a4a2300fe9015ac1b35419d13e7e72ba37fef95c0c87896a1eb103a2f169",
+    "reports/r44/figures/fig1_g2_primary_and_mechanism.png": "218d570e28f2ff861d74dec4ae1497eafe2100b67446c1fe847f6ec9b223e69c",
+    "reports/r44/figures/fig2_r45_descent_stall_timeline.png": "66c24a8ffae9f26e4d73904cb705fd04617963e9ec9522726ee16dcb12b523b0",
+    "reports/r44/first_diff_g2.csv": "9341d5e175e1dccad0fb8599f7d8e9aa712977cf35accd1fa939b494a28c48f7",
+    "reports/r44/ledgers/G1.csv": "388016897632f0142fae2123d88b6529fd9fac5947a072c75126da2e8b33c602",
+    "reports/r44/ledgers/G2.csv": "88227bc952be2d4c12c6afcefb5d412c1270a50698f489e60d95a135c5997515",
+    "reports/r44/paired_g2.csv": "d0cbb9adf7aa35e65beeebc315a601fae2c8787827308e03b12b72f00f72016b",
+    "reports/r44/raw_archive_index.csv": "a004d4ba9e12022aefe94856e1b3bcb0c54a8d2f17c181015d8b949bbe116518",
+    "reports/r44/recount_summary.json": "b25de07b4d1c035ffe977c0d9c506cf9bcf1cf00253c7644cfd66813163be1cb"
+  },
+  "execution_sha": "25aef5e5dfbc401dc034d10dbc76c8820961bb97",
+  "locked_execution_files_unchanged_since_E": {
+    "research/r44/blocks_g1.csv": "c4530a96822f10db1e65574b09a279119cbdce22f557108d3a48c48ed0eb1b13",
+    "research/r44/blocks_g2.csv": "cb1d258b541ec1f3a61c006f3633777634f9011d758742208a29c694b893ac29",
+    "research/r44/blocks_g3.csv": "32ddc4136cf762218bf47efc7a482a32c31bdd60bf7abe9811a644f99e799f0c",
+    "research/r44/design.py": "fe784d1118936ff5f7277c023fadce157be324ec279a96992e2dff5f661cb32f",
+    "research/r44/g1_replay.py": "37586986fa7dad0c6f899ece29f040c388f7214fbf772b7fa4ca1c5df1a91a20",
+    "research/r44/policy.py": "bb3850de7b82a35e611753c80181846a5d0638dbf755848c0a21fbd8f6a2ced6",
+    "research/r44/recount.py": "3fe4c6666cd7afa52325e5d4bfef8e095a50d692eb6955b006cea23d579c3e3d",
+    "research/r44/runner.py": "af609b1714535b09adcff18e47af8f323721a5309acf9d851b9b33eb0f9679d9",
+    "research/r44/runtime.py": "0625660efb2ad13c9220c8afb0218002a533af0a131f263996fcefcd86c587a5"
+  },
+  "prelock_sha": "f08390606af528a6230f57567ba7496b863df7da",
+  "receipt_commit_sha": "0c04833998c5016bba13fa9cc72e186d7eb65d98"
+}
