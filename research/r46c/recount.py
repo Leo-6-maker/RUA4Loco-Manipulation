@@ -166,11 +166,50 @@ def paired(rows):
         yield out
 
 
+def overlap(rows):
+    """Only descriptive overlap. Groups are defined without looking at outcomes."""
+    for include_shift in (False, True):
+        groups = defaultdict(list)
+        for r in rows:
+            if (
+                r["cohort"] == "r44G2"
+                and r["arm"] == "V"
+                and r.get("s1") in {"soft_start", "unchanged"}
+            ):
+                groups[
+                    r["delay"],
+                    r["relative"],
+                    r["walk_delay_ms"],
+                    r["shift"] if include_shift else "all",
+                ].append(r)
+        for (delay, phase, infer, shift), g in sorted(groups.items()):
+            on = [r for r in g if r["s1"] == "soft_start"]
+            off = [r for r in g if r["s1"] == "unchanged"]
+
+            def outcomes(group):
+                return dict(
+                    n=len(group),
+                    midgap=sum(a["outcome"] == "midgap" for a in group),
+                    at42=sum(int(a["at42"]) for a in group),
+                    J=sum(int(a["J"]) for a in group),
+                )
+
+            yield dict(
+                delay=delay,
+                relative=phase,
+                infer_ms=infer,
+                shift=shift,
+                both=int(bool(on and off)),
+                **{"on_" + k: v for k, v in outcomes(on).items()},
+                **{"off_" + k: v for k, v in outcomes(off).items()},
+            )
+
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("input", type=Path)
     p.add_argument("output", type=Path)
     a = p.parse_args()
     rows = joined(a.input)
-    for function in (strata, timing, paired):
+    for function in (strata, timing, paired, overlap):
         save(a.output / (function.__name__ + ".csv"), list(function(rows)))
