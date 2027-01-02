@@ -150,19 +150,19 @@ def group(rows):
 def paired(blocks, test, control, field):
     pairs = [(b[test][field], b[control][field]) for b in blocks.values()]
     known = [(int(t), int(c)) for t, c in pairs if "NA" not in (t, c)]
-    w = known.count((1, 0))
-    l = known.count((0, 1))
-    n = w + l
-    p = min(1, 2 * sum(comb(n, i) for i in range(min(w, l) + 1)) / 2**n)
+    wins = known.count((1, 0))
+    losses = known.count((0, 1))
+    n = wins + losses
+    p = min(1, 2 * sum(comb(n, i) for i in range(min(wins, losses) + 1)) / 2**n)
     return dict(
         n=len(known),
         unknown=len(pairs) - len(known),
         control=sum(c for t, c in known),
         candidate=sum(t for t, c in known),
-        W=w,
+        W=wins,
         ties=len(known) - n,
-        L=l,
-        pp=round(100 * (w - l) / len(known), 4) if known else None,
+        L=losses,
+        pp=round(100 * (wins - losses) / len(known), 4) if known else None,
         p_exact=p if known else None,
     )
 
