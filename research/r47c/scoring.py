@@ -6,7 +6,7 @@ import csv
 import hashlib
 import json
 import shutil
-from dataclasses import asdict
+from dataclasses import asdict, dataclass
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -76,11 +76,19 @@ def _read(dest, sha, binding, evidence_kind, schema):
     return score
 
 
+@dataclass(frozen=True)
+class AttemptReceipt:
+    """Issued at the trusted source. A detached TaskResult has lost its attempt."""
+
+    assignment: Assignment
+    result: TaskResult
+
+
 def settle_synthetic(
     dest: Path,
     sha: str,
     assignment: Assignment,
-    receipt: TaskResult | None = None,
+    bound: AttemptReceipt | None = None,
     *,
     full_acceptance: bool | None,
     integrity_fault: bool = False,
@@ -89,6 +97,8 @@ def settle_synthetic(
     request = assignment.request
     try:
         score = _read(dest, sha, attempt_binding(assignment), "synthetic", "R47/mock-v1")
+        check(type(bound) is AttemptReceipt and bound.assignment is assignment, "foreign receipt")
+        receipt = bound.result
         check(
             type(receipt) is TaskResult
             and receipt.task_id == request.task_id

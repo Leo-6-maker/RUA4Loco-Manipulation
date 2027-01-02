@@ -88,3 +88,26 @@ def test_scope_and_late_model(tmp_path):
     with pytest.raises(ValueError):
         p.apply(t, decision)
     assert host.starts == 0
+
+
+def test_false_positive_without_binding_or_replan(tmp_path):
+    from research.r47c import scoring
+    from rua.harness.mobile import TaskResult
+
+    for limited in (lambda v: None, lambda v: sample(v) if v.goal_version == 1 else None):
+        event = example("positive", offer=limited)
+        assert event["outcome"] == "unknown" and event["terminal"]["at42"] is None
+
+    host = Host(tmp_path / "out", "positive")
+    req = MobileRequest("same", goal_xy=(0.425, 1.18))
+    for wrong in (replace(req, max_retries=0), MobileRequest("other")):
+        with pytest.raises(ValueError):
+            host.prepare(Assignment(wrong))
+    old, new = Assignment(req), Assignment(req)
+    task = host.prepare(old).task
+    assert task.run().status == "unknown" and not host.events and host.starts == 0
+    digest = scoring.seal_synthetic(host.dest, new, at42=True, measured_exit42=True)
+    old_receipt = TaskResult("same", "verified", "delivery", 4100, True)
+    for foreign in (old_receipt, scoring.AttemptReceipt(old, old_receipt)):
+        result = scoring.settle_synthetic(host.dest, digest, new, foreign, full_acceptance=True)
+        assert result.integrity_fault and result.at42 is None

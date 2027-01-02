@@ -209,7 +209,7 @@ def test_synthetic_settlement_is_attempt_scoped(tmp_path, case):
         dest,
         sha,
         assignment,
-        None if case == "missing" else current,
+        None if case == "missing" else scoring.AttemptReceipt(assignment, current),
         full_acceptance=case != "untrusted",
     )
     public = _terminal(assignment, current, evidence)
