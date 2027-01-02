@@ -133,9 +133,13 @@ def _project(folder, isolated):
         with (isolated / name).open("x", newline="") as stream:
             out = csv.DictWriter(stream, keys)
             out.writeheader()
+            ended = False
             for row in blind._csv(folder / name, keys):
                 event = row["event"]
                 if name == "markers.csv":
+                    # Check EOF before dropping all non-physical markers.
+                    check(not ended, "marker after END")
+                    ended = row["step"] == "END"
                     if (
                         row["step"] != "END"
                         and event not in {"origin", "HOLD"}
