@@ -32,9 +32,9 @@ class Opportunity:
         if self.spent or proposal is None:
             return None
         reason = proposal.reason or ""
-        if "walk:carry_a_to_b=" in reason:
+        if any(x.startswith("walk:carry_a_to_b=") for x in reason.split("|")):
             self.tag_tick = proposal.tick
-        elif "walk:" in reason:
+        elif any(x.startswith("walk:") for x in reason.split("|")):
             self.tag_tick = None
         p = tuple(proposal.packet)
         if self.tag_tick is None or not p or p[0] != 5:
@@ -47,7 +47,8 @@ class Opportunity:
             or p[2] != proposal.epoch
             or p[1] <= 0
             or any(x != int(x) for x in p[1:3])
-            or p[8] != 0
+            or p[1] >= 2**31
+            or any(p[7:])
         ):
             return Decision("invalid")
         if not math.hypot(p[3], p[4]):
