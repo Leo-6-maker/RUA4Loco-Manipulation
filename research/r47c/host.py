@@ -55,12 +55,15 @@ class _Memory:
         self.used = set()
         self.feedback = set()
         self.bound = False
+        self.driver = None
 
     def bind(self, task_id):
         if self.bound or self.host.activation != (self, get_ident()):
             raise ValueError("inactive execution")
         if task_id != self.request.task_id or self.request.goal_xy != active_goal("F4", 0):
             raise ValueError("foreign request")
+        if self.host.driver_factory:
+            self.driver = self.host.driver_factory(self.request, self.host.selector)
         self.bound = True
         self.host.note("bound", task=task_id, contract=CONTRACT, transport="memory")
 
@@ -79,6 +82,8 @@ class _Memory:
         row[29] = int(tick == 2870 and self.host.case == "protected")
         if tick in (881, 2871):
             if tick - 1 in self.used:
+                if self.driver and not self.fenced:
+                    self.driver.feedback(tick)
                 self.feedback.add(tick - 1)
             self.host.note("feedback", tick=tick, state="carrying" if tick == 881 else "reobserved")
         version = goal_version("F4", tick)
@@ -87,6 +92,8 @@ class _Memory:
                 self.host.note("discard_uncommitted_goal", tick=tick, version=self.pending_goal)
                 self.pending_goal = None
             self.version = version
+            if self.driver:
+                self.driver.goal(tick, active_goal("F4", tick), version)
             self.host.note(
                 "environment_goal", tick=tick, version=version, xy=active_goal("F4", tick)
             )
@@ -113,15 +120,20 @@ class _Memory:
         if self.fenced or tick >= 4192 or tick not in (880, 2870):
             return
         view = START if tick == 880 else AFTER
-        menu = self.host.offer(view)
+        if self.driver:
+            decision, elapsed = self.driver.plan(view)
+            menu = decision.menu
+        else:
+            menu = self.host.offer(view)
         if menu is None:
             self.host.note("no_offer", tick=tick)
             return
-        if menu.view != view:
-            raise ValueError("misbound snapshot")
-        t = perf_counter_ns()
-        decision = self.host.selector(menu)
-        elapsed = perf_counter_ns() - t
+        if not self.driver:
+            if menu.view != view:
+                raise ValueError("misbound snapshot")
+            t = perf_counter_ns()
+            decision = self.host.selector(menu)
+            elapsed = perf_counter_ns() - t
         self.host.note(
             "proposed",
             menu=asdict(menu),
@@ -135,6 +147,8 @@ class _Memory:
                 self.host.note("withdrawn", tick=tick)
                 return
             route = decision.resolve(menu)
+            if self.driver:
+                self.host.note("policy_commit", **self.driver.accept(route))
             self.used.add(tick)
             self.pending_goal = self.version
             self.host.note("accepted_in_memory", tick=tick, version=self.version, route=route)
@@ -143,8 +157,11 @@ class _Memory:
 class Host:
     """Own one assignment and seal its independently supplied synthetic flags before joining."""
 
-    def __init__(self, dest, case, *, offer=sample, selector=select, barrier=False):
+    def __init__(
+        self, dest, case, *, offer=sample, selector=select, barrier=False, driver_factory=None
+    ):
         self.dest, self.case = dest, case
+        self.driver_factory = driver_factory
         self.activation = None
         self.offer, self.selector = offer, selector
         self.events, self.starts = [], 0
