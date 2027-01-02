@@ -6,7 +6,7 @@ by V. No model is fitted implicitly, and no diagnostic authorizes a run.
 
 from __future__ import annotations
 
-from collections.abc import Callable, Iterable
+from collections.abc import Callable, Iterable, Mapping
 from dataclasses import dataclass
 from hashlib import sha256
 from math import dist, hypot, isfinite
@@ -119,42 +119,61 @@ def _estimate(route: Route, neighbors: list[Pair]) -> Estimate:
     return Estimate(route, (len(successes) + 1) / (len(neighbors) + 2), t, len(neighbors))
 
 
-def _predict(menu: Menu, training: tuple[Pair, ...]) -> Selection:
-    v, alt = menu.baseline, menu.alternative
-    if alt is None:
-        return _unknown(menu, "single_route")
-    cohort = [
-        p for p in training if p.comparable and p.menu.baseline is v and p.menu.alternative is alt
-    ]
-    if len(cohort) < 3:
-        return _unknown(menu, "insufficient_pairs", len(cohort))
+def _neighbors(menu: Menu, training: Mapping[str, Menu]) -> tuple[list[str], str]:
+    if menu.alternative is None:
+        return [], "single_route"
+    rows = {
+        source: features(m)
+        for source, m in training.items()
+        if m.baseline is menu.baseline and m.alternative is menu.alternative
+    }
+    if len(rows) < 3:
+        return list(rows), "insufficient_pairs"
 
     query = features(menu)
-    rows = [features(p.menu) for p in cohort]
     scales = {}
     for i, value in enumerate(query):
-        col = [row[i] for row in rows]
+        col = [row[i] for row in rows.values()]
         if not isfinite(value) or not all(map(isfinite, col)):
-            return _unknown(menu, "invalid_feature")
+            return [], "invalid_feature"
         low, high = min(col), max(col)
         if not low <= value <= high:
-            return _unknown(menu, "outside_range")
+            return [], "outside_range"
         if low == high:
             continue
         q1, _, q3 = quantiles(col, method="inclusive")
         if not isfinite(q3 - q1) or q3 <= q1:
-            return _unknown(menu, "undefined_iqr")
+            return [], "undefined_iqr"
         scales[i] = q3 - q1
     if not scales:
-        return _unknown(menu, "no_scale")
+        return [], "no_scale"
 
-    def rank(j: int):
-        distance = hypot(*((rows[j][i] - query[i]) / s for i, s in scales.items()))
-        digest = sha256(("R47-D-v1|" + cohort[j].source).encode()).digest()
+    def rank(source: str):
+        distance = hypot(*((rows[source][i] - query[i]) / s for i, s in scales.items()))
+        digest = sha256(("R47-D-v1|" + source).encode()).digest()
         return distance, digest
 
-    indices = sorted(range(len(cohort)), key=rank)[:3]
-    neighbors = [cohort[j] for j in indices]
+    return sorted(rows, key=rank)[:3], "in_range"
+
+
+def structural_coverage(menus_by_source: Mapping[str, Menu]) -> dict[str, str]:
+    """Leave each D source out, assuming all other locked pairs are evaluable.
+
+    No labels. 'in_range' says nothing about actual support or outcomes.
+    Run after allocation, never to substitute sources.
+    """
+    return {
+        source: _neighbors(menu, {s: m for s, m in menus_by_source.items() if s != source})[1]
+        for source, menu in menus_by_source.items()
+    }
+
+
+def _predict(menu: Menu, training: Mapping[str, Pair]) -> Selection:
+    sources, status = _neighbors(menu, {s: p.menu for s, p in training.items()})
+    if status != "in_range":
+        return _unknown(menu, status, len(sources))
+    v, alt = menu.baseline, menu.alternative
+    neighbors = [training[s] for s in sources]
     base, candidate = (_estimate(route, neighbors) for route in (v, alt))
     t = candidate.seconds_if_delivered
     chosen = v
@@ -171,12 +190,12 @@ def _predict(menu: Menu, training: tuple[Pair, ...]) -> Selection:
 
 def select(menu: Menu) -> Selection:
     """Cold AC entry point. No paired intervention data have been acquired."""
-    return _predict(menu, ())
+    return _predict(menu, {})
 
 
 def fit(pairs: Iterable[Pair]) -> Callable[[Menu], Selection]:
     """Freeze a diagnostic candidate. Do not deploy before independent validation."""
-    training = _unique(pairs)
+    training = {p.source: p for p in _unique(pairs) if p.comparable}
     return lambda menu: _predict(menu, training)
 
 
